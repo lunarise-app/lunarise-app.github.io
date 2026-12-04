@@ -8567,12 +8567,13 @@ html.o3-open #lr-ib{display:none!important}
     function paintCard() {
         var box = D.getElementById('lr-acct-card'); if (!box) return;
         var id = myId(); if (!id || !registered(user())) { box.innerHTML = ''; return; }
-        box.innerHTML = '<div class="ac-row"><div class="ac-tx"><b>Account code</b><small>Keeps your progress safe. Use it to sign in on a new phone or after installing the app. Keep it private.</small><code id="ac-code" aria-label="Your account code">' + esc(pretty(id)) + '</code><small class="ac-st">' + status() + '</small></div><div class="ac-bt"><button type="button" class="pf-btn" data-ac="copy"><i class="fa-solid fa-copy"></i> Copy</button><button type="button" class="pf-btn" data-ac="restore"><i class="fa-solid fa-arrow-right-to-bracket"></i> Use a code</button><button type="button" class="pf-btn" data-ac="save"><i class="fa-solid fa-download"></i> Download backup</button></div></div>';
+        box.innerHTML = '<div class="ac-row"><div class="ac-tx"><b>Account code</b><small>Keeps your progress safe. Use it to sign in on a new phone or after installing the app. Keep it private.</small><code id="ac-code" aria-label="Your account code">' + esc(pretty(id)) + '</code><small class="ac-st">' + status() + '</small></div><div class="ac-bt"><button type="button" class="pf-btn" data-ac="copy"><i class="fa-solid fa-copy"></i> Copy</button><button type="button" class="pf-btn" data-ac="restore"><i class="fa-solid fa-arrow-right-to-bracket"></i> Use a code</button><button type="button" class="pf-btn" data-ac="save"><i class="fa-solid fa-download"></i> Download backup</button><button type="button" class="pf-btn" data-ac="wipe" style="color:#fda4af"><i class="fa-solid fa-trash"></i> Delete my data</button></div></div>';
     }
     D.addEventListener('click', function (e) {
         var b = e.target.closest && e.target.closest('[data-ac]'); if (!b) return;
         if (b.dataset.ac === 'save') { try { if (typeof pfExportJSON === 'function') pfExportJSON(); } catch (er) { } return; }
         if (b.dataset.ac === 'restore') return ui();
+        if (b.dataset.ac === 'wipe') return wipeAll(b);
         var c = pretty(myId()); var ok = function () { toast('Account code copied ✓'); };
         try { navigator.clipboard.writeText(c).then(ok, function () { sel(); }); } catch (er) { sel(); }
         function sel() { try { var r = D.createRange(); r.selectNodeContents(D.getElementById('ac-code')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); toast('Press and hold the code, then tap Copy'); } catch (x) { } }
@@ -8587,6 +8588,20 @@ html.o3-open #lr-ib{display:none!important}
         var mo = new MutationObserver(function () { if (D.getElementById('lr-acct-card') && !D.getElementById('ac-code')) paintCard(); });
         mo.observe(D.body, { childList: true, subtree: true });
         paintCard();
+    }
+    /* delete everything: the cloud copy, this browser's data and the sign-in */
+    var wipeT = 0;
+    function wipeAll(btn) {
+        if (!btn.__arm) { btn.__arm = 1; btn.innerHTML = 'Tap again to delete everything'; clearTimeout(wipeT); wipeT = setTimeout(function () { btn.__arm = 0; btn.innerHTML = '<i class="fa-solid fa-trash"></i> Delete my data'; }, 6000); return; }
+        btn.disabled = true; btn.textContent = 'Deleting…';
+        var id = myId(), fin = function () {
+            try { localStorage.clear(); } catch (e) { } try { sessionStorage.clear(); } catch (e) { }
+            try { D.cookie = 'lr_acct=;max-age=0;path=/'; } catch (e) { }
+            try { indexedDB.deleteDatabase('lunarise'); } catch (e) { }
+            try { if (window.firebase && firebase.apps.length) firebase.auth().signOut(); } catch (e) { }
+            setTimeout(function () { location.replace(location.pathname + '?nointro=1'); }, 400);
+        };
+        (id ? gTok().then(function (tk) { return call({ op: 'acct_del', id: id, idToken: tk || undefined }, 8000); }) : Promise.resolve()).then(fin, fin);
     }
     window.LRACCT = { push: push, ui: ui, tag: tag, untag: untag, code: function () { return pretty(myId()); }, restore: fromCode };
     if (D.readyState === 'complete') setTimeout(wire, 500); else addEventListener('load', function () { setTimeout(wire, 500); });
@@ -12367,6 +12382,49 @@ html:not(.th-space):not(.lr-scr) #lr-bg::after{content:"";position:fixed;inset:-
 #hb-quick button:hover{border-color:rgba(255,255,255,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 20px 44px -22px rgba(0,0,0,.85)}
 .n2-nav,header.glass,.n2-bot{backdrop-filter:blur(20px) saturate(1.4)!important;-webkit-backdrop-filter:blur(20px) saturate(1.4)!important}
 
+</style><style id="est-css">#lr-prog{margin:0 0 18px;border-radius:26px;padding:20px;background:linear-gradient(160deg,rgba(99,102,241,.16),rgba(14,20,48,.72) 55%);border:1px solid rgba(165,180,252,.2);box-shadow:0 18px 50px -24px rgba(79,70,229,.6);color:#e8ecff}
+#lr-prog *{box-sizing:border-box}
+#lr-prog .pg-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+#lr-prog .pg-h h3{margin:0;font-size:19px;font-weight:900;letter-spacing:-.01em}
+#lr-prog .pg-h p{margin:3px 0 0;font-size:12px;opacity:.7;line-height:1.45;max-width:520px}
+#lr-prog .pg-t{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:16px}
+#lr-prog .pg-k{border-radius:18px;padding:14px;background:rgba(8,12,32,.55);border:1px solid rgba(165,180,252,.14);min-width:0}
+#lr-prog .pg-k small{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.62}
+#lr-prog .pg-k strong{display:block;font-size:36px;font-weight:900;line-height:1.05;margin:5px 0 2px;background:linear-gradient(135deg,#a5b4fc,#f0abfc);-webkit-background-clip:text;background-clip:text;color:transparent}
+#lr-prog .pg-k em{display:block;font-style:normal;font-size:12px;opacity:.72;line-height:1.4}
+#lr-prog .pg-b{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+#lr-prog .pg-b button{min-width:42px;min-height:36px;padding:0 8px;border-radius:11px;border:1px solid rgba(165,180,252,.22);background:rgba(255,255,255,.05);color:#e8ecff;font:700 12.5px inherit;font-family:inherit;cursor:pointer}
+#lr-prog .pg-b button.on{background:#6366f1;border-color:transparent}
+#lr-prog input[type=date]{min-height:40px;margin-top:9px;border-radius:11px;border:1px solid rgba(165,180,252,.25);background:rgba(255,255,255,.06);color:#e8ecff;padding:0 10px;font:600 13px inherit;font-family:inherit;max-width:100%;color-scheme:dark}
+#lr-prog .pg-sk{display:grid;gap:11px;margin-bottom:16px}
+#lr-prog .pg-r{display:grid;grid-template-columns:86px 1fr 48px;gap:10px;align-items:center;font-size:13.5px;font-weight:800}
+#lr-prog .pg-r .bar{height:10px;border-radius:99px;background:rgba(255,255,255,.09);position:relative}
+#lr-prog .pg-r .bar i{position:absolute;inset:0 auto 0 0;border-radius:99px;background:linear-gradient(90deg,#6366f1,#22d3ee)}
+#lr-prog .pg-r .bar b{position:absolute;top:-4px;bottom:-4px;width:2px;background:#fbbf24;border-radius:2px}
+#lr-prog .pg-r .nm{opacity:.45}
+#lr-prog .pg-r button.go{grid-column:2/4;justify-self:start;min-height:34px;padding:0 12px;border-radius:10px;border:1px solid rgba(165,180,252,.25);background:rgba(255,255,255,.06);color:#c7d2fe;font:700 12px inherit;font-family:inherit;cursor:pointer;margin-top:-4px}
+#lr-prog .pg-r small{grid-column:2/4;margin-top:-6px;font-size:11.5px;opacity:.6;font-weight:600}
+#lr-prog h4{margin:0 0 8px;font-size:13px;font-weight:900;letter-spacing:.02em}
+#lr-prog .pg-m{display:grid;gap:7px;margin-bottom:16px}
+#lr-prog .pg-m .t{display:grid;grid-template-columns:40px 1fr auto;gap:11px;align-items:center;padding:9px 11px;border-radius:14px;background:rgba(8,12,32,.5);border:1px solid rgba(165,180,252,.12)}
+#lr-prog .pg-m .t.d{opacity:.55}
+#lr-prog .pg-m .ck{width:40px;height:40px;border-radius:12px;border:2px solid rgba(165,180,252,.35);background:transparent;color:#fff;font-size:16px;cursor:pointer}
+#lr-prog .pg-m .t.d .ck{background:#10b981;border-color:#10b981}
+#lr-prog .pg-m b{display:block;font-size:14px}
+#lr-prog .pg-m small{display:block;font-size:11.5px;opacity:.68;margin-top:1px;line-height:1.35}
+#lr-prog .pg-go{min-height:40px;padding:0 14px;border-radius:12px;border:0;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;font:800 13px inherit;font-family:inherit;cursor:pointer}
+#lr-prog .pg-w{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:12px}
+#lr-prog .pg-w div{padding:11px 12px;border-radius:14px;background:rgba(8,12,32,.5);border:1px solid rgba(165,180,252,.12)}
+#lr-prog .pg-w b{display:block;font-size:21px;font-weight:900}
+#lr-prog .pg-w small{display:block;font-size:11.5px;opacity:.68;margin-top:1px}
+#lr-prog .up{color:#34d399;font-size:12px}#lr-prog .dn{color:#fb7185;font-size:12px}
+#lr-prog .pg-sp{padding:11px 13px;border-radius:14px;background:rgba(244,63,94,.09);border:1px solid rgba(244,63,94,.28);font-size:12.5px;line-height:1.5;margin-bottom:12px}
+#lr-prog .pg-sp button{margin-left:6px;min-height:32px;padding:0 11px;border-radius:9px;border:1px solid rgba(251,113,133,.4);background:transparent;color:#fecdd3;font:700 12px inherit;font-family:inherit;cursor:pointer}
+#lr-prog .pg-n{font-size:11.5px;opacity:.62;line-height:1.5}
+.hb-chip.pg{cursor:pointer}
+.lber-weak{margin:0 0 12px;padding:12px 14px;border-radius:16px;background:rgba(244,63,94,.09);border:1px solid rgba(244,63,94,.28);font-size:13px;line-height:1.55;color:#ffe4e6}
+.lber-weak b{color:#fff}
+@media (max-width:520px){#lr-prog .pg-k strong{font-size:32px}#lr-prog .pg-r{grid-template-columns:74px 1fr 44px}}
 </style></head>
 <body class="min-h-screen text-slate-100 flex flex-col justify-between selection:bg-indigo-500 selection:text-white" data-view="dashboard">
 <!--intro:body--><div id="lr-intro" aria-label="LunaRise"><div class="li-icon" aria-hidden="true"><span class="li-halo"></span><svg viewBox="0 0 64 64"><rect class="li-sq" width="64" height="64" rx="16" fill="#4f46e5"/><path class="li-cr" d="M40 14a20 20 0 1 0 10 34A16 16 0 1 1 40 14z" fill="#fde68a"/></svg></div><div class="li-word" aria-hidden="true"><b>Luna<span>Rise</span></b><i></i><small>Master English &amp; IELTS</small></div></div><!--/intro:body-->
@@ -16716,6 +16774,7 @@ async function wrScore() {
         const lc = wrLocal(t, st, ielts); out = { comb: lc, passes: [], st, local: true, err: e && e.code ? aiErrText(e) : '' };
     }
     clearInterval(tm); wr.busy = false; btn.disabled = false; wr.res = out; wrRender(out, text, t);
+    try { if (!out.local && window.LAB && LAB.err) [].concat.apply([], (out.passes || []).map(p => p.mistakes || [])).filter((m, i, a) => m && m.original && m.corrected && a.findIndex(x => x.original === m.original) === i).slice(0, 8).forEach(m => LAB.err.add({ k: 'phrase', t: String(m.original).slice(0, 200), fix: String(m.corrected).slice(0, 200), why: String(m.explanation || m.reason || m.why || '').slice(0, 200), src: 'Writing check' })); } catch (e) { }
     const score = out.local ? (ielts ? out.comb.overall : out.comb.level) : (ielts ? out.comb.overall : out.comb.level);
     if (!out.local) { wrLog().push({ ts: Date.now(), exam: cert.exam, task: t.title, score, words: st.words, secs: wr.el }); if (wrLog().length > 40) wrLog().splice(0, wrLog().length - 40); certLog('writing', ielts ? score / 9 * 100 : (score + 1) / 9 * 100); if ((ielts && score >= 7) || (!ielts && score >= 6)) triggerConfetti(); }
     pfSave();
@@ -22135,6 +22194,7 @@ Respond ONLY with minified JSON: {"title":string,"topic":string (1-2 English wor
             const secs = Math.round((Date.now() - rl.t0) / 1000), rs = rl.readSecs || Math.round(secs * .5);
             const right = p.qs.filter((q, i) => rlOk(q, rl.ans[i])).length, pct = Math.round(right / p.qs.length * 100), wpm = Math.max(0, Math.min(700, Math.round(rlWords(p) / Math.max(rs, 10) * 60)));
             rl.res = { right, total: p.qs.length, pct, secs, wpm }; rl.done = true; rl.screen = 'result';
+            try { const uq = state.user; uq.qstat = uq.qstat || {}; p.qs.forEach((q, i) => { const x = uq.qstat[q.t] = uq.qstat[q.t] || [0, 0]; x[1]++; if (rlOk(q, rl.ans[i])) x[0]++; }); } catch (e) { }
             const L = rlLog(), e = L[p.id] || { n: 0, best: 0, wpm: 0, secs: 0 }; e.n++; e.best = Math.max(e.best, pct); e.last = pct; e.wpm = Math.max(e.wpm, wpm); e.secs = (e.secs || 0) + secs; L[p.id] = e;
             try { const k = (p.exam === 'IELTS' ? 'ielts' : 'cefr') + ':reading', u = state.user; u.examLog = u.examLog || {}; const x = u.examLog[k] || { n: 0, best: 0 }; x.n++; x.best = Math.max(x.best, pct); u.examLog[k] = x; pfFeed('exam', 'Reading Lab · ' + p.title + ' · ' + pct + '%'); logLookup(null); } catch (er) { }
             pfSave(); rlRender(); window.scrollTo({ top: 0 }); if (pct >= 80) { try { triggerConfetti(); } catch (er) { } }
@@ -26694,6 +26754,7 @@ function renderGrammarQuiz() {
 function answerGrammarQuestion(optionIndex) {
     if (currentGrammarAnswered) return; currentGrammarAnswered = true; const m = currentGrammarModule, q = (currentGrammarSet || m.quiz)[currentGrammarQuizIndex], L = gT(), meta = gMeta();
     const correct = ['A', 'B', 'C'].indexOf(q[4]);
+    try { if (optionIndex !== correct && window.LAB && LAB.err) LAB.err.add({ k: 'grammar', t: String(q[0]).replace(/_{2,}/, q[optionIndex + 1]).slice(0, 200), fix: String(q[0]).replace(/_{2,}/, q[correct + 1]).slice(0, 200), why: 'Grammar quiz' + (m && (m.title || m.name) ? ' · ' + (m.title || m.name) : ''), src: 'Grammar quiz' }); } catch (e) { }
     document.querySelectorAll('.grammar-answer-option').forEach((b, i) => { b.disabled = true; if (i === correct) b.classList.add('right'); else if (i === optionIndex) b.classList.add('wrong'); });
     const full = q[0].replace(/_{2,}/, q[correct + 1]), fb = document.getElementById('grammar-answer-feedback'), ok = optionIndex === correct;
     if (ok) { currentGrammarScore++; try { triggerConfetti(); } catch (e) { } }
@@ -51389,7 +51450,8 @@ Write the IELTS SPEAKING test. Schema: {"p1":{"topic":"","qs":["5 Part 1 questio
         const xp = high ? Math.round(overall * 30) : 0;
         if (high && first) { try { const u = U(); u.gamePts = (u.gamePts || 0) + xp; } catch (e) { } t.paidXp = xp; }
         t.res = { overall, b, high, xp: high && first ? xp : 0, target, coach, at: Date.now(), min: t.t0 ? Math.round((Date.now() - t.t0) / 60000) : 0 };
-        t.st = 'done'; try { const u = U(); u.examLog = u.examLog || {}; const kx = 'ielts:fullmock'; u.examLog[kx] = u.examLog[kx] || { n: 0, best: 0 }; u.examLog[kx].n++; u.examLog[kx].best = Math.max(u.examLog[kx].best || 0, Math.round(overall / 9 * 100)); } catch (e) { }
+        t.st = 'done'; try { const E = window.LAB && LAB.err; if (E) { [].concat(((t.W || {}).t2 || {}).errors || [], ((t.W || {}).t1 || {}).errors || []).slice(0, 8).forEach(x => { if (x && x.wrong && x.right) E.add({ k: 'phrase', t: String(x.wrong).slice(0, 200), fix: String(x.right).slice(0, 200), why: String(x.why || '').slice(0, 200), src: 'Full mock · Writing' }); }); ((t.S || {}).errors || []).slice(0, 6).forEach(x => { if (x && x.said && x.better) E.add({ k: 'phrase', t: String(x.said).slice(0, 200), fix: String(x.better).slice(0, 200), why: String(x.why || '').slice(0, 200), src: 'Full mock · Speaking' }); }); } } catch (e) { }
+        try { const u = U(); u.examLog = u.examLog || {}; const kx = 'ielts:fullmock'; u.examLog[kx] = u.examLog[kx] || { n: 0, best: 0 }; u.examLog[kx].n++; u.examLog[kx].best = Math.max(u.examLog[kx].best || 0, Math.round(overall / 9 * 100)); } catch (e) { }
         persist();
         go('result', { n, fresh: 1 });
     }
@@ -51410,7 +51472,7 @@ Write the IELTS SPEAKING test. Schema: {"p1":{"topic":"","qs":["5 Part 1 questio
         const crit = (o, keys, names) => o && o.crit ? '<div class="fm-crit">' + o.crit.map((v, i) => '<span>' + names[i] + ' <b>' + bandStr(v) + '</b></span>').join('') + '</div>' : '';
         const list = (a2) => Array.isArray(a2) && a2.length ? '<ul>' + a2.slice(0, 5).map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '';
         const errs = (a2, k1, k2) => Array.isArray(a2) && a2.length ? '<ul class="fm-errs">' + a2.slice(0, 8).map(e => '<li><s>' + esc(e[k1]) + '</s><u>' + esc(e[k2]) + '</u><small>' + esc(e.why || '') + '</small></li>').join('') + '</ul>' : '';
-        return '<section class="fm-res ' + (r.high ? 'high' : 'low') + '"><div class="fm-tea big"></div><div class="fm-resx"><p class="fm-kick">Overall band</p><p class="fm-band">' + bandStr(r.overall) + '</p>' +
+        return '<section class="fm-res ' + (r.high ? 'high' : 'low') + '"><div class="fm-tea big"></div><div class="fm-resx"><p class="fm-kick">Overall band · practice estimate</p><p class="fm-band">' + bandStr(r.overall) + '</p>' +
             '<h1 class="fm-h1 sm">' + esc(c.title || (r.high ? 'Excellent result!' : 'You can go higher, and I will help you')) + '</h1><p class="fm-p">' + esc(c.msg || (r.high ? 'This is a strong IELTS score. Well done!' : 'Every full mock makes you stronger. Follow the plan below.')) + '</p>' +
             (r.high ? '<p class="fm-xp">' + I('star') + (r.xp ? '+' + r.xp + ' XP' : 'XP already received for this test') + '</p>' : '<p class="fm-small">' + I('spark') + 'Score ' + Math.max(7, r.target) + ' or higher to earn XP.</p>') + '</div></section>' +
             '<div class="fm-skills">' + sk.map((s, i) => '<div class="fm-sk">' + I(s[1]) + '<b>' + bandStr(r.b[i]) + '</b><span>' + s[0] + '</span><small>' + esc(s[2]) + '</small></div>').join('') + '</div>' +
@@ -57848,7 +57910,7 @@ LAB.tabs.think=function(){open('think','Think in English','Write in your languag
 LAB.tabs.errors=function(){open('errors','Error Bank','Your own mistakes, turned into practice.',function(b){
  function paint(){var a=ERR.all(),act=a.filter(function(e){return !e.done}),fin=a.filter(function(e){return e.done});
   var last=jg('lr_boss_last',0),days=last?Math.floor((Date.now()-last)/864e5):99;
-  b.innerHTML='<section class="lab-card lber-top"><div class="lber-ring" style="--p:'+(a.length?(fin.length/a.length):0).toFixed(3)+'"><b>'+act.length+'</b><small>to fix</small></div><div class="lber-tx"><h3>'+(act.length>=4?'Boss Fight is ready':'Collect a few more mistakes')+'</h3><p>'+(act.length>=4?'A short exam made only from your own mistakes. Beat it to clear them.':'Mistakes are saved automatically from flashcards, Think in English, Story Mode and Micro Lessons. You can also add your own.')+'</p><div class="lber-b"><button type="button" class="lab-go" id="lber-boss"'+(act.length<2?' disabled':'')+'>Start Boss Fight</button>'+(days<7&&last?'<small>Last fight '+days+' day'+(days===1?'':'s')+' ago</small>':'')+'</div></div></section>'+
+  b.innerHTML=(function(){var by={},rp=0;act.forEach(function(e){var k=e.src||'Other';by[k]=(by[k]||0)+1;if((e.n||1)>=2)rp++});var ks=Object.keys(by).sort(function(x,y){return by[y]-by[x]}).slice(0,3);return ks.length?'<div class="lber-weak"><b>Weak spots.</b> '+ks.map(function(k){return esc(k)+' ('+by[k]+')'}).join(' · ')+(rp?'. <b>'+rp+'</b> repeated: fix these first.':'.')+'</div>':''})()+'<section class="lab-card lber-top"><div class="lber-ring" style="--p:'+(a.length?(fin.length/a.length):0).toFixed(3)+'"><b>'+act.length+'</b><small>to fix</small></div><div class="lber-tx"><h3>'+(act.length>=4?'Boss Fight is ready':'Collect a few more mistakes')+'</h3><p>'+(act.length>=4?'A short exam made only from your own mistakes. Beat it to clear them.':'Mistakes are saved automatically from flashcards, Think in English, Story Mode and Micro Lessons. You can also add your own.')+'</p><div class="lber-b"><button type="button" class="lab-go" id="lber-boss"'+(act.length<2?' disabled':'')+'>Start Boss Fight</button>'+(days<7&&last?'<small>Last fight '+days+' day'+(days===1?'':'s')+' ago</small>':'')+'</div></div></section>'+
   '<section class="lab-card"><label for="lber-t">Add a mistake</label><div class="lber-add"><input id="lber-t" placeholder="What I said or wrote"><input id="lber-f" placeholder="The correct way"><button type="button" class="lab-ic" id="lber-a" aria-label="Add">'+IC.check+'</button></div></section>'+
   (act.length?'<h4 class="lab-h">To fix · '+act.length+'</h4>'+act.map(row).join(''):'<p class="lab-empty">Nothing to fix. Keep learning and your mistakes will appear here.</p>')+(fin.length?'<h4 class="lab-h">Fixed · '+fin.length+'</h4>'+fin.slice(0,12).map(row).join(''):'');
   b.querySelectorAll('[data-x]').forEach(function(x){x.onclick=function(){ERR.clear(+x.dataset.x);paint()}});
@@ -58678,7 +58740,7 @@ async function speakEval(txt,d0,snapUrl,n,conf){var d=S(),lv=cefr(d.sk.speaking)
  if(!out){var w=txt.toLowerCase().split(/\s+/).filter(Boolean),u=new Set(w).size/w.length,al=w.join('').length/w.length;var bd=Math.round(clamp(2.5+Math.min(n,70)/70*2+u*1.6+(al-3.6)*.5,2,7)*2)/2;out={band:bd,fb:'This is a rough estimate from length and word variety.',tip:'Connect AI in the AI Tutor to get exact feedback and corrections.',fixes:[],ai:0}}
  d.spk=d.spk||[];d.spk.push({day:L.today(),b:out.band,n:n,ai:out.ai?1:0});d.spk=d.spk.slice(-40);
  var s=clamp(out.band/9+.05,0,1),tgt=targetBand();
- var shown='Speaking band '+(out.ai?'':'≈ ')+out.band.toFixed(1)+(out.fl?' · Fluency '+out.fl+' · Vocabulary '+out.vo+' · Grammar '+out.gr:'');
+ var shown='Speaking band (practice estimate) '+(out.ai?'':'≈ ')+out.band.toFixed(1)+(out.fl?' · Fluency '+out.fl+' · Vocabulary '+out.vo+' · Grammar '+out.gr:'');
  var note=(out.fb||'')+(out.match===false?' The AI did not see that object in your photo.':'')+(out.tip?' To go higher: '+out.tip:'')+(out.band<tgt?' Target '+tgt.toFixed(1)+', you are '+(tgt-out.band).toFixed(1)+' away.':' You are at your target. Keep it steady.');
  var rs={ok:out.band>=5&&out.match!==false,score:out.match===false?Math.min(s,.5):s,shown:shown,note:note,say:out.better||''};
  if(out.fixes.length)rs.wrongs=out.fixes.filter(function(f){return f&&f.said&&f.fix}).map(function(f){return{t:f.said,fix:f.fix,why:f.why||'Speaking'}});
@@ -60295,6 +60357,112 @@ function go(){
  if(wod){wod.classList.add('lr-wod2');v.insertBefore(wod,d)}
  return true}
 var iv=setInterval(function(){if(go()||++tries>40)clearInterval(iv)},250);
+})();
+</script><script id="est-js">/* IELTS progress: target band, estimate from the learner's own practice, skills, today's mission, weekly change */
+(function(){'use strict';
+var D=document,SK=[['l','Listening'],['r','Reading'],['w','Writing'],['s','Speaking']];
+function U(){try{return state.user||{}}catch(e){return{}}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function save(){try{pfSave()}catch(e){}}
+function r5(x){return Math.round(x*2)/2}
+function dkey(d){try{return dayKey(d)}catch(e){var x=d||new Date();return x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2)+'-'+('0'+x.getDate()).slice(-2)}}
+function toBandPct(p){return p>=97.5?9:p>=92.5?8.5:p>=87.5?8:p>=82.5?7.5:p>=75?7:p>=67.5?6.5:p>=57.5?6:p>=47.5?5.5:p>=37.5?5:p>=32.5?4.5:4}
+function target(){var m=String(U().target||'').match(/IELTS\s*(\d(?:\.\d)?)/i);return m?+m[1]:null}
+function daysLeft(){var ex=U().examDate;if(!ex)return null;return Math.ceil((new Date(ex+'T00:00')-new Date(dkey()+'T00:00'))/864e5)}
+function errs(){try{return LAB.err.all()}catch(e){return[]}}
+/* estimate = the most recent measurement of each skill (mock test, Writing check, Speaking check, Reading Lab) */
+function get(){
+ var u=U(),c={l:null,r:null,w:null,s:null};
+ function put(k,band,ts,src){if(!(band>0))return;if(!c[k]||ts>=c[k].ts)c[k]={b:r5(Math.min(9,band)),ts:ts||0,src:src}}
+ try{var t=(u.fm&&u.fm.t)||{};Object.keys(t).forEach(function(n){var r=t[n]&&t[n].res;if(r&&r.b&&r.b.length>=4){var ts=r.at||0;put('l',r.b[0],ts,'Full mock');put('r',r.b[1],ts,'Full mock');put('w',r.b[2],ts,'Full mock');put('s',r.b[3],ts,'Full mock')}})}catch(e){}
+ try{var wl=(u.wrLog||[]).filter(function(x){return /ielts/i.test(String(x.exam||''))&&x.score>0}).slice(-3);if(wl.length){var a=wl.reduce(function(p,x){return p+x.score},0)/wl.length;put('w',a,wl[wl.length-1].ts,'Writing checks')}}catch(e){}
+ try{var sp=((u.dl&&u.dl.spk)||[]).filter(function(x){return x.b>0}).slice(-3);if(sp.length){var b=sp.reduce(function(p,x){return p+x.b},0)/sp.length;put('s',b,new Date(sp[sp.length-1].day+'T12:00').getTime()||0,'Speaking checks')}}catch(e){}
+ try{var rl=u.examLog&&u.examLog['ielts:reading'];if(rl&&rl.n&&!(c.r&&c.r.src==='Full mock'&&false)){var rb=toBandPct(rl.best);if(!c.r)put('r',rb,1,'Reading Lab (best score)')}}catch(e){}
+ var vals=SK.map(function(k){return c[k[0]]}).filter(Boolean),n=vals.length;
+ var ov=n?r5(vals.reduce(function(p,x){return p+x.b},0)/n):null,weak=null;
+ SK.forEach(function(k){var x=c[k[0]];if(x&&(!weak||x.b<c[weak[0]].b))weak=k});
+ return{sk:c,overall:ov,n:n,weak:weak,target:target(),days:daysLeft()}}
+/* weekly change */
+function week(){
+ var u=U(),now=Date.now(),W=7*864e5,out={act:[0,0],add:[0,0],wr:[0,0],sp:[0,0],mk:[0,0]};
+ try{for(var i=0;i<14;i++){var d=new Date(now-i*864e5);if(u.activity&&u.activity[dkey(d)])out.act[i<7?0:1]++}}catch(e){}
+ function bucket(ts,k){if(!ts)return;var a=now-ts;if(a<0)return;if(a<W)out[k][0]++;else if(a<2*W)out[k][1]++}
+ errs().forEach(function(e){bucket(e.ts,'add')});
+ (u.wrLog||[]).forEach(function(x){bucket(x.ts,'wr')});
+ ((u.dl&&u.dl.spk)||[]).forEach(function(x){bucket(new Date(x.day+'T12:00').getTime(),'sp')});
+ try{var t=(u.fm&&u.fm.t)||{};Object.keys(t).forEach(function(n){var r=t[n]&&t[n].res;if(r)bucket(r.at,'mk')})}catch(e){}
+ return out}
+/* today's mission */
+var BASE={l:20,r:20,w:30,s:15,v:15};
+function doneToday(id){var u=U(),m=(u.jm&&u.jm[dkey()])||{};if(m[id])return true;var now=dkey();
+ try{if(id==='w')return(u.wrLog||[]).some(function(x){return dkey(new Date(x.ts))===now})}catch(e){}
+ try{if(id==='s')return((u.dl&&u.dl.spk)||[]).some(function(x){return x.day===now})}catch(e){}
+ return false}
+function mission(g){
+ var order=['l','r','w','s','v'];
+ if(g.weak){order.sort(function(a,b){return(a===g.weak[0]?-1:0)-(b===g.weak[0]?-1:0)})}
+ var close=g.days!=null&&g.days>=0&&g.days<=21;
+ return order.map(function(id){var min=BASE[id]+(g.weak&&g.weak[0]===id?10:0);
+  var nm={l:'Listening',r:'Reading',w:'Writing',s:'Speaking',v:'Vocabulary'}[id];
+  var why=g.weak&&g.weak[0]===id?'Your lowest skill right now':({l:'Audio and question types',r:'Find evidence in the text, keep to time',w:close?'A timed Task 2 essay':'A plan, a paragraph or Task 1',s:close?'Parts 1–3, record yourself':'Record an answer and check it',v:'Review saved words and mistakes'})[id];
+  return{id:id,nm:nm,min:min,why:why,done:doneToday(id)}})}
+function go(id){
+ try{
+  if(id==='l'){if(window.LRFM)LRFM.open();return}
+  if(id==='r'){navigateTo('reading');return}
+  if(id==='w'){navigateTo('certificates');setTimeout(function(){var r=D.getElementById('cert-root');if(r)r.scrollIntoView({behavior:'smooth',block:'start'})},300);return}
+  if(id==='s'){navigateTo('ai-chat');return}
+  if(id==='v'){try{if(window.LAB&&LAB.go){LAB.go('errors');return}}catch(e){}navigateTo('dictionary')}
+ }catch(e){}}
+function bandText(b){return b==null?'–':b.toFixed(1)}
+function paint(){
+ var host=D.getElementById('lr-prog');if(!host)return;
+ var g=get(),w=week(),u=U(),tg=g.target,days=g.days;
+ var hd='<div class="pg-h"><div><h3>Your IELTS progress</h3><p>Estimates come from your own practice here. They are not an official IELTS result: the real band is decided by the exam centre.</p></div></div>';
+ var bands=[5,5.5,6,6.5,7,7.5,8,8.5];
+ var t1='<div class="pg-k"><small>Target IELTS band</small><strong>'+(tg?tg.toFixed(1):'–')+'</strong><em>The band you are aiming for</em><div class="pg-b" role="group" aria-label="Target band">'+bands.map(function(b){return'<button type="button" data-tb="'+b+'" class="'+(tg===b?'on':'')+'">'+b.toFixed(1)+'</button>'}).join('')+'</div></div>';
+ var gap=(g.overall!=null&&tg)?(tg-g.overall):null;
+ var t2='<div class="pg-k"><small>Current estimate</small><strong>'+bandText(g.overall)+'</strong><em>'+(g.n?('From '+g.n+' of 4 skills'+(gap!=null?(gap>0?' · '+gap.toFixed(1)+' band to go':' · target reached'):'')):'Take a full mock to get your first estimate')+'</em></div>';
+ var t3='<div class="pg-k"><small>Exam date</small><strong>'+(days==null?'–':days>=0?days:'✓')+'</strong><em>'+(days==null?'Set the date to see the countdown':days>0?(days===1?'day to go':'days to go'):days===0?'Exam day. You are ready.':'That date has passed')+'</em><input type="date" id="pg-ex" value="'+esc(u.examDate||'')+'" aria-label="Exam date"></div>';
+ var sk='<div class="pg-sk">'+SK.map(function(k){var x=g.sk[k[0]];
+  if(!x)return'<div class="pg-r"><span class="nm">'+k[1]+'</span><div class="bar"></div><span class="nm">–</span><button class="go" type="button" data-go="'+k[0]+'">Measure '+k[1]+'</button></div>';
+  return'<div class="pg-r"><span>'+k[1]+'</span><div class="bar"><i style="width:'+Math.round(x.b/9*100)+'%"></i>'+(tg?'<b style="left:'+Math.round(tg/9*100)+'%" title="Target"></b>':'')+'</div><span>'+x.b.toFixed(1)+'</span><small>'+esc(x.src)+(x.ts>1?' · '+new Date(x.ts).toLocaleDateString('en-US',{month:'short',day:'numeric'}):'')+'</small></div>'}).join('')+'</div>';
+ var m=mission(g),dn=m.filter(function(x){return x.done}).length;
+ var ms='<h4>Today’s mission · '+dn+' of '+m.length+' done · '+m.reduce(function(p,x){return p+x.min},0)+' min</h4><div class="pg-m">'+m.map(function(x){return'<div class="t'+(x.done?' d':'')+'"><button type="button" class="ck" data-ck="'+x.id+'" aria-label="Mark '+x.nm+' done" aria-pressed="'+x.done+'">'+(x.done?'✓':'')+'</button><div><b>'+x.nm+' · '+x.min+' min</b><small>'+esc(x.why)+'</small></div><button type="button" class="pg-go" data-go="'+x.id+'">Start</button></div>'}).join('')+'</div>';
+ function ch(a){var d=a[0]-a[1];return d>0?'<span class="up">▲ '+d+'</span>':d<0?'<span class="dn">▼ '+(-d)+'</span>':'<span style="opacity:.5;font-size:12px">=</span>'}
+ var wk='<h4>This week compared with last week</h4><div class="pg-w"><div><b>'+w.act[0]+' '+ch(w.act)+'</b><small>days active</small></div><div><b>'+w.wr[0]+' '+ch(w.wr)+'</b><small>Writing checks</small></div><div><b>'+w.sp[0]+' '+ch(w.sp)+'</b><small>Speaking checks</small></div><div><b>'+w.mk[0]+' '+ch(w.mk)+'</b><small>full mocks</small></div><div><b>'+w.add[0]+' '+ch(w.add)+'</b><small>new mistakes saved</small></div></div>';
+ var all=errs().filter(function(e){return!e.done}),src={};all.forEach(function(e){var k=e.src||'Other';src[k]=(src[k]||0)+(e.n||1)});
+ var top=Object.keys(src).sort(function(a,b){return src[b]-src[a]}).slice(0,2),rep=all.filter(function(e){return(e.n||1)>=2}).length;
+ var wd=all.length?'<div class="pg-sp"><b>Weakness detector.</b> '+all.length+' mistake'+(all.length===1?'':'s')+' to fix'+(top.length?', mostly from '+top.map(esc).join(' and '):'')+(rep?'. '+rep+' repeated, so practise those first':'')+'.<button type="button" data-go="v">Open Error Bank</button></div>':'';
+ var qs=u.qstat||{},qn={mcq:'Multiple choice',tfng:'True / False / Not given',fill:'Completion',match:'Matching'},qw=Object.keys(qs).filter(function(k){return qs[k][1]>=4}).sort(function(a,b){return qs[a][0]/qs[a][1]-qs[b][0]/qs[b][1]})[0];
+ if(qw&&qs[qw][0]/qs[qw][1]<.75)wd+='<div class="pg-sp" style="background:rgba(251,191,36,.09);border-color:rgba(251,191,36,.3)"><b>Reading question types.</b> '+(qn[qw]||qw)+' is your hardest type: '+Math.round(qs[qw][0]/qs[qw][1]*100)+'% right over '+qs[qw][1]+' questions. Practise it in the Reading Lab.<button type="button" data-go="r">Open Reading</button></div>';
+ var note=g.weak?'<p class="pg-n">Focus: <b>'+g.weak[1]+'</b> is your lowest measured skill ('+bandText(g.sk[g.weak[0]].b)+'). Keep the yellow mark (your target) in view: each skill moves up when you practise it and check your mistakes.</p>':'<p class="pg-n">Measure each skill once and LunaRise builds your personal plan from the results.</p>';
+ host.innerHTML=hd+'<div class="pg-t">'+t1+t2+t3+'</div>'+sk+ms+wd+wk+note}
+function bind(){
+ var host=D.getElementById('lr-prog');if(!host||host.__b)return;host.__b=1;
+ host.addEventListener('click',function(e){
+  var t=e.target.closest('[data-tb]');if(t){var u=U();u.target='IELTS '+(+t.dataset.tb).toFixed(1)+' Target';save();paint();try{renderHub()}catch(x){}return}
+  var c=e.target.closest('[data-ck]');if(c){var u2=U();u2.jm=u2.jm||{};var k=dkey();u2.jm[k]=u2.jm[k]||{};u2.jm[k][c.dataset.ck]=u2.jm[k][c.dataset.ck]?0:1;var ks=Object.keys(u2.jm).sort();while(ks.length>30)delete u2.jm[ks.shift()];save();paint();return}
+  var g=e.target.closest('[data-go]');if(g)go(g.dataset.go)});
+ host.addEventListener('change',function(e){if(e.target.id==='pg-ex'){var u=U();u.examDate=e.target.value||'';save();paint();try{renderHub()}catch(x){}}})}
+function mount(){
+ var v=D.getElementById('view-certificates'),r=D.getElementById('cert-root');if(!v||!r)return false;
+ if(!D.getElementById('lr-prog')){var h=D.createElement('section');h.id='lr-prog';h.setAttribute('aria-label','Your IELTS progress');v.insertBefore(h,r)}
+ bind();return true}
+var pt=0;function soon(){clearTimeout(pt);pt=setTimeout(function(){var v=D.getElementById('view-certificates');if(v&&!v.classList.contains('hidden')){mount();paint()}},120)}
+function chips(){
+ try{var t=D.getElementById('hb-target');if(!t)return;var tg=target();
+  if(tg)t.textContent='🎯 Target IELTS '+tg.toFixed(1);
+  var g=get(),row=t.parentNode,e=D.getElementById('hb-est'),d=D.getElementById('hb-dl');
+  if(!e){e=D.createElement('span');e.id='hb-est';e.className='hb-chip pg';e.setAttribute('role','button');e.tabIndex=0;e.onclick=function(){navigateTo('certificates')};row.appendChild(e)}
+  e.textContent=g.overall!=null?'📊 Estimate '+g.overall.toFixed(1):'📊 Take a mock for your estimate';
+  if(!d){d=D.createElement('span');d.id='hb-dl';d.className='hb-chip';row.appendChild(d)}
+  try{var pb=D.querySelector('#hb-quick [data-v=plan] small');if(pb){var pd=LAB.pathDay(),n=LAB.err.active().length;pb.textContent=(pd?'Day '+pd.day+' of 90':'Your 90-day path')+(n?' · '+n+' to fix':'')}}catch(e){}
+  if(g.days!=null&&g.days>=0){d.style.display='';d.textContent='⏳ '+g.days+(g.days===1?' day':' days')+' to exam'}else d.style.display='none'}catch(e){}}
+window.LREST={get:get,week:week,paint:paint};
+['navigateTo','renderHub','pfSave'].forEach(function(n){var o=window[n];if(typeof o!=='function'||o.__est)return;var w=function(){var r=o.apply(this,arguments);try{if(n==='navigateTo'&&arguments[0]==='certificates'){mount();paint();setTimeout(soon,400)}else if(n==='renderHub')chips();else soon()}catch(e){}return r};w.__est=1;window[n]=w});
+(function w(){var v=D.getElementById('view-certificates');if(!v){setTimeout(w,300);return}new MutationObserver(soon).observe(v,{attributes:true,attributeFilter:['class']});mount()})();
+setTimeout(function(){chips()},1500);
 })();
 </script></body>
 </html>
