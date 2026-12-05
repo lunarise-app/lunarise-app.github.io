@@ -1,0 +1,2732 @@
+name: Notes 2
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Make the new recordings (free Microsoft voices)
+        run: |
+          pip install --upgrade edge-tts
+          cat > notes2_src.json <<'JSON'
+          {
+           "topics": [
+            {
+             "k": "housing",
+             "n": "Home & Housing",
+             "e": "🏠",
+             "c": [
+              "#14b8a6",
+              "#0ea5e9"
+             ]
+            },
+            {
+             "k": "shopping",
+             "n": "Shopping & Money",
+             "e": "🛍️",
+             "c": [
+              "#ec4899",
+              "#f97316"
+             ]
+            },
+            {
+             "k": "transport",
+             "n": "Transport & Commuting",
+             "e": "🚇",
+             "c": [
+              "#6366f1",
+              "#3b82f6"
+             ]
+            },
+            {
+             "k": "social",
+             "n": "Friends & Social Life",
+             "e": "🎉",
+             "c": [
+              "#f43f5e",
+              "#a855f7"
+             ]
+            },
+            {
+             "k": "weather",
+             "n": "Weather & Seasons",
+             "e": "⛅",
+             "c": [
+              "#38bdf8",
+              "#22d3ee"
+             ]
+            },
+            {
+             "k": "dining",
+             "n": "Restaurants & Cafés",
+             "e": "🍽️",
+             "c": [
+              "#f59e0b",
+              "#ef4444"
+             ]
+            },
+            {
+             "k": "medical",
+             "n": "Doctor & Pharmacy",
+             "e": "🩺",
+             "c": [
+              "#10b981",
+              "#06b6d4"
+             ]
+            },
+            {
+             "k": "media",
+             "n": "News & Media",
+             "e": "📰",
+             "c": [
+              "#64748b",
+              "#0ea5e9"
+             ]
+            },
+            {
+             "k": "history",
+             "n": "History & Landmarks",
+             "e": "🏛️",
+             "c": [
+              "#a16207",
+              "#f59e0b"
+             ]
+            },
+            {
+             "k": "animals",
+             "n": "Animals & Pets",
+             "e": "🐾",
+             "c": [
+              "#84cc16",
+              "#22c55e"
+             ]
+            }
+           ],
+           "items": [
+            {
+             "k": "housing",
+             "t": "Viewing a flat to rent",
+             "kind": "Dialogue",
+             "lv": "B1",
+             "sp": [
+              {
+               "n": "Agent",
+               "g": "F",
+               "a": "British"
+              },
+              {
+               "n": "Tenant",
+               "g": "M",
+               "a": "American"
+              }
+             ],
+             "lines": [
+              [
+               0,
+               "Hello, you must be Daniel. Come in, and please mind the step."
+              ],
+              [
+               1,
+               "Thanks. The building looks very quiet."
+              ],
+              [
+               0,
+               "It is. This is the living room. It gets sunlight all afternoon, and the windows are new."
+              ],
+              [
+               1,
+               "Nice. How big is the kitchen?"
+              ],
+              [
+               0,
+               "It's small but fully equipped. There is a fridge, a cooker and a dishwasher."
+              ],
+              [
+               1,
+               "And what about the rent? The advert said eight hundred pounds a month."
+              ],
+              [
+               0,
+               "That's right, and the bills are not included. You pay for gas, electricity and internet separately."
+              ],
+              [
+               1,
+               "Is there a deposit?"
+              ],
+              [
+               0,
+               "Yes, one month's rent, which you get back when you leave, if everything is in good condition."
+              ],
+              [
+               1,
+               "Can I have pets here?"
+              ],
+              [
+               0,
+               "Small ones, yes, but you need to ask the landlord first."
+              ],
+              [
+               1,
+               "Great. I'd like to think about it tonight and call you tomorrow morning."
+              ],
+              [
+               0,
+               "Of course. But please don't wait too long. Two other people are coming to see it this evening."
+              ]
+             ],
+             "id": "n51"
+            },
+            {
+             "k": "housing",
+             "t": "Moving day",
+             "kind": "Dialogue",
+             "lv": "A2",
+             "sp": [
+              {
+               "n": "Sara",
+               "g": "F",
+               "a": "American"
+              },
+              {
+               "n": "Tom",
+               "g": "M",
+               "a": "British"
+              }
+             ],
+             "lines": [
+              [
+               0,
+               "Tom, thank you for helping me move. I have too many boxes."
+              ],
+              [
+               1,
+               "No problem. Which ones are heavy?"
+              ],
+              [
+               0,
+               "The blue ones are books. Please carry them very carefully."
+              ],
+              [
+               1,
+               "Okay. Where should I put the sofa?"
+              ],
+              [
+               0,
+               "Against the long wall, under the window. And the table goes in the kitchen."
+              ],
+              [
+               1,
+               "Do you have a bed?"
+              ],
+              [
+               0,
+               "Yes, but we need a screwdriver. It's in the red box, I think."
+              ],
+              [
+               1,
+               "Found it. I'll build the bed first, and then we can eat. I'm hungry."
+              ],
+              [
+               0,
+               "Good idea. I'll order pizza. What do you want on yours?"
+              ],
+              [
+               1,
+               "Just cheese and tomatoes. And a big bottle of water, please."
+              ]
+             ],
+             "id": "n52"
+            },
+            {
+             "k": "housing",
+             "t": "Fixing a problem in the apartment",
+             "kind": "Dialogue",
+             "lv": "B2",
+             "sp": [
+              {
+               "n": "Tenant",
+               "g": "F",
+               "a": "British"
+              },
+              {
+               "n": "Landlord",
+               "g": "M",
+               "a": "American"
+              }
+             ],
+             "lines": [
+              [
+               0,
+               "Hello, Mr Brooks. It's Emma from flat twelve. I'm calling because the heating has stopped working."
+              ],
+              [
+               1,
+               "Oh no. Since when?"
+              ],
+              [
+               0,
+               "Since Sunday night. The radiators are completely cold, and it's freezing in the bedroom."
+              ],
+              [
+               1,
+               "Have you tried turning the boiler off and on again?"
+              ],
+              [
+               0,
+               "Yes, twice. The screen shows an error code, but nothing happens."
+              ],
+              [
+               1,
+               "Okay. I'll send a repairman, but he can't come until Thursday afternoon."
+              ],
+              [
+               0,
+               "Thursday? That's three days away. Is there anyone who can come sooner? I have a small baby."
+              ],
+              [
+               1,
+               "I understand. Let me call the company and explain that it's urgent. I'll text you within the hour."
+              ],
+              [
+               0,
+               "Thank you. In the meantime, could you lend me a small electric heater?"
+              ],
+              [
+               1,
+               "I think I have one in the storage room. I'll bring it round this evening."
+              ]
+             ],
+             "id": "n53"
+            },
+            {
+             "k": "housing",
+             "t": "Why more people rent for longer",
+             "kind": "Monologue",
+             "lv": "C1",
+             "sp": [
+              {
+               "n": "Speaker",
+               "g": "F",
+               "a": "American"
+              }
+             ],
+             "lines": [
+              [
+               0,
+               "A generation ago, buying a home in your twenties was a realistic goal for many families."
+              ],
+              [
+               0,
+               "Today, that picture has changed dramatically."
+              ],
+              [
+               0,
+               "House prices have risen much faster than salaries, so saving for a deposit can take more than ten years."
+              ],
+              [
+               0,
+               "As a result, young professionals are renting for longer, often sharing flats with friends or strangers."
+              ],
+              [
+               0,
+               "Renting has its advantages. It offers flexibility, which suits people who change jobs or cities frequently, and it avoids the cost of repairs."
+              ],
+              [
+               0,
+               "However, it also brings uncertainty. Rents can increase without warning, and contracts are often short."
+              ],
+              [
+               0,
+               "Economists warn that if this trend continues, a growing number of people will reach retirement without owning any property at all."
+              ],
+              [
+               0,
+               "Some governments are responding with new rules that limit rent rises and give tenants more security."
+              ],
+              [
+               0,
+               "Whether these measures will be enough remains an open question."
+              ]
+             ],
+             "id": "n54"
+            },
+            {
+             "k": "housing",
+             "t": "A tour of my new home",
+             "kind": "Monologue",
+             "lv": "B1",
+             "sp": [
+              {
+               "n": "Speaker",
+               "g": "M",
+               "a": "British"
+              }
+             ],
+             "lines": [
+              [
+               0,
+               "Let me show you around my new home. I moved here three weeks ago."
+              ],
+              [
+               0,
+               "This is the hallway. It's narrow, but there's enough space for shoes and coats."
+              ],
+              [
+               0,
+               "On the left is the living room. I painted the walls light green because it makes the room feel calm."
+              ],
+              [
+               0,
+               "Next to it is the kitchen. It has a small table where I have breakfast every morning."
+              ],
+              [
+               0,
+               "Upstairs there are two bedrooms. One is mine, and the other is my office."
+              ],
+              [
+               0,
+               "My favourite place, though, is the little garden at the back."
+              ],
+              [
+               0,
+               "There is an old apple tree, and in summer I sit under it with a book and a cold drink."
+              ],
+              [
+               0,
+               "Of course, the house isn't perfect. The bathroom is tiny, and the neighbours' dog barks at night."
+              ],
+              [
+               0,
+               "But it's mine, and I love it."
+              ]
+             ],
+             "id": "n55"
+            },
+            {
+             "k": "shopping",
+             "t": "Returning a jacket",
+             "kind": "Dialogue",
+             "lv": "B1",
+             "sp": [
+              {
+               "n": "Customer",
+               "g": "F",
+               "a": "American"
+              },
+              {
+               "n": "Assistant",
+               "g": "M",
+               "a": "British"
+              }
+             ],
+             "lines": [
+              [
+               0,
+               "Hi. I bought this jacket last week, but it's too small. Can I exchange it?"
+              ],
+              [
+               1,
+               "Certainly. Do you have the receipt with you?"
+              ],
+              [
+               0,
+               "Yes, here it is. I also kept the tag."
+              ],
+              [
+               1,
+               "Perfect. Our policy allows exchanges within thirty days, as long as the item hasn't been worn."
+              ],
+              [
+               0,
+               "I only tried it on at home. Do you have it in a larger size?"
+              ],
+              [
+               1,
+               "Let me check. We have a medium in black, but not in the dark blue."
+              ],
+              [
+               0,
+               "Black is fine, but I'd prefer blue. Could you order it from another shop?"
+              ],
+              [
+               1,
+               "We can, and it should arrive in about four days. We'll send you a message when it's ready."
+              ],
+              [
+               0,
+               "That would be wonderful. Thank you for your help."
+              ]
+             ],
+             "id": "n56"
+            },
+            {
+             "k": "shopping",
+             "t": "Bargaining at the market",
+             "kind": "Dialogue",
+             "lv": "B1",
+             "sp": [
+              {
+               "n": "Seller",
+               "g": "M",
+               "a": "American"
+              },
+              {
+               "n": "Buyer",
+               "g": "F",
+               "a": "British"
+              }
+             ],
+             "lines": [
+              [
+               0,
+               "Good morning, madam. These scarves are handmade. Look at the beautiful colours."
+              ],
+              [
+               1,
+               "They are lovely. How much is the red one?"
+              ],
+              [
+               0,
+               "For you, forty dollars."
+              ],
+              [
+               1,
+               "Forty? That's a lot. I saw a similar one yesterday for twenty-five."
+              ],
+              [
+               0,
+               "Not the same quality, I promise. This one is pure wool."
+              ],
+              [
+               1,
+               "I'll give you thirty for it, and I'll take two if you can lower the price."
+              ],
+              [
+               0,
+               "Two scarves for sixty? Let's say fifty-five, and I'll add a small bag for free."
+              ],
+              [
+               1,
+               "Fifty, and we have a deal."
+              ],
+              [
+               0,
+               "Fifty. You drive a hard bargain, madam. Here you are."
+              ]
+             ],
+             "id": "n57"
+            },
+            {
+             "k": "shopping",
+             "t": "Online shopping habits",
+             "kind": "Monologue",
+             "lv": "B2",
+             "sp": [
+              {
+               "n": "Speaker",
+               "g": "F",
+               "a": "British"
+              }
+             ],
+             "lines": [
+              [
+               0,
+               "Online shopping has changed the way we buy almost everything."
+              ],
+              [
+               0,
+               "Ten years ago, most people visited a shop, touched the product and paid in cash."
+              ],
+              [
+               0,
+               "Now, we can compare prices in seconds, read hundreds of reviews and receive a parcel the next day."
+              ],
+              [
+               0,
+               "This convenience is powerful, but it has a hidden side."
+              ],
+              [
+               0,
+               "Because buying is so easy, many of us spend more than we planned, especially during sales and special offers."
+              ],
+              [
+               0,
+               "Experts recommend a simple rule. Wait twenty-four hours before you confirm an order."
+              ],
+              [
+               0,
+               "Often, the urge to buy disappears, and your bank account is grateful."
+              ],
+              [
+               0,
+               "It's also wise to check the return policy and to avoid websites that ask for unnecessary personal information."
+              ]
+             ],
+             "id": "n58"
+            },
+            {
+             "k": "shopping",
+             "t": "Opening a bank account",
+             "kind": "Dialogue",
+             "lv": "B2",
+             "sp": [
+              {
+               "n": "Clerk",
+               "g": "F",
+               "a": "American"
+              },
+              {
+               "n": "Client",
+               "g": "M",
+               "a": "British"
+              }
+             ],
+             "lines": [
+              [
+               0,
+               "Good afternoon. How can I help you today?"
+              ],
+              [
+               1,
+               "I'd like to open a current account, please. I've just started working in the city."
+              ],
+              [
+               0,
+               "Of course. Do you have proof of identity and a document showing your address?"
+              ],
+              [
+               1,
+               "I've brought my passport and a copy of my rental agreement."
+              ],
+              [
+               0,
+               "That's enough. Would you also like a debit card and online banking?"
+              ],
+              [
+               1,
+               "Yes, both. Are there any monthly fees?"
+              ],
+              [
+               0,
+               "The basic account is free. However, there is a small charge if you withdraw cash abroad."
+              ],
+              [
+               1,
+               "That's fine. I don't travel much. How long until the card arrives?"
+              ],
+              [
+               0,
+               "About five working days. You'll also receive a separate letter with your secret code."
+              ],
+              [
+               1,
+               "Excellent. Where do I sign?"
+              ]
+             ],
+             "id": "n59"
+            },
+            {
+             "k": "shopping",
+             "t": "Saving money every month",
+             "kind": "Monologue",
+             "lv": "C1",
+             "sp": [
+              {
+               "n": "Speaker",
+               "g": "M",
+               "a": "American"
+              }
+             ],
+             "lines": [
+              [
+               0,
+               "Most people believe that saving money requires a high income. In reality, it requires a system."
+              ],
+              [
+               0,
+               "The first step is to know exactly where your money goes. Track every expense for one month, even the small ones."
+              ],
+              [
+               0,
+               "You'll probably be surprised by how much disappears on coffee, snacks and subscriptions you never use."
+              ],
+              [
+               0,
+               "Next, decide how much you want to save, and transfer that amount to a separate account on the day you receive your salary."
+              ],
+              [
+               0,
+               "This approach, often called paying yourself first, removes the temptation to spend what is left."
+              ],
+              [
+               0,
+               "Finally, build an emergency fund that covers at least three months of basic costs."
+              ],
+              [
+               0,
+               "It won't make you rich overnight, but it will protect you from stress when something unexpected happens."
+              ]
+             ],
+             "id": "n60"
+            },
+            {
+             "k": "transport",
+             "t": "Buying a train ticket",
+             "kind": "Dialogue",
+             "lv": "A2",
+             "sp": [
+              {
+               "n": "Passenger",
+               "g": "F",
+               "a": "British"
+              },
+              {
+               "n": "Clerk",
+               "g": "M",
+               "a": "American"
+              }
+             ],
+             "lines": [
+              [
+               0,
+               "Excuse me, I need a ticket to Manchester, please."
+              ],
+              [
+               1,
+               "Single or return?"
+              ],
+              [
+               0,
+               "Return, please. I'm coming back on Sunday."
+              ],
+              [
+               1,
+               "That's forty-two pounds. Would you like to reserve a seat?"
+              ],
+              [
+               0,
+               "Yes, a window seat, if possible."
+              ],
+              [
+               1,
+               "No problem. Your train leaves at ten fifteen from platform four."
+              ],
+              [
+               0,
+               "Thank you. Is it a direct train?"
+              ],
+              [
+               1,
+               "Yes, it is. The journey takes about two hours."
+              ],
+              [
+               0,
+               "Perfect. Here's my card."
+              ]
+             ],
+             "id": "n61"
+            },
+            {
+             "k": "transport",
+             "t": "Stuck in traffic",
+             "kind": "Dialogue",
+             "lv": "B1",
+             "sp": [
+              {
+               "n": "Mark",
+               "g": "M",
+               "a": "American"
+              },
+              {
+               "n": "Anna",
+               "g": "F",
+               "a": "British"
+              }
+             ],
+             "lines": [
+              [
+               0,
+               "Anna, I'm so sorry. I'm stuck in traffic on the main road."
+              ],
+              [
+               1,
+               "Again? What happened this time?"
+              ],
+              [
+               0,
+               "There was an accident near the bridge. Nobody is moving."
+              ],
+              [
+               1,
+               "The meeting starts in twenty minutes. Will you make it?"
+              ],
+              [
+               0,
+               "I doubt it. Could you start without me and send me the notes afterwards?"
+              ],
+              [
+               1,
+               "Of course. Why don't you take the underground next time? It's much faster."
+              ],
+              [
+               0,
+               "You're right. I always think that the car is more comfortable, but it's not worth it during rush hour."
+              ],
+              [
+               1,
+               "Exactly. Drive carefully, and let me know when you arrive."
+              ]
+             ],
+             "id": "n62"
+            },
+            {
+             "k": "transport",
+             "t": "The airport check-in",
+             "kind": "Dialogue",
+             "lv": "B2",
+             "sp": [
+              {
+               "n": "Agent",
+               "g": "F",
+               "a": "American"
+              },
+              {
+               "n": "Traveller",
+               "g": "M",
+               "a": "British"
+              }
+             ],
+             "lines": [
+              [
+               0,
+               "Good evening. May I see your passport and booking reference?"
+              ],
+              [
+               1,
+               "Here you are. I'm flying to Dubai, and I have one suitcase."
+              ],
+              [
+               0,
+               "Thank you. Please put your bag on the scale. It weighs twenty-six kilos, and the limit is twenty-three."
+              ],
+              [
+               1,
+               "Oh dear. Is there any chance of an exception?"
+              ],
+              [
+               0,
+               "I'm afraid not, but you can pay an extra fee, or move a few items into your hand luggage."
+              ],
+              [
+               1,
+               "I'll move my books and my shoes. Give me a minute."
+              ],
+              [
+               0,
+               "Take your time. Meanwhile, would you prefer a window or an aisle seat?"
+              ],
+              [
+               1,
+               "An aisle seat, please. I like to stretch my legs."
+              ],
+              [
+               0,
+               "Here is your boarding pass. Boarding begins at nine, at gate fourteen."
+              ]
+             ],
+             "id": "n63"
+            },
+            {
+             "k": "transport",
+             "t": "Cycling to work",
+             "kind": "Monologue",
+             "lv": "B1",
+             "sp": [
+              {
+               "n": "Speaker",
+               "g": "F",
+               "a": "American"
+              }
+             ],
+             "lines": [
+              [
+               0,
+               "Six months ago, I stopped driving to work and started cycling instead."
+              ],
+              [
+               0,
+               "At first, it was difficult. The journey is eight kilometres, and my legs hurt every evening."
+              ],
+              [
+               0,
+               "But after a few weeks, it became easier, and now I actually enjoy it."
+              ],
+              [
+               0,
+               "I save money on petrol and parking, and I never worry about traffic."
+              ],
+              [
+               0,
+               "I also feel healthier and more awake when I arrive at the office."
+              ],
+              [
+               0,
+               "Of course, cycling isn't always pleasant. On rainy days, I get wet, and in winter it's cold and dark."
+              ],
+              [
+               0,
+               "However, a good jacket and bright lights solve most problems."
+              ],
+              [
+               0,
+               "My advice to anyone who is thinking about it is simple: try it for a month."
+              ]
+             ],
+             "id": "n64"
+            },
+            {
+             "k": "transport",
+             "t": "The future of public transport",
+             "kind": "Lecture",
+             "lv": "C1",
+             "sp": [
+              {
+               "n": "Lecturer",
+               "g": "M",
+               "a": "British"
+              }
+             ],
+             "lines": [
+              [
+               0,
+               "Cities around the world are facing the same challenge: too many cars and not enough space."
+              ],
+              [
+               0,
+               "Public transport is part of the solution, but only if it is reliable, affordable and convenient."
+              ],
+              [
+               0,
+               "In recent years, several cities have introduced fare-free buses, hoping to reduce traffic and pollution."
+              ],
+              [
+               0,
+               "The results are mixed. Ridership increases, but so do the costs for the local government."
+              ],
+              [
+               0,
+               "Other cities are investing in electric buses and in smart systems that predict passenger numbers in real time."
+              ],
+              [
+               0,
+               "These technologies allow operators to add vehicles exactly where and when they are needed."
+              ],
+              [
+               0,
+               "Ultimately, people will choose the bus or the train only if it saves them time."
+              ],
+              [
+               0,
+               "That is why planners now focus on frequency, not just on the number of routes."
+              ]
+             ],
+             "id": "n65"
+            },
+            {
+             "k": "social",
+             "t": "Inviting a friend to a party",
+             "kind": "Dialogue",
+             "lv": "A2",
+             "sp": [
+              {
+               "n": "Lily",
+               "g": "F",
+               "a": "American"
+              },
+              {
+               "n": "Ben",
+               "g": "M",
+               "a": "British"
+              }
+             ],
+             "lines": [
+              [
+               0,
+               "Hi Ben! I'm having a birthday party on Saturday. Can you come?"
+              ],
+              [
+               1,
+               "Happy early birthday! What time does it start?"
+              ],
+              [
+               0,
+               "At seven, at my house. We'll have music, food and some games."
+              ],
+              [
+               1,
+               "Sounds great. Should I bring anything?"
+              ],
+              [
+               0,
+               "Just yourself. Maybe a cake, if you like baking."
+              ],
+              [
+               1,
+               "I'll bring a chocolate one. Who else is coming?"
+              ],
+              [
+               0,
+               "Most of our class, and my cousins from London."
+              ],
+              [
+               1,
+               "Wonderful. I can't wait. See you on Saturday!"
+              ]
+             ],
+             "id": "n66"
+            },
+            {
+             "k": "social",
+             "t": "Making new friends abroad",
+             "kind": "Monologue",
+             "lv": "B2",
+             "sp": [
+              {
+               "n": "Speaker",
+               "g": "M",
+               "a": "American"
+              }
+             ],
+             "lines": [
+              [
+               0,
+               "When I moved abroad for my studies, I didn't know a single person in the city."
+              ],
+              [
+               0,
+               "The first weeks were lonely. I ate alone, studied alone and called my family every night."
+              ],
+              [
+               0,
+               "Then a classmate invited me to a language exchange evening in a small café."
+              ],
+              [
+               0,
+               "I almost said no because I felt shy, but I went, and it changed everything."
+              ],
+              [
+               0,
+               "We spoke English for half an hour and Spanish for the other half, and I met people from six different countries."
+              ],
+              [
+               0,
+               "Since then, I've learned that friendships rarely appear on their own. You have to say yes to invitations, ask questions and show real interest in other people."
+              ],
+              [
+               0,
+               "It takes courage, but the reward is worth it."
+              ]
+             ],
+             "id": "n67"
+            },
+            {
+             "k": "social",
+             "t": "Cancelling plans",
+             "kind": "Dialogue",
+             "lv": "B1",
+             "sp": [
+              {
+               "n": "Nina",
+               "g": "F",
+               "a": "British"
+              },
+              {
+               "n": "Jack",
+               "g": "M",
+               "a": "American"
+              }
+             ],
+             "lines": [
+              [
+               0,
+               "Jack, I'm really sorry, but I can't come to the cinema tonight."
+              ],
+              [
+               1,
+               "Oh, what's wrong?"
+              ],
+              [
+               0,
+               "I have a terrible headache, and I think I'm getting a cold."
+              ],
+              [
+               1,
+               "That's a pity. Don't worry about it. We can go another day."
+              ],
+              [
+               0,
+               "Are you free on Friday? The film is still on, I checked."
+              ],
+              [
+               1,
+               "Friday works for me. Shall I book the tickets?"
+              ],
+              [
+               0,
+               "Yes, please, and this time the popcorn is on me."
+              ],
+              [
+               1,
+               "Deal. Get some rest, and drink plenty of tea."
+              ]
+             ],
+             "id": "n68"
+            },
+            {
+             "k": "social",
+             "t": "Social media and real friendship",
+             "kind": "Monologue",
+             "lv": "C1",
+             "sp": [
+              {
+               "n": "Speaker",
+               "g": "F",
+               "a": "British"
+              }
+             ],
+             "lines": [
+              [
+               0,
+               "Social media promised to bring people closer together, and in many ways, it has."
+              ],
+              [
+               0,
+               "We can message a friend on the other side of the world and share photographs within seconds."
+              ],
+              [
+               0,
+               "Yet researchers have noticed a paradox. The more time people spend online, the more lonely some of them feel."
+              ],
+              [
+               0,
+               "One explanation is that online contact is often shallow. A like or a short comment takes no effort, and it rarely replaces a real conversation."
+              ],
+              [
+               0,
+               "Another is comparison. When everyone posts only their happiest moments, our own lives can seem dull."
+              ],
+              [
+               0,
+               "This doesn't mean we should delete our accounts."
+              ],
+              [
+               0,
+               "But it does suggest that we should use them as a bridge to meet in person, rather than as a substitute for doing so."
+              ]
+             ],
+             "id": "n69"
+            },
+            {
+             "k": "social",
+             "t": "A surprise reunion",
+             "kind": "Dialogue",
+             "lv": "B2",
+             "sp": [
+              {
+               "n": "Chris",
+               "g": "M",
+               "a": "American"
+              },
+              {
+               "n": "Maria",
+               "g": "F",
+               "a": "American"
+              }
+             ],
+             "lines": [
+              [
+               0,
+               "Maria? Is that really you? I haven't seen you since high school!"
+              ],
+              [
+               1,
+               "Chris! I can't believe it. What are you doing here?"
+              ],
+              [
+               0,
+               "I'm visiting my sister. She lives just around the corner. And you?"
+              ],
+              [
+               1,
+               "I work in this area now. I'm a nurse at the hospital down the road."
+              ],
+              [
+               0,
+               "A nurse! That's impressive. You always wanted to help people."
+              ],
+              [
+               1,
+               "And you wanted to be a pilot. Did you do it?"
+              ],
+              [
+               0,
+               "Not exactly. I became an air traffic controller, so I stay on the ground."
+              ],
+              [
+               1,
+               "That sounds stressful, but fascinating. We must catch up properly. Are you free for coffee tomorrow?"
+              ],
+              [
+               0,
+               "Absolutely. Let me give you my number."
+              ]
+             ],
+             "id": "n70"
+            },
+            {
+             "k": "weather",
+             "t": "Today's weather forecast",
+             "kind": "Announcement",
+             "lv": "B1",
+             "sp": [
+              {
+               "n": "Presenter",
+               "g": "F",
+               "a": "British"
+              }
+             ],
+             "lines": [
+              [
+               0,
+               "Good morning, and welcome to the weather report."
+              ],
+              [
+               0,
+               "Today will start cloudy across most of the country, with light rain in the west."
+              ],
+              [
+               0,
+               "By midday, the clouds will break up in the south, and the sun will make an appearance, with temperatures reaching eighteen degrees."
+              ],
+              [
+               0,
+               "In the north, it will stay cooler, and strong winds are expected on the coast."
+              ],
+              [
+               0,
+               "This evening, the rain will return, and it may become heavy at times."
+              ],
+              [
+               0,
+               "Tomorrow looks drier, but also colder, with frost possible in rural areas early in the morning."
+              ],
+              [
+               0,
+               "So, if you're going out, take an umbrella and a warm jacket. That's all for now."
+              ]
+             ],
+             "id": "n71"
+            },
+            {
+             "k": "weather",
+             "t": "Planning a picnic",
+             "kind": "Dialogue",
+             "lv": "A2",
+             "sp": [
+              {
+               "n": "Emma",
+               "g": "F",
+               "a": "American"
+              },
+              {
+               "n": "Paul",
+               "g": "M",
+               "a": "British"
+              }
+             ],
+             "lines": [
+              [
+               0,
+               "Paul, shall we have a picnic in the park on Sunday?"
+              ],
+              [
+               1,
+               "Good idea. What's the weather going to be like?"
+              ],
+              [
+               0,
+               "The forecast says it will be warm and sunny, about twenty-five degrees."
+              ],
+              [
+               1,
+               "Perfect. I'll make sandwiches, and you bring the fruit and the drinks."
+              ],
+              [
+               0,
+               "Okay. Shall I bring a blanket and a ball, too?"
+              ],
+              [
+               1,
+               "Yes, and don't forget sun cream. The sun is very strong at noon."
+              ],
+              [
+               0,
+               "Right. Let's meet at the main gate at one o'clock."
+              ]
+             ],
+             "id": "n72"
+            },
+            {
+             "k": "weather",
+             "t": "Surviving a heatwave",
+             "kind": "Monologue",
+             "lv": "B2",
+             "sp": [
+              {
+               "n": "Speaker",
+               "g": "M",
+               "a": "British"
+              }
+             ],
+             "lines": [
+              [
+               0,
+               "Summers are getting hotter, and heatwaves are becoming more common in many parts of the world."
+              ],
+              [
+               0,
+               "During extreme heat, the body struggles to cool itself, and this can lead to exhaustion or even heatstroke."
+              ],
+              [
+               0,
+               "So what can you do to stay safe?"
+              ],
+              [
+               0,
+               "First, drink water regularly, even if you don't feel thirsty."
+              ],
+              [
+               0,
+               "Second, avoid going out between noon and four in the afternoon, when the sun is strongest."
+              ],
+              [
+               0,
+               "Wear loose, light-coloured clothes, and keep your home cool by closing the curtains during the day."
+              ],
+              [
+               0,
+               "Finally, check on elderly neighbours and relatives, because they are the most vulnerable."
+              ],
+              [
+               0,
+               "A little care can save a life."
+              ]
+             ],
+             "id": "n73"
+            },
+            {
+             "k": "weather",
+             "t": "A snowy morning",
+             "kind": "Monologue",
+             "lv": "A2",
+             "sp": [
+              {
+               "n": "Speaker",
+               "g": "F",
+               "a": "American"
+              }
+             ],
+             "lines": [
+              [
+               0,
+               "This morning, I woke up and everything was white."
+              ],
+              [
+               0,
+               "It had snowed all night, and the street looked like a picture from a story."
+              ],
+              [
+               0,
+               "My children were very excited. They put on their boots, hats and gloves and ran outside."
+              ],
+              [
+               0,
+               "They built a big snowman with a carrot nose and an old scarf."
+              ],
+              [
+               0,
+               "Then they threw snowballs at each other and laughed for an hour."
+              ],
+              [
+               0,
+               "When they came back, their cheeks were red and their hands were cold."
+              ],
+              [
+               0,
+               "I made hot chocolate, and we sat by the window and watched the snow fall."
+              ]
+             ],
+             "id": "n74"
+            },
+            {
+             "k": "weather",
+             "t": "How climate change affects the seasons",
+             "kind": "Lecture",
+             "lv": "C1",
+             "sp": [
+              {
+               "n": "Lecturer",
+               "g": "F",
+               "a": "British"
+              }
+             ],
+             "lines": [
+              [
+               0,
+               "For centuries, the rhythm of the seasons has shaped human life. Farmers sowed in spring and harvested in autumn."
+              ],
+              [
+               0,
+               "Today, that rhythm is shifting."
+              ],
+              [
+               0,
+               "In many regions, spring now arrives two or three weeks earlier than it did fifty years ago, and winters are shorter and milder."
+              ],
+              [
+               0,
+               "This might sound pleasant, but it creates serious problems."
+              ],
+              [
+               0,
+               "Plants may flower before the insects that pollinate them have emerged, and migrating birds can arrive when there is little food."
+              ],
+              [
+               0,
+               "Meanwhile, rainfall is becoming less predictable, bringing longer droughts in some areas and sudden floods in others."
+              ],
+              [
+               0,
+               "Scientists emphasise that adapting to these changes is essential, but reducing emissions remains the only way to slow them down."
+              ]
+             ],
+             "id": "n75"
+            },
+            {
+             "k": "dining",
+             "t": "Booking a table",
+             "kind": "Dialogue",
+             "lv": "A2",
+             "sp": [
+              {
+               "n": "Host",
+               "g": "F",
+               "a": "British"
+              },
+              {
+               "n": "Guest",
+               "g": "M",
+               "a": "American"
+              }
+             ],
+             "lines": [
+              [
+               0,
+               "Good evening, Rosa's Kitchen. How can I help you?"
+              ],
+              [
+               1,
+               "Hello. I'd like to book a table for four people for Friday evening."
+              ],
+              [
+               0,
+               "What time would you like?"
+              ],
+              [
+               1,
+               "Around eight o'clock, if possible."
+              ],
+              [
+               0,
+               "We have a table at eight thirty. Is that all right?"
+              ],
+              [
+               1,
+               "Yes, that's perfect. Could we sit near the window?"
+              ],
+              [
+               0,
+               "Of course. May I have your name and phone number?"
+              ],
+              [
+               1,
+               "It's Peter Smith, and my number is zero seven seven, three four five, nine one one."
+              ],
+              [
+               0,
+               "Thank you, Mr Smith. We'll see you on Friday."
+              ]
+             ],
+             "id": "n76"
+            },
+            {
+             "k": "dining",
+             "t": "Ordering dinner",
+             "kind": "Dialogue",
+             "lv": "B1",
+             "sp": [
+              {
+               "n": "Waiter",
+               "g": "M",
+               "a": "British"
+              },
+              {
+               "n": "Customer",
+               "g": "F",
+               "a": "American"
+              }
+             ],
+             "lines": [
+              [
+               0,
+               "Are you ready to order, madam?"
+              ],
+              [
+               1,
+               "Yes. I'll start with the tomato soup, and then the grilled salmon, please."
+              ],
+              [
+               0,
+               "Certainly. Would you like vegetables or a salad with the fish?"
+              ],
+              [
+               1,
+               "A salad, please. Is the salmon fresh today?"
+              ],
+              [
+               0,
+               "Absolutely. It arrived this morning."
+              ],
+              [
+               1,
+               "Wonderful. And could I have a glass of sparkling water?"
+              ],
+              [
+               0,
+               "With ice and lemon?"
+              ],
+              [
+               1,
+               "Just lemon. Thank you."
+              ],
+              [
+               0,
+               "Excellent choice. Your soup will be here in a few minutes."
+              ]
+             ],
+             "id": "n77"
+            },
+            {
+             "k": "dining",
+             "t": "A complaint about the food",
+             "kind": "Dialogue",
+             "lv": "B2",
+             "sp": [
+              {
+               "n": "Customer",
+               "g": "M",
+               "a": "American"
+              },
+              {
+               "n": "Manager",
+               "g": "F",
+               "a": "British"
+              }
+             ],
+             "lines": [
+              [
+               0,
+               "Excuse me. I'm afraid there is a problem with my steak."
+              ],
+              [
+               1,
+               "I'm sorry to hear that. What seems to be wrong?"
+              ],
+              [
+               0,
+               "I asked for it medium, but it's completely raw in the middle."
+              ],
+              [
+               1,
+               "I apologise. Let me take it back to the kitchen right away."
+              ],
+              [
+               0,
+               "Thank you. I've also been waiting for forty minutes, which is quite long."
+              ],
+              [
+               1,
+               "You're right, and I'm very sorry. We're short of staff tonight."
+              ],
+              [
+               0,
+               "I understand, but it's not the first time this has happened."
+              ],
+              [
+               1,
+               "Please allow me to offer you a free dessert and a drink, and I'll make sure your new steak comes out in ten minutes."
+              ],
+              [
+               0,
+               "That's very kind. I appreciate it."
+              ]
+             ],
+             "id": "n78"
+            },
+            {
+             "k": "dining",
+             "t": "My favourite café",
+             "kind": "Monologue",
+             "lv": "B1",
+             "sp": [
+              {
+               "n": "Speaker",
+               "g": "F",
+               "a": "British"
+              }
+             ],
+             "lines": [
+              [
+               0,
+               "There's a small café near my university that I visit almost every day."
+              ],
+              [
+               0,
+               "It isn't fashionable or expensive. The chairs don't match, and the walls are covered with old posters."
+              ],
+              [
+               0,
+               "But the coffee is excellent, and the owner, a friendly man called Leo, remembers everyone's name."
+              ],
+              [
+               0,
+               "I usually order a cappuccino and a slice of apple cake."
+              ],
+              [
+               0,
+               "In the morning, I go there to study, because it's quiet and the Wi-Fi is fast."
+              ],
+              [
+               0,
+               "In the afternoon, it fills with students, and the atmosphere becomes lively."
+              ],
+              [
+               0,
+               "For me, it's much more than a place to drink coffee. It's a second home."
+              ]
+             ],
+             "id": "n79"
+            },
+            {
+             "k": "dining",
+             "t": "Eating out around the world",
+             "kind": "Lecture",
+             "lv": "C1",
+             "sp": [
+              {
+               "n": "Lecturer",
+               "g": "M",
+               "a": "American"
+              }
+             ],
+             "lines": [
+              [
+               0,
+               "Dining customs differ enormously from one culture to another, and they can cause misunderstandings."
+              ],
+              [
+               0,
+               "In Japan, for example, it's polite to slurp noodles, because it shows that you enjoy the meal."
+              ],
+              [
+               0,
+               "In many Middle Eastern countries, leaving a little food on your plate signals that your host has been generous."
+              ],
+              [
+               0,
+               "In France, a meal is a long social event, and rushing it would be considered rude."
+              ],
+              [
+               0,
+               "Tipping is another area of confusion. In the United States, a tip of around twenty per cent is expected, while in Japan it can even offend the staff."
+              ],
+              [
+               0,
+               "The best advice for travellers is to observe what local people do and to ask politely when you're unsure."
+              ],
+              [
+               0,
+               "Curiosity and respect will open more doors than any phrase book."
+              ]
+             ],
+             "id": "n80"
+            },
+            {
+             "k": "medical",
+             "t": "Making a doctor appointment",
+             "kind": "Dialogue",
+             "lv": "A2",
+             "sp": [
+              {
+               "n": "Receptionist",
+               "g": "F",
+               "a": "British"
+              },
+              {
+               "n": "Patient",
+               "g": "M",
+               "a": "American"
+              }
+             ],
+             "lines": [
+              [
+               0,
+               "Good morning, Greenfield Medical Centre. How can I help you?"
+              ],
+              [
+               1,
+               "Hello. I'd like to see a doctor, please. I have a bad cough."
+              ],
+              [
+               0,
+               "How long have you had it?"
+              ],
+              [
+               1,
+               "About a week. It's getting worse at night."
+              ],
+              [
+               0,
+               "We have a free appointment tomorrow at half past nine. Is that suitable?"
+              ],
+              [
+               1,
+               "Yes, that's fine. Do I need to bring anything?"
+              ],
+              [
+               0,
+               "Just your insurance card and a list of any medicines you take."
+              ],
+              [
+               1,
+               "Thank you very much."
+              ]
+             ],
+             "id": "n81"
+            },
+            {
+             "k": "medical",
+             "t": "At the pharmacy",
+             "kind": "Dialogue",
+             "lv": "B1",
+             "sp": [
+              {
+               "n": "Pharmacist",
+               "g": "F",
+               "a": "American"
+              },
+              {
+               "n": "Customer",
+               "g": "M",
+               "a": "British"
+              }
+             ],
+             "lines": [
+              [
+               0,
+               "Hello. What can I get for you?"
+              ],
+              [
+               1,
+               "I have a sore throat and a runny nose. Could you recommend something?"
+              ],
+              [
+               0,
+               "Do you have a fever?"
+              ],
+              [
+               1,
+               "No, I don't think so. I just feel tired."
+              ],
+              [
+               0,
+               "Then I'd suggest these throat tablets and a nasal spray. Take one tablet every four hours."
+              ],
+              [
+               1,
+               "Are there any side effects?"
+              ],
+              [
+               0,
+               "They may make you a little sleepy, so don't drive after taking them."
+              ],
+              [
+               1,
+               "Understood. And if I don't feel better?"
+              ],
+              [
+               0,
+               "If it lasts more than five days, you should see your doctor."
+              ]
+             ],
+             "id": "n82"
+            },
+            {
+             "k": "medical",
+             "t": "Describing symptoms to a doctor",
+             "kind": "Dialogue",
+             "lv": "B2",
+             "sp": [
+              {
+               "n": "Doctor",
+               "g": "F",
+               "a": "British"
+              },
+              {
+               "n": "Patient",
+               "g": "M",
+               "a": "American"
+              }
+             ],
+             "lines": [
+              [
+               0,
+               "Please sit down. What seems to be the problem?"
+              ],
+              [
+               1,
+               "For the past few days, I've had a sharp pain in my lower back, especially when I stand up."
+              ],
+              [
+               0,
+               "Did anything happen before it started? Did you lift something heavy or have an accident?"
+              ],
+              [
+               1,
+               "I helped a friend move furniture last weekend. I suppose that could be the reason."
+              ],
+              [
+               0,
+               "Let me examine you. Does it hurt when I press here?"
+              ],
+              [
+               1,
+               "Yes, that's the spot."
+              ],
+              [
+               0,
+               "It looks like a strained muscle. I'll prescribe a mild painkiller and some gentle exercises."
+              ],
+              [
+               1,
+               "Should I stay in bed?"
+              ],
+              [
+               0,
+               "No, quite the opposite. Light movement helps recovery. Come back in two weeks if it hasn't improved."
+              ]
+             ],
+             "id": "n83"
+            },
+            {
+             "k": "medical",
+             "t": "Why sleep matters",
+             "kind": "Lecture",
+             "lv": "C1",
+             "sp": [
+              {
+               "n": "Lecturer",
+               "g": "F",
+               "a": "American"
+              }
+             ],
+             "lines": [
+              [
+               0,
+               "Sleep is not a luxury. It is a biological necessity, as important as food and water."
+              ],
+              [
+               0,
+               "During the night, the brain sorts the information we have gathered during the day and stores the important parts as memories."
+              ],
+              [
+               0,
+               "At the same time, the body repairs tissues and strengthens the immune system."
+              ],
+              [
+               0,
+               "People who regularly sleep fewer than six hours are more likely to develop heart disease, diabetes and depression."
+              ],
+              [
+               0,
+               "Despite this, many adults sacrifice sleep for work or entertainment."
+              ],
+              [
+               0,
+               "Experts advise going to bed at the same time every night, keeping the bedroom dark and cool, and avoiding screens for an hour before sleep."
+              ],
+              [
+               0,
+               "These small habits can improve your health more than any expensive supplement."
+              ]
+             ],
+             "id": "n84"
+            },
+            {
+             "k": "medical",
+             "t": "Staying healthy in winter",
+             "kind": "Monologue",
+             "lv": "B1",
+             "sp": [
+              {
+               "n": "Speaker",
+               "g": "M",
+               "a": "British"
+              }
+             ],
+             "lines": [
+              [
+               0,
+               "Every winter, millions of people catch colds and the flu."
+              ],
+              [
+               0,
+               "Fortunately, there are simple ways to reduce your risk."
+              ],
+              [
+               0,
+               "First, wash your hands often, especially before eating and after travelling on public transport."
+              ],
+              [
+               0,
+               "Second, eat fresh fruit and vegetables, which give your body the vitamins it needs."
+              ],
+              [
+               0,
+               "Third, try to go outside every day. Even a short walk in daylight lifts your mood."
+              ],
+              [
+               0,
+               "If you do get ill, stay at home, drink plenty of warm liquids and rest."
+              ],
+              [
+               0,
+               "Going to work with a fever only makes you feel worse, and it spreads the illness to others."
+              ]
+             ],
+             "id": "n85"
+            },
+            {
+             "k": "media",
+             "t": "The evening news headlines",
+             "kind": "Announcement",
+             "lv": "B2",
+             "sp": [
+              {
+               "n": "Newsreader",
+               "g": "F",
+               "a": "British"
+              }
+             ],
+             "lines": [
+              [
+               0,
+               "Good evening. These are the main stories tonight."
+              ],
+              [
+               0,
+               "The government has announced a new plan to build fifty thousand affordable homes over the next five years."
+              ],
+              [
+               0,
+               "Train services across the north have been delayed after heavy snow blocked several lines."
+              ],
+              [
+               0,
+               "Scientists say they have found a promising new treatment for a common type of heart disease."
+              ],
+              [
+               0,
+               "In sport, the national team won three goals to one in last night's qualifying match, and fans celebrated in the streets."
+              ],
+              [
+               0,
+               "And finally, a seven-year-old girl has raised thousands of pounds for her local hospital by selling homemade bracelets."
+              ],
+              [
+               0,
+               "More on these stories after the break."
+              ]
+             ],
+             "id": "n86"
+            },
+            {
+             "k": "media",
+             "t": "Do you trust the news?",
+             "kind": "Dialogue",
+             "lv": "B2",
+             "sp": [
+              {
+               "n": "Alex",
+               "g": "M",
+               "a": "American"
+              },
+              {
+               "n": "Fiona",
+               "g": "F",
+               "a": "British"
+              }
+             ],
+             "lines": [
+              [
+               0,
+               "Fiona, did you see that story about the new tax? Everyone is sharing it online."
+              ],
+              [
+               1,
+               "I did, but I'm not sure it's true. Where did it come from?"
+              ],
+              [
+               0,
+               "Some website I'd never heard of. But the headline was shocking."
+              ],
+              [
+               1,
+               "That's exactly why you should be careful. Shocking headlines spread faster than facts."
+              ],
+              [
+               0,
+               "So how do you check if a story is reliable?"
+              ],
+              [
+               1,
+               "I look for the same news on two or three trusted sources. If only one site reports it, I'm suspicious."
+              ],
+              [
+               0,
+               "Good point. I suppose I should read the whole article, too, instead of just the title."
+              ],
+              [
+               1,
+               "Exactly. And check the date. Old stories are often shared as if they were new."
+              ]
+             ],
+             "id": "n87"
+            },
+            {
+             "k": "media",
+             "t": "The decline of printed newspapers",
+             "kind": "Lecture",
+             "lv": "C1",
+             "sp": [
+              {
+               "n": "Lecturer",
+               "g": "M",
+               "a": "British"
+              }
+             ],
+             "lines": [
+              [
+               0,
+               "In the early two thousands, newspapers were still the main source of daily information for millions of people."
+              ],
+              [
+               0,
+               "Since then, their circulation has fallen sharply, as readers moved to websites, social networks and mobile applications."
+              ],
+              [
+               0,
+               "This shift hurt the business model. Advertisers followed the audience online, and newspapers lost their main source of income."
+              ],
+              [
+               0,
+               "Many local papers closed, which has created so-called news deserts, where nobody reports on the town council or the local school."
+              ],
+              [
+               0,
+               "Some publishers have survived by charging for digital subscriptions and offering exclusive investigations."
+              ],
+              [
+               0,
+               "The question for democracy is whether high-quality journalism can remain financially viable in a world of free, instant and often unreliable content."
+              ]
+             ],
+             "id": "n88"
+            },
+            {
+             "k": "media",
+             "t": "My favourite podcast",
+             "kind": "Monologue",
+             "lv": "B1",
+             "sp": [
+              {
+               "n": "Speaker",
+               "g": "F",
+               "a": "American"
+              }
+             ],
+             "lines": [
+              [
+               0,
+               "I don't watch much television these days. Instead, I listen to podcasts."
+              ],
+              [
+               0,
+               "My favourite one is about history, and every episode tells the story of a different event."
+              ],
+              [
+               0,
+               "The host has a warm voice, and he explains complicated things in simple words."
+              ],
+              [
+               0,
+               "I listen to it while I cook, while I walk to work and sometimes before I fall asleep."
+              ],
+              [
+               0,
+               "The best thing about podcasts is that you can learn something new while doing something else."
+              ],
+              [
+               0,
+               "Last week, I discovered how ancient sailors found their way across the ocean without maps, and I couldn't stop talking about it at dinner."
+              ]
+             ],
+             "id": "n89"
+            },
+            {
+             "k": "media",
+             "t": "Interview with a radio presenter",
+             "kind": "Dialogue",
+             "lv": "B2",
+             "sp": [
+              {
+               "n": "Interviewer",
+               "g": "F",
+               "a": "American"
+              },
+              {
+               "n": "Presenter",
+               "g": "M",
+               "a": "British"
+              }
+             ],
+             "lines": [
+              [
+               0,
+               "Welcome to the programme. You've been presenting the morning show for ten years. What do you enjoy most?"
+              ],
+              [
+               1,
+               "Honestly, the contact with listeners. People call in with stories, jokes and problems, and every day is different."
+              ],
+              [
+               0,
+               "It must be difficult to wake up so early."
+              ],
+              [
+               1,
+               "It is. My alarm rings at three thirty, and I'm in the studio by five."
+              ],
+              [
+               0,
+               "Do you ever make mistakes on air?"
+              ],
+              [
+               1,
+               "All the time. Once, I read the weather report for the wrong city, and nobody noticed for ten minutes."
+              ],
+              [
+               0,
+               "What advice would you give to someone who wants to work in radio?"
+              ],
+              [
+               1,
+               "Start small. Record yourself, listen carefully, and don't be afraid to sound like a human being."
+              ]
+             ],
+             "id": "n90"
+            },
+            {
+             "k": "history",
+             "t": "A visit to a castle",
+             "kind": "Monologue",
+             "lv": "B1",
+             "sp": [
+              {
+               "n": "Guide",
+               "g": "M",
+               "a": "British"
+              }
+             ],
+             "lines": [
+              [
+               0,
+               "Welcome to Harlow Castle. It was built almost nine hundred years ago to protect the town from invaders."
+              ],
+              [
+               0,
+               "As you can see, the walls are very thick, and the windows are small. This made the castle difficult to attack."
+              ],
+              [
+               0,
+               "In the great hall, the lord of the castle held feasts for his guests and his soldiers."
+              ],
+              [
+               0,
+               "Down below are the dungeons, where prisoners were kept in cold, dark rooms."
+              ],
+              [
+               0,
+               "During the sixteenth century, the castle was damaged in a war, and it remained a ruin for two hundred years."
+              ],
+              [
+               0,
+               "Today, it is one of the most popular places to visit in the region."
+              ],
+              [
+               0,
+               "Please stay with the group, and don't climb on the old walls."
+              ]
+             ],
+             "id": "n91"
+            },
+            {
+             "k": "history",
+             "t": "The Silk Road",
+             "kind": "Lecture",
+             "lv": "C1",
+             "sp": [
+              {
+               "n": "Lecturer",
+               "g": "F",
+               "a": "American"
+              }
+             ],
+             "lines": [
+              [
+               0,
+               "The Silk Road was not a single road but a network of trade routes that connected China with the Mediterranean for more than a thousand years."
+              ],
+              [
+               0,
+               "Merchants carried silk, spices, paper and precious stones across deserts and mountains, often passing goods from one trader to the next."
+              ],
+              [
+               0,
+               "However, the Silk Road exchanged more than goods. Ideas, religions, technologies and, unfortunately, diseases travelled along it, too."
+              ],
+              [
+               0,
+               "Cities such as Samarkand and Bukhara grew rich as meeting points, and they became centres of science, poetry and architecture."
+              ],
+              [
+               0,
+               "The routes declined when sea transport became cheaper and safer."
+              ],
+              [
+               0,
+               "Nevertheless, the legacy of the Silk Road is still visible today in the food, languages and traditions of the many peoples who lived along it."
+              ]
+             ],
+             "id": "n92"
+            },
+            {
+             "k": "history",
+             "t": "Visiting a museum",
+             "kind": "Dialogue",
+             "lv": "A2",
+             "sp": [
+              {
+               "n": "Visitor",
+               "g": "F",
+               "a": "British"
+              },
+              {
+               "n": "Staff",
+               "g": "M",
+               "a": "American"
+              }
+             ],
+             "lines": [
+              [
+               0,
+               "Excuse me, how much is a ticket to the museum?"
+              ],
+              [
+               1,
+               "Adults pay ten dollars, and students pay five. Do you have a student card?"
+              ],
+              [
+               0,
+               "Yes, here it is. Are there any guided tours?"
+              ],
+              [
+               1,
+               "Yes, there's one at eleven and another at two. Each tour lasts about an hour."
+              ],
+              [
+               0,
+               "Can I take photographs inside?"
+              ],
+              [
+               1,
+               "You can in most rooms, but please don't use the flash."
+              ],
+              [
+               0,
+               "Where is the exhibition about ancient Egypt?"
+              ],
+              [
+               1,
+               "On the second floor, at the end of the corridor. You can take the lift on your right."
+              ]
+             ],
+             "id": "n93"
+            },
+            {
+             "k": "history",
+             "t": "The history of the Olympic Games",
+             "kind": "Lecture",
+             "lv": "B2",
+             "sp": [
+              {
+               "n": "Lecturer",
+               "g": "M",
+               "a": "British"
+              }
+             ],
+             "lines": [
+              [
+               0,
+               "The first Olympic Games took place in ancient Greece, in the year seven hundred and seventy-six before Christ."
+              ],
+              [
+               0,
+               "At that time, there was only one event, a short running race, and only men were allowed to take part."
+              ],
+              [
+               0,
+               "Over the following centuries, the programme grew to include wrestling, chariot races and the pentathlon."
+              ],
+              [
+               0,
+               "The ancient Games ended in the fourth century, but the idea was revived in eighteen ninety-six, when the first modern Olympics were held in Athens."
+              ],
+              [
+               0,
+               "Since then, the Games have become a global event with thousands of athletes from more than two hundred countries."
+              ],
+              [
+               0,
+               "They have also reflected the politics of their time, with boycotts, protests and moments of remarkable unity."
+              ]
+             ],
+             "id": "n94"
+            },
+            {
+             "k": "history",
+             "t": "A day in an old town",
+             "kind": "Monologue",
+             "lv": "B2",
+             "sp": [
+              {
+               "n": "Speaker",
+               "g": "F",
+               "a": "British"
+              }
+             ],
+             "lines": [
+              [
+               0,
+               "Last summer, I spent a day exploring the old town of a city that is more than two thousand years old."
+              ],
+              [
+               0,
+               "The streets were narrow and paved with stones that had been worn smooth by centuries of footsteps."
+              ],
+              [
+               0,
+               "Around every corner, there was something fascinating: a medieval gate, a tiny chapel, a market selling handmade pottery."
+              ],
+              [
+               0,
+               "I climbed a bell tower and looked down at a sea of red roofs."
+              ],
+              [
+               0,
+               "In the afternoon, a local historian told me stories about the people who had lived there, including a famous poet and a rebellious queen."
+              ],
+              [
+               0,
+               "What struck me most was how the past and the present live side by side. Children played football in front of a fortress, and nobody seemed to find it strange."
+              ]
+             ],
+             "id": "n95"
+            },
+            {
+             "k": "animals",
+             "t": "Adopting a puppy",
+             "kind": "Dialogue",
+             "lv": "A2",
+             "sp": [
+              {
+               "n": "Staff",
+               "g": "F",
+               "a": "American"
+              },
+              {
+               "n": "Visitor",
+               "g": "M",
+               "a": "British"
+              }
+             ],
+             "lines": [
+              [
+               0,
+               "Welcome to the animal shelter. Are you looking for a dog?"
+              ],
+              [
+               1,
+               "Yes. I'd like to adopt a small puppy for my children."
+              ],
+              [
+               0,
+               "We have a three-month-old called Biscuit. He's playful and very friendly."
+              ],
+              [
+               1,
+               "Is he healthy?"
+              ],
+              [
+               0,
+               "Yes, he has had all his injections. He just needs a loving home."
+              ],
+              [
+               1,
+               "Can we meet him today?"
+              ],
+              [
+               0,
+               "Of course. Please follow me. And I suggest you bring the whole family next time."
+              ]
+             ],
+             "id": "n96"
+            },
+            {
+             "k": "animals",
+             "t": "Taking care of a cat",
+             "kind": "Monologue",
+             "lv": "B1",
+             "sp": [
+              {
+               "n": "Speaker",
+               "g": "F",
+               "a": "British"
+              }
+             ],
+             "lines": [
+              [
+               0,
+               "Cats have a reputation for being independent, but they still need a lot of care."
+              ],
+              [
+               0,
+               "First, they need good food, fresh water and a clean place to sleep."
+              ],
+              [
+               0,
+               "Second, they need regular visits to the vet for check-ups and vaccinations."
+              ],
+              [
+               0,
+               "Third, they need attention and play. A bored cat can become unhappy or destructive."
+              ],
+              [
+               0,
+               "My cat, Mimi, loves chasing a small ball of paper, and she sits on my lap every evening."
+              ],
+              [
+               0,
+               "She sometimes wakes me up at five in the morning, but I forgive her, because she makes my home feel warm."
+              ]
+             ],
+             "id": "n97"
+            },
+            {
+             "k": "animals",
+             "t": "Endangered species",
+             "kind": "Lecture",
+             "lv": "C1",
+             "sp": [
+              {
+               "n": "Lecturer",
+               "g": "M",
+               "a": "American"
+              }
+             ],
+             "lines": [
+              [
+               0,
+               "At present, more than forty thousand species of plants and animals are threatened with extinction."
+              ],
+              [
+               0,
+               "The main causes are habitat loss, hunting, pollution and climate change."
+              ],
+              [
+               0,
+               "When a forest is cut down, the animals that depend on it lose their food and shelter, and their numbers can fall quickly."
+              ],
+              [
+               0,
+               "Conservation programmes have achieved some successes. The giant panda, for example, is no longer classified as endangered, thanks to protected reserves and breeding programmes."
+              ],
+              [
+               0,
+               "Still, saving a species is expensive and slow, and prevention is far better than rescue."
+              ],
+              [
+               0,
+               "Every one of us can help by choosing sustainable products and by supporting organisations that protect wild places."
+              ]
+             ],
+             "id": "n98"
+            },
+            {
+             "k": "animals",
+             "t": "A day at the zoo",
+             "kind": "Dialogue",
+             "lv": "B1",
+             "sp": [
+              {
+               "n": "Kate",
+               "g": "F",
+               "a": "British"
+              },
+              {
+               "n": "Dad",
+               "g": "M",
+               "a": "American"
+              }
+             ],
+             "lines": [
+              [
+               0,
+               "Dad, can we see the elephants first?"
+              ],
+              [
+               1,
+               "Of course, Kate. Look, there's a map. The elephants are near the entrance."
+              ],
+              [
+               0,
+               "They're enormous! How much do they eat every day?"
+              ],
+              [
+               1,
+               "About a hundred and fifty kilos of grass, fruit and leaves."
+              ],
+              [
+               0,
+               "Wow. And what about the penguins? Can we feed them?"
+              ],
+              [
+               1,
+               "No, but we can watch the feeding show at two o'clock."
+              ],
+              [
+               0,
+               "Then let's go to the monkeys now, and we'll come back for the penguins."
+              ],
+              [
+               1,
+               "Good plan. And please hold my hand in the crowd."
+              ]
+             ],
+             "id": "n99"
+            },
+            {
+             "k": "animals",
+             "t": "Animals and their senses",
+             "kind": "Lecture",
+             "lv": "B2",
+             "sp": [
+              {
+               "n": "Lecturer",
+               "g": "F",
+               "a": "British"
+              }
+             ],
+             "lines": [
+              [
+               0,
+               "Humans rely mostly on sight, but many animals experience the world in ways that we can hardly imagine."
+              ],
+              [
+               0,
+               "Dogs have around three hundred million smell receptors, compared with about six million in a person."
+              ],
+              [
+               0,
+               "Bats use sound to navigate in complete darkness. They send out high-pitched calls and listen to the echoes."
+              ],
+              [
+               0,
+               "Some birds, such as pigeons, can detect the Earth's magnetic field, which helps them to find their way home."
+              ],
+              [
+               0,
+               "Bees can see ultraviolet light, so flowers look completely different to them."
+              ],
+              [
+               0,
+               "Studying these senses is not only fascinating. It also inspires engineers who design new sensors and robots."
+              ]
+             ],
+             "id": "n100"
+            }
+           ]
+          }
+          JSON
+          cat > gen_notes2.py <<'PY'
+          import asyncio, json, os, re, subprocess, sys, shutil
+          import edge_tts
+
+          SRC = json.load(open('notes2_src.json', encoding='utf-8'))
+          OUT = 'LunaRise_notes_audio'
+          TMP = 'notes2_tmp'
+          os.makedirs(OUT, exist_ok=True); os.makedirs(TMP, exist_ok=True)
+          VOICES = {
+              ('American', 'F'): ['en-US-AriaNeural', 'en-US-JennyNeural'],
+              ('American', 'M'): ['en-US-GuyNeural', 'en-US-ChristopherNeural'],
+              ('British', 'F'): ['en-GB-SoniaNeural', 'en-GB-LibbyNeural'],
+              ('British', 'M'): ['en-GB-RyanNeural', 'en-GB-ThomasNeural'],
+          }
+          WORD = re.compile(r"[A-Za-zÀ-ÿ0-9]+(?:['’][A-Za-zÀ-ÿ]+)*")
+
+          def run(cmd):
+              return subprocess.run(cmd, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+
+          def dur_of(path):
+              r = run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'default=nw=1:nk=1', path])
+              return float(r.stdout.decode().strip())
+
+          async def tts(text, voice, path):
+              last = None
+              for attempt in range(5):
+                  try:
+                      try:
+                          c = edge_tts.Communicate(text, voice, rate='-4%', boundary='WordBoundary')
+                      except TypeError:
+                          c = edge_tts.Communicate(text, voice, rate='-4%')
+                      words = []
+                      with open(path, 'wb') as f:
+                          async for ch in c.stream():
+                              if ch['type'] == 'audio':
+                                  f.write(ch['data'])
+                              elif ch['type'] == 'WordBoundary':
+                                  words.append((ch['offset'] / 1e7, (ch['offset'] + ch['duration']) / 1e7, ch['text']))
+                      if os.path.getsize(path) > 1500:
+                          return words
+                  except Exception as e:
+                      last = e
+                      print('  retry', attempt + 1, repr(e)[:120], flush=True)
+                  await asyncio.sleep(3 * (attempt + 1))
+              raise RuntimeError('speech failed: %r' % (last,))
+
+          def align(sentence, bounds, dur):
+              ws = WORD.findall(sentence); toks = []
+              for a, b, t in bounds:
+                  k = WORD.findall(t)
+                  for j, w in enumerate(k):
+                      toks.append((a + (b - a) * j / len(k), a + (b - a) * (j + 1) / len(k)))
+              if len(toks) != len(ws):
+                  total = sum(len(w) for w in ws) or 1; t = 0.0; toks = []; span = max(0.3, dur - 0.15)
+                  for w in ws:
+                      l = span * len(w) / total; toks.append((t, t + l)); t += l
+              return toks
+
+          def sentences(line):
+              out = re.split(r'(?<=[.!?])\s+(?=[A-Z"\'])', line.strip())
+              return [s for s in out if s.strip()]
+
+          def silence(sec, name):
+              p = os.path.join(TMP, name)
+              if not os.path.exists(p):
+                  run(['ffmpeg', '-y', '-f', 'lavfi', '-i', 'anullsrc=r=24000:cl=mono', '-t', str(sec), p])
+              return p
+
+          async def make(it):
+              voices = {}; used = {}
+              for i, s in enumerate(it['sp']):
+                  key = (s['a'], s['g']); n = used.get(key, 0); used[key] = n + 1
+                  voices[i] = VOICES[key][n % len(VOICES[key])]
+              parts = []; seg = []; t = 0.0
+              parts.append(silence(0.25, 'sil025.wav')); t += 0.25
+              for turn, (spk, line) in enumerate(it['lines']):
+                  for si, sen in enumerate(sentences(line)):
+                      mp3 = os.path.join(TMP, '%s_%d_%d.mp3' % (it['id'], turn, si)); wav = mp3[:-4] + '.wav'
+                      bounds = await tts(sen, voices[spk], mp3)
+                      run(['ffmpeg', '-y', '-i', mp3, '-ar', '24000', '-ac', '1', wav])
+                      d = dur_of(wav)
+                      toks = align(sen, bounds, d)
+                      cs = []
+                      for a, b in toks:
+                          cs.append(int(round((t + a) * 100))); cs.append(int(round((t + max(b, a + 0.05)) * 100)))
+                      seg.append([spk, round(t, 2), round(t + d, 2), sen, cs, turn])
+                      parts.append(wav); t += d
+                      gap = 0.3 if si + 1 < len(sentences(line)) else 0.7
+                      parts.append(silence(gap, 'sil%d.wav' % int(gap * 100))); t += gap
+              lst = os.path.join(TMP, it['id'] + '.txt')
+              with open(lst, 'w') as f:
+                  for p in parts:
+                      f.write("file '%s'\n" % os.path.abspath(p))
+              mp3out = os.path.join(OUT, 'nt%s.mp3' % it['id'][1:])
+              run(['ffmpeg', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-c:a', 'libmp3lame', '-b:a', '64k', '-ar', '24000', '-ac', '1', mp3out])
+              total = dur_of(mp3out)
+              wc = sum(len(WORD.findall(s[3])) for s in seg)
+              return {'id': it['id'], 'k': it['k'], 't': it['t'], 'kind': it['kind'], 'lv': it['lv'], 'd': round(total, 1), 'img': 0, 'wc': wc, 'sp': it['sp'], 'seg': seg}
+
+          async def main():
+              done = []; failed = []
+              for it in SRC['items']:
+                  try:
+                      r = await make(it); done.append(r); print('ok', it['id'], it['t'], r['d'], 's', flush=True)
+                  except Exception as e:
+                      failed.append(it['id']); print('FAILED', it['id'], e, flush=True)
+              if not done:
+                  sys.exit('no recording could be made')
+              ks = set(i['k'] for i in done)
+              json.dump({'topics': [t for t in SRC['topics'] if t['k'] in ks], 'items': done}, open('notes2.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+              print('made', len(done), 'failed', failed)
+              shutil.rmtree(TMP, ignore_errors=True)
+
+          asyncio.run(main())
+          PY
+          python3 gen_notes2.py
+          rm -f notes2_src.json gen_notes2.py
+      - name: Save everything in the site
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A LunaRise_notes_audio notes2.json
+          git commit -m "Add 50 new note-taking recordings" || true
+          git pull --rebase || true
+          git push
