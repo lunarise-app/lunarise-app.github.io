@@ -60591,6 +60591,7 @@ function mount(){
  var v=D.getElementById('view-certificates'),r=D.getElementById('cert-root');if(!v||!r)return false;
  if(!D.getElementById('lr-prog')){var h=D.createElement('section');h.id='lr-prog';h.setAttribute('aria-label','Your IELTS progress');v.insertBefore(h,r)}
  bind();return true}
+function vis(){try{var p=D.getElementById('lr-prog');if(p)p.style.display=(typeof cert!=='undefined'&&cert&&cert.exam)?'none':''}catch(e){}}
 var pt=0;function soon(){clearTimeout(pt);pt=setTimeout(function(){var v=D.getElementById('view-certificates');if(v&&!v.classList.contains('hidden')){mount();paint()}},120)}
 function chips(){
  try{var t=D.getElementById('hb-target');if(!t)return;var tg=target();
@@ -60602,7 +60603,7 @@ function chips(){
   try{var pb=D.querySelector('#hb-quick [data-v=plan] small');if(pb){var pd=LAB.pathDay(),n=LAB.err.active().length;pb.textContent=(pd?'Day '+pd.day+' of 90':'Your 90-day path')+(n?' · '+n+' to fix':'')}}catch(e){}
   if(g.days!=null&&g.days>=0){d.style.display='';d.textContent='⏳ '+g.days+(g.days===1?' day':' days')+' to exam'}else d.style.display='none'}catch(e){}}
 window.LREST={get:get,week:week,paint:paint};
-['navigateTo','renderHub','pfSave'].forEach(function(n){var o=window[n];if(typeof o!=='function'||o.__est)return;var w=function(){var r=o.apply(this,arguments);try{if(n==='navigateTo'&&arguments[0]==='certificates'){mount();paint();setTimeout(soon,400)}else if(n==='renderHub')chips();else soon()}catch(e){}return r};w.__est=1;window[n]=w});
+['navigateTo','renderHub','pfSave','renderCert'].forEach(function(n){var o=window[n];if(typeof o!=='function'||o.__est)return;var w=function(){var r=o.apply(this,arguments);try{if(n==='renderCert'){vis();return r}if(n==='navigateTo'&&arguments[0]==='certificates'){mount();paint();setTimeout(soon,400)}else if(n==='renderHub')chips();else soon();vis()}catch(e){}return r};w.__est=1;window[n]=w});
 (function w(){var v=D.getElementById('view-certificates');if(!v){setTimeout(w,300);return}new MutationObserver(soon).observe(v,{attributes:true,attributeFilter:['class']});mount()})();
 setTimeout(function(){chips()},1500);
 })();
