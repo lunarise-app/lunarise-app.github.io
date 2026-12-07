@@ -11372,6 +11372,26 @@ svg.a4-sp{width:100%;height:34px}
 .a4-hr-e{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--tx)}.a4-hr-e i{flex:none;width:8px;height:8px;margin-top:6px;border-radius:50%;background:var(--c5)}.a4-hr-e.k-join i{background:var(--good)}.a4-hr-e.k-pro i{background:var(--warn)}.a4-hr-e.k-new i{background:var(--c1)}
 .a4-hr-e small{display:block;color:var(--mu2);font-size:12px;margin-top:1px}
 @media (max-width:720px){.a4-hr-h{grid-template-columns:1fr;gap:6px}.a4-hr-x{justify-self:start}}
+#adm4 .a5-hero{display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-content:space-between;padding:24px 26px;margin-bottom:16px;border-radius:22px;background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--c1) 34%,transparent),transparent 60%),radial-gradient(90% 120% at 100% 100%,color-mix(in srgb,var(--c2) 26%,transparent),transparent 60%),var(--pn);border:1px solid var(--ln2);box-shadow:var(--sh)}
+#adm4 .a5-hero small{display:block;color:var(--mu);font-weight:600;font-size:12.5px}
+#adm4 .a5-hero>div>b{display:block;font-size:clamp(40px,7vw,64px);line-height:1.05;font-weight:800;letter-spacing:-.03em;margin:4px 0}
+#adm4 .a5-hero>div>span{color:var(--mu);font-size:13px}
+#adm4 .a5-hs{display:flex;gap:10px;flex-wrap:wrap}
+#adm4 .a5-hs div{min-width:104px;padding:12px 16px;border-radius:15px;background:color-mix(in srgb,var(--pn) 70%,transparent);border:1px solid var(--ln);text-align:center}
+#adm4 .a5-hs b{display:block;font-size:22px;font-weight:800}
+#adm4 .a5-hs span{font-size:11.5px;color:var(--mu)}
+#adm4 .a5-in p{margin:0 0 8px;padding:10px 12px;border-radius:12px;background:var(--pn2);font-size:13px;color:var(--mu);line-height:1.45}
+#adm4 .a5-in p b{color:var(--tx)}
+#adm4 .a5-in.wide{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+#adm4 .a5-in.wide p{margin:0}
+#adm4 .a5-rings{display:flex;gap:10px;justify-content:space-around;flex-wrap:wrap;margin:6px 0 10px}
+#adm4 .a5-st{display:inline-block;padding:2px 9px;border-radius:99px;font-size:11px;font-weight:700;background:var(--pn2);color:var(--mu);border:1px solid var(--ln)}
+#adm4 .a5-st.on{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good);border-color:color-mix(in srgb,var(--good) 40%,transparent)}
+#adm4 .a5-st.pro{background:color-mix(in srgb,var(--c3) 20%,transparent);color:var(--c3);border-color:color-mix(in srgb,var(--c3) 45%,transparent)}
+#adm4 .a4-k{background:linear-gradient(160deg,color-mix(in srgb,var(--kc,var(--c1)) 9%,var(--pn)),var(--pn) 62%)}
+@media(max-width:700px){#adm4 .a5-hero{padding:18px}#adm4 .a5-hs div{min-width:92px;flex:1}}
+#adm4 .a5-rings .a4-rg{width:104px;flex:none}
+@media(max-width:700px){#adm4 .a5vt th:nth-child(4),#adm4 .a5vt td:nth-child(4),#adm4 .a5vt th:nth-child(5),#adm4 .a5vt td:nth-child(5){display:none}}
 </style><style id="dqy-css">#dqy{--bg:#0a0c18;--pn:rgba(255,255,255,.055);--pn2:rgba(255,255,255,.09);--ln:rgba(255,255,255,.1);--tx:#f1f3ff;--mu:#a7afd0;--mu2:#7983a8;--ac:#8b5cf6;position:fixed;inset:0;z-index:100000;display:none;flex-direction:column;background:var(--bg);color:var(--tx);font:14px/1.45 'Inter','Outfit',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;opacity:0;transform:translateY(12px);transition:opacity .22s,transform .22s;overscroll-behavior:contain;-webkit-tap-highlight-color:transparent;overflow:hidden}
 #dqy.on{display:flex}#dqy.in{opacity:1;transform:none}
 html.dq-lock,html.dq-lock body{overflow:hidden}
@@ -56511,13 +56531,13 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
 
   function loadAll(quiet) {
     if (busy) return Promise.resolve(); busy = true; var t0 = Date.now(); var b = A && A.querySelector('[data-a=ref]'); if (b) b.classList.add('sp');
-    var calls = [['stats', 'adm_stats'], ['ana', 'adm_ana'], ['accts', 'adm_accts'], ['promos', 'adm_promos'], ['log', 'adm_log', { n: 96 }]];
+    var calls = [['stats', 'adm_stats'], ['dash', 'adm_dash'], ['accts', 'adm_accts'], ['promos', 'adm_promos']];
     return Promise.all(calls.map(function (c) {
       return H.adm(c[1], c[2]).then(function (j) { D[c[0]] = j; delete D.errs[c[0]]; }, function (e) { D.errs[c[0]] = errMsg(e); });
     })).then(function () {
       busy = false; S.lat = Date.now() - t0; S.lastLoad = Date.now(); if (b) b.classList.remove('sp'); var u = A && A.querySelector('#a4-upd'); if (u) u.innerHTML = '<i></i>Updated ' + new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
-      var lv = A && A.querySelector('.a4-live'); if (lv) lv.classList.toggle('off', !D.stats && !D.ana);
-      try { LSS('lr_a4_cache', JSON.stringify({ t: Date.now(), s: D.stats, a: D.ana, p: D.promos })); } catch (e) { }
+      var lv = A && A.querySelector('.a4-live'); if (lv) lv.classList.toggle('off', !D.stats && !D.dash);
+      try { LSS('lr_a4_cache', JSON.stringify({ t: Date.now(), s: D.stats, p: D.promos })); } catch (e) { }
       if (!quiet || !S.dr) paint(true);
     });
   }
@@ -56594,7 +56614,7 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
   function avatar(u) { var nm = u.n || (u.g && u.g.n) || 'L'; return '<span class="a4-av" style="--h:' + hue(u.uid || nm) + '">' + (u.g && u.g.p ? '<img src="' + esc(u.g.p) + '" alt="" referrerpolicy="no-referrer" loading="lazy">' : esc(nm.charAt(0).toUpperCase())) + '</span>'; }
 
   /* ---------- v5: notes, stars, audit log, engagement ---------- */
-  var SRV = 19, LOGK = 'lr_a4_log', NOTEK = 'lr_a4_notes', STARK = 'lr_a4_star', NS = { star: {}, note: {} };
+  var SRV = 28, LOGK = 'lr_a4_log', NOTEK = 'lr_a4_notes', STARK = 'lr_a4_star', NS = { star: {}, note: {} };
   function jget(k, d) { try { return JSON.parse(LSG(k) || 'null') || d; } catch (e) { return d; } }
   function reloadNS() { NS.star = jget(STARK, {}); NS.note = jget(NOTEK, {}); }
   function logA(kind, text, uid) { var l = jget(LOGK, []); l.unshift({ t: Date.now(), k: kind, x: text, u: uid || '' }); LSS(LOGK, JSON.stringify(l.slice(0, 300))); }
@@ -56697,13 +56717,13 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
 
   /* ---------- v5: system ---------- */
   function sys() {
-    var s = ST(), a = AN(), v = s.v || (a && a.v) || 0, ok = v >= SRV, errs = Object.keys(D.errs), cache = 0; try { cache = (LSG('lr_a4_cache') || '').length; } catch (e) { }
+    var s = ST(), a = AN(), v = (D.dash && D.dash.v) || s.v || (a && a.v) || 0, ok = v >= SRV, errs = Object.keys(D.errs), cache = 0; try { cache = (LSG('lr_a4_cache') || '').length; } catch (e) { }
     var row = function (k, val, cls) { return '<div class="a4-sr2"><span>' + k + '</span><b' + (cls ? ' class="' + cls + '"' : '') + '>' + val + '</b></div>'; };
     var srv = '<div class="a4-c s6"><div class="a4-h"><div><h3>Server</h3><p>The Apps Script that powers sign-ups, codes and stats</p></div></div>' +
       row('Version', v ? 'v' + v : 'unknown') + row('Latest version', 'v' + SRV) + row('Status', v ? (ok ? '✓ Up to date' : '⚠ Update available') : '–', ok ? 'g' : 'y') + row('Response time', S.lat ? S.lat + ' ms' : '–') + row('Last refreshed', S.lastLoad ? ago(S.lastLoad) : '–') +
-      (v && !ok ? '<div class="a4-warn" style="margin-top:12px"><b>How to update:</b> open the Apps Script project, replace all code with <b>push_server_v19.gs</b>, then Deploy → Manage deployments → Edit → New version → Deploy.</div>' : '') + '</div>';
+      (v && !ok ? '<div class="a4-warn" style="margin-top:12px"><b>How to update:</b> open the Apps Script project, replace all code with the <b>copy_server28</b> file, then Deploy → Manage deployments → Edit → New version → Deploy.</div>' : '') + '</div>';
     var data = '<div class="a4-c s6"><div class="a4-h"><div><h3>Data</h3><p>What this console is looking at</p></div></div>' +
-      row('Accounts', fmt(D.accts ? (D.accts.users || []).length : 0)) + row('Visitors', fmt(a ? a.visitors : s.all || 0)) + row('Promo codes', fmt(D.promos && D.promos.codes ? D.promos.codes.length : 0)) + row('Activity events', fmt(events().length)) +
+      row('Google accounts (management only)', fmt(D.accts ? (D.accts.users || []).length : 0)) + row('Real devices', fmt(R() ? R().total : 0)) + row('Skipped (owner, tests, never used)', fmt(D.dash ? D.dash.skipped : 0)) + row('Promo codes', fmt(D.promos && D.promos.codes ? D.promos.codes.length : 0)) + row('Activity events', fmt(events().length)) +
       row('Private notes', fmt(Object.keys(NS.note).length)) + row('Starred people', fmt(Object.keys(NS.star).length)) + row('Cached data', Math.round(cache / 1024) + ' KB') +
       (errs.length ? '<div class="a4-warn" style="margin-top:12px"><b>Could not load:</b> ' + errs.map(function (k) { return esc(k) + ' (' + esc(D.errs[k]) + ')'; }).join(' · ') + '</div>' : '') + '</div>';
     var tools = '<div class="a4-c s6"><div class="a4-h"><div><h3>Tools</h3><p>Backups and housekeeping</p></div></div><div class="a4-tg">' +
@@ -56716,7 +56736,7 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
   /* ---------- v5: overview extras ---------- */
   function alerts() {
     var out = [], L = (D.accts && D.accts.users) || [], P = (D.promos && D.promos.codes) || [], now = Date.now();
-    var v = ST().v || (AN() && AN().v) || 0; if (v && v < SRV) out.push({ c: 'y', t: 'Server update available (running v' + v + ', latest v' + SRV + ')', a: 'tab', v: 'system', b: 'How' });
+    var v = (D.dash && D.dash.v) || ST().v || (AN() && AN().v) || 0; if (v && v < SRV) out.push({ c: 'y', t: 'Server update available (running v' + v + ', latest v' + SRV + ')', a: 'tab', v: 'system', b: 'How' });
     var fl = L.filter(function (u) { return u.fl && u.fl.length; }).length; if (fl) out.push({ c: 'r', t: fl + (fl === 1 ? ' person needs' : ' people need') + ' a look (unusual activity)', a: 'seg', v: 'flag', b: 'Review' });
     var rk = L.filter(function (u) { return engInfo(u).lab === 'At risk'; }).length; if (rk) out.push({ c: 'y', t: rk + ' engaged learner' + (rk > 1 ? 's have' : ' has') + ' not visited for 2+ weeks', a: 'seg', v: 'risk', b: 'See who' });
     var ex = P.filter(function (c) { return c.st === 'ready' && c.vu && c.vu > now && c.vu - now < 3 * 864e5; }).length; if (ex) out.push({ c: 'y', t: ex + ' unused promo code' + (ex > 1 ? 's expire' : ' expires') + ' within 3 days', a: 'tab', v: 'promo', b: 'Open' });
@@ -57064,11 +57084,12 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
   function cp(t, m) { try { H.copy ? H.copy(t, m) : navigator.clipboard.writeText(t).then(function () { say(m || 'Copied'); }); } catch (e) { try { navigator.clipboard.writeText(t); say(m || 'Copied'); } catch (x) { } } }
 
   /* ---------- paint ---------- */
-  var TABS = [['overview', 'Overview', 'grid'], ['audience', 'Audience', 'globe'], ['users', 'Users', 'users'], ['growth', 'Growth', 'trend'], ['activity', 'Activity', 'clock'], ['inbox', 'Inbox', 'chat'], ['teachers', 'Teachers', 'cap'], ['announce', 'Announce', 'mega'], ['promo', 'Promo codes', 'ticket'], ['system', 'System', 'shield']];
+  var TABS = [['overview', 'Overview', 'grid'], ['audience', 'Audience', 'globe'], ['visitors', 'Visitors', 'eye'], ['growth', 'Growth', 'trend'], ['activity', 'Features', 'bolt'], ['users', 'Accounts', 'users'], ['inbox', 'Inbox', 'chat'], ['teachers', 'Teachers', 'cap'], ['announce', 'Announce', 'mega'], ['promo', 'Promo codes', 'ticket'], ['system', 'System', 'shield']];
   function paint(keep) {
     if (!A) return; var b = A.querySelector('#a4-body'), top = keep ? b.scrollTop : 0; CH = {};
-    reloadNS(); var html = tab === 'overview' ? hrStrip() + ovw() : tab === 'audience' ? aud() : tab === 'users' ? users() : tab === 'growth' ? gro() : tab === 'activity' ? act() : tab === 'inbox' ? inbox() : tab === 'teachers' ? teachers() : tab === 'announce' ? announce() : tab === 'system' ? sys() : promo();
+    reloadNS(); var html = tab === 'overview' ? ovw5() : tab === 'audience' ? aud5() : tab === 'visitors' ? vis5() : tab === 'users' ? users() : tab === 'growth' ? gro5() : tab === 'activity' ? act5() : tab === 'inbox' ? inbox() : tab === 'teachers' ? teachers() : tab === 'announce' ? announce() : tab === 'system' ? sys() : promo();
     var ae = document.activeElement, aid = ae && ae.id, pos = ae && ae.selectionStart;
+    if (ae && b.contains(ae) && ae.blur) { try { ae.blur(); } catch (x) { } }
     b.innerHTML = '<div class="a4-wrap">' + authWarn() + html + '</div>'; b.scrollTop = top; bindCharts();
     A.querySelectorAll('.a4-nb').forEach(function (n) { n.classList.toggle('on', n.getAttribute('data-v') === tab); });
     var n1 = A.querySelector('[data-v=users] .n'); if (n1) n1.textContent = D.accts ? fmt((D.accts.users || []).length) : '';
@@ -57086,7 +57107,7 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     document.body.appendChild(A); document.documentElement.classList.add('a4-open'); requestAnimationFrame(function () { A.classList.add('in'); });
     A.addEventListener('click', onClick); A.addEventListener('input', onInput); A.addEventListener('change', onInput); document.addEventListener('keydown', onKey);
     try { H.markOwner && H.markOwner(); } catch (e) { }
-    try { var c = JSON.parse(LSG('lr_a4_cache') || 'null'); if (c && Date.now() - c.t < 7 * 864e5) { D.stats = c.s; D.ana = c.a; D.promos = c.p; paint(); } } catch (e) { }
+    try { var c = JSON.parse(LSG('lr_a4_cache') || 'null'); if (c && Date.now() - c.t < 7 * 864e5) { D.stats = c.s; D.promos = c.p; paint(); } } catch (e) { }
     try { S.since = +LSG('lr_a4_last') || 0; if (!S.since || Date.now() - S.since > 20 * 60000) LSS('lr_a4_last', String(Date.now())); } catch (e) { }
     loadAll(); ibLoad(true, true); timer = setInterval(function () { if (document.hidden) return; if (!S.dr && /overview|audience|growth|activity/.test(tab)) loadAll(true); if (tab === 'inbox') ibLoad(true); else ibLoad(true, true); }, 45000);
     try { history.pushState({ adm4: 1 }, ''); } catch (e) { }
@@ -57113,6 +57134,7 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     if (id === 'a4-why') { S.why = t.value; return; } if (id === 'a4-gp') { S.gp = t.value; return; }
     if (id === 'a4-cmq') { S.cq = t.value; S.cmi = 0; return cmPaint(); }
     if (id === 'a4-unote') { var nn = jget(NOTEK, {}); if (t.value.trim()) nn[S.dr] = t.value; else delete nn[S.dr]; LSS(NOTEK, JSON.stringify(nn)); reloadNS(); return; }
+    if (id === 'a4-vq') { S5.q = t.value; S5.n = 60; return paint(true); } if (t.getAttribute('data-a') === 'vs') { S5.s = t.value; return paint(true); }
     if (id === 'a4-uq') { S.uq = t.value; S.pn = 50; paint(true); } else if (id === 'a4-pq') { S.pq = t.value; paint(true); }
     else if (t.getAttribute('data-a') === 'ud') { S.ud = t.value; S.pn = 50; paint(true); } else if (t.getAttribute('data-a') === 'uc') { S.uc = t.value; S.pn = 50; paint(true); } else if (t.getAttribute('data-a') === 'us') { S.us = t.value; paint(true); }
     else if (id === 'a4-cd') S.cd = t.value; else if (id === 'a4-note') S.note = t.value; else if (id === 'a4-cu') S.cu = t.value.toUpperCase(); else if (id === 'a4-n') S.n = t.value;
@@ -57124,6 +57146,10 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     try {
       switch (a) {
         case 'close': return close();
+        case 'r5': S5.r = +v; return paint(true);
+        case 'vf': S5.f = v; S5.n = 60; return paint(true);
+        case 'vmore': S5.n += 100; return paint(true);
+        case 'csv5': return csv5();
         case 'ibv': IB.view = v; IB.th = ''; IB.thd = null; return paint(true);
         case 'ibf': IB.f = v; return paint(true);
         case 'ibreload': IB.d = null; return paint(true);
@@ -57221,6 +57247,165 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
         }
       }
     } catch (x) { say('⚠ ' + errMsg(x)); }
+  }
+  /* ================= v28: every number comes from ONE list of real devices (adm_dash) ================= */
+  var S5 = { f: 'all', s: 't', q: '', n: 60, r: 30 }, RC = { src: null, v: null };
+  var DAYMS = 864e5;
+  function cnt(list, key, cap) {
+    var m = {}; list.forEach(function (d) { var k = key(d) || 'Unknown'; var o = m[k] || (m[k] = { k: k, v: 0, g: 0, p: 0 }); o.v++; if (d.r) o.g++; if (d.p > 0) o.p++; });
+    return Object.keys(m).map(function (k) { return m[k]; }).sort(function (a, b) { return b.v - a.v || (a.k < b.k ? -1 : 1); }).slice(0, cap || 50);
+  }
+  function R() {
+    var d = D.dash; if (!d) return null; if (RC.src === d) return RC.v;
+    var now = d.now || Date.now(), L = d.devs || [], o = { d: d, now: now, L: L, total: L.length };
+    function n(f) { var c = 0; for (var i = 0; i < L.length; i++) if (f(L[i])) c++; return c; }
+    o.signed = n(function (x) { return x.r; }); o.anon = o.total - o.signed;
+    o.pro = n(function (x) { return x.p > 0; }); o.app = n(function (x) { return x.a; });
+    o.online = n(function (x) { return x.t > now - 3e5; });
+    o.d7 = n(function (x) { return x.t > now - 7 * DAYMS; }); o.d30 = n(function (x) { return x.t > now - 30 * DAYMS; });
+    o.new7 = n(function (x) { return x.f > now - 7 * DAYMS; });
+    o.newP7 = n(function (x) { return x.f > now - 14 * DAYMS && x.f <= now - 7 * DAYMS; });
+    o.su7 = n(function (x) { return x.r && x.f > now - 7 * DAYMS; });
+    o.suP7 = n(function (x) { return x.r && x.f > now - 14 * DAYMS && x.f <= now - 7 * DAYMS; });
+    var old = L.filter(function (x) { return x.f && x.f < now - 7 * DAYMS; });
+    o.coh = old.length; o.ret = old.filter(function (x) { return x.t - x.f > DAYMS; }).length;
+    o.days = d.days || []; o.lab = o.days.map(function (k) { return dk(k[0]); });
+    var D7 = o.days.slice(-7), P7 = o.days.slice(-14, -7);
+    o.vis7 = sum(D7.map(function (x) { return x[2]; })); o.visP7 = sum(P7.map(function (x) { return x[2]; }));
+    var tw = sum(D7.map(function (x) { return x[6]; })); o.avg = tw ? Math.round(sum(D7.map(function (x) { return x[5] * x[6]; })) / tw * 10) / 10 : 0;
+    var last = o.days[o.days.length - 1] || []; o.today = last[1] || 0; o.todayNew = last[3] || 0; o.todaySu = last[4] || 0;
+    o.dev = cnt(L, function (x) { return x.dv; }, 40); o.os = cnt(L, function (x) { return x.os; }, 12); o.br = cnt(L, function (x) { return x.br; }, 12);
+    o.ty = cnt(L, function (x) { return x.ty; }, 6); o.cc = cnt(L, function (x) { return x.cc; }, 60); o.lg = cnt(L, function (x) { return String(x.lg || '').toLowerCase(); }, 12);
+    o.lv = cnt(L.filter(function (x) { return x.l; }), function (x) { return x.l; }, 6).sort(function (a, b) { return a.k < b.k ? -1 : 1; });
+    var hrs = new Array(24).fill(0), wk = new Array(7).fill(0); (d.heat || []).forEach(function (r, i) { r.forEach(function (v, h) { hrs[h] += v; wk[i] += v; }); });
+    o.hrs = hrs; o.wk = wk; o.heat = d.heat || [];
+    RC.src = d; RC.v = o; return o;
+  }
+  function needDash() {
+    if (D.errs.dash) return '<div class="a4-warn"><b>Server update needed.</b> The new statistics come from the new LunaRise server file (v28). Open Apps Script, replace all code with <b>copy_server28.html</b> content, then Deploy → Manage deployments → ✏️ → New version → Deploy.<br><small>' + esc(D.errs.dash) + '</small></div>';
+    return '<div class="a4-sk"></div><div class="a4-sk" style="margin-top:14px"></div>';
+  }
+  function dlt(cur, prev, what) {
+    if (!prev && !cur) return '<span>no change</span>'; if (!prev) return '<span class="a4-up">▲ ' + fmt(cur) + ' new</span><span>' + what + '</span>';
+    var p = Math.round((cur - prev) / prev * 100); return '<span class="' + (p >= 0 ? 'a4-up' : 'a4-dn') + '">' + (p >= 0 ? '▲ ' : '▼ ') + Math.abs(p) + '%</span><span>' + what + '</span>';
+  }
+  function pretty(k) { k = String(k || '').replace(/[-_]+/g, ' ').trim(); return k ? k.charAt(0).toUpperCase() + k.slice(1) : 'Unknown'; }
+  function hh(h) { return ('0' + h).slice(-2) + ':00'; }
+  function badge5(d, i) { return badge(d.k, i); }
+  function sorted(a) { return a.slice().sort(function (x, y) { return y.v - x.v; }); }
+
+  function ovw5() {
+    var r = R(); if (!r) return head('Overview', 'Real devices only') + needDash();
+    var k = S5.r, sl = function (i) { return r.days.slice(-k).map(function (x) { return x[i]; }); }, lab = r.lab.slice(-k);
+    var rng = '<div class="a4-chips">' + [7, 14, 30].map(function (n) { return '<button type="button" class="a4-chip' + (k === n ? ' on' : '') + '" data-a="r5" data-v="' + n + '">' + n + ' days</button>'; }).join('') + '</div>';
+    var ins = [];
+    if (r.new7 || r.newP7) ins.push(r.new7 >= r.newP7 ? '<b>' + fmt(r.new7) + '</b> new devices this week' + (r.newP7 ? ', ' + Math.round((r.new7 - r.newP7) / r.newP7 * 100) + '% more than last week.' : '.') : '<b>' + fmt(r.new7) + '</b> new devices this week, ' + Math.round((r.newP7 - r.new7) / r.newP7 * 100) + '% fewer than last week.');
+    var pk = 0; r.hrs.forEach(function (v, i) { if (v > r.hrs[pk]) pk = i; }); if (r.hrs[pk] > 0) ins.push('Busiest hour is <b>' + hh(pk) + '</b> (Tashkent time).');
+    if (r.total) ins.push('<b>' + pc(r.signed, r.total) + '%</b> of devices have signed up' + (r.coh ? ', and <b>' + pc(r.ret, r.coh) + '%</b> of devices older than a week came back.' : '.'));
+    var topc = r.cc.filter(function (x) { return x.k !== '??' && x.k !== 'Unknown'; })[0]; if (topc) ins.push('Most devices are in <b>' + esc(cname(topc.k)) + '</b> (' + pc(topc.v, r.total) + '%).');
+    var feat = (r.d.feat || []).slice(0, 6).map(function (f, i) { return { k: pretty(f[0]), v: f[1], c: COL[i % 8] }; });
+    var cc5 = r.cc.filter(function (x) { return x.k !== '??' && x.k !== 'Unknown'; }).slice(0, 6).map(function (x, i) { return { k: cname(x.k), v: x.v, c: COL[i % 8], pre: '<span class="a4-fl">' + flag(x.k) + '</span>' }; });
+    var dv5 = r.dev.slice(0, 6).map(function (x, i) { return { k: x.k, v: x.v, c: COL[i % 8], pre: badge(x.k, i) }; });
+    return head('Overview', fmt(r.total) + ' real devices · numbers refresh every 45 seconds', rng + '<button type="button" class="a4-btn" data-a="ref">' + ic('ref') + 'Refresh</button>') +
+      '<div class="a5-hero"><div><small>Devices that opened LunaRise</small><b>' + fmt(r.total) + '</b><span>' + fmt(r.online) + ' online now · ' + fmt(r.today) + ' active today</span></div>' +
+      '<div class="a5-hs"><div><b>' + fmt(r.signed) + '</b><span>signed up</span></div><div><b>' + fmt(r.anon) + '</b><span>visitors only</span></div><div><b>' + pc(r.signed, r.total) + '%</b><span>sign-up rate</span></div></div></div>' +
+      '<div class="a4-kg">' +
+      kpi('Active today', 'bolt', 'var(--c2)', fmt(r.today), '<span>' + fmt(r.todayNew) + ' of them new</span>', r.days.slice(-14).map(function (x) { return x[1]; })) +
+      kpi('Active this week', 'users', 'var(--c1)', fmt(r.d7), '<span>' + pc(r.d7, r.total) + '% of all devices</span>') +
+      kpi('New devices (7 days)', 'plus', 'var(--c5)', fmt(r.new7), dlt(r.new7, r.newP7, 'vs previous 7 days'), r.days.slice(-14).map(function (x) { return x[3]; })) +
+      kpi('Sign-ups (7 days)', 'check', 'var(--c3)', fmt(r.su7), dlt(r.su7, r.suP7, 'vs previous 7 days'), r.days.slice(-14).map(function (x) { return x[4]; })) +
+      kpi('Visits (7 days)', 'eye', 'var(--c4)', fmt(r.vis7), dlt(r.vis7, r.visP7, 'vs previous 7 days'), r.days.slice(-14).map(function (x) { return x[2]; })) +
+      kpi('Avg. time per day', 'clock', 'var(--c6)', r.avg ? r.avg + ' min' : '–', '<span>per active device, 7 days</span>') +
+      kpi('PRO devices', 'crown', 'var(--c3)', fmt(r.pro), '<span>' + pc(r.pro, r.total) + '% of devices</span>') +
+      kpi('App installed', 'phone', 'var(--c7)', fmt(r.app), '<span>' + pc(r.app, r.total) + '% of devices</span>') + '</div>' +
+      '<div class="a4-g">' +
+      '<div class="a4-c s8"><div class="a4-h"><div><h3>Devices over time</h3><p>Active devices per day and brand-new devices</p></div></div>' + lineC('o1', lab, [{ n: 'Active devices', c: 'var(--c1)', v: sl(1) }, { n: 'New devices', c: 'var(--c2)', v: sl(3) }], { label: 'Active and new devices per day' }) + '</div>' +
+      '<div class="a4-c s4"><div class="a4-h"><div><h3>Who they are</h3><p>Signed up or just visiting</p></div></div>' + donut([{ k: 'Signed up', v: r.signed, c: 'var(--c2)' }, { k: 'Visitors only', v: r.anon, c: 'var(--c1)' }], 'Signed up and visitors', 'devices') + (ins.length ? '<div class="a5-in">' + ins.slice(0, 2).map(function (t) { return '<p>' + t + '</p>'; }).join('') + '</div>' : '') + '</div>' +
+      '<div class="a4-c s4"><div class="a4-h"><div><h3>Top devices</h3><p>What people use</p></div><button type="button" class="a4-btn sm" data-a="tab" data-v="audience">All</button></div>' + barList(dv5) + '</div>' +
+      '<div class="a4-c s4"><div class="a4-h"><div><h3>Top countries</h3><p>Where devices are</p></div><button type="button" class="a4-btn sm" data-a="tab" data-v="audience">All</button></div>' + barList(cc5) + '</div>' +
+      '<div class="a4-c s4"><div class="a4-h"><div><h3>Most used (7 days)</h3><p>Pages people opened</p></div><button type="button" class="a4-btn sm" data-a="tab" data-v="activity">All</button></div>' + barList(feat) + '</div>' +
+      (ins.length > 2 ? '<div class="a4-c s12"><div class="a5-in wide">' + ins.slice(2).map(function (t) { return '<p>' + t + '</p>'; }).join('') + '</div></div>' : '') + '</div>';
+  }
+
+  function aud5() {
+    var r = R(); if (!r) return head('Audience', 'Devices, countries and languages') + needDash();
+    var tot = r.total || 1, dvr = r.dev.slice(0, 14).map(function (x, i) { return '<tr><td><span class="a4-dv">' + badge(x.k, i) + '<b>' + esc(x.k) + '</b></span></td><td class="r">' + fmt(x.v) + '</td><td class="r">' + pc(x.v, tot) + '%</td><td class="r">' + fmt(x.g) + '</td><td class="r">' + fmt(x.p) + '</td></tr>'; });
+    var ccs = r.cc.filter(function (x) { return x.k !== '??' && x.k !== 'Unknown'; }), unk = r.total - sum(ccs.map(function (x) { return x.v; }));
+    var ccr = ccs.slice(0, 15).map(function (x) { return '<tr><td><span class="a4-dv"><span class="a4-fl">' + flag(x.k) + '</span><b>' + esc(cname(x.k)) + '</b></span></td><td class="r">' + fmt(x.v) + '</td><td class="r">' + pc(x.v, tot) + '%</td><td class="r">' + fmt(x.g) + '</td></tr>'; });
+    var LGN = { uz: 'Uzbek', ru: 'Russian', en: 'English', tr: 'Turkish', kk: 'Kazakh', ky: 'Kyrgyz', tg: 'Tajik', ar: 'Arabic', fa: 'Persian', uk: 'Ukrainian', de: 'German', fr: 'French', es: 'Spanish' };
+    var lgr = r.lg.map(function (x, i) { return { k: x.k === 'Unknown' ? 'Unknown' : (LGN[x.k] || x.k.toUpperCase()), v: x.v, c: COL[i % 8], pre: badge(x.k, i) }; });
+    var lvr = r.lv.map(function (x, i) { return { k: x.k, v: x.v, c: COL[i % 8] }; });
+    var sub = function (a) { return a.map(function (x, i) { return { k: x.k, v: x.v, s: x.g ? x.g : '', c: COL[i % 8], pre: badge(x.k, i) }; }); };
+    return head('Audience', fmt(r.total) + ' real devices · which devices, countries and languages they use', '<button type="button" class="a4-btn" data-a="csv5">' + ic('dl') + 'Export CSV</button>') +
+      '<div class="a4-g">' +
+      '<div class="a4-c s5"><div class="a4-h"><div><h3>Devices</h3><p>iPhone, Samsung, Windows and more</p></div></div>' + donut(r.dev.slice(0, 8).map(function (x, i) { return { k: x.k, v: x.v, c: COL[i] }; }), 'Devices', 'devices') + '</div>' +
+      '<div class="a4-c s7"><div class="a4-h"><div><h3>Device breakdown</h3><p>Devices, how many signed up and how many have PRO</p></div></div>' + table([['Device'], ['Devices', 'r'], ['Share', 'r'], ['Signed up', 'r'], ['PRO', 'r']], dvr) + '</div>' +
+      '<div class="a4-c s4"><h3>Operating system</h3><p class="a4-sub">&nbsp;</p>' + barList(sub(r.os)) + '</div>' +
+      '<div class="a4-c s4"><h3>Browser</h3><p class="a4-sub">&nbsp;</p>' + barList(sub(r.br)) + '</div>' +
+      '<div class="a4-c s4"><h3>Type</h3><p class="a4-sub">&nbsp;</p>' + donut(r.ty.map(function (x, i) { return { k: pretty(x.k), v: x.v, c: COL[i] }; }), 'Device type', 'devices') + '</div>' +
+      '<div class="a4-c s7"><div class="a4-h"><div><h3>Countries</h3><p>' + fmt(r.total - unk) + ' of ' + fmt(r.total) + ' devices located' + (unk ? ' · ' + fmt(unk) + ' not yet' : '') + '</p></div></div>' + (ccr.length ? table([['Country'], ['Devices', 'r'], ['Share', 'r'], ['Signed up', 'r']], ccr) : '<div class="a4-em">Countries appear as devices open the app.</div>') + '</div>' +
+      '<div class="a4-c s5"><h3>App language</h3><p class="a4-sub">Language the device uses</p>' + barList(lgr) + '</div>' +
+      '<div class="a4-c s12"><h3>English level</h3><p class="a4-sub">Level devices reached in the placement test</p>' + barList(lvr) + '</div></div>';
+  }
+
+  function vList() {
+    var r = R(); if (!r) return []; var q = S5.q.trim().toLowerCase(), now = r.now;
+    var F = { all: function () { return true; }, signed: function (x) { return x.r; }, visitor: function (x) { return !x.r; }, pro: function (x) { return x.p > 0; }, app: function (x) { return x.a; }, online: function (x) { return x.t > now - 3e5; }, today: function (x) { return x.t > now - DAYMS; } };
+    var L = r.L.filter(F[S5.f] || F.all).filter(function (x) { return !q || (x.dv + ' ' + x.n + ' ' + x.md + ' ' + x.os + ' ' + x.br + ' ' + x.cc + ' ' + cname(x.cc) + ' ' + x.ct + ' ' + x.id).toLowerCase().indexOf(q) >= 0; });
+    var s = S5.s, key = { t: function (x) { return x.t; }, f: function (x) { return x.f; }, xp: function (x) { return x.xp; } }[s] || function (x) { return x.t; };
+    return L.sort(function (a, b) { return key(b) - key(a); });
+  }
+  function vis5() {
+    var r = R(); if (!r) return head('Visitors', 'Every real device') + needDash();
+    var now = r.now, F = [['all', 'All', r.total], ['signed', 'Signed up', r.signed], ['visitor', 'Visitors only', r.anon], ['pro', 'PRO', r.pro], ['app', 'App installed', r.app], ['today', 'Active today', r.L.filter(function (x) { return x.t > now - DAYMS; }).length], ['online', 'Online now', r.online]];
+    var chips = F.map(function (f) { return '<button type="button" class="a4-chip' + (S5.f === f[0] ? ' on' : '') + '" data-a="vf" data-v="' + f[0] + '">' + f[1] + '<b>' + fmt(f[2]) + '</b></button>'; }).join('');
+    var L = vList(), rows = L.slice(0, S5.n).map(function (x, i) {
+      var st = x.p > 0 ? '<span class="a5-st pro">PRO</span>' : x.r ? '<span class="a5-st on">Signed up</span>' : '<span class="a5-st">Visitor</span>';
+      var place = (x.cc ? '<span class="a4-fl">' + flag(x.cc) + '</span> ' + esc(x.ct || cname(x.cc)) : '–');
+      return '<tr><td><span class="a4-dv">' + badge(x.dv || '?', i) + '<span><b>' + esc(x.n || x.dv || 'Device') + '</b><br><small style="color:var(--mu2)">' + esc((x.n ? x.dv : '') + (x.md && x.md !== x.dv ? ' ' + x.md : '') + (x.os ? ' · ' + x.os + (x.osv ? ' ' + x.osv : '') : '') + (x.br ? ' · ' + x.br : '')) + '</small></span></span></td><td>' + place + '</td><td>' + st + (x.a ? ' <span class="a5-st">App</span>' : '') + '</td><td class="r">' + (x.xp ? fmt(x.xp) : '–') + '</td><td class="r">' + dS(x.f) + '</td><td class="r">' + (x.t > now - 3e5 ? '<span class="a4-up">● online</span>' : ago(x.t)) + '</td></tr>';
+    });
+    return head('Visitors', fmt(L.length) + ' of ' + fmt(r.total) + ' real devices', '<button type="button" class="a4-btn" data-a="csv5">' + ic('dl') + 'Export CSV</button>') +
+      '<div class="a4-c"><div class="a4-row" style="margin-bottom:12px;gap:10px;flex-wrap:wrap"><div class="a4-chips">' + chips + '</div></div>' +
+      '<div class="a4-row" style="margin-bottom:12px;gap:10px"><input id="a4-vq" class="a4-in" type="search" placeholder="Search device, name, country…" value="' + esc(S5.q) + '" style="flex:1;min-width:0"><select class="a4-sel" data-a="vs" style="width:auto"><option value="t"' + (S5.s === 't' ? ' selected' : '') + '>Last seen</option><option value="f"' + (S5.s === 'f' ? ' selected' : '') + '>First seen</option><option value="xp"' + (S5.s === 'xp' ? ' selected' : '') + '>Most XP</option></select></div>' +
+      (rows.length ? '<div class="a5vt">' + table([['Device'], ['Place'], ['Status'], ['XP', 'r'], ['First seen', 'r'], ['Last seen', 'r']], rows) + '</div>' : '<div class="a4-em">No devices match.</div>') +
+      (L.length > S5.n ? '<div style="text-align:center;margin-top:12px"><button type="button" class="a4-btn" data-a="vmore">Show more (' + fmt(L.length - S5.n) + ' left)</button></div>' : '') + '</div>' +
+      (r.d.total > r.L.length ? '<p class="a4-sub" style="margin-top:10px">Showing the ' + fmt(r.L.length) + ' most recent of ' + fmt(r.d.total) + ' devices.</p>' : '');
+  }
+
+  function gro5() {
+    var r = R(); if (!r) return head('Growth', 'Sign-ups, retention and busy hours') + needDash();
+    var k = S5.r, sl = function (i) { return r.days.slice(-k).map(function (x) { return x[i]; }); }, lab = r.lab.slice(-k);
+    var cum = [], c = r.total; for (var i = r.days.length - 1; i >= 0; i--) { cum[i] = c; c -= r.days[i][3] || 0; } cum = cum.slice(-k);
+    var rng = '<div class="a4-chips">' + [7, 14, 30].map(function (n) { return '<button type="button" class="a4-chip' + (k === n ? ' on' : '') + '" data-a="r5" data-v="' + n + '">' + n + ' days</button>'; }).join('') + '</div>';
+    var fun = funnel([['Opened the app', r.total], ['Came back later', r.L.filter(function (x) { return x.t - x.f > DAYMS && x.f; }).length], ['Signed up', r.signed], ['Installed the app', r.app], ['Has PRO', r.pro]]);
+    var stick = r.d30 ? pc(r.today, r.d30) : 0;
+    var wl = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], hasHeat = sum(r.hrs) > 0;
+    var wkRow = function (n, a, b) { return '<tr><td><b>' + n + '</b></td><td class="r">' + fmt(a) + '</td><td class="r">' + fmt(b) + '</td><td class="r">' + (b ? (a >= b ? '<span class="a4-up">▲ ' : '<span class="a4-dn">▼ ') + Math.abs(Math.round((a - b) / b * 100)) + '%</span>' : '–') + '</td></tr>'; };
+    return head('Growth', 'New devices, sign-ups and how many come back', rng) +
+      '<div class="a4-g">' +
+      '<div class="a4-c s8"><div class="a4-h"><div><h3>New devices and sign-ups</h3><p>By the day the device first opened LunaRise</p></div></div>' + lineC('g1', lab, [{ n: 'New devices', c: 'var(--c2)', v: sl(3) }, { n: 'Signed up', c: 'var(--c3)', v: sl(4) }], { label: 'New devices and sign-ups per day' }) + '</div>' +
+      '<div class="a4-c s4"><div class="a4-h"><div><h3>Retention</h3><p>Do people come back?</p></div></div><div class="a5-rings">' + ring(r.coh ? pc(r.ret, r.coh) : 0, 'came back', 'var(--c2)') + ring(pc(r.d7, r.total), 'active 7 days', 'var(--c1)') + ring(stick, 'daily / monthly', 'var(--c3)') + '</div><p class="a4-sub">“Came back” counts devices older than a week that returned after their first day.</p></div>' +
+      '<div class="a4-c s7"><div class="a4-h"><div><h3>Total devices</h3><p>All real devices, growing day by day</p></div></div>' + lineC('g2', lab, [{ n: 'Total devices', c: 'var(--c5)', v: cum }], { label: 'Total devices' }) + '</div>' +
+      '<div class="a4-c s5"><div class="a4-h"><div><h3>Journey</h3><p>From first visit to PRO</p></div></div>' + fun + '</div>' +
+      '<div class="a4-c s6"><div class="a4-h"><div><h3>This week vs last week</h3><p>Same numbers, side by side</p></div></div>' + table([['Metric'], ['This week', 'r'], ['Last week', 'r'], ['Change', 'r']], [wkRow('New devices', r.new7, r.newP7), wkRow('Sign-ups', r.su7, r.suP7), wkRow('Visits', r.vis7, r.visP7)]) + '</div>' +
+      '<div class="a4-c s6"><div class="a4-h"><div><h3>Busy hours</h3><p>Visits by hour, last 14 days (Tashkent time)</p></div></div>' + (hasHeat ? barsC('g3', r.hrs.map(function (v, i) { return String(i); }), r.hrs, 'var(--c1)', { name: 'Visits', label: 'Visits by hour', lab: 12 }) : '<div class="a4-em">Appears after a few days of visits.</div>') + '</div>' +
+      '<div class="a4-c s12"><div class="a4-h"><div><h3>When people visit</h3><p>Each square is one weekday and hour · darker means more devices</p></div></div>' + (hasHeat ? heat(r.heat) : '<div class="a4-em">Appears after a few days of visits.</div>') + '</div>' +
+      '<div class="a4-c s12"><div class="a4-h"><div><h3>Visits by weekday</h3><p>Last 14 days</p></div></div>' + barsC('g4', wl, r.wk, 'var(--c4)', { name: 'Visits', label: 'Visits by weekday', h: 150 }) + '</div></div>';
+  }
+
+  function act5() {
+    var r = R(); if (!r) return head('Features', 'What people open') + needDash();
+    var ft = (r.d.feat || []), tot = sum(ft.map(function (f) { return f[1]; })), rows = ft.map(function (f, i) { return { k: pretty(f[0]), v: f[1], s: tot ? pc(f[1], tot) + '%' : '', c: COL[i % 8], pre: badge(f[0], i) }; });
+    var rec = r.L.slice(0, 25).map(function (x, i) { return '<div class="a4-ev" style="--ec:' + COL[i % 8] + '"><i>' + ic(x.ty === 'phone' ? 'phone' : x.ty === 'tablet' ? 'tablet' : 'laptop') + '</i><div class="tx"><b>' + esc(x.n || x.dv || 'Device') + '</b> ' + (x.r ? '<span class="a5-st on">Signed up</span>' : '<span class="a5-st">Visitor</span>') + ' <span style="color:var(--mu2)">' + esc((x.n ? x.dv + ' · ' : '') + (x.cc ? flag(x.cc) + ' ' + (x.ct || cname(x.cc)) : '')) + '</span></div><small>' + (x.t > r.now - 3e5 ? 'online now' : ago(x.t)) + '</small></div>'; }).join('');
+    var wl = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    return head('Features', 'Which parts of LunaRise people open · last 7 days') +
+      '<div class="a4-g"><div class="a4-c s6"><div class="a4-h"><div><h3>Most opened</h3><p>Page views by real devices</p></div></div>' + barList(rows) + '</div>' +
+      '<div class="a4-c s6"><div class="a4-h"><div><h3>Latest devices</h3><p>Newest activity first</p></div><button type="button" class="a4-btn sm" data-a="tab" data-v="visitors">All</button></div><div class="a4-feed">' + (rec || '<div class="a4-em">No devices yet.</div>') + '</div></div>' +
+      '<div class="a4-c s12"><div class="a4-h"><div><h3>Visits by weekday</h3><p>Last 14 days</p></div></div>' + barsC('f1', wl, r.wk, 'var(--c4)', { name: 'Visits', label: 'Visits by weekday', h: 150 }) + '</div></div>';
+  }
+  function csv5() {
+    var L = vList(); if (!L.length) return say('Nothing to export');
+    csv('lunarise-devices.csv', ['Device', 'Name', 'Signed up', 'PRO', 'App', 'Country', 'City', 'OS', 'Browser', 'Type', 'Language', 'XP', 'First seen', 'Last seen'], L.map(function (x) { return [x.dv, x.n, x.r ? 'yes' : 'no', x.p > 0 ? 'yes' : 'no', x.a ? 'yes' : 'no', cname(x.cc), x.ct, x.os + (x.osv ? ' ' + x.osv : ''), x.br, x.ty, x.lg, x.xp, x.f ? new Date(x.f).toISOString() : '', x.t ? new Date(x.t).toISOString() : '']; }));
   }
   window.LRADM4 = { open: open, close: close, go: function (t, h) { if (!A) return open(h || window.LRADM_H, t); tab = t; LSS('lr_a4_tab', t); S.dr = null; paint(); }, _ib: IB, refreshInbox: function () { if (A) ibLoad(true, tab !== 'inbox'); }, _set: function (d) { D = Object.assign(D, d); if (A) paint(); }, _tab: function (t) { tab = t; if (A) paint(); }, _state: function () { return { D: D, S: S, tab: tab }; } };
 })();
