@@ -12369,6 +12369,7 @@ nav.n2-bot button.n2-on:after{content:"";position:absolute;top:2px;left:50%;widt
  #lr-learn .n2-sc{max-height:calc(100vh - 150px);padding:0 12px 90px}
 }
 @media(max-width:520px){#lr-learn .n2-gr{grid-template-columns:1fr}}
+html body header.sticky.glass,html body header.sticky{background:transparent!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 </style><style id="gl-css">canvas.lr-gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block;background:#02040a}#lr-bg>canvas.lr-gl{display:block!important}html.gl-space #lr-bg .sp-bg,html.gl-space .sx-feat{display:none!important}html.gl-space *,html.gl-space *::before,html.gl-space *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}html.gl-space header.glass,html.gl-space .glass{background-color:rgba(8,13,24,.88)!important}html.gl-space .n2-nav{background-color:rgba(8,13,24,.55)!important}html.gl-space #view-dashboard .lc-card,html.gl-space #view-dashboard .hb-card,html.gl-space #view-dashboard #lr-tools,html.gl-space #view-dashboard .lr-wod2>*{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.012)),rgba(7,13,24,.80)!important}html.gl-space #hb-quick button{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015)),rgba(7,13,24,.74)}</style><style id="mo-css">@keyframes lrDrift{0%{transform:translate3d(-4%,-2%,0) scale(1)}50%{transform:translate3d(4%,3%,0) scale(1.08)}100%{transform:translate3d(-4%,-2%,0) scale(1)}}
 html:not(.th-space):not(.lr-scr) #lr-bg::after{content:"";position:fixed;inset:-10%;pointer-events:none;z-index:1;background:radial-gradient(40% 35% at 25% 20%,rgba(255,255,255,.10),transparent 70%),radial-gradient(35% 30% at 78% 70%,rgba(255,214,150,.09),transparent 70%),radial-gradient(30% 25% at 60% 35%,rgba(160,210,255,.07),transparent 70%);animation:lrDrift 26s ease-in-out infinite;will-change:transform}
 @media(prefers-reduced-motion:reduce){#lr-bg::after{animation:none!important}}</style><style id="hub2-css">#hb-quick{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:2px 0 4px}
@@ -13511,8 +13512,7 @@ void main(){
                 <div id="lv-ig" class="lv"></div>
                 <div id="ig-count" class="text-xs text-slate-500"></div>
                 <div id="ig-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-5"></div>
-                <div class="ig-add"><i class="fa-solid fa-user-plus" style="color:#f472b6"></i><input id="ig-add-h" type="text" placeholder="Add a teacher: @username or link" aria-label="Instagram username"><input id="ig-add-n" type="text" placeholder="Name (optional)" aria-label="Teacher name"><button type="button" id="ig-add-b">Add</button></div>
-                <p class="text-[11px] text-slate-500">Teacher details come from the teachers' own websites and public creator lists; follower numbers change over time. If a link does not open, the account may have moved: tell us in Support and we will update it.</p>
+
             </div>
         </section>
 
