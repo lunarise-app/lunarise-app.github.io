@@ -16014,7 +16014,7 @@ if (typeof module !== 'undefined') module.exports = LunaChess;
         function shTrack(t) { shStopAll(); sh.add = false; sh.track = 'video'; renderCert(); }
         function shCat(c) { sh.cat = c; renderCert(); }
         function shLevel(l) { sh.level = l; renderCert(); }
-        function shOpen(id) { const c0 = SH_CM.find(x => x.id === id); if (c0 && !(c0.src && c0.s && c0.s.length > 1)) return cmOpen(id);
+        function shOpen(id) { { const g0 = SH_CM.find(x => x.id === id); if (g0 && g0.nw && !window.lrProGate('The new videos')) return; } const c0 = SH_CM.find(x => x.id === id); if (c0 && !(c0.src && c0.s && c0.s.length > 1)) return cmOpen(id);
             { const q = shVids().find(x => x.id === id); if (q && (q.src || q.chain) && q.s && q.s.length > 1 && window.SX) { shvDestroy(); shStopAll(); sh.id = id; sh.stage = 'menu'; renderCert(); SX.open(q); return; } } shvDestroy(); shStopAll(); sh.id = id; sh.i = 0; sh.scores = []; sh.res = null; sh.stage = 'practice'; renderCert(); certTop(); const v = shItem().vid || shItem().src; if (v) { shxInit(); } else setTimeout(shListen, 450); }
         function shSpeed(r) { sh.rate = r; document.querySelectorAll('.sh-sp').forEach(b => b.classList.toggle('on', +b.dataset.r === r)); }
         function shListen() {
@@ -16512,7 +16512,7 @@ if (typeof module !== 'undefined') module.exports = LunaChess;
                 return certHead('Shadowing', 'Watch · Repeat · Get checked') +
                 `<div class="ce-card sh-intro"><div class="sh-steps3"><div><span style="--c:#38bdf8"><i class="fa-solid fa-circle-play"></i></span><b>Watch</b><small>Real speech, HD</small></div><i class="fa-solid fa-chevron-right"></i><div><span style="--c:#f472b6"><i class="fa-solid fa-microphone-lines"></i></span><b>Speak / type</b><small>Read the lines</small></div><i class="fa-solid fa-chevron-right"></i><div><span style="--c:#34d399"><i class="fa-solid fa-spell-check"></i></span><b>Check</b><small>Mistakes shown</small></div></div></div>
                 <div class="shv-cats">${SH_VCATS.filter(([k]) => cnt(k)).map(([k, n]) => `<button class="${sh.vcat === k ? 'on' : ''}" onclick="sh.vcat='${k}';renderCert()">${n} <em>${cnt(k)}</em></button>`).join('')}</div>
-                <div class="shv-list">${l.map(x => { const b = shBest(x.id), info = x.s.length ? x.s.length + ' lines' : (x.dur ? Math.max(1, Math.round(x.dur / 60)) + ' min · ' : '') + 'English subtitles'; return `<div class="shv-card" role="button" tabindex="0" onclick="shOpen('${x.id}')"><div class="shv-th" style="${x.vid ? `background-image:url(https://img.youtube.com/vi/${x.vid}/hqdefault.jpg)` : x.thumb ? `background-image:url(${x.thumb})` : ''}">${!x.vid && !x.thumb ? `<span class="shv-em">${x.e || '🎬'}</span>` : ''}<span class="shv-play"><i class="fa-solid fa-play"></i></span><em>${x.lv}${x.ty ? ' · ' + escHtml(x.ty) : ''}</em>${x.nw ? '<i class="shv-new">NEW</i>' : ''}${x.mine ? `<button class="shv-del" onclick="event.stopPropagation();shvDel('${x.id}')" aria-label="Delete"><i class="fa-solid fa-trash"></i></button>` : ''}</div><div class="shv-bd"><b>${escHtml(x.t)}</b><small>${escHtml(x.by || '')} · ${info}</small></div>${b ? `<span class="sh-best" style="--c:${shMsg(b)[1]}">${b}%</span>` : ''}</div>`; }).join('') || '<div class="ce-card" style="text-align:center;color:#94a3b8">No videos in this group.</div>'}</div>`;
+                <div class="shv-list">${l.map(x => { const b = shBest(x.id), info = x.s.length ? x.s.length + ' lines' : (x.dur ? Math.max(1, Math.round(x.dur / 60)) + ' min · ' : '') + 'English subtitles'; return `<div class="shv-card" role="button" tabindex="0" onclick="shOpen('${x.id}')"><div class="shv-th" style="${x.vid ? `background-image:url(https://img.youtube.com/vi/${x.vid}/hqdefault.jpg)` : x.thumb ? `background-image:url(${x.thumb})` : ''}">${!x.vid && !x.thumb ? `<span class="shv-em">${x.e || '🎬'}</span>` : ''}<span class="shv-play"><i class="fa-solid fa-play"></i></span><em>${x.lv}${x.ty ? ' · ' + escHtml(x.ty) : ''}</em>${x.nw ? '<i class="shv-new">' + (window.lrProNow && lrProNow() ? 'NEW' : '🔒 PRO') + '</i>' : ''}${x.mine ? `<button class="shv-del" onclick="event.stopPropagation();shvDel('${x.id}')" aria-label="Delete"><i class="fa-solid fa-trash"></i></button>` : ''}</div><div class="shv-bd"><b>${escHtml(x.t)}</b><small>${escHtml(x.by || '')} · ${info}</small></div>${b ? `<span class="sh-best" style="--c:${shMsg(b)[1]}">${b}%</span>` : ''}</div>`; }).join('') || '<div class="ce-card" style="text-align:center;color:#94a3b8">No videos in this group.</div>'}</div>`;
             }
             const chips = cefr ? `<div class="flex gap-2 flex-wrap items-center"><span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mr-1">Level</span>${CE_LEVELS.map(x => `<button class="pf-opt ${x === sh.level ? 'on' : ''}" onclick="shLevel('${x}')">${x}</button>`).join('')}</div>` : `<div class="flex gap-2 flex-wrap items-center"><span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mr-1">Type</span>${SH_CATS.map(x => `<button class="pf-opt ${x[0] === sh.cat ? 'on' : ''}" onclick="shCat('${x[0]}')">${x[1]}</button>`).join('')}</div>`;
             return certHead('Shadowing', 'Listen · Repeat · Get scored') +
@@ -28038,6 +28038,7 @@ nextGrammarQuestion=function(){ _oldNextGrammar(); setTimeout(updateGrammarAnaly
                     <div class="pf-sec">Reminders</div>
                     <div class="pf-row"><div><b>Daily study reminder</b><small id="rm-sub">One friendly nudge a day, only if you haven’t studied yet</small></div><button id="rm-sw" class="pf-switch" role="switch" aria-checked="false" aria-label="Daily study reminder" onclick="LRRemind.toggle()"><i></i></button></div>
                     <div class="pf-row"><div><b>Reminder time</b><small>Your local time</small></div><select id="rm-hour" class="rm-sel" aria-label="Reminder time" onchange="LRRemind.hour(this.value)"></select></div>
+                    <div class="pf-row" id="rm-em-row"><div><b>Email updates</b><small id="rm-em-sub">News and reminders by e-mail, nicely written</small></div><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><input id="rm-em" type="email" inputmode="email" autocomplete="email" placeholder="you@gmail.com" class="rm-sel" style="min-width:180px" aria-label="E-mail for updates"><button type="button" class="pf-btn" onclick="LRRemind.email()">Save</button></div></div>
                     <div class="pf-row"><div><b>Try it</b><small>Sends one reminder to this device now</small></div><button type="button" class="pf-btn" id="rm-test" onclick="LRRemind.test()"><i class="fa-solid fa-bell"></i> Send a test</button></div>
                     <div class="pf-row" id="rm-pop" hidden><div><b>Calls over other apps</b><small>Make a friend’s call pop up on top of any app</small></div><button type="button" class="pf-btn" onclick="LRNotify.popup()"><i class="fa-solid fa-phone"></i> Set up</button></div>
                 </div>
@@ -37974,6 +37975,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
         const sw = $('rm-sw'); if (!sw) return;
         const on = isOn();
         sw.classList.toggle('on', on); sw.setAttribute('aria-checked', on ? 'true' : 'false'); sw.disabled = busy;
+        paintEm();
         const sub = $('rm-sub'); if (sub) sub.textContent = busy ? 'Turning on…' : on ? 'On. Luna nudges you at ' + fmtH(hourOf()) + ' on days you haven’t studied.' : hint();
         const sel = $('rm-hour');
         if (sel) { if (!sel.options.length) sel.innerHTML = HOURS.map(h => '<option value="' + h + '">' + fmtH(h) + '</option>').join(''); sel.value = String(hourOf()); }
@@ -37985,24 +37987,38 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
     let asked = false;
     function maybeAsk() {
         const s = st();
-        if (asked || s.on === true || s.on === false || nat() || !webOk() || Notification.permission !== 'default') return;
+        const ns0 = nState(); if (asked || s.on === true || s.on === false || nat() || ns0 === 'inapp' || ns0 === 'unsupported' || ns0 === 'denied') return; if (ns0 !== 'ios' && (!webOk() || Notification.permission !== 'default')) return;
         if ((s.asks || 0) >= 3 || Date.now() - (s.ask || 0) < 3 * 864e5 || sessionSec < 45) return;
         if ((document.body.dataset.view || 'dashboard') !== 'dashboard') return;
         const ob = $('modal-onboarding'); if (ob && !ob.classList.contains('hidden')) return;
         if (document.querySelector('.pf-drawer.open,.kg.in,.gr-ovl.in,.wv.in,.vx.open,#mu-modal.open')) return;
         ask();
     }
+    const EMK = 'lr_em', EMRE = /^[^\s@<>"']{1,64}@[^\s@<>"']{1,190}\.[A-Za-z]{2,24}$/;
+    function emailOf(guess) { try { const v = localStorage.getItem(EMK); if (v) return v; if (guess) { const g = state.user && state.user.google && state.user.google.email; return g && EMRE.test(g) ? g : ''; } } catch (e) { } return ''; }
+    function saveEmail(v, quiet) {
+        v = String(v == null ? (($('rm-em') || {}).value || '') : v).trim().toLowerCase();
+        if (!EMRE.test(v)) { toast('Write a real e-mail, like name@gmail.com'); return false; }
+        try { localStorage.setItem(EMK, v); } catch (e) { }
+        if (!quiet) toast('📧 Saved. News and reminders come to your e-mail too.');
+        try { window.lrSrvNow && window.lrSrvNow(); } catch (e) { }
+        paintEm(); return true;
+    }
+    function dropEmail() { try { localStorage.removeItem(EMK); } catch (e) { } const i = $('rm-em'); if (i) i.value = ''; toast('E-mails are off for this device'); try { window.lrSrvNow && window.lrSrvNow(); } catch (e) { } paintEm(); }
+    function paintEm() { const i = $('rm-em'), s = $('rm-em-sub'); if (i && document.activeElement !== i) i.value = emailOf(true); if (s) s.textContent = emailOf() ? 'Sending to ' + emailOf() : 'News and reminders by e-mail, nicely written'; }
     function ask() {
         asked = true; keep({ ask: Date.now(), asks: (st().asks || 0) + 1 });
+        const IOS0 = nState() === 'ios';
         const el = document.createElement('div');
         el.className = 'rm-ask'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-labelledby', 'rm-ask-t');
-        el.innerHTML = '<span class="rm-bell" aria-hidden="true">🔔</span><div class="rm-tx"><b id="rm-ask-t">Get a daily nudge from Luna?</b>' +
-            '<small>One short reminder a day, only on days you haven’t studied yet. You can change the time in Settings.</small>' +
-            '<div class="rm-act"><button type="button" class="rm-go">Turn on reminders</button><button type="button" class="rm-no">Not now</button></div></div>';
+        el.innerHTML = '<span class="rm-bell" aria-hidden="true">🔔</span><div class="rm-tx"><b id="rm-ask-t">' + (IOS0 ? 'Get LunaRise notifications on your iPhone' : 'Get a daily nudge from Luna?') + '</b>' +
+            (IOS0 ? '<small>iPhone shows notifications only for apps on the Home Screen. We show you how, it takes 20 seconds. Or get them by e-mail:</small>' : '<small>One short reminder a day, only on days you haven’t studied yet. Add your e-mail and the news and reminders come there too.</small>') +
+            '<input id="rm-ask-em" type="email" inputmode="email" autocomplete="email" placeholder="E-mail (optional)" value="' + emailOf(true).replace(/"/g, '') + '" style="width:100%;margin:8px 0 2px;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:inherit;font:inherit;min-width:0">' +
+            '<div class="rm-act"><button type="button" class="rm-go">' + (IOS0 ? 'Show me how' : 'Turn on') + '</button><button type="button" class="rm-no">Not now</button></div></div>';
         document.body.appendChild(el);
         requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('in')));
         const close = () => { el.classList.remove('in'); setTimeout(() => el.remove(), 450); };
-        el.querySelector('.rm-go').addEventListener('click', () => { close(); enable(true); });
+        el.querySelector('.rm-go').addEventListener('click', () => { const ei = el.querySelector('#rm-ask-em'); if (ei && ei.value.trim()) saveEmail(ei.value, true); close(); if (nState() === 'ios') sheet('ios'); else enable(true); });
         el.querySelector('.rm-no').addEventListener('click', close);
     }
 
@@ -38031,7 +38047,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
         const stale = n ? ('a' + tokKey(n.tok)) !== s.k : Date.now() - (s.tokAt || 0) > 24 * 3600e3;
         if (s.on !== true || stale) enable(false); else sync(false);
     }
-    window.LRRemind = { toggle, hour: setHour, test, paint, enable, sync, get on() { return isOn(); } };
+    window.LRRemind = { email: saveEmail, noEmail: dropEmail, toggle, hour: setHour, test, paint, enable, sync, get on() { return isOn(); } };
     const go = () => setTimeout(() => (window.requestIdleCallback || ((f) => setTimeout(f, 50)))(boot, { timeout: 3000 }), 4000);
     if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
 })();
@@ -39900,7 +39916,7 @@ void main(){
     const $ = (id) => document.getElementById(id);
     const TP = {}; D.topics.forEach((t) => { TP[t.k] = t; });
     const IT = {}; D.items.forEach((it) => { IT[it.id] = it; });
-    (async () => { try { const r = await fetch(BASE + 'notes2.json', { cache: 'no-cache' }); if (!r.ok) return; const j = await r.json(); let n = 0; (j.topics || []).forEach((t) => { if (!TP[t.k]) { TP[t.k] = t; D.topics.push(t); n++; } }); (j.items || []).forEach((i) => { if (!IT[i.id] && TP[i.k] && i.seg && i.seg.length) { IT[i.id] = i; D.items.push(i); n++; } }); if (n) { try { if (cert.exam === 'notes') renderCert(); } catch (e) { } } } catch (e) { } })();
+    (async () => { try { const r = await fetch(BASE + 'notes2.json', { cache: 'no-cache' }); if (!r.ok) return; const j = await r.json(); let n = 0; (j.topics || []).forEach((t) => { if (!TP[t.k]) { TP[t.k] = t; D.topics.push(t); n++; } }); (j.items || []).forEach((i) => { if (!IT[i.id] && TP[i.k] && i.seg && i.seg.length) { i.pro = 1; IT[i.id] = i; D.items.push(i); n++; } }); if (n) { try { if (cert.exam === 'notes') renderCert(); } catch (e) { } } } catch (e) { } })();
     const ls = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
     const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } };
     const U = () => { try { return state.user || {}; } catch (e) { return {}; } };
@@ -40127,7 +40143,7 @@ void main(){
         return head(tp.e + ' ' + E(tp.n), its.length + ' recordings · shortest first', tp.img) +
             `<div class="ntk-list">${its.map((it, i) => { const r = L[it.id]; return `<button class="ntk-row" onclick="NT.item('${it.id}')" style="animation-delay:${i * 45}ms">
                 <span class="ntk-th" style="--c1:${tp.c[0]};--c2:${tp.c[1]}"><img src="${IMG(it.img, 200, 200)}" alt="" loading="lazy" onerror="this.remove()"><i>${fmt(it.d)}</i></span>
-                <span class="ntk-row-m"><b>${E(it.t)}</b><small>${E(it.kind)} · ${spk(it)}</small><span class="ntk-chips"><i class="lv lv-${it.lv}">${it.lv}</i><i>${it.wc} words</i></span></span>
+                <span class="ntk-row-m"><b>${E(it.t)}</b><small>${E(it.kind)} · ${spk(it)}</small><span class="ntk-chips"><i class="lv lv-${it.lv}">${it.lv}</i><i>${it.wc} words</i>${it.pro && !(window.lrProNow && lrProNow()) ? '<i>🔒 PRO</i>' : ''}</span></span>
                 <span class="ntk-row-r">${r ? `<b class="ntk-best ${r.best >= 90 ? 'hi' : r.best >= 70 ? 'mid' : 'lo'}">${r.best}%</b>` : '<span class="ntk-go"><svg class="ntk-ic" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M8 5.3v13.4a1 1 0 0 0 1.53.85l10.4-6.7a1 1 0 0 0 0-1.7L9.53 4.45A1 1 0 0 0 8 5.3z"/></svg></span>'}</span></button>`; }).join('')}</div>`;
     }
     function vItem() {
@@ -40460,7 +40476,7 @@ void main(){
     }
     function open() { try { certStopAll(); } catch (e) { } cert.exam = 'notes'; cert.skill = 'notes'; S.v = 'home'; render(); try { certTop(); } catch (e) { } }
     function topic(k) { stop(); closeSheet(true); if (!TP[k]) return; S.topic = k; S.v = 'topic'; cert.exam = 'notes'; render(); scrollTo({ top: 0, behavior: 'smooth' }); }
-    function item(id) { stop(); closeSheet(true); const it = IT[id]; if (!it) return; S.id = id; S.topic = it.k; S.v = 'item'; S.res = null; lsSet('lr_nt_last', id); loadItem(id); audio().currentTime = 0; render(); scrollTo({ top: 0, behavior: 'smooth' }); }
+    function item(id) { const it0 = IT[id]; if (it0 && it0.pro && !window.lrProGate('The new recordings')) return; stop(); closeSheet(true); const it = IT[id]; if (!it) return; S.id = id; S.topic = it.k; S.v = 'item'; S.res = null; lsSet('lr_nt_last', id); loadItem(id); audio().currentTime = 0; render(); scrollTo({ top: 0, behavior: 'smooth' }); }
     function back() { stop(); closeSheet(true); if (S.v === 'result') { S.v = 'item'; render(); return; } if (S.v === 'item') { S.v = 'topic'; render(); return; } if (S.v === 'topic') { S.v = 'home'; render(); return; } cert.exam = null; cert.skill = null; S.v = 'home'; try { renderCert(); certTop(); } catch (e) { } }
     function stop() { pause(); S.follow = false; S.wordStop = null; try { speechSynthesis.cancel(); } catch (e) { } }
     function retry() { const id = S.id; try { localStorage.removeItem('lr_nt_d_' + id); } catch (e) { } item(id); }
@@ -43507,7 +43523,8 @@ ${p.p}`;
         let f = +LS.get('lr_fs'); if (!(f > 1.7e12)) { f = now; LS.set('lr_fs', String(f)); }
         let z = ''; try { z = String(Intl.DateTimeFormat().resolvedOptions().timeZone || '').slice(0, 40); } catch (e) { }
         const u = useLoad();
-        return Object.assign({ op: 'beat', device: id, r: o.r, a: o.a, p: o.p, v: o.v, n: o.n, l: o.l, c: o.c, g: o.g, f: f, z: z, ud: u.d, s: u.s, vw: u.vw }, devInfo());
+        let em = '', fu = ''; try { em = LS.get('lr_em') || ''; fu = (JSON.parse(LS.get('lr_rm') || 'null') || {}).uid || ''; } catch (e) { }
+        return Object.assign({ op: 'beat', device: id, em: em, fu: fu, r: o.r, a: o.a, p: o.p, v: o.v, n: o.n, l: o.l, c: o.c, g: o.g, f: f, z: z, ud: u.d, s: u.s, vw: u.vw }, devInfo());
     }
     function srvBeat(o) {
         const id = dev(); if (!id || !human || BOT || isOwner()) return;
@@ -43520,6 +43537,7 @@ ${p.p}`;
     }
     document.addEventListener('visibilitychange', () => { if (document.hidden) srvFlush(); });
     addEventListener('pagehide', srvFlush);
+    window.lrSrvNow = function () { try { lastSrv = 0; if (lastO) srvBeat(lastO); else beat(); } catch (e) { } };
     function startStats() {
         if (/[?&]introT=/.test(location.search)) return;
         setTimeout(ownerWatch, 2800); setTimeout(beat, 3500); setTimeout(visit, 5000); setTimeout(cfgCheck, 4500); setTimeout(giftCheck, 6000); setTimeout(geoLoad, 2500);
@@ -45758,7 +45776,7 @@ window.__MLD = {
         try {
             const r = await fetch(new URL('books/catalog.json', location.href).href, { cache: 'no-cache' }); if (!r.ok) return; const j = await r.json();
             const seen = new Set(BASE.map(b => b.id)), key = (b) => norm(b.title) + '|' + norm(b.author), tk = new Set(BASE.map(key)); let n = 0;
-            (j.books || []).forEach(r => { const b = { id: String(r[0]), gid: r[0], title: r[1], author: r[2], year: r[3], genre: r[4], rating: r[5], level: r[6], len: r[7], blurb: r[8] }; if (!b.title || JUNKRE.test(b.title) || seen.has(b.id) || tk.has(key(b))) return; seen.add(b.id); tk.add(key(b)); BASE.push(b); n++; });
+            (j.books || []).forEach(r => { const b = { id: String(r[0]), gid: r[0], title: r[1], author: r[2], year: r[3], genre: r[4], rating: r[5], level: r[6], len: r[7], blurb: r[8], pro: 1 }; if (!b.title || JUNKRE.test(b.title) || seen.has(b.id) || tk.has(key(b))) return; seen.add(b.id); tk.add(key(b)); BASE.push(b); n++; });
             Object.keys(j.authors || {}).forEach(a => { if (!D.authors[a]) D.authors[a] = j.authors[a]; });
             if (n) { C.n = 48; paintCat(); }
         } catch (e) { catLoaded = 0; }
@@ -45779,7 +45797,7 @@ window.__MLD = {
     function coverHTML(b, cls) {
         const p = palOf(b), g = GICON[b.genre] || 'fa-book';
         const img = b.my ? '' : '<img alt="" loading="lazy" decoding="async" src="https://www.gutenberg.org/cache/epub/' + b.gid + '/pg' + b.gid + '.cover.medium.jpg" data-gid="' + b.gid + '" data-t="' + esc(b.title) + '" data-au="' + esc(b.author) + '" onload="if(this.naturalWidth>60)this.classList.add(\'on\');else window.mlCv(this)" onerror="window.mlCv(this)">';
-        return '<span class="ml-cv ' + (cls || '') + '" style="--a:' + p[0] + ';--b:' + p[1] + '"><i class="fa-solid ' + g + ' ml-cvi"></i><span class="ml-cvt">' + esc(b.title) + '</span><span class="ml-cva">' + esc(b.author) + '</span>' + img + '</span>';
+        return '<span class="ml-cv ' + (cls || '') + '" style="--a:' + p[0] + ';--b:' + p[1] + '"><i class="fa-solid ' + g + ' ml-cvi"></i><span class="ml-cvt">' + esc(b.title) + '</span><span class="ml-cva">' + esc(b.author) + '</span>' + img + (b.pro && !(window.lrProNow && lrProNow()) ? '<span style="position:absolute;top:6px;right:6px;z-index:3;padding:2px 7px;border-radius:99px;background:#fbbf24;color:#1a1200;font:800 10px/1.5 system-ui">PRO</span>' : '') + '</span>';
     }
 
     /* more covers: when Project Gutenberg has no picture, find one on Open Library (cached) */
@@ -46010,7 +46028,7 @@ window.__MLD = {
 
     /* ======================= THE READER ======================= */
     async function readBook(id) {
-        const b = byId(id); if (!b) return; closeSheet(); ttsStop();
+        const b = byId(id); if (!b) return; if (b.pro && !window.lrProGate('The new books')) return; closeSheet(); ttsStop();
         R.b = b; R.doc = null; R.tok++; const tok = R.tok; R.seen = new Set(); R.looked = new Map(); R.t0 = Date.now(); R.pgs0 = 0;
         $('#ml-cat').hidden = true; const rd = $('#ml-rd'); rd.hidden = false; rd.className = 'ml-scr ml-rdr'; rd.dataset.th = settings().th;
         const p = palOf(b);
@@ -50752,20 +50770,20 @@ Reply with JSON only: {"words":[{"w":"","pos":"","ipa":"","def":"","ex":""}],"gr
     const day = () => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
     /* the sale: ends on SALE_END (change the date here); after it the cards show the normal price */
     const SALE_END = Date.parse('2026-11-30T23:59:59+05:00'), SALE_NAME = 'Launch sale';
-    const onSale = () => Date.now() < SALE_END;
+    const onSale = () => false;   /* the sale is over: normal prices */
     const UNL = 100000;   // "Unlimited" (fair use)
     const FREE = { ai: 25, wr: 2, sp: 2, mock: 1, cls: 0 };
     const PLANS = [
-        { id: '1 Month Plan', key: 'silver', name: 'Silver', dur: '1 month', was: 10, price: 5, months: 1, ai: 150, wr: 10, sp: 10, mock: 3, cls: 1, ic: 'fa-moon',
+        { id: '1 Month Plan', key: 'silver', name: 'Silver', dur: '1 month', was: 4, price: 4, months: 1, ai: 150, wr: 10, sp: 10, mock: 3, cls: 1, ic: 'fa-moon',
             pitch: 'Try everything for a month',
             f: [['fa-robot', 'AI Tutor in 12 languages'], ['fa-layer-group', 'Daily words with Luna'], ['fa-spell-check', 'All 190 grammar topics'], ['fa-headphones', 'Listening, shadowing & note-taking']] },
-        { id: '3 Months Plan', key: 'emerald', name: 'Emerald', dur: '3 months', was: 30, price: 15, months: 3, ai: 300, wr: 25, sp: 25, mock: 10, cls: 3, ic: 'fa-gem',
+        { id: '3 Months Plan', key: 'emerald', name: 'Emerald', dur: '3 months', was: 10, price: 10, months: 3, ai: 300, wr: 25, sp: 25, mock: 10, cls: 3, ic: 'fa-gem',
             pitch: 'Enough time to move up a level',
             f: [['fa-check', 'Everything in Silver'], ['fa-microphone-lines', 'More IELTS Speaking & Writing checks'], ['fa-book-open-reader', 'Reading Lab + Book Maker'], ['fa-chalkboard-user', 'Classroom: 3 classes as a teacher']] },
-        { id: '6 Months Plan', key: 'amethyst', name: 'Amethyst', dur: '6 months', was: 60, price: 30, months: 6, ai: 600, wr: 50, sp: 50, mock: 25, cls: 10, ic: 'fa-wand-magic-sparkles', tag: 'Most popular',
+        { id: '6 Months Plan', key: 'amethyst', name: 'Amethyst', dur: '6 months', was: 20, price: 20, months: 6, ai: 600, wr: 50, sp: 50, mock: 25, cls: 10, ic: 'fa-wand-magic-sparkles', tag: 'Most popular',
             pitch: 'The full IELTS preparation season',
             f: [['fa-check', 'Everything in Emerald'], ['fa-stopwatch', 'FullMock with a band score'], ['fa-user-graduate', 'Luna Coach plans every day'], ['fa-chalkboard-user', 'Classroom: 10 classes']] },
-        { id: '1 Year VIP Plan', key: 'gold', name: 'Gold VIP', dur: '1 year', was: 100, price: 60, months: 12, ai: UNL, wr: UNL, sp: UNL, mock: 80, cls: 99, ic: 'fa-crown', tag: 'Best value · no limits',
+        { id: '1 Year VIP Plan', key: 'gold', name: 'Gold VIP', dur: '1 year', was: 40, price: 40, months: 12, ai: UNL, wr: UNL, sp: UNL, mock: 80, cls: 99, ic: 'fa-crown', tag: 'Best value · no limits',
             pitch: 'Use everything, as much as you want',
             f: [['fa-infinity', 'Unlimited AI, checks and Luna'], ['fa-stopwatch', 'All 80 FullMock tests'], ['fa-bolt', 'First to get every new feature'], ['fa-chalkboard-user', 'Unlimited classes']] }
     ];
@@ -50816,7 +50834,8 @@ Reply with JSON only: {"words":[{"w":"","pos":"","ipa":"","def":"","ex":""}],"gr
             ['Flashcards', 'Spaced repetition of your words', ['50 words', 'Unlimited', 'Unlimited', 'Unlimited', 'Unlimited'], 0],
             ['Reading Lab: texts with exam questions', 'Ready texts, or AI makes one on any topic', ['Ready texts', 'AI on any topic', 'AI on any topic', 'AI on any topic', 'AI on any topic'], 1],
             ['Book Maker: illustrated books on any topic', 'Read a whole book made for your level', [false, false, true, true, true], 1],
-            ['Note-taking & Shadowing', '50 recordings, natural voices', ['5 recordings', 'All 50', 'All 50', 'All 50', 'All 50'], 0]]],
+            ['Note-taking & Shadowing', 'The first recordings and videos are free, all new ones are PRO', ['Free ones', 'All new ones', 'All new ones', 'All new ones', 'All new ones'], 0],
+            ['Library: 300+ books to read', 'The first 176 books are free, every new book is PRO', ['176 books', 'All 300+', 'All 300+', 'All 300+', 'All 300+'], 1]]],
         ['Community & fun', 'fa-users', [
             ['Speaking Club: partners, friends and chats', 'Practise with learners like you', [true, true, true, true, true], 0],
             ['Voice messages and calls in Speaking Club', '', [false, true, true, true, true], 1],
@@ -60489,39 +60508,43 @@ var FS='precision highp float;uniform vec2 R;uniform float T;uniform vec2 CAM;un
 '  float side=clamp(dot(normalize(q+1e-4),normalize(SUN.xy))*.5+.5,.10,1.);',
 '  float aw=ty<.5?1.:ty<2.5?.40:ty<3.5?.8:.35;',
 '  col+=atm*exp(-(r-1.)*(ty<.5?9.:7.))*rs(.985,1.012,r)*side*.40*aw*PM;',
-'  col+=atm*exp(-(r-1.)*34.)*rs(.985,1.012,r)*side*.60*aw*PM;',
+'  col+=atm*exp(-(r-1.)*34.)*rs(.985,1.012,r)*side*.70*aw*PM;',
+'  col+=atm*exp(-max(r-1.,0.)*3.6)*rs(.9,1.,r)*(1.-rs(1.,1.01,r)*0.)*side*side*.060*aw*PM*(ty<.5?1.6:1.);',
 /* moon */
 '  vec3 mcol=vec3(0.);float ma=0.;float mfront=0.;',
 '  if(MO>.5){float am=T*.07+1.2;vec2 mc=ce+vec2(cos(am)*2.05,sin(am)*.55+.62)*rr;float mr=rr*.25;vec2 mq=(uv-mc)/mr;float m2=dot(mq,mq);',
 '   if(m2<1.){vec3 mn=vec3(mq,sqrt(1.-m2));float md=max(dot(mn,SUN),0.);vec2 mu=sph(rotY(am*.0+2.4)*mn);float g=texture2D(uC,mu).r;',
-'    mcol=vec3(.95,.93,.90)*(.30+1.0*g)*(.05+1.25*rs(0.,.5,md));ma=rs(1.,.965,sqrt(m2));mfront=step(0.,sin(am));}}',
+'    float mls=md/(md+mn.z+1e-3);mcol=vec3(.95,.93,.90)*(.30+1.0*g)*(.04+1.55*mix(md,2.*mls,.7)*rs(0.,.25,md));ma=rs(1.,.965,sqrt(m2));mfront=step(0.,sin(am));}}',
 '  if(ma>0.&&mfront<.5)col=mix(col,mcol,ma*PM);',
 /* saturn ring */
 '  vec3 nr=normalize(vec3(-.26,.90,.36));float ringA=0.;vec3 ringC=vec3(0.);float ringFront=0.;',
 '  if(ty>1.5&&ty<2.5){float pz=-(nr.x*q.x+nr.y*q.y)/nr.z;vec3 Pp=vec3(q,pz);float rd=length(Pp);',
 '   if(rd>1.25&&rd<2.35){float tx=(rd-1.25)/1.10;vec3 rcol=texture2D(uB,vec2(tx,.25)).rgb;float rden=texture2D(uB,vec2(tx,.75)).r;',
-'    ringA=clamp(rden*1.25,0.,1.)*rs(1.25,1.32,rd)*rs(2.35,2.28,rd);float b=dot(Pp,SUN);float c=dot(Pp,Pp)-1.;float dsc=b*b-c;float shd=(b<0.&&dsc>0.)?1.:0.;',
+'    ringA=clamp(rden*1.25,0.,1.)*rs(1.25,1.32,rd)*rs(2.35,2.28,rd);ringA*=1.-.80*rs(1.93,1.955,rd)*rs(2.04,2.015,rd);ringA*=1.-.65*rs(2.205,2.212,rd)*rs(2.222,2.215,rd);float b=dot(Pp,SUN);float c=dot(Pp,Pp)-1.;float dsc=b*b-c;float shd=(b<0.&&dsc>0.)?1.:0.;',
 '    ringC=rcol*mix(1.,.08,shd)*(.55+.55*abs(dot(nr,SUN)));',
 '    float zs=r2<1.?sqrt(1.-r2):-9.;ringFront=step(zs,pz);}}',
 '  if(ringA>0.&&ringFront<.5)col=mix(col,ringC,ringA*PM);',
 /* body */
 '  if(r2<1.){vec3 n=vec3(q,sqrt(1.-r2));float dif=dot(n,SUN);float lit=rs(-.10,.40,dif);',
-'   vec3 p3=rotY(PA.y+T*.10)*rotZ(PA.x)*n;vec2 tu=sph(p3);vec3 day;',
+'   float ice=(ty>2.5&&ty<3.5)?1.:0.;float uran=ice*step(.4,CA.x);float tilt=ice>.5?(uran>.5?-1.71:-.49):PA.x;',
+'   float ro=ty<.5?.055:ty<1.5?.13:ty<2.5?.12:ty<3.5?(uran>.5?-.076:.08):.053;',
+'   vec3 p3=rotY(PA.y+T*ro)*rotZ(tilt)*n;vec2 tu=sph(p3);vec3 day;',
 '   if(ty<.5){',
-'    vec3 d=texture2D(uA,tu).rgb;d=pow(d,vec3(.78))*1.05;d=mix(vec3(dot(d,vec3(.33))),d,1.3);',
+'    vec3 d=texture2D(uA,tu).rgb;d=pow(d,vec3(.74))*1.08;float lm=dot(d,vec3(.33));d=mix(vec3(lm),d,1.55);float wat=rs(.02,.22,d.b-max(d.r,d.g)*.9);d=mix(d*vec3(1.10,1.04,.92),d*vec3(.62,.92,1.48)+vec3(0.,.012,.03),wat);',
 '    vec3 ax=texture2D(uB,tu).rgb;vec2 cu=tu+vec2(T*.005,0.);float cl=rs(.38,.92,texture2D(uB,cu).r)*.88;',
 '    float shw=rs(.2,.8,texture2D(uB,cu-vec2(.004,-.003)).r);d*=1.-.42*shw*(1.-cl);',
-'    float sp=ax.b*pow(max(dot(reflect(-SUN,n),vec3(0.,0.,1.)),0.),30.)*1.5;',
-'    day=d*(.025+1.35*lit);day=mix(day,vec3(.92,.95,1.)*(.03+1.05*lit),cl);day+=vec3(.9,.95,1.)*sp*lit*(1.-cl);',
+'    float sp=ax.b*pow(max(dot(reflect(-SUN,n),vec3(0.,0.,1.)),0.),38.)*2.1;',
+'    day=d*(.03+1.62*lit);day=mix(day,vec3(.96,.98,1.)*(.035+1.30*lit),cl);day+=vec3(.9,.95,1.)*sp*lit*(1.-cl);',
 '    day+=vec3(1.,.72,.36)*ax.g*ax.g*rs(.04,-.16,dif)*2.2*(1.-cl*.85);',
 '   }else if(ty<1.5||ty<2.5){',
-'    vec2 tj=tu;tj.x+=T*.003*(.6+.4*cos(tu.y*18.85));vec3 d=texture2D(uA,tj).rgb;d=mix(vec3(dot(d,vec3(.33))),d,1.18);',
-'    day=d*(.025+1.3*lit);day*=1.+.05*sin(tu.y*170.+sin(tu.x*26.+T*.04)*1.6)*(ty<1.5?1.:.5);',
+'    float jet=.0042*sin(tu.y*31.4+.6)+.0016*sin(tu.y*75.+2.);float ph0=fract(T*.022),ph1=fract(T*.022+.5);vec2 t0=tu-vec2(jet*ph0*14.,0.),t1=tu-vec2(jet*ph1*14.,0.);vec3 d=mix(texture2D(uA,t0).rgb,texture2D(uA,t1).rgb,abs(ph0-.5)*2.);d=pow(d,vec3(.86));d=mix(vec3(dot(d,vec3(.33))),d,ty<1.5?1.42:1.3);d*=vec3(1.06,1.0,.94);',
+'    day=d*(.03+1.52*lit);day*=1.+.06*sin(tu.y*170.+sin(tu.x*26.+T*.04)*1.6)*(ty<1.5?1.:.5);',
+'    if(ty>1.5){float dn=dot(nr,SUN);float tq=-dot(nr,n)/(abs(dn)>.05?dn:.05);if(tq>0.){vec3 Qs=n+SUN*tq;float rq=length(Qs);if(rq>1.25&&rq<2.35){float al=clamp(texture2D(uB,vec2((rq-1.25)/1.10,.75)).r*1.25,0.,1.)*rs(1.25,1.32,rq)*rs(2.35,2.28,rq);day*=1.-.88*al;}}}',
 '   }else{',
-'    vec3 d=texture2D(uA,tu).rgb;day=d*(.03+1.3*lit);day*=1.+.035*sin(tu.y*70.+sin(tu.x*12.+T*.03)*.8);',
+'    vec3 d=texture2D(uA,tu).rgb;d=mix(vec3(dot(d,vec3(.33))),d,ty>3.5?1.35:1.18);if(ty>3.5)d*=vec3(1.10,.94,.84);else d*=vec3(.94,1.03,1.02);day=d*(.03+1.5*lit);day*=1.+.035*sin(tu.y*70.+sin(tu.x*12.+T*.03)*.8);',
 '   }',
 '   float limb=pow(n.z,.55);day*=.55+.45*limb;',
-'   float fre=pow(1.-n.z,2.6);day+=atm*fre*(.10+1.10*lit)*aw*(ty<.5?1.35:1.);',
+'   float fre=pow(1.-n.z,2.4);day+=atm*fre*(.10+1.35*lit)*aw*(ty<.5?1.55:1.15);',
 '   float tm=rs(.0,.2,dif)*rs(.42,.12,dif);day+=vec3(1.,.55,.28)*tm*fre*.50*aw;',
 '   float edge=rs(1.,.992,r);col=mix(col,day,edge*PM);}',
 '  if(ringA>0.&&ringFront>.5)col=mix(col,ringC,ringA*PM);',
@@ -60529,7 +60552,7 @@ var FS='precision highp float;uniform vec2 R;uniform float T;uniform vec2 CAM;un
 ' }',
 ' float fa;vec3 fk=rocks(uv,asp,fa,1.);col=mix(col,fk,fa*.92);',
 ' vec2 vq=gl_FragCoord.xy/R-.5;col*=1.-dot(vq,vq)*.75;',
-' col=1.-exp(-col*1.55);col=pow(max(col,vec3(0.)),vec3(.90));',
+' col*=1.12;col=clamp((col*(2.51*col+.03))/(col*(2.43*col+.59)+.14),0.,1.);col=pow(col,vec3(.84));float gl2=dot(col,vec3(.299,.587,.114));col=mix(vec3(gl2),col,1.16);col=col*col*(3.-2.*col)*.35+col*.65;',
 ' col+=(h21(gl_FragCoord.xy+fract(T)*61.)-.5)*.010;',
 ' gl_FragColor=vec4(col,1.);}'
 ].join('\n');
@@ -60792,5 +60815,6 @@ window.LREST={get:get,week:week,paint:paint};
 (function w(){var v=D.getElementById('view-certificates');if(!v){setTimeout(w,300);return}new MutationObserver(soon).observe(v,{attributes:true,attributeFilter:['class']});mount()})();
 setTimeout(function(){chips()},1500);
 })();
-</script></body>
+</script><script id="lr-pro-gate">window.lrProNow=function(){try{var s=(typeof state!=='undefined'?state:window.state)||{},u=s.user||{};return !!(u.isPro&&(!u.proUntil||u.proUntil>Date.now()));}catch(e){return false;}};
+window.lrProGate=function(what){if(window.lrProNow())return true;try{showToast(what+' is for PRO members. Open Premium to unlock it.');}catch(e){}try{setTimeout(function(){openSubscriptionModal();},500);}catch(e){}return false;};</script></body>
 </html>
