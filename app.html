@@ -12557,6 +12557,34 @@ body.ws-lock{overflow:hidden}
 </style><style id="ex-css">.lu-langsel{min-height:44px;max-width:100%;padding:0 12px;border-radius:14px;border:1px solid rgba(148,163,184,.3);background:rgba(15,23,42,.85);color:#f1f5f9;font:700 14px inherit}
 .vx-sheet .lu-langsel,.vx-box .lu-langsel{width:100%;margin-bottom:8px}
 #lu-sub,.vx-cap,.lu-sub{white-space:pre-line}
+</style><style id="em3v-css">
+.vx-orbw{position:relative}
+.vx-em{position:absolute;inset:0;display:none;border-radius:30px;isolation:isolate}
+.vx.em3 .vx-orbw{width:min(70vw,300px);height:min(84vw,360px,42vh)}
+.vx.em3 #vx-orb{display:none}
+.vx.em3 .vx-em{display:block}
+.vx-em::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(75% 60% at 50% 36%,rgba(139,92,246,.34),rgba(20,16,48,0) 72%),linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.01));border:1px solid rgba(196,181,253,.16);box-shadow:0 24px 60px -30px rgba(0,0,0,.8)}
+.vx-em::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;box-shadow:0 0 0 2px rgba(236,72,153,.9),0 0 30px 2px rgba(236,72,153,.4);opacity:0;transition:opacity .35s}
+.vx[data-ph=lis] .vx-em::after,.vx[data-ph=hear] .vx-em::after{opacity:1;animation:em3Pulse 1.8s ease-in-out infinite}
+.vx-em .em3-cv{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:inherit;animation:em3In .8s ease both}
+@keyframes em3In{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.vx-em::after,.vx-em .em3-cv{animation:none}}
+</style><style id="em3-css">
+.spk-stage{position:relative;width:min(70vw,300px);aspect-ratio:5/6;max-height:42vh;display:grid;place-items:center;border-radius:30px;isolation:isolate;flex:none}
+.spk-stage::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(75% 60% at 50% 36%,rgba(45,212,191,.30),rgba(13,30,36,0) 72%),linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.01));border:1px solid rgba(153,246,228,.14);box-shadow:0 24px 60px -30px rgba(0,0,0,.8);opacity:0;transition:opacity .6s}
+.spk-stage.av::before{opacity:1}
+.spk-stage::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;box-shadow:0 0 0 2px rgba(255,122,107,.9),0 0 30px 2px rgba(255,122,107,.4);opacity:0;transition:opacity .35s}
+.spk-stage.av[data-ph="listen"]::after,.spk-stage.av[data-ph="hear"]::after,.spk-stage.av[data-ph="quiet"]::after{opacity:1;animation:em3Pulse 1.8s ease-in-out infinite}
+@keyframes em3Pulse{50%{opacity:.4}}
+.spk-stage .em3-cv{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:inherit;opacity:0;transition:opacity .8s ease}
+.spk-stage.av .em3-cv{opacity:1}
+.spk-stage.av .spk-bloom{display:none}
+.spk-live{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:none;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;background:rgba(8,20,24,.74);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font-size:12px;font-weight:800;letter-spacing:.02em;color:#ffd9d3;white-space:nowrap}
+.spk-live i{width:7px;height:7px;border-radius:50%;background:#ff7a6b;animation:em3Pulse 1s ease-in-out infinite}
+.spk-stage.av[data-ph="listen"] .spk-live,.spk-stage.av[data-ph="hear"] .spk-live,.spk-stage.av[data-ph="quiet"] .spk-live{display:inline-flex}
+@media (max-height:700px){.spk-stage{max-height:34vh}}
+@media (max-height:600px){.spk-stage{max-height:28vh}}
+@media (prefers-reduced-motion:reduce){.spk-stage::after,.spk-live i{animation:none}}
 </style><style id="ex2-css">.spk-core.emo{background:linear-gradient(145deg,#fde68a,#fb923c)}
 .spk-core .spk-emo{font-size:clamp(34px,11vw,56px);line-height:1;animation:spkEmo .6s ease-out}
 @keyframes spkEmo{0%{transform:scale(.4) rotate(-12deg);opacity:0}60%{transform:scale(1.2) rotate(6deg)}100%{transform:scale(1) rotate(0);opacity:1}}
@@ -21395,10 +21423,12 @@ rdAssemble();
 
         function lunaSetEmo(name, revertMs) {
             if (!LU_EMO[name]) name = 'neutral'; LU.emo = name; const E = LU_EMO[name];
+            let em = null; try { em = VX.em; } catch (e) { }
+            if (em && cert.vxOpen) em.emote(name === 'shy' ? 'happy' : name, revertMs || 3200);
             const st = document.getElementById('lu-stage'), fg = document.getElementById('lu-fig'); if (!st || !fg) return;
             st.className = st.className.replace(/\be-\w+/g, '').trim() + ' e-' + name;
             fg.dataset.e = E.e; fg.dataset.b = E.b; if (!LU.speaking) fg.dataset.m = E.m;
-            if (E.fx.length) lunaFx(E.fx);
+            if (E.fx.length && !(em && cert.vxOpen)) lunaFx(E.fx);
             LU.kick = ({ laugh: 1.4, surprised: -1.8, scold: 1.2, proud: .8, shy: -.8 }[name]) || 0;
             clearTimeout(LU.settle); if (revertMs) LU.settle = setTimeout(() => { if (!LU.speaking && !LU.busy) lunaSetEmo('neutral'); }, revertMs);
         }
@@ -21479,9 +21509,10 @@ Learner name: ${(state.user.name || 'friend').split(' ')[0]}.`;
         /* voice */
         async function lunaTTS(text, emo) {
             const key = aiKey(); if (!key) throw 0;
-            for (const [model, voice] of [['gpt-4o-mini-tts', 'coral'], ['tts-1', 'nova']]) {
+            for (const [model, voice] of [['gpt-4o-mini-tts', 'coral'], ['tts-1', 'coral']]) { /* the same voice in both: never a second voice */
                 const body = { model, voice, input: text, response_format: 'mp3' };
-                if (model === 'gpt-4o-mini-tts') body.instructions = LU_VOICE + (LU_EMO[emo] || LU_EMO.neutral).tts; else body.speed = .95;
+                const SL = LU.sayLang && LU.sayLang !== 'en' && typeof trL === 'function' ? trL(LU.sayLang) : null;
+                if (model === 'gpt-4o-mini-tts') body.instructions = SL ? 'Voice: the same clear, warm, natural young woman examiner. Speak ' + SL.n + ' (' + SL.nat + ') fluently like a native speaker, with its natural pronunciation and intonation. Tone now: ' + (LU_EMO[emo] || LU_EMO.neutral).tts : LU_VOICE + (LU_EMO[emo] || LU_EMO.neutral).tts; else body.speed = .95;
                 try { const r = await lrAIFetch('https://api.openai.com/v1/audio/speech', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key }, body: JSON.stringify(body) }); if (r.ok) return await r.arrayBuffer(); } catch (e) { }
             }
             throw 0;
@@ -21500,8 +21531,10 @@ Learner name: ${(state.user.name || 'friend').split(' ')[0]}.`;
             return new Promise(res => {
                 if (!('speechSynthesis' in window)) return res(false);
                 try {
-                    speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text), vs = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang));
-                    const v = vs.find(v => /female|samantha|zira|jenny|aria|google uk english female|karen|moira|tessa/i.test(v.name)) || vs[0]; if (v) u.voice = v; u.lang = 'en-US'; u.pitch = 1.18; u.rate = .93;
+                    const SL = LU.sayLang && LU.sayLang !== 'en' ? LU.sayLang.split('-')[0].toLowerCase() : '';
+                    speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text), vs = speechSynthesis.getVoices().filter(v => SL ? String(v.lang).toLowerCase().replace('_', '-').split('-')[0] === SL : /^en/i.test(v.lang));
+                    if (SL && !vs.length) return res(false); /* no voice for that language on this phone: the subtitle stays */
+                    const v = vs.find(v => /female|samantha|zira|jenny|aria|google uk english female|karen|moira|tessa/i.test(v.name)) || vs[0]; if (v) u.voice = v; u.lang = v ? v.lang : 'en-US'; u.pitch = 1.18; u.rate = .93;
                     const done = () => res(true); u.onend = done; u.onerror = done; LU.utter = u; speechSynthesis.speak(u);
                     setTimeout(done, text.split(/\s+/).length * 650 + 3500);
                 } catch (e) { res(false); }
@@ -21679,7 +21712,7 @@ Learner name: ${(state.user.name || 'friend').split(' ')[0]}.`;
             v = document.createElement('div'); v.id = 'vx'; v.className = 'vx'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-label', 'Speaking practice'); v.dataset.ph = 'idle';
             v.innerHTML = `<div class="vx-mesh"><i></i><i></i><i></i></div>
                 <div class="vx-top"><button class="vx-ib" onclick="vxClose()" aria-label="Minimise"><i class="fa-solid fa-chevron-down"></i></button><button class="vx-pill" onclick="vxSheet('set')"><span id="vx-mode"></span><i class="fa-solid fa-sliders"></i></button><button class="vx-ib" id="lu-mute" onclick="lunaMute()" aria-label="Examiner voice on or off"><i class="fa-solid fa-volume-high"></i></button></div>
-                <div class="vx-mid"><div class="vx-orbw" onclick="vxMain()"><canvas id="vx-orb" aria-hidden="true"></canvas></div>
+                <div class="vx-mid"><div class="vx-orbw" onclick="vxMain()"><canvas id="vx-orb" aria-hidden="true"></canvas><div class="vx-em" id="vx-em" aria-hidden="true"></div></div>
                     <div class="vx-stat"><i></i><span id="lu-st">tap to start</span></div>
                     <div class="vx-who" id="vx-who"></div><div class="vx-cap" id="lu-sub" data-vx="1" style="display:none" aria-live="polite"></div>
                     <div id="lu-start" class="vx-hello"><h2>Talk with your AI examiner</h2><p>Answer out loud in English. It listens, understands what you said and answers you with its own voice.</p></div>
@@ -21699,11 +21732,13 @@ Learner name: ${(state.user.name || 'friend').split(' ')[0]}.`;
         }
         function vxOpen() {
             const v = vxBuild(); LU.stageEl = v; cert.vxOpen = true; v.classList.add('open'); document.body.style.overflow = 'hidden';
+            if (VX.em) VX.em.start();
+            else if (!VX.emP && window.lrEmmaLoad) VX.emP = lrEmmaLoad().then(() => Emma3D.create(document.getElementById('vx-em'), { url: 'examiner.glb?v=2' })).then(a => { VX.em = a; v.classList.add('em3'); if (v.classList.contains('open')) a.start(); }).catch(e => console.warn('emma 3d', e));
             vxSync(); if (LU.on && !LU.busy && !LU.speaking && !LU.want) lunaStatus('tap to continue'); vxLoop();
         }
         function vxHide() {
             const v = document.getElementById('vx'); if (!v || !v.classList.contains('open')) return;
-            vxPrepStop(); lunaStop(); v.classList.remove('open'); vxSheet(); document.body.style.overflow = ''; cancelAnimationFrame(VX.raf); VX.raf = 0;
+            vxPrepStop(); lunaStop(); v.classList.remove('open'); vxSheet(); document.body.style.overflow = ''; cancelAnimationFrame(VX.raf); VX.raf = 0; if (VX.em) VX.em.stop();
         }
         function vxClose() { cert.vxOpen = false; vxHide(); const b = document.getElementById('vx-launch-t'); if (b) b.textContent = LU.on ? 'Continue the conversation' : 'Start speaking'; }
         function vxMicPossible() { return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia) && window.isSecureContext !== false; }
@@ -21803,7 +21838,12 @@ Learner name: ${(state.user.name || 'friend').split(' ')[0]}.`;
                 VX.rot += (ph === 'think' ? .035 : .004 + VX.amp * .02);
                 const icon = ph === 'lis' || ph === 'hear' ? 'fa-arrow-up' : ph === 'spk' ? 'fa-stop' : ph === 'think' ? 'fa-circle-notch fa-spin' : ph === 'prep' ? 'fa-play' : 'fa-microphone';
                 const mb = document.getElementById('lu-mic'); if (mb) { if (icon !== VX.icon) { VX.icon = icon; mb.innerHTML = '<i class="fa-solid ' + icon + '"></i>'; mb.setAttribute('aria-label', { 'fa-arrow-up': 'Send my answer', 'fa-stop': 'Stop and talk', 'fa-play': 'Start talking now' }[icon] || 'Start talking'); } mb.style.setProperty('--lv', (ph === 'lis' || ph === 'hear' ? VX.amp : 0).toFixed(2)); }
-                vxDrawOrb(t, ph); vxDrawWave(t, ph);
+                if (VX.em) {
+                    /* Emma's state follows the conversation; her lips follow the voice level */
+                    if (ph !== VX.emPh) { VX.emPh = ph; VX.em.setState(ph === 'lis' || ph === 'hear' ? 'listen' : ph === 'think' ? 'think' : 'idle'); VX.em.speak(ph === 'spk' ? { level: () => VX.emLv } : null); }
+                    VX.emLv = ph === 'spk' ? lv : 0; if (ph === 'hear' && lv > .12) VX.em.hear(lv);
+                } else vxDrawOrb(t, ph);
+                vxDrawWave(t, ph);
             };
             VX.raf = requestAnimationFrame(f);
         }
@@ -27766,7 +27806,10 @@ const mentorAvatarCache = {};
         const lrQ = { n: 0, w: [] };
         async function lrBusyFetch(url, init, tries) {
             tries = tries == null ? 3 : tries;
-            if (lrQ.n >= 3) await new Promise(r => lrQ.w.push(r));
+            /* what the person is waiting for right now (hi) goes to the front of the line and may use one extra slot,
+               so background work (voice lines fetched ahead) never holds up the answer on screen */
+            const hi = !!(init && init.hi), cap = hi ? 4 : 3;
+            while (lrQ.n >= cap) await new Promise(r => hi ? lrQ.w.unshift(r) : lrQ.w.push(r));
             lrQ.n++;
             try {
                 for (let i = 0; ; i++) {
@@ -27787,7 +27830,7 @@ const mentorAvatarCache = {};
                 const f = o.body.get('file'), fl = {}; o.body.forEach((v, n) => { if (n !== 'file') fl[n] = String(v); });
                 p.fields = fl; p.mime = (f && f.type) || 'audio/webm'; p.fname = (f && f.name) || 'speech.webm'; p.audio = f ? await lrB64(f) : '';
             } else { try { p.body = JSON.parse(o.body || '{}'); } catch (e) { p.body = {}; } }
-            const r = await lrBusyFetch(LR_AI_PROXY, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(p), signal: o.signal });
+            const r = await lrBusyFetch(LR_AI_PROXY, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(p), signal: o.signal, hi: !!o.hi });
             let j; try { j = await r.json(); } catch (e) { j = { ok: false, error: 'upstream' }; }
             if (!j || !j.ok) { const e = (j && j.error) || 'upstream', st = e === 'key' ? 401 : (e === 'limit' || e === 'quota') ? 429 : e === 'model' ? 404 : 502; return new Response(JSON.stringify({ error: { code: e, message: e } }), { status: st, headers: { 'Content-Type': 'application/json' } }); }
             if (j.b64) { const s = atob(j.b64), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return new Response(u, { status: 200, headers: { 'Content-Type': j.mime || 'audio/mpeg' } }); }
@@ -34981,82 +35024,155 @@ window.kgLive = function () {
     const saveSet = () => lsSet('lr_spk_set', SET);
     const SEL = { part: 0 };
 
-    /* ---------- examiner voice: natural (prefetched) with instant device fallback ---------- */
-    const TTS = {
-        cache: new Map(), audio: null, cur: null,
-        aiOn() { return SET.voice === 'ai' && aiOk(); },
-        prefetch(text) {
-            if (!this.aiOn() || !text) return null;
-            if (this.cache.has(text)) return this.cache.get(text);
-            const p = (async () => {
-                for (const model of ['gpt-4o-mini-tts', 'tts-1']) {
-                    try {
-                        const body = { model, voice: 'coral', input: text, response_format: 'mp3' };
-                        if (model === 'gpt-4o-mini-tts') body.instructions = '' + accentInstr() + '';
-                        const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 15000);
-                        let r; try { r = await lrAIFetch('https://api.openai.com/v1/audio/speech', { method: 'POST', signal: ctl.signal, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + (typeof aiKey === 'function' ? aiKey() : '') }, body: JSON.stringify(body) }); } finally { clearTimeout(to); }
-                        if (!r || !r.ok) { if (r && (r.status === 401 || r.status === 429)) { TTS.down = Date.now(); return null; } continue; }
-                        const b = await r.blob(); if (b && b.size > 600) return URL.createObjectURL(b);
-                    } catch (e) { }
-                }
-                return null;
-            })();
-            this.cache.set(text, p); return p;
+    /* ---------- Emma in 3D: loaded on first use; the animated circle stays when 3D is not possible ---------- */
+    const AV = {
+        a: null, p: null, sp: null, s: 'idle',
+        script() {
+            if (window.Emma3D) return Promise.resolve();
+            return this.sp || (this.sp = new Promise((res, rej) => { const el = document.createElement('script'); el.src = 'emma3d.js?v=2'; el.async = true; el.onload = res; el.onerror = () => { this.sp = null; rej(new Error('emma3d.js')); }; document.head.appendChild(el); }));
         },
-        voice() {
+        warm() { if (this.p || this.warmed) return; this.warmed = true; const go = () => this.script().then(() => Emma3D.preload('examiner.glb?v=2')).catch(() => { this.warmed = false; }); if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 4000 }); else setTimeout(go, 1500); },
+        load() {
+            if (this.p) return this.p;
+            this.p = (async () => {
+                await this.script();
+                const host = $('spk-stage'); if (!host) return null;
+                const a = await Emma3D.create(host, { url: 'examiner.glb?v=2' });
+                this.a = a; host.classList.add('av'); a.setState(this.s);
+                if (SP.open && !SP.done) a.start(); else a.render();
+                return a;
+            })().catch(e => { console.warn('emma 3d', e); return null; });
+            return this.p;
+        },
+        st(s) { this.s = s; if (this.a) this.a.setState(s); },
+        emo(e, ms) { if (!this.a) return false; this.a.emote(e, ms); return true; },
+        speak(o) { if (this.a) this.a.speak(o); },
+        pulse() { if (this.a) this.a.pulse(); },
+        hear(l) { if (this.a) this.a.hear(l); },
+        nod() { if (this.a) this.a.nod(.6); },
+        on(v) { if (!this.a) return; if (v) this.a.start(); else this.a.stop(); }
+    };
+
+    window.lrEmmaLoad = () => AV.script();
+
+    /* ---------- examiner voice: ONE natural voice for the whole test ----------
+       Everything Emma says (questions, reactions, "Ask Emma" answers) is the same voice. Lines are fetched ahead,
+       one at a time in the background, and kept on this device, so the next test starts at once; the line she
+       needs now always goes to the front of the line. Only if the natural voice cannot be reached at all does the
+       test switch to the device voice, once, and then stays with it: never two voices taking turns. */
+    const TTS = {
+        cache: new Map(), audio: null, cur: null, q: [], qn: 0, dev: false,
+        aiOn() { return SET.voice === 'ai' && aiOk() && !this.dev; },
+        key(text, tone) { return SET.accent + '|' + (tone || '') + '|' + text; },
+        box() { try { if (!this.bx && window.caches && window.isSecureContext) this.bx = caches.open('lr-tts-1').catch(() => null); } catch (e) { } return this.bx || null; },
+        url(k) { let h = 2166136261, g = 5381; for (let i = 0; i < k.length; i++) { const c = k.charCodeAt(i); h = Math.imul(h ^ c, 16777619); g = Math.imul(g, 33) ^ c; } return location.origin + '/__tts/' + (h >>> 0).toString(36) + (g >>> 0).toString(36) + k.length + '.mp3'; },
+        async load(text, tone, hi) {
+            const key = this.key(text, tone), bx = this.box(), cu = this.url(key);
+            if (bx) { try { const c = await bx, hit = c && await c.match(cu); if (hit) { const b = await hit.blob(); if (b.size > 600) return URL.createObjectURL(b); } } catch (e) { } }
+            for (const model of ['gpt-4o-mini-tts', 'tts-1']) {
+                try {
+                    const body = { model, voice: 'coral', input: text, response_format: 'mp3' };
+                    if (model === 'gpt-4o-mini-tts') body.instructions = accentInstr(tone);
+                    const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 25000);
+                    let r; try { r = await lrAIFetch('https://api.openai.com/v1/audio/speech', { method: 'POST', hi: !!hi, signal: ctl.signal, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + (typeof aiKey === 'function' ? aiKey() : '') }, body: JSON.stringify(body) }); } finally { clearTimeout(to); }
+                    if (!r || !r.ok) { if (r && r.status === 401) return null; continue; }
+                    const b = await r.blob(); if (!b || b.size <= 600) continue;
+                    if (bx) bx.then(c => c && c.put(cu, new Response(b, { headers: { 'Content-Type': 'audio/mpeg' } }))).catch(() => { });
+                    return URL.createObjectURL(b);
+                } catch (e) { }
+            }
+            return null;
+        },
+        /* the voice line as a playable url (or null); hi = needed now */
+        get(text, tone, hi) {
+            if (!text || !this.aiOn()) return Promise.resolve(null);
+            const key = this.key(text, tone); let e = this.cache.get(key);
+            if (!e) {
+                e = { text, tone, wait: true }; e.p = new Promise(r => { e.res = r; });
+                e.p.then(u => { if (!u) { if (this.cache.get(key) === e) this.cache.delete(key); } else if (window.Emma3D) Emma3D.analyse(u).catch(() => { }); });
+                this.cache.set(key, e);
+                if (!hi) { this.q.push(e); this.pump(); }
+            }
+            if (hi && e.wait) { e.wait = false; const i = this.q.indexOf(e); if (i >= 0) this.q.splice(i, 1); this.load(text, tone, true).then(e.res, () => e.res(null)); }
+            return e.p;
+        },
+        prefetch(text, tone) { if (text) this.get(text, tone, false); return null; },
+        pump() {
+            while (this.qn < 1 && this.q.length) {
+                const e = this.q.shift(); if (!e.wait) continue; e.wait = false; this.qn++;
+                this.load(e.text, e.tone, false).then(e.res, () => e.res(null)).finally(() => { this.qn--; this.pump(); });
+            }
+        },
+        voice(lang) {
             try {
+                if (lang && lang !== 'en') { const p = lang.split('-')[0].toLowerCase(), vs = speechSynthesis.getVoices().filter(v => String(v.lang).toLowerCase().replace('_', '-').split('-')[0] === p); return vs.find(v => /female|google/i.test(v.name)) || vs[0] || null; }
                 const vs = speechSynthesis.getVoices().filter(v => /^en[-_]/i.test(v.lang) || /^en$/i.test(v.lang)); if (!vs.length) return null;
                 const pref = [/Google UK English Female/i, /Sonia|Libby|Maisie|Serena|Kate|Martha/i, /en[-_]GB/i, /Google US English/i, /Samantha|Aria|Jenny|Zira/i];
                 for (const re of pref) { const v = vs.find(x => re.test(x.name) || re.test(x.lang)); if (v) return v; }
                 return vs[0];
             } catch (e) { return null; }
         },
-        async say(text, token) { try { await this._say(text, token); } catch (e) { console.warn('tts', e); } },
-        async _say(text, token) {
+        /* o: { tone, soft (a reaction or translation: rather silent than in another voice), wait (ms), lang } */
+        async say(text, token, o) { try { return await this._say(text, token, o || {}); } catch (e) { console.warn('tts', e); return false; } },
+        async _say(text, token, o) {
             this.stop();
-            if (!text) return;
-            if (this.aiOn() && !(this.down && Date.now() - this.down < 300000)) {
-                const had = this.cache.has(text), p = this.prefetch(text);
-                const url = await Promise.race([p, sleep(had ? 6000 : 2600).then(() => null)]);
-                if (token !== SP.tok) return;
-                if (url && await this.play(url, token)) return;
-                if (token !== SP.tok) return;
+            if (!text) return false;
+            if (this.aiOn()) {
+                let url = await Promise.race([this.get(text, o.tone, true), sleep(o.wait || 15000).then(() => null)]);
+                if (token !== SP.tok) return false;
+                if (!url && !o.soft && this.aiOn()) { url = await Promise.race([this.get(text, o.tone, true), sleep(10000).then(() => null)]); if (token !== SP.tok) return false; }
+                if (url) {
+                    const r = await this.play(url, token);
+                    if (r === true) return true;
+                    if (token !== SP.tok) return false;
+                    if (r === 'blocked') { pause(); return false; }
+                }
+                if (o.soft) return false;
+                this.dev = true; toast('The natural voice is not available right now, so Emma uses your device voice for the rest of this test.');
             }
-            await this.device(text, token);
+            if (o.lang && o.lang !== 'en' && !this.voice(o.lang)) return false; /* no device voice for that language: the subtitle stays */
+            await this.device(text, token, o.lang); return true;
         },
-        play(url, token) {
+        async play(url, token) {
+            let env = null; try { if (window.Emma3D) env = await Promise.race([Emma3D.analyse(url), sleep(400).then(() => null)]); } catch (e) { }
+            if (token !== SP.tok) return false;
             return new Promise(res => {
-                let done = false; const fin = (ok) => { if (done) return; done = true; clearTimeout(w); res(ok); };
+                let done = false; const fin = (ok) => { if (done) return; done = true; clearTimeout(w); clearTimeout(w2); AV.speak(null); res(ok); };
                 const a = this.audio || (this.audio = new Audio()); a.preload = 'auto';
                 a.onended = () => fin(true); a.onerror = () => fin(false);
                 a.src = url; try { a.playbackRate = SET.speed; } catch (e) { }
-                this.cur = { fin };
+                this.cur = { fin }; let w2 = 0;
                 const w = setTimeout(() => fin(a.currentTime > 0), 45000);
-                a.onloadedmetadata = () => { if (isFinite(a.duration)) { clearTimeout(w); setTimeout(() => fin(true), (a.duration / (SET.speed || 1)) * 1000 + 2500); } };
-                const pr = a.play(); if (pr && pr.catch) pr.catch(() => fin(false));
+                a.onloadedmetadata = () => { if (isFinite(a.duration)) { clearTimeout(w); w2 = setTimeout(() => fin(true), (a.duration / (SET.speed || 1)) * 1000 + 2500); } };
+                AV.speak({ audio: a, env });
+                const pr = a.play(); if (pr && pr.catch) pr.catch((er) => fin(er && er.name === 'NotAllowedError' ? 'blocked' : false));
             });
         },
-        async device(text, token) {
-            if (!('speechSynthesis' in window)) { await sleep(Math.min(6000, words(text) * 330 + 600)); return; }
+        async device(text, token, lang) {
+            if (!('speechSynthesis' in window)) { AV.speak({}); await sleep(Math.min(6000, words(text) * 330 + 600)); AV.speak(null); return; }
             try { speechSynthesis.cancel(); } catch (e) { }
             if (!speechSynthesis.getVoices().length) await Promise.race([new Promise(r => { speechSynthesis.onvoiceschanged = () => r(); }), sleep(900)]);
-            const parts = String(text).match(/[^.!?]+[.!?]*\s*/g) || [text]; const v = this.voice();
-            for (const part of parts) {
-                if (token !== SP.tok) return; const t = part.trim(); if (!t) continue;
-                await new Promise(res => {
-                    let done = false; const fin = () => { if (done) return; done = true; clearTimeout(w); clearInterval(ka); res(); };
-                    const u = new SpeechSynthesisUtterance(t); u.lang = (v && v.lang) || 'en-GB'; try { if (v) u.voice = v; } catch (e) { }
-                    u.rate = Math.min(1.4, 1.0 * SET.speed); u.pitch = 1; u.onend = fin; u.onerror = fin;
-                    this.cur = { fin }; const w = setTimeout(fin, words(t) * 520 / SET.speed + 2500);
-                    const ka = setInterval(() => { try { if (speechSynthesis.paused) speechSynthesis.resume(); } catch (e) { } }, 4000);
-                    try { speechSynthesis.speak(u); } catch (e) { fin(); }
-                });
-            }
+            const parts = String(text).match(/[^.!?。！？]+[.!?。！？]*\s*/g) || [text]; const v = this.voice(lang);
+            try {
+                for (const part of parts) {
+                    if (token !== SP.tok) return; const t = part.trim(); if (!t) continue;
+                    await new Promise(res => {
+                        let done = false; const fin = () => { if (done) return; done = true; clearTimeout(w); clearInterval(ka); res(); };
+                        const u = new SpeechSynthesisUtterance(t); u.lang = (v && v.lang) || (lang && lang !== 'en' ? lang : 'en-GB'); try { if (v) u.voice = v; } catch (e) { }
+                        u.rate = Math.min(1.4, 1.0 * SET.speed); u.pitch = 1; u.onend = fin; u.onerror = fin;
+                        u.onstart = () => AV.speak({}); u.onboundary = () => AV.pulse();
+                        this.cur = { fin }; const w = setTimeout(fin, words(t) * 520 / SET.speed + 2500);
+                        const ka = setInterval(() => { try { if (speechSynthesis.paused) speechSynthesis.resume(); } catch (e) { } }, 4000);
+                        try { speechSynthesis.speak(u); } catch (e) { fin(); }
+                    });
+                }
+            } finally { AV.speak(null); }
         },
         stop() {
             try { if (this.audio) { this.audio.pause(); } } catch (e) { }
             try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch (e) { }
             const c = this.cur; this.cur = null; if (c) c.fin(true);
+            AV.speak(null);
         },
         unlock() { // called from a tap so that later audio is allowed to play
             try {
@@ -35137,7 +35253,7 @@ window.kgLive = function () {
             const ext = /mp4|m4a/.test(blob.type) ? 'm4a' : /ogg/.test(blob.type) ? 'ogg' : 'webm';
             for (const model of ['gpt-4o-mini-transcribe', 'whisper-1']) {
                 try { const fd = new FormData(); fd.append('file', blob, 'answer.' + ext); fd.append('model', model); fd.append('language', 'en'); fd.append('response_format', 'json'); fd.append('prompt', 'An English learner answering IELTS speaking questions.');
-                    const r = await lrAIFetch('https://api.openai.com/v1/audio/transcriptions', { method: 'POST', headers: { Authorization: 'Bearer ' + (typeof aiKey === 'function' ? aiKey() : '') }, body: fd });
+                    const r = await lrAIFetch('https://api.openai.com/v1/audio/transcriptions', { method: 'POST', hi: true, headers: { Authorization: 'Bearer ' + (typeof aiKey === 'function' ? aiKey() : '') }, body: fd });
                     if (r.ok) { const j = await r.json(); const t = String(j.text || '').trim(); return /^(thank you\.?|thanks for watching\.?|you\.?|\.)$/i.test(t) ? '' : t; } } catch (e) { }
             }
             return '';
@@ -35207,7 +35323,7 @@ window.kgLive = function () {
             <div class="spk-prog" id="spk-prog"></div>
             <div class="spk-main" id="spk-mainarea">
                 <section class="spk-q"><span class="spk-who"><i></i>Examiner</span><p class="spk-lead" id="spk-lead"></p><p class="spk-qt" id="spk-q"></p><div class="spk-card" id="spk-card" hidden></div></section>
-                <div class="spk-mid"><div class="spk-bloom" id="spk-bloom" data-ph="idle" aria-hidden="true"><i></i><i></i><i></i><span class="spk-core">${ICON.mic}</span></div><p class="spk-st" id="spk-st" role="status" aria-live="polite"></p></div>
+                <div class="spk-mid"><div class="spk-stage" id="spk-stage" data-ph="idle" aria-hidden="true"><div class="spk-bloom" id="spk-bloom" data-ph="idle"><i></i><i></i><i></i><span class="spk-core">${ICON.mic}</span></div><span class="spk-live"><i></i>Listening</span></div><p class="spk-st" id="spk-st" role="status" aria-live="polite"></p></div>
                 <section class="spk-ans" id="spk-ansbox" hidden><div class="spk-ansh"><span>Your answer</span><span id="spk-meter"></span></div><p class="spk-ansp" id="spk-ans"></p><div class="spk-aim"><i id="spk-aim"></i></div></section>
                 <form class="spk-type" id="spk-type" hidden><textarea id="spk-ti" rows="3" maxlength="1500" placeholder="Type your answer in English…" autocomplete="off" spellcheck="false"></textarea><button class="spk-send" aria-label="Send answer">${ICON.check}</button></form>
             </div>
@@ -35237,7 +35353,8 @@ window.kgLive = function () {
     }
 
     function setPhase(ph, status) {
-        SP.ph = ph; const bl = $('spk-bloom'); if (bl) bl.dataset.ph = ph;
+        SP.ph = ph; const bl = $('spk-bloom'); if (bl) bl.dataset.ph = ph; const sg = $('spk-stage'); if (sg) sg.dataset.ph = ph;
+        AV.st({ listen: 'listen', hear: 'listen', quiet: 'listen', type: 'listen', busy: 'think', score: 'think' }[ph] || 'idle');
         const st = $('spk-st'); if (st && status != null) st.textContent = status;
         const go = $('spk-go'), gl = $('spk-gol'), gi = $('spk-goi'); if (!go) return;
         const M = { idle: ['Start the test', ICON.play, ''], spk: ['Answer now', ICON.mic, 't'], listen: ["I'm done", ICON.check, 'c'], hear: ["I'm done", ICON.check, 'c'], prep: ['Start speaking', ICON.mic, 'a'], busy: ['Please wait', ICON.wave, 'w'], type: ['Send answer', ICON.check, 'c'], paused: ['Continue', ICON.play, 't'], score: ['Marking…', ICON.wave, 'w'], done: ['Done', ICON.check, 'w'], quiet: ['Speak again', ICON.mic, 't'] }[ph] || ['', '', ''];
@@ -35279,8 +35396,8 @@ window.kgLive = function () {
 
     /* flow */
     async function openTest(exam, part, level) {
-        TTS.unlock();
-        const v = overlay(); v.classList.add('open'); v.dataset.exam = exam; v.dataset.coach = SET.coach; document.body.classList.add('spk-lock');
+        TTS.unlock(); TTS.dev = false;
+        const v = overlay(); AV.load(); AV.on(true); v.classList.add('open'); v.dataset.exam = exam; v.dataset.coach = SET.coach; document.body.classList.add('spk-lock');
         SP.open = true; SP.exam = exam; SP.part = part; SP.level = level; SP.steps = buildSteps(exam, part, level); SP.i = 0; SP.ans = []; SP.t0 = 0; SP.done = false;
         $('spk-mode').textContent = exam === 'ielts' ? 'IELTS Speaking' + (part ? '' : ' · Full test') : 'CEFR ' + level + ' Speaking' + (part ? '' : ' · Full test');
         $('spk-res').hidden = true; $('spk-res').innerHTML = ''; $('spk-mainarea').hidden = false; $('spk-prog').hidden = false; v.querySelector('.spk-bot').hidden = false; $('spk-clock').textContent = '0:00';
@@ -35324,7 +35441,7 @@ window.kgLive = function () {
         const longT = s.k === 'card';
         STT.start({
             sil: s.sil, max: s.max, quiet: longT ? 15000 : 9000, idle: longT ? 35000 : s.part === 3 ? 25000 : 20000,
-            onText: (t) => { if (tok !== SP.tok) return; if (SP.ph !== 'hear') setPhase('hear', STT.m === 'rec' ? 'Recording…' : 'Listening…'); const p = $('spk-ans'); p.textContent = t || (STT.m === 'rec' ? 'Recording your answer… tap “I’m done” when you finish.' : '…'); p.dataset.ph = t ? '' : '1'; SP.bump = Math.min(.55, (SP.bump || 0) + .22); const b = $('spk-mainarea'); if (b && p.scrollHeight > p.clientHeight) p.scrollTop = p.scrollHeight; },
+            onText: (t) => { if (tok !== SP.tok) return; if (SP.ph !== 'hear') setPhase('hear', STT.m === 'rec' ? 'Recording…' : 'Listening…'); const p = $('spk-ans'); p.textContent = t || (STT.m === 'rec' ? 'Recording your answer… tap “I’m done” when you finish.' : '…'); p.dataset.ph = t ? '' : '1'; SP.bump = Math.min(.55, (SP.bump || 0) + .22); AV.hear(SP.bump * 1.6); const b = $('spk-mainarea'); if (b && p.scrollHeight > p.clientHeight) p.scrollTop = p.scrollHeight; },
             onTick: (ms, heard) => {
                 if (tok !== SP.tok) return; const sec = ms / 1000, t = STT.text(), w = words(t);
                 $('spk-meter').textContent = mmss(sec) + (w ? ' · ' + w + (w === 1 ? ' word' : ' words') : '');
@@ -35384,12 +35501,18 @@ window.kgLive = function () {
         const m = SP.chat[SP.chat.length - 1];
         if (!o || !o.en) { m.en = 'Sorry, I could not answer just now. Try again.'; m.tr = ''; askRender(); return; }
         m.en = String(o.en).slice(0, 400); noteOpener(m.en); m.tr = String(o.tr || '').slice(0, 400); askRender();
-        try { await TTS.say(m.en, SP.tok); if (m.tr) await TTS.say(m.tr, SP.tok); } catch (e) { }
+        const emo = COACH_EMO[o.emo] ? o.emo : 'happy', tone = TONE[emo] || '', trTone = m.tr ? langTone(L) : '';
+        TTS.get(m.en, tone, true); if (m.tr) TTS.get(m.tr, trTone, true); AV.emo(emo, 4000);
+        try { const ok = await TTS.say(m.en, SP.tok, { tone, soft: true, wait: 9000 }); if (ok && m.tr) await TTS.say(m.tr, SP.tok, { tone: trTone, soft: true, wait: 5000, lang }); } catch (e) { }
     }
-    function accentInstr() {
+    function accentInstr(tone) {
         const A = { british: 'British English accent (southern England)', american: 'General American English accent', australian: 'Australian English accent' }[SET.accent] || 'British English accent';
-        return 'You are a friendly, professional IELTS speaking examiner. ' + A + ', clear, natural, warm but neutral. Natural conversational pace, not slow.';
+        if (tone && tone.indexOf('LANG:') === 0) return 'You are Emma, a friendly, professional speaking examiner: always the same calm young female voice. ' + tone.slice(5) + ' Natural conversational pace.';
+        return 'You are Emma, a friendly, professional IELTS speaking examiner: always the same calm young female voice. ' + A + ', clear, natural, warm. Natural conversational pace, not slow.' + (tone ? ' ' + tone : '');
     }
+    /* how a reaction is said: the same voice, only the mood changes */
+    const TONE = { laugh: 'Say it amused, with a light laugh in the voice.', scold: 'Say it as playful mock-strict teasing, like a loving big sister, never angry.', wink: 'Say it playful and cheeky.', proud: 'Say it genuinely impressed and warm.', think: 'Say it thoughtful.', happy: 'Say it warm and encouraging.' };
+    const langTone = (L) => 'LANG:Speak ' + L.n + (L.nat && L.nat !== L.n ? ' (' + L.nat + ')' : '') + ' fluently, like a native speaker of that language, with its natural pronunciation and intonation; the same voice, warm and lively.';
     const FILLERS = ['um', 'uh', 'er', 'erm', 'ah', 'hmm', 'you know', 'i mean', 'like', 'basically', 'actually', 'kind of', 'sort of'];
     const WEAK = ['very', 'good', 'really', 'thing', 'things', 'nice', 'bad', 'big', 'a lot'];
     function fillerHtml() {
@@ -35413,27 +35536,37 @@ window.kgLive = function () {
     }
     function miniDone() { try { return localStorage.getItem('lr_spk_mini') === new Date().toISOString().slice(0, 10); } catch (e) { return false; } }
     const COACH_EMO = { laugh: '😂', scold: '😤', wink: '😉', proud: '👏', think: '🤔', happy: '😊' };
-    function coachLang() { const c = SET.lang || (typeof aiLang === 'function' ? aiLang() : 'en'); return (typeof AI_LANGS !== 'undefined' && AI_LANGS.indexOf(c) >= 0) ? c : 'en'; }
+    function coachLang() { const c = SET.lang || 'en'; /* English first; the learner can pick one of the other 14 */ return (typeof AI_LANGS !== 'undefined' && AI_LANGS.indexOf(c) >= 0) ? c : 'en'; }
     async function react(s, text, tok) {
-        if (SET.coach === 'strict' || !text || !aiOk()) { await sleep(350); return; }
+        if (SET.coach === 'strict' || !text || !aiOk()) { AV.nod(); await sleep(350); return; }
         const lang = coachLang(), L = lang !== 'en' && typeof trL === 'function' ? trL(lang) : null, w = words(text);
         const style = SET.coach === 'friendly' ? 'warm and encouraging: short, sincere praise and one gentle tip' : 'charismatic, witty and playful, teasing kindly like a loving big sister: a funny mock-scolding for very short, lazy or off-topic answers (for example "Is that all? My grandma talks more at the bus stop!"), real enthusiastic praise for good answers';
         const sys = 'You are Emma, an IELTS/CEFR speaking examiner who is ' + style + '. The candidate has just answered. Return ONLY minified JSON {"en":string,"tr":string,"emo":"laugh|scold|wink|proud|think|happy"}. "en" = your reaction in natural English, 6 to 16 words, specific to what the candidate said, never a question. "tr" = ' + (L ? 'the same spirit in ' + L.n + ' (' + L.nat + '), one short sentence of at most 16 words, with a kind joke, gentle scolding or encouragement' : 'an empty string') + '. Never insult or mock appearance, family, religion or nationality.' + cheekyRule();
         let o = null;
+        AV.st('think');
         try {
             const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 6000);
-            let r; try { r = await lrAIFetch('https://api.openai.com/v1/chat/completions', { method: 'POST', signal: ctl.signal, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + (typeof aiKey === 'function' ? aiKey() : '') }, body: JSON.stringify({ model: LR_AI_MODEL, temperature: .95, max_tokens: 200, response_format: { type: 'json_object' }, messages: [{ role: 'system', content: sys }, { role: 'user', content: 'Question: ' + (s.q || '') + '\nAnswer (' + w + ' words): ' + text.slice(0, 700) }] }) }); } finally { clearTimeout(to); }
+            let r; try { r = await lrAIFetch('https://api.openai.com/v1/chat/completions', { method: 'POST', hi: true, signal: ctl.signal, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + (typeof aiKey === 'function' ? aiKey() : '') }, body: JSON.stringify({ model: LR_AI_MODEL, temperature: .95, max_tokens: 160, response_format: { type: 'json_object' }, messages: [{ role: 'system', content: sys }, { role: 'user', content: 'Question: ' + (s.q || '') + '\nAnswer (' + w + ' words): ' + text.slice(0, 700) }] }) }); } finally { clearTimeout(to); }
             if (r && r.ok) { const j = await r.json(); o = JSON.parse((j.choices && j.choices[0] && j.choices[0].message.content) || '{}'); }
         } catch (e) { }
         if (tok !== SP.tok) return;
-        const en = o && String(o.en || '').trim().slice(0, 160); if (!en) { await sleep(350); return; }
+        AV.st('idle');
+        const en = o && String(o.en || '').trim().slice(0, 160); if (!en) { AV.nod(); await sleep(250); return; }
         noteOpener(en);
         const tr = L ? String(o.tr || '').trim().slice(0, 200) : '', emo = COACH_EMO[o.emo] ? o.emo : 'happy';
-        const core = document.querySelector('#spk-bloom .spk-core'), keep = core ? core.innerHTML : '';
+        /* both lines are asked for at once, so the translation is ready the moment the English ends */
+        const tone = TONE[emo] || '', trTone = tr ? langTone(L) : '';
+        TTS.get(en, tone, true); if (tr) TTS.get(tr, trTone, true);
+        const face = AV.emo(emo, 2600 + words(en) * 420 + (tr ? 2600 : 0));
+        const core = face ? null : document.querySelector('#spk-bloom .spk-core'), keep = core ? core.innerHTML : '';
         if (core) { core.innerHTML = '<span class="spk-emo">' + COACH_EMO[emo] + '</span>'; core.classList.add('emo'); }
         setPhase('spk', en + (tr ? '\n' + tr : ''));
-        try { await TTS.say(en, tok); if (tok !== SP.tok) return; if (tr) await TTS.say(tr, tok); } finally { if (core) { core.classList.remove('emo'); core.innerHTML = keep || ICON.mic; } }
-        if (tok === SP.tok) await sleep(250);
+        try {
+            const ok = await TTS.say(en, tok, { tone, soft: true, wait: 7000 }); if (tok !== SP.tok) return;
+            if (!ok) await sleep(Math.min(3200, 900 + words(en) * 200));
+            else if (tr) await TTS.say(tr, tok, { tone: trTone, soft: true, wait: 4000, lang });
+        } finally { if (core) { core.classList.remove('emo'); core.innerHTML = keep || ICON.mic; } }
+        if (tok === SP.tok) await sleep(200);
     }
     function answered(s, text, meta, tok) {
         text = String(text || '').trim(); const w = words(text);
@@ -35485,7 +35618,7 @@ window.kgLive = function () {
     function sheet(html) { const s = $('spk-sheet'); if (!s) return; if (!html) { s.hidden = true; s.innerHTML = ''; return; } s.innerHTML = `<div class="spk-shbox">${html}</div>`; s.hidden = false; s.onclick = (e) => { if (e.target === s) { sheet(); resume(); } }; }
     function close(fromPop) {
         try { if (fromPop !== true && history.state && history.state.spk) { SP.skipPop = true; history.back(); } } catch (e) { }
-        SP.tok++; SP.open = false; TTS.stop(); STT.stop(); clearInterval(SP.clockT); clearInterval(SP.prepT); cancelAnimationFrame(SP.raf); wake(false);
+        SP.tok++; SP.open = false; TTS.stop(); STT.stop(); clearInterval(SP.clockT); clearInterval(SP.prepT); cancelAnimationFrame(SP.raf); wake(false); AV.on(false);
         const v = $('spk'); if (v) v.classList.remove('open'); document.body.classList.remove('spk-lock'); sheet();
         try { const r = $('cert-root'); if (r && cert && cert.skill === 'speaking') renderCert(); } catch (e) { }
     }
@@ -35540,7 +35673,7 @@ Bands 0-9 in 0.5 steps. Notes max 22 words. "fixes": up to 6 real mistakes copie
         return null;
     }
     async function finish() {
-        if (SP.done) return; SP.done = true; SP.tok++; TTS.stop(); STT.stop(); clearInterval(SP.clockT); clearInterval(SP.prepT); wake(false);
+        if (SP.done) return; SP.done = true; SP.tok++; TTS.stop(); STT.stop(); clearInterval(SP.clockT); clearInterval(SP.prepT); wake(false); AV.on(false);
         $('spk-type').hidden = true; const res = $('spk-res'); const v = $('spk'); v.querySelector('.spk-bot').hidden = true;
         if (!SP.ans.filter(a => a.a).length) { $('spk-mainarea').hidden = true; res.hidden = false; res.innerHTML = `<div class="spr"><div class="spr-empty"><h3>No answers yet</h3><p>Answer at least one question to get a score.</p><button class="spk-btn p" data-a="again">Start again</button><button class="spk-btn ghost" data-a="menu">Close</button></div></div>`; return; }
         $('spk-mainarea').hidden = true; res.hidden = false; $('spk-prog').hidden = true;
@@ -35578,6 +35711,7 @@ Bands 0-9 in 0.5 steps. Notes max 22 words. "fixes": up to 6 real mistakes copie
     /* ---------- launcher on the Exams page ---------- */
     function launcherHtml() {
         try { cert.luClassic = false; } catch (e) { }
+        AV.warm();
         const ielts = cert.exam === 'ielts', last = lsGet('lr_spk_last', null), m = STT.mode();
         const tiles = ielts
             ? [[1, 'Part 1', 'Interview about you', '4–5 min'], [2, 'Part 2', 'Cue card + 1 min prep', '3–4 min'], [3, 'Part 3', 'Discussion', '4–5 min'], [0, 'Full test', 'All three parts', '11–14 min']]
@@ -50435,7 +50569,7 @@ Reply with JSON only: {"words":[{"w":"","pos":"","ipa":"","def":"","ex":""}],"gr
     async function ttsBuf(text, mood) {
         const ck = mood + '|' + text; if (VO.cache.has(ck)) return VO.cache.get(ck);
         if (!aiOk()) throw 0;
-        for (const [model, voice] of [['gpt-4o-mini-tts', 'coral'], ['tts-1', 'nova']]) {
+        for (const [model, voice] of [['gpt-4o-mini-tts', 'coral'], ['tts-1', 'coral']]) {
             const body = { model, voice, input: text, response_format: 'mp3' };
             if (model === 'gpt-4o-mini-tts') body.instructions = MOODV[mood] || MOODV.talk; else body.speed = .97;
             try {
@@ -54175,7 +54309,7 @@ void main(){
     const VC = new Map(), VP = new Map(); let VT = 0, CUR = null;
     async function ttsNet(text) {
         if (!aiOk()) return null;
-        for (const [model, voice] of [['gpt-4o-mini-tts', 'coral'], ['tts-1', 'nova']]) {
+        for (const [model, voice] of [['gpt-4o-mini-tts', 'coral'], ['tts-1', 'coral']]) {
             try {
                 const body = { model, voice, input: text, response_format: 'mp3' };
                 if (model === 'gpt-4o-mini-tts') body.instructions = 'You are Pip, a cheerful little penguin reading a picture story to a young child (4-8 years old). Warm, smiley and very clear English at a natural, easy pace, with a short pause between sentences.'; else body.speed = .95;
@@ -61917,7 +62051,7 @@ window.WSX={open:open,openId:openId,home:home,next:next,pick:pickOpen,pickClose:
 })();</script><script id="ex-js">/* Speaking examiner: funny coach persona + 14 languages */
 (function(){'use strict';
 try{LU.lang=localStorage.getItem('lr_lu_lang')||''}catch(e){}
-function lc(){var c=LU.lang||(typeof aiLang==='function'?aiLang():'en');return AI_LANGS.indexOf(c)>=0?c:'en'}
+function lc(){var c=LU.lang||'en';return AI_LANGS.indexOf(c)>=0?c:'en'}
 window.lunaLangCode=lc;
 window.lunaLangRule=function(){var c=lc();
  if(c==='en')return '- Speak ONLY English, even if the learner uses another language (then politely ask them to say it in English). Set "tr" to "".';
@@ -61933,7 +62067,7 @@ var _sub=window.lunaSub;
 window.lunaSub=function(t,you){return _sub.call(this,(!you&&LU.tr&&t&&t.indexOf(LU.tr)<0)?t+'\n'+LU.tr:t,you)};
 var _say=window.lunaSay;
 window.lunaSay=async function(text,emo){var tr=LU.tr;var ok=await _say.call(this,text,emo);
- if(ok&&tr&&lc()!=='en'&&LU.on&&!LU.mute){LU.tr='';var e2=(emo==='scold'||emo==='wink'||emo==='laugh')?emo:'laugh';try{ok=await _say.call(this,tr,e2)}catch(e){}}
+ if(ok&&tr&&lc()!=='en'&&LU.on&&!LU.mute){LU.tr='';var e2=(emo==='scold'||emo==='wink'||emo==='laugh')?emo:'laugh';LU.sayLang=lc();try{ok=await _say.call(this,tr,e2)}catch(e){}finally{LU.sayLang=''}}
  return ok};
 })();
 </script><script id="pa-js">/* Plans pop-up: a polite, closable ad for the subscription plans */
