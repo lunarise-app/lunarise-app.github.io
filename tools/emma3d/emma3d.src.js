@@ -1,5 +1,5 @@
 /* Emma 3D: the speaking examiner as a real-time 3D character (three.js, loaded only when a speaking test opens).
-   Face: 52 ARKit expressions + Oculus visemes on the model. The mouth follows the real voice audio
+   Model: Microsoft Rocketbox "Business Female 01" (MIT). Face: 52 ARKit expressions + 15 Oculus visemes. The mouth follows the real voice audio
    (the examiner's mp3 is analysed once, then played back in sync), she blinks, breathes, looks at you,
    nods while you talk, thinks while she waits, and shows emotions on her face instead of stickers. */
 import {
@@ -56,16 +56,32 @@ async function analyse(src) {
 
 /* ---------- facial expressions (ARKit names) ---------- */
 const EMO = {
-    neutral: { mouthSmileLeft: .12, mouthSmileRight: .12 },
-    happy: { mouthSmileLeft: .55, mouthSmileRight: .55, cheekSquintLeft: .3, cheekSquintRight: .3, eyeSquintLeft: .15, eyeSquintRight: .15, browInnerUp: .1 },
-    laugh: { mouthSmileLeft: .8, mouthSmileRight: .8, jawOpen: .12, cheekSquintLeft: .6, cheekSquintRight: .6, eyeSquintLeft: .55, eyeSquintRight: .55, browInnerUp: .15 },
-    proud: { mouthSmileLeft: .6, mouthSmileRight: .6, browInnerUp: .25, browOuterUpLeft: .15, browOuterUpRight: .15, cheekSquintLeft: .25, cheekSquintRight: .25 },
-    wink: { mouthSmileLeft: .55, mouthSmileRight: .3, cheekSquintLeft: .4, eyeSquintLeft: .3 },
+    neutral: { mouthSmileLeft: .18, mouthSmileRight: .18 },
+    happy: { mouthSmileLeft: .75, mouthSmileRight: .75, cheekSquintLeft: .45, cheekSquintRight: .45, eyeSquintLeft: .2, eyeSquintRight: .2, browInnerUp: .12 },
+    laugh: { mouthSmileLeft: 1, mouthSmileRight: 1, jawOpen: .2, cheekSquintLeft: .8, cheekSquintRight: .8, eyeSquintLeft: .6, eyeSquintRight: .6, browInnerUp: .2 },
+    proud: { mouthSmileLeft: .8, mouthSmileRight: .8, browInnerUp: .3, browOuterUpLeft: .2, browOuterUpRight: .2, cheekSquintLeft: .35, cheekSquintRight: .35 },
+    wink: { mouthSmileLeft: .75, mouthSmileRight: .45, cheekSquintLeft: .5, eyeSquintLeft: .35 },
     scold: { browDownLeft: .65, browDownRight: .65, mouthPressLeft: .35, mouthPressRight: .35, mouthFrownLeft: .2, mouthFrownRight: .2, eyeSquintLeft: .2, eyeSquintRight: .2, mouthLeft: .12 },
     think: { browInnerUp: .3, browDownRight: .25, mouthPressLeft: .35, mouthRollLower: .15, eyeLookUpLeft: .3, eyeLookUpRight: .3, mouthLeft: .15 },
     surprised: { browInnerUp: .6, browOuterUpLeft: .6, browOuterUpRight: .6, eyeWideLeft: .45, eyeWideRight: .45, jawOpen: .14 },
     sad: { browInnerUp: .55, mouthFrownLeft: .4, mouthFrownRight: .4, mouthShrugLower: .2 },
-    listen: { mouthSmileLeft: .2, mouthSmileRight: .2, browInnerUp: .12 }
+    listen: { mouthSmileLeft: .28, mouthSmileRight: .28, browInnerUp: .15 }
+};
+/* skeletons name their bones differently (Mixamo, MakeHuman, 3ds Max Biped...): map them to one set of names */
+const BONE_NAMES = {
+    Head: ['head'], Neck: ['neck', 'neck1'], Spine2: ['spine2'], Spine1: ['spine1'],
+    LeftShoulder: ['leftshoulder', 'lclavicle'], RightShoulder: ['rightshoulder', 'rclavicle'],
+    LeftArm: ['leftarm', 'lupperarm'], RightArm: ['rightarm', 'rupperarm'],
+    LeftForeArm: ['leftforearm', 'lforearm'], RightForeArm: ['rightforearm', 'rforearm'],
+    LeftHand: ['lefthand', 'lhand'], RightHand: ['righthand', 'rhand'],
+    LeftEye: ['lefteye', 'leye'], RightEye: ['righteye', 'reye'], Ponytail1: ['ponytail1'], Ponytail2: ['ponytail2']
+};
+const normBone = (n) => String(n).toLowerCase().replace(/^(bip0?1|mixamorig\d*:?|armature)/, '').replace(/[\s_:.-]+/g, '');
+/* face shapes: ARKit names (browDownLeft...) and Oculus visemes (viseme_aa...), also when prefixed like AK_01_BrowDownLeft */
+const normMorph = (n) => {
+    let m = String(n).match(/^AK_\d+_(\w+)$/); if (m) return m[1][0].toLowerCase() + m[1].slice(1);
+    m = String(n).match(/^AA_VI_\d+_(\w+)$/); if (m) return 'viseme_' + ({ Sil: 'sil', KK: 'kk' }[m[1]] || m[1]);
+    return n;
 };
 const VOWELS = [['viseme_aa', .38], ['viseme_E', .24], ['viseme_O', .18], ['viseme_I', .12], ['viseme_U', .08]];
 const pickVowel = () => { let r = Math.random(); for (const [v, w] of VOWELS) { if ((r -= w) <= 0) return v; } return 'viseme_aa'; };
@@ -90,28 +106,32 @@ class Emma {
         const root = this.root = gltf.scene; sc.add(root);
         this.meshes = []; this.bone = {};
         root.traverse(o => {
-            if (o.isBone) this.bone[o.name] = o;
+            if (o.isBone) { const k = normBone(o.name); for (const [c, list] of Object.entries(BONE_NAMES)) if (!this.bone[c] && list.indexOf(k) >= 0) this.bone[c] = o; }
             if (o.isMesh) {
                 o.frustumCulled = false;
-                const m = o.material; if (m) {
+                for (const m of [].concat(o.material || [])) {
+                    m.metalness = 0;
+                    if (m.alphaTest > 0 || m.transparent) { m.alphaToCoverage = true; m.alphaTest = Math.max(m.alphaTest || 0, .3); m.transparent = false; m.depthWrite = true; }
+                    if (/head|body|skin/i.test(m.name)) { m.roughness = .58; }
                     if (/body/i.test(m.name)) { m.roughness = .62; m.metalness = 0; }
                     else if (/high-poly/i.test(m.name)) { m.roughness = .08; m.metalness = 0; }
                     else if (/eyelash|eyebrow/i.test(m.name)) { m.roughness = .9; m.metalness = 0; m.color = new Color('#2a1a12'); }
-                    else if (/casualsuit/i.test(m.name)) { m.map = null; m.color = new Color(this.opt.outfit || '#14233a'); m.roughness = .78; m.metalness = 0; if (m.normalScale) m.normalScale.set(.55, .55); m.needsUpdate = true; }
                     else if (/tongue/i.test(m.name)) { m.color = new Color('#8a3f46'); m.roughness = .5; }
-                    else if (/ponytail/i.test(m.name)) { m.roughness = .55; m.metalness = 0; m.alphaTest = .4; }
+                    else if (/hair|ponytail|opacity/i.test(m.name)) { m.roughness = .55; }
+                    m.needsUpdate = true;
                 }
                 if (o.morphTargetDictionary && o.morphTargetInfluences) this.meshes.push(o);
             }
         });
         /* every expression name → the meshes and slots that carry it (face, brows, lashes, eyes, teeth, tongue) */
         this.mt = new Map();
-        for (const m of this.meshes) for (const [n, i] of Object.entries(m.morphTargetDictionary)) {
-            let e = this.mt.get(n); if (!e) this.mt.set(n, e = { cur: 0, tgt: 0, s: []});
+        for (const m of this.meshes) for (const [n0, i] of Object.entries(m.morphTargetDictionary)) {
+            const n = normMorph(n0); let e = this.mt.get(n); if (!e) this.mt.set(n, e = { cur: 0, tgt: 0, s: []});
             e.s.push([m.morphTargetInfluences, i]);
         }
-        this.relax(); this.frame();
-        this.base = {}; for (const [n, b] of Object.entries(this.bone)) this.base[n] = b.quaternion.clone();
+        this.face0(); this.relax(); this.frame();
+        this.base = {}; this.W = {}; this.Wi = {};
+        for (const [n, b] of Object.entries(this.bone)) { this.base[n] = b.quaternion.clone(); const w = new Quaternion(); b.getWorldQuaternion(w); this.W[n] = w; this.Wi[n] = w.clone().invert(); }
         this.q = new Quaternion(); this.e = new Euler(0, 0, 0, 'YXZ');
         this.state = 'idle'; this.emo = 'neutral'; this.emoUntil = 0; this.t = 0; this.last = performance.now();
         this.blinkAt = rnd(1, 3); this.blinkT = -1; this.dbl = false; this.wink = 0;
@@ -121,6 +141,15 @@ class Emma {
         this.reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
         this.ro = new ResizeObserver(() => this.size()); this.ro.observe(host); this.size();
         this.onVis = () => { this.vis = !document.hidden; }; document.addEventListener('visibilitychange', this.onVis);
+    }
+    /* turn the character to face the camera (+z), whichever way the file was exported */
+    face0() {
+        const { LeftEye: l, RightEye: r, Head: h } = this.bone; if (!l || !h) return;
+        this.root.updateMatrixWorld(true);
+        const P = (b) => new Vector3().setFromMatrixPosition(b.matrixWorld);
+        const f = (r ? P(l).add(P(r)).multiplyScalar(.5) : P(l)).sub(P(h)); f.y = 0;
+        if (f.lengthSq() > 1e-10) { this.root.rotation.y -= Math.atan2(f.x, f.z); this.root.updateMatrixWorld(true); }
+        const c = r ? P(l).add(P(r)).multiplyScalar(.5) : P(h); this.root.position.x -= c.x; this.root.updateMatrixWorld(true);
     }
     /* arms from the T-pose down to a relaxed pose, a little forward */
     relax() {
@@ -240,7 +269,8 @@ class Emma {
         const hy = (nz(t * .32, 1) * .045 + talk * nz(t * 1.7, 5) * .05 + (st === 'think' ? .07 : 0)) * m + y;
         const hp = (nz(t * .27, 2) * .025 + talk * nz(t * 2.3, 7) * .035 - talk * .01) * m + p;
         const hr = (nz(t * .22, 3) * .02 + this.tilt) * m + r;
-        const set = (n, x, yy, z) => { const b = B[n]; if (!b) return; this.e.set(x, yy, z); this.q.setFromEuler(this.e); b.quaternion.copy(this.base[n]).multiply(this.q); };
+        /* x = nod (around the world x axis), yy = turn, z = tilt; turned into the bone's own axes */
+        const set = (n, x, yy, z) => { const b = B[n]; if (!b) return; this.e.set(x, yy, z); this.q.setFromEuler(this.e); this.q.premultiply(this.Wi[n]).multiply(this.W[n]); b.quaternion.copy(this.base[n]).multiply(this.q); };
         set('Head', hp * .6, hy * .6, hr * .6);
         set('Neck', hp * .4 + this.lean * .5, hy * .4, hr * .4);
         set('Spine2', br * .012 * m + this.lean * .5, hy * .15, 0);
@@ -258,9 +288,9 @@ async function create(host, opt) {
     opt = opt || {};
     const gl = document.createElement('canvas').getContext('webgl2') || document.createElement('canvas').getContext('webgl');
     if (!gl) throw new Error('no webgl');
-    const gltf = await loadModel(opt.url || 'emma.glb');
+    const gltf = await loadModel(opt.url || 'examiner.glb');
     /* the first character uses the loaded scene, any other one (another screen) gets its own copy of the skeleton */
     const scene = gltf.userData.used ? cloneSkinned(gltf.scene) : gltf.scene; gltf.userData.used = true;
     return new Emma(host, { scene }, opt);
 }
-window.Emma3D = { create, analyse, preload: (u) => loadModel(u || 'emma.glb'), EMO: Object.keys(EMO) };
+window.Emma3D = { create, analyse, preload: (u) => loadModel(u || 'examiner.glb'), EMO: Object.keys(EMO) };

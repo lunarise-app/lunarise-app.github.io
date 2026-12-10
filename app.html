@@ -21511,7 +21511,8 @@ Learner name: ${(state.user.name || 'friend').split(' ')[0]}.`;
             const key = aiKey(); if (!key) throw 0;
             for (const [model, voice] of [['gpt-4o-mini-tts', 'coral'], ['tts-1', 'coral']]) { /* the same voice in both: never a second voice */
                 const body = { model, voice, input: text, response_format: 'mp3' };
-                if (model === 'gpt-4o-mini-tts') body.instructions = LU_VOICE + (LU_EMO[emo] || LU_EMO.neutral).tts; else body.speed = .95;
+                const SL = LU.sayLang && LU.sayLang !== 'en' && typeof trL === 'function' ? trL(LU.sayLang) : null;
+                if (model === 'gpt-4o-mini-tts') body.instructions = SL ? 'Voice: the same clear, warm, natural young woman examiner. Speak ' + SL.n + ' (' + SL.nat + ') fluently like a native speaker, with its natural pronunciation and intonation. Tone now: ' + (LU_EMO[emo] || LU_EMO.neutral).tts : LU_VOICE + (LU_EMO[emo] || LU_EMO.neutral).tts; else body.speed = .95;
                 try { const r = await lrAIFetch('https://api.openai.com/v1/audio/speech', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key }, body: JSON.stringify(body) }); if (r.ok) return await r.arrayBuffer(); } catch (e) { }
             }
             throw 0;
@@ -21530,8 +21531,10 @@ Learner name: ${(state.user.name || 'friend').split(' ')[0]}.`;
             return new Promise(res => {
                 if (!('speechSynthesis' in window)) return res(false);
                 try {
-                    speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text), vs = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang));
-                    const v = vs.find(v => /female|samantha|zira|jenny|aria|google uk english female|karen|moira|tessa/i.test(v.name)) || vs[0]; if (v) u.voice = v; u.lang = 'en-US'; u.pitch = 1.18; u.rate = .93;
+                    const SL = LU.sayLang && LU.sayLang !== 'en' ? LU.sayLang.split('-')[0].toLowerCase() : '';
+                    speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text), vs = speechSynthesis.getVoices().filter(v => SL ? String(v.lang).toLowerCase().replace('_', '-').split('-')[0] === SL : /^en/i.test(v.lang));
+                    if (SL && !vs.length) return res(false); /* no voice for that language on this phone: the subtitle stays */
+                    const v = vs.find(v => /female|samantha|zira|jenny|aria|google uk english female|karen|moira|tessa/i.test(v.name)) || vs[0]; if (v) u.voice = v; u.lang = v ? v.lang : 'en-US'; u.pitch = 1.18; u.rate = .93;
                     const done = () => res(true); u.onend = done; u.onerror = done; LU.utter = u; speechSynthesis.speak(u);
                     setTimeout(done, text.split(/\s+/).length * 650 + 3500);
                 } catch (e) { res(false); }
@@ -21730,7 +21733,7 @@ Learner name: ${(state.user.name || 'friend').split(' ')[0]}.`;
         function vxOpen() {
             const v = vxBuild(); LU.stageEl = v; cert.vxOpen = true; v.classList.add('open'); document.body.style.overflow = 'hidden';
             if (VX.em) VX.em.start();
-            else if (!VX.emP && window.lrEmmaLoad) VX.emP = lrEmmaLoad().then(() => Emma3D.create(document.getElementById('vx-em'), { url: 'emma.glb?v=1' })).then(a => { VX.em = a; v.classList.add('em3'); if (v.classList.contains('open')) a.start(); }).catch(e => console.warn('emma 3d', e));
+            else if (!VX.emP && window.lrEmmaLoad) VX.emP = lrEmmaLoad().then(() => Emma3D.create(document.getElementById('vx-em'), { url: 'examiner.glb?v=2' })).then(a => { VX.em = a; v.classList.add('em3'); if (v.classList.contains('open')) a.start(); }).catch(e => console.warn('emma 3d', e));
             vxSync(); if (LU.on && !LU.busy && !LU.speaking && !LU.want) lunaStatus('tap to continue'); vxLoop();
         }
         function vxHide() {
@@ -35026,15 +35029,15 @@ window.kgLive = function () {
         a: null, p: null, sp: null, s: 'idle',
         script() {
             if (window.Emma3D) return Promise.resolve();
-            return this.sp || (this.sp = new Promise((res, rej) => { const el = document.createElement('script'); el.src = 'emma3d.js?v=1'; el.async = true; el.onload = res; el.onerror = () => { this.sp = null; rej(new Error('emma3d.js')); }; document.head.appendChild(el); }));
+            return this.sp || (this.sp = new Promise((res, rej) => { const el = document.createElement('script'); el.src = 'emma3d.js?v=2'; el.async = true; el.onload = res; el.onerror = () => { this.sp = null; rej(new Error('emma3d.js')); }; document.head.appendChild(el); }));
         },
-        warm() { if (this.p || this.warmed) return; this.warmed = true; const go = () => this.script().then(() => Emma3D.preload('emma.glb?v=1')).catch(() => { this.warmed = false; }); if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 4000 }); else setTimeout(go, 1500); },
+        warm() { if (this.p || this.warmed) return; this.warmed = true; const go = () => this.script().then(() => Emma3D.preload('examiner.glb?v=2')).catch(() => { this.warmed = false; }); if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 4000 }); else setTimeout(go, 1500); },
         load() {
             if (this.p) return this.p;
             this.p = (async () => {
                 await this.script();
                 const host = $('spk-stage'); if (!host) return null;
-                const a = await Emma3D.create(host, { url: 'emma.glb?v=1' });
+                const a = await Emma3D.create(host, { url: 'examiner.glb?v=2' });
                 this.a = a; host.classList.add('av'); a.setState(this.s);
                 if (SP.open && !SP.done) a.start(); else a.render();
                 return a;
@@ -35100,8 +35103,9 @@ window.kgLive = function () {
                 this.load(e.text, e.tone, false).then(e.res, () => e.res(null)).finally(() => { this.qn--; this.pump(); });
             }
         },
-        voice() {
+        voice(lang) {
             try {
+                if (lang && lang !== 'en') { const p = lang.split('-')[0].toLowerCase(), vs = speechSynthesis.getVoices().filter(v => String(v.lang).toLowerCase().replace('_', '-').split('-')[0] === p); return vs.find(v => /female|google/i.test(v.name)) || vs[0] || null; }
                 const vs = speechSynthesis.getVoices().filter(v => /^en[-_]/i.test(v.lang) || /^en$/i.test(v.lang)); if (!vs.length) return null;
                 const pref = [/Google UK English Female/i, /Sonia|Libby|Maisie|Serena|Kate|Martha/i, /en[-_]GB/i, /Google US English/i, /Samantha|Aria|Jenny|Zira/i];
                 for (const re of pref) { const v = vs.find(x => re.test(x.name) || re.test(x.lang)); if (v) return v; }
@@ -35126,8 +35130,8 @@ window.kgLive = function () {
                 if (o.soft) return false;
                 this.dev = true; toast('The natural voice is not available right now, so Emma uses your device voice for the rest of this test.');
             }
-            if (o.lang && o.lang !== 'en') return false; /* the device voice reads English only */
-            await this.device(text, token); return true;
+            if (o.lang && o.lang !== 'en' && !this.voice(o.lang)) return false; /* no device voice for that language: the subtitle stays */
+            await this.device(text, token, o.lang); return true;
         },
         async play(url, token) {
             let env = null; try { if (window.Emma3D) env = await Promise.race([Emma3D.analyse(url), sleep(400).then(() => null)]); } catch (e) { }
@@ -35144,17 +35148,17 @@ window.kgLive = function () {
                 const pr = a.play(); if (pr && pr.catch) pr.catch((er) => fin(er && er.name === 'NotAllowedError' ? 'blocked' : false));
             });
         },
-        async device(text, token) {
+        async device(text, token, lang) {
             if (!('speechSynthesis' in window)) { AV.speak({}); await sleep(Math.min(6000, words(text) * 330 + 600)); AV.speak(null); return; }
             try { speechSynthesis.cancel(); } catch (e) { }
             if (!speechSynthesis.getVoices().length) await Promise.race([new Promise(r => { speechSynthesis.onvoiceschanged = () => r(); }), sleep(900)]);
-            const parts = String(text).match(/[^.!?]+[.!?]*\s*/g) || [text]; const v = this.voice();
+            const parts = String(text).match(/[^.!?。！？]+[.!?。！？]*\s*/g) || [text]; const v = this.voice(lang);
             try {
                 for (const part of parts) {
                     if (token !== SP.tok) return; const t = part.trim(); if (!t) continue;
                     await new Promise(res => {
                         let done = false; const fin = () => { if (done) return; done = true; clearTimeout(w); clearInterval(ka); res(); };
-                        const u = new SpeechSynthesisUtterance(t); u.lang = (v && v.lang) || 'en-GB'; try { if (v) u.voice = v; } catch (e) { }
+                        const u = new SpeechSynthesisUtterance(t); u.lang = (v && v.lang) || (lang && lang !== 'en' ? lang : 'en-GB'); try { if (v) u.voice = v; } catch (e) { }
                         u.rate = Math.min(1.4, 1.0 * SET.speed); u.pitch = 1; u.onend = fin; u.onerror = fin;
                         u.onstart = () => AV.speak({}); u.onboundary = () => AV.pulse();
                         this.cur = { fin }; const w = setTimeout(fin, words(t) * 520 / SET.speed + 2500);
@@ -35503,11 +35507,12 @@ window.kgLive = function () {
     }
     function accentInstr(tone) {
         const A = { british: 'British English accent (southern England)', american: 'General American English accent', australian: 'Australian English accent' }[SET.accent] || 'British English accent';
+        if (tone && tone.indexOf('LANG:') === 0) return 'You are Emma, a friendly, professional speaking examiner: always the same calm young female voice. ' + tone.slice(5) + ' Natural conversational pace.';
         return 'You are Emma, a friendly, professional IELTS speaking examiner: always the same calm young female voice. ' + A + ', clear, natural, warm. Natural conversational pace, not slow.' + (tone ? ' ' + tone : '');
     }
     /* how a reaction is said: the same voice, only the mood changes */
     const TONE = { laugh: 'Say it amused, with a light laugh in the voice.', scold: 'Say it as playful mock-strict teasing, like a loving big sister, never angry.', wink: 'Say it playful and cheeky.', proud: 'Say it genuinely impressed and warm.', think: 'Say it thoughtful.', happy: 'Say it warm and encouraging.' };
-    const langTone = (L) => 'Read this in ' + L.n + (L.nat && L.nat !== L.n ? ' (' + L.nat + ')' : '') + ' with natural pronunciation for that language, in the same voice.';
+    const langTone = (L) => 'LANG:Speak ' + L.n + (L.nat && L.nat !== L.n ? ' (' + L.nat + ')' : '') + ' fluently, like a native speaker of that language, with its natural pronunciation and intonation; the same voice, warm and lively.';
     const FILLERS = ['um', 'uh', 'er', 'erm', 'ah', 'hmm', 'you know', 'i mean', 'like', 'basically', 'actually', 'kind of', 'sort of'];
     const WEAK = ['very', 'good', 'really', 'thing', 'things', 'nice', 'bad', 'big', 'a lot'];
     function fillerHtml() {
@@ -35531,7 +35536,7 @@ window.kgLive = function () {
     }
     function miniDone() { try { return localStorage.getItem('lr_spk_mini') === new Date().toISOString().slice(0, 10); } catch (e) { return false; } }
     const COACH_EMO = { laugh: '😂', scold: '😤', wink: '😉', proud: '👏', think: '🤔', happy: '😊' };
-    function coachLang() { const c = SET.lang || (typeof aiLang === 'function' ? aiLang() : 'en'); return (typeof AI_LANGS !== 'undefined' && AI_LANGS.indexOf(c) >= 0) ? c : 'en'; }
+    function coachLang() { const c = SET.lang || 'en'; /* English first; the learner can pick one of the other 14 */ return (typeof AI_LANGS !== 'undefined' && AI_LANGS.indexOf(c) >= 0) ? c : 'en'; }
     async function react(s, text, tok) {
         if (SET.coach === 'strict' || !text || !aiOk()) { AV.nod(); await sleep(350); return; }
         const lang = coachLang(), L = lang !== 'en' && typeof trL === 'function' ? trL(lang) : null, w = words(text);
@@ -62046,7 +62051,7 @@ window.WSX={open:open,openId:openId,home:home,next:next,pick:pickOpen,pickClose:
 })();</script><script id="ex-js">/* Speaking examiner: funny coach persona + 14 languages */
 (function(){'use strict';
 try{LU.lang=localStorage.getItem('lr_lu_lang')||''}catch(e){}
-function lc(){var c=LU.lang||(typeof aiLang==='function'?aiLang():'en');return AI_LANGS.indexOf(c)>=0?c:'en'}
+function lc(){var c=LU.lang||'en';return AI_LANGS.indexOf(c)>=0?c:'en'}
 window.lunaLangCode=lc;
 window.lunaLangRule=function(){var c=lc();
  if(c==='en')return '- Speak ONLY English, even if the learner uses another language (then politely ask them to say it in English). Set "tr" to "".';
@@ -62062,7 +62067,7 @@ var _sub=window.lunaSub;
 window.lunaSub=function(t,you){return _sub.call(this,(!you&&LU.tr&&t&&t.indexOf(LU.tr)<0)?t+'\n'+LU.tr:t,you)};
 var _say=window.lunaSay;
 window.lunaSay=async function(text,emo){var tr=LU.tr;var ok=await _say.call(this,text,emo);
- if(ok&&tr&&lc()!=='en'&&LU.on&&!LU.mute){LU.tr='';var e2=(emo==='scold'||emo==='wink'||emo==='laugh')?emo:'laugh';try{ok=await _say.call(this,tr,e2)}catch(e){}}
+ if(ok&&tr&&lc()!=='en'&&LU.on&&!LU.mute){LU.tr='';var e2=(emo==='scold'||emo==='wink'||emo==='laugh')?emo:'laugh';LU.sayLang=lc();try{ok=await _say.call(this,tr,e2)}catch(e){}finally{LU.sayLang=''}}
  return ok};
 })();
 </script><script id="pa-js">/* Plans pop-up: a polite, closable ad for the subscription plans */

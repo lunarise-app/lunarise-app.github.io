@@ -5,8 +5,16 @@
     npm i three@0.170.0 esbuild
     npx esbuild tools/emma3d/emma3d.src.js --bundle --minify --format=iife --target=es2019 --legal-comments=none --outfile=emma3d.js
 
-`emma.glb` is `luna-teacher.glb` compressed (8.7 MB → 1.6 MB, all face expressions kept):
+`examiner.glb` is Business Female 01 from the Microsoft Rocketbox Avatar Library (MIT, see
+`examiner.glb.LICENSE.txt`), taken from the glb conversion in the Hugging Face dataset
+`codepawl/rocketbox-avatars-glb` (`objects/business-female-01.glb`). `prune.mjs` keeps only the
+face shapes the player uses (52 ARKit + 15 visemes, renamed to `jawOpen`, `viseme_aa`, ...) and
+re-encodes it with meshopt:
 
-    npx @gltf-transform/cli optimize luna-teacher.glb emma.glb --compress meshopt --texture-compress webp --texture-size 1024 --simplify false --join false --instance false --flatten false
+    npm i @gltf-transform/core @gltf-transform/extensions @gltf-transform/functions meshoptimizer
+    node tools/emma3d/prune.mjs business-female-01.glb examiner.glb
 
-After changing either file, raise `?v=` where app.html loads them (`emma3d.js?v=1`, `emma.glb?v=1`).
+The player reads any Rocketbox (Bip01), Mixamo or Ready Player Me style rig, so another
+Rocketbox avatar can be swapped in the same way.
+
+After changing either file, raise `?v=` where app.html loads them (`emma3d.js?v=2`, `examiner.glb?v=2`).
