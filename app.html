@@ -4672,7 +4672,7 @@ html.lrc-full #club-root{position:fixed;left:0;right:0;top:var(--kc-top,0px);hei
 .kc-req-t{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:0;border:0;background:none;text-align:left;cursor:pointer}
 .kc-req-t b,.kc-call-t b{font-size:15px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .kc-req-t small,.kc-call-t small{display:flex;align-items:center;gap:4px;color:var(--kc-mute);font-size:12.5px}
-.kc-strip-row{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}
+.kc-strip-row{display:flex;gap:14px;overflow-x:auto;padding:7px 8px 8px;margin:0 -6px;scroll-padding:0 8px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
 .kc-strip-row::-webkit-scrollbar{display:none}
 .kc-sp{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;width:66px;padding:0;border:0;background:none;cursor:pointer}
 .kc-sp .sc-av{box-shadow:0 0 0 2px #070a1a,0 0 0 4px rgba(34,197,94,.8)}
@@ -5156,6 +5156,50 @@ html.lrc-full .kc-vrpill{display:none}
 .kc-langs.kc-lgrid .kc-lf{font-size:16px}
 @media (min-width:700px){.kc-langs.kc-lgrid{grid-template-columns:repeat(4,1fr)}}
 .kc-newmo>:first-child,.kc-moc-h>:first-child{flex:none!important;width:40px!important;height:40px!important;aspect-ratio:1}
+/* translator screen */
+.kc-trp .kc-trp-b{flex:1;min-height:0;overflow-y:auto;padding:14px 16px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;max-width:720px;width:100%;margin:0 auto;box-sizing:border-box}
+.kc-trp-langs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:6px;border-radius:22px;background:var(--kc-s1);border:1px solid var(--kc-line)}
+.kc-trp-l{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;height:46px;padding:0 12px;border:0;border-radius:16px;background:transparent;color:var(--kc-ink);font:700 15px 'Plus Jakarta Sans',sans-serif;cursor:default}
+.kc-trp-l.pick{background:var(--kc-s2);cursor:pointer}.kc-trp-l.pick:active{transform:scale(.97)}
+.kc-trp-l b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.kc-trp-l .kc-lf{font-size:20px;line-height:1}
+.kc-car{width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);opacity:.6;flex:none}
+.kc-trp-sw{width:46px;height:46px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--kc-grad);color:#fff;cursor:pointer;box-shadow:0 8px 20px -8px var(--kc-acc);transition:transform .35s var(--kc-ease)}
+.kc-trp-sw:active{transform:rotate(180deg) scale(.92)}
+.kc-trp-grid{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease,opacity .2s;opacity:0}
+.kc-trp-grid>div{overflow:hidden;min-height:0}.kc-trp-grid.open{grid-template-rows:1fr;opacity:1}
+.kc-trp-grid .kc-lgrid{padding:2px 0}
+.kc-trp-card{display:flex;flex-direction:column;border-radius:22px;background:var(--kc-s1);border:1px solid var(--kc-line);padding:12px 14px;transition:border-color .2s}
+.kc-trp-card:focus-within{border-color:color-mix(in srgb,var(--kc-acc3) 55%,transparent)}
+.kc-trp-card.out{background:linear-gradient(135deg,rgba(99,102,241,.16),rgba(139,92,246,.08));border-color:rgba(165,180,252,.25)}
+.kc-trp-h{display:flex;align-items:center;justify-content:space-between;min-height:26px;color:var(--kc-mute);font:800 12px 'Plus Jakarta Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.kc-trp-x{width:30px;height:30px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--kc-s2);color:var(--kc-mute);cursor:pointer}
+.kc-trp-x svg{width:16px!important;height:16px!important}
+#club-root .kc-trp-card textarea{width:100%;min-height:96px;max-height:40vh;resize:none;padding:6px 0!important;background:transparent!important;border:0!important;box-shadow:none!important;outline:none!important;border-radius:0!important;color:var(--kc-ink)!important;font:500 18px/1.45 'Plus Jakarta Sans',sans-serif!important}
+.kc-trp-f{display:flex;align-items:center;gap:6px;padding-top:6px;border-top:1px solid var(--kc-line)}
+.kc-trp-f span{margin-left:auto;color:var(--kc-dim);font-size:12px;font-weight:700}
+.kc-trp-t{width:38px;height:38px;display:grid;place-items:center;border:0;border-radius:12px;background:var(--kc-s2);color:var(--kc-ink);cursor:pointer}
+.kc-trp-t.rec{background:var(--kc-red);animation:kcPulse 1.2s infinite}
+@keyframes kcPulse{50%{box-shadow:0 0 0 8px rgba(244,63,94,.18)}}
+.kc-trp-r{margin:6px 0 4px;min-height:52px;color:#fff;font:600 19px/1.45 'Plus Jakarta Sans',sans-serif;overflow-wrap:anywhere;white-space:pre-wrap}
+.kc-trp-r.ph{color:var(--kc-dim);font-weight:500;font-size:16px}
+.kc-trp-a{display:flex;flex-wrap:wrap;gap:8px;padding-top:6px}
+.kc-trp-hist h4{display:flex;align-items:center;justify-content:space-between;margin:6px 2px 8px;font:800 12px 'Plus Jakarta Sans',sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--kc-mute)}
+.kc-trp-hist h4 button{border:0;background:none;color:var(--kc-acc3);font:700 12px 'Plus Jakarta Sans',sans-serif;cursor:pointer;text-transform:none;letter-spacing:0}
+.kc-trp-he{display:grid;gap:2px;width:100%;padding:10px 12px;margin-bottom:6px;border:1px solid var(--kc-line);border-radius:16px;background:var(--kc-s1);text-align:left;color:var(--kc-ink);cursor:pointer}
+.kc-trp-he small{font-size:12px;opacity:.8}.kc-trp-he b{font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kc-trp-he span{color:var(--kc-mute);font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* profile: moments and own preview */
+.kc-ps-self{display:flex;align-items:center;gap:8px;justify-content:center;margin:10px 0 0;padding:8px 12px;border-radius:14px;background:rgba(34,211,238,.1);color:#a5f3fc;font-size:13px;font-weight:600}
+.kc-ps-self svg{width:16px!important;height:16px!important}
+.kc-ps-mo{width:100%;text-align:left;margin-top:12px}
+.kc-ps-mo:empty{display:none}
+.kc-ps-mo h4{display:flex;align-items:center;gap:6px;margin:0 2px 8px;font:800 12px 'Plus Jakarta Sans',sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--kc-mute)}
+.kc-ps-mo h4 em{font-style:normal;padding:0 7px;border-radius:8px;background:var(--kc-s2);color:var(--kc-ink)}
+.kc-ps-mi{display:flex;flex-direction:column;gap:3px;width:100%;padding:10px 12px;margin-bottom:6px;border:1px solid var(--kc-line);border-radius:14px;background:var(--kc-s1);color:var(--kc-ink);text-align:left;cursor:pointer;font-size:14px;line-height:1.4}
+.kc-ps-mi small{color:var(--kc-dim);font-size:12px}
+.kc-ps-none{margin:0 2px;color:var(--kc-dim);font-size:13.5px}
+.kc-solo.kc-trp{display:flex;flex-direction:column}
+.kc-acts>.kc-act:only-child{grid-column:1/-1;width:100%}
 </style><style id="club-call-css" data-th-skip>
 /* ===== Speaking Club: call screens (voice and video). Cinematic and dark in every theme, like a phone's own call screen ===== */
 .sc-call,.sc-inc{--ease:cubic-bezier(.32,1.45,.5,1);--glass:rgba(14,16,36,.62);position:fixed;inset:0;z-index:6500;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top)) 14px calc(22px + env(safe-area-inset-bottom));overflow:hidden;background:#05070f;color:#fff;opacity:0;transform:scale(1.03);transition:opacity .3s,transform .45s var(--ease);-webkit-user-select:none;user-select:none}
@@ -37266,7 +37310,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
     /*−*/
     function paintMeter() { const m = $('cx-meter'); if (m) m.outerHTML = meterCard(); }
     /* ---------- going back ---------- */
-    const SUBV = ['room', 'pair', 'thread', 'search', 'vroom'];
+    const SUBV = ['room', 'pair', 'thread', 'search', 'vroom', 'tr'];
     /*−*/
     /*−*/
     addEventListener('popstate', (e) => {
@@ -38827,6 +38871,8 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
         comment: '<svg viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.1A8.5 8.5 0 1 1 21 12z"/></svg>',
         reply: '<svg viewBox="0 0 24 24"><path d="M10 8 4 13l6 5"/><path d="M4 13h10a6 6 0 0 1 6 6v1"/></svg>',
         copy: '<svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>',
+        swap: '<svg viewBox="0 0 24 24"><path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg>',
+        eye: '<svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
         bookmark: '<svg viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4-6 4z"/></svg>',
         pen: '<svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg>',
         hand: '<svg viewBox="0 0 24 24"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M11 10.5v-6a1.5 1.5 0 0 1 3 0V11"/><path d="M14 10.5V6a1.5 1.5 0 0 1 3 0v7"/><path d="M17 9.5a1.5 1.5 0 0 1 3 0V15a7 7 0 0 1-7 7h-1a7 7 0 0 1-5.6-2.8L3.2 16a1.6 1.6 0 0 1 2.4-2.1L8 16"/></svg>',
@@ -38910,7 +38956,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
         el.innerHTML = s === 'nocfg' ? vNote(L('Speaking Club'), L('Live chat with learners from other countries is opening soon.'))
             : s === 'loading' ? `<div class="lc kc-solo"><div class="kc-note"><div class="kc-spin" aria-hidden="true"></div><p>${LE('Connecting to the club…')}</p></div></div>`
                 : s === 'error' ? vNote(L("Can't reach the club"), L('Check your internet connection and try again.'), `<button class="kc-btn" onclick="CLUB.enter(true)">${LE('Try again')}</button>`)
-                    : s === 'join' ? vJoin() : s === 'room' ? vRoom() : s === 'search' ? vSearch() : s === 'pair' ? vPair() : s === 'thread' ? vThreadPage() : s === 'vroom' ? vrView() : vShell();
+                    : s === 'join' ? vJoin() : s === 'room' ? vRoom() : s === 'search' ? vSearch() : s === 'pair' ? vPair() : s === 'thread' ? vThreadPage() : s === 'vroom' ? vrView() : s === 'tr' ? vTr() : vShell();
         frameMode();
         if (s === 'shell') afterShell();
         if (s === 'thread' && C.th && !C.th.on) { resetMsgs(); openThreadSubs(); }
@@ -38962,9 +39008,13 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
     function home() { if (C.v === 'room') leaveRoom(); if (C.th) { closeThreadSubs(); C.th = null; } C.v = 'shell'; C.tab = C.tab && C.tab !== 'practice' ? C.tab : 'chats'; setRoomPresence('home'); render(); }
     function back() { if (C.th) { closeThreadSubs(); C.th = null; } C.v = 'shell'; C.tab = 'chats'; render(); }
     function exit() {
-        try { if (C.v === 'thread') return back(); if (C.v === 'room') return home(); } catch (e) { }
-        document.documentElement.classList.remove('lrc-full');
-        if (typeof navBack === 'function') navBack(); else navigateTo('dashboard');
+        try { if (C.v === 'tr') return trClose(); if (C.v === 'thread') return back(); if (C.v === 'room') return home(); } catch (e) { }
+        closeSheet(); document.documentElement.classList.remove('lrc-full');
+        const r = document.documentElement; r.style.removeProperty('--kc-h'); r.style.removeProperty('--kc-top');
+        C.hv = null;
+        navigateTo('dashboard');
+        const top = () => { try { window.scrollTo(0, 0); document.scrollingElement && (document.scrollingElement.scrollTop = 0); document.body.scrollTop = 0; } catch (e) { } };
+        top(); requestAnimationFrame(top); setTimeout(top, 120); setTimeout(top, 400);
     }
     function histSync(s) {
         try {
@@ -38974,7 +39024,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
             else if (!now && was && st.sub) { C.popSkip = 1; history.back(); }
         } catch (e) { }
     }
-    addEventListener('popstate', (e) => { if (C.popSkip || !isClubVisible() || (e.state && e.state.sub)) return; try { if (C.v === 'vroom') vrMin(); } catch (x) { } });
+    addEventListener('popstate', (e) => { if (C.popSkip || !isClubVisible() || (e.state && e.state.sub)) return; try { if (C.v === 'vroom') vrMin(); else if (C.v === 'tr') trClose(); } catch (x) { } });
 
     /* ---------- presence, counts and badges ---------- */
     function presence(force) {
@@ -39177,7 +39227,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
                 <div class="kc-langbar big"><span class="kc-lb nat">${esc(nat || L('My language'))}<i class="kc-bar full"></i></span><span class="kc-swap">⇄</span><span class="kc-lb en">English <b>${esc(m.l)}</b>${lvDots(m.l)}</span></div>
                 <p class="kc-bio${m.b ? '' : ' none'}" onclick="CLUB.edit()">${m.b ? esc(m.b) : LE('Add a few words about you')}</p>
                 ${intsOf(m).length ? `<div class="kc-ints c">${intsOf(m).map(x => `<span>${INT_IC[x]} ${LE(x)}</span>`).join('')}</div>` : ''}
-                <button class="kc-btn ghost sm" onclick="CLUB.edit()">${I('edit')}<span>${LE('Edit profile')}</span></button>
+                <button class="kc-btn ghost sm" onclick="CLUB.edit()">${I('edit')}<span>${LE('Edit profile')}</span></button><button class="kc-btn ghost sm" onclick="CLUB.who(CLUB._uid())">${I('eye')}<span>Public view</span></button>
             </section>
             <section class="kc-stats"><div><b id="kc-st-fr">${fr}</b><small>${LE('Friends')}</small></div><div><b>${st.p || 0}</b><small>${LE('Partners met')}</small></div><div><b>${mins}</b><small>${LE('Minutes')}</small></div><div><b>${mo}</b><small>${LE('Moments')}</small></div></section>
             ${meterCard()}
@@ -39249,8 +39299,9 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
 
     /* ---------- someone's profile ---------- */
     async function who(u) {
-        if (!u || u === C.uid) { if (u === C.uid) tab('me'); return; }
+        if (!u) return; const self = u === C.uid;
         const draw = () => {
+            if (self) { const me = C.me || {}; C.users[u] = Object.assign(C.users[u] || {}, { n: me.n, c: me.c, l: me.l, b: me.b, i: me.i, nl: me.nl, a: me.a }); }
             const p = uinfo(u), fr = !!C.fr[u], out = lsGet(LSO, {})[u], inReq = C.reqIn[u], can = callAllowed(u), ints = intsOf(p), nat = natLabel(p);
             const act = fr ? `<button class="kc-act" onclick="CLUB.dm('${esc(u)}')">${I('chat')}<span>${LE('Message')}</span></button>`
                 : inReq ? `<button class="kc-act blue" onclick="CLUB.acceptReq('${esc(u)}')">${I('check')}<span>${LE('Accept friend')}</span></button>`
@@ -39262,12 +39313,31 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
                 <div class="kc-langbar"><span class="kc-lb nat">${esc(nat || '—')}<i class="kc-bar full"></i></span><span class="kc-swap">⇄</span><span class="kc-lb en">EN ${p.l ? `<b>${esc(p.l)}</b>` : ''}${lvDots(p.l)}</span></div>
                 ${p.b ? `<p class="kc-ps-bio">“${esc(p.b)}”</p>` : ''}
                 ${ints.length ? `<div class="kc-ints c">${ints.map(x => `<span>${INT_IC[x]} ${LE(x)}</span>`).join('')}</div>` : ''}
-                <div class="kc-acts${fr ? ' three' : ''}"><button class="kc-act green" onclick="CLUB.closeSheet();CLUB.callU('${esc(u)}')" ${can.ok ? '' : 'disabled'}>${I('phone')}<span>${can.ok ? LE('Voice call') : LE(can.why)}</span></button>${fr ? `<button class="kc-act green" onclick="CLUB.closeSheet();CLUB.vcall('${esc(u)}')" ${can.ok ? '' : 'disabled'}>${I('video')}<span>${LE('Video')}</span></button>` : ''}${act}</div>
-                <div class="kc-ps-more">${fr ? `<button onclick="CLUB.unfriend('${esc(u)}')">${LE('Remove friend')}</button>` : ''}<button onclick="CLUB.block('${esc(u)}')">${LE('Block')}</button><button class="red" onclick="CLUB.report('${esc(u)}')">${LE('Report')}</button></div></div>`;
+                ${self ? `<p class="kc-ps-self">${I('eye')} This is how other learners see your profile.</p>` : ''}
+                <div id="kc-ps-mo" class="kc-ps-mo">${psMoHtml(u)}</div>
+                ${self ? `<div class="kc-acts"><button class="kc-act blue" onclick="CLUB.closeSheet();CLUB.edit()">${I('edit')}<span>Edit profile</span></button></div>` : `<div class="kc-acts${fr ? ' three' : ''}"><button class="kc-act green" onclick="CLUB.closeSheet();CLUB.callU('${esc(u)}')" ${can.ok ? '' : 'disabled'}>${I('phone')}<span>${can.ok ? LE('Voice call') : LE(can.why)}</span></button>${fr ? `<button class="kc-act green" onclick="CLUB.closeSheet();CLUB.vcall('${esc(u)}')" ${can.ok ? '' : 'disabled'}>${I('video')}<span>${LE('Video')}</span></button>` : ''}${act}</div>`}
+                ${self ? '' : `<div class="kc-ps-more">${fr ? `<button onclick="CLUB.unfriend('${esc(u)}')">${LE('Remove friend')}</button>` : ''}<button onclick="CLUB.block('${esc(u)}')">${LE('Block')}</button><button class="red" onclick="CLUB.report('${esc(u)}')">${LE('Report')}</button></div>`}</div>`;
         };
-        sheet(draw(), 'kc-sheet'); C.sheetU = u; uxLoad(u);
+        sheet(draw(), 'kc-sheet'); C.sheetU = u; uxLoad(u); psMoLoad(u);
         await ensureUser(u, true);
         const sh = document.querySelector('#sc-sheet .sc-sheet'); if (sh && C.sheetU === u) sh.innerHTML = '<span class="sc-grab" aria-hidden="true"></span>' + draw();
+    }
+
+    const PSMO = {};
+    function psMoHtml(u) {
+        const l = PSMO[u] || (C.moAll ? Object.keys(C.moAll).map(k => Object.assign({ id: k }, C.moAll[k])).filter(p => p.u === u) : null);
+        if (!l) return '';
+        if (!l.length) return `<h4>Moments</h4><p class="kc-ps-none">No moments yet.</p>`;
+        return `<h4>Moments <em>${l.length}</em></h4>${l.sort((a, b) => (b.t || 0) - (a.t || 0)).slice(0, 4).map(p => `<button class="kc-ps-mi" onclick="CLUB.closeSheet();CLUB.tab('moments')"><span>${esc(String(p.x || (p.v ? '🎤 Voice moment' : '📷 Photo')).slice(0, 140))}</span><small>${esc(ago(p.t))}</small></button>`).join('')}`;
+    }
+    async function psMoLoad(u) {
+        if (!C.db || PSMO[u]) return;
+        try {
+            const v = (await C.db.ref('club/mo').orderByChild('u').startAt(u).endAt(u).limitToLast(12).once('value')).val() || {};
+            PSMO[u] = Object.keys(v).map(k => Object.assign({ id: k }, v[k])).filter(p => p.u === u);
+            setTimeout(() => { delete PSMO[u]; }, 60000);
+            const box = $('kc-ps-mo'); if (box && C.sheetU === u) box.innerHTML = psMoHtml(u);
+        } catch (e) { }
     }
 
     /* ---------- random partner: matching screen and the 1-to-1 chat ---------- */
@@ -39552,23 +39622,89 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
         d.dataset.t = out; f.parentNode.insertBefore(d, f); requestAnimationFrame(() => d.classList.add('in'));
         const box = $('sc-msgs'); if (box) box.scrollTop = box.scrollHeight;
     }
-    /* a full translator in the Chats tools */
+    /* =================== Translator: English ⇄ 14 languages, its own screen =================== */
+    const LSTRH = 'lr_club_trh';
+    const trOther = () => { const c = C.trL || myLang(); return langRow(c) && c !== 'en' ? c : 'uz'; };
+    const trFrom = () => C.trDir === 'fromEn' ? 'en' : trOther();
+    const trTo = () => C.trDir === 'fromEn' ? trOther() : 'en';
+    const trChip = (c) => { const r = langRow(c); return `<span class="kc-lf">${r ? r[3] : '🌐'}</span><b>${esc(r ? (c === 'en' ? 'English' : r[1]) : c)}</b>`; };
+    const SPKL = { en: 'en-US', uz: 'uz-UZ', ru: 'ru-RU', tr: 'tr-TR', kk: 'kk-KZ', ky: 'ky-KG', tg: 'tg-TJ', ar: 'ar-SA', 'zh-CN': 'zh-CN', ja: 'ja-JP', ko: 'ko-KR', hi: 'hi-IN', es: 'es-ES', fr: 'fr-FR', de: 'de-DE' };
     function trSheet(dir) {
-        C.trDir = dir || C.trDir || 'toEn'; const my = myLang(), ml = langRow(my), mn = ml ? ml[2] : langName(my);
-        const toEn = C.trDir === 'toEn';
-        sheet(`<p class="sc-sh-t">${I('lang')} ${LE('Translate')}</p>
-            <div class="kc-seg"><button class="${toEn ? 'on' : ''}" onclick="CLUB.trSheet('toEn')">${esc(mn)} → English</button><button class="${!toEn ? 'on' : ''}" onclick="CLUB.trSheet('fromEn')">English → ${esc(mn)}</button></div>
-            <textarea id="kc-tr-in" class="kc-ta" rows="3" maxlength="500" placeholder="${toEn ? LE('Write in your language…') : LE('Write in English…')}"></textarea>
-            <button class="kc-btn wide" onclick="CLUB.trGo()">${I('lang')}<span>${LE('Translate')}</span></button>
-            <div id="kc-tr-out" class="kc-tr-out" hidden></div>`, 'kc-sheet');
-        setTimeout(() => { const x = $('kc-tr-in'); if (x) x.focus(); }, 80);
+        closeSheet(); C.trDir = dir === 'fromEn' ? 'fromEn' : dir === 'toEn' ? 'toEn' : (C.trDir || 'toEn');
+        C.trBack = C.v === 'tr' ? C.trBack : C.v; C.trPk = 0; C.v = 'tr'; render();
+    }
+    function vTr() {
+        const from = trFrom(), to = trTo(), x = C.trX || '', h = lsGet(LSTRH, []) || [];
+        const oth = trOther();
+        return `<div class="lc kc-solo kc-trp"><header class="kc-top"><button class="kc-ib" onclick="CLUB.trClose()" aria-label="Back">${I('back')}</button><h1>Translator</h1></header>
+            <div class="kc-trp-b" id="sc-body">
+            <div class="kc-trp-langs" role="group" aria-label="Languages">
+                <button class="kc-trp-l${from !== 'en' ? ' pick' : ''}" onclick="CLUB.trPick()" ${from === 'en' ? 'tabindex="-1"' : ''}>${trChip(from)}${from !== 'en' ? '<i class="kc-car"></i>' : ''}</button>
+                <button class="kc-trp-sw" onclick="CLUB.trSwap()" aria-label="Swap languages">${I('swap')}</button>
+                <button class="kc-trp-l${to !== 'en' ? ' pick' : ''}" onclick="CLUB.trPick()" ${to === 'en' ? 'tabindex="-1"' : ''}>${trChip(to)}${to !== 'en' ? '<i class="kc-car"></i>' : ''}</button>
+            </div>
+            <div class="kc-trp-grid${C.trPk ? ' open' : ''}" id="kc-trp-grid"><div class="kc-langs kc-lgrid">${CL_LANGS.filter(l => l[0] !== 'en').map(l => `<button class="${l[0] === oth ? 'on' : ''}" onclick="CLUB.trSetL('${l[0]}')"><span class="kc-lf">${l[3]}</span><b>${esc(l[1])}</b></button>`).join('')}</div></div>
+            <div class="kc-trp-card">
+                <div class="kc-trp-h"><span>${esc(from === 'en' ? 'English' : langRow(from)[1])}</span><button class="kc-trp-x" onclick="CLUB.trClear()" aria-label="Clear" ${x ? '' : 'hidden'} id="kc-trp-x">${I('x')}</button></div>
+                <textarea id="kc-tr-in" rows="4" maxlength="1000" dir="auto" placeholder="${from === 'en' ? 'Type in English' : 'Type in ' + esc(langRow(from)[1])}" oninput="CLUB.trIn(this)">${esc(x)}</textarea>
+                <div class="kc-trp-f">${(window.SpeechRecognition || window.webkitSpeechRecognition) ? `<button class="kc-trp-t" id="kc-trp-mic" onclick="CLUB.trMic()" aria-label="Speak">${I('mic')}</button>` : ''}<button class="kc-trp-t" onclick="CLUB.trPaste()" aria-label="Paste">${I('copy')}</button><span id="kc-trp-n">${x.length}/1000</span></div>
+            </div>
+            <div class="kc-trp-card out" id="kc-tr-out">
+                <div class="kc-trp-h"><span>${esc(to === 'en' ? 'English' : langRow(to)[1])}</span><i class="kc-spin sm" id="kc-trp-sp" hidden></i></div>
+                <p id="kc-tr-res" class="kc-trp-r${C.trO ? '' : ' ph'}" dir="auto">${C.trO ? esc(C.trO) : 'Translation appears here'}</p>
+                <div class="kc-trp-a" id="kc-trp-a" ${C.trO ? '' : 'hidden'}><button class="kc-btn ghost sm" onclick="CLUB.trAct('say')">${I('spk')}<span>Listen</span></button><button class="kc-btn ghost sm" onclick="CLUB.trAct('copy')">${I('copy')}<span>Copy</span></button><button class="kc-btn sm" onclick="CLUB.trAct('save')">${I('bookmark')}<span>Save</span></button></div>
+            </div>
+            ${h.length ? `<section class="kc-trp-hist"><h4>Recent<button onclick="CLUB.trHistClr()">Clear</button></h4>${h.map((e, i) => `<button class="kc-trp-he" onclick="CLUB.trHist(${i})"><small>${(langRow(e.f) || ['', '', '', '🌐'])[3]} → ${(langRow(e.to) || ['', '', '', '🌐'])[3]}</small><b>${esc(e.s)}</b><span>${esc(e.o)}</span></button>`).join('')}</section>` : ''}
+            </div></div>`;
+    }
+    function trClose() { trMicStop(); C.v = C.trBack && !['tr', 'loading', 'join'].includes(C.trBack) ? C.trBack : 'shell'; if (C.v === 'thread' && !C.th) C.v = 'shell'; render(); }
+    function trPick() { C.trPk = !C.trPk; const g = $('kc-trp-grid'); if (g) g.classList.toggle('open', !!C.trPk); }
+    function trSetL(c) { if (!langRow(c) || c === 'en') return; C.trL = c; C.trPk = 0; C.trO = ''; render(); if (C.trX) trGo(); }
+    function trSwap() { trMicStop(); C.trDir = C.trDir === 'fromEn' ? 'toEn' : 'fromEn'; if (C.trO) { C.trX = C.trO; C.trO = ''; } render(); if (C.trX) trGo(); }
+    function trIn(t) {
+        C.trX = t.value; const n = $('kc-trp-n'); if (n) n.textContent = t.value.length + '/1000';
+        const xb = $('kc-trp-x'); if (xb) xb.hidden = !t.value;
+        clearTimeout(C.trT); if (!t.value.trim()) { C.trO = ''; trPaintOut(); return; }
+        C.trT = setTimeout(trGo, 650);
+    }
+    function trClear() { C.trX = ''; C.trO = ''; const t = $('kc-tr-in'); if (t) { t.value = ''; t.focus(); trIn(t); } }
+    async function trPaste() { try { const s = await navigator.clipboard.readText(); const t = $('kc-tr-in'); if (s && t) { t.value = (t.value + ' ' + s).trim().slice(0, 1000); trIn(t); } } catch (e) { toast('Paste is blocked here. Long-press the box to paste.'); } }
+    function trPaintOut(busy) {
+        const r = $('kc-tr-res'), a = $('kc-trp-a'), sp = $('kc-trp-sp'); if (sp) sp.hidden = !busy;
+        if (r) { r.textContent = C.trO || (busy ? '' : 'Translation appears here'); r.classList.toggle('ph', !C.trO); }
+        if (a) a.hidden = !C.trO;
     }
     async function trGo() {
-        const x = $('kc-tr-in'), o = $('kc-tr-out'); if (!x || !o) return; const t = x.value.trim(); if (!t) return;
-        const to = C.trDir === 'toEn' ? 'en' : myLang(); o.hidden = false; o.innerHTML = `<div class="kc-spin sm"></div>`;
+        clearTimeout(C.trT); const t = (C.trX || '').trim(); if (!t) return;
+        const to = trTo(), from = trFrom(), seq = (C.trSeq = (C.trSeq || 0) + 1);
+        trPaintOut(true);
         const out = await trText(t, to);
-        if (!out) { o.innerHTML = `<p>${LE('Could not translate right now')}</p>`; return; }
-        o.innerHTML = `<p>${esc(out)}</p><div class="kc-row-b"><button class="kc-btn ghost sm" onclick="CLUB.speak(${esc(JSON.stringify(out))},'${to === 'en' ? 'en-US' : esc(to)}')">${I('spk')}<span>${LE('Listen')}</span></button><button class="kc-btn ghost sm" onclick="navigator.clipboard&&navigator.clipboard.writeText(${esc(JSON.stringify(out))});CLUB.toastL('Copied')">${I('copy')}<span>${LE('Copy')}</span></button><button class="kc-btn sm" onclick="CLUB.saveText(${esc(JSON.stringify(to === 'en' ? out : t))},${esc(JSON.stringify(to === 'en' ? t : out))})">${I('bookmark')}<span>${LE('Save')}</span></button></div>`;
+        if (seq !== C.trSeq || C.v !== 'tr') return;
+        if (!out) { C.trO = ''; trPaintOut(); const r = $('kc-tr-res'); if (r) r.textContent = 'Could not translate right now. Check your connection.'; return; }
+        C.trO = out; trPaintOut();
+        clearTimeout(C.trHT); C.trHT = setTimeout(() => {
+            if (C.trO !== out) return;
+            let h = (lsGet(LSTRH, []) || []).filter(e => e.s !== t); h.unshift({ s: t.slice(0, 300), o: out.slice(0, 300), f: from, to }); lsSet(LSTRH, h.slice(0, 15));
+        }, 1500);
+    }
+    function trHist(i) { const e = (lsGet(LSTRH, []) || [])[i]; if (!e) return; C.trDir = e.f === 'en' ? 'fromEn' : 'toEn'; C.trL = e.f === 'en' ? e.to : e.f; C.trX = e.s; C.trO = e.o; render(); }
+    function trHistClr() { lsSet(LSTRH, []); render(); }
+    function trAct(k) {
+        const out = C.trO, src = (C.trX || '').trim(), to = trTo(); if (!out) return;
+        if (k === 'say') return speak(out, SPKL[to] || to);
+        if (k === 'copy') { try { navigator.clipboard.writeText(out); toast('Copied'); } catch (e) { } return; }
+        if (k === 'save') saveText(to === 'en' ? out : src, to === 'en' ? src : out);
+    }
+    let TRMIC = null;
+    function trMicStop() { try { if (TRMIC) TRMIC.stop(); } catch (e) { } TRMIC = null; const b = $('kc-trp-mic'); if (b) b.classList.remove('rec'); }
+    function trMic() {
+        if (TRMIC) return trMicStop();
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) return;
+        const r = new SR(); r.lang = SPKL[trFrom()] || trFrom(); r.interimResults = true; r.continuous = false;
+        const t = $('kc-tr-in'), base = t ? t.value.trim() : '';
+        r.onresult = (e) => { let s = ''; for (const res of e.results) s += res[0].transcript; if (t) { t.value = (base ? base + ' ' : '') + s; trIn(t); } };
+        r.onend = () => trMicStop(); r.onerror = () => trMicStop();
+        try { r.start(); TRMIC = r; const b = $('kc-trp-mic'); if (b) b.classList.add('rec'); } catch (e) { TRMIC = null; }
     }
     /* voice to text: a voice message becomes words, once, and stays on this phone */
     const LSVT = 'lr_club_vtt';
@@ -40184,11 +40320,11 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
 
     window.CLUB = { exit, upgrade, _tm: { add: tmAdd, left: tmLeft, start: meterStart }, cs, prSay, prGo, prLv, prSkip, prStop, prCancel, prAgain, prType, enter, away, tab, home, back, join, cancelEdit, pickLv, edit, setW, setOn, open, fill, key, send, typing, find, cancel, leave, next, ice, ask, addFriend, acceptReq, declineReq, unfriend, dm, filter, who, menu, block, unblock, report, blockedList, rules, closeSheet, photo, photoHub, photoFile, cropSave, photoSet, rec, recCancel, playV, callU, vcall, callPair, accept, decline, hang, mute, cam, flip, react, rxMenu, fix, hideFix, useFix, useIdea, tr, minCall, maxCall, callChat, speaker, attach, pick, unpick, closeMediaSheet, sendPicked, cancelUp, viewMedia, closeViewer, vidFail, imgFail, liveText, alerts, alertsHide, popHelp, popHide, alertsAuto: () => autoAlerts(), _C: C, _push: PUSH, _scrub: scrub, _tuneOpus: tuneOpus, _media: MEDIA };
     Object.assign(window.CLUB, {
-        setLang: setClubLang, langSheet, pf, pq, pmore, callNow, pickInt, toastL, speak, saveText, savedSheet, unsave, trSheet, trGo, trDraft, vtt,
+        setLang: setClubLang, langSheet, pf, pq, pmore, callNow, pickInt, toastL, speak, saveText, savedSheet, unsave, trSheet, trGo, trClose, trPick, trSetL, trSwap, trIn, trClear, trPaste, trHist, trHistClr, trAct, trMic, trDraft, vtt,
         mMenu, mReply, replyClear, mCopy, mListen, mCorrect, corrPrev, corrAI, corrSend, mExplain, mSave, mRecall,
         mf, moNew, moTxt, moTag, moUnpick, moPhoto, moRec, moFix, moUseFix, moPost, moLike, moCmts, moCmt, moCmtDel, moCorrect, moCorrSend, moTr, moSay, moMenu, moDel, moReport, moRefresh, moView, moPlay,
         vrJoin, vrLeave, vrMin, vrOpen, vrNew, vrPick, vrCreate, vrQuick, vrSeat, vrSeatTap, vrMute, vrHand, vrReact, vrRxSheet, vrTopicNext, vrChatSend, vrTapAudio,
-        _L: L, _lang: () => CLL, _vr: () => C.vr
+        _L: L, _lang: () => CLL, _vr: () => C.vr, _uid: () => C.uid
     });
 })();
 </script><!--/club:js--><!--rm:js--><script id="rm-js">
@@ -58289,11 +58425,12 @@ function hookTrack(){var tr=trk();if(!tr||tr.__h)return;tr.__h=1;
  var hubEl=D.getElementById('lyt-hub')||tr.parentNode,scOn=false,touching=false,idleH=0;
  function calm(on){scOn=on}try{(hubEl||tr).classList.remove('lyt-sc')}catch(e){}var lastX=tr.scrollLeft;
  function later(){if(idleH){try{(window.cancelIdleCallback||clearTimeout)(idleH)}catch(e){}idleH=0}
-  var run=function(){idleH=0;if(touching||performance.now()-lastSc<420){hT=setTimeout(later,160);return}calm(false);settle();chipsOn()};
-  idleH=window.requestIdleCallback?requestIdleCallback(run,{timeout:350}):setTimeout(run,60)}
+  var run=function(){idleH=0;if(touching||performance.now()-lastSc<90){hT=setTimeout(later,60);return}calm(false);settle();chipsOn()};
+  idleH=setTimeout(run,0)}
+ var SE='onscrollend' in window;function quick(){clearTimeout(hT);requestAnimationFrame(function(){if(touching)return;calm(false);try{var c=ctr();if(c&&!c.getAttribute('data-view'))setAct(c)}catch(e){}chipsOn();requestAnimationFrame(function(){setTimeout(later,0)})})}
  tr.addEventListener('touchstart',function(){touching=true;clearTimeout(hT);if(idleH){try{(window.cancelIdleCallback||clearTimeout)(idleH)}catch(e){}idleH=0}},{passive:true});
- ['touchend','touchcancel'].forEach(function(n){tr.addEventListener(n,function(){touching=false;clearTimeout(hT);hT=setTimeout(later,450)},{passive:true})});tr.addEventListener('scrollend',function(){if(touching)return;clearTimeout(hT);hT=setTimeout(later,280)},{passive:true});
- tr.addEventListener('scroll',function(){var x=tr.scrollLeft;if(x===lastX)return;lastX=x;lastSc=performance.now();calm(true);if(touching)return;clearTimeout(hT);hT=setTimeout(function(){calm(false);later()},450)},{passive:true});chipsRefresh();setTimeout(chipsOn,300);clearTimeout(warmT);warmT=setTimeout(warmNext,3500)}
+ ['touchend','touchcancel'].forEach(function(n){tr.addEventListener(n,function(){touching=false;clearTimeout(hT);hT=setTimeout(later,SE?700:200)},{passive:true})});tr.addEventListener('scrollend',function(){if(touching)return;quick()},{passive:true});
+ tr.addEventListener('scroll',function(){var x=tr.scrollLeft;if(x===lastX)return;lastX=x;lastSc=performance.now();calm(true);if(touching)return;clearTimeout(hT);hT=setTimeout(function(){calm(false);later()},SE?700:180)},{passive:true});chipsRefresh();setTimeout(chipsOn,300);clearTimeout(warmT);warmT=setTimeout(warmNext,3500)}
 function installNav(){if(origNav||typeof window.navigateTo!=='function')return;origNav=window.navigateTo;
  window.navigateTo=function(id){if(id!=='dashboard'&&mnt[id])unmount(id);if(id!=='dashboard'){act=null;setAct(null)}
   var r=origNav.apply(this,arguments);if(id==='dashboard'&&mode==='cards'){remountAll();clearTimeout(hT);hT=setTimeout(function(){settle();chipsOn()},200)}return r}}
