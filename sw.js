@@ -2,7 +2,7 @@
    and the page itself kept for offline use (this also lets the browser offer "Install app").
    A call alert rings (sound + vibration) every few seconds until the call is answered, ends or times out.
    A reminder is one friendly notification; it is skipped if LunaRise is already open on screen. */
-const VERSION = 'lr-sw-186';
+const VERSION = 'lr-sw-187';
 const PAGES = 'lr-pages-1';
 const ICON = './icon-192.png';
 const BADGE = './badge-96.png';   // the small white moon in the phone's status bar
@@ -38,7 +38,8 @@ self.addEventListener('fetch', (e) => {
                 /* a slow connection: the copy saved last time opens after 3.5 s, the fresh page is still saved for next time */
                 const hit = await caches.open(PAGES).then(c => c.match(keyOf(url.pathname))).catch(() => null);
                 if (hit) {
-                    res = await Promise.race([net.catch(() => null), sleep(3500).then(() => 'slow')]);
+                    /* the saved copy opens at once; a quick answer from the internet still wins */
+                    res = await Promise.race([net.catch(() => null), sleep(600).then(() => 'slow')]);
                     if (res === 'slow' || !res) {
                         e.waitUntil(net.then(r => { if (r && r.ok && r.type === 'basic') return caches.open(PAGES).then(c => c.put(keyOf(url.pathname), r.clone())); }).catch(() => { }));
                         return hit;
