@@ -4,7 +4,7 @@
   "description": "Learn English for IELTS and CEFR: grammar, dictionary, games and a speaking club with calls.",
   "start_url": "./app.html?source=app",
   "scope": "./",
-  "display": "standalone",
+  "display": "fullscreen",
   "orientation": "any",
   "background_color": "#070b16",
   "theme_color": "#070b16",
@@ -33,5 +33,9 @@
       "url": "https://lunarise-app.github.io/manifest.json"
     }
   ],
-  "prefer_related_applications": false
+  "prefer_related_applications": false,
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ]
 }

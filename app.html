@@ -58425,11 +58425,12 @@ function hookTrack(){var tr=trk();if(!tr||tr.__h)return;tr.__h=1;
  var hubEl=D.getElementById('lyt-hub')||tr.parentNode,scOn=false,touching=false,idleH=0;
  function calm(on){scOn=on}try{(hubEl||tr).classList.remove('lyt-sc')}catch(e){}var lastX=tr.scrollLeft;
  function later(){if(idleH){try{(window.cancelIdleCallback||clearTimeout)(idleH)}catch(e){}idleH=0}
-  var run=function(){idleH=0;if(touching||performance.now()-lastSc<420){hT=setTimeout(later,160);return}calm(false);settle();chipsOn()};
-  idleH=window.requestIdleCallback?requestIdleCallback(run,{timeout:350}):setTimeout(run,60)}
+  var run=function(){idleH=0;if(touching||performance.now()-lastSc<90){hT=setTimeout(later,60);return}calm(false);settle();chipsOn()};
+  idleH=setTimeout(run,0)}
+ var SE='onscrollend' in window;function quick(){clearTimeout(hT);requestAnimationFrame(function(){if(touching)return;calm(false);try{var c=ctr();if(c&&!c.getAttribute('data-view'))setAct(c)}catch(e){}chipsOn();requestAnimationFrame(function(){setTimeout(later,0)})})}
  tr.addEventListener('touchstart',function(){touching=true;clearTimeout(hT);if(idleH){try{(window.cancelIdleCallback||clearTimeout)(idleH)}catch(e){}idleH=0}},{passive:true});
- ['touchend','touchcancel'].forEach(function(n){tr.addEventListener(n,function(){touching=false;clearTimeout(hT);hT=setTimeout(later,450)},{passive:true})});tr.addEventListener('scrollend',function(){if(touching)return;clearTimeout(hT);hT=setTimeout(later,280)},{passive:true});
- tr.addEventListener('scroll',function(){var x=tr.scrollLeft;if(x===lastX)return;lastX=x;lastSc=performance.now();calm(true);if(touching)return;clearTimeout(hT);hT=setTimeout(function(){calm(false);later()},450)},{passive:true});chipsRefresh();setTimeout(chipsOn,300);clearTimeout(warmT);warmT=setTimeout(warmNext,3500)}
+ ['touchend','touchcancel'].forEach(function(n){tr.addEventListener(n,function(){touching=false;clearTimeout(hT);hT=setTimeout(later,SE?700:200)},{passive:true})});tr.addEventListener('scrollend',function(){if(touching)return;quick()},{passive:true});
+ tr.addEventListener('scroll',function(){var x=tr.scrollLeft;if(x===lastX)return;lastX=x;lastSc=performance.now();calm(true);if(touching)return;clearTimeout(hT);hT=setTimeout(function(){calm(false);later()},SE?700:180)},{passive:true});chipsRefresh();setTimeout(chipsOn,300);clearTimeout(warmT);warmT=setTimeout(warmNext,3500)}
 function installNav(){if(origNav||typeof window.navigateTo!=='function')return;origNav=window.navigateTo;
  window.navigateTo=function(id){if(id!=='dashboard'&&mnt[id])unmount(id);if(id!=='dashboard'){act=null;setAct(null)}
   var r=origNav.apply(this,arguments);if(id==='dashboard'&&mode==='cards'){remountAll();clearTimeout(hT);hT=setTimeout(function(){settle();chipsOn()},200)}return r}}
