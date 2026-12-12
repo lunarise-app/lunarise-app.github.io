@@ -172,7 +172,7 @@ var FS='precision highp float;uniform vec2 R;uniform float T;uniform vec2 CAM;un
 
 /* hero planet per view: type 0 Earth, 1 Jupiter, 2 Saturn, 3 ice giant (c:u Uranus / n Neptune), 4 Mars, 5 black hole; position+radius landscape / portrait */
 var V={
- dashboard:{t:0,L:[.82,.44,.50],Pt:[.80,.22,.30],m:1},
+ dashboard:{t:0,L:[.82,.44,.50],Pt:[.80,.22,.30]},
  certificates:{t:1,L:[.84,.40,.52],Pt:[.82,.20,.32]},
  reading:{t:4,L:[.86,.46,.34],Pt:[.80,.22,.20]},
  dictionary:{t:2,L:[.84,.46,.30],Pt:[.78,.20,.20]},
