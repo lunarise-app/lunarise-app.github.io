@@ -13098,6 +13098,34 @@ html.lite #hb-xpfill:after{animation:none;display:none}
 html.lite .ds-st{animation-duration:.45s;animation-delay:calc(var(--i,0)*40ms)}
 @media (prefers-reduced-motion:reduce){.ds-st{animation:none!important}#hb-xpfill:after{animation:none!important;display:none}
  html.th-space #view-dashboard .hb-cta .pf-btn{transition:none!important}}
+/* ===== stage 2: navigation ===== */
+/* bottom tab bar: compact floating glass capsule, centred on wide screens */
+html.th-space body>nav.n2-bot{background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.015)),rgba(11,13,32,.8)!important;border:1px solid var(--ds-line)!important;
+ box-shadow:0 26px 50px -22px rgba(0,0,0,.95),0 8px 22px -14px rgba(60,40,160,.6),inset 0 1px 0 rgba(255,255,255,.16)!important;
+ translate:0 0;transition:translate .46s var(--ds-ease),opacity .6s!important}
+html.lite.th-space body>nav.n2-bot{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,0)),rgba(11,13,32,.96)!important}
+@media(min-width:560px){html.th-space body>nav.n2-bot{width:calc(100% - 24px);max-width:470px;margin-left:auto!important;margin-right:auto!important}}
+html.th-space body>nav.n2-bot button{color:rgba(205,212,245,.6)!important;font:650 10.5px/1 var(--ds-body)!important;min-height:50px}
+html.th-space body>nav.n2-bot button.n2-on,html.th-space body>nav.n2-bot button.on{color:#fff!important}
+html.th-space body>nav.n2-bot button:active{transform:scale(.88)!important;transition-duration:.08s!important}
+html.th-space body>nav .lq-lens,html.th-space header nav .lq-lens{
+ background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,0) 60%),linear-gradient(120deg,rgba(109,93,252,.62),rgba(160,92,255,.55))!important;
+ box-shadow:0 10px 24px -10px rgba(124,92,255,.95),inset 0 1px 0 rgba(255,255,255,.4),inset 0 0 0 1px rgba(255,255,255,.12)!important}
+html.th-space header nav .nav-btn.lq-on{color:#fff!important}
+/* the bar steps out of the way while reading down, comes back on the first scroll up */
+html.ds-navhide.th-space body>nav.n2-bot{translate:0 calc(100% + 26px);opacity:.0001}
+/* header: a touch more depth once the page moves */
+html.th-space.ds-scr header.sticky{box-shadow:0 18px 40px -22px rgba(0,0,0,.9)!important}
+
+/* section change: direction-aware glide (Hub -> Exams slides from the right, back slides from the left) */
+html.th-space .view-panel:not(.hidden){animation:dsViewU .5s var(--ds-ease) backwards!important}
+html.th-space[data-ds-dir=r] .view-panel:not(.hidden){animation-name:dsViewR!important}
+html.th-space[data-ds-dir=l] .view-panel:not(.hidden){animation-name:dsViewL!important}
+@keyframes dsViewU{from{opacity:0;transform:translate3d(0,14px,0)}}
+@keyframes dsViewR{from{opacity:0;transform:translate3d(34px,0,0)}}
+@keyframes dsViewL{from{opacity:0;transform:translate3d(-34px,0,0)}}
+html.lite.th-space .view-panel:not(.hidden){animation-duration:.34s!important}
+@media (prefers-reduced-motion:reduce){html.th-space .view-panel:not(.hidden){animation:none!important}html.th-space body>nav.n2-bot{transition:none!important}}
 </style>
 </head>
 <body class="min-h-screen text-slate-100 flex flex-col justify-between selection:bg-indigo-500 selection:text-white" data-view="dashboard">
@@ -13116,7 +13144,7 @@ html.lite .ds-st{animation-duration:.45s;animation-delay:calc(var(--i,0)*40ms)}
         <div class="lb-noise"></div><div class="lb-vig"></div>
     </div>
 <script id="lr-space" src="js/lr-space.js?v=7125e126f4"></script>
-<!--intro:js--><script id="intro-js" src="js/intro-js.js?v=85f324a1a1"></script><!--/intro:js--><script id="ds-js" src="js/ds-js.js?v=15b6631163" defer></script>
+<!--intro:js--><script id="intro-js" src="js/intro-js.js?v=85f324a1a1"></script><!--/intro:js--><script id="ds-js" src="js/ds-js.js?v=f7a759fb80" defer></script>
 
     <header class="sticky top-0 z-40 glass border-b border-slate-800 px-4 lg:px-8 py-3">
         <div class="max-w-7xl mx-auto flex items-center justify-between">

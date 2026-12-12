@@ -85,6 +85,43 @@ function spotlight(){
  },{passive:true});
 }
 
+
+/* ---------- navigation: direction of the section change, hide-on-scroll tab bar ---------- */
+var ORDER={dashboard:0,certificates:2,'ai-chat':3,profile:4};
+function viewNow(){var b=D.body&&D.body.dataset.view;if(b)return b;var v=D.querySelector('.view-panel:not(.hidden)');return v?v.id.replace('view-',''):'dashboard'}
+function rank(v){return v in ORDER?ORDER[v]:1}
+function navDir(){
+ D.addEventListener('click',function(e){
+  var b=e.target&&e.target.closest&&e.target.closest('nav [data-target],header [data-target]');
+  if(!b)return;
+  var to=b.getAttribute('data-target'),from=viewNow();
+  if(to===from)return;
+  var d=rank(to)>rank(from)?'r':rank(to)<rank(from)?'l':'u';
+  if(H.getAttribute('data-ds-dir')!==d)H.setAttribute('data-ds-dir',d);
+  H.classList.remove('ds-navhide');
+ },true);
+ /* any other way of changing section (cards, menu, back buttons) rises from below */
+ var nt=window.navigateTo;
+ if(typeof nt==='function'&&!nt._ds){
+  var w=function(){var t=arguments[0];if(!clicking&&t!==viewNow()&&H.getAttribute('data-ds-dir')!=='u')H.setAttribute('data-ds-dir','u');clicking=false;H.classList.remove('ds-navhide');return nt.apply(this,arguments)};
+  w._ds=1;window.navigateTo=w;
+ }
+}
+var clicking=false;
+D.addEventListener('pointerdown',function(e){clicking=!!(e.target&&e.target.closest&&e.target.closest('nav [data-target],header [data-target]'))},true);
+function scrollBar(){
+ var last=scrollY,raf=0;
+ addEventListener('scroll',function(){
+  if(raf)return;
+  raf=requestAnimationFrame(function(){raf=0;
+   var y=scrollY,dy=y-last,max=D.documentElement.scrollHeight-innerHeight;
+   H.classList.toggle('ds-scr',y>8);
+   if(y<90||y>max-60||D.querySelector('.n2-sheet.open,[aria-expanded="true"][data-learn]')){H.classList.remove('ds-navhide');last=y;return}
+   if(Math.abs(dy)<8)return;
+   H.classList.toggle('ds-navhide',dy>0);last=y;
+  });
+ },{passive:true});
+}
 /* ---------- wiring: run on first paint of the Hub and each time it is shown again ---------- */
 var shown=false;
 function check(){
@@ -100,6 +137,7 @@ function init(){
  /* the app fills names and numbers shortly after load: wait for that before the first entrance */
  setTimeout(check,350);
  spotlight();
+ navDir();scrollBar();
 }
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',init);else init();
 })();
