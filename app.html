@@ -13013,7 +13013,93 @@ html body .lr-logo{-webkit-mask:none!important;mask:none!important;background:ur
 html body .lr-logo>*,html body .lr-logo::after,html body .lr-logo::before{display:none!important}
 /* no small decorative planets/orbs over the space scene: the real 3D planet is the only one */
 html.th-space #lr-bg .lb-par{display:none!important}
-</style></head>
+</style><style id="ds-css">
+/* ===== LunaRise design system v1: one set of colours, radii, shadows and motion for the whole app ===== */
+:root{--ds-ink:#f4f6ff;--ds-mute:#a7b1d4;--ds-faint:#6f79a1;--ds-a1:#7c6cff;--ds-a2:#b26bff;--ds-a3:#38cfff;--ds-gold:#ffc46b;--ds-ok:#34d399;--ds-bad:#fb7185;
+--ds-surf:rgba(15,18,42,.58);--ds-surf-solid:rgba(13,16,36,.93);--ds-line:rgba(255,255,255,.10);--ds-line-hi:rgba(255,255,255,.2);
+--ds-r-xl:30px;--ds-r-lg:24px;--ds-r-md:16px;--ds-r-sm:12px;
+--ds-sh:0 28px 60px -30px rgba(0,0,0,.9),0 10px 24px -18px rgba(40,30,120,.55);--ds-hi:inset 0 1px 0 rgba(255,255,255,.12);
+--ds-ease:cubic-bezier(.22,1,.36,1);--ds-spring:cubic-bezier(.34,1.56,.64,1);--ds-t1:.18s;--ds-t2:.42s;--ds-t3:.8s;
+--ds-head:'Outfit','Plus Jakarta Sans',system-ui,sans-serif;--ds-body:'Plus Jakarta Sans',system-ui,sans-serif}
+
+/* --- Hub hero: crisp glass with a light edge and a soft spotlight --- */
+html.th-space #view-dashboard .hb-hero{isolation:isolate;border-radius:var(--ds-r-xl)!important;padding:28px 24px 22px;
+ background:radial-gradient(520px 320px at var(--mx,82%) var(--my,-10%),rgba(124,108,255,.24),transparent 62%),linear-gradient(160deg,rgba(26,28,70,.7),rgba(9,11,30,.8) 62%)!important;
+ border:1px solid var(--ds-line)!important;box-shadow:var(--ds-sh),var(--ds-hi)!important}
+html.th-space #view-dashboard .hb-hero:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;z-index:2;
+ background:linear-gradient(150deg,rgba(255,255,255,.42),rgba(255,255,255,.06) 30%,rgba(255,255,255,0) 55%,rgba(178,107,255,.35));
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+html.th-space #view-dashboard .hb-aur{opacity:.28}
+html.th-space #view-dashboard .hb-date{font:700 11px/1 var(--ds-body);letter-spacing:.2em;color:#b9b2ff}
+html.th-space #view-dashboard .hb-h1{font-family:var(--ds-head);font-weight:800;font-size:clamp(30px,7.6vw,40px);line-height:1.04;letter-spacing:-.025em;margin:10px 0 10px}
+html.th-space #view-dashboard #hb-name{background-image:linear-gradient(100deg,#bcc6ff,#dcb4ff 50%,#8fe9ff)!important;-webkit-background-clip:text;background-clip:text;color:transparent;animation:none}
+html.th-space #view-dashboard #hb-sub{color:var(--ds-mute)!important;font-size:14px;line-height:1.5}
+
+/* chips: one height, crisp vector icons instead of emoji */
+html.th-space #view-dashboard .hb-hero .hb-chip{height:30px;padding:0 12px;gap:7px;border-radius:999px;font:700 12px/1 var(--ds-body);color:#e4e8ff;
+ background:rgba(255,255,255,.06)!important;border:1px solid var(--ds-line)!important;box-shadow:var(--ds-hi);transition:background var(--ds-t1),border-color var(--ds-t1),transform var(--ds-t2) var(--ds-spring)}
+html.th-space #view-dashboard .hb-hero .hb-chip[role=button]{cursor:pointer}
+html.th-space #view-dashboard .hb-hero .hb-chip.ds-empty{display:none!important}
+@media(hover:hover){html.th-space #view-dashboard .hb-hero .hb-chip[role=button]:hover{background:rgba(255,255,255,.11)!important;border-color:var(--ds-line-hi)!important}}
+html.th-space #view-dashboard .hb-hero .hb-chip.ds-ic:before{font:900 11px/1 "Font Awesome 6 Free";color:var(--c,#a5b4ff)}
+html.th-space #hb-lvl.ds-ic{--c:var(--ds-gold)}html.th-space #hb-lvl.ds-ic:before{content:"\f005"}
+html.th-space #hb-streak.ds-ic{--c:#ff8a4c}html.th-space #hb-streak.ds-ic:before{content:"\f06d"}
+html.th-space #hb-target.ds-ic{--c:#ff6b9a}html.th-space #hb-target.ds-ic:before{content:"\f140"}
+html.th-space #hb-est.ds-ic{--c:var(--ds-a3)}html.th-space #hb-est.ds-ic:before{content:"\f201"}
+html.th-space #hb-dl.ds-ic{--c:#9be7c4}html.th-space #hb-dl.ds-ic:before{content:"\f133";font-weight:400}
+
+/* daily-goal ring */
+html.th-space #view-dashboard .hb-ring{width:112px;height:112px}
+html.th-space #view-dashboard .hb-ring circle{stroke-width:7}
+html.th-space #view-dashboard .hb-ring .bg{stroke:rgba(255,255,255,.08)}
+html.th-space #view-dashboard .hb-ring svg{filter:drop-shadow(0 0 10px rgba(124,108,255,.45))}
+html.th-space #hb-goal-n{font-family:var(--ds-head)!important;font-weight:800!important;font-size:30px!important;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+html.th-space #hb-goal-of{letter-spacing:.12em;color:var(--ds-mute)!important}
+
+/* XP bar with a slow light sheen */
+html.th-space #view-dashboard .hb-hero .pf-xpbar{position:relative;height:8px;border-radius:99px;background:rgba(255,255,255,.07);box-shadow:inset 0 1px 2px rgba(0,0,0,.5)}
+html.th-space #hb-xpfill{position:relative;border-radius:99px;background-image:linear-gradient(90deg,var(--ds-a3),var(--ds-a1) 55%,var(--ds-a2))!important;animation:none!important;box-shadow:0 0 14px rgba(124,108,255,.65)!important;overflow:hidden}
+html.th-space #hb-xpfill:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-100%);animation:dsSheen 3.6s var(--ds-ease) 1.2s infinite}
+html.th-space #hb-xp,html.th-space #hb-xp-next{font-variant-numeric:tabular-nums;letter-spacing:.02em}
+@keyframes dsSheen{0%{transform:translateX(-100%)}55%,100%{transform:translateX(100%)}}
+
+/* buttons: primary = lit gradient, secondary = clean glass; springy press */
+html.th-space #view-dashboard .hb-cta{gap:10px;margin-top:20px}
+html.th-space #view-dashboard .hb-cta .pf-btn{position:relative;border-radius:var(--ds-r-md)!important;font:700 13.5px/1 var(--ds-body)!important;min-height:46px;letter-spacing:.01em;
+ background:rgba(255,255,255,.06)!important;border:1px solid var(--ds-line)!important;color:#eef0ff!important;box-shadow:var(--ds-hi)!important;
+ transition:transform var(--ds-t2) var(--ds-spring),background var(--ds-t1),border-color var(--ds-t1),box-shadow var(--ds-t2) var(--ds-ease)!important}
+html.th-space #view-dashboard .hb-cta .pf-btn i{opacity:.85}
+html.th-space #view-dashboard .hb-cta .pf-btn.primary{border-color:transparent!important;color:#fff!important;
+ background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 55%),linear-gradient(120deg,#6d5dfc,#9b5cff 60%,#c06bff)!important;
+ box-shadow:0 14px 30px -12px rgba(124,92,255,.85),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(0,0,0,.18)!important}
+@media(hover:hover){html.th-space #view-dashboard .hb-cta .pf-btn:hover{transform:translateY(-2px);border-color:var(--ds-line-hi)!important;background-color:rgba(255,255,255,.1)!important}
+ html.th-space #view-dashboard .hb-cta .pf-btn.primary:hover{box-shadow:0 20px 38px -12px rgba(124,92,255,.95),inset 0 1px 0 rgba(255,255,255,.4)!important}}
+html.th-space #view-dashboard .hb-cta .pf-btn:active{transform:scale(.955)!important;transition-duration:.08s!important}
+
+/* hub cards: same glass, radius, edge light and shadow everywhere */
+html.th-space #view-dashboard :is(.hb-card,.mu-hubcard,#lr-tools){border-radius:var(--ds-r-lg)!important;border:1px solid var(--ds-line)!important;box-shadow:var(--ds-sh),var(--ds-hi)!important}
+html.th-space #view-dashboard .hb-card{background:radial-gradient(420px 240px at var(--mx,90%) var(--my,-20%),rgba(124,108,255,.13),transparent 60%),linear-gradient(165deg,rgba(24,27,60,.66),rgba(10,12,30,.8))!important}
+html.th-space .lyt-card{border-color:var(--ds-line)!important;border-radius:var(--ds-r-lg)!important}
+html.th-space .lyt-chip{height:34px;font-family:var(--ds-body);border-color:var(--ds-line);transition:background var(--ds-t1),color var(--ds-t1),transform var(--ds-t2) var(--ds-spring)}
+html.th-space .lyt-chip:active{transform:scale(.94)}
+html.th-space .lyt-chip.on{background:linear-gradient(120deg,#6d5dfc,#9b5cff)!important;box-shadow:0 8px 20px -10px rgba(124,92,255,.9),inset 0 1px 0 rgba(255,255,255,.3)}
+html.th-space #view-dashboard h2{font-family:var(--ds-head);letter-spacing:-.02em}
+
+/* staggered entrance when the Hub opens */
+.ds-st{animation:dsUp .72s var(--ds-ease) both;animation-delay:calc(var(--i,0)*65ms)}
+@keyframes dsUp{from{opacity:0;transform:translate3d(0,16px,0) scale(.985)}to{opacity:1;transform:none}}
+
+/* lite devices: no blur, no endless sheen, no spotlight, solid surfaces so text stays sharp */
+html.lite.th-space #view-dashboard .hb-hero{background:linear-gradient(160deg,rgba(26,28,70,.8),rgba(9,11,30,.88) 62%)!important}
+html.lite.th-space #view-dashboard .hb-card{background:linear-gradient(165deg,rgba(24,27,60,.9),rgba(10,12,30,.95))!important}
+html.lite.th-space #view-dashboard .hb-aur{display:none}
+html.lite.th-space #view-dashboard .hb-ring svg{filter:none}
+html.lite #hb-xpfill:after{animation:none;display:none}
+html.lite .ds-st{animation-duration:.45s;animation-delay:calc(var(--i,0)*40ms)}
+@media (prefers-reduced-motion:reduce){.ds-st{animation:none!important}#hb-xpfill:after{animation:none!important;display:none}
+ html.th-space #view-dashboard .hb-cta .pf-btn{transition:none!important}}
+</style>
+</head>
 <body class="min-h-screen text-slate-100 flex flex-col justify-between selection:bg-indigo-500 selection:text-white" data-view="dashboard">
 <!--intro:body--><div id="lr-intro" aria-label="LunaRise"><div class="li-sky" aria-hidden="true"></div><div class="li-word" aria-hidden="true"><b>Luna<span>Rise</span></b><i></i><small>Master English &amp; IELTS</small></div></div><!--/intro:body-->
 <script id="lr-tw-pos">(function () { try { var st = document.getElementById('lr-tw'), p = localStorage.getItem('lr_tw_pos'); if (!st || !p) return; var h = document.head, kids = h.children;
@@ -13030,7 +13116,7 @@ html.th-space #lr-bg .lb-par{display:none!important}
         <div class="lb-noise"></div><div class="lb-vig"></div>
     </div>
 <script id="lr-space" src="js/lr-space.js?v=7125e126f4"></script>
-<!--intro:js--><script id="intro-js" src="js/intro-js.js?v=85f324a1a1"></script><!--/intro:js-->
+<!--intro:js--><script id="intro-js" src="js/intro-js.js?v=85f324a1a1"></script><!--/intro:js--><script id="ds-js" src="js/ds-js.js?v=15b6631163" defer></script>
 
     <header class="sticky top-0 z-40 glass border-b border-slate-800 px-4 lg:px-8 py-3">
         <div class="max-w-7xl mx-auto flex items-center justify-between">
