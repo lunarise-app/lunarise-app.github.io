@@ -1,0 +1,105 @@
+/* LunaRise design system motion: Hub entrance, count-up numbers, pointer spotlight, crisp chip icons.
+   Works on top of the existing DOM; every part is optional and fails silently. */
+(function(){
+'use strict';
+var D=document,H=D.documentElement;
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function lite(){return H.classList.contains('lite')||D.body.classList.contains('lite')}
+function $(id){return D.getElementById(id)}
+
+/* ---------- chips: swap the leading emoji for a vector icon (CSS draws it) ---------- */
+var EMO=/^(?:[\u2190-\u21FF\u2300-\u23FF\u24C2\u25A0-\u27BF\u2900-\u297F\u2B00-\u2BFF\u3030\u303D\u3297\u3299\uFE0F\u200D]|\uD83C[\uDC00-\uDFFF]|\uD83D[\uDC00-\uDFFF]|\uD83E[\uDD00-\uDFFF])+\s*/;
+var CHIPS={'hb-lvl':1,'hb-streak':1,'hb-target':1,'hb-est':1,'hb-dl':1};
+function fixChip(el){
+ if(!el||!CHIPS[el.id])return;
+ var t=el.textContent,n=t.replace(EMO,'');
+ if(n!==t)el.textContent=n;
+ el.classList.toggle('ds-empty',!n.trim());
+ if(!el.classList.contains('ds-ic'))el.classList.add('ds-ic');
+}
+function fixChips(){for(var k in CHIPS)fixChip($(k))}
+var chipObs=null;
+function watchChips(){
+ var row=$('hb-lvl');row=row&&row.parentNode;if(!row||chipObs)return;
+ fixChips();
+ chipObs=new MutationObserver(function(){chipObs.disconnect();fixChips();chipObs.observe(row,{childList:true,subtree:true,characterData:true})});
+ chipObs.observe(row,{childList:true,subtree:true,characterData:true});
+}
+
+/* ---------- count-up: animate the visible number to the value the app has set ---------- */
+var NUM=/\d[\d,]*/;
+function countUp(el,ms){
+ if(!el||RM)return;
+ var txt=el.textContent,m=txt.match(NUM);if(!m)return;
+ var end=parseInt(m[0].replace(/,/g,''),10);if(!(end>0))return;
+ var comma=m[0].indexOf(',')>=0||end>=10000,pre=txt.slice(0,m.index),post=txt.slice(m.index+m[0].length);
+ var t0=performance.now(),stop=false;
+ var obs=new MutationObserver(function(){stop=true;obs.disconnect()});
+ function fmt(v){return comma?v.toLocaleString('en-US'):String(v)}
+ function put(v){obs.disconnect();el.textContent=pre+fmt(v)+post;if(!stop)obs.observe(el,{childList:true,characterData:true,subtree:true})}
+ obs.observe(el,{childList:true,characterData:true,subtree:true});
+ (function step(now){
+  if(stop)return;
+  var p=Math.min(1,(now-t0)/ms),e=1-Math.pow(1-p,3);
+  put(Math.round(end*e));
+  if(p<1)requestAnimationFrame(step);else obs.disconnect();
+ })(t0);
+}
+
+/* ---------- staggered entrance ---------- */
+function enter(){
+ var v=$('view-dashboard');if(!v||v.classList.contains('hidden')||RM)return;
+ var list=[],hero=v.querySelector('.hb-hero');
+ if(hero){
+  var inn=hero.querySelector('.hb-hero-in');
+  if(inn&&inn.firstElementChild)[].forEach.call(inn.firstElementChild.children,function(c){list.push(c)});
+  var ring=hero.querySelector('.hb-ring');if(ring)list.push(ring);
+  [].forEach.call(hero.children,function(c){if(c!==inn&&!c.classList.contains('hb-aur'))list.push(c)});
+ }
+ var n=0;
+ [].forEach.call(v.children,function(c){
+  if(c===hero||c.offsetParent===null||n>6)return;
+  var r=c.getBoundingClientRect();if(r.top>innerHeight*1.1)return;
+  list.push(c);n++;
+ });
+ list.forEach(function(el,i){
+  el.style.setProperty('--i',i);
+  el.classList.remove('ds-st');void el.offsetWidth;el.classList.add('ds-st');
+ });
+ /* drop the class afterwards so no lingering transform fights other effects */
+ setTimeout(function(){list.forEach(function(el){el.classList.remove('ds-st');el.style.removeProperty('--i')})},(list.length*65)+900);
+ countUp($('hb-goal-n'),900);
+ countUp($('hb-xp'),1100);
+}
+
+/* ---------- pointer spotlight on hero and Hub cards (mouse / pen only, not on lite) ---------- */
+function spotlight(){
+ if(RM||!(window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches))return;
+ var raf=0,tgt=null,ev=null;
+ D.addEventListener('pointermove',function(e){
+  if(lite())return;
+  var el=e.target&&e.target.closest&&e.target.closest('#view-dashboard .hb-hero,#view-dashboard .hb-card');
+  if(!el)return;tgt=el;ev=e;
+  if(!raf)raf=requestAnimationFrame(function(){raf=0;var r=tgt.getBoundingClientRect();
+   tgt.style.setProperty('--mx',(ev.clientX-r.left)+'px');tgt.style.setProperty('--my',(ev.clientY-r.top)+'px')});
+ },{passive:true});
+}
+
+/* ---------- wiring: run on first paint of the Hub and each time it is shown again ---------- */
+var shown=false;
+function check(){
+ var v=$('view-dashboard');if(!v)return;
+ var vis=!v.classList.contains('hidden');
+ if(vis&&!shown&&H.classList.contains('lr-intro-on')){setTimeout(check,250);return}
+ if(vis&&!shown){watchChips();fixChips();requestAnimationFrame(enter)}
+ shown=vis;
+}
+function init(){
+ var v=$('view-dashboard');if(!v)return;
+ new MutationObserver(check).observe(v,{attributes:true,attributeFilter:['class']});
+ /* the app fills names and numbers shortly after load: wait for that before the first entrance */
+ setTimeout(check,350);
+ spotlight();
+}
+if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',init);else init();
+})();
