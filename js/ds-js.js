@@ -103,7 +103,7 @@ function navDir(){
  /* any other way of changing section (cards, menu, back buttons) rises from below */
  var nt=window.navigateTo;
  if(typeof nt==='function'&&!nt._ds){
-  var w=function(){var t=arguments[0];if(!clicking&&t!==viewNow()&&H.getAttribute('data-ds-dir')!=='u')H.setAttribute('data-ds-dir','u');clicking=false;H.classList.remove('ds-navhide');return nt.apply(this,arguments)};
+  var w=function(){var t=arguments[0];if(!clicking&&t!==viewNow()&&H.getAttribute('data-ds-dir')!=='u')H.setAttribute('data-ds-dir','u');clicking=false;H.classList.remove('ds-navhide');var r=nt.apply(this,arguments);revealSoon();return r};
   w._ds=1;window.navigateTo=w;
  }
 }
@@ -122,6 +122,23 @@ function scrollBar(){
   });
  },{passive:true});
 }
+
+/* ---------- inner sections: cards below the fold rise in as they scroll into view ---------- */
+var REV='#lr-jr .jr-card,.ce-hero,.ce-exam';
+var io=null;
+function reveal(){
+ if(RM||!('IntersectionObserver' in window))return;
+ var v=D.querySelector('.view-panel:not(.hidden)');if(!v||v.id==='view-dashboard')return;
+ if(!io)io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target;io.unobserve(el);
+  el.classList.add('ds-rv-in');setTimeout(function(){el.classList.remove('ds-rv','ds-rv-in')},900)})},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+ var lim=innerHeight*.98;
+ [].forEach.call(v.querySelectorAll(REV),function(el){
+  if(el.classList.contains('ds-rv'))return;
+  var r=el.getBoundingClientRect();if(!r.height||r.top<lim)return;
+  el.classList.add('ds-rv');io.observe(el);
+ });
+}
+function revealSoon(){setTimeout(reveal,80);setTimeout(reveal,700)}
 /* ---------- wiring: run on first paint of the Hub and each time it is shown again ---------- */
 var shown=false;
 function check(){
@@ -137,7 +154,7 @@ function init(){
  /* the app fills names and numbers shortly after load: wait for that before the first entrance */
  setTimeout(check,350);
  spotlight();
- navDir();scrollBar();
+ navDir();scrollBar();revealSoon();
 }
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',init);else init();
 })();
