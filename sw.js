@@ -2,7 +2,7 @@
    and the page itself kept for offline use (this also lets the browser offer "Install app").
    A call alert rings (sound + vibration) every few seconds until the call is answered, ends or times out.
    A reminder is one friendly notification; it is skipped if LunaRise is already open on screen. */
-const VERSION = 'lr-sw-187';
+const VERSION = 'lr-sw-188';
 const PAGES = 'lr-pages-1';
 const ICON = './icon-192.png';
 const BADGE = './badge-96.png';   // the small white moon in the phone's status bar
@@ -25,9 +25,25 @@ const OFFLINE = '<!doctype html><meta charset="utf-8"><meta name="viewport" cont
     '<div style="padding:24px"><div style="font-size:44px;line-height:1">🌙</div><h1 style="font-size:20px;margin:14px 0 6px">No internet</h1>' +
     '<p style="margin:0 0 18px;color:#a5b4fc">Connect to the internet and LunaRise opens again.</p>' +
     '<button onclick="location.reload()" style="font:600 15px system-ui;padding:12px 22px;border:0;border-radius:14px;background:#e0e7ff;color:#1e1b4b">Try again</button></div>';
+/* the page's code files carry their version in the address (js/x.js?v=…): kept on the phone, so the next opens need no download */
+const CODE = 'lr-code-1';
 self.addEventListener('fetch', (e) => {
     const req = e.request;
-    if (req.method !== 'GET' || req.mode !== 'navigate') return;
+    if (req.method !== 'GET') return;
+    const u0 = new URL(req.url);
+    if (u0.origin === self.location.origin && /\/js\/[\w-]+\.js$/.test(u0.pathname) && u0.searchParams.get('v')) {
+        e.respondWith((async () => {
+            const c = await caches.open(CODE); const hit = await c.match(req); if (hit) return hit;
+            const res = await fetch(req);
+            if (res && res.ok) {
+                const copy = res.clone();
+                e.waitUntil((async () => { await c.put(req, copy); const keys = await c.keys(); for (const k of keys) { const ku = new URL(k.url); if (ku.pathname === u0.pathname && ku.search !== u0.search) await c.delete(k); } })().catch(() => { }));
+            }
+            return res;
+        })());
+        return;
+    }
+    if (req.mode !== 'navigate') return;
     const url = new URL(req.url);
     if (url.origin !== self.location.origin) return;
     e.respondWith((async () => {
