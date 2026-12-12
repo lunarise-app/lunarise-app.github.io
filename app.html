@@ -101,6 +101,9 @@ html.lr-intro-on,html.lr-intro-on body{overflow:hidden!important}
 @keyframes liHalo{50%{opacity:.8}}
 /* the film starts: the square melts away and the crescent turns into the real Moon behind it */
 #lr-intro.gl.go .li-icon{transform:scale(1.18)}
+#lr-intro .li-fl{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#fff 0,#fff8ee 45%,#ffe6c4 100%);opacity:0;pointer-events:none;will-change:opacity}
+#lr-intro.pro.go .li-icon{transform:scale(.03)!important;opacity:0;transition:transform .75s cubic-bezier(.6,0,.9,.45),opacity .45s ease .3s}
+#lr-intro.pro .li-halo{opacity:0!important;animation:none!important}
 #lr-intro.gl.go .li-sq{opacity:0}
 #lr-intro.gl.go .li-cr{opacity:0}
 /* the name */
@@ -13037,7 +13040,7 @@ body.pa-lock{overflow:hidden}
         <div class="lb-noise"></div><div class="lb-vig"></div>
     </div>
 <script id="lr-space" src="js/lr-space.js?v=7125e126f4"></script>
-<!--intro:js--><script id="intro-js" src="js/intro-js.js?v=faafebf0d3"></script><!--/intro:js-->
+<!--intro:js--><script id="intro-js" src="js/intro-js.js?v=97948fa89e"></script><!--/intro:js-->
 
     <header class="sticky top-0 z-40 glass border-b border-slate-800 px-4 lg:px-8 py-3">
         <div class="max-w-7xl mx-auto flex items-center justify-between">
@@ -16678,7 +16681,7 @@ if(typeof nv==='function'){window.navigateTo=function(v){close();var r=nv.apply(
 window.lrChip=function(){try{if(typeof lrRegistered==='function'&&lrRegistered()){navigateTo('profile');return}}catch(e){}openProfileModal()};
 paint('dashboard');
 })();
-</script><script id="gl-tex" src="js/gl-tex.js?v=0cbc28abe9"></script><script id="gl-js" src="js/gl-js.js?v=5d5c7c7874"></script><script id="hub2-js">(function(){'use strict';
+</script><script id="gl-tex" src="js/gl-tex.js?v=0cbc28abe9"></script><script id="gl-js" src="js/gl-js.js?v=9a7c3a47a6"></script><script id="hub2-js">(function(){'use strict';
 var tries=0;
 function T(s){return(s&&s.textContent||'').replace(/\s+/g,' ')}
 function go(){

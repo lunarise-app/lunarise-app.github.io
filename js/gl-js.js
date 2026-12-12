@@ -72,10 +72,39 @@ var FS='precision highp float;uniform vec2 R;uniform float T;uniform vec2 CAM;un
 'mat3 rotY(float a){float c=cos(a),s=sin(a);return mat3(c,0.,-s,0.,1.,0.,s,0.,c);}',
 'mat3 rotZ(float a){float c=cos(a),s=sin(a);return mat3(c,s,0.,-s,c,0.,0.,0.,1.);}',
 'vec2 sph(vec3 p){return vec2(atan(p.z,p.x)/6.28318+.5,.5-asin(clamp(p.y,-1.,1.))/3.14159);}',
+'vec3 nova(vec2 uv,float asp){',
+' float per=38.;float sl=floor(T/per);float ph=fract(T/per)*per;if(ph>7.)return vec3(0.);',
+' vec2 c=vec2(asp*(.12+h11(sl*2.7)*.76),.15+h11(sl*5.1)*.7)+CAM*.03;vec2 p=uv-c;float d=length(p);if(d>.32)return vec3(0.);',
+' float R=.012+.17*(1.-exp(-ph*.6));float x=d/R;float a=atan(p.y,p.x);vec2 u=vec2(cos(a),sin(a));',
+' float f=fb2(u*2.5+x*1.2+sl+ph*.05);float band=rs(.3,.95,x+(f-.5)*.6)*rs(1.2,.9,x+(f-.5)*.4);',
+' float fade=rs(0.,.35,ph)*rs(7.,3.,ph);',
+' vec3 col=mix(vec3(.6,.06,.1),vec3(1.,.55,.2),rs(.6,1.,x))*band*rs(.35,.75,fb2(u*4.+vec2(x*2.,sl)))*1.3*fade;',
+' col+=vec3(.55,.7,1.)*exp(-pow((x-1.12)*9.,2.))*exp(-ph*.5)*.5*fade;',
+' float fl=exp(-ph*.9);col+=vec3(.8,.88,1.)*(.00004/(d*d+.00002))*(fl*2.+.15)*rs(0.,.15,ph)*rs(7.,4.,ph);',
+' col+=vec3(.5,.65,1.)*exp(-abs(p.y)*300.)*exp(-abs(p.x)*12.)*fl*.8;',
+' return col;}',
+'vec3 bhole(vec2 uv,vec2 ce,float rr,vec3 bg){',
+' vec2 p=(uv-ce)/rr;p=mat2(.985,.174,-.174,.985)*p;float d=length(p);float r0=.3;if(d>1.7)return bg;',
+' float sh=rs(r0*.97,r0*1.04,d);vec3 col=bg*sh;',
+' float k=.22;vec2 q=vec2(p.x,p.y/k);float rq=length(q);float ri=r0*1.55,ro=r0*4.4;',
+' float a=T*.35*r0*3./max(rq,.05);vec2 rp=mat2(cos(a),sin(a),-sin(a),cos(a))*q;',
+' float tx=fb2(rp*9.)*.65+fb2(vec2(rq*30.,rq*4.)+rp*2.)*.45;',
+' float band=rs(ri,ri*1.12,rq)*(1.-rs(ro*.55,ro,rq));float te=1.-rs(ri,ro,rq);',
+' vec3 dc=mix(vec3(.55,.07,.02),vec3(1.,.5,.16),te);dc=mix(dc,vec3(1.,.9,.75),pow(te,5.));',
+' float dop=1.+.6*(-q.x/max(rq,1e-3));vec3 disk=dc*band*(.25+tx*1.4)*dop*1.5;',
+' col=p.y<0.?col+disk:col+disk*sh;',
+' vec2 q2=vec2(p.x,(p.y-r0*.06)/.82);float r2=length(q2);',
+' float arc=rs(r0*1.03,r0*1.13,r2)*(1.-rs(r0*1.22,r0*1.85,r2));float up=rs(-.03,.08,p.y);',
+' float b=T*.5;vec2 rq2=mat2(cos(b),-sin(b),sin(b),cos(b))*q2;',
+' col+=vec3(1.,.6,.3)*arc*(up+(1.-up)*.3)*(.5+fb2(rq2*14.)*.9)*1.1*(1.+.5*(-p.x/max(r2,1e-3)));',
+' col+=vec3(1.,.8,.55)*exp(-pow((d-r0*1.04)*70.,2.))*1.2;',
+' col+=vec3(1.,.32,.08)*exp(-d*3.)*.14*sh;',
+' float jy=abs(p.y);col+=vec3(.5,.62,1.)*exp(-abs(p.x)*40./(1.+jy*3.))*exp(-jy*1.4)*rs(r0*.9,r0*1.6,jy)*.35;',
+' return col;}',
 'void main(){',
 ' float asp=R.x/R.y;vec2 uv=gl_FragCoord.xy/R.y;',
 ' vec2 nuv=(uv-vec2(asp,1.)*.5)/vec2(1.2*asp,1.2)+.5+vec2(sin(T*.021)*.012+CAM.x*.012,cos(T*.017)*.010+CAM.y*.012);',
-' vec3 col=vec3(.002,.003,.006)+texture2D(uN,vec2(.5+(nuv.x-.5)*asp*.5,nuv.y)).rgb;',
+' vec3 nb=texture2D(uN,vec2(.5+(nuv.x-.5)*asp*.5,nuv.y)).rgb;float tz=rs(.3,.72,n2(nuv*2.2+vec2(T*.004,3.)));nb=mix(nb,vec3(dot(nb,vec3(.5,.35,.15)))*vec3(1.35,.4,.9),tz*.75);vec3 col=vec3(.002,.003,.006)+nb;',
 ' vec2 sc0=vec2(asp*.0+CAM.x*.02,1.0);float sd=length(uv-sc0);col+=vec3(1.,.82,.55)*(exp(-sd*3.)*.07+exp(-sd*10.)*.12+exp(-sd*40.)*.5);',
 ' vec3 sc;float s=0.;',
 ' s=star(uv,120.,5.,.010,.86,.050,sc);col+=sc*s*.55;',
@@ -84,9 +113,9 @@ var FS='precision highp float;uniform vec2 R;uniform float T;uniform vec2 CAM;un
 ' s=star(uv,14.,17.,.050,.86,.065,sc);col+=sc*s*1.05;',
 ' s=star(uv,7.5,41.,.090,.92,.070,sc);col+=sc*s*1.3;',
 ' s=star(uv,3.8,77.,.15,.96,.075,sc);col+=sc*s*1.6;',
-' col+=vec3(.85,.92,1.)*shoot(uv,asp);col+=comet(uv,asp);',
+' col+=vec3(.85,.92,1.)*shoot(uv,asp);col+=comet(uv,asp);col+=nova(uv,asp);',
 ' float ra;vec3 rk=rocks(uv,asp,ra,0.);col=mix(col,rk,ra);',
-' if(PM>.01){',
+' if(PM>.01&&P.w>4.5){col=mix(col,bhole(uv,P.xy+CAM*.012,P.z,col),PM);}else if(PM>.01){',
 '  vec2 ce=P.xy+CAM*.012;float rr=P.z;vec2 q=(uv-ce)/rr;float r2=dot(q,q);float r=sqrt(r2);float ty=P.w;',
 '  vec3 atm=ty<.5?vec3(.28,.56,1.):ty<1.5?vec3(1.,.80,.56):ty<2.5?vec3(1.,.86,.62):ty<3.5?CA:vec3(1.,.58,.38);',
 '  float side=clamp(dot(normalize(q+1e-4),normalize(SUN.xy))*.5+.5,.10,1.);',
@@ -141,14 +170,14 @@ var FS='precision highp float;uniform vec2 R;uniform float T;uniform vec2 CAM;un
 ' gl_FragColor=vec4(col,1.);}'
 ].join('\n');
 
-/* hero planet per view: type 0 Earth, 1 Jupiter, 2 Saturn, 3 ice giant (c:u Uranus / n Neptune), 4 Mars; position+radius landscape / portrait */
+/* hero planet per view: type 0 Earth, 1 Jupiter, 2 Saturn, 3 ice giant (c:u Uranus / n Neptune), 4 Mars, 5 black hole; position+radius landscape / portrait */
 var V={
  dashboard:{t:0,L:[.82,.44,.50],Pt:[.80,.22,.30],m:1},
  certificates:{t:1,L:[.84,.40,.52],Pt:[.82,.20,.32]},
  reading:{t:4,L:[.86,.46,.34],Pt:[.80,.22,.20]},
  dictionary:{t:2,L:[.84,.46,.30],Pt:[.78,.20,.20]},
  grammar:{t:3,L:[.84,.42,.40],Pt:[.80,.20,.26],c:'n'},
- games:{t:3,L:[.82,.40,.40],Pt:[.80,.20,.26],c:'u'},
+ games:{t:5,L:[.82,.40,.40],Pt:[.80,.20,.26]},
  'ai-chat':{t:0,L:[.84,.40,.40],Pt:[.80,.20,.26]},
  profile:{t:3,L:[.84,.42,.46],Pt:[.80,.22,.30],c:'u'},
  club:{t:3,L:[.86,.40,.36],Pt:[.80,.20,.24],c:'n'},
@@ -203,6 +232,7 @@ function keysFor(t,c){
  if(t===1)return{A:'jupiter',B:'',C:'moon'};
  if(t===2)return{A:'saturn',B:'ring',C:'moon'};
  if(t===3)return{A:c==='n'?'neptune':'uranus',B:'',C:'moon'};
+ if(t===5)return{A:'',B:'',C:'moon'};
  return{A:'mars',B:'',C:'moon'}}
 var wantKey='',readyKey='';
 function ensureTex(t,c){
