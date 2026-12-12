@@ -37,7 +37,12 @@
             document.body.appendChild(d);
         }
         function lrPut(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { lrWarn(); return false; } }
-        function pfSave() { if (window.lrBlockSave) return; try { localStorage.setItem('lunarise_user', JSON.stringify(state.user)); } catch (e) { lrWarn(); } lrSnapSoon(); }
+        function pfSave() { if (window.lrBlockSave) return; try {
+                /* never let a page that failed to load the profile write a blank guest over a signed-up learner */
+                const old = localStorage.getItem('lunarise_user');
+                if (old && !lrRegistered(state.user)) { try { const o = JSON.parse(old); if (o && lrRegistered(o)) return; } catch (x) { } }
+                localStorage.setItem('lunarise_user', JSON.stringify(state.user)); } catch (e) { lrWarn(); } lrSnapSoon(); }
+        try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { }); } catch (e) { }
         async function lrRecover() {
             const snap = await lrIDB.get('snapshot');
             if (!snap || !snap.lunarise_user) return false;
