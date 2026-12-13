@@ -131,7 +131,7 @@
     function blob(x, cx, cy, r, rgb, a) { var g = x.createRadialGradient(cx, cy, 0, cx, cy, r); g.addColorStop(0, 'rgba(' + rgb + ',' + a + ')'); g.addColorStop(.5, 'rgba(' + rgb + ',' + (a * .42) + ')'); g.addColorStop(1, 'rgba(' + rgb + ',0)'); x.fillStyle = g; x.fillRect(cx - r, cy - r, r * 2, r * 2); }
     function bakeNebula(c) {
         var w = c.width, h = c.height, x = c.getContext('2d'), r = rng(4242), s = Math.max(w, h);
-        x.clearRect(0, 0, w, h); x.globalCompositeOperation = 'lighter';
+        x.clearRect(0, 0, w, h); x.globalCompositeOperation = 'lighter'; x.globalAlpha = .42; /* real space: near black, only a faint deep-blue glow */
         var ang = -.5, ca = Math.cos(ang), sa = Math.sin(ang);
         /* a wide, soft Milky Way band running across the sky */
         for (var i = 0; i < 70; i++) {
@@ -144,7 +144,7 @@
         /* a warm bright core */
         blob(x, w * .64, h * .36, s * .2, '190,220,255', .07); blob(x, w * .34, h * .66, s * .18, '120,170,255', .06);
         /* dark dust lanes */
-        x.globalCompositeOperation = 'source-over';
+        x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1;
         for (i = 0; i < 46; i++) { var t3 = (r() - .5) * 1.3 * s, o3 = (r() - .5) * s * .07; blob(x, w * .5 + ca * t3 - sa * o3, h * .52 + sa * t3 + ca * o3, s * (.025 + r() * .06), '0,4,16', .2 + r() * .2); }
     }
     function bakeStars(c, tw) {
