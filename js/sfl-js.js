@@ -121,6 +121,7 @@
         if (a === 'lang') { SET.lang = b.dataset.v; saveSet(); try { window.LRLP && LRLP.set && LRLP.set(b.dataset.v); } catch (e) { } return home(); }
         if (a === 'tog') { SET[b.dataset.v] = !SET[b.dataset.v]; saveSet(); return home(); }
         if (a === 'say') return sayEn(b.dataset.t);
+        if (a === 'save') return saveWord(b.dataset.t, b);
         if (a === 'native') return S.nat ? nativeStop() : nativeStart(false);
         if (a === 'mic') return togglePause();
         if (a === 'next') return nextQ();
@@ -339,7 +340,7 @@
         else if (f.lvl >= 3) ph = `<div class="sfl-ph">${h.next.map(t => `<button data-a="say" data-t="${esc(t.replace(/…$/, ''))}"><span>→</span>${esc(t)}</button>`).join('')}</div>`;
         else if (f.lvl === 2) ph = `<div class="sfl-ph">${h.next.slice(0, 2).map(t => `<button data-a="reveal"><span>→</span>${esc(cut(t))}</button>`).join('')}</div>`;
         else ph = `<div class="sfl-ph">${h.word ? `<button class="kw" data-a="reveal">💡 ${esc(h.word)}</button>` : ''}<button class="kw" data-a="reveal">Show a phrase</button></div>`;
-        const tr = f.tr ? `<div class="sfl-tr"><p class="n"><em>${l.f}</em>${esc(f.tr.heard)}</p><button class="sfl-en" data-a="say" data-t="${esc(f.tr.en)}"><span>${ICON.spk}</span><b>${esc(f.tr.en)}</b></button>${f.tr.alt && f.tr.alt.toLowerCase() !== f.tr.en.toLowerCase() ? `<p class="alt">or simpler: <b>${esc(f.tr.alt)}</b></p>` : ''}<p class="now">${esc(tx('now'))} 👆</p></div>` : '';
+        const tr = f.tr ? `<div class="sfl-tr"><p class="n"><em>${l.f}</em>${esc(f.tr.heard)}</p><button class="sfl-en" data-a="say" data-t="${esc(f.tr.en)}"><span>${ICON.spk}</span><b>${esc(f.tr.en)}</b></button>${f.tr.alt && f.tr.alt.toLowerCase() !== f.tr.en.toLowerCase() ? `<p class="alt">or simpler: <b>${esc(f.tr.alt)}</b></p>` : ''}<p class="now">${esc(tx('now'))} 👆</p>${f.tr.word ? `<div class="sfl-trs">${saveBtn(f.tr.word)}</div>` : ''}</div>` : '';
         const nat = aiOk() && !f.tr ? `<button class="sfl-ask" data-a="native"><em>${l.f}</em><span>${esc(tx('stuck'))}</span></button>` : '';
         box.innerHTML = `${tr}${f.tr ? '' : ph}${nat}${f.lvl < 3 && !f.tr ? '<p class="sfl-lvl">Less help now — you are getting stronger. Tap to see more.</p>' : ''}`;
         box.hidden = false; box.classList.remove('out');
@@ -505,7 +506,7 @@
         const fpm = +(fr / mins).toFixed(1);
         const H = hist(), prev = H.length ? H[H.length - 1] : null;
         const nat = [].concat(...A.map(a => a.natives));
-        if (tot) { H.push({ t: Date.now(), n: tot, fr, res, fpm, w: wds, ex: S.exam }); lsSet('lr_sfl_hist', H.slice(-40)); }
+        if (tot) { H.push({ t: Date.now(), n: tot, fr, res, fpm, w: wds, ex: S.exam }); lsSet('lr_sfl_hist', H.slice(-40)); credit(tot, fr, res); }
         let trend = '';
         if (prev && prev.fpm != null && tot) {
             if (fpm < prev.fpm) trend = `<p class="sfl-trend up">▼ ${Math.round((1 - fpm / Math.max(.01, prev.fpm)) * 100)}% fewer freezes per minute than last time. Great progress!</p>`;
@@ -516,12 +517,36 @@
         $('sfl-body').innerHTML = `<div class="sfl-sum">
             <section class="sfl-sh"><div class="sfl-horb sm" aria-hidden="true"><i></i><i></i><i></i></div><p class="sfl-k">Session summary</p><h2>${!tot ? 'No answers yet' : fr === 0 ? 'No freezes at all!' : res >= fr * .6 ? 'You kept going!' : 'Good practice'}</h2>${trend}</section>
             <div class="sfl-stats"><span><b>${tot}</b>answers</span><span><b>${wds}</b>words</span><span><b>${fr}</b>freezes</span><span><b>${res}</b>rescued</span><span><b>${tot ? fpm : '—'}</b>freezes / min</span><span><b>${fills}</b>um / uh</span></div>
-            ${nat.length ? `<section class="sfl-box"><h4>Words you needed</h4><p class="sfl-tip">Saved to your phrase bank. Say each one aloud twice.</p>${nat.map(x => `<div class="sfl-nr"><p class="n">${esc(x.heard)}</p><button data-a="say" data-t="${esc(x.en)}"><span>${ICON.spk}</span><b>${esc(x.en)}</b></button></div>`).join('')}</section>` : ''}
+            ${nat.length ? `<section class="sfl-box"><h4>Words you needed</h4><p class="sfl-tip">Saved to your phrase bank. Say each one aloud twice, and tap ☆ to add the word to My words and Flashcards.</p>${nat.map(x => `<div class="sfl-nr"><p class="n">${esc(x.heard)}</p><div class="sfl-nrr"><button data-a="say" data-t="${esc(x.en)}"><span>${ICON.spk}</span><b>${esc(x.en)}</b></button>${saveBtn(x.word || '')}</div></div>`).join('')}</section>` : ''}
             <section class="sfl-box"><h4>Your answers, word for word</h4><p class="sfl-tip">Highlighted: fillers like um and uh, and words you repeated.</p>${A.map((a, i) => `<details class="sfl-a"${i < 2 ? ' open' : ''}><summary><span>${i + 1}</span>${esc(a.it.card ? a.it.card.t : a.q)}</summary><p class="you">${a.t ? markFill(a.t) : '<em>No answer</em>'}</p><small>${a.el ? mmss(a.el) + ' · ' : ''}${words(a.t)} words · ${a.freezes} ${a.freezes === 1 ? 'freeze' : 'freezes'}${a.rescued ? ', ' + a.rescued + ' rescued' : ''}${a.verbatim ? ' · word for word' : ''}</small></details>`).join('')}</section>
             <div class="sfl-btns"><button class="sfl-btn p" data-a="again">Practise again</button><button class="sfl-btn" data-a="home">New questions</button><button class="sfl-btn ghost" data-a="close">Close</button></div>
         </div>`;
         $('sfl-body').scrollTop = 0;
     }
+
+    /* the session counts for the streak, the daily goal, XP and the activity feed, like every other practice */
+    function credit(tot, fr, res) {
+        try {
+            if (typeof state === 'undefined' || !state.user) return; const u = state.user;
+            if (typeof pfPrefs === 'function') pfPrefs();
+            u.examLog = u.examLog || {}; const k = 'suflyor:speaking', e = u.examLog[k] || { n: 0, best: 0 };
+            e.n++; e.best = Math.max(e.best, fr ? Math.round(res / fr * 90) : 90); u.examLog[k] = e;
+            if (typeof pfFeed === 'function') pfFeed('exam', 'Suflyor speaking · ' + tot + (tot === 1 ? ' answer' : ' answers') + (fr ? ' · ' + res + '/' + fr + ' freezes rescued' : ' · no freezes'));
+            if (typeof logLookup === 'function') logLookup(); else if (typeof pfSave === 'function') pfSave();
+        } catch (er) { }
+    }
+    /* a word you needed goes to My words, so it comes back in Flashcards */
+    function isSaved(w) { try { const l = String(w).toLowerCase(); return ((state.user && state.user.savedWords) || []).some(x => String(x).toLowerCase() === l); } catch (e) { return false; } }
+    function saveWord(w, btn) {
+        w = String(w || '').trim().replace(/[.!?,;:]+$/, ''); if (!w) return;
+        try {
+            const u = state.user; u.savedWords = Array.isArray(u.savedWords) ? u.savedWords : [];
+            if (!isSaved(w)) { u.savedWords.push(w); if (typeof pfFeed === 'function') pfFeed('save', 'Saved “' + w + '”'); if (typeof pfSave === 'function') pfSave(); }
+            if (btn) { btn.classList.add('on'); btn.textContent = '★ Saved'; btn.disabled = true; }
+            try { if (typeof showToast === 'function') showToast('Saved to My words ★'); } catch (e) { }
+        } catch (e) { }
+    }
+    const saveBtn = (w) => w ? (isSaved(w) ? `<button class="sfl-sv on" disabled>★ Saved</button>` : `<button class="sfl-sv" data-a="save" data-t="${esc(w)}" aria-label="Save ${esc(w)} to My words">☆ ${esc(w)}</button>`) : '';
 
     /* ---------- styles (the overlay is always dark, like the speaking studio) ---------- */
     function injectCss() {
@@ -681,7 +706,11 @@ body.sfl-lock{overflow:hidden}
 .sfl-nr{padding:10px 0;border-top:1px solid rgba(255,255,255,.07)}
 .sfl-nr .n{margin:0 0 6px;font-size:13.5px;color:rgba(254,243,199,.8)}
 .sfl-nr button{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:14px;border:0;background:rgba(45,212,191,.14);text-align:left}
-.sfl-nr button span{display:grid;place-items:center}.sfl-nr button b{font-size:15px;color:#ccfbf1}
+.sfl-nr button span{display:grid;place-items:center}
+.sfl-nrr{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sfl-trs{margin-top:8px}
+.sfl .sfl-sv{padding:7px 12px;border-radius:99px;border:1px solid rgba(253,230,138,.35);background:rgba(251,191,36,.1);font-size:13px;font-weight:800;color:#fde68a}
+.sfl .sfl-sv.on{opacity:.7;cursor:default}.sfl-nr button b{font-size:15px;color:#ccfbf1}
 .sfl-a{border-top:1px solid rgba(255,255,255,.07);padding:10px 0}
 .sfl-a summary{display:flex;gap:10px;align-items:baseline;cursor:pointer;font-weight:700;font-size:14.5px;line-height:1.4;color:#e0e7ff;list-style:none}
 .sfl-a summary::-webkit-details-marker{display:none}
@@ -697,6 +726,6 @@ body.sfl-lock{overflow:hidden}
     }
 
     /* ---------- the Exams page card ---------- */
-    function doneText() { const n = hist().length; return n ? n + (n === 1 ? ' session done' : ' sessions done') : 'Start your first session'; }
+    function doneText() { let n = hist().length; try { n = Math.max(n, ((state.user.examLog || {})['suflyor:speaking'] || {}).n || 0); } catch (e) { } return n ? n + (n === 1 ? ' session done' : ' sessions done') : 'Start your first session'; }
     window.SFL = { open, close, doneText, _S: S, _hints: hints, _tr: translate, _lang: lang };
 })();
