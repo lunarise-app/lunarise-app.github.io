@@ -84,9 +84,9 @@
         MEAN[k] = out; return out;
     }
     async function tatoeba(w) {
-        var j = await ft('https://tatoeba.org/en/api_v0/search?from=eng&query=' + encodeURIComponent(w) + '&orphans=no&unapproved=no&sort=relevance&word_count_min=5&word_count_max=14', 6000);
+        var j = await ft('https://api.tatoeba.org/unstable/sentences?lang=eng&q=' + encodeURIComponent(w) + '&sort=relevance&word_count=5-14&showtrans=none&limit=20', 6000);
         var re = new RegExp('\\b' + w.replace(/[^a-z\']/g, '') + '[a-z\']*', 'i');
-        return ((j && j.results) || []).map(function (x) { return String(x.text || '').trim(); }).filter(function (t) { return t && re.test(t) && t.length < 110; }).slice(0, 8);
+        return ((j && j.data) || []).map(function (x) { return String(x.text || '').trim(); }).filter(function (t) { return t && re.test(t) && t.length < 110; }).slice(0, 8);
     }
     async function dict(w) { try { var e = normEng(await lookupEnglish(w)); return e || null; } catch (e) { return null; } }
     function pickEx(w, line, lists) {

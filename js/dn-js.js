@@ -61,7 +61,7 @@ return{word:d[0].word,ipa:ipa,us:us,uk:uk,meanings:order.map(function(p){return 
 function levelOf(w){return new Promise(function(res){try{var l=(typeof lvlSync==='function'&&lvlSync(w));if(l)return res(l);if(typeof getLevel==='function'){getLevel(w).then(function(x){res(x||'')},function(){res('')});return}}catch(e){}res('')})}
 function suggest(q){return J('https://api.datamuse.com/sug?max=7&s='+encodeURIComponent(q),3000).then(function(a){return(a||[]).map(function(x){return x.word})}).catch(function(){return[]})}
 function tatoeba(w,lang){var m={uz:'uzb',ru:'rus',tr:'tur',ar:'ara',es:'spa',fr:'fra',de:'deu','zh-CN':'cmn',ja:'jpn',ko:'kor',hi:'hin',pt:'por',it:'ita',kk:'kaz'}[lang];
-return J('https://tatoeba.org/en/api_v0/search?from=eng&query='+encodeURIComponent('="'+w+'"')+'&orphans=no&unapproved=no&sort=relevance&trans_filter=limit&to='+(m||'rus')+'&trans_to='+(m||'rus'),3500).then(function(d){var o=[];((d&&d.results)||[]).forEach(function(r){if(o.length>=3||!r.text||r.text.length>140)return;var tr='';(r.translations||[]).forEach(function(g){(g||[]).forEach(function(t){if(!tr&&t.lang===m)tr=t.text})});o.push({e:r.text,t:tr})});return o}).catch(function(){return[]})}
+return J('https://api.tatoeba.org/unstable/sentences?lang=eng&q='+encodeURIComponent('='+w)+'&sort=relevance&trans:lang='+(m||'rus')+'&showtrans=matching&limit=10',4000).then(function(d){var o=[];((d&&d.data)||[]).forEach(function(r){if(o.length>=3||!r.text||r.text.length>140)return;var tr='';[].concat.apply([],r.translations||[]).forEach(function(t){if(!tr&&t&&t.lang===(m||'rus'))tr=t.text});o.push({e:r.text,t:tr})});return o}).catch(function(){return[]})}
 
 /* ---------- speech ---------- */
 var curAudio=null;
