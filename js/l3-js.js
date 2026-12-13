@@ -342,7 +342,7 @@ void main(){
     const curLang = () => langs().find(l => l.c === L.lc) || EN;
     const bcp = (l) => l.sp || ({ en: 'en-US', uz: 'uz-UZ', ru: 'ru-RU', tr: 'tr-TR', ar: 'ar-SA', es: 'es-ES', fr: 'fr-FR', de: 'de-DE', zh: 'zh-CN', ja: 'ja-JP', ko: 'ko-KR', hi: 'hi-IN', pt: 'pt-BR', it: 'it-IT', kk: 'kk-KZ', fa: 'fa-IR', ky: 'ky-KG', tg: 'tg-TJ', az: 'az-AZ' }[l.c] || 'en-US');
 
-    const L = { lc: (LSg('lu3_lc', '') || (navigator.language || 'en').slice(0, 2).toLowerCase()), rot: 0, perm: '', hear: 0, vis: false, av: null, avP: null, rec: null, recOn: false, speaking: false, busy: false, hist: [], others: new Map(), tok: 0, pos: LSg('lu3_pos', '') ? (function () { try { return JSON.parse(LSg('lu3_pos', '')); } catch (e) { return null; } })() : null, cool: 0, fail: 0, listenSince: 0 };
+    const L = { lc: (LSg('lu3_lc', '') || 'en'), rot: 0, perm: '', hear: 0, vis: false, av: null, avP: null, rec: null, recOn: false, speaking: false, busy: false, hist: [], others: new Map(), tok: 0, pos: LSg('lu3_pos', '') ? (function () { try { return JSON.parse(LSg('lu3_pos', '')); } catch (e) { return null; } })() : null, cool: 0, fail: 0, listenSince: 0 };
     if (!L.pos || typeof L.pos.x !== 'number') L.pos = { x: 1, y: 1 };
 
     /* ---------------- look ---------------- */

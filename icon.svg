@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<defs>
+ <linearGradient id="gsky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22195c"/><stop offset=".55" stop-color="#110f3a"/><stop offset="1" stop-color="#070a1c"/></linearGradient>
+ <radialGradient id="ghaze" cx=".5" cy=".64" r=".55"><stop offset="0" stop-color="#7c3aed" stop-opacity=".55"/><stop offset=".55" stop-color="#4f46e5" stop-opacity=".18"/><stop offset="1" stop-color="#4f46e5" stop-opacity="0"/></radialGradient>
+ <linearGradient id="gmoon" x1=".2" y1=".1" x2=".8" y2=".95"><stop offset="0" stop-color="#fffbea"/><stop offset=".45" stop-color="#fde68a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient>
+ <radialGradient id="gmglow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fde68a" stop-opacity="0"/><stop offset=".66" stop-color="#fde68a" stop-opacity="0"/><stop offset=".71" stop-color="#fde68a" stop-opacity=".42"/><stop offset=".82" stop-color="#fbbf24" stop-opacity=".14"/><stop offset="1" stop-color="#fbbf24" stop-opacity="0"/></radialGradient>
+ <linearGradient id="gplanet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2580"/><stop offset=".25" stop-color="#15123f"/><stop offset="1" stop-color="#080a1e"/></linearGradient>
+ <linearGradient id="grim" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#818cf8" stop-opacity="0"/><stop offset=".3" stop-color="#a5b4fc"/><stop offset=".5" stop-color="#e9d5ff"/><stop offset=".7" stop-color="#c4b5fd"/><stop offset="1" stop-color="#818cf8" stop-opacity="0"/></linearGradient>
+ <filter id="gblur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+ <filter id="gblur2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+ <filter id="gmblur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="30"/></filter>
+ <mask id="gcres"><rect width="1024" height="1024" fill="#fff"/><circle cx="604" cy="372" r="186" fill="#000"/></mask>
+ <clipPath id="gabove"><rect width="1024" height="0" /></clipPath>
+</defs><clipPath id="grr"><rect width="1024" height="1024" rx="230"/></clipPath><g clip-path="url(#grr)"><rect width="1024" height="1024" fill="url(#gsky)"/><rect width="1024" height="1024" fill="url(#ghaze)"/><g transform="translate(512 512) scale(1.32) translate(-512 -470)"><circle cx="512" cy="452" r="212" fill="url(#gmoon)" mask="url(#gcres)"/></g></g></svg>

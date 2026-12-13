@@ -2,10 +2,10 @@
    and the page itself kept for offline use (this also lets the browser offer "Install app").
    A call alert rings (sound + vibration) every few seconds until the call is answered, ends or times out.
    A reminder is one friendly notification; it is skipped if LunaRise is already open on screen. */
-const VERSION = 'lr-sw-227';
+const VERSION = 'lr-sw-228';
 const PAGES = 'lr-pages-1';
-const ICON = './icon-192.png?v=6';
-const BADGE = './badge-96.png';   // the small white moon in the phone's status bar
+const ICON = './icon-192.png?v=7';
+const BADGE = './badge-96.png?v=7';   // the small white moon in the phone's status bar
 const stop = {};
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 // iPhone/iPad (Safari) turn alerts off for a site whose push messages show nothing, so there every push shows something
@@ -73,6 +73,27 @@ self.addEventListener('fetch', (e) => {
                 if (MAIN(url.pathname)) { const hit = await (await caches.open(PAGES)).match(keyOf(url.pathname)); if (hit) return hit; }
             } catch (x) { }
             return new Response(OFFLINE, { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+        }
+    })());
+});
+
+/* the page lists its code files once it is up: each one not kept yet is saved now, so the next launch needs no download at all */
+self.addEventListener('message', (e) => {
+    const d = e.data || {};
+    if (d.type !== 'lr-warm' || !Array.isArray(d.urls)) return;
+    e.waitUntil((async () => {
+        const c = await caches.open(CODE);
+        for (const raw of d.urls.slice(0, 120)) {
+            try {
+                const u = new URL(raw, self.registration.scope);
+                if (u.origin !== self.location.origin || !/\/(js\/[\w-]+\.js|tex\/[\w-]+\.jpg)$/.test(u.pathname) || !u.searchParams.get('v')) continue;
+                if (await c.match(u.href)) continue;
+                const res = await fetch(u.href, { cache: 'no-cache' });
+                if (res && res.ok) {
+                    await c.put(u.href, res);
+                    for (const k of await c.keys()) { const ku = new URL(k.url); if (ku.pathname === u.pathname && ku.search !== u.search) await c.delete(k); }
+                }
+            } catch (x) { }
         }
     })());
 });
