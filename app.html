@@ -203,7 +203,7 @@ html.lr-intro-on,html.lr-intro-on body{overflow:hidden!important}
 </style><script>(function(){try{var q=location.search,h=document.documentElement;if(/[?&](nointro|call|chat|remind|testcall|ans|gr)=?/.test(q))return;if(sessionStorage.getItem('lr_intro'))return;h.classList.add('lr-intro-on');
 /* the opening is drawn at once, before the rest of the (large) page has arrived: no black screen */
 var d=document.createElement('div');d.id='lr-intro';d.setAttribute('aria-label','LunaRise');d.innerHTML='<div class="li-sky" aria-hidden="true"></div><div class="li-glow" aria-hidden="true"></div><div class="li-mark" aria-hidden="true"></div><div class="li-word" aria-hidden="true"><b>Luna<span>Rise</span></b><i></i><small>Master English &amp; IELTS</small></div>';h.appendChild(d);
-var sc=document.createElement('script');sc.id='intro-js';sc.async=true;sc.src='js/intro-js.js?v=42d7c8a053';document.head.appendChild(sc);}catch(e){}})();</script><script id="lr-guard">(function(){
+var sc=document.createElement('script');sc.id='intro-js';sc.async=true;sc.src='js/intro-js.js?v=13c68f98b6';document.head.appendChild(sc);}catch(e){}})();</script><script id="lr-guard">(function(){
 var H=document.documentElement,D=document,t0=Date.now(),shown=0;
 function ready(){try{return typeof window.navigateTo==='function'&&D.readyState!=='loading'&&D.body&&D.body.children.length>3&&(!H.classList.contains('lr-intro-on')||Date.now()-t0>30000)}catch(e){return false}}
 function wipe(){try{if('serviceWorker' in navigator)navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister()})});if(window.caches)caches.keys().then(function(k){k.forEach(function(n){caches.delete(n)})})}catch(e){}}

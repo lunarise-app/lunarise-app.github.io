@@ -388,14 +388,15 @@ void main(){
             w.onerror = (e) => { if (e && e.preventDefault) e.preventDefault(); fallback(); };
             w.onmessage = (e) => {
                 const m = e.data || {}; if (ended || !alive) return;
-                if (m.k === 'ready') { started = true; root.classList.add('gl', 'go'); w.postMessage({ k: 'start' }); }
+                if (m.k === 'ready') { started = true; root.classList.add('gl', 'go'); w.postMessage({ k: 'size', vw: innerWidth, vh: innerHeight }); w.postMessage({ k: 'start' }); }
                 else if (m.k === 'word') showWord();
                 else if (m.k === 'end') finish(true);
                 else if (m.k === 'bail') { showWord(); setTimeout(() => finish(), 1300); }
                 else if (m.k === 'fail') fallback();
             };
-            root.insertBefore(c, root.firstChild); wk = w;
-            w.postMessage({ k: 'init', cv: off, vw: innerWidth, vh: innerHeight, dpr: window.devicePixelRatio || 1, tex: { earth: abs(X.earth), eaux: abs(X.eaux) } }, [off]);
+            root.insertBefore(c, root.firstChild);
+            try { w.postMessage({ k: 'init', cv: off, vw: innerWidth, vh: innerHeight, dpr: window.devicePixelRatio || 1, tex: { earth: abs(X.earth), eaux: abs(X.eaux) } }, [off]); } catch (e) { try { w.terminate(); } catch (e2) { } try { c.remove(); } catch (e2) { } throw e; }
+            wk = w;
             addEventListener('resize', () => { if (wk) wk.postMessage({ k: 'size', vw: innerWidth, vh: innerHeight }); });
             setTimeout(() => { if (!started) fallback(); }, 9000);   // the 3D never got going: the calm version instead
             return true;
