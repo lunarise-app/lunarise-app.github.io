@@ -19,6 +19,7 @@ async function open(opts) {
     host.id = 'pu-root'; document.body.appendChild(host);
     const prevOv = document.body.style.overflow; document.body.style.overflow = 'hidden';
     const prevPause = window.__spPause; window.__spPause = true;
+    try { window.LRGL && LRGL.hold && LRGL.hold(true); } catch (e) { }
     const load = el('div', 'position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:#fff;font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:radial-gradient(120% 80% at 50% 0%,#24427a,#0b1426 70%)',
         `<div style="font:700 11px/1 system-ui;letter-spacing:3px;color:#ffd21f;text-transform:uppercase">Parallel Universe</div><div style="font:900 30px/1.1 'Plus Jakarta Sans',system-ui;text-align:center">✈ LunaRise International<br>Airport</div>
 <div style="width:220px;height:6px;border-radius:9px;background:rgba(255,255,255,.15);overflow:hidden"><i id="pu-lb" style="display:block;height:100%;width:6%;background:linear-gradient(90deg,#ffd21f,#ff9f1a);transition:width .4s"></i></div><div id="pu-lt" style="font:600 13px system-ui;opacity:.75">Terminal qurilmoqda…</div>`);
@@ -55,7 +56,12 @@ async function open(opts) {
 function close() {
     if (!cur) return; const s = cur; cur = null;
     try { s.g.stop(); } catch (e) { }
-    s.host.remove(); document.body.style.overflow = s.prevOv; window.__spPause = s.prevPause;
+    s.host.remove(); document.body.style.overflow = s.prevOv;
+    /* the background sleeps while the game runs; wake it whatever the scroll handlers saved meanwhile */
+    const sky = document.documentElement.classList.contains('th-space');
+    window.__spPause = sky ? false : s.prevPause;
+    try { window.LRGL && LRGL.hold && LRGL.hold(false); } catch (e) { }
+    try { if (sky && window.LRSPACE) LRSPACE.show(true); } catch (e) { }
 }
 window.PUAir = { open, close, VOICES };
 if (window.__PU_PREVIEW) {
