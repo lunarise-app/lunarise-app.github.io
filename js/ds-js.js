@@ -98,27 +98,37 @@ function navDir(){
   if(to===from)return;
   var d=rank(to)>rank(from)?'r':rank(to)<rank(from)?'l':'u';
   if(H.getAttribute('data-ds-dir')!==d)H.setAttribute('data-ds-dir',d);
-  H.classList.remove('ds-navhide');
+  navShow();
  },true);
  /* any other way of changing section (cards, menu, back buttons) rises from below */
  var nt=window.navigateTo;
  if(typeof nt==='function'&&!nt._ds){
-  var w=function(){var t=arguments[0];if(!clicking&&t!==viewNow()&&H.getAttribute('data-ds-dir')!=='u')H.setAttribute('data-ds-dir','u');clicking=false;H.classList.remove('ds-navhide');var r=nt.apply(this,arguments);revealSoon();return r};
+  var w=function(){var t=arguments[0];if(!clicking&&t!==viewNow()&&H.getAttribute('data-ds-dir')!=='u')H.setAttribute('data-ds-dir','u');clicking=false;navShow();var r=nt.apply(this,arguments);revealSoon();return r};
   w._ds=1;window.navigateTo=w;
  }
 }
 var clicking=false;
 D.addEventListener('pointerdown',function(e){clicking=!!(e.target&&e.target.closest&&e.target.closest('nav [data-target],header [data-target]'))},true);
+/* the bar and header carry their own scroll classes: a class on <html> would restyle the whole page on every toggle */
+var navEl=null,hdrEl=null;
+function bar(){if(!navEl||!navEl.isConnected)navEl=D.querySelector('body>nav.n2-bot');return navEl}
+function hdr(){if(!hdrEl||!hdrEl.isConnected)hdrEl=D.querySelector('header.sticky');return hdrEl}
+function navShow(){var n=bar();if(n)n.classList.remove('ds-hide')}
 function scrollBar(){
- var last=scrollY,raf=0;
+ /* cheap per frame: no layout reads (page height is refreshed only when it can change) and no DOM search unless the bar is about to hide */
+ var last=scrollY,raf=0,scr=false,hid=false,maxY=0,maxT=0;
+ function maxNow(t){if(t-maxT>700){maxT=t;maxY=D.documentElement.scrollHeight-innerHeight}return maxY}
+ addEventListener('resize',function(){maxT=0},{passive:true});
+ function set(c,on){var e;if(c==='s'){if(scr!==on){scr=on;e=hdr();if(e)e.classList.toggle('ds-scr',on)}}else if(hid!==on){hid=on;e=bar();if(e)e.classList.toggle('ds-hide',on)}}
  addEventListener('scroll',function(){
   if(raf)return;
-  raf=requestAnimationFrame(function(){raf=0;
-   var y=scrollY,dy=y-last,max=D.documentElement.scrollHeight-innerHeight;
-   H.classList.toggle('ds-scr',y>8);
-   if(y<90||y>max-60||D.querySelector('.n2-sheet.open,[aria-expanded="true"][data-learn]')){H.classList.remove('ds-navhide');last=y;return}
+  raf=requestAnimationFrame(function(t){raf=0;
+   var y=scrollY,dy=y-last;var nb=bar();hid=!!(nb&&nb.classList.contains('ds-hide'));
+   set('s',y>8);
+   if(y<90){set('h',false);last=y;return}
    if(Math.abs(dy)<8)return;
-   H.classList.toggle('ds-navhide',dy>0);last=y;
+   if(dy>0){if(y>maxNow(t)-60||D.querySelector('.n2-sheet.open,[aria-expanded="true"][data-learn]')){set('h',false);last=y;return}set('h',true)}else set('h',false);
+   last=y;
   });
  },{passive:true});
 }

@@ -13113,9 +13113,9 @@ html.th-space body>nav .lq-lens,html.th-space header nav .lq-lens{
  box-shadow:0 10px 24px -10px rgba(124,92,255,.95),inset 0 1px 0 rgba(255,255,255,.4),inset 0 0 0 1px rgba(255,255,255,.12)!important}
 html.th-space header nav .nav-btn.lq-on{color:#fff!important}
 /* the bar steps out of the way while reading down, comes back on the first scroll up */
-html.ds-navhide.th-space body>nav.n2-bot{translate:0 calc(100% + 26px);opacity:.0001}
+html.th-space body>nav.n2-bot.ds-hide{translate:0 calc(100% + 26px);opacity:.0001}
 /* header: a touch more depth once the page moves */
-html.th-space.ds-scr header.sticky{box-shadow:0 18px 40px -22px rgba(0,0,0,.9)!important}
+html.th-space header.sticky.ds-scr{box-shadow:0 18px 40px -22px rgba(0,0,0,.9)!important}
 
 /* section change: direction-aware glide (Hub -> Exams slides from the right, back slides from the left) */
 html.th-space .view-panel:not(.hidden){animation:dsViewU .5s var(--ds-ease) backwards!important}
@@ -13389,6 +13389,10 @@ html.th-space #view-dashboard :is(.hb-card,#lc-card,#st-card){background:linear-
 html.th-space #view-dashboard #hb-quick>button{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.016)),rgba(7,13,24,.56)!important}
 html.th-space #view-dashboard :is(.hb-hero,.hb-card,#lc-card,#st-card,#hb-quick>button){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html.lite.th-space #view-dashboard :is(.hb-card,#lc-card,#st-card){background:linear-gradient(165deg,rgba(24,27,60,.70),rgba(10,12,30,.78))!important}
+/* === ds: perf — animations that repaint every frame (box-shadow, background-position) play a few times, then rest === */
+html.th-space .dl3-moon{animation-iteration-count:3!important}
+html.th-space .p3-shine{animation-iteration-count:2!important}
+html.th-space .ob-grad{animation-iteration-count:2!important}
 </style>
 </head>
 <body class="min-h-screen text-slate-100 flex flex-col justify-between selection:bg-indigo-500 selection:text-white" data-view="dashboard">
@@ -13407,7 +13411,7 @@ html.lite.th-space #view-dashboard :is(.hb-card,#lc-card,#st-card){background:li
         <div class="lb-noise"></div><div class="lb-vig"></div>
     </div>
 <script id="lr-space" src="js/lr-space.js?v=a1b9a11f84"></script>
-<!--intro:js--><script id="intro-js" src="js/intro-js.js?v=85f324a1a1"></script><!--/intro:js--><script id="ds-js" src="js/ds-js.js?v=615e5afdee" defer></script>
+<!--intro:js--><script id="intro-js" src="js/intro-js.js?v=85f324a1a1"></script><!--/intro:js--><script id="ds-js" src="js/ds-js.js?v=203d120d12" defer></script>
 
     <header class="sticky top-0 z-40 glass border-b border-slate-800 px-4 lg:px-8 py-3">
         <div class="max-w-7xl mx-auto flex items-center justify-between">
@@ -16887,19 +16891,33 @@ function fldName(e){
  return (e.getAttribute('placeholder')||e.getAttribute('title')||'').trim()||(e.id?words(e.id):e.name?words(e.name):'Field');
 }
 function vis(e){return !!(e.offsetWidth||e.offsetHeight||e.getClientRects().length)}
+/* only what changed is checked: the observer collects added nodes and the containers they went into; the whole page is walked once at start */
+var pend=[],full=true,pendSet=null;
+function q(r,sel){var a=r.querySelectorAll?Array.prototype.slice.call(r.querySelectorAll(sel)):[];if(r.matches&&r.matches(sel))a.unshift(r);return a}
 function fix(){
+ var roots=full?[document]:pend;full=false;pend=[];pendSet=null;
+ for(var k=0;k<roots.length;k++)if(roots[k]===document||roots[k].isConnected)fixIn(roots[k]);
+ heads();
+}
+function fixIn(R){
  try{
- var bs=document.querySelectorAll('button,[role="button"]'),i,b;
+ var bs=q(R,'button,[role="button"]'),i,b;
  for(i=0;i<bs.length;i++){b=bs[i];
   if(b.getAttribute('data-a11y')){if((b.textContent||'').trim()){b.removeAttribute('aria-label');b.removeAttribute('data-a11y')}continue}
   if((b.textContent||'').trim()||b.getAttribute('aria-label')||b.getAttribute('aria-labelledby'))continue;
   b.setAttribute('aria-label',btnName(b));b.setAttribute('data-a11y','1')}
- var fs=document.querySelectorAll('input,select,textarea'),e;
+ var fs=q(R,'input,select,textarea'),e;
  for(i=0;i<fs.length;i++){e=fs[i];
   if(e.type==='hidden'||e.hidden||e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.title)continue;
   if(e.id&&document.querySelector('label[for="'+e.id+'"]'))continue;if(e.closest('label'))continue;
   e.setAttribute('aria-label',fldName(e))}
- var hs=document.querySelectorAll('h1,h2,h3,h4,h5,h6'),prev=0,h,L;
+ }catch(x){}
+}
+/* heading levels: only in the section on screen */
+function heads(){
+ try{
+ var vp=document.querySelector('.view-panel:not(.hidden)')||document.body;
+ var hs=vp.querySelectorAll('h1,h2,h3,h4,h5,h6'),prev=0,h,L,i;
  for(i=0;i<hs.length;i++){h=hs[i];if(!vis(h))continue;L=+h.tagName.charAt(1);
   if(h.hasAttribute('data-a11yh'))L=+h.getAttribute('aria-level')||L;
   if(prev&&L>prev+1){h.setAttribute('aria-level',String(prev+1));h.setAttribute('data-a11yh','1');L=prev+1}
@@ -16907,9 +16925,17 @@ function fix(){
  }catch(x){}
 }
 var t=0;function later(){clearTimeout(t);t=setTimeout(function(){if(window.requestIdleCallback)requestIdleCallback(fix,{timeout:2500});else fix()},900)}
-function start(){later();try{new MutationObserver(later).observe(document.body,{childList:true,subtree:true})}catch(x){}}
+function seen(recs){
+ if(!full){if(!pendSet)pendSet=new Set(pend);
+  for(var i=0;i<recs.length;i++){var r=recs[i];if(!r.addedNodes.length&&!r.removedNodes.length)continue;
+   if(pend.length>400){full=true;break}
+   var tg=r.target;if(tg&&tg.nodeType===1&&!pendSet.has(tg)){pendSet.add(tg);pend.push(tg)}}}
+ later()}
+function start(){later();try{new MutationObserver(seen).observe(document.body,{childList:true,subtree:true})}catch(x){}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
-window.addEventListener('load',later);
+window.addEventListener('load',function(){full=true;later()});
+/* a new section on screen: check its headings */
+try{new MutationObserver(function(){later()}).observe(document.body,{attributes:true,attributeFilter:['data-view']})}catch(x){}
 })();</script><!--/v112:a11y-->
 <script id="lr-layout" src="js/lr-layout.js?v=d82125a003"></script><script id="lcs-js" src="js/lcs-js.js?v=5f8cb3a886"></script><script id="mv2-js" src="js/mv2-js.js?v=ea5057085b"></script><script id="adm4-js" src="js/adm4-js.js?v=b1f583b15c"></script><script id="adm4-promo">(function(){try{var m=/[?&]promo=([A-Za-z0-9_-]{4,24})/.exec(location.search);if(!m)return;var code=m[1].toUpperCase(),n=0;
 var t=setInterval(function(){n++;if(n>120){clearInterval(t);return}
@@ -17048,7 +17074,7 @@ if(typeof nv==='function'){window.navigateTo=function(v){close();var r=nv.apply(
 window.lrChip=function(){try{if(typeof lrRegistered==='function'&&lrRegistered()){navigateTo('profile');return}}catch(e){}openProfileModal()};
 paint('dashboard');
 })();
-</script><script id="gl-tex" src="js/gl-tex.js?v=0cbc28abe9"></script><script id="gl-js" src="js/gl-js.js?v=e8c1f26b44"></script><script id="hub2-js">(function(){'use strict';
+</script><script id="gl-tex" src="js/gl-tex.js?v=b637bc276b"></script><script id="gl-js" src="js/gl-js.js?v=614485a59b"></script><script id="hub2-js">(function(){'use strict';
 var tries=0;
 function T(s){return(s&&s.textContent||'').replace(/\s+/g,' ')}
 function go(){

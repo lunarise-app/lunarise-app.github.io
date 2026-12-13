@@ -13,7 +13,7 @@ var HASH=[
 ].join('\n');
 /* pass 1: nebula + milky way, drawn once into a small texture */
 /* pass 2: everything else, every frame */
-var FS='precision highp float;uniform vec2 R;uniform float T;uniform vec2 CAM;uniform vec4 P;uniform vec3 PA;uniform vec3 CA;uniform float PM;uniform float MO;uniform sampler2D uN;uniform sampler2D uA;uniform sampler2D uB;uniform sampler2D uC;\n'+HASH+'\n'+[
+var FS='precision highp float;uniform vec2 R;uniform float T;uniform vec2 CAM;uniform vec4 P;uniform vec3 PA;uniform vec3 CA;uniform float PM;uniform float MO;uniform sampler2D uN;uniform sampler2D uA;uniform sampler2D uB;uniform sampler2D uC;uniform sampler2D uBG;uniform float MODE;uniform vec4 RK[16];uniform float RON;\n'+HASH+'\n'+[
 'vec3 SUN=vec3(-.72,.34,.60);',
 'float star(vec2 uv,float sc,float seed,float par,float thr,float rmax,out vec3 col){',
 ' vec2 p=(uv+CAM*par)*sc;vec2 id=floor(p);vec2 f=fract(p)-.5;',
@@ -47,13 +47,10 @@ var FS='precision highp float;uniform vec2 R;uniform float T;uniform vec2 CAM;un
 'float rkH(vec3 p,float id){return .55*n3(p*3.3+id*5.)+.30*n3(p*7.9+id*2.)+.15*n3(p*17.+id);}',
 'vec2 sphR(vec3 p){return vec2(atan(p.z,p.x)/6.28318+.5,.5-asin(clamp(p.y,-1.,1.))/3.14159);}',
 'vec3 rocks(vec2 uv,float asp,out float al,float front){',
-' al=0.;vec3 col=vec3(0.);',
-' for(int i=0;i<12;i++){float id=float(i)+front*40.;',
-'  if(front>.5&&i>3)continue;',
-'  float sz=(.006+h11(id*5.7)*.016)*(1.+front*1.2);float sp=(.003+h11(id*1.9)*.007)*(1.+front*2.);',
-'  float x=mod(h11(id*7.3)*(asp+.6)+T*sp+CAM.x*.05*(1.+front),asp+.6)-.3;',
-'  float y=.08+h11(id*3.1)*.84+sin(T*.05+id)*.02+CAM.y*.05*(1.+front);',
-'  vec2 q=uv-vec2(x,y);if(dot(q,q)>sz*sz*1.6)continue;q/=sz;',
+' al=0.;vec3 col=vec3(0.);if(RON<.5)return col;',
+/* rock positions come from the CPU once per frame (RK: x, y, size, id); 0-11 behind the planet, 12-15 in front */
+' for(int i=0;i<16;i++){if((i>11?1.:0.)!=front)continue;vec4 K=RK[i];float id=K.w;float sz=K.z;',
+'  vec2 q=uv-K.xy;if(dot(q,q)>sz*sz*1.6)continue;q/=sz;',
 '  vec3 ax=normalize(vec3(h11(id*2.1)-.5,h11(id*4.7)-.5,h11(id*8.3)-.5)+vec3(.001,.002,.003));',
 '  mat3 M=rotAx(ax,T*(.12+.33*h11(id*6.1))+id*1.7);',
 '  vec3 sax=vec3(1.,.60+.28*h11(id*9.7),.52+.30*h11(id*3.9));',
@@ -103,8 +100,11 @@ var FS='precision highp float;uniform vec2 R;uniform float T;uniform vec2 CAM;un
 ' return col;}',
 'void main(){',
 ' float asp=R.x/R.y;vec2 uv=gl_FragCoord.xy/R.y;',
+' vec3 col;',
+/* MODE 0: bake the still sky (nebula, sun, stars) once into a texture; MODE 1: read it back; MODE 2: draw it inline (no framebuffer) */
+' if(MODE<.5||MODE>1.5){',
 ' vec2 nuv=(uv-vec2(asp,1.)*.5)/vec2(1.2*asp,1.2)+.5+vec2(sin(T*.021)*.012+CAM.x*.012,cos(T*.017)*.010+CAM.y*.012);',
-' vec3 nb=texture2D(uN,vec2(.5+(nuv.x-.5)*asp*.5,nuv.y)).rgb;float nl=dot(nb,vec3(.30,.45,.25));nl=smoothstep(.02,.5,nl);vec3 col=vec3(.003,.005,.015)+vec3(.012,.026,.075)*nl;',
+' vec3 nb=texture2D(uN,vec2(.5+(nuv.x-.5)*asp*.5,nuv.y)).rgb;float nl=dot(nb,vec3(.30,.45,.25));nl=smoothstep(.02,.5,nl);col=vec3(.003,.005,.015)+vec3(.012,.026,.075)*nl;',
 ' vec2 sc0=vec2(asp*.0+CAM.x*.02,1.0);float sd=length(uv-sc0);col+=vec3(.75,.85,1.)*(exp(-sd*10.)*.03+exp(-sd*40.)*.25);',
 ' vec3 sc;float s=0.;',
 ' s=star(uv,120.,5.,.010,.86,.050,sc);col+=sc*s*.55;',
@@ -113,6 +113,8 @@ var FS='precision highp float;uniform vec2 R;uniform float T;uniform vec2 CAM;un
 ' s=star(uv,14.,17.,.050,.86,.065,sc);col+=sc*s*1.05;',
 ' s=star(uv,7.5,41.,.090,.92,.070,sc);col+=sc*s*1.3;',
 ' s=star(uv,3.8,77.,.15,.96,.075,sc);col+=sc*s*1.6;',
+' if(MODE<.5){gl_FragColor=vec4(sqrt(clamp(col*.5,0.,1.)),1.);return;}',
+' }else{vec3 bt=texture2D(uBG,gl_FragCoord.xy/R).rgb;col=bt*bt*2.;}',
 ' col+=vec3(.85,.92,1.)*shoot(uv,asp);col+=comet(uv,asp);',
 ' float ra;vec3 rk=rocks(uv,asp,ra,0.);col=mix(col,rk,ra);',
 ' if(PM>.01&&P.w>4.5){col=mix(col,bhole(uv,P.xy,P.z,col),PM);}else if(PM>.01){',
@@ -189,7 +191,7 @@ var SCALES=[1,.80,.64,.50,.40];
 var cv=null,gl=null,pgM=null,UM={},raf=0,t0=0,last=0,alive=false,scroll=false,sT=0,view='dashboard',cur={x:.8,y:.3,r:.3,t:0,a:0,m:0,ca:ICE.u,key:''},tgt=null,cam=[0,0],camT=[0,0],pw=0,ph=0,failed=false,spin=Math.random()*6,sci=0,ema=17,lastTick=0,frozen=false,frozenN=0,settle=0,fcount=0,nebTex=null,nebFb=null,nebW=0,nebH=0,nebAsp=0,nebDone=false,TX={},texKey={A:'',B:'',C:''},texLoad={};
 function strong(){try{return (navigator.deviceMemory||4)>=4&&(navigator.hardwareConcurrency||4)>=6}catch(e){return false}}
 /* the canvas is sized to the large viewport (CSS 100lvh), so the browser bar hiding or showing never stretches or moves it */
-var cW=0,cH=0,ro=null,clock=0;
+var cW=0,cH=0,ro=null,clock=0,bgTex=null,bgFb=null,bgW=0,bgH=0,bgDirty=true,noFb=false;
 function VW(){return cW||innerWidth}function VH(){return cH||innerHeight}
 /* the canvas size comes from a ResizeObserver, delivered after layout: reading it never forces a layout */
 function watchSize(){if(ro||!cv||!window.ResizeObserver)return;ro=new ResizeObserver(function(en){var r=en[0].contentRect,w=Math.round(r.width),h=Math.round(r.height);if(!w||!h||(w===cW&&h===cH))return;cW=w;cH=h;size();tgt=null});ro.observe(cv)}
@@ -207,7 +209,7 @@ function mount(){
  pgM=prog(FS);if(!pgM){fail();return false}
  var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
  gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
- ['R','T','CAM','P','PA','CA','PM','MO','uN','uA','uB','uC'].forEach(function(n){UM[n]=gl.getUniformLocation(pgM,n)});
+ ['R','T','CAM','P','PA','CA','PM','MO','uN','uA','uB','uC','uBG','MODE','RK','RON'].forEach(function(n){UM[n]=gl.getUniformLocation(pgM,n)});
  cv.addEventListener('webglcontextlost',function(e){e.preventDefault();stop();fail()});
  sci=weak()?2:0;watchSize();size();return true}
 function fail(){failed=true;alive=false;H.classList.remove('gl-space');try{if(cv&&cv.parentNode)cv.parentNode.removeChild(cv)}catch(e){}cv=null;gl=null;try{if(ro)ro.disconnect();ro=null;window.LRSPACE&&window.LRSPACE.heroNow&&window.LRSPACE.heroNow()}catch(e){}}
@@ -216,12 +218,12 @@ function size(){if(!cv)return;
  if(w*h>mx){var f=Math.sqrt(mx/(w*h));w*=f;h*=f}
  w=Math.max(160,Math.round(w));h=Math.max(160,Math.round(h));
  if(w!==pw||h!==ph){pw=w;ph=h;cv.width=w;cv.height=h;gl.viewport(0,0,w,h)}
- nebDone=false}
+ nebDone=false;bgDirty=true}
 function renderNebula(){
  nebDone=true;if(nebTex)try{gl.deleteTexture(nebTex)}catch(e){}nebTex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,nebTex);
  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,1,1,0,gl.RGB,gl.UNSIGNED_BYTE,new Uint8Array([2,3,6]));
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
- var im=new Image();im.onload=function(){if(!gl||!nebTex)return;try{gl.bindTexture(gl.TEXTURE_2D,nebTex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false)}catch(e){}};
+ var im=new Image();im.onload=function(){if(!gl||!nebTex)return;try{gl.bindTexture(gl.TEXTURE_2D,nebTex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);bgDirty=true}catch(e){}};
  try{im.src=window.LRTEX.neb}catch(e){}}
 function getTex(key,cb){
  if(TX[key]){cb();return}
@@ -255,6 +257,34 @@ function target(){
  var v=D.body&&D.body.dataset.view||'dashboard';view=v;var d=V[v]||V._,land=VW()>=VH()*1.05,p=land?d.L:d.Pt,asp=VW()/VH();
  var sat=d.t===2,rr=land?(sat?.19:.27):Math.min(asp*(sat?.20:.34),.23);var xx=asp*.5,yy=land?.52:.56;tgt={t:d.t,c:d.c||'u',x:xx,y:yy,r:rr,m:d.m?1:0,ca:ICE[d.c||'u']};ensureTex(tgt.t,tgt.c)}
 function lerp(a,b,k){return a+(b-a)*k}
+function h11(p){p=p*.1031;p-=Math.floor(p);p*=p+33.33;p*=p+p;return p-Math.floor(p)}
+function fmod(a,b){return a-b*Math.floor(a/b)}
+var RKA=new Float32Array(64);
+function rockPos(T,cx,cy,asp){
+ for(var i=0;i<16;i++){var f=i>11?1:0,id=f?(i-12)+40:i;
+  var sz=(.006+h11(id*5.7)*.016)*(1+f*1.2),sp=(.003+h11(id*1.9)*.007)*(1+f*2);
+  RKA[i*4]=fmod(h11(id*7.3)*(asp+.6)+T*sp+cx*.05*(1+f),asp+.6)-.3;
+  RKA[i*4+1]=.08+h11(id*3.1)*.84+Math.sin(T*.05+id)*.02+cy*.05*(1+f);
+  RKA[i*4+2]=sz;RKA[i*4+3]=id}
+ return RKA}
+/* the stars and nebula never move, so they are drawn once into a texture; each frame then only shades the planet and rocks */
+function bakeBg(){
+ bgDirty=false;if(noFb)return;
+ try{
+  if(!bgTex||bgW!==pw||bgH!==ph){
+   if(bgTex)gl.deleteTexture(bgTex);if(bgFb)gl.deleteFramebuffer(bgFb);
+   bgTex=gl.createTexture();gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,bgTex);
+   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,pw,ph,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+   bgFb=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,bgFb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,bgTex,0);
+   if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE){gl.bindFramebuffer(gl.FRAMEBUFFER,null);noFb=true;return}
+   bgW=pw;bgH=ph;gl.activeTexture(gl.TEXTURE0)}
+  gl.bindFramebuffer(gl.FRAMEBUFFER,bgFb);gl.viewport(0,0,pw,ph);
+  gl.useProgram(pgM);bindTex();gl.uniform1i(UM.uN,0);gl.uniform1i(UM.uBG,4);
+  gl.uniform2f(UM.R,pw,ph);gl.uniform1f(UM.T,0);gl.uniform2f(UM.CAM,0,0);gl.uniform1f(UM.MODE,0);gl.uniform1f(UM.PM,0);
+  gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,nebTex);gl.activeTexture(gl.TEXTURE0); /* never sample the texture being drawn into */
+  gl.drawArrays(gl.TRIANGLES,0,3);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,pw,ph);
+ }catch(e){noFb=true;try{gl.bindFramebuffer(gl.FRAMEBUFFER,null)}catch(x){}}}
 function frame(ts){
  raf=0;if(!alive||!gl)return;
  raf=requestAnimationFrame(frame);
@@ -271,12 +301,18 @@ function frame(ts){
  else{var ok=readyKey&&readyKey===wantKey;cur.a=ok?Math.min(1,cur.a+dt*1.6):Math.max(0,cur.a-dt*3.2);cur.x=lerp(cur.x,tgt.x,k);cur.y=lerp(cur.y,tgt.y,k);cur.r=lerp(cur.r,tgt.r,k);cur.m=tgt.m;cur.ca=tgt.ca}
  cam[0]=lerp(cam[0],camT[0],Math.min(1,dt*2));cam[1]=lerp(cam[1],camT[1],Math.min(1,dt*2));
  var dr=Math.sin(T*.05)*.5,dr2=Math.cos(T*.037)*.4;
- gl.useProgram(pgM);bindTex();
- gl.uniform1i(UM.uN,0);gl.uniform1i(UM.uA,1);gl.uniform1i(UM.uB,2);gl.uniform1i(UM.uC,3);
- gl.uniform2f(UM.R,pw,ph);gl.uniform1f(UM.T,T);gl.uniform2f(UM.CAM,cam[0]+dr,cam[1]+dr2);
+ if(bgDirty)bakeBg();
+ gl.useProgram(pgM);bindTex();if(!noFb){gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,bgTex);gl.activeTexture(gl.TEXTURE0)}
+ gl.uniform1i(UM.uN,0);gl.uniform1i(UM.uA,1);gl.uniform1i(UM.uB,2);gl.uniform1i(UM.uC,3);gl.uniform1i(UM.uBG,4);gl.uniform1f(UM.MODE,noFb?2:1);
+ gl.uniform2f(UM.R,pw,ph);gl.uniform1f(UM.T,T);gl.uniform2f(UM.CAM,cam[0]+dr,cam[1]+dr2);var rk=rockPos(T,cam[0]+dr,cam[1]+dr2,pw/ph);gl.uniform4fv(UM.RK,rk);gl.uniform1f(UM.RON,0);
  gl.uniform4f(UM.P,cur.x,cur.y,cur.r,cur.t);gl.uniform3f(UM.PA,[-.41,-.05,-.47,-.12,-.44][cur.t]||-.3,spin,0);
  gl.uniform3f(UM.CA,cur.ca[0],cur.ca[1],cur.ca[2]);gl.uniform1f(UM.PM,cur.a);gl.uniform1f(UM.MO,cur.m);
  gl.drawArrays(gl.TRIANGLES,0,3);
+ /* rocks are small: the full scene is redrawn only inside each rock's box, with rocks switched on */
+ gl.uniform1f(UM.RON,1);gl.enable(gl.SCISSOR_TEST);
+ for(var ri=0;ri<16;ri++){var hx=Math.ceil(rk[ri*4+2]*ph*1.7)+2,bx=Math.round(rk[ri*4]*ph),by=Math.round(rk[ri*4+1]*ph);
+  if(bx+hx<0||bx-hx>pw||by+hx<0||by-hx>ph)continue;gl.scissor(bx-hx,by-hx,hx*2,hx*2);gl.drawArrays(gl.TRIANGLES,0,3)}
+ gl.disable(gl.SCISSOR_TEST);
  /* adaptive quality: lower the resolution (and finally give up) if frames are slow */
  if(!scroll&&ts>settle){ema=ema*.92+Math.min(td,120)*.08;if(++fcount>=40){fcount=0;if(ema>30){if(sci<SCALES.length-1){sci++;size();ema=17}else{cur.x=tgt.x;cur.y=tgt.y;cur.r=tgt.r;cur.a=1;cur.key=[tgt.t,tgt.c].join();cur.t=tgt.t;cur.ca=tgt.ca;cur.m=tgt.m;frozen=true;frozenN++;stop();return}}}}}
 function start(){if(alive||failed||frozen)return;if(!mount())return;alive=true;H.classList.add('gl-space');t0=0;last=0;target();size();raf=requestAnimationFrame(frame)}
@@ -293,6 +329,6 @@ D.addEventListener('visibilitychange',function(){if(!D.hidden){last=0;ema=17;fco
 /* background never reacts to touch, scroll, mouse or tilt: it turns on its own */
 new MutationObserver(sync).observe(H,{attributes:true,attributeFilter:['class']});
 function watchView(){if(D.body)new MutationObserver(sync).observe(D.body,{attributes:true,attributeFilter:['data-view']});else setTimeout(watchView,300)}watchView();
-window.LRGL={on:function(){return alive&&!failed},start:sync,busy:busy};
+window.LRGL={rocks:function(){return {a:Array.from(RKA),pw:pw,ph:ph}},on:function(){return alive&&!failed},start:sync,busy:busy};
 if(D.readyState==='complete')setTimeout(sync,200);else addEventListener('load',function(){setTimeout(sync,200)});
 })();
