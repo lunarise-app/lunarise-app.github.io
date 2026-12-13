@@ -27,7 +27,8 @@ export function createStage(host, opts) {
     opts = opts || {};
     const Q = opts.q || quality();
     const r = new WebGLRenderer({ antialias: Q > 1, powerPreference: 'high-performance' });
-    r.setPixelRatio(Math.min(devicePixelRatio, Q >= 3 ? 2 : Q === 2 ? 1.5 : 1));
+    /* never below 1: fewer pixels than the screen makes everything look blurred */
+    r.setPixelRatio(Math.min(devicePixelRatio, Q >= 3 ? 2 : Q === 2 ? 1.5 : 1.25));
     r.outputColorSpace = SRGBColorSpace; r.toneMapping = ACESFilmicToneMapping; r.toneMappingExposure = .9;
     r.shadowMap.enabled = Q > 1; r.shadowMap.type = PCFSoftShadowMap;
     r.domElement.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none';
@@ -40,7 +41,7 @@ export function createStage(host, opts) {
     const hemi = new HemisphereLight(0xeaf2ff, 0x6f665a, .85); sc.add(hemi);
     const sun = new DirectionalLight(0xfff1dc, 2.6); sun.position.set(-40, 70, -30); sun.target.position.set(0, 0, 30);
     if (Q > 1) {
-        sun.castShadow = true; const s = Q >= 3 ? 4096 : 2048; sun.shadow.mapSize.set(s, s);
+        sun.castShadow = true; const s = Q >= 3 ? 4096 : 2048; sun.shadow.mapSize.set(s, s); r.shadowMap.autoUpdate = false;
         const c = sun.shadow.camera; c.left = -60; c.right = 60; c.top = 70; c.bottom = -70; c.near = 10; c.far = 220; sun.shadow.bias = -.0004; sun.shadow.normalBias = .03;
     }
     sc.add(sun, sun.target);
@@ -54,7 +55,7 @@ export function createStage(host, opts) {
     const bags = [];
     [[-14.2, 37.3, 0x2b4c7e], [-13.4, 41.9, 0xb33a3a], [17.6, 33, 0x333333]].forEach(([x, z, c]) => { const b = buildSuitcase(c); b.position.set(x, 0, z); b.rotation.y = .3; sc.add(b); bags.push(b); });
 
-    const S = { r, sc, cam, W, Q, sun, taxis, tick: null, running: true, t: 0 };
+    const S = { r, sc, cam, W, Q, sun, taxis, tick: null, running: true, t: 0, far: Q === 1 ? 32 : Q === 2 ? 42 : 60 };
     const resize = () => { const w = host.clientWidth || innerWidth, h = host.clientHeight || innerHeight; r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
     resize(); S.resize = resize; addEventListener('resize', resize);
 
@@ -70,9 +71,11 @@ export function createStage(host, opts) {
             if (S.fa > 3) {
                 const ms = S.fa / S.fn * 1000; S.fa = S.fn = 0;
                 if (ms > 38) {
+                    /* shadows go first (they cost the most), then pixels, never below 1 per screen pixel */
                     const pr = r.getPixelRatio();
-                    if (pr > .8) { r.setPixelRatio(Math.max(.75, pr * .8)); resize(); }
-                    else if (r.shadowMap.enabled) { r.shadowMap.enabled = false; sun.castShadow = false; sc.traverse(o => { if (o.material) o.material.needsUpdate = true; }); }
+                    if (r.shadowMap.enabled) { r.shadowMap.enabled = false; sun.castShadow = false; sc.traverse(o => { if (o.material) o.material.needsUpdate = true; }); }
+                    else if (pr > 1.01) { r.setPixelRatio(Math.max(1, pr * .8)); resize(); }
+                    else if (S.far > 22) S.far -= 8;
                 }
             }
         }
@@ -86,6 +89,8 @@ export function createStage(host, opts) {
         });
         const m = Math.floor(S.gameMinutes ? S.gameMinutes() : 13 * 60 + 42);
         if (m !== lastMin) { lastMin = m; const hh = String(Math.floor(m / 60) % 24).padStart(2, '0'), mm = String(m % 60).padStart(2, '0'); const B = W.live.board; import_draw(B.g, hh + ':' + mm); B.tex.needsUpdate = true; }
+        /* the sun's shadow map is redrawn every other frame: people move slowly, nobody sees the difference */
+        if (r.shadowMap.enabled) r.shadowMap.needsUpdate = (S.fr = (S.fr || 0) + 1) % 2 === 0 || S.fr < 4;
         r.render(sc, cam);
         S.raf = requestAnimationFrame(S.loop);
     };

@@ -189,6 +189,8 @@ export class AirportGame {
         let vx = 0, vz = 0;
         if (mag > .08) { const n = 1 / Math.hypot(mx, mz); vx = (fx * mz + rx * -mx) * n; vz = (fz * mz + rz * -mx) * n; }
         const want = mag > .08 ? (run ? 3.1 : 1.45 * Math.max(.55, mag)) : 0;
+        /* with the joystick, the camera swings round behind you as you walk forward, like in third-person games */
+        if (this.joy.on && mz > .35 && !this.looking && mag > .08) { const behind = Math.atan2(-vx, -vz); this.cy = angLerp(this.cy, behind, Math.min(1, dt * 1.6 * mag)); }
         P.spd = damp(P.spd || 0, want, 8, dt);
         if (want > 0) P.dir = [vx, vz];
         if (this.auto) { /* walked by the scene (through the metal detector) */
@@ -208,7 +210,12 @@ export class AirportGame {
             const a = ag[i], b = ag[j], dx = b.pos.x - a.pos.x, dz = b.pos.z - a.pos.z, d = Math.hypot(dx, dz), m = a.r + b.r;
             if (d < m && d > 1e-4) { const k = (m - d) / d * .5; const am = a.route || a === P ? 1 : 0, bm = b.route || b === P ? 1 : 0; if (!am && !bm) continue; const s = am + bm; a.pos.x -= dx * k * (am / s) * 2; a.pos.z -= dz * k * (am / s) * 2; b.pos.x += dx * k * (bm / s) * 2; b.pos.z += dz * k * (bm / s) * 2; }
         }
+        /* people far from the camera are not drawn or animated (they keep walking their routes) */
+        const far2 = this.S.far * this.S.far, cp = this.S.cam.position;
         for (const a of ag) {
+            const fx2 = a.pos.x - cp.x, fz2 = a.pos.z - cp.z, vis = a === P || a === this.emily || fx2 * fx2 + fz2 * fz2 < far2;
+            a.P.obj.visible = vis; a.blob.visible = vis; if (a.bag) a.bag.visible = vis;
+            if (!vis) continue;
             a.yaw = angLerp(a.yaw, a.yawT == null ? a.yaw : a.yawT, Math.min(1, dt * 8));
             a.P.obj.position.copy(a.pos); a.P.obj.rotation.y = a.yaw; a.blob.position.x = a.pos.x; a.blob.position.z = a.pos.z;
             /* look at the player's head when close and in front */
@@ -367,7 +374,7 @@ export class AirportGame {
             cv.setPointerCapture && cv.setPointerCapture(e.pointerId);
             const touch = e.pointerType === 'touch', left = e.clientX < innerWidth * .45;
             if (touch && left && !this.joy.on) { this.joy.on = true; this.joy.id = e.pointerId; this.joy.cx = e.clientX; this.joy.cy = e.clientY; this.joyEl.style.left = e.clientX + 'px'; this.joyEl.style.top = e.clientY + 'px'; this.joyEl.style.display = 'block'; this.hint.style.opacity = 0; }
-            else ptr.set(e.pointerId, { x: e.clientX, y: e.clientY });
+            else { ptr.set(e.pointerId, { x: e.clientX, y: e.clientY }); this.looking = true; }
         };
         const move = e => {
             if (this.joy.on && e.pointerId === this.joy.id) {
@@ -380,7 +387,7 @@ export class AirportGame {
         };
         const up = e => {
             if (this.joy.on && e.pointerId === this.joy.id) { this.joy.on = false; this.joy.x = this.joy.y = 0; this.joyEl.style.display = 'none'; this.joyKnob.style.transform = ''; }
-            ptr.delete(e.pointerId);
+            ptr.delete(e.pointerId); this.looking = ptr.size > 0;
         };
         cv.addEventListener('pointerdown', down); addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', up);
         cv.addEventListener('wheel', e => { this.dist = clamp(this.dist + e.deltaY * .003, 1.8, 7); e.preventDefault(); }, { passive: false });

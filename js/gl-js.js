@@ -219,7 +219,7 @@ function mount(){
  var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
  gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
  if(ready)locs();
- cv.addEventListener('webglcontextlost',function(e){e.preventDefault();stop();fail()});
+ cv.addEventListener('webglcontextlost',function(e){e.preventDefault();stop();fail();lostN++;if(lostN<4)setTimeout(function(){if(!held&&D.visibilityState==='visible')hold(false)},2500)});
  sci=weak()?2:0;watchSize();size();return true}
 function fail(){failed=true;alive=false;H.classList.remove('gl-space');try{if(cv&&cv.parentNode)cv.parentNode.removeChild(cv)}catch(e){}cv=null;gl=null;try{if(ro)ro.disconnect();ro=null;window.LRSPACE&&window.LRSPACE.heroNow&&window.LRSPACE.heroNow()}catch(e){}}
 function size(){if(!cv)return;if(ro&&!cW)return;
@@ -331,10 +331,11 @@ function frame(ts){
  if(SM){if(still){stop()}return}
  /* adaptive quality: lower the resolution (and finally give up) if frames are slow */
  if(!scroll&&ts>settle){ema=ema*.92+Math.min(td,120)*.08;if(++fcount>=40){fcount=0;if(ema>30){if(sci<SCALES.length-1){sci++;size();ema=17}else{cur.x=tgt.x;cur.y=tgt.y;cur.r=tgt.r;cur.a=1;cur.key=[tgt.t,tgt.c].join();cur.t=tgt.t;cur.ca=tgt.ca;cur.m=tgt.m;frozen=true;frozenN++;stop();return}}}}}
-function start(){if(alive||failed||frozen)return;if(!mount())return;alive=true;stillT=performance.now();H.classList.add('gl-space');t0=0;last=0;target();size();raf=requestAnimationFrame(frame)}
+var held=false,lostN=0;D.addEventListener('visibilitychange',function(){if(D.visibilityState==='visible'&&failed&&lostN&&lostN<6&&!held)setTimeout(function(){hold(false)},400)});
+function start(){if(alive||failed||frozen||held)return;if(!mount())return;alive=true;stillT=performance.now();H.classList.add('gl-space');t0=0;last=0;target();size();raf=requestAnimationFrame(frame)}
 function stop(){alive=false;if(raf)cancelAnimationFrame(raf);raf=0}
 function sync(){
- if(failed)return;
+ if(failed||held)return;
  if(frozen&&frozenN<6&&D.body&&(D.body.dataset.view||'dashboard')!==view){frozen=false;ema=17;fcount=0}
  SM=rmOn()||weak();var want=spaceOn();
  if(SM&&want&&!alive&&cv&&cv.parentNode&&H.classList.contains('gl-space')&&view===(D.body&&D.body.dataset.view||'dashboard')&&!sDirty)return;
@@ -348,6 +349,8 @@ D.addEventListener('visibilitychange',function(){if(!D.hidden){last=0;ema=17;fco
 new MutationObserver(sync).observe(H,{attributes:true,attributeFilter:['class']});
 try{matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',function(){SM=rmOn()||weak();if(cv)size();sDirty=true;sync()})}catch(e){}
 function watchView(){if(D.body)new MutationObserver(sync).observe(D.body,{attributes:true,attributeFilter:['data-view']});else setTimeout(watchView,300)}watchView();
-window.LRGL={rocks:function(){return {a:Array.from(RKA),pw:pw,ph:ph}},on:function(){return alive&&!failed},start:sync,busy:busy};
+/* a full-screen game takes the GPU: the sky stops while it runs, and comes back fresh afterwards (even if the browser dropped its context) */
+function hold(on){if(on){held=true;stop();return}held=false;failed=false;frozen=false;frozenN=0;fcount=0;ema=17;scroll=false;try{sci=weak()?2:0}catch(e){sci=0}pw=0;ph=0;if(cv&&!gl){try{cv.parentNode&&cv.parentNode.removeChild(cv)}catch(e){}cv=null}sync();if(cv)try{size()}catch(e){}}
+window.LRGL={hold:hold,rocks:function(){return {a:Array.from(RKA),pw:pw,ph:ph}},on:function(){return alive&&!failed},start:sync,busy:busy};
 if(D.readyState==='complete')setTimeout(sync,200);else addEventListener('load',function(){setTimeout(sync,200)});
 })();

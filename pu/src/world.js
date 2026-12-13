@@ -132,7 +132,8 @@ function mats(q) {
     M.plant = new MeshStandardMaterial({ color: 0x2f6b34, roughness: .8 });
     M.pot = new MeshStandardMaterial({ color: 0x3b3f45, roughness: .6 });
     M.screen = new MeshBasicMaterial({ color: 0x111111 });
-    M.glass = new MeshPhysicalMaterial({ color: 0xdbeaf2, roughness: .05, metalness: 0, transmission: q > 1 ? .85 : 0, transparent: true, opacity: q > 1 ? 1 : .22, thickness: .02, envMapIntensity: 1.2, depthWrite: false });
+    /* plain see-through glass: real transmission draws the whole scene a second time every frame, too heavy for phones */
+    M.glass = new MeshPhysicalMaterial({ color: 0xdbeaf2, roughness: .05, metalness: .1, transparent: true, opacity: .2, envMapIntensity: 1.4, depthWrite: false });
     M.roofGlass = new MeshStandardMaterial({ color: 0xbcd6e6, roughness: .1, metalness: .2, transparent: true, opacity: .28, depthWrite: false, side: DoubleSide, envMapIntensity: 1.4 });
     M.roofSolid = new MeshStandardMaterial({ color: 0xe8e3da, roughness: .8, side: DoubleSide });
     M.red = new MeshStandardMaterial({ color: 0xd8312b, roughness: .45 });
