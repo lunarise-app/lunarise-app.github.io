@@ -3351,6 +3351,7 @@ img{content-visibility:auto}
 #ai-chat-input::placeholder{color:transparent}
 /* AI Tutor: the chat window fills the screen */
 #view-ai-chat .ai-chat{height:var(--ai-h,min(80vh,780px));min-height:460px;max-height:none}
+#view-ai-chat .ai-chat.kb{min-height:0}
 @media (max-width:767px){#view-ai-chat .ai-chat{margin-left:-14px;margin-right:-14px;border-radius:28px}}
 #view-ai-chat .ai-stream{font-size:15.5px}
 .ai-pre{margin:8px 0;padding:12px 14px;border-radius:14px;background:rgba(2,6,23,.75);border:1px solid rgba(148,163,184,.2);overflow-x:auto;font-size:13px;line-height:1.5;white-space:pre}.ai-pre code{background:none!important;padding:0!important;color:#e2e8f0;font-family:ui-monospace,Menlo,Consolas,monospace}
@@ -14684,7 +14685,7 @@ if (typeof module !== 'undefined') module.exports = LunaChess;
 
     </script>
 
-    <script src="js/part04.js?v=e779373700"></script>
+    <script src="js/part04.js?v=2062454095"></script>
 
 <div id="grammar-lesson-modal" class="hidden fixed inset-0 z-[100] bg-slate-950/90 backdrop-blur-md p-3 sm:p-6 overflow-y-auto">
     <div class="grammar-modal-pro max-w-5xl mx-auto my-4 glass-card rounded-3xl border border-violet-500/30 shadow-2xl overflow-hidden">
