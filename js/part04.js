@@ -1334,8 +1334,8 @@
                 if (Math.abs(tx - cx) > 0.002 || Math.abs(ty - cy) > 0.002) requestAnimationFrame(par); else run = false;
             }
             const kick = () => { if (!run && !reduce && !window.__spPause && !document.documentElement.classList.contains('lite')) { run = true; requestAnimationFrame(par); } };
-            window.addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; tx = (e.clientX / innerWidth - 0.5) * 2; ty = (e.clientY / innerHeight - 0.5) * 2; kick(); }, { passive: true });
-            window.addEventListener('deviceorientation', e => { if (e.gamma == null) return; tx = Math.max(-1, Math.min(1, e.gamma / 30)); ty = Math.max(-1, Math.min(1, (e.beta - 45) / 30)); kick(); }, { passive: true });
+            false && window.addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; tx = (e.clientX / innerWidth - 0.5) * 2; ty = (e.clientY / innerHeight - 0.5) * 2; kick(); }, { passive: true });
+            false && window.addEventListener('deviceorientation', e => { if (e.gamma == null) return; tx = Math.max(-1, Math.min(1, e.gamma / 30)); ty = Math.max(-1, Math.min(1, (e.beta - 45) / 30)); kick(); }, { passive: true });
             // stars
             const c = document.getElementById('lb-stars'), ctx = c.getContext('2d');
             let w = 0, h = 0, stars = [], shoot = null, last = 0;
