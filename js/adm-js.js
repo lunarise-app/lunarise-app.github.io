@@ -135,7 +135,7 @@
     function server(token) {
         if (srvP && !token) return srvP;
         const q = token ? '?auth=' + encodeURIComponent(token) : '';
-        const p = fetch(DB + '/club/cfg/push/server.json' + q).then(r => r.ok ? r.json() : null).then(s => (typeof s === 'string' && (/^https:\/\//.test(s) || /^http:\/\/127\.0\.0\.1:\d+\//.test(s))) ? s : null).catch(() => null);
+        const p = fetch(DB + '/club/cfg/push/server.json' + q).then(r => r.ok ? r.json() : null).then(s => (typeof s === 'string' && (/^https:\/\/script\.google\.com\/macros\/s\/[\w-]{20,120}\/exec$/.test(s) || /^http:\/\/127\.0\.0\.1:\d+\//.test(s))) ? s : null).catch(() => null);
         if (!token) { srvP = p; p.then(s => { if (!s) srvP = null; }); }
         return p;
     }

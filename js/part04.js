@@ -13159,7 +13159,9 @@ const mentorAvatarCache = {};
             try {
                 for (let i = 0; ; i++) {
                     let r = null, err = null;
-                    try { r = await fetch(url, init); } catch (e) { err = e; if (init && init.signal && init.signal.aborted) throw e; }
+                    /* a request nobody can cancel still ends: after 90 s it stops, so "Thinking…" never hangs and the queue never jams */
+                    const own = !(init && init.signal) && typeof AbortController !== 'undefined' ? new AbortController() : null, tm = own ? setTimeout(() => own.abort(), 90000) : 0;
+                    try { r = await fetch(url, own ? Object.assign({}, init, { signal: own.signal }) : init); } catch (e) { err = e; if ((init && init.signal && init.signal.aborted) || (own && own.signal.aborted)) throw e; } finally { if (tm) clearTimeout(tm); }
                     const busy = err || (r && (r.status === 429 || r.status >= 500));
                     if (!busy || i >= tries) { if (err) throw err; return r; }
                     await new Promise(res => setTimeout(res, (700 * Math.pow(2.2, i)) * (0.75 + Math.random() * 0.5)));
@@ -13206,8 +13208,11 @@ const mentorAvatarCache = {};
             if (LR_AI_PROXY) {
                 if (window.LR_LIMITS && !LR_LIMITS.take()) throw { code: 'limit' };
                 const lr = aiLangRule(mode, ctx), pm = lr && mode !== 'writing' ? [{ role: 'system', content: lr.trim() }].concat(messages) : messages;
-                const r = await lrBusyFetch(LR_AI_PROXY, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ mode, messages: pm, ctx, device: promoDevice() }) });
-                const j = await r.json(); if (!j.ok) throw { code: j.error || 'upstream' }; return j.text || '';
+                let r, j;
+                try { r = await lrBusyFetch(LR_AI_PROXY, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ mode, messages: pm, ctx, device: promoDevice() }) }); j = await r.json(); }
+                catch (e) { try { LR_LIMITS.refund && LR_LIMITS.refund(); } catch (x) { } throw { code: 'net' }; }
+                if (!j.ok) { if (j.error !== 'limit' && j.error !== 'quota') try { LR_LIMITS.refund && LR_LIMITS.refund(); } catch (x) { } throw { code: j.error || 'upstream' }; }
+                return j.text || '';
             }
             const key = aiKey(); if (!key) throw { code: 'noai' };
             const sys = AI_PROMPTS[mode] + '\nLearner: ' + ctx.name + '; goal: ' + ctx.target + '.' + aiLangRule(mode, ctx);

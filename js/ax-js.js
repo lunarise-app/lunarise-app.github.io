@@ -144,7 +144,7 @@ ${p.p}`;
         let el = $('ax-lb'); if (!el) { el = document.createElement('div'); el.id = 'ax-lb'; el.className = 'ax-lb'; document.body.appendChild(el); }
         const n = m.gal.length;
         el.innerHTML = `<div class="ax-lbg" onclick="AX.lbClose()"></div><figure><button class="ax-lbx" onclick="AX.lbClose()" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
-            <img src="${E(big(x.th))}" alt="${E(x.t)}" onerror="this.onerror=null;this.src='${E(x.th)}'">
+            <img src="${E(big(x.th))}" alt="${E(x.t)}" data-fb="${E(x.th)}" onerror="this.onerror=null;this.src=this.dataset.fb">
             <figcaption><b>${E(x.t)}</b><span>${E([x.by, x.src].filter(Boolean).join(' · '))}</span>${x.href ? `<a href="${E(x.href)}" target="_blank" rel="noopener">Open source page <i class="fa-solid fa-arrow-up-right-from-square"></i></a>` : ''}</figcaption>
             ${n > 1 ? `<button class="ax-lbn p" onclick="AX.lb(${i},${(k + n - 1) % n})" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button><button class="ax-lbn n" onclick="AX.lb(${i},${(k + 1) % n})" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>` : ''}</figure>`;
         if (!el.classList.contains('open')) { try { history.pushState({ axlb: 1 }, ''); } catch (e) { } }

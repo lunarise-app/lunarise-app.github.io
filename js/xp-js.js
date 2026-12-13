@@ -81,7 +81,7 @@
     async function server() {
         if (srv) return srv;
         const u = await fetch(DB + '/club/cfg/push/server.json').then(r => r.ok ? r.json() : null).catch(() => null);
-        if (typeof u === 'string' && /^https:\/\//.test(u)) srv = u;
+        if (typeof u === 'string' && /^https:\/\/script\.google\.com\/macros\/s\/[\w-]{20,120}\/exec$/.test(u)) srv = u;
         return srv;
     }
     /* only a Google account counts as registered (a guest account never collects XP) */

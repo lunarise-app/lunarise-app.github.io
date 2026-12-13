@@ -25,7 +25,7 @@
 
     /* ---------- the server ---------- */
     let srvP = null;
-    const server = () => srvP || (srvP = fetch(DB + '/club/cfg/push/server.json').then(r => r.ok ? r.json() : null).then(s => typeof s === 'string' && /^https:\/\//.test(s) ? s : null).catch(() => null).then(s => { if (!s) srvP = null; return s; }));
+    const server = () => srvP || (srvP = fetch(DB + '/club/cfg/push/server.json').then(r => r.ok ? r.json() : null).then(s => typeof s === 'string' && /^https:\/\/script\.google\.com\/macros\/s\/[\w-]{20,120}\/exec$/.test(s) ? s : null).catch(() => null).then(s => { if (!s) srvP = null; return s; }));
     async function call(body, ms) {
         const url = await server(); if (!url) throw new Error('nosrv');
         const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), ms || 25000);

@@ -207,7 +207,7 @@
     return '<div class="a4-c s6"><div class="a4-h"><div><h3>Newest Google sign-ups</h3><p>People who joined with Google</p></div><button type="button" class="a4-btn sm" data-a="tab" data-v="users">All users</button></div>' +
       (U.length ? '<div class="a4-tl">' + U.map(function (u) { return '<div data-a="user" data-id="' + esc(u.uid) + '" style="cursor:pointer">' + avatar(u) + '<div style="flex:1;min-width:0"><b>' + esc(u.n || (u.g && u.g.n) || 'Learner') + '</b><small>' + esc(u.dev ? u.dev.dv + (u.dev.cc ? ' · ' + flag(u.dev.cc) + ' ' + cname(u.dev.cc) : '') : u.g.e) + '</small></div><small>' + ago(u.f) + '</small></div>'; }).join('') + '</div>' : '<div class="a4-em">' + esc(D.errs.accts || 'No Google sign-ups yet') + '</div>') + '</div>';
   }
-  function avatar(u) { var nm = u.n || (u.g && u.g.n) || 'L'; return '<span class="a4-av" style="--h:' + hue(u.uid || nm) + '">' + (u.g && u.g.p ? '<img src="' + esc(u.g.p) + '" alt="" referrerpolicy="no-referrer" loading="lazy">' : esc(nm.charAt(0).toUpperCase())) + '</span>'; }
+  function avatar(u) { var nm = u.n || (u.g && u.g.n) || 'L'; return '<span class="a4-av" style="--h:' + hue(u.uid || nm) + '">' + (u.g && typeof u.g.p === 'string' && /^https:\/\/lh\d\.googleusercontent\.com\//.test(u.g.p) ? '<img src="' + esc(u.g.p) + '" alt="" referrerpolicy="no-referrer" loading="lazy">' : esc(nm.charAt(0).toUpperCase())) + '</span>'; }
 
   /* ---------- v5: notes, stars, audit log, engagement ---------- */
   var SRV = 28, LOGK = 'lr_a4_log', NOTEK = 'lr_a4_notes', STARK = 'lr_a4_star', NS = { star: {}, note: {} };

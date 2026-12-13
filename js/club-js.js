@@ -22,6 +22,10 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
     const C = { v: 'off', tab: 'discover', db: null, uid: null, me: null, users: {}, av: {}, pres: {}, online: {}, fr: {}, reqIn: {}, inbox: {}, room: null, pair: null, th: null, vc: null, inc: null, timers: {}, skipped: [], buf: [], conn: null, off: 0, svc: false, perm: {} };
     const $ = (id) => document.getElementById(id);
     const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+    /* a value placed inside a quoted JS string in an inline handler: the HTML parser decodes &#39; back to ', so esc() alone is not enough there */
+    const jq = (s) => String(s == null ? '' : s).replace(/[\\'"<>&\n\r\u2028\u2029`]/g, ch => '\\u' + ch.charCodeAt(0).toString(16).padStart(4, '0'));
+    /* only real base64 images may become an <img src> or a CSS url() */
+    const safeImg = (d) => typeof d === 'string' && d.length < 3e6 && /^data:image\/(png|jpe?g|webp|gif);base64,[A-Za-z0-9+\/=]+$/.test(d) ? d : '';
     const sleep = (ms) => new Promise(r => setTimeout(r, ms));
     const flag = (c) => (c && /^[A-Z]{2}$/.test(c) && c !== 'ZZ') ? String.fromCodePoint(...[...c].map(ch => 127397 + ch.charCodeAt(0))) : '🌍';
     const cname = (c) => (CC.find(x => x[0] === c) || [0, 'another country'])[1];
@@ -225,7 +229,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
     /* ---------- profiles and photos ---------- */
     function loadCaches() {
         const us = lsGet(LSU, {}); Object.keys(us).forEach(u => { if (!C.users[u]) C.users[u] = us[u]; });
-        const av = lsGet(LSA, {}); Object.keys(av).forEach(u => { if (!C.av[u]) C.av[u] = av[u]; });
+        const av = lsGet(LSA, {}); Object.keys(av).forEach(u => { if (!C.av[u] && safeImg(av[u])) C.av[u] = av[u]; });
     }
     let saveT = 0;
     function saveCaches() {
@@ -245,14 +249,14 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
         pending[u] = C.db.ref('club/users/' + u).once('value').then(s => {
             const v = s.val(); delete pending[u]; if (!v) return have;
             const old = C.users[u] || {}; C.users[u] = Object.assign({}, v, { _t: Date.now() });
-            if (v.av && (v.av !== old.av || !C.av[u])) C.db.ref('club/av/' + u).once('value').then(a => { const d = a.val(); if (d && /^data:image\//.test(d)) { C.av[u] = d; paintAvatar(u); saveCaches(); } }).catch(() => { });
+            if (v.av && (v.av !== old.av || !C.av[u])) C.db.ref('club/av/' + u).once('value').then(a => { const d = a.val(); if (safeImg(d)) { C.av[u] = d; paintAvatar(u); saveCaches(); } }).catch(() => { });
             else if (!v.av && C.av[u]) { delete C.av[u]; }
             paintAvatar(u); paintNames(u); saveCaches(); return C.users[u];
         }).catch(() => { delete pending[u]; return have; });
         return pending[u];
     }
     function uinfo(u) { if (u === C.uid) return C.me || {}; return C.users[u] || {}; }
-    function avSrc(u) { return u === C.uid ? (C.me && C.me.a) : C.av[u]; }
+    function avSrc(u) { return safeImg(u === C.uid ? (C.me && C.me.a) : C.av[u]); }
     function av(u, size, o) {
         o = o || {}; const p = uinfo(u), src = avSrc(u), on = o.dot !== false && u !== C.uid && isOn(u);
         return `<span class="sc-av${on ? ' on' : ''}${o.ring ? ' sc-ringed' : ''}" style="--s:${size}px;--hu:${hue(u)}" data-av="${esc(u)}">${src ? `<img src="${src}" alt="" draggable="false">` : `<b>${esc(initials(p.n))}</b>`}${o.flag ? `<i class="sc-fl">${flag(p.c)}</i>` : ''}</span>`;
@@ -756,7 +760,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
         closeSheet(); if (!C.db) return; const up = {};
         up['fr/' + C.uid + '/' + u] = { t: C.TS }; up['fr/' + u + '/' + C.uid] = { t: C.TS }; up['req/' + C.uid + '/' + u] = null;
         const o = lsGet(LSO, {}); if (o[u]) { up['req/' + u + '/' + C.uid] = null; }
-        try { await C.db.ref('club').update(up); delete o[u]; lsSet(LSO, o); ding(); toast('🤝 You are now friends'); ensureUser(u, true); if (C.v === 'pair') { const s = $('sc-pfb'); if (s) s.innerHTML = `<button class="sc-chipb ok" onclick="CLUB.dm('${esc(u)}')">${I('chat')}Friends</button>`; } }
+        try { await C.db.ref('club').update(up); delete o[u]; lsSet(LSO, o); ding(); toast('🤝 You are now friends'); ensureUser(u, true); if (C.v === 'pair') { const s = $('sc-pfb'); if (s) s.innerHTML = `<button class="sc-chipb ok" onclick="CLUB.dm('${jq(u)}')">${I('chat')}Friends</button>`; } }
         catch (e) { if (denied(e)) permWarn('friends'); else toast('⚠ Could not accept the request'); }
     }
     async function declineReq(u) { try { await C.db.ref('club/req/' + C.uid + '/' + u).remove(); } catch (e) { } }
@@ -852,10 +856,10 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
     function menu() {
         if (!C.pair) return; const p = C.pair.peer;
         sheet(`<p class="sc-sh-t">${flag(p.c)} ${esc(p.n)}</p>
-            <button class="sc-sh-b" onclick="CLUB.closeSheet();CLUB.who('${esc(p.uid)}')">View profile</button>
+            <button class="sc-sh-b" onclick="CLUB.closeSheet();CLUB.who('${jq(p.uid)}')">View profile</button>
             <button class="sc-sh-b" onclick="CLUB.closeSheet();CLUB.next()">Next partner</button>
-            <button class="sc-sh-b" onclick="CLUB.block('${esc(p.uid)}')">Block</button>
-            <button class="sc-sh-b red" onclick="CLUB.report('${esc(p.uid)}')">Report and block</button>
+            <button class="sc-sh-b" onclick="CLUB.block('${jq(p.uid)}')">Block</button>
+            <button class="sc-sh-b red" onclick="CLUB.report('${jq(p.uid)}')">Report and block</button>
             <button class="sc-sh-b ghost" onclick="CLUB.closeSheet()">Cancel</button>`);
     }
     function block(u, silent) {
@@ -879,7 +883,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
     }
     function blockedList() {
         const b = blocked(); b.forEach(u => ensureUser(u));
-        sheet(`<p class="sc-sh-t">Blocked learners</p>${b.length ? `<div class="sc-blist">${b.map(u => `<div class="sc-brow">${av(u, 40, { dot: false })}<b data-nm="${esc(u)}">${esc(uinfo(u).n || 'Learner')}</b><button class="sc-btn ghost sm" onclick="CLUB.unblock('${esc(u)}')">Unblock</button></div>`).join('')}</div>` : '<p class="sc-sh-p">You have not blocked anyone.</p>'}<button class="sc-sh-b ghost" onclick="CLUB.closeSheet()">Close</button>`);
+        sheet(`<p class="sc-sh-t">Blocked learners</p>${b.length ? `<div class="sc-blist">${b.map(u => `<div class="sc-brow">${av(u, 40, { dot: false })}<b data-nm="${esc(u)}">${esc(uinfo(u).n || 'Learner')}</b><button class="sc-btn ghost sm" onclick="CLUB.unblock('${jq(u)}')">Unblock</button></div>`).join('')}</div>` : '<p class="sc-sh-p">You have not blocked anyone.</p>'}<button class="sc-sh-b ghost" onclick="CLUB.closeSheet()">Close</button>`);
     }
     function rules() {
         sheet(`<p class="sc-sh-t">${I('shield')} Club rules and safety</p><ul class="sc-rl"><li>Speak English and be kind — everyone is learning.</li><li>Never share your phone number, address, social media or passwords. The club hides them automatically.</li><li>Only friends can message you. You choose who can call you.</li><li>Block or report anyone who makes you uncomfortable. Blocked people disappear for you.</li><li>Voice calls go directly between the two phones and are encrypted.</li><li>The club is for people aged 16 and over.</li></ul><button class="sc-sh-b ghost" onclick="CLUB.closeSheet()">Got it</button>`);
@@ -1346,18 +1350,18 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
     /* ---------- in the chat ---------- */
     function mediaHtml(mid, f, x, local) {
         const id = f.id || '', ar = f.w && f.h ? Math.max(.5, Math.min(2, f.w / f.h)) : 1;
-        const up = !id ? `<span class="sc-upr" style="--p:.04"><button type="button" onclick="CLUB.cancelUp('${esc(mid)}')" aria-label="Cancel sending">${I('x')}</button><b>0%</b></span>` : '';
+        const up = !id ? `<span class="sc-upr" style="--p:.04"><button type="button" onclick="CLUB.cancelUp('${jq(mid)}')" aria-label="Cancel sending">${I('x')}</button><b>0%</b></span>` : '';
         const cap = x ? `<p class="sc-mcapt">${esc(scrub(x)).replace(/\n/g, '<br>')}</p>` : '';
         const src = local || MEDIA.local[id];
         if (f.k === 'img') {
-            const th = f.th ? ` style="--ar:${ar.toFixed(3)};background-image:url('${f.th}')"` : ` style="--ar:${ar.toFixed(3)}"`;
-            const img = src ? `<img src="${src}" alt=""${f.w ? '' : ` onload="this.parentNode.style.setProperty('--ar',Math.max(.5,Math.min(2,this.naturalWidth/this.naturalHeight)).toFixed(3))"`}>` : id ? `<img src="${dImg(id, 720)}" alt="" loading="lazy" decoding="async" onerror="CLUB.imgFail(this,'${esc(id)}')">` : '';
-            return id ? `<button type="button" class="sc-mimg"${th} onclick="CLUB.viewMedia('${esc(mid)}')" aria-label="Open photo">${img}</button>${cap}` : `<div class="sc-mimg"${th}>${img}${up}</div>${cap}`;
+            const fth = safeImg(f.th), th = fth ? ` style="--ar:${ar.toFixed(3)};background-image:url('${fth}')"` : ` style="--ar:${ar.toFixed(3)}"`;
+            const img = src ? `<img src="${src}" alt=""${f.w ? '' : ` onload="this.parentNode.style.setProperty('--ar',Math.max(.5,Math.min(2,this.naturalWidth/this.naturalHeight)).toFixed(3))"`}>` : id ? `<img src="${dImg(id, 720)}" alt="" loading="lazy" decoding="async" onerror="CLUB.imgFail(this,'${jq(id)}')">` : '';
+            return id ? `<button type="button" class="sc-mimg"${th} onclick="CLUB.viewMedia('${jq(mid)}')" aria-label="Open photo">${img}</button>${cap}` : `<div class="sc-mimg"${th}>${img}${up}</div>${cap}`;
         }
         if (f.k === 'vid') {
-            const poster = f.th || '';
+            const poster = safeImg(f.th);
             const st = ` style="--ar:${ar.toFixed(3)}${poster ? `;background-image:url('${poster}')` : ''}"`, inner = (!poster && src ? `<video src="${src}#t=0.3" muted playsinline preload="metadata"${f.w ? '' : ` onloadedmetadata="this.videoWidth&&this.parentNode.style.setProperty('--ar',Math.max(.5,Math.min(2,this.videoWidth/this.videoHeight)).toFixed(3))"`}></video>` : '') + (f.d ? `<span class="sc-mdur">${dur(f.d)}</span>` : '');
-            return id ? `<button type="button" class="sc-mvid"${st} onclick="CLUB.viewMedia('${esc(mid)}')" aria-label="Play video">${inner}<span class="sc-mplay">${I('play')}</span></button>${cap}` : `<div class="sc-mvid"${st}>${inner}${up}</div>${cap}`;
+            return id ? `<button type="button" class="sc-mvid"${st} onclick="CLUB.viewMedia('${jq(mid)}')" aria-label="Play video">${inner}<span class="sc-mplay">${I('play')}</span></button>${cap}` : `<div class="sc-mvid"${st}>${inner}${up}</div>${cap}`;
         }
         const name = esc(f.n || 'File');
         return (id ? `<a class="sc-mfile" href="${dFile(id)}" target="_blank" rel="noopener" download="${name}">` : `<div class="sc-mfile">`) +
@@ -1370,8 +1374,8 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
         closeViewer();
         const d = document.createElement('div'); d.className = 'sc-lb'; d.id = 'sc-lb'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', f.k === 'vid' ? 'Video' : 'Photo');
         const body = f.k === 'img'
-            ? `<img src="${local || dImg(id, 2048)}" alt="Photo" onerror="this.onerror=null;this.src='${dImg2(id, 2048)}'">`
-            : `<video src="${local || dFile(id)}" controls autoplay playsinline ${f.th ? `poster="${f.th}"` : ''} onerror="CLUB.vidFail()"></video><div class="sc-lbfail" hidden><p>This video can’t play here.</p><a href="${dView(id)}" target="_blank" rel="noopener">Open video</a></div>`;
+            ? `<img src="${local || dImg(id, 2048)}" alt="Photo" onerror="this.onerror=null;this.src='${jq(dImg2(id, 2048))}'">`
+            : `<video src="${local || dFile(id)}" controls autoplay playsinline ${safeImg(f.th) ? `poster="${safeImg(f.th)}"` : ''} onerror="CLUB.vidFail()"></video><div class="sc-lbfail" hidden><p>This video can’t play here.</p><a href="${dView(id)}" target="_blank" rel="noopener">Open video</a></div>`;
         d.innerHTML = `<div class="sc-lbtop"><button type="button" class="sc-icb" onclick="CLUB.closeViewer()" aria-label="Close">${I('x')}</button><span>${m.x ? esc(scrub(m.x)).slice(0, 80) : ''}</span><a class="sc-icb" href="${dView(id)}" target="_blank" rel="noopener" aria-label="Open original">${I('expand')}</a></div><div class="sc-lbbody">${body}</div>`;
         document.body.appendChild(d); requestAnimationFrame(() => d.classList.add('in'));
         d.addEventListener('click', e => { if (e.target.classList.contains('sc-lbbody')) closeViewer(); });
@@ -2253,7 +2257,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
     }
     function paintReqs() {
         const el = $('sc-reqs'); if (!el) return; const ks = Object.keys(C.reqIn).filter(u => !isBlocked(u) && !C.fr[u]);
-        el.innerHTML = ks.length ? `<section class="kc-reqs"><h4>${LE('Friend requests')} <em>${ks.length}</em></h4>${ks.map(u => { const r = C.reqIn[u] || {}, p = Object.assign({ n: r.n, c: r.c, l: r.l }, uinfo(u)); return `<div class="kc-req">${av(u, 46, { flag: 1 })}<button class="kc-req-t" onclick="CLUB.who('${esc(u)}')"><b data-nm="${esc(u)}">${esc(p.n || L('Learner'))}</b><small>${flag(p.c)} ${esc(cname(p.c))}${p.l ? ' · ' + esc(p.l) : ''}</small></button><button class="kc-btn sm" onclick="CLUB.acceptReq('${esc(u)}')">${LE('Accept')}</button><button class="kc-ib sm" onclick="CLUB.declineReq('${esc(u)}');this.closest('.kc-req').remove()" aria-label="${LE('Decline')}">${I('x')}</button></div>`; }).join('')}</section>` : '';
+        el.innerHTML = ks.length ? `<section class="kc-reqs"><h4>${LE('Friend requests')} <em>${ks.length}</em></h4>${ks.map(u => { const r = C.reqIn[u] || {}, p = Object.assign({ n: r.n, c: r.c, l: r.l }, uinfo(u)); return `<div class="kc-req">${av(u, 46, { flag: 1 })}<button class="kc-req-t" onclick="CLUB.who('${jq(u)}')"><b data-nm="${esc(u)}">${esc(p.n || L('Learner'))}</b><small>${flag(p.c)} ${esc(cname(p.c))}${p.l ? ' · ' + esc(p.l) : ''}</small></button><button class="kc-btn sm" onclick="CLUB.acceptReq('${jq(u)}')">${LE('Accept')}</button><button class="kc-ib sm" onclick="CLUB.declineReq('${jq(u)}');this.closest('.kc-req').remove()" aria-label="${LE('Decline')}">${I('x')}</button></div>`; }).join('')}</section>` : '';
     }
     function paintOnStrip() {
         const el = $('kc-onstrip'); if (!el) return;
@@ -2262,7 +2266,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
         const all = fr.concat(more).slice(0, 14);
         if (!all.length) { el.innerHTML = ''; return; }
         all.forEach(u => ensureUser(u));
-        el.innerHTML = `<section class="kc-strip"><h4>${LE('Online now')}</h4><div class="kc-strip-row">${all.map(u => { const p = uinfo(u); return `<button class="kc-sp${busy(u) ? ' busy' : ''}" onclick="CLUB.who('${esc(u)}')">${av(u, 54, { flag: 1 })}<b data-nm="${esc(u)}">${esc((p.n || L('Learner')).split(' ')[0])}</b>${C.fr[u] ? '' : `<small>${esc(p.l || '')}</small>`}</button>`; }).join('')}</div></section>`;
+        el.innerHTML = `<section class="kc-strip"><h4>${LE('Online now')}</h4><div class="kc-strip-row">${all.map(u => { const p = uinfo(u); return `<button class="kc-sp${busy(u) ? ' busy' : ''}" onclick="CLUB.who('${jq(u)}')">${av(u, 54, { flag: 1 })}<b data-nm="${esc(u)}">${esc((p.n || L('Learner')).split(' ')[0])}</b>${C.fr[u] ? '' : `<small>${esc(p.l || '')}</small>`}</button>`; }).join('')}</div></section>`;
     }
     function preview(r) {
         if (C.typingIn && C.typingIn[r.cid]) return `<i class="kc-typ">${LE('typing…')}</i>`;
@@ -2277,7 +2281,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
                 : `<div class="kc-empty">${I('friends')}<h3>${LE('No friends yet')}</h3><p>${LE('Find a partner, say hi and add them as a friend. Your chats appear here.')}</p><button class="kc-btn" onclick="CLUB.tab('partners')">${I('users')}<span>${LE('Find partners')}</span></button></div>`;
             return;
         }
-        el.innerHTML = list.map(r => { const p = uinfo(r.u), sel = C.th && C.th.u === r.u && wide(); return `<button class="kc-conv${r.n ? ' un' : ''}${sel ? ' sel' : ''}" data-u="${esc(r.u)}" onclick="CLUB.dm('${esc(r.u)}')">${av(r.u, 52)}<span class="kc-cv-m"><span class="kc-cv-t"><b data-nm="${esc(r.u)}">${esc(p.n || L('Learner'))}</b><i>${flag(p.c)}</i>${p.l ? `<span class="kc-lv">${esc(p.l)}</span>` : ''}<time>${r.t && !r.fresh ? esc(ago2(r.t)) : ''}</time></span><span class="kc-cv-p"><span>${preview(r)}</span>${r.n ? `<em>${r.n > 99 ? '99+' : r.n}</em>` : ''}</span></span></button>`; }).join('');
+        el.innerHTML = list.map(r => { const p = uinfo(r.u), sel = C.th && C.th.u === r.u && wide(); return `<button class="kc-conv${r.n ? ' un' : ''}${sel ? ' sel' : ''}" data-u="${esc(r.u)}" onclick="CLUB.dm('${jq(r.u)}')">${av(r.u, 52)}<span class="kc-cv-m"><span class="kc-cv-t"><b data-nm="${esc(r.u)}">${esc(p.n || L('Learner'))}</b><i>${flag(p.c)}</i>${p.l ? `<span class="kc-lv">${esc(p.l)}</span>` : ''}<time>${r.t && !r.fresh ? esc(ago2(r.t)) : ''}</time></span><span class="kc-cv-p"><span>${preview(r)}</span>${r.n ? `<em>${r.n > 99 ? '99+' : r.n}</em>` : ''}</span></span></button>`; }).join('');
         list.forEach(r => ensureUser(r.u));
     }
     function ago2(t) {
@@ -2291,7 +2295,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
         const h = lsGet(LSH, []).filter(x => !isBlocked(x.u)).slice(0, 80);
         if (!h.length) return `<div class="kc-empty">${I('phone')}<h3>${LE('No calls yet')}</h3><p>${LE('Call a friend or anyone who is online. Your calls show up here.')}</p><button class="kc-btn" onclick="CLUB.tab('partners')">${LE("See who's online")}</button></div>`;
         h.forEach(x => ensureUser(x.u));
-        return `<div class="kc-calls">${h.map(x => { const p = Object.assign({ n: x.n, c: x.c }, uinfo(x.u)); const miss = x.s === 'missed' || x.s === 'declined' || x.s === 'noanswer'; const lab = x.s === 'missed' ? L('Missed') : x.s === 'declined' ? L('Declined') : x.s === 'noanswer' ? L('No answer') : x.dir === 'in' ? L('Incoming') : L('Outgoing'); return `<div class="kc-call${miss ? ' miss' : ''}">${av(x.u, 46)}<button class="kc-call-t" onclick="CLUB.who('${esc(x.u)}')"><b data-nm="${esc(x.u)}">${esc(p.n || L('Learner'))}</b><small>${I(x.dir === 'in' ? 'inArrow' : 'outArrow')}${esc(lab)}${x.d ? ' · ' + dur(x.d) : ''} · ${esc(ago2(x.t))}</small></button><button class="kc-ib green" onclick="CLUB.callU('${esc(x.u)}')" aria-label="${LE('Call')}">${I('phone')}</button></div>`; }).join('')}</div>`;
+        return `<div class="kc-calls">${h.map(x => { const p = Object.assign({ n: x.n, c: x.c }, uinfo(x.u)); const miss = x.s === 'missed' || x.s === 'declined' || x.s === 'noanswer'; const lab = x.s === 'missed' ? L('Missed') : x.s === 'declined' ? L('Declined') : x.s === 'noanswer' ? L('No answer') : x.dir === 'in' ? L('Incoming') : L('Outgoing'); return `<div class="kc-call${miss ? ' miss' : ''}">${av(x.u, 46)}<button class="kc-call-t" onclick="CLUB.who('${jq(x.u)}')"><b data-nm="${esc(x.u)}">${esc(p.n || L('Learner'))}</b><small>${I(x.dir === 'in' ? 'inArrow' : 'outArrow')}${esc(lab)}${x.d ? ' · ' + dur(x.d) : ''} · ${esc(ago2(x.t))}</small></button><button class="kc-ib green" onclick="CLUB.callU('${jq(x.u)}')" aria-label="${LE('Call')}">${I('phone')}</button></div>`; }).join('')}</div>`;
     }
     function mountPaneThread() {
         const pane = $('sc-pane'); if (!pane || !C.th) return;
@@ -2331,18 +2335,18 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
     function pCard(u) {
         const p = uinfo(u), on = isOn(u), b = busy(u), can = callAllowed(u), fr = !!C.fr[u], out = lsGet(LSO, {})[u], ints = intsOf(p), nat = natLabel(p);
         const st = b ? `<span class="kc-pst busy">${LE('In a call')}</span>` : on ? `<span class="kc-pst on"><i></i>${LE('Online')}</span>` : `<span class="kc-pst">${esc(lastSeenL(u))}</span>`;
-        const act = fr ? `<button class="kc-pa" onclick="event.stopPropagation();CLUB.dm('${esc(u)}')">${I('chat')}<span>${LE('Message')}</span></button>`
-            : C.reqIn[u] ? `<button class="kc-pa blue" onclick="event.stopPropagation();CLUB.acceptReq('${esc(u)}')">${I('check')}<span>${LE('Accept')}</span></button>`
+        const act = fr ? `<button class="kc-pa" onclick="event.stopPropagation();CLUB.dm('${jq(u)}')">${I('chat')}<span>${LE('Message')}</span></button>`
+            : C.reqIn[u] ? `<button class="kc-pa blue" onclick="event.stopPropagation();CLUB.acceptReq('${jq(u)}')">${I('check')}<span>${LE('Accept')}</span></button>`
                 : out ? `<button class="kc-pa" disabled>${I('check')}<span>${LE('Sent')}</span></button>`
-                    : `<button class="kc-pa blue" onclick="event.stopPropagation();CLUB.addFriend('${esc(u)}')">${I('addf')}<span>${LE('Say hi')}</span></button>`;
-        return `<article class="kc-pc${on ? ' on' : ''}" style="--hu:${hue(u)}" onclick="CLUB.who('${esc(u)}')" tabindex="0" onkeydown="if(event.key==='Enter')CLUB.who('${esc(u)}')">
+                    : `<button class="kc-pa blue" onclick="event.stopPropagation();CLUB.addFriend('${jq(u)}')">${I('addf')}<span>${LE('Say hi')}</span></button>`;
+        return `<article class="kc-pc${on ? ' on' : ''}" style="--hu:${hue(u)}" onclick="CLUB.who('${jq(u)}')" tabindex="0" onkeydown="if(event.key==='Enter')CLUB.who('${jq(u)}')">
             <div class="kc-pc-top">${av(u, 72, { flag: 1, dot: false })}${st}</div>
             <h3><span data-nm="${esc(u)}">${esc(p.n || L('Learner'))}</span></h3>
             <p class="kc-pc-c">${flag(p.c)} ${esc(cname(p.c))}</p>
             <div class="kc-langbar"><span class="kc-lb nat">${esc(nat || '—')}<i class="kc-bar full"></i></span><span class="kc-swap">⇄</span><span class="kc-lb en">EN ${p.l ? `<b>${esc(p.l)}</b>` : ''}${lvDots(p.l)}</span></div>
             ${p.b ? `<p class="kc-pc-b">${esc(p.b)}</p>` : `<p class="kc-pc-b none">${LE('Learning English · {lv}', { lv: L(LV_INFO[p.l] || 'Intermediate') })}</p>`}
             ${ints.length ? `<div class="kc-ints">${ints.map(x => `<span>${INT_IC[x]} ${LE(x)}</span>`).join('')}</div>` : ''}
-            <div class="kc-pc-a">${act}<button class="kc-pa green" onclick="event.stopPropagation();CLUB.callU('${esc(u)}')" ${can.ok ? '' : 'disabled'} aria-label="${LE('Voice call')}">${I('phone')}<span>${can.ok ? LE('Call') : LE(can.why)}</span></button></div>
+            <div class="kc-pc-a">${act}<button class="kc-pa green" onclick="event.stopPropagation();CLUB.callU('${jq(u)}')" ${can.ok ? '' : 'disabled'} aria-label="${LE('Voice call')}">${I('phone')}<span>${can.ok ? LE('Call') : LE(can.why)}</span></button></div>
         </article>`;
     }
     function paintPartners(soft) {
@@ -2368,7 +2372,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
         const u = list[0]; await ensureUser(u);
         const p = uinfo(u);
         sheet(`<div class="kc-ps">${av(u, 96, { flag: 1, ring: 1 })}<h3>${esc(p.n || L('Learner'))}</h3><p class="kc-ps-m">${flag(p.c)} ${esc(cname(p.c))}${p.l ? ` · <span class="kc-lv">${esc(p.l)}</span>` : ''}</p>${p.b ? `<p class="kc-ps-bio">“${esc(p.b)}”</p>` : ''}
-            <div class="kc-acts"><button class="kc-act green" onclick="CLUB.closeSheet();CLUB.callU('${esc(u)}')">${I('phone')}<span>${LE('Call {n}', { n: esc((p.n || '').split(' ')[0] || L('them')) })}</span></button><button class="kc-act" onclick="CLUB.callNow()">${I('dice')}<span>${LE('Someone else')}</span></button></div></div>`, 'kc-sheet');
+            <div class="kc-acts"><button class="kc-act green" onclick="CLUB.closeSheet();CLUB.callU('${jq(u)}')">${I('phone')}<span>${LE('Call {n}', { n: esc((p.n || '').split(' ')[0] || L('them')) })}</span></button><button class="kc-act" onclick="CLUB.callNow()">${I('dice')}<span>${LE('Someone else')}</span></button></div></div>`, 'kc-sheet');
     }
 
     /* =================== Me =================== */
@@ -2458,10 +2462,10 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
         const draw = () => {
             if (self) { const me = C.me || {}; C.users[u] = Object.assign(C.users[u] || {}, { n: me.n, c: me.c, l: me.l, b: me.b, i: me.i, nl: me.nl, a: me.a }); }
             const p = uinfo(u), fr = !!C.fr[u], out = lsGet(LSO, {})[u], inReq = C.reqIn[u], can = callAllowed(u), ints = intsOf(p), nat = natLabel(p);
-            const act = fr ? `<button class="kc-act" onclick="CLUB.dm('${esc(u)}')">${I('chat')}<span>${LE('Message')}</span></button>`
-                : inReq ? `<button class="kc-act blue" onclick="CLUB.acceptReq('${esc(u)}')">${I('check')}<span>${LE('Accept friend')}</span></button>`
+            const act = fr ? `<button class="kc-act" onclick="CLUB.dm('${jq(u)}')">${I('chat')}<span>${LE('Message')}</span></button>`
+                : inReq ? `<button class="kc-act blue" onclick="CLUB.acceptReq('${jq(u)}')">${I('check')}<span>${LE('Accept friend')}</span></button>`
                     : out ? `<button class="kc-act" disabled>${I('check')}<span>${LE('Request sent')}</span></button>`
-                        : `<button class="kc-act blue" onclick="CLUB.addFriend('${esc(u)}')">${I('addf')}<span>${LE('Add friend')}</span></button>`;
+                        : `<button class="kc-act blue" onclick="CLUB.addFriend('${jq(u)}')">${I('addf')}<span>${LE('Add friend')}</span></button>`;
             return `<div class="kc-ps" style="--hu:${hue(u)}">${av(u, 104, { flag: 1, ring: 1 })}<h3><span data-nm="${esc(u)}">${esc(p.n || L('Learner'))}</span></h3>
                 <p class="kc-ps-m">${flag(p.c)} ${esc(cname(p.c))}${p.l ? ` · <span class="kc-lv">${esc(p.l)}</span>` : ''}</p>
                 <p class="kc-ps-st${isOn(u) ? ' on' : ''}"><i></i>${esc(lastSeenL(u))}${fr ? ' · ' + LE('friend') : ''}</p>
@@ -2470,8 +2474,8 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
                 ${ints.length ? `<div class="kc-ints c">${ints.map(x => `<span>${INT_IC[x]} ${LE(x)}</span>`).join('')}</div>` : ''}
                 ${self ? `<p class="kc-ps-self">${I('eye')} This is how other learners see your profile.</p>` : ''}
                 <div id="kc-ps-mo" class="kc-ps-mo">${psMoHtml(u)}</div>
-                ${self ? `<div class="kc-acts"><button class="kc-act blue" onclick="CLUB.closeSheet();CLUB.edit()">${I('edit')}<span>Edit profile</span></button></div>` : `<div class="kc-acts${fr ? ' three' : ''}"><button class="kc-act green" onclick="CLUB.closeSheet();CLUB.callU('${esc(u)}')" ${can.ok ? '' : 'disabled'}>${I('phone')}<span>${can.ok ? LE('Voice call') : LE(can.why)}</span></button>${fr ? `<button class="kc-act green" onclick="CLUB.closeSheet();CLUB.vcall('${esc(u)}')" ${can.ok ? '' : 'disabled'}>${I('video')}<span>${LE('Video')}</span></button>` : ''}${act}</div>`}
-                ${self ? '' : `<div class="kc-ps-more">${fr ? `<button onclick="CLUB.unfriend('${esc(u)}')">${LE('Remove friend')}</button>` : ''}<button onclick="CLUB.block('${esc(u)}')">${LE('Block')}</button><button class="red" onclick="CLUB.report('${esc(u)}')">${LE('Report')}</button></div>`}</div>`;
+                ${self ? `<div class="kc-acts"><button class="kc-act blue" onclick="CLUB.closeSheet();CLUB.edit()">${I('edit')}<span>Edit profile</span></button></div>` : `<div class="kc-acts${fr ? ' three' : ''}"><button class="kc-act green" onclick="CLUB.closeSheet();CLUB.callU('${jq(u)}')" ${can.ok ? '' : 'disabled'}>${I('phone')}<span>${can.ok ? LE('Voice call') : LE(can.why)}</span></button>${fr ? `<button class="kc-act green" onclick="CLUB.closeSheet();CLUB.vcall('${jq(u)}')" ${can.ok ? '' : 'disabled'}>${I('video')}<span>${LE('Video')}</span></button>` : ''}${act}</div>`}
+                ${self ? '' : `<div class="kc-ps-more">${fr ? `<button onclick="CLUB.unfriend('${jq(u)}')">${LE('Remove friend')}</button>` : ''}<button onclick="CLUB.block('${jq(u)}')">${LE('Block')}</button><button class="red" onclick="CLUB.report('${jq(u)}')">${LE('Report')}</button></div>`}</div>`;
         };
         sheet(draw(), 'kc-sheet'); C.sheetU = u; uxLoad(u); psMoLoad(u);
         await ensureUser(u, true);
@@ -2508,21 +2512,21 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
     async function leave() { await endPair(); hideFloat(); home(); }
     function pairFriendBtn(u) {
         const fr = u && C.fr[u], out = u && (lsGet(LSO, {})[u]), inReq = u && C.reqIn[u], ended = C.pair && C.pair.ended;
-        return fr ? `<button class="kc-chipb ok" onclick="CLUB.dm('${esc(u)}')">${I('chat')}${LE('Friends')}</button>`
-            : inReq ? `<button class="kc-chipb" onclick="CLUB.acceptReq('${esc(u)}')">${I('check')}${LE('Accept')}</button>`
+        return fr ? `<button class="kc-chipb ok" onclick="CLUB.dm('${jq(u)}')">${I('chat')}${LE('Friends')}</button>`
+            : inReq ? `<button class="kc-chipb" onclick="CLUB.acceptReq('${jq(u)}')">${I('check')}${LE('Accept')}</button>`
                 : out ? `<button class="kc-chipb" disabled>${I('check')}${LE('Sent')}</button>`
-                    : `<button class="kc-chipb" onclick="CLUB.addFriend('${esc(u)}')" ${ended ? 'disabled' : ''}>${I('addf')}${LE('Add friend')}</button>`;
+                    : `<button class="kc-chipb" onclick="CLUB.addFriend('${jq(u)}')" ${ended ? 'disabled' : ''}>${I('addf')}${LE('Add friend')}</button>`;
     }
     function vPair() {
         const pr = C.pair || {}, p = pr.peer || {}, u = p.uid, ended = pr.ended;
         return `<div class="lc kc-solo"><div class="kc-thread sc-pairchat">
             <header class="kc-th-hd"><button class="kc-ib" onclick="CLUB.leave()" aria-label="${LE('Leave this chat')}">${I('back')}</button>
-                <button class="kc-th-who" onclick="CLUB.who('${esc(u)}')">${av(u, 40, { flag: 1 })}<span><b data-nm="${esc(u)}">${esc(p.n || L('Partner'))}</b><small>${esc(cname(p.c))}${p.l ? ' · ' + esc(p.l) : ''}</small></span></button>
+                <button class="kc-th-who" onclick="CLUB.who('${jq(u)}')">${av(u, 40, { flag: 1 })}<span><b data-nm="${esc(u)}">${esc(p.n || L('Partner'))}</b><small>${esc(cname(p.c))}${p.l ? ' · ' + esc(p.l) : ''}</small></span></button>
                 <span id="sc-pfb">${pairFriendBtn(u)}</span>
                 <button class="kc-ib green" onclick="CLUB.callPair()" aria-label="${LE('Voice call')}"${ended ? ' disabled' : ''}>${I('phone')}</button>
                 <button class="kc-ib" onclick="CLUB.menu()" aria-label="${LE('More')}">${I('more')}</button></header>
             <div class="kc-msgs" id="sc-msgs" aria-live="polite"></div>
-            ${ended ? `<div class="kc-endbar"><p>${LE('{n} left the chat.', { n: esc(p.n || L('Your partner')) })}</p><div class="kc-row-b">${C.fr[u] ? '' : `<button class="kc-btn ghost" onclick="CLUB.addFriend('${esc(u)}')">${I('addf')}<span>${LE('Add friend')}</span></button>`}<button class="kc-btn" onclick="CLUB.next()">${LE('Find a new partner')}</button></div></div>`
+            ${ended ? `<div class="kc-endbar"><p>${LE('{n} left the chat.', { n: esc(p.n || L('Your partner')) })}</p><div class="kc-row-b">${C.fr[u] ? '' : `<button class="kc-btn ghost" onclick="CLUB.addFriend('${jq(u)}')">${I('addf')}<span>${LE('Add friend')}</span></button>`}<button class="kc-btn" onclick="CLUB.next()">${LE('Find a new partner')}</button></div></div>`
                 : `<div class="kc-icecard"><span class="kc-ick">${LE('Icebreaker')}</span><span class="kc-icq" id="sc-icq">${esc(C.iceQ || (C.iceQ = ICE[Math.floor(Math.random() * ICE.length)]))}</span><button type="button" onclick="CLUB.ask()">${LE('Ask')}</button><button type="button" class="kc-ib sm" onclick="CLUB.ice()" aria-label="${LE('Another question')}">${I('dice')}</button></div>`}
             ${composer(ended ? { off: L('Chat ended') } : { max: 300, ph: L('Message in English…'), voice: 1 })}
         </div></div>`;
@@ -2589,9 +2593,9 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
         const p = uinfo(u), fr = !!C.fr[u];
         return `<div class="kc-thread sc-dm" data-u="${esc(u)}">
             <header class="kc-th-hd"><button class="kc-ib sc-thback" onclick="CLUB.back()" aria-label="${LE('Back to chats')}">${I('back')}</button>
-                <button class="kc-th-who" onclick="CLUB.who('${esc(u)}')">${av(u, 40)}<span><b><span data-nm="${esc(u)}">${esc(p.n || L('Learner'))}</span> <i>${flag(p.c)}</i>${p.l ? ` <em class="kc-lv">${esc(p.l)}</em>` : ''}</b><small id="sc-th-st">${esc(lastSeenL(u))}</small></span></button>
-                ${fr ? `<button class="kc-ib green" onclick="CLUB.vcall('${esc(u)}')" aria-label="${LE('Video call')}" title="${LE('Video call')}">${I('video')}</button>` : ''}<button class="kc-ib green" onclick="CLUB.callU('${esc(u)}')" aria-label="${LE('Voice call')}" title="${LE('Voice call')}">${I('phone')}</button>
-                <button class="kc-ib" onclick="CLUB.who('${esc(u)}')" aria-label="${LE('More')}">${I('more')}</button></header>
+                <button class="kc-th-who" onclick="CLUB.who('${jq(u)}')">${av(u, 40)}<span><b><span data-nm="${esc(u)}">${esc(p.n || L('Learner'))}</span> <i>${flag(p.c)}</i>${p.l ? ` <em class="kc-lv">${esc(p.l)}</em>` : ''}</b><small id="sc-th-st">${esc(lastSeenL(u))}</small></span></button>
+                ${fr ? `<button class="kc-ib green" onclick="CLUB.vcall('${jq(u)}')" aria-label="${LE('Video call')}" title="${LE('Video call')}">${I('video')}</button>` : ''}<button class="kc-ib green" onclick="CLUB.callU('${jq(u)}')" aria-label="${LE('Voice call')}" title="${LE('Voice call')}">${I('phone')}</button>
+                <button class="kc-ib" onclick="CLUB.who('${jq(u)}')" aria-label="${LE('More')}">${I('more')}</button></header>
             <div class="kc-msgs" id="sc-msgs" aria-live="polite"></div>
             <div class="sc-typing kc-typing" id="sc-typing" hidden><span><i></i><i></i><i></i></span></div>
             ${fr ? composer({ voice: 1, attach: 1 }) : composer({ off: L('You are no longer friends. Add each other again to chat.') })}
@@ -2629,21 +2633,21 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
         C.msgs[id] = { m, dec, me, ctx };
         const d = document.createElement('div'); d.className = 'sc-m kc-m' + (me ? ' me' : '') + (cont ? ' cont' : '') + (me && C.pendIds && C.pendIds.has(id) ? ' pend' : '') + (dec.k === 'c' ? ' corr' : '') + (dec.k === 'd' ? ' del' : ''); d.dataset.u = m.u; d.dataset.id = id; d.dataset.t = m.t || 0;
         const showAv = ctx === 'room' && !me;
-        const name = showAv && !cont ? `<button class="kc-nm" style="--hu:${hue(m.u)}" onclick="CLUB.who('${esc(m.u)}')"><span data-nm="${esc(m.u)}">${esc(m.n || uinfo(m.u).n || L('Learner'))}</span></button>` : '';
+        const name = showAv && !cont ? `<button class="kc-nm" style="--hu:${hue(m.u)}" onclick="CLUB.who('${jq(m.u)}')"><span data-nm="${esc(m.u)}">${esc(m.n || uinfo(m.u).n || L('Learner'))}</span></button>` : '';
         const tick = me && ctx === 'dm' ? `<span class="sc-tk" aria-label="${LE('sent')}">${I('check')}${I('check')}</span>` : '';
         let body;
         if (m.f && m.f.k && ctx === 'dm') { MEDIA.msgs[id] = m; body = mediaHtml(id, m.f, m.x); d.classList.add('media', 'mk-' + m.f.k); if (!m.x && m.f.k !== 'file') d.classList.add('bare'); }
         else if (m.v) {
             const tx = vttGet(id);
-            body = `<div class="sc-voice kc-voice" data-vid="${esc(id)}"><button type="button" class="sc-vplay" onclick="event.stopPropagation();CLUB.playV('${esc(id)}')" aria-label="${LE('Play voice message')}">${I('play')}</button><span class="sc-wave">${bars(m.w, id)}</span><time>${dur(m.d)}</time></div>`
-                + (tx ? `<p class="kc-vtx">${esc(tx)}</p>` : `<button type="button" class="kc-vttb" onclick="event.stopPropagation();CLUB.vtt('${esc(id)}')">${I('textlines')}${LE('Text')}</button>`);
+            body = `<div class="sc-voice kc-voice" data-vid="${esc(id)}"><button type="button" class="sc-vplay" onclick="event.stopPropagation();CLUB.playV('${jq(id)}')" aria-label="${LE('Play voice message')}">${I('play')}</button><span class="sc-wave">${bars(m.w, id)}</span><time>${dur(m.d)}</time></div>`
+                + (tx ? `<p class="kc-vtx">${esc(tx)}</p>` : `<button type="button" class="kc-vttb" onclick="event.stopPropagation();CLUB.vtt('${jq(id)}')">${I('textlines')}${LE('Text')}</button>`);
         }
         else if (dec.k === 'd') body = `<p class="kc-delt">${I('x')} ${LE('Message deleted')}</p>`;
         else if (dec.k === 'c') body = `<div class="kc-corr"><span class="kc-corr-h">${I('pen')} ${me ? LE('You corrected') : LE('Correction for you')}</span><s>${esc(scrub(dec.o))}</s><p>${marked(dec.o, scrub(dec.f))}</p></div>`;
         else if (dec.k === 'r') { const qn = dec.qu === C.uid ? L('You') : (uinfo(dec.qu).n || L('Learner')); body = `<div class="kc-quote"><b>${esc(qn)}</b><span>${esc(dec.qx)}</span></div><p>${esc(scrub(dec.x)).replace(/\n/g, '<br>')}</p>`; }
         else body = `<p>${esc(scrub(dec.x)).replace(/\n/g, '<br>')}</p>`;
         const can = dec.k !== 'd';
-        d.innerHTML = (showAv ? `<span class="kc-mav">${cont ? '' : av(m.u, 30, { dot: false })}</span>` : '') + `<div class="sc-b kc-b"${can ? ` onclick="CLUB.mMenu('${esc(id)}')" oncontextmenu="event.preventDefault();CLUB.mMenu('${esc(id)}')"` : ''}>${name}${body}<span class="kc-meta"><time>${hhmm(m.t)}</time>${tick}</span></div>`;
+        d.innerHTML = (showAv ? `<span class="kc-mav">${cont ? '' : av(m.u, 30, { dot: false })}</span>` : '') + `<div class="sc-b kc-b"${can ? ` onclick="CLUB.mMenu('${jq(id)}')" oncontextmenu="event.preventDefault();CLUB.mMenu('${jq(id)}')"` : ''}>${name}${body}<span class="kc-meta"><time>${hhmm(m.t)}</time>${tick}</span></div>`;
         if (m.v) { C.vnotes = C.vnotes || {}; C.vnotes[id] = { v: m.v, d: m.d, src: ctx === 'pair' ? 'callv' : 'dmv', cid: ctx === 'pair' ? (C.pair && C.pair.cid) : (C.th && C.th.cid) }; }
         if (ctx === 'room' && !me) ensureUser(m.u);
         return d;
@@ -2654,7 +2658,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
         if (window.getSelection && String(window.getSelection()).trim().length > 1) return;
         const canRecall = me && ctx === 'dm' && !media && Date.now() - (m.t || 0) < 10 * 60000 && dec.k !== 'd';
         const b = (ic, t, fn, cls) => `<button class="kc-mi${cls ? ' ' + cls : ''}" onclick="CLUB.closeSheet();${fn}">${I(ic)}<span>${LE(t)}</span></button>`;
-        const q = esc(id);
+        const q = jq(id);
         sheet(`${txt ? `<p class="kc-mq">${esc(txt.slice(0, 220))}</p>` : ''}<div class="kc-mgrid">
             ${b('reply', 'Reply', `CLUB.mReply('${q}')`)}
             ${txt ? b('copy', 'Copy', `CLUB.mCopy('${q}')`) : ''}
@@ -2945,17 +2949,17 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
     function moCard(p) {
         const me = p.u === C.uid, u = p.u, info = Object.assign({ n: p.n, c: p.c, l: p.l }, uinfo(u));
         return `<article class="kc-mo" data-mo="${esc(p.id)}">
-            <header><button class="kc-mo-who" onclick="CLUB.who('${esc(u)}')">${av(u, 42, { flag: 1 })}<span><b data-nm="${esc(u)}">${esc(info.n || L('Learner'))}</b><small>${flag(info.c)} ${esc(cname(info.c))}${info.l ? ` · <em class="kc-lv">${esc(info.l)}</em>` : ''} · ${esc(ago2(p.t))}</small></span></button>
-                <button class="kc-ib sm" onclick="CLUB.moMenu('${esc(p.id)}')" aria-label="${LE('More')}">${I('more')}</button></header>
+            <header><button class="kc-mo-who" onclick="CLUB.who('${jq(u)}')">${av(u, 42, { flag: 1 })}<span><b data-nm="${esc(u)}">${esc(info.n || L('Learner'))}</b><small>${flag(info.c)} ${esc(cname(info.c))}${info.l ? ` · <em class="kc-lv">${esc(info.l)}</em>` : ''} · ${esc(ago2(p.t))}</small></span></button>
+                <button class="kc-ib sm" onclick="CLUB.moMenu('${jq(p.id)}')" aria-label="${LE('More')}">${I('more')}</button></header>
             ${p.x ? `<p class="kc-mo-x">${esc(scrub(p.x)).replace(/\n/g, '<br>')}</p>` : ''}
-            ${p.v ? `<button class="kc-mo-v" onclick="CLUB.moPlay('${esc(p.id)}')" data-mov="${esc(p.id)}"><span class="kc-mo-vp">${I('play')}</span><span class="sc-wave">${bars(p.w, p.id)}</span><time>${dur(p.d)}</time></button>` : ''}
-            ${p.im ? `<button class="kc-mo-img" onclick="CLUB.moView('${esc(p.id)}')" aria-label="${LE('Open photo')}"><img data-mop="${esc(p.id)}" alt="" ${MOIMG[p.id] ? `src="${MOIMG[p.id]}"` : ''}></button>` : ''}
+            ${p.v ? `<button class="kc-mo-v" onclick="CLUB.moPlay('${jq(p.id)}')" data-mov="${esc(p.id)}"><span class="kc-mo-vp">${I('play')}</span><span class="sc-wave">${bars(p.w, p.id)}</span><time>${dur(p.d)}</time></button>` : ''}
+            ${p.im ? `<button class="kc-mo-img" onclick="CLUB.moView('${jq(p.id)}')" aria-label="${LE('Open photo')}"><img data-mop="${esc(p.id)}" alt="" ${MOIMG[p.id] ? `src="${MOIMG[p.id]}"` : ''}></button>` : ''}
             ${p.tg ? `<div class="kc-mo-tags">${tagHtml(p.tg)}</div>` : ''}
             <footer>
-                <button class="kc-mo-a lk" onclick="CLUB.moLike('${esc(p.id)}')" aria-label="${LE('Like')}">${I('heart')}<b data-lk>0</b></button>
-                <button class="kc-mo-a" onclick="CLUB.moCmts('${esc(p.id)}')" aria-label="${LE('Comments')}">${I('comment')}<b data-nc>0</b></button>
-                ${!me && p.x ? `<button class="kc-mo-a hot" onclick="CLUB.moCorrect('${esc(p.id)}')">${I('pen')}<span>${LE('Correct')}</span></button>` : ''}
-                ${p.x ? `<button class="kc-mo-a" onclick="CLUB.moTr('${esc(p.id)}')" aria-label="${LE('Translate')}">${I('lang')}</button><button class="kc-mo-a" onclick="CLUB.moSay('${esc(p.id)}')" aria-label="${LE('Listen')}">${I('spk')}</button>` : ''}
+                <button class="kc-mo-a lk" onclick="CLUB.moLike('${jq(p.id)}')" aria-label="${LE('Like')}">${I('heart')}<b data-lk>0</b></button>
+                <button class="kc-mo-a" onclick="CLUB.moCmts('${jq(p.id)}')" aria-label="${LE('Comments')}">${I('comment')}<b data-nc>0</b></button>
+                ${!me && p.x ? `<button class="kc-mo-a hot" onclick="CLUB.moCorrect('${jq(p.id)}')">${I('pen')}<span>${LE('Correct')}</span></button>` : ''}
+                ${p.x ? `<button class="kc-mo-a" onclick="CLUB.moTr('${jq(p.id)}')" aria-label="${LE('Translate')}">${I('lang')}</button><button class="kc-mo-a" onclick="CLUB.moSay('${jq(p.id)}')" aria-label="${LE('Listen')}">${I('spk')}</button>` : ''}
             </footer></article>`;
     }
     function moWatch(id) {
@@ -2969,7 +2973,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
     async function moImg(id) {
         if (MOIMG[id]) { document.querySelectorAll(`img[data-mop="${CSS.escape(id)}"]`).forEach(i => { if (!i.src) i.src = MOIMG[id]; }); return; }
         if (MOIMG['_' + id]) return; MOIMG['_' + id] = 1;
-        try { const d = (await C.db.ref('club/mop/' + id).once('value')).val(); if (d && /^data:image\//.test(d)) { MOIMG[id] = d; document.querySelectorAll(`img[data-mop="${CSS.escape(id)}"]`).forEach(i => { i.src = d; }); } } catch (e) { }
+        try { const d = (await C.db.ref('club/mop/' + id).once('value')).val(); if (safeImg(d)) { MOIMG[id] = d; document.querySelectorAll(`img[data-mop="${CSS.escape(id)}"]`).forEach(i => { i.src = d; }); } } catch (e) { }
     }
     function moView(id) { const d = MOIMG[id]; if (!d) return; sheet(`<img class="kc-mo-full" src="${d}" alt="">`, 'kc-sheet kc-photo'); }
     let moPlayer = null;
@@ -3003,7 +3007,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
         const p = C.moAll && C.moAll[id]; if (!p) return; const me = p.u === C.uid;
         sheet(`<p class="sc-sh-t">${LE('Moment')}</p>
             ${p.x ? `<button class="kc-sh-b" onclick="CLUB.closeSheet();CLUB.saveText(${esc(JSON.stringify(p.x))})">${I('bookmark')}${LE('Save text')}</button>` : ''}
-            ${me ? `<button class="kc-sh-b red" onclick="CLUB.moDel('${esc(id)}')">${I('trash')}${LE('Delete')}</button>` : `<button class="kc-sh-b" onclick="CLUB.closeSheet();CLUB.who('${esc(p.u)}')">${I('user')}${LE('View profile')}</button><button class="kc-sh-b" onclick="CLUB.block('${esc(p.u)}');CLUB.moRefresh()">${I('shield')}${LE('Block')}</button><button class="kc-sh-b red" onclick="CLUB.moReport('${esc(id)}')">${I('info')}${LE('Report')}</button>`}
+            ${me ? `<button class="kc-sh-b red" onclick="CLUB.moDel('${jq(id)}')">${I('trash')}${LE('Delete')}</button>` : `<button class="kc-sh-b" onclick="CLUB.closeSheet();CLUB.who('${jq(p.u)}')">${I('user')}${LE('View profile')}</button><button class="kc-sh-b" onclick="CLUB.block('${jq(p.u)}');CLUB.moRefresh()">${I('shield')}${LE('Block')}</button><button class="kc-sh-b red" onclick="CLUB.moReport('${jq(id)}')">${I('info')}${LE('Report')}</button>`}
             <button class="kc-sh-b ghost" onclick="CLUB.closeSheet()">${LE('Cancel')}</button>`, 'kc-sheet');
     }
     async function moDel(id) {
@@ -3021,14 +3025,14 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
     function moCmts(id) {
         const p = C.moAll && C.moAll[id];
         sheet(`<p class="sc-sh-t">${I('comment')} ${LE('Comments')}</p>${p && p.x ? `<p class="kc-mq">${esc(p.x.slice(0, 200))}</p>` : ''}<div class="kc-cmts" id="kc-cmts"></div>
-            <form class="kc-cmt-f" onsubmit="CLUB.moCmt(event,'${esc(id)}')"><input id="kc-cmt-x" maxlength="300" placeholder="${LE('Write a comment in English…')}" autocomplete="off" enterkeyhint="send">${p && p.x && p.u !== C.uid ? `<button type="button" class="kc-ib sm" onclick="CLUB.moCorrect('${esc(id)}')" aria-label="${LE('Correct')}">${I('pen')}</button>` : ''}<button class="kc-ib accent" aria-label="${LE('Send')}">${I('send')}</button></form>`, 'kc-sheet kc-cmtsheet');
+            <form class="kc-cmt-f" onsubmit="CLUB.moCmt(event,'${jq(id)}')"><input id="kc-cmt-x" maxlength="300" placeholder="${LE('Write a comment in English…')}" autocomplete="off" enterkeyhint="send">${p && p.x && p.u !== C.uid ? `<button type="button" class="kc-ib sm" onclick="CLUB.moCorrect('${jq(id)}')" aria-label="${LE('Correct')}">${I('pen')}</button>` : ''}<button class="kc-ib accent" aria-label="${LE('Send')}">${I('send')}</button></form>`, 'kc-sheet kc-cmtsheet');
         C.cmtOpen = id; moWatch(id); moCmtPaint(id);
     }
     function moCmtPaint(id) {
         const el = $('kc-cmts'); if (!el || C.cmtOpen !== id) return; const v = (C.moC || {})[id] || {};
         const a = Object.keys(v).map(k => Object.assign({ k }, v[k])).filter(c => c && !isBlocked(c.u)).sort((x, y) => (x.t || 0) - (y.t || 0));
         a.forEach(c => ensureUser(c.u));
-        el.innerHTML = a.length ? a.map(c => `<div class="kc-cmt">${av(c.u, 34, { dot: false })}<div><b data-nm="${esc(c.u)}">${esc(uinfo(c.u).n || c.n || L('Learner'))}</b><time>${esc(ago2(c.t))}</time>${c.o ? `<div class="kc-corr"><span class="kc-corr-h">${I('pen')} ${LE('Correction')}</span><s>${esc(c.o)}</s><p>${marked(c.o, scrub(c.x))}</p></div>` : `<p>${esc(scrub(c.x))}</p>`}</div>${c.u === C.uid ? `<button class="kc-ib sm" onclick="CLUB.moCmtDel('${esc(id)}','${esc(c.k)}')" aria-label="${LE('Delete')}">${I('trash')}</button>` : ''}</div>`).join('')
+        el.innerHTML = a.length ? a.map(c => `<div class="kc-cmt">${av(c.u, 34, { dot: false })}<div><b data-nm="${esc(c.u)}">${esc(uinfo(c.u).n || c.n || L('Learner'))}</b><time>${esc(ago2(c.t))}</time>${c.o ? `<div class="kc-corr"><span class="kc-corr-h">${I('pen')} ${LE('Correction')}</span><s>${esc(c.o)}</s><p>${marked(c.o, scrub(c.x))}</p></div>` : `<p>${esc(scrub(c.x))}</p>`}</div>${c.u === C.uid ? `<button class="kc-ib sm" onclick="CLUB.moCmtDel('${jq(id)}','${jq(c.k)}')" aria-label="${LE('Delete')}">${I('trash')}</button>` : ''}</div>`).join('')
             : `<p class="kc-none">${LE('No comments yet. Be the first!')}</p>`;
         el.scrollTop = el.scrollHeight;
     }
@@ -3179,7 +3183,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
         el.innerHTML = vrRooms().map(({ m, ps }) => {
             const n = ps.length, sp = ps.filter(p => p.s >= 0).length, mine = C.vr && C.vr.rid === m.id;
             ps.slice(0, 5).forEach(p => ensureUser(p.u));
-            return `<button class="kc-room${n ? ' live' : ''}${mine ? ' mine' : ''}" style="--g:linear-gradient(135deg,${m.g})" onclick="CLUB.vrJoin('${esc(m.id)}')">
+            return `<button class="kc-room${n ? ' live' : ''}${mine ? ' mine' : ''}" style="--g:linear-gradient(135deg,${m.g})" onclick="CLUB.vrJoin('${jq(m.id)}')">
                 <span class="kc-room-e">${m.e}</span>
                 <span class="kc-room-t"><b>${esc(vrTitle(m))}</b><small>${esc(vrTopic(m))}</small>
                     <span class="kc-room-m"><span class="kc-lv">${esc(m.lv === 'All' ? L('All levels') : m.lv)}</span>${m.off ? '' : `<span class="kc-room-h">${I('crown')} ${esc(m.hn || '')}</span>`}</span></span>
@@ -3389,7 +3393,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
         const box = $('kc-vr-chat'); if (box) { box.insertAdjacentHTML('beforeend', vrLine(r.chat[r.chat.length - 1])); box.scrollTop = box.scrollHeight; }
     }
     function vrChatSys(x) { const r = C.vr; if (!r) return; r.chat.push({ sys: 1, x }); if (r.chat.length > 60) r.chat.shift(); const box = $('kc-vr-chat'); if (box) { box.insertAdjacentHTML('beforeend', vrLine(r.chat[r.chat.length - 1])); box.scrollTop = box.scrollHeight; } }
-    function vrLine(c) { return c.sys ? `<p class="kc-vr-sys">${esc(c.x)}</p>` : `<p class="kc-vr-ln"><b style="--hu:${hue(c.u)}" onclick="CLUB.who('${esc(c.u)}')">${esc(c.n || L('Learner'))}</b> ${esc(c.x)}</p>`; }
+    function vrLine(c) { return c.sys ? `<p class="kc-vr-sys">${esc(c.x)}</p>` : `<p class="kc-vr-ln"><b style="--hu:${hue(c.u)}" onclick="CLUB.who('${jq(c.u)}')">${esc(c.n || L('Learner'))}</b> ${esc(c.x)}</p>`; }
     async function vrChatSend(e) {
         e.preventDefault(); const r = C.vr, i = $('kc-vr-x'); if (!r || !i) return; const x = scrub(i.value.trim()).slice(0, 200); if (!x) return;
         if (Date.now() - (r.lastMsg || 0) < 800) return; r.lastMsg = Date.now(); i.value = '';
@@ -3433,7 +3437,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
         const aud = Object.keys(ps).filter(u => !isBlocked(u) && !(ps[u] && ps[u].s >= 0) && u !== C.uid);
         if (r.seat < 0) aud.unshift(C.uid);
         const h = $('kc-vr-audh'); if (h) h.textContent = L('Listening · {n}', { n: aud.length });
-        const al = $('kc-vr-aud'); if (al) al.innerHTML = aud.map(u => { const p = u === C.uid ? { n: C.me.n, hd: r.hd } : ps[u] || {}; return `<button class="kc-vr-l${p.hd ? ' hand' : ''}" onclick="CLUB.who('${esc(u)}')">${av(u, 40, { dot: false })}${p.hd ? `<i>✋</i>` : ''}<small>${esc((u === C.uid ? L('You') : (uinfo(u).n || p.n || '')).split(' ')[0])}</small></button>`; }).join('') || `<p class="kc-none">${LE('Nobody is only listening')}</p>`;
+        const al = $('kc-vr-aud'); if (al) al.innerHTML = aud.map(u => { const p = u === C.uid ? { n: C.me.n, hd: r.hd } : ps[u] || {}; return `<button class="kc-vr-l${p.hd ? ' hand' : ''}" onclick="CLUB.who('${jq(u)}')">${av(u, 40, { dot: false })}${p.hd ? `<i>✋</i>` : ''}<small>${esc((u === C.uid ? L('You') : (uinfo(u).n || p.n || '')).split(' ')[0])}</small></button>`; }).join('') || `<p class="kc-none">${LE('Nobody is only listening')}</p>`;
         const free = Array.from({ length: VR_SEATS }, (_, i) => i).filter(i => !bySeat[i]);
         const mic = $('kc-vr-mic'); if (mic) mic.innerHTML = r.seat >= 0 ? `<button class="kc-vr-mb${r.mu ? ' off' : ''}" onclick="CLUB.vrMute()" aria-label="${r.mu ? LE('Unmute') : LE('Mute')}">${I(r.mu ? 'micoff' : 'mic')}</button>`
             : free.length ? `<button class="kc-btn sm" onclick="CLUB.vrSeat(${free[0]})">${I('mic')}<span>${LE('Speak')}</span></button>` : `<button class="kc-ib${r.hd ? ' on' : ''}" onclick="CLUB.vrHand()" aria-label="${LE('Raise hand')}">${I('hand')}</button>`;
