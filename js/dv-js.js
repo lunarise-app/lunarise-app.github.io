@@ -1,4 +1,4 @@
-/* LunaRise device layer: tablets get their own app layout (side rail in portrait, full sidebar in landscape).
+/* LunaRise device layer: tablets get their own app layout: a slim icon rail, and a menu button that opens the full sidebar over the page.
    Phones keep the bottom tab bar. Built from the same feature list as Explore (window.LRNAV). */
 (function () {
   'use strict';
@@ -8,7 +8,7 @@
   var PRIMARY = [['dashboard', 'fa-compass', 'Hub'], ['certificates', 'fa-award', 'Exams'], ['dictionary', 'fa-book-open', 'Words'], ['grammar', 'fa-layer-group', 'Grammar'], ['ai-chat', 'fa-robot', 'AI Tutor'], ['club', 'fa-comments', 'Club'], ['games', 'fa-gamepad', 'Games']];
   var MARK = '<svg viewBox="0 0 1024 1024" aria-hidden="true"><defs><linearGradient id="dvM" x1=".2" y1=".1" x2=".8" y2=".95"><stop offset="0" stop-color="#fffbea"/><stop offset=".45" stop-color="#fde68a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient><mask id="dvC"><rect width="1024" height="1024" fill="#fff"/><circle cx="604" cy="372" r="186" fill="#000"/></mask></defs><g transform="translate(512 540) scale(1.25) translate(-512 -452)"><circle cx="512" cy="452" r="212" fill="url(#dvM)" mask="url(#dvC)"/></g></svg>';
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-  var rail = null, title = null;
+  var rail = null, title = null, scrim = null;
 
   function item(v, ic, label, extra) {
     return '<button type="button" class="dv-i" data-v="' + v + '"' + (extra || '') + '><span class="dv-ic"><i class="fa-solid ' + ic + '"></i></span><span class="dv-l">' + esc(label) + '</span></button>';
@@ -24,15 +24,21 @@
       }).join('') + '</div>';
     });
     rail.innerHTML =
-      '<button type="button" class="dv-brand" data-v="dashboard" aria-label="LunaRise home"><span class="dv-mark">' + MARK + '</span><span class="dv-bt"><b>Luna<span>Rise</span></b><small>Learn English</small></span></button>' +
+      '<div class="dv-top"><button type="button" class="dv-brand" data-v="dashboard" aria-label="LunaRise home"><span class="dv-mark">' + MARK + '</span><span class="dv-bt"><b>Luna<span>Rise</span></b><small>Learn English</small></span></button>' +
+      '<button type="button" class="dv-tog" aria-label="Open menu" aria-expanded="false" aria-controls="dv-rail"><i class="fa-solid fa-bars"></i><i class="fa-solid fa-xmark"></i></button></div>' +
       '<div class="dv-main">' + PRIMARY.map(function (p) { return item(p[0], p[1], p[2]); }).join('') + '</div>' +
       '<div class="dv-all">' + item('dashboard', 'fa-compass', 'Hub') + sec + '</div>' +
       '<div class="dv-foot"><button type="button" class="dv-i dv-more" data-learn-rail="1" aria-haspopup="menu"><span class="dv-ic"><i class="fa-solid fa-grip"></i></span><span class="dv-l">Explore</span></button>' +
       '<button type="button" class="dv-i dv-help" data-help="1"><span class="dv-ic"><i class="fa-solid fa-life-ring"></i></span><span class="dv-l">Help</span></button>' +
       item('profile', 'fa-user', 'Profile') + '</div>';
     D.body.appendChild(rail);
+    scrim = D.createElement('div'); scrim.id = 'dv-scrim'; scrim.setAttribute('aria-hidden', 'true'); D.body.appendChild(scrim);
+    scrim.addEventListener('click', function () { setOpen(false); });
+    D.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !e.defaultPrevented && rail.classList.contains('open')) setOpen(false); });
     rail.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
+      if (b.classList.contains('dv-tog')) { setOpen(!rail.classList.contains('open')); return; }
+      setOpen(false);
       if (b.hasAttribute('data-learn-rail')) { try { nav.open(b); } catch (er) { } return; }
       if (b.hasAttribute('data-help')) { try { window.LRHS && LRHS.toggle(); } catch (er) { } return; }
       var k = b.getAttribute('data-k');
@@ -46,13 +52,22 @@
     }
     paint(nav.cur() || 'dashboard');
   }
+  /* the full sidebar slides open over the page and closes again after a choice, a tap outside or Esc */
+  function setOpen(on) {
+    if (!rail) return; on = !!on;
+    rail.classList.toggle('open', on); if (scrim) scrim.classList.toggle('on', on);
+    var t = rail.querySelector('.dv-tog'); if (t) { t.setAttribute('aria-expanded', on ? 'true' : 'false'); t.setAttribute('aria-label', on ? 'Close menu' : 'Open menu'); }
+    var was = rail.__open; rail.__open = on;
+    if (on) { var c = rail.querySelector('.dv-all .on') || rail.querySelector('.dv-all button'); if (c) try { c.scrollIntoView({ block: 'nearest' }); c.focus({ preventScroll: true }); } catch (e) { } }
+    else if (was && t && rail.contains(D.activeElement)) try { t.focus({ preventScroll: true }); } catch (e) { }
+  }
   function paint(v) {
     if (!rail) return;
     var t = v === 'chess' ? 'games' : v;
     Array.prototype.forEach.call(rail.querySelectorAll('[data-v]'), function (b) { var on = b.getAttribute('data-v') === t && !b.classList.contains('dv-brand'); b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
     if (title) { var T = TITLES[v] || TITLES[t] || ['LunaRise', '']; title.innerHTML = '<b>' + esc(T[0]) + '</b><small>' + esc(T[1]) + '</small>'; }
   }
-  D.addEventListener('lr:view', function (e) { paint(e.detail); });
+  D.addEventListener('lr:view', function (e) { paint(e.detail); setOpen(false); });
   if (window.LRNAV) build(); else D.addEventListener('lr:navready', build);
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', build); 
 })();
