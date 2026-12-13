@@ -231,7 +231,10 @@
         if (p.tex.craters) craters(ctx, W, Hh, Math.round(p.tex.craters * 9), p.tex.seed || 7, (p.tex.cs || 1) * .8, false);
         return { W: W, H: Hh, D: D, rgb: ctx.getImageData(0, 0, W, Hh).data, spec: spec, lit: lit, cld: cld };
     }
+    /* when the WebGL sky is running it draws the planet; baking the 2D one as well only costs CPU */
+    function glOK() { return !!window.LRGL && document.documentElement.classList.contains('gl-space'); }
     function ensureHero(k) {
+        if (glOK()) return;
         if (heroTex[k] || heroBusy[k]) return; heroBusy[k] = 1;
         heroQ = heroQ.then(function () { return bakeHero(PL(k)); }).then(function (tx) {
             var ks = Object.keys(heroTex); if (ks.length >= (weak ? 4 : 9)) { var kill = ks.filter(function (z) { return z !== k && z !== want_k && !(hero && hero._k === z); })[0]; if (kill) { delete heroTex[kill]; delete heroGeo[kill]; } }
@@ -303,9 +306,9 @@
     }
     function curView() { return (document.body && document.body.dataset.view) || 'dashboard'; }
     function startSpot() {
-        clearInterval(st); wantPlanet(planetFor(curView()));
-        if (!startSpot.mo) { try { startSpot.mo = new MutationObserver(function () { wantPlanet(planetFor(curView())); }); startSpot.mo.observe(document.body, { attributes: true, attributeFilter: ['data-view'] }); } catch (e) { } }
-        var rest = ORDER.slice(), i = 0; (function nx() { if (i >= rest.length) return; ensureHero(rest[i++]); setTimeout(nx, 2500); })();
+        clearInterval(st); setTimeout(function () { if (!glOK()) wantPlanet(planetFor(curView())); }, 1500);
+        if (!startSpot.mo) { try { startSpot.mo = new MutationObserver(function () { if (!glOK()) wantPlanet(planetFor(curView())); }); startSpot.mo.observe(document.body, { attributes: true, attributeFilter: ['data-view'] }); } catch (e) { } }
+        var rest = ORDER.slice(), i = 0; (function nx() { if (i >= rest.length || glOK()) return; ensureHero(rest[i++]); setTimeout(nx, 2500); })();
     }
     function copy(c) { var o = mk(c.width, c.height); o.getContext('2d').drawImage(c, 0, 0); return o; }
 
@@ -345,7 +348,7 @@
     }
     function show(on) { want = !!on; if (on) { window.__spPause = false; start(); } else window.__spPause = true; }
     function prewarm() { if (!built && !building) idle(function () { build(); }); }
-    window.LRSPACE = { start: start, show: show, prewarm: prewarm, get ready() { return built; } };
+    window.LRSPACE = { start: start, show: show, prewarm: prewarm, heroNow: function () { if (!glOK()) wantPlanet(planetFor(curView())); }, get ready() { return built; } };
     window.__startSpace = start;
     window.__spHero = function (k) { return new Promise(function (res) { ensureHero(k); wantPlanet(k); (function w() { if (hero && hero._k === k && heroOn) res(1); else setTimeout(w, 200); })(); }); };
     window.__sp = { warp: function () { for (var i = 0; i < 4; i++) setTimeout(meteor, i * 260); } };
