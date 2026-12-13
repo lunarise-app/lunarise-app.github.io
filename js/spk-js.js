@@ -613,7 +613,7 @@
 
     /* ---------- the orb: soft glowing blobs that rise, fall and swell with the voice ---------- */
     const PAL = {
-        idle: [[124, 108, 255], [192, 132, 252], [56, 189, 248]],
+        idle: [[236, 72, 153], [217, 70, 239], [244, 114, 182]],
         ex: [[34, 211, 238], [99, 102, 241], [168, 85, 247]],
         lis: [[52, 211, 153], [34, 211, 238], [129, 140, 248]],
         you: [[255, 95, 162], [255, 159, 67], [244, 63, 94]],
@@ -634,6 +634,7 @@
         const c = $('spk-orb'); if (!c || !ORB.S) return;
         const g = c.getContext('2d'), S = ORB.S, d = ORB.dpr, e = ORB.e;
         g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, S, S);
+        if (window.CBall) { if (!ORB.ball) ORB.ball = CBall.make(); ORB.ball.draw(g, S, t, e, ORB.col); return; }
         const cx = S / 2, cy = S / 2 + Math.sin(t * 1.7) * S * (.014 + .05 * e), R = S * .245 * (1 + .16 * e);
         const C = ORB.col.map(x => x.map(Math.round)), rgba = (k, a) => 'rgba(' + C[k][0] + ',' + C[k][1] + ',' + C[k][2] + ',' + a.toFixed(3) + ')';
         let gr = g.createRadialGradient(cx, cy, R * .4, cx, cy, Math.min(S / 2, R * (1.75 + .45 * e)));

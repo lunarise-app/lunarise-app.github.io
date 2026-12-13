@@ -248,7 +248,7 @@
         $('sfl-body').innerHTML = `<div class="sfl-run">
             <div class="sfl-dots" id="sfl-dots" aria-hidden="true">${S.items.map(() => '<i></i>').join('')}</div>
             <section class="sfl-q" id="sfl-q"></section>
-            <div class="sfl-stage"><div class="sfl-orb" id="sfl-orb" data-s="idle" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><span class="core"></span></div><canvas class="sfl-wave" id="sfl-wave" aria-hidden="true"></canvas><p class="sfl-state" id="sfl-state" aria-live="polite"></p></div>
+            <div class="sfl-stage"><div class="sfl-orb${window.CBall ? ' cb' : ''}" id="sfl-orb" data-s="idle" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><span class="core"></span><canvas class="sfl-ball" id="sfl-ball"></canvas></div><canvas class="sfl-wave" id="sfl-wave" aria-hidden="true"></canvas><p class="sfl-state" id="sfl-state" aria-live="polite"></p></div>
             <div class="sfl-cap" id="sfl-cap" aria-live="polite"><p class="sfl-you" id="sfl-you"></p></div>
             <section class="sfl-help" id="sfl-help" hidden aria-live="polite"></section>
             <nav class="sfl-bar">
@@ -458,6 +458,19 @@
     function paintMic() { const m = $('sfl-mic'); if (!m) return; m.innerHTML = S.paused ? ICON.mic : ICON.pause; m.classList.toggle('off', S.paused); m.setAttribute('aria-label', S.paused ? 'Continue' : 'Pause'); }
 
     /* ---------- the orb and the voice wave ---------- */
+    const BCOL = { idle: [[236, 72, 153], [217, 70, 239], [244, 114, 182]], ex: [[34, 211, 238], [99, 102, 241], [168, 85, 247]], lis: [[52, 211, 153], [34, 211, 238], [129, 140, 248]], you: [[255, 95, 162], [255, 159, 67], [244, 63, 94]], help: [[167, 139, 250], [232, 121, 249], [221, 214, 254]], native: [[251, 191, 36], [249, 115, 22], [253, 230, 138]], think: [[167, 139, 250], [96, 165, 250], [240, 171, 252]], off: [[100, 116, 139], [71, 85, 105], [148, 163, 184]] };
+    const BS = { col: BCOL.idle.map(c => c.slice()), b: null, e: 0 };
+    function ball(t, lv, rm) {
+        const c = $('sfl-ball'); if (!c || !window.CBall) return;
+        const w = c.clientWidth; if (!w) return;
+        const d = Math.min(2, devicePixelRatio || 1), px = Math.round(w * d);
+        if (c.width !== px) { c.width = c.height = px; }
+        if (!BS.b) BS.b = CBall.make({ n: 1400 });
+        const P = BCOL[S.st] || BCOL.idle; for (let k = 0; k < 3; k++) for (let j = 0; j < 3; j++) BS.col[k][j] += (P[k][j] - BS.col[k][j]) * .08;
+        const tg = Math.min(1, .08 + lv * 1.2); BS.e += (tg - BS.e) * (tg > BS.e ? .4 : .12);
+        const g = c.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0);
+        BS.b.draw(g, w, rm ? 0 : t, BS.e, BS.col);
+    }
     function loop() {
         cancelAnimationFrame(S.raf);
         const cv = $('sfl-wave'), orb = $('sfl-orb'); if (!cv || !orb) return;
@@ -466,6 +479,7 @@
         const fr = (ts) => {
             if (!S.open || S.view !== 'run') { S.raf = 0; return; }
             S.raf = requestAnimationFrame(fr);
+            ball(ts / 1000, lvS, rm);
             if (ts - last < 32) return; last = ts;
             let lv = 0;
             if (S.st === 'ex') lv = SPK() ? SPK().voiceLevel() : 0;
@@ -631,8 +645,10 @@ body.sfl-lock{overflow:hidden}
 .sfl-lead{margin:0 0 6px;font:800 11.5px 'Outfit',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:rgba(167,243,208,.75)}
 .sfl-q h3{margin:0 auto;max-width:26ch;font:700 clamp(20px,2vw + 14px,30px)/1.28 'Outfit',sans-serif;color:#fff;text-wrap:balance}
 .sfl-media{max-width:640px;margin:0 auto;text-align:left}
-.sfl-stage{position:relative;flex:none;height:clamp(150px,26vh,230px);display:grid;place-items:center;margin-top:6px}
-.sfl-orb{--lv:0;position:relative;width:clamp(120px,22vh,180px);aspect-ratio:1;transform:scale(calc(.92 + var(--lv) * .28));transition:transform .08s linear}
+.sfl-stage{position:relative;flex:none;display:flex;flex-direction:column;align-items:center;margin-top:6px}
+.sfl-orb{--lv:0;position:relative;margin:clamp(12px,3vh,26px) 0;width:clamp(130px,24vh,200px);aspect-ratio:1;transform:scale(calc(.97 + var(--lv) * .08));transition:transform .08s linear}
+.sfl-ball{position:absolute;inset:-14%;width:128%;height:128%;pointer-events:none}
+.sfl-orb.cb i,.sfl-orb.cb .core{display:none}
 .sfl-orb i{position:absolute;inset:0;border-radius:50%;mix-blend-mode:screen;filter:blur(10px);transition:background .6s ease}
 .sfl-orb .b1{background:conic-gradient(from 0deg,var(--c1),transparent 35%,var(--c1) 60%,transparent 85%);inset:4%;animation:sflspin 7s linear infinite}
 .sfl-orb .b2{background:conic-gradient(from 90deg,var(--c2),transparent 40%,var(--c2) 72%,transparent);animation:sflspin 10s linear infinite reverse}
@@ -646,8 +662,8 @@ body.sfl-lock{overflow:hidden}
 .sfl-orb[data-s=native]{--c1:#fbbf24;--c2:#f97316;--c3:#fde68a}
 .sfl-orb[data-s=think]{--c1:#a78bfa;--c2:#60a5fa;--c3:#c7d2fe}
 .sfl-orb[data-s=off]{--c1:#64748b;--c2:#475569;--c3:#94a3b8}
-.sfl-wave{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);width:min(320px,80%);height:34px;opacity:.9}
-.sfl-state{position:absolute;left:0;right:0;bottom:-6px;margin:0;text-align:center;font-size:13px;font-weight:800;color:rgba(226,228,255,.72);min-height:18px}
+.sfl-wave{position:relative;width:min(320px,80%);height:30px;opacity:.9}
+.sfl-state{position:relative;margin:2px 0 0;text-align:center;font-size:13px;font-weight:800;color:rgba(226,228,255,.72);min-height:18px}
 .sfl-cap{min-height:62px;max-height:22vh;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;padding:14px 4px 4px;-webkit-mask:linear-gradient(transparent,#000 35%);mask:linear-gradient(transparent,#000 35%)}
 .sfl-you{margin:0;text-align:center;font:600 clamp(17px,1.2vw + 13px,22px)/1.45 'Plus Jakarta Sans',sans-serif;color:#fff;max-width:36ch}
 .sfl-you .i{color:rgba(255,255,255,.5)}
