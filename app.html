@@ -13796,6 +13796,27 @@ html.th-space #view-movies .mv-c{transition:transform .2s var(--ds-ease)}html.th
                 <div id="lrb-my-root"></div>
             </div>
             <div class="gm-grid">
+                <button class="gm-card pu-card-air" style="--gc:rgba(255,210,31,.7);--ga:rgba(56,140,255,.5);--gb:linear-gradient(120deg,#ffd21f,#ff9f1a)" onclick="lrPUAir(this)">
+                    <div class="gm-art" aria-hidden="true" style="position:relative;height:150px;overflow:hidden;background:linear-gradient(180deg,#3a7bd5 0%,#9cc7f0 62%,#d9d4c8 62%,#bdb6a8 100%)"><span style="position:absolute;left:-10%;right:-10%;top:18%;height:70%;border-radius:50% 50% 0 0/100% 100% 0 0;border:3px solid rgba(255,255,255,.75);border-bottom:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0 2px,transparent 2px 26px)"></span><span style="position:absolute;left:8%;bottom:30%;background:#0f2347;color:#ffd21f;font:800 11px/1 system-ui;padding:6px 8px;border-radius:4px">Departures ✈</span><span style="position:absolute;right:10%;bottom:31%;background:#0a1426;color:#ffe9a8;font:700 9px/1.5 monospace;padding:5px 7px;border-radius:3px">LA 214 LONDON<br>A 01-08 CHECK-IN</span><span style="position:absolute;left:44%;top:12%;font-size:34px;animation:puFly 5s ease-in-out infinite">✈️</span></div>
+                    <div class="gm-body">
+                        <div class="gm-title">Parallel Universe: Airport <span class="hb-new" style="position:static">New · 3D</span></div>
+                        <p class="gm-desc">Walk through a real-sized 3D airport and live a trip in English. Find your flight on the board, queue for check-in and talk with Emily, a London check-in agent who hears your voice and answers with her own. Then get a report on your English.</p>
+                        <div class="gm-tags"><span>Open 3D world</span><span>Real conversations</span><span>Your voice</span><span>AI characters</span><span>Report and XP</span></div>
+                        <div class="gm-foot"><span class="gm-live"></span><span class="gm-play" style="color:#3b2a00"><i class="fa-solid fa-plane-departure"></i> Play</span></div>
+                    </div>
+                </button>
+                <style>@keyframes puFly{0%,100%{transform:translate(0,0) rotate(-8deg)}50%{transform:translate(18px,-10px) rotate(-14deg)}}@media (prefers-reduced-motion:reduce){.pu-card-air *{animation:none!important}}</style>
+                <script>
+                function lrPUAir(btn){
+                    if(window.PUAir){PUAir.open();return}
+                    if(window.__puLoading)return;window.__puLoading=1;
+                    var p=btn&&btn.querySelector('.gm-play');if(p)p.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Loading';
+                    var s=document.createElement('script');s.src='js/pu-air.js?v=ac0cf846d9';
+                    s.onload=function(){window.__puLoading=0;if(p)p.innerHTML='<i class="fa-solid fa-plane-departure"></i> Play';PUAir.open()};
+                    s.onerror=function(){window.__puLoading=0;if(p)p.innerHTML='<i class="fa-solid fa-plane-departure"></i> Play';alert("The game could not load. Please check the internet and try again.")};
+                    document.head.appendChild(s);
+                }
+                </script>
                 <button class="gm-card kgc" style="--gc:rgba(244,114,182,.7);--ga:rgba(56,189,248,.5);--gb:linear-gradient(120deg,#fde047,#f472b6)" onclick="kgOpen('balloon')">
                     <div class="gm-art kgc-art kgc-sky" aria-hidden="true"><i class="kgc-bal" style="--c:#ef4444;left:42%;--d:0s">🐱</i><i class="kgc-bal" style="--c:#3b82f6;left:62%;--d:-1.4s">🍎</i><i class="kgc-bal" style="--c:#22c55e;left:80%;--d:-2.6s">3</i><i class="kgc-bal" style="--c:#facc15;left:24%;--d:-3.6s">A</i><span class="kgc-hill"></span><span class="kgc-owl">🦉<b>🎓</b></span></div>
                     <div class="gm-body">
