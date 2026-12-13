@@ -13286,6 +13286,44 @@ html.th-space #view-dictionary .dn .dn-tb{border-radius:var(--ds-r-lg);backgroun
 html.th-space #view-dictionary .dn .dn-pos span{border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--ds-line)}
 html.th-space #view-dictionary .dn .dn-df{line-height:1.6}
 html.th-space #view-dictionary .dn .dn-ext{animation:dsUp .4s var(--ds-ease) both}
+/* --- Reading --- */
+/* fix: the global movies ".lv" style was turning the level pill into a big box */
+#view-reading .rl-pill.lv{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:0!important;padding:4px 9px!important;border-radius:99px!important;border:0!important;background:rgba(244,63,94,.18)!important;color:#fda4af}
+html.th-space #view-reading .rl-pill{display:inline-flex;align-items:center;height:24px;padding:0 10px;font-family:var(--ds-body);letter-spacing:.08em;border:1px solid var(--ds-line);background:rgba(255,255,255,.06)}
+html.th-space #view-reading :is(.rs-hero h2,.rl-hero h2,.rl-title,.rl-card h3,.rl-card b){font-family:var(--ds-head);letter-spacing:-.02em}
+html.th-space #view-reading .rs-hero h2{font-weight:800;font-size:36px;letter-spacing:-.03em}
+html.th-space #view-reading .rs-door{border-radius:var(--ds-r-xl)!important;border:1px solid var(--ds-line)!important;
+ background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015)),rgba(10,12,30,.9)!important;box-shadow:var(--ds-sh),var(--ds-hi)!important;transition:transform var(--ds-t2) var(--ds-spring),border-color var(--ds-t1)!important}
+html.th-space #view-reading .rs-door:active{transform:scale(.975)}
+@media(hover:hover){html.th-space #view-reading .rs-door:hover{transform:translateY(-4px);border-color:var(--ds-line-hi)!important}}
+html.th-space #view-reading .rl-hero{isolation:isolate;border-radius:var(--ds-r-xl)!important;border:1px solid var(--ds-line)!important;
+ background:radial-gradient(520px 300px at 92% -10%,rgba(244,63,94,.22),transparent 60%),radial-gradient(520px 300px at 0 0,rgba(124,108,255,.22),transparent 62%),linear-gradient(160deg,rgba(24,26,66,.86),rgba(9,11,30,.92) 62%)!important;box-shadow:var(--ds-sh),var(--ds-hi)!important}
+html.th-space #view-reading .rl-hero:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;z-index:2;
+ background:linear-gradient(150deg,rgba(255,255,255,.4),rgba(255,255,255,.05) 30%,rgba(255,255,255,0) 55%,rgba(244,114,182,.32));
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+html.th-space #view-reading .rl-stat{border-radius:var(--ds-r-md)!important;background:rgba(255,255,255,.045)!important;border:1px solid var(--ds-line)!important;box-shadow:var(--ds-hi)!important}
+html.th-space #view-reading .rl-stat b{font-family:var(--ds-head);font-weight:800;font-variant-numeric:tabular-nums}
+html.th-space #view-reading :is(.rl-langcard,.rl-ai,.rl-card,.rl-paper){border-radius:var(--ds-r-lg)!important;border:1px solid var(--ds-line)!important;box-shadow:var(--ds-sh),var(--ds-hi)!important}
+html.th-space #view-reading :is(.rl-langcard,.rl-card){background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015)),rgba(10,12,30,.82)!important}
+html.th-space #view-reading .rl-ai{background:radial-gradient(360px 200px at 100% 0,rgba(56,207,255,.16),transparent 65%),linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015)),rgba(10,12,30,.82)!important}
+html.th-space #view-reading .rl-card{transition:transform var(--ds-t2) var(--ds-spring),border-color var(--ds-t1)!important}
+html.th-space #view-reading .rl-card:active{transform:scale(.98)!important}
+@media(hover:hover){html.th-space #view-reading .rl-card:hover{transform:translateY(-4px);border-color:rgba(165,150,255,.38)!important}}
+html.th-space #view-reading .rl-search{border-radius:var(--ds-r-md);background:rgba(255,255,255,.05);border:1px solid var(--ds-line);box-shadow:var(--ds-hi);transition:border-color var(--ds-t1),box-shadow var(--ds-t2)}
+html.th-space #view-reading .rl-search:focus-within{border-color:rgba(165,150,255,.6);box-shadow:0 0 0 4px rgba(124,108,255,.18)}
+html.th-space #view-reading :is(.rl-chip,.rl-seg){border:1px solid var(--ds-line);box-shadow:var(--ds-hi);transition:transform var(--ds-t2) var(--ds-spring),background var(--ds-t1)}
+html.th-space #view-reading :is(.rl-chip,.rl-seg):active{transform:scale(.94)}
+html.th-space #view-reading :is(.rl-chip.on,.rl-seg.on){border-color:transparent;background:linear-gradient(120deg,#6d5dfc,#9b5cff)!important;box-shadow:0 8px 20px -10px rgba(124,92,255,.9),inset 0 1px 0 rgba(255,255,255,.3)!important;color:#fff}
+html.th-space #view-reading .rl-go{border-radius:var(--ds-r-md)!important;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,0) 55%),linear-gradient(120deg,#6d5dfc,#9b5cff 60%,#c06bff)!important;
+ box-shadow:0 14px 30px -12px rgba(124,92,255,.95),inset 0 1px 0 rgba(255,255,255,.35)!important;transition:transform var(--ds-t2) var(--ds-spring)}
+html.th-space #view-reading .rl-go:active{transform:scale(.97)}
+/* reader */
+html.th-space #view-reading .rl-top{border-radius:var(--ds-r-lg);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.01)),rgba(10,12,30,.94);border:1px solid var(--ds-line);box-shadow:0 18px 40px -22px #000,var(--ds-hi)}
+html.th-space #view-reading .rl-tabs{border-radius:var(--ds-r-md);background:rgba(10,12,30,.9);border:1px solid var(--ds-line);box-shadow:var(--ds-hi)}
+html.th-space #view-reading .rl-tabs button{color:var(--ds-mute);font-family:var(--ds-body);transition:color var(--ds-t1)}
+html.th-space #view-reading .rl-tabs button.on{background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 60%),linear-gradient(120deg,#6d5dfc,#9b5cff);box-shadow:0 8px 20px -10px rgba(124,92,255,.9);color:#fff}
+html.th-space #view-reading .rl-paper{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0)),#11132a!important}
+html.th-space #view-reading .rl-opt{transition:transform var(--ds-t2) var(--ds-spring),background var(--ds-t1),border-color var(--ds-t1)}
 </style>
 </head>
 <body class="min-h-screen text-slate-100 flex flex-col justify-between selection:bg-indigo-500 selection:text-white" data-view="dashboard">
@@ -13304,7 +13342,7 @@ html.th-space #view-dictionary .dn .dn-ext{animation:dsUp .4s var(--ds-ease) bot
         <div class="lb-noise"></div><div class="lb-vig"></div>
     </div>
 <script id="lr-space" src="js/lr-space.js?v=7125e126f4"></script>
-<!--intro:js--><script id="intro-js" src="js/intro-js.js?v=85f324a1a1"></script><!--/intro:js--><script id="ds-js" src="js/ds-js.js?v=725f06829c" defer></script>
+<!--intro:js--><script id="intro-js" src="js/intro-js.js?v=85f324a1a1"></script><!--/intro:js--><script id="ds-js" src="js/ds-js.js?v=48452ac657" defer></script>
 
     <header class="sticky top-0 z-40 glass border-b border-slate-800 px-4 lg:px-8 py-3">
         <div class="max-w-7xl mx-auto flex items-center justify-between">

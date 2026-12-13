@@ -124,7 +124,7 @@ function scrollBar(){
 }
 
 /* ---------- inner sections: cards below the fold rise in as they scroll into view ---------- */
-var REV='#lr-jr .jr-card,.ce-hero,.ce-exam,.grammar-smart-card,.grammar-toolbar,.grammar-topic-card,#view-dictionary .dn-card';
+var REV='#lr-jr .jr-card,.ce-hero,.ce-exam,.grammar-smart-card,.grammar-toolbar,.grammar-topic-card,#view-dictionary .dn-card,.rs-door,.rl-card,.rl-ai,.rl-langcard';
 var io=null;
 function reveal(){
  if(RM||!('IntersectionObserver' in window))return;
