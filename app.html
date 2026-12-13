@@ -13134,8 +13134,8 @@ html.th-space .lr-back:active{transform:scale(.94)}
 .ds-rv{opacity:0;transform:translate3d(0,22px,0)}
 .ds-rv.ds-rv-in{opacity:1;transform:none;transition:opacity .7s var(--ds-ease),transform .8s var(--ds-ease)}
 /* answer feedback everywhere: correct glows green, wrong gives a soft shake */
-html.th-space :is(.rl-opt.right,.lc-opt.right,.gl-opt.right,.grx-opt.ok,.ce-opt.ok,.wf-opt.ok,.lrb-op.ok){animation:dsOk .9s var(--ds-ease) both}
-html.th-space :is(.rl-opt.wrong,.lc-opt.wrong,.gl-opt.wrong,.grx-opt.bad,.ce-opt.bad,.wf-opt.bad,.lrb-op.bad){animation:dsBad .46s cubic-bezier(.36,.07,.19,.97) both}
+html.th-space :is(.rl-opt.right,.lc-opt.right,.gl-opt.right,.grx-opt.ok,.ce-opt.ok,.wf-opt.ok,.lrb-op.ok,.cr-opt.right,.dq-o.ok,.dw-opt.right,.lab-opt.ok,.wr-opts button.ok){animation:dsOk .9s var(--ds-ease) both}
+html.th-space :is(.rl-opt.wrong,.lc-opt.wrong,.gl-opt.wrong,.grx-opt.bad,.ce-opt.bad,.wf-opt.bad,.lrb-op.bad,.cr-opt.wrong,.dq-o.bad,.dw-opt.wrong,.lab-opt.no,.wr-opts button.no){animation:dsBad .46s cubic-bezier(.36,.07,.19,.97) both}
 @keyframes dsOk{0%{box-shadow:0 0 0 0 rgba(52,211,153,0)}35%{box-shadow:0 0 0 5px rgba(52,211,153,.28),0 0 30px rgba(52,211,153,.6);transform:scale(1.02)}100%{box-shadow:0 0 0 1px rgba(52,211,153,.5),0 0 18px -2px rgba(52,211,153,.4);transform:none}}
 @keyframes dsBad{10%,90%{transform:translate3d(-1px,0,0)}20%,80%{transform:translate3d(3px,0,0)}30%,50%,70%{transform:translate3d(-6px,0,0)}40%,60%{transform:translate3d(6px,0,0)}100%{transform:none}}
 
@@ -13195,7 +13195,7 @@ html.th-space #view-certificates .ce-tag{font-family:var(--ds-body);letter-spaci
 @media(hover:hover){html.th-space #view-certificates .ce-exam:hover{transform:translateY(-4px)}}
 html.th-space #view-certificates .ce-exam:active{transform:scale(.975)!important;transition-duration:.1s!important}
 html.lite.th-space #view-certificates #lr-jr{background:linear-gradient(160deg,rgba(24,26,66,.9),rgba(9,11,30,.95) 62%)!important}
-@media (prefers-reduced-motion:reduce){.ds-rv{opacity:1!important;transform:none!important}html.th-space :is(.rl-opt,.lc-opt,.gl-opt,.grx-opt,.ce-opt,.wf-opt,.lrb-op){animation:none!important}}
+@media (prefers-reduced-motion:reduce){.ds-rv{opacity:1!important;transform:none!important}html.th-space :is(.rl-opt,.lc-opt,.gl-opt,.grx-opt,.ce-opt,.wf-opt,.lrb-op,.cr-opt,.dq-o,.dw-opt,.lab-opt,.wr-opts button){animation:none!important}}
 /* --- Grammar --- */
 html.th-space .ds-rv{animation:none!important}
 html.th-space #view-grammar .grammar-hero{position:relative;isolation:isolate;border-radius:var(--ds-r-xl)!important;
@@ -13393,6 +13393,10 @@ html.lite.th-space #view-dashboard :is(.hb-card,#lc-card,#st-card){background:li
 html.th-space .dl3-moon{animation-iteration-count:3!important}
 html.th-space .p3-shine{animation-iteration-count:2!important}
 html.th-space .ob-grad{animation-iteration-count:2!important}
+/* === ds: stage 5 press feedback === */
+html.th-space #view-mentors a.glass-card{transition:transform .2s var(--ds-ease)}html.th-space #view-mentors a.glass-card:active{transform:scale(.975);transition-duration:.08s}
+html.th-space #view-movies .mv-c{transition:transform .2s var(--ds-ease)}html.th-space #view-movies .mv-c:active{transform:scale(.95);transition-duration:.08s}
+@media (prefers-reduced-motion:reduce){html.th-space #view-mentors a.glass-card,html.th-space #view-movies .mv-c{transition:none!important}}
 </style>
 </head>
 <body class="min-h-screen text-slate-100 flex flex-col justify-between selection:bg-indigo-500 selection:text-white" data-view="dashboard">
@@ -13411,7 +13415,7 @@ html.th-space .ob-grad{animation-iteration-count:2!important}
         <div class="lb-noise"></div><div class="lb-vig"></div>
     </div>
 <script id="lr-space" src="js/lr-space.js?v=a1b9a11f84"></script>
-<!--intro:js--><script id="intro-js" src="js/intro-js.js?v=85f324a1a1"></script><!--/intro:js--><script id="ds-js" src="js/ds-js.js?v=203d120d12" defer></script>
+<!--intro:js--><script id="intro-js" src="js/intro-js.js?v=85f324a1a1"></script><!--/intro:js--><script id="ds-js" src="js/ds-js.js?v=2e8744c2ad" defer></script>
 
     <header class="sticky top-0 z-40 glass border-b border-slate-800 px-4 lg:px-8 py-3">
         <div class="max-w-7xl mx-auto flex items-center justify-between">
@@ -14662,7 +14666,7 @@ if (typeof module !== 'undefined') module.exports = LunaChess;
 
     </script>
 
-    <script src="js/part04.js?v=1e6a2e0b1a"></script>
+    <script src="js/part04.js?v=b5a416f0db"></script>
 
 <div id="grammar-lesson-modal" class="hidden fixed inset-0 z-[100] bg-slate-950/90 backdrop-blur-md p-3 sm:p-6 overflow-y-auto">
     <div class="grammar-modal-pro max-w-5xl mx-auto my-4 glass-card rounded-3xl border border-violet-500/30 shadow-2xl overflow-hidden">
@@ -17074,7 +17078,7 @@ if(typeof nv==='function'){window.navigateTo=function(v){close();var r=nv.apply(
 window.lrChip=function(){try{if(typeof lrRegistered==='function'&&lrRegistered()){navigateTo('profile');return}}catch(e){}openProfileModal()};
 paint('dashboard');
 })();
-</script><script id="gl-tex" src="js/gl-tex.js?v=b637bc276b"></script><script id="gl-js" src="js/gl-js.js?v=d5d0bed855"></script><script id="hub2-js">(function(){'use strict';
+</script><script id="gl-tex" src="js/gl-tex.js?v=6b38713f2a"></script><script id="gl-js" src="js/gl-js.js?v=d5d0bed855"></script><script id="hub2-js">(function(){'use strict';
 var tries=0;
 function T(s){return(s&&s.textContent||'').replace(/\s+/g,' ')}
 function go(){

@@ -8048,7 +8048,7 @@ Respond ONLY with minified JSON: {"title":string,"topic":string (1-2 English wor
             const from = parseInt(el.textContent, 10) || 0, t0 = performance.now();
             if (from === to) { el.textContent = to; return; }
             (function step(t) {
-                const p = Math.min(1, (t - t0) / 700);
+                const p = Math.max(0, Math.min(1, (t - t0) / 700));
                 el.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - p, 3)));
                 if (p < 1) requestAnimationFrame(step);
             })(t0);

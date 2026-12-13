@@ -40,7 +40,7 @@ function countUp(el,ms){
  obs.observe(el,{childList:true,characterData:true,subtree:true});
  (function step(now){
   if(stop)return;
-  var p=Math.min(1,(now-t0)/ms),e=1-Math.pow(1-p,3);
+  var p=Math.max(0,Math.min(1,(now-t0)/ms)),e=1-Math.pow(1-p,3);
   put(Math.round(end*e));
   if(p<1)requestAnimationFrame(step);else obs.disconnect();
  })(t0);
@@ -134,7 +134,7 @@ function scrollBar(){
 }
 
 /* ---------- inner sections: cards below the fold rise in as they scroll into view ---------- */
-var REV='#lr-jr .jr-card,.ce-hero,.ce-exam,.grammar-smart-card,.grammar-toolbar,.grammar-topic-card,#view-dictionary .dn-card,.rs-door,.rl-card,.rl-ai,.rl-langcard,#view-profile .pf-stat,#view-profile .pf-mini>div,#p3-skills,#view-profile .pf-card';
+var REV='#lr-jr .jr-card,.ce-hero,.ce-exam,.grammar-smart-card,.grammar-toolbar,.grammar-topic-card,#view-dictionary .dn-card,.rs-door,.rl-card,.rl-ai,.rl-langcard,#view-profile .pf-stat,#view-profile .pf-mini>div,#p3-skills,#view-profile .pf-card,#view-mentors a.glass-card,#view-games .gm-card,#view-movies .mv-row,#view-listening .lrb-card';
 var io=null;
 function reveal(){
  if(RM||!('IntersectionObserver' in window))return;
@@ -148,7 +148,10 @@ function reveal(){
   el.classList.add('ds-rv');io.observe(el);
  });
 }
-function revealSoon(){setTimeout(reveal,80);setTimeout(reveal,700)}
+/* numbers on a section's stat cards count up from zero when the section opens */
+var CNT={grammar:['grammar-progress-count','grammar-favorites-count','grammar-best-score','grammar-completion-percent'],dictionary:['saved-words-count']};
+function countView(){var L=CNT[viewNow()];if(L)L.forEach(function(id){countUp($(id),800)})}
+function revealSoon(){setTimeout(function(){reveal();countView()},80);setTimeout(reveal,700)}
 /* ---------- wiring: run on first paint of the Hub and each time it is shown again ---------- */
 var shown=false;
 function check(){
