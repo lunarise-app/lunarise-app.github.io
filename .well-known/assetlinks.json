@@ -1,1 +1,26 @@
-[{"relation":["delegate_permission/common.handle_all_urls"],"target":{"namespace":"android_app","package_name":"io.github.lunariseapp","sha256_cert_fingerprints":["34:CB:1F:9B:AA:AA:24:53:F5:B3:F1:80:54:50:86:F2:E9:21:24:FB:61:FB:FC:07:A8:A2:93:93:87:A8:0E:E4"]}}]
+[
+ {
+  "relation": [
+   "delegate_permission/common.handle_all_urls"
+  ],
+  "target": {
+   "namespace": "android_app",
+   "package_name": "io.github.lunariseapp",
+   "sha256_cert_fingerprints": [
+    "34:CB:1F:9B:AA:AA:24:53:F5:B3:F1:80:54:50:86:F2:E9:21:24:FB:61:FB:FC:07:A8:A2:93:93:87:A8:0E:E4"
+   ]
+  }
+ },
+ {
+  "relation": [
+   "delegate_permission/common.handle_all_urls"
+  ],
+  "target": {
+   "namespace": "android_app",
+   "package_name": "uz.lunarise.app",
+   "sha256_cert_fingerprints": [
+    "0F:4B:BA:3F:DF:4D:87:F2:80:17:97:65:73:C0:81:C8:97:14:2B:B3:59:6D:9A:73:DB:D4:86:2F:D6:4F:5F:EB"
+   ]
+  }
+ }
+]
