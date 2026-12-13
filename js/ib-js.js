@@ -113,7 +113,7 @@
         bar.id = 'lr-ib'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', 'LunaRise app');
         bar.innerHTML = '<div class="ib-wrap"><div class="ib-pad"><div class="ib-in">' +
             '<button type="button" class="ib-x" aria-label="Hide until the next visit">' + SVG.x + '</button>' +
-            '<img class="ib-ic" src="icon-192.png?v=5" alt="" width="40" height="40" decoding="async">' +
+            '<img class="ib-ic" src="icon-192.png?v=6" alt="" width="40" height="40" decoding="async">' +
             '<div class="ib-tx"><b class="ib-t"></b><span class="ib-s"><span class="ib-sl"></span><span class="ib-ss"></span></span></div>' +
             '<a class="ib-go" role="button" href="#"><i aria-hidden="true"></i><span></span></a></div></div></div>';
         var hd = D.querySelector('body > header.sticky') || D.querySelector('header.sticky');
@@ -241,7 +241,7 @@
     var ARROW = { android: 'tr', desktop: 'tr' };
     function demo(kind) {
         var k = DEMO[kind]; if (!k) return '';
-        var ic = '<img src="icon-192.png?v=5" alt="" width="22" height="22">';
+        var ic = '<img src="icon-192.png?v=6" alt="" width="22" height="22">';
         var url = '<span class="ibd-url"><i></i>' + HOST + '</span>';
         var bar = k === 'and' ? '<div class="ibd-bar">' + url + '<span class="ibd-b ibd-t1">' + SVG.dots + '</span></div>'
             : k === 'pc' ? '<div class="ibd-bar">' + url + '<span class="ibd-b ibd-t1">' + SVG.pc + '</span><span class="ibd-b">' + SVG.dots + '</span></div>'
@@ -287,7 +287,7 @@
         var one = bip && kind !== 'apk' && kind.indexOf('inapp') < 0;
         if (one) { g = { h: 'Install LunaRise', p: 'One tap: your browser asks, you tap <b>Install</b>. The icon appears on your home screen.', steps: [] }; act = '<button type="button" class="ibs-b pri big" data-a="native">' + SVG.dl + 'Install now</button><button type="button" class="ibs-b txt" data-a="close">Not now</button>'; }
         card.innerHTML = '<i class="ibs-grab" aria-hidden="true"></i><button type="button" class="ibs-x" data-a="close" aria-label="Close">' + SVG.x + '</button>' +
-            '<div class="ibs-top"><img class="ibs-ic" src="icon-192.png?v=5" alt="" width="54" height="54"><div><h3 id="ibs-h">' + g.h + '</h3><p class="ibs-p">' + g.p + '</p></div></div>' +
+            '<div class="ibs-top"><img class="ibs-ic" src="icon-192.png?v=6" alt="" width="54" height="54"><div><h3 id="ibs-h">' + g.h + '</h3><p class="ibs-p">' + g.p + '</p></div></div>' +
             (waitT && !one ? '<p class="ibs-wait" role="status"><i></i>Getting one-tap install ready…</p>' : '') +
             (one ? '' : demo(kind)) +
             '<ol class="ibs-steps">' + g.steps.map(function (s, i) { return '<li><span class="ibs-n" aria-hidden="true">' + (i + 1) + '</span><span>' + s + '</span></li>'; }).join('') + '</ol>' +

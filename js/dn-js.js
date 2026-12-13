@@ -40,7 +40,10 @@ function parseG(d){var ch=(d&&d[0])||[],main=ch.filter(function(x){return x&&x[0
 var tr=ch.filter(function(x){return x&&x[0]==null&&x[2]}).map(function(x){return x[2]}).join(' ').trim();var alts=[];
 ((d&&d[1])||[]).forEach(function(g){var ws=(g[1]||[]).filter(Boolean).slice(0,6);if(g[0]&&ws.length)alts.push({pos:g[0],w:ws})});
 return{main:main,rm:tr,alts:alts,det:typeof d[2]==='string'?d[2]:''}}
-function gt(q,sl,tl,ms){var k=sl+'|'+tl+'|'+q;if(cache[k])return Promise.resolve(cache[k]);
+function deEnt(t){return String(t==null?'':t).replace(/&#(\d+);/g,function(m,n){return String.fromCharCode(+n)}).replace(/&#x([0-9a-f]+);/gi,function(m,n){return String.fromCharCode(parseInt(n,16))}).replace(/&quot;/g,'"').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&')}
+function deRes(r){if(r&&typeof r==='object'){if(r.main)r.main=deEnt(r.main);if(r.rm)r.rm=deEnt(r.rm);(r.alts||[]).forEach(function(a){if(a&&a.w)a.w=a.w.map(deEnt)})}return r}
+function gt(q,sl,tl,ms){return gt0(q,sl,tl,ms).then(deRes)}
+function gt0(q,sl,tl,ms){var k=sl+'|'+tl+'|'+q;if(cache[k])return Promise.resolve(cache[k]);
 return J('https://translate.googleapis.com/translate_a/single?client=gtx&sl='+encodeURIComponent(sl)+'&tl='+encodeURIComponent(tl)+'&dt=t&dt=bd&dt=rm&q='+encodeURIComponent(q),ms||7000).then(function(d){var r=parseG(d);if(!r)throw new Error('empty');cache[k]=r;return r}).catch(function(){
 var lp=(sl==='auto'?'Autodetect':sl)+'|'+tl;return J('https://api.mymemory.translated.net/get?langpair='+encodeURIComponent(lp)+'&q='+encodeURIComponent(q.slice(0,450)),7000).then(function(d){var t=d&&d.responseData&&d.responseData.translatedText;if(!t||/MYMEMORY WARNING|INVALID/i.test(t))throw new Error('fail');var r={main:t,rm:'',alts:[],det:''};cache[k]=r;return r})})}
 function dictApi(w){var k='d|'+w;if(cache[k]!==undefined)return Promise.resolve(cache[k]);
@@ -191,7 +194,7 @@ if(/^[a-z][a-z'\-]*$/i.test(w)){suggest(w).then(function(sg){if(tok===S.tok)out.
 S.res={w:w,d:d,t:t,lv:lv,from:from||null};render(S.res)}).catch(function(){if(tok===S.tok)out.innerHTML=notFound(w)})}
 
 /* ---------- suggestions ---------- */
-function hideSug(){var s=$('#dn-sug');if(s){s.hidden=true;s.innerHTML=''}}
+function hideSug(){S.sugTok=(S.sugTok||0)+1;clearTimeout(S.sugT);var s=$('#dn-sug');if(s){s.hidden=true;s.innerHTML=''}}
 function onInput(){xs();var inp=$('#dict-search-input'),v=clean(inp.value);clearTimeout(S.sugT);if(v.length<2||!/^[a-z' \-]+$/i.test(v)){hideSug();return}
 var id=++S.sugTok;S.sugT=setTimeout(function(){suggest(v).then(function(a){if(id!==S.sugTok||clean(inp.value)!==v)return;var s=$('#dn-sug');if(!a.length){hideSug();return}
 s.innerHTML=a.map(function(x){return'<button data-a="w" data-w="'+esc(x)+'" role="option">'+esc(x)+'</button>'}).join('');s.hidden=false})},170)}

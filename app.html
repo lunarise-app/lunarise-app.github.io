@@ -13009,7 +13009,7 @@ body.pa-lock{overflow:hidden}
 @media (max-height:640px){#lr-planad .pa-feat,#lr-planad .pa-pitch{display:none}}
 
 /* the header logo is always the app icon itself (rounded square, gold crescent), in every theme */
-html body .lr-logo{-webkit-mask:none!important;mask:none!important;background:url(icon-192.png?v=5) center/cover no-repeat!important;border:0!important;border-radius:22.5%!important;box-shadow:0 6px 18px -8px rgba(79,70,229,.7)!important;animation:none!important;color:transparent!important}
+html body .lr-logo{-webkit-mask:none!important;mask:none!important;background:url(icon-192.png?v=6) center/cover no-repeat!important;border:0!important;border-radius:22.5%!important;box-shadow:0 6px 18px -8px rgba(79,70,229,.7)!important;animation:none!important;color:transparent!important}
 html body .lr-logo>*,html body .lr-logo::after,html body .lr-logo::before{display:none!important}
 /* no small decorative planets/orbs over the space scene: the real 3D planet is the only one */
 html.th-space #lr-bg .lb-par{display:none!important}
@@ -13259,6 +13259,33 @@ html.th-space .grammar-modal-pro .gl-tab.on{color:#fff;border-color:transparent;
 html.th-space .grammar-modal-pro .gl-opt{border-radius:var(--ds-r-md);border:1px solid var(--ds-line);background:rgba(255,255,255,.045);box-shadow:var(--ds-hi);transition:background var(--ds-t1),border-color var(--ds-t1),transform var(--ds-t2) var(--ds-spring)}
 html.th-space .grammar-modal-pro .gl-opt:active{transform:scale(.98)}
 @media(hover:hover){html.th-space .grammar-modal-pro .gl-opt:hover{background:rgba(255,255,255,.08);border-color:var(--ds-line-hi)}}
+/* --- Dictionary --- */
+html.th-space #view-dictionary .dn{--dnb:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015)),rgba(10,12,30,.6);--dnl:var(--ds-line);--dnm:var(--ds-mute)}
+html.lite.th-space #view-dictionary .dn{--dnb:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015)),rgba(12,14,34,.94)}
+@media(max-width:640px){html.th-space #view-dictionary .dn{position:relative;isolation:isolate;border-radius:var(--ds-r-xl)!important;border:1px solid var(--ds-line)!important;
+ background:radial-gradient(520px 300px at 90% -10%,rgba(124,108,255,.2),transparent 62%),linear-gradient(160deg,rgba(24,26,66,.8),rgba(9,11,30,.88) 62%)!important;box-shadow:var(--ds-sh),var(--ds-hi)!important}}
+html.th-space #view-dictionary .dn-t1 h2{font-family:var(--ds-head);font-weight:800;font-size:34px;letter-spacing:-.03em}
+html.th-space #view-dictionary .dn :is(.dn-lang,.dn-mine,.dn-search,.dn-card,.dn-seg){background:var(--dnb)!important;border:1px solid var(--ds-line)!important;box-shadow:var(--ds-hi)}
+html.th-space #view-dictionary .dn .dn-search{border-radius:var(--ds-r-lg);height:58px;transition:border-color var(--ds-t1),box-shadow var(--ds-t2) var(--ds-ease)}
+html.th-space #view-dictionary .dn .dn-search:focus-within{border-color:rgba(165,150,255,.6)!important;box-shadow:0 0 0 4px rgba(124,108,255,.18),var(--ds-hi)}
+html.th-space #view-dictionary .dn .dn-go{border-radius:var(--ds-r-md);font-family:var(--ds-body);background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,0) 55%),linear-gradient(120deg,#6d5dfc,#9b5cff 60%,#c06bff);
+ box-shadow:0 10px 22px -10px rgba(124,92,255,.95),inset 0 1px 0 rgba(255,255,255,.35);transition:transform var(--ds-t2) var(--ds-spring)}
+html.th-space #view-dictionary .dn :is(.dn-go,.dn-lang,.dn-mine,.dn-wod,.dn-chips button,.dn-ib,.dn-sp,.dn-pb):active{transform:scale(.95)}
+html.th-space #view-dictionary .dn :is(.dn-lang,.dn-mine,.dn-wod,.dn-chips button,.dn-pb){transition:transform var(--ds-t2) var(--ds-spring),background var(--ds-t1),border-color var(--ds-t1)}
+html.th-space #view-dictionary .dn :is(.dn-lang,.dn-mine){border-radius:var(--ds-r-md)}
+html.th-space #view-dictionary .dn .dn-wod{border-radius:var(--ds-r-lg);background:radial-gradient(260px 120px at 0 50%,rgba(255,196,107,.16),transparent 70%),linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015)),rgba(10,12,30,.5);border:1px solid rgba(255,196,107,.28);box-shadow:var(--ds-hi)}
+html.th-space #view-dictionary .dn .dn-wod b{font-family:var(--ds-head);font-weight:700;letter-spacing:-.02em}
+html.th-space #view-dictionary .dn .dn-chips button{border-radius:999px!important;border:1px solid var(--ds-line)!important;background:rgba(255,255,255,.05)!important;box-shadow:var(--ds-hi)}
+@media(hover:hover){html.th-space #view-dictionary .dn :is(.dn-chips button,.dn-lang,.dn-mine):hover{background:rgba(255,255,255,.1)!important;border-color:var(--ds-line-hi)!important}}
+html.th-space #view-dictionary .dn .dn-sug{border-radius:var(--ds-r-md);background:rgba(12,14,36,.97);border:1px solid var(--ds-line-hi);box-shadow:0 30px 60px -20px #000,var(--ds-hi);animation:dsUp .28s var(--ds-ease) both}
+html.th-space #view-dictionary .dn .dn-card{border-radius:var(--ds-r-lg);padding:20px}
+html.th-space #view-dictionary .dn .dn-hw{font-family:var(--ds-head);font-weight:800;letter-spacing:-.035em}
+html.th-space #view-dictionary .dn .dn-cap{letter-spacing:.18em;color:#b9b2ff;font-size:10.5px}
+html.th-space #view-dictionary .dn .dn-pb{border-radius:var(--ds-r-md);background:rgba(124,108,255,.12);border:1px solid rgba(165,150,255,.3)}
+html.th-space #view-dictionary .dn .dn-tb{border-radius:var(--ds-r-lg);background:radial-gradient(300px 160px at 100% 0,rgba(124,108,255,.25),transparent 70%),linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.015)),rgba(10,12,30,.55);border:1px solid rgba(165,150,255,.3);box-shadow:var(--ds-hi)}
+html.th-space #view-dictionary .dn .dn-pos span{border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--ds-line)}
+html.th-space #view-dictionary .dn .dn-df{line-height:1.6}
+html.th-space #view-dictionary .dn .dn-ext{animation:dsUp .4s var(--ds-ease) both}
 </style>
 </head>
 <body class="min-h-screen text-slate-100 flex flex-col justify-between selection:bg-indigo-500 selection:text-white" data-view="dashboard">
@@ -13277,7 +13304,7 @@ html.th-space .grammar-modal-pro .gl-opt:active{transform:scale(.98)}
         <div class="lb-noise"></div><div class="lb-vig"></div>
     </div>
 <script id="lr-space" src="js/lr-space.js?v=7125e126f4"></script>
-<!--intro:js--><script id="intro-js" src="js/intro-js.js?v=85f324a1a1"></script><!--/intro:js--><script id="ds-js" src="js/ds-js.js?v=8ee42f3ec7" defer></script>
+<!--intro:js--><script id="intro-js" src="js/intro-js.js?v=85f324a1a1"></script><!--/intro:js--><script id="ds-js" src="js/ds-js.js?v=725f06829c" defer></script>
 
     <header class="sticky top-0 z-40 glass border-b border-slate-800 px-4 lg:px-8 py-3">
         <div class="max-w-7xl mx-auto flex items-center justify-between">
@@ -15996,7 +16023,7 @@ window.LRLP = (function () {
     try { const card = [...document.querySelectorAll('#view-games .gm-card')].find(c => /Chess Arena/.test(c.textContent)); if (card) { const p = card.querySelector('.gm-desc'); if (p) p.textContent = 'A classic wooden board with smooth moves and real piece sounds (3D view one tap away). Play the engine from easy to grandmaster, challenge a friend online, race the clock in Puzzle Rush, and hear every move in English.'; const tg = card.querySelector('.gm-tags'); if (tg) tg.innerHTML = '<span>Wooden board</span><span>4 board styles</span><span>Puzzle Rush</span><span>Levels from easy to pro</span><span>Play a friend</span><span>Moves in English</span>'; } } catch (e) { }
 })();
 </script><!--/cz:js-->
-<!--ib:js--><script id="ib-js" src="js/ib-js.js?v=2cba8b9ba3"></script><!--/ib:js-->
+<!--ib:js--><script id="ib-js" src="js/ib-js.js?v=dac36f58e2"></script><!--/ib:js-->
 <!--lc:js--><script id="lc-js" src="js/lc-js.js?v=ef3adfe626"></script>
 <!--sec:js--><script id="sec-js">
 /* ===== Firebase App Check: only the real LunaRise site and app can use the database and sign-in.
@@ -16860,7 +16887,7 @@ setInterval(refresh,2500);setTimeout(refresh,1500);
 })();
 
 </script>
-<script id="dn-js" src="js/dn-js.js?v=8ea874d3c8"></script><script id="n2-js">(function(){'use strict';
+<script id="dn-js" src="js/dn-js.js?v=15a5997f73"></script><script id="n2-js">(function(){'use strict';
 var GROUPS=[
 {h:'Learn',l:[
  {v:'certificates',t:'Exams',s:'IELTS & CEFR full practice',i:'fa-award',g:'#f59e0b,#ef4444'},
