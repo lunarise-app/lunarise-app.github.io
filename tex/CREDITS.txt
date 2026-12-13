@@ -1,0 +1,1 @@
+tex/earth.jpg: surface detail from NASA "Land Ocean Ice" Blue Marble (public domain, via Wikimedia Commons: Land_ocean_ice_2048.jpg), colour graded to match the original texture.
