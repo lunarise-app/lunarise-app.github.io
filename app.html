@@ -13349,6 +13349,38 @@ html.th-space.lite #view-ai-chat .ai-chat{background:linear-gradient(180deg,rgba
 html.th-space.lite #view-ai-chat .ax-card{background:rgba(26,28,56,.92)!important}
 html.th-space body #view-ai-chat .ai-inrow textarea#ai-chat-input,html.th-space body #view-ai-chat .ai-inrow textarea#ai-chat-input:focus{box-shadow:none!important;outline:0!important;border:0!important;background:transparent!important}
 @media (prefers-reduced-motion:reduce){html.th-space #view-ai-chat .ai-tb,html.th-space #view-ai-chat .ax-card,html.th-space #view-ai-chat .ai-send{transition:none!important}}
+/* === ds: Profile === */
+#view-profile #pf-target-badge:empty,#view-profile #pf-pins:empty{display:none!important}
+html.th-space #view-profile .pf-hero{border-radius:var(--ds-r-xl)!important;border:1px solid var(--ds-line)!important;background:radial-gradient(90% 55% at 50% 0%,rgba(124,108,255,.24),transparent 70%),linear-gradient(180deg,rgba(18,20,46,.86),rgba(8,10,26,.93))!important;box-shadow:var(--ds-sh),var(--ds-hi)!important}
+html.th-space #view-profile .pf-hero:after{content:"";position:absolute;inset:0;width:auto;height:auto;transform:none;opacity:1;animation:none;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(160deg,rgba(178,107,255,.6),rgba(255,255,255,.06) 35%,transparent 60%,rgba(56,207,255,.32));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+html.th-space #view-profile #pf-name{font-family:var(--ds-head)!important;letter-spacing:-.02em;background:linear-gradient(90deg,#fff,#d9d2ff 70%,#a9ecff);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+html.th-space #view-profile #pf-name-edit,html.th-space #view-profile #pf-bio-edit,html.th-space #view-profile .pf-menu-btn{background:rgba(255,255,255,.06)!important;border:1px solid var(--ds-line)!important;transition:transform var(--ds-t1) var(--ds-spring),background var(--ds-t1)!important}
+html.th-space #view-profile #pf-name-edit:active,html.th-space #view-profile #pf-bio-edit:active,html.th-space #view-profile .pf-menu-btn:active,html.th-space #view-profile .pf-btn:active,html.th-space #view-profile .pf-opt:active,html.th-space #view-profile .p3-mini:active{transform:scale(.94)!important}
+html.th-space #view-profile .pf-hero .flex-wrap>span{padding:4px 11px!important;border-radius:99px!important;background:rgba(255,255,255,.06)!important;border:1px solid var(--ds-line)!important;color:var(--ds-mute)!important}
+html.th-space #view-profile .pf-hero #pf-title{background:rgba(178,107,255,.16)!important;border-color:rgba(178,107,255,.4)!important;color:#e7d4ff!important}
+html.th-space #view-profile .pf-hero #pf-target-badge{background:rgba(56,207,255,.12)!important;border-color:rgba(56,207,255,.35)!important;color:#bfefff!important}
+html.th-space #view-profile .pf-xpbar>div{position:relative;overflow:hidden}
+html.th-space #view-profile .pf-xpbar>div:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);background-size:220% 100%;animation:dsSheen 3.2s var(--ds-ease) infinite}
+html.th-space #view-profile .pf-stat,html.th-space #view-profile .pf-mini>div,html.th-space #view-profile .pf-card,html.th-space #view-profile .p3-lv,html.th-space #view-profile .p3-skills{border:1px solid var(--ds-line)!important;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.015)),rgba(10,12,30,.86)!important;box-shadow:var(--ds-hi),0 16px 34px -22px rgba(0,0,0,.9)!important}
+html.th-space #view-profile .pf-stat{border-radius:var(--ds-r-lg)!important;transition:transform var(--ds-t1) var(--ds-spring),border-color var(--ds-t1)!important}
+html.th-space #view-profile .pf-stat:hover{border-color:var(--ds-line-hi)!important}
+html.th-space #view-profile .pf-stat b,html.th-space #view-profile .pf-mini b{font-family:var(--ds-head)!important;letter-spacing:-.02em}
+html.th-space #view-profile .pf-stat .ic{opacity:.9!important;font-size:26px!important;top:12px!important;right:12px!important;filter:drop-shadow(0 6px 12px rgba(0,0,0,.45))}
+html.th-space #view-profile .pf-stat>span:not(.ic),html.th-space #view-profile .pf-mini small{color:var(--ds-mute)!important}
+html.th-space #view-profile .pf-mini>div{border-radius:var(--ds-r-md)!important}
+html.th-space #view-profile .pf-card,html.th-space #view-profile .p3-lv,html.th-space #view-profile .p3-skills{border-radius:var(--ds-r-xl)!important}
+html.th-space #view-profile .pf-h,html.th-space #view-profile .p3-skills h3{font-family:var(--ds-head)!important;letter-spacing:-.01em}
+html.th-space #view-profile .p3-skl li{border:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.035)!important}
+html.th-space #view-profile .p3-mini{background:rgba(255,255,255,.06)!important;border:1px solid var(--ds-line)!important;transition:transform var(--ds-t1) var(--ds-spring)!important}
+html.th-space #view-profile .pf-btn{border-radius:var(--ds-r-sm)!important;border:1px solid var(--ds-line)!important;background:rgba(255,255,255,.06)!important;transition:transform var(--ds-t1) var(--ds-spring),background var(--ds-t1)!important}
+html.th-space #view-profile .pf-btn.primary,html.th-space #view-profile .pf-opt.on{color:#fff!important;border-color:transparent!important;background:linear-gradient(180deg,rgba(255,255,255,.2),transparent 55%),linear-gradient(120deg,#6d5dfc,#9b5cff 60%,#c06bff)!important;box-shadow:0 8px 22px -10px rgba(155,92,255,.95)!important}
+html.th-space #view-profile .pf-opt{border-radius:99px!important;border:1px solid var(--ds-line)!important;background:rgba(255,255,255,.05)!important;color:var(--ds-mute)!important;transition:transform var(--ds-t1) var(--ds-spring),background var(--ds-t1)!important}
+html.th-space #view-profile #pf-search{border-radius:var(--ds-r-sm)!important;background:rgba(255,255,255,.05)!important;border:1px solid var(--ds-line)!important;transition:border-color var(--ds-t1),box-shadow var(--ds-t1)!important}
+html.th-space #view-profile #pf-search:focus{outline:0!important;border-color:rgba(124,108,255,.6)!important;box-shadow:0 0 0 4px rgba(124,108,255,.18)!important}
+html.th-space #view-profile .pf-week .today i{box-shadow:0 0 14px rgba(251,191,36,.6)}
+html.th-space.lite #view-profile .pf-hero{background:linear-gradient(180deg,rgba(18,20,46,.95),rgba(8,10,26,.97))!important}
+html.th-space.lite #view-profile .pf-xpbar>div:after{display:none}
+@media (prefers-reduced-motion:reduce){html.th-space #view-profile .pf-xpbar>div:after{animation:none;display:none}html.th-space #view-profile :is(.pf-stat,.pf-btn,.pf-opt,.p3-mini){transition:none!important}}
 </style>
 </head>
 <body class="min-h-screen text-slate-100 flex flex-col justify-between selection:bg-indigo-500 selection:text-white" data-view="dashboard">
@@ -13367,7 +13399,7 @@ html.th-space body #view-ai-chat .ai-inrow textarea#ai-chat-input,html.th-space 
         <div class="lb-noise"></div><div class="lb-vig"></div>
     </div>
 <script id="lr-space" src="js/lr-space.js?v=7125e126f4"></script>
-<!--intro:js--><script id="intro-js" src="js/intro-js.js?v=85f324a1a1"></script><!--/intro:js--><script id="ds-js" src="js/ds-js.js?v=48452ac657" defer></script>
+<!--intro:js--><script id="intro-js" src="js/intro-js.js?v=85f324a1a1"></script><!--/intro:js--><script id="ds-js" src="js/ds-js.js?v=615e5afdee" defer></script>
 
     <header class="sticky top-0 z-40 glass border-b border-slate-800 px-4 lg:px-8 py-3">
         <div class="max-w-7xl mx-auto flex items-center justify-between">
