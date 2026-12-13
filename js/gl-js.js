@@ -115,8 +115,8 @@ var FS='precision highp float;uniform vec2 R;uniform float T;uniform vec2 CAM;un
 ' s=star(uv,3.8,77.,.15,.96,.075,sc);col+=sc*s*1.6;',
 ' col+=vec3(.85,.92,1.)*shoot(uv,asp);col+=comet(uv,asp);col+=nova(uv,asp);',
 ' float ra;vec3 rk=rocks(uv,asp,ra,0.);col=mix(col,rk,ra);',
-' if(PM>.01&&P.w>4.5){col=mix(col,bhole(uv,P.xy+CAM*.012,P.z,col),PM);}else if(PM>.01){',
-'  vec2 ce=P.xy+CAM*.012;float rr=P.z;vec2 q=(uv-ce)/rr;float r2=dot(q,q);float r=sqrt(r2);float ty=P.w;',
+' if(PM>.01&&P.w>4.5){col=mix(col,bhole(uv,P.xy,P.z,col),PM);}else if(PM>.01){',
+'  vec2 ce=P.xy;float rr=P.z;vec2 q=(uv-ce)/rr;float r2=dot(q,q);float r=sqrt(r2);float ty=P.w;',
 '  vec3 atm=ty<.5?vec3(.28,.56,1.):ty<1.5?vec3(1.,.80,.56):ty<2.5?vec3(1.,.86,.62):ty<3.5?CA:vec3(1.,.58,.38);',
 '  float side=clamp(dot(normalize(q+1e-4),normalize(SUN.xy))*.5+.5,.10,1.);',
 '  float aw=ty<.5?1.:ty<2.5?.40:ty<3.5?.8:.35;',
@@ -184,9 +184,12 @@ var V={
  chess:{t:1,L:[.84,.42,.38],Pt:[.80,.20,.24]},
  _:{t:2,L:[.84,.44,.36],Pt:[.80,.22,.24]}};
 var ICE={u:[.58,.84,.88],n:[.22,.40,.95]};
-var SCALES=[.85,.70,.56,.44];
+var SCALES=[1,.80,.64,.50,.40];
 
 var cv=null,gl=null,pgM=null,UM={},raf=0,t0=0,last=0,alive=false,scroll=false,sT=0,view='dashboard',cur={x:.8,y:.3,r:.3,t:0,a:0,m:0,ca:ICE.u,key:''},tgt=null,cam=[0,0],camT=[0,0],pw=0,ph=0,failed=false,spin=Math.random()*6,sci=0,ema=17,lastTick=0,frozen=false,frozenN=0,settle=0,fcount=0,nebTex=null,nebFb=null,nebW=0,nebH=0,nebAsp=0,nebDone=false,TX={},texKey={A:'',B:'',C:''},texLoad={};
+function strong(){try{return (navigator.deviceMemory||4)>=4&&(navigator.hardwareConcurrency||4)>=6}catch(e){return false}}
+/* the canvas is sized to the large viewport (CSS 100lvh), so the browser bar hiding or showing never stretches or moves it */
+function VW(){return cv&&cv.clientWidth||innerWidth}function VH(){return cv&&cv.clientHeight||innerHeight}
 function weak(){try{var m=navigator.deviceMemory||4,c=navigator.hardwareConcurrency||4;return m<=2||c<=1}catch(e){return false}}
 function spaceOn(){return H.classList.contains('th-space')}
 function sh(t,s){var o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){try{console.warn('[gl-space]',gl.getShaderInfoLog(o))}catch(e){}return null}return o}
@@ -206,13 +209,13 @@ function mount(){
  sci=weak()?2:0;size();return true}
 function fail(){failed=true;alive=false;H.classList.remove('gl-space');try{if(cv&&cv.parentNode)cv.parentNode.removeChild(cv)}catch(e){}cv=null;gl=null}
 function size(){if(!cv)return;
- var dpr=Math.min(window.devicePixelRatio||1,1.5),k=SCALES[Math.min(sci,SCALES.length-1)]*dpr,w=innerWidth*k,h=innerHeight*k,mx=weak()?.4e6:.75e6;
+ var dpr=Math.min(window.devicePixelRatio||1,strong()?2:1.5),k=SCALES[Math.min(sci,SCALES.length-1)]*dpr,w=VW()*k,h=VH()*k,mx=weak()?.4e6:(strong()?2.4e6:1.2e6);
  if(w*h>mx){var f=Math.sqrt(mx/(w*h));w*=f;h*=f}
  w=Math.max(160,Math.round(w));h=Math.max(160,Math.round(h));
  if(w!==pw||h!==ph){pw=w;ph=h;cv.width=w;cv.height=h;gl.viewport(0,0,w,h)}
  nebDone=false}
 function renderNebula(){
- nebDone=true;nebTex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,nebTex);
+ nebDone=true;if(nebTex)try{gl.deleteTexture(nebTex)}catch(e){}nebTex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,nebTex);
  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,1,1,0,gl.RGB,gl.UNSIGNED_BYTE,new Uint8Array([2,3,6]));
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
  var im=new Image();im.onload=function(){if(!gl||!nebTex)return;try{gl.bindTexture(gl.TEXTURE_2D,nebTex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false)}catch(e){}};
@@ -246,7 +249,7 @@ function bindTex(){
  gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,TX.moon||nebTex);
  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,nebTex)}
 function target(){
- var v=D.body&&D.body.dataset.view||'dashboard';view=v;var d=V[v]||V._,land=innerWidth>=innerHeight*1.05,p=land?d.L:d.Pt,asp=innerWidth/innerHeight;
+ var v=D.body&&D.body.dataset.view||'dashboard';view=v;var d=V[v]||V._,land=VW()>=VH()*1.05,p=land?d.L:d.Pt,asp=VW()/VH();
  var sat=d.t===2,rr=land?(sat?.19:.27):Math.min(asp*(sat?.20:.34),.23);var xx=asp*.5,yy=land?.52:.56;tgt={t:d.t,c:d.c||'u',x:xx,y:yy,r:rr,m:d.m?1:0,ca:ICE[d.c||'u']};ensureTex(tgt.t,tgt.c)}
 function lerp(a,b,k){return a+(b-a)*k}
 function frame(ts){
@@ -279,7 +282,7 @@ function sync(){
  if(want&&!alive)start();else if(!want&&alive){stop();H.classList.remove('gl-space')}
  if(want&&alive&&cv&&!cv.parentNode)mount()}
 addEventListener('scroll',function(){scroll=true;clearTimeout(sT);sT=setTimeout(function(){scroll=false},160)},{passive:true,capture:true});function busy(ms){scroll=true;clearTimeout(sT);sT=setTimeout(function(){scroll=false},ms||450)}addEventListener('pointerdown',function(){busy(650)},{passive:true,capture:true});addEventListener('keydown',function(){busy(300)},{passive:true,capture:true});
-addEventListener('resize',function(){size();tgt=null});
+var lastCW=0,lastCH=0;addEventListener('resize',function(){var w=VW(),h=VH();if(w===lastCW&&h===lastCH)return;lastCW=w;lastCH=h;size();tgt=null});
 D.addEventListener('visibilitychange',function(){if(!D.hidden){last=0;ema=17;fcount=0}});
 /* background never reacts to touch, scroll, mouse or tilt: it turns on its own */
 new MutationObserver(sync).observe(H,{attributes:true,attributeFilter:['class']});
