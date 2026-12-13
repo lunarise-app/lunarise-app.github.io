@@ -31,7 +31,7 @@
     function appMode() {
         try {
             var q = new URLSearchParams(location.search);
-            if (q.get('source') === 'app' || /^android-app:\/\/io\.github\.lunariseapp/.test(D.referrer)) { SS.set('lr_app', '1'); return true; }
+            if (/^(app|twa)$/.test(q.get('source') || '') || /^android-app:\/\/(io\.github\.lunariseapp|uz\.lunarise\.app)/.test(D.referrer)) { SS.set('lr_app', '1'); return true; }
             if (SS.get('lr_app') === '1' || navigator.standalone === true) return true;
             return ['standalone', 'fullscreen', 'minimal-ui', 'window-controls-overlay'].some(function (m) { return matchMedia('(display-mode: ' + m + ')').matches; });
         } catch (e) { return false; }

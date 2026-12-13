@@ -35,7 +35,7 @@
     const NLS = 'lr_ntf', UA = navigator.userAgent;
     const isAndroid = () => /Android/i.test(UA);
     const isSamsung = () => /SamsungBrowser/i.test(UA);
-    (function () { try { const q = new URLSearchParams(location.search); if (q.get('source') === 'app' || /^android-app:\/\/io\.github\.lunariseapp/.test(document.referrer)) sessionStorage.setItem('lr_app', '1'); } catch (e) { } })();
+    (function () { try { const q = new URLSearchParams(location.search); if (/^(app|twa)$/.test(q.get('source') || '') || /^android-app:\/\/(io\.github\.lunariseapp|uz\.lunarise\.app)/.test(document.referrer)) sessionStorage.setItem('lr_app', '1'); } catch (e) { } })();
     const appMode = () => { try { return sessionStorage.getItem('lr_app') === '1'; } catch (e) { return false; } };
     function nState() {
         if (nat()) return 'on';                                   // the LunaRise app shows them itself
