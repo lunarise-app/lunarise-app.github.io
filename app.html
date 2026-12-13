@@ -2222,7 +2222,7 @@ body[data-view=ai-chat]{--h1:#22d3ee;--h2:#6366f1;--h3:#a855f7}
 body[data-view=chess]{--h1:#94a3b8;--h2:#475569;--h3:#6366f1}
 body[data-view=listening]{--h1:#0ea5e9;--h2:#6366f1;--h3:#14b8a6}
 body[data-view=profile]{--h1:#8b5cf6;--h2:#8b5cf6;--h3:#fbbf24}
-#lr-bg{position:fixed;inset:0;bottom:auto;height:100vh;height:100lvh;z-index:-1;overflow:hidden;pointer-events:none;background:#070b16}
+#lr-bg{position:fixed;inset:0;top:auto;height:100vh;height:100lvh;z-index:-1;overflow:hidden;pointer-events:none;background:#070b16}
 .lb-base{position:absolute;inset:0;background:radial-gradient(900px 600px at 10% -8%,color-mix(in srgb,var(--h1) 34%,transparent),transparent 62%),radial-gradient(800px 600px at 105% 6%,color-mix(in srgb,var(--h2) 28%,transparent),transparent 58%),radial-gradient(900px 700px at 50% 118%,color-mix(in srgb,var(--h3) 22%,transparent),transparent 62%),linear-gradient(180deg,#070b16,#0a0f1f 60%,#070b16)}
 .lb-blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:.28;animation:lbDrift 18s ease-in-out infinite alternate;will-change:transform}
 .lb-blob.b1{width:380px;height:380px;left:-90px;top:12%;background:var(--h1)}.lb-blob.b2{width:340px;height:340px;right:-80px;top:44%;background:var(--h2);animation-delay:-6s}.lb-blob.b3{width:300px;height:300px;left:34%;bottom:-120px;background:var(--h3);animation-delay:-11s}
@@ -12760,7 +12760,7 @@ nav.n2-bot button.n2-on:after{content:"";position:absolute;top:2px;left:50%;widt
 }
 @media(max-width:520px){#lr-learn .n2-gr{grid-template-columns:1fr}}
 html body header.sticky.glass,html body header.sticky{background:transparent!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-</style><style id="gl-css">canvas.lr-gl{position:fixed;inset:auto;top:0;left:0;width:100%;height:100vh;height:100lvh;z-index:0;pointer-events:none;display:block;background:#02040a}#lr-bg>canvas.lr-gl{display:block!important}html.gl-space #lr-bg .sp-bg,html.gl-space .sx-feat{display:none!important}html.gl-space *,html.gl-space *::before,html.gl-space *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}html.gl-space header.glass,html.gl-space .glass{background-color:rgba(8,13,24,.88)!important}html.gl-space .n2-nav{background-color:rgba(8,13,24,.55)!important}html.gl-space #view-dashboard .lc-card,html.gl-space #view-dashboard .hb-card,html.gl-space #view-dashboard #lr-tools,html.gl-space #view-dashboard .lr-wod2>*{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.012)),rgba(7,13,24,.80)!important}html.gl-space #hb-quick button{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015)),rgba(7,13,24,.74)}</style><style id="mo-css">@keyframes lrDrift{0%{transform:translate3d(-4%,-2%,0) scale(1)}50%{transform:translate3d(4%,3%,0) scale(1.08)}100%{transform:translate3d(-4%,-2%,0) scale(1)}}
+</style><style id="gl-css">canvas.lr-gl{position:fixed;inset:auto;bottom:0;left:0;width:100%;height:100vh;height:100lvh;z-index:0;pointer-events:none;display:block;background:#02040a}#lr-bg>canvas.lr-gl{display:block!important}html.gl-space #lr-bg .sp-bg,html.gl-space .sx-feat{display:none!important}html.gl-space *,html.gl-space *::before,html.gl-space *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}html.gl-space header.glass,html.gl-space .glass{background-color:rgba(8,13,24,.88)!important}html.gl-space .n2-nav{background-color:rgba(8,13,24,.55)!important}html.gl-space #view-dashboard .lc-card,html.gl-space #view-dashboard .hb-card,html.gl-space #view-dashboard #lr-tools,html.gl-space #view-dashboard .lr-wod2>*{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.012)),rgba(7,13,24,.80)!important}html.gl-space #hb-quick button{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015)),rgba(7,13,24,.74)}</style><style id="mo-css">@keyframes lrDrift{0%{transform:translate3d(-4%,-2%,0) scale(1)}50%{transform:translate3d(4%,3%,0) scale(1.08)}100%{transform:translate3d(-4%,-2%,0) scale(1)}}
 html:not(.th-space):not(.lr-scr) #lr-bg::after{content:"";position:fixed;inset:-10%;pointer-events:none;z-index:1;background:radial-gradient(40% 35% at 25% 20%,rgba(255,255,255,.10),transparent 70%),radial-gradient(35% 30% at 78% 70%,rgba(255,214,150,.09),transparent 70%),radial-gradient(30% 25% at 60% 35%,rgba(160,210,255,.07),transparent 70%);animation:lrDrift 26s ease-in-out infinite;will-change:transform}
 @media(prefers-reduced-motion:reduce){#lr-bg::after{animation:none!important}}</style><style id="hub2-css">#hb-quick{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:2px 0 4px}
 #hb-quick button{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:16px;border-radius:20px;text-align:left;color:#eef2ff;font-family:inherit;border:1px solid rgba(165,180,252,.16);background:linear-gradient(160deg,rgba(30,36,86,.72),rgba(14,18,48,.72));backdrop-filter:blur(10px);cursor:pointer;transition:transform .18s,border-color .18s}
@@ -13406,7 +13406,7 @@ html.lite.th-space #view-dashboard :is(.hb-card,#lc-card,#st-card){background:li
         <div class="lb-par p4"><div class="lb-cube sm"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
         <div class="lb-noise"></div><div class="lb-vig"></div>
     </div>
-<script id="lr-space" src="js/lr-space.js?v=e91b386df5"></script>
+<script id="lr-space" src="js/lr-space.js?v=a1b9a11f84"></script>
 <!--intro:js--><script id="intro-js" src="js/intro-js.js?v=85f324a1a1"></script><!--/intro:js--><script id="ds-js" src="js/ds-js.js?v=615e5afdee" defer></script>
 
     <header class="sticky top-0 z-40 glass border-b border-slate-800 px-4 lg:px-8 py-3">
@@ -17048,7 +17048,7 @@ if(typeof nv==='function'){window.navigateTo=function(v){close();var r=nv.apply(
 window.lrChip=function(){try{if(typeof lrRegistered==='function'&&lrRegistered()){navigateTo('profile');return}}catch(e){}openProfileModal()};
 paint('dashboard');
 })();
-</script><script id="gl-tex" src="js/gl-tex.js?v=0cbc28abe9"></script><script id="gl-js" src="js/gl-js.js?v=8a641baf17"></script><script id="hub2-js">(function(){'use strict';
+</script><script id="gl-tex" src="js/gl-tex.js?v=0cbc28abe9"></script><script id="gl-js" src="js/gl-js.js?v=e8c1f26b44"></script><script id="hub2-js">(function(){'use strict';
 var tries=0;
 function T(s){return(s&&s.textContent||'').replace(/\s+/g,' ')}
 function go(){

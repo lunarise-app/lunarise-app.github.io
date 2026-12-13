@@ -189,7 +189,10 @@ var SCALES=[1,.80,.64,.50,.40];
 var cv=null,gl=null,pgM=null,UM={},raf=0,t0=0,last=0,alive=false,scroll=false,sT=0,view='dashboard',cur={x:.8,y:.3,r:.3,t:0,a:0,m:0,ca:ICE.u,key:''},tgt=null,cam=[0,0],camT=[0,0],pw=0,ph=0,failed=false,spin=Math.random()*6,sci=0,ema=17,lastTick=0,frozen=false,frozenN=0,settle=0,fcount=0,nebTex=null,nebFb=null,nebW=0,nebH=0,nebAsp=0,nebDone=false,TX={},texKey={A:'',B:'',C:''},texLoad={};
 function strong(){try{return (navigator.deviceMemory||4)>=4&&(navigator.hardwareConcurrency||4)>=6}catch(e){return false}}
 /* the canvas is sized to the large viewport (CSS 100lvh), so the browser bar hiding or showing never stretches or moves it */
-function VW(){return cv&&cv.clientWidth||innerWidth}function VH(){return cv&&cv.clientHeight||innerHeight}
+var cW=0,cH=0,ro=null,clock=0;
+function VW(){return cW||innerWidth}function VH(){return cH||innerHeight}
+/* the canvas size comes from a ResizeObserver, delivered after layout: reading it never forces a layout */
+function watchSize(){if(ro||!cv||!window.ResizeObserver)return;ro=new ResizeObserver(function(en){var r=en[0].contentRect,w=Math.round(r.width),h=Math.round(r.height);if(!w||!h||(w===cW&&h===cH))return;cW=w;cH=h;size();tgt=null});ro.observe(cv)}
 function weak(){try{var m=navigator.deviceMemory||4,c=navigator.hardwareConcurrency||4;return m<=2||c<=1}catch(e){return false}}
 function spaceOn(){return H.classList.contains('th-space')}
 function sh(t,s){var o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){try{console.warn('[gl-space]',gl.getShaderInfoLog(o))}catch(e){}return null}return o}
@@ -206,10 +209,10 @@ function mount(){
  gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
  ['R','T','CAM','P','PA','CA','PM','MO','uN','uA','uB','uC'].forEach(function(n){UM[n]=gl.getUniformLocation(pgM,n)});
  cv.addEventListener('webglcontextlost',function(e){e.preventDefault();stop();fail()});
- sci=weak()?2:0;size();return true}
-function fail(){failed=true;alive=false;H.classList.remove('gl-space');try{if(cv&&cv.parentNode)cv.parentNode.removeChild(cv)}catch(e){}cv=null;gl=null}
+ sci=weak()?2:0;watchSize();size();return true}
+function fail(){failed=true;alive=false;H.classList.remove('gl-space');try{if(cv&&cv.parentNode)cv.parentNode.removeChild(cv)}catch(e){}cv=null;gl=null;try{if(ro)ro.disconnect();ro=null;window.LRSPACE&&window.LRSPACE.heroNow&&window.LRSPACE.heroNow()}catch(e){}}
 function size(){if(!cv)return;
- var dpr=Math.min(window.devicePixelRatio||1,strong()?2:1.5),k=SCALES[Math.min(sci,SCALES.length-1)]*dpr,w=VW()*k,h=VH()*k,mx=weak()?.4e6:(strong()?2.4e6:1.2e6);
+ var dpr=Math.min(window.devicePixelRatio||1,strong()?2:1.5),k=SCALES[Math.min(sci,SCALES.length-1)]*dpr,w=VW()*k,h=VH()*k,mx=weak()?.4e6:(strong()?1.6e6:1e6);
  if(w*h>mx){var f=Math.sqrt(mx/(w*h));w*=f;h*=f}
  w=Math.max(160,Math.round(w));h=Math.max(160,Math.round(h));
  if(w!==pw||h!==ph){pw=w;ph=h;cv.width=w;cv.height=h;gl.viewport(0,0,w,h)}
@@ -255,9 +258,12 @@ function lerp(a,b,k){return a+(b-a)*k}
 function frame(ts){
  raf=0;if(!alive||!gl)return;
  raf=requestAnimationFrame(frame);
- var td=ts-lastTick;lastTick=ts;var gap=ts-last;if(gap<(scroll?100:(sci>=2?45:36)))return;var dt=Math.min(.1,gap/1000);last=ts;
+ var td=ts-lastTick;lastTick=ts;
+ /* while the page scrolls or is touched the sky holds perfectly still and the GPU is left to the page; time does not advance, so nothing jumps when it resumes */
+ if(scroll){last=ts;return}
+ var gap=ts-last;if(gap<(sci>=2?48:40))return;var dt=Math.min(.05,gap/1000);last=ts;
  if(D.hidden)return;
- if(!t0)t0=ts;var T=(ts-t0)/1000+spin*20;
+ clock+=dt;var T=clock+spin*20;
  var nv=D.body&&D.body.dataset.view||'dashboard';if(nv!==view||!tgt){target();settle=ts+2500;fcount=0;ema=17}
  if(!nebDone)renderNebula();
  var k=Math.min(1,dt*3.2),key=[tgt.t,tgt.c].join();
@@ -281,8 +287,8 @@ function sync(){
  var want=spaceOn()&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(want&&!alive)start();else if(!want&&alive){stop();H.classList.remove('gl-space')}
  if(want&&alive&&cv&&!cv.parentNode)mount()}
-addEventListener('scroll',function(){scroll=true;clearTimeout(sT);sT=setTimeout(function(){scroll=false},160)},{passive:true,capture:true});function busy(ms){scroll=true;clearTimeout(sT);sT=setTimeout(function(){scroll=false},ms||450)}addEventListener('pointerdown',function(){busy(650)},{passive:true,capture:true});addEventListener('keydown',function(){busy(300)},{passive:true,capture:true});
-var lastCW=0,lastCH=0;addEventListener('resize',function(){var w=VW(),h=VH();if(w===lastCW&&h===lastCH)return;lastCW=w;lastCH=h;size();tgt=null});
+addEventListener('scroll',function(){scroll=true;clearTimeout(sT);sT=setTimeout(function(){scroll=false},220)},{passive:true,capture:true});function busy(ms){scroll=true;clearTimeout(sT);sT=setTimeout(function(){scroll=false},ms||450)}addEventListener('pointerdown',function(){busy(650)},{passive:true,capture:true});addEventListener('keydown',function(){busy(300)},{passive:true,capture:true});
+addEventListener('resize',function(){if(ro)return;var w=innerWidth,h=innerHeight;if(w===cW&&Math.abs(h-cH)<cH*.2)return;cW=w;cH=h;size();tgt=null});
 D.addEventListener('visibilitychange',function(){if(!D.hidden){last=0;ema=17;fcount=0}});
 /* background never reacts to touch, scroll, mouse or tilt: it turns on its own */
 new MutationObserver(sync).observe(H,{attributes:true,attributeFilter:['class']});
