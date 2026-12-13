@@ -13354,7 +13354,10 @@ const mentorAvatarCache = {};
         function aiPaste(e) { const it = Array.from((e.clipboardData || {}).items || []).find(x => /^image\//.test(x.type)); if (it) { e.preventDefault(); aiPickImage(it.getAsFile()); } }
         (function () { document.addEventListener('DOMContentLoaded', () => { const z = document.getElementById('ai-dropzone'); if (!z) return; ['dragenter', 'dragover'].forEach(n => z.addEventListener(n, e => { e.preventDefault(); z.classList.add('drag'); })); ['dragleave', 'drop'].forEach(n => z.addEventListener(n, e => { e.preventDefault(); z.classList.remove('drag'); })); z.addEventListener('drop', e => { const f = e.dataTransfer && e.dataTransfer.files[0]; if (f) aiPickImage(f); }); }); })();
         async function sendChatMessage(textOverride) {
-            if (aiBusy) return; const inp = document.getElementById('ai-chat-input'); let msg = String(typeof textOverride === 'string' ? textOverride : inp.value).trim(); const img = aiImg;
+            if (aiBusy) return;
+            /* sending while the microphone is on: stop it and wait for the exact words first */
+            if (typeof textOverride !== 'string') await aiMicFlush();
+            const inp = document.getElementById('ai-chat-input'); let msg = String(typeof textOverride === 'string' ? textOverride : inp.value).trim(); const img = aiImg;
             if (!msg && !img) return; if (!msg) msg = 'Please read this image. Correct any English in it and explain, or help me with what it shows.';
             aiInit(); inp.value = ''; aiGrow(inp); aiImgClear();
             if (!aiReady()) { aiAdd('user', msg, false, img); aiAdd('assistant', aiErrText({ code: 'noai' }), true); aiSetupOpen(); return; }
@@ -13370,14 +13373,76 @@ const mentorAvatarCache = {};
             aiBusy = false; document.getElementById('ai-send').disabled = false; inp.focus();
         }
         function handleChatKey(e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendChatMessage(); } }
-        function aiMic() {
-            const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) return showToast('Voice input is not supported in this browser');
-            const b = document.getElementById('ai-mic'); if (aiRecog) { aiRecog.stop(); return; }
-            aiRecog = new SR(); aiRecog.lang = aiLang() === 'en' ? 'en-US' : (trL(aiLang()).sp || 'en-US'); aiRecog.interimResults = true;
-            aiRecog.onresult = e => { document.getElementById('ai-chat-input').value = Array.from(e.results).map(r => r[0].transcript).join(''); };
-            aiRecog.onend = () => { b.classList.remove('rec'); aiRecog = null; aiGrow(document.getElementById('ai-chat-input')); }; aiRecog.onerror = () => { b.classList.remove('rec'); aiRecog = null; };
-            b.classList.add('rec'); aiRecog.start();
+        /* Voice typing in the chat: the microphone stays on through pauses until you tap it again or send.
+           Words are added to what is already in the box (never wiped). The whole recording is then written down
+           again by the AI transcriber, word for word, in whatever mix of English and your own language you spoke. */
+        const AIM = { on: false, r: null, rec: null, chunks: [], stream: null, base: '', fin: '', t0: 0, tok: 0, job: null };
+        function aiMicPaint() { const b = document.getElementById('ai-mic'); if (!b) return; b.classList.toggle('rec', AIM.on); b.classList.toggle('wait', !!AIM.job && !AIM.on); b.title = AIM.on ? 'Stop the microphone' : 'Speak'; }
+        function aiMicText(interim) {
+            const i = document.getElementById('ai-chat-input'); if (!i) return;
+            i.value = (AIM.base + (AIM.base && !/\s$/.test(AIM.base) ? ' ' : '') + AIM.fin + (interim ? ' ' + interim : '')).replace(/\s{2,}/g, ' ').trimStart();
+            aiGrow(i);
         }
+        function aiMicSR() {
+            const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR || !AIM.on) return;
+            const r = new SR(); AIM.r = r; r.continuous = true; r.interimResults = true;
+            r.lang = aiLang() === 'en' ? 'en-US' : ((typeof trL === 'function' && trL(aiLang()).sp) || 'en-US');
+            let done = 0;
+            r.onresult = (e) => {
+                let it = '';
+                for (let k = e.resultIndex || 0; k < e.results.length; k++) { const x = e.results[k]; if (x.isFinal) { if (k >= done) { AIM.fin += (AIM.fin ? ' ' : '') + x[0].transcript.trim(); done = k + 1; } } else it += x[0].transcript; }
+                aiMicText(it.trim());
+            };
+            /* the browser stops listening after a pause: start again at once, keeping every word */
+            r.onend = () => { if (AIM.r === r) AIM.r = null; if (AIM.on) setTimeout(() => { if (AIM.on && !AIM.r) { try { aiMicSR(); } catch (e) { } } }, 120); };
+            r.onerror = (e) => { if (e && (e.error === 'not-allowed' || e.error === 'service-not-allowed')) { showToast('Allow the microphone to speak'); aiMicStop(false); } };
+            try { r.start(); } catch (e) { }
+        }
+        async function aiMicStart() {
+            const SR = window.SpeechRecognition || window.webkitSpeechRecognition, canRec = !!(window.MediaRecorder && navigator.mediaDevices && aiReady());
+            if (!SR && !canRec) return showToast('Voice input is not supported in this browser');
+            const i = document.getElementById('ai-chat-input');
+            AIM.on = true; AIM.base = (i && i.value || '').trim(); AIM.fin = ''; AIM.t0 = Date.now(); AIM.chunks = []; AIM.tok++; aiMicPaint();
+            if (canRec) {
+                try {
+                    AIM.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 } });
+                    if (!AIM.on) { AIM.stream.getTracks().forEach(t => t.stop()); AIM.stream = null; return; }
+                    const mt = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg'].find(t => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)) || '';
+                    AIM.rec = new MediaRecorder(AIM.stream, mt ? { mimeType: mt, audioBitsPerSecond: 64000 } : undefined);
+                    AIM.rec.ondataavailable = (e) => { if (e.data && e.data.size) AIM.chunks.push(e.data); };
+                    AIM.rec.start(1000);
+                } catch (e) { AIM.rec = null; if (!SR) { aiMicStop(false); return showToast('Allow the microphone to speak'); } }
+            }
+            if (SR) aiMicSR(); else if (i) { if (!i.dataset.ph) i.dataset.ph = i.placeholder; i.placeholder = 'Listening… tap the microphone when you finish'; }
+        }
+        /* stop listening; with `exact` the recording is written down again word for word. Returns when the text is final. */
+        function aiMicStop(exact) {
+            if (!AIM.on) return AIM.job || Promise.resolve();
+            AIM.on = false; const r = AIM.r; AIM.r = null; try { r && r.stop(); } catch (e) { }
+            const rec = AIM.rec, stream = AIM.stream, tok = AIM.tok, base = AIM.base, sec = (Date.now() - AIM.t0) / 1000; AIM.rec = null; AIM.stream = null;
+            const i = document.getElementById('ai-chat-input'); if (i) i.placeholder = i.dataset.ph || i.placeholder;
+            aiMicText('');
+            const STT = window.SPK && SPK._STT;
+            if (!rec || !exact || !STT || !STT.whisper) { try { rec && rec.state !== 'inactive' && rec.stop(); } catch (e) { } if (stream) stream.getTracks().forEach(t => t.stop()); aiMicPaint(); return Promise.resolve(); }
+            AIM.job = new Promise((done) => {
+                rec.onstop = async () => {
+                    if (stream) stream.getTracks().forEach(t => t.stop());
+                    const blob = new Blob(AIM.chunks, { type: rec.mimeType || 'audio/webm' }); AIM.chunks = [];
+                    if (blob.size > 2000 && sec > .8) {
+                        const t = await STT.whisper(blob, { lang: '', sec, ms: 25000, prompt: STT.mixPrompt ? STT.mixPrompt() : undefined }).catch(() => '');
+                        /* use the exact version unless you typed or spoke again meanwhile */
+                        if (t && tok === AIM.tok && !AIM.on) { AIM.fin = t; AIM.base = base; aiMicText(''); }
+                    }
+                    AIM.job = null; aiMicPaint(); done();
+                };
+                try { rec.stop(); } catch (e) { rec.onstop(); }
+            });
+            aiMicPaint(); return AIM.job;
+        }
+        /* before sending: if the microphone is on, stop it and wait for the exact words */
+        async function aiMicFlush() { if (!AIM.on && !AIM.job) return; const sb = document.getElementById('ai-send'); if (sb) sb.disabled = true; showToast('Writing down your words…'); try { await aiMicStop(true); } catch (e) { } if (sb) sb.disabled = false; }
+        window.aiMicFlush = aiMicFlush;
+        function aiMic() { if (AIM.on) aiMicStop(true); else if (AIM.job) showToast('Writing down your words…'); else aiMicStart(); }
         function aiSetupOpen() {
             document.getElementById('ai-setup').classList.remove('hidden');
             document.getElementById('ai-setup-state').textContent = LR_AI_PROXY ? '✅ Connected through your private AI server.' : aiKey() ? '✅ AI is connected and ready.' : 'Add your OpenAI key to switch the AI on.';

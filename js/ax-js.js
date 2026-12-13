@@ -299,7 +299,9 @@ ${p.p}`;
 
     /* ---------- sending ---------- */
     window.sendChatMessage = async function (textOverride) {
-        if (aiBusy) return; const inp = $('ai-chat-input');
+        if (aiBusy) return;
+        if (typeof textOverride !== 'string' && window.aiMicFlush) await window.aiMicFlush();
+        const inp = $('ai-chat-input');
         let msg = String(typeof textOverride === 'string' ? textOverride : inp.value).trim();
         if (ATT.some((a) => a.busy)) { showToast('Wait a moment — the file is still being read'); return; }
         const att = ATT.slice(); if (!msg && !att.length) return;

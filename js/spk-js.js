@@ -484,8 +484,9 @@
         /* word for word: every um, repeat, false start and mistake is kept, because that is what the learner really said */
         async whisper(blob, o) {
             o = o || {}; const ext = /mp4|m4a/.test(blob.type) ? 'm4a' : /ogg/.test(blob.type) ? 'ogg' : 'webm';
-            const lang = o.lang === undefined ? 'en' : o.lang;
-            const prompt = o.prompt || 'Umm, so, uh, I think... I think the, the main reason is, er, because I— I really like it. Hmm, yeah. Verbatim transcript of an English learner: keep every um, uh, er, repetition, false start and grammar mistake exactly as spoken.';
+            /* no fixed language: learners often drop in words of their own language, and those must be written down too */
+            const lang = o.lang === undefined ? '' : o.lang;
+            const prompt = o.prompt || this.mixPrompt();
             const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), o.ms || 30000);
             try {
                 for (const model of (this.tModels || ['gpt-4o-transcribe', 'gpt-4o-mini-transcribe', 'whisper-1'])) {
@@ -504,14 +505,20 @@
             } finally { clearTimeout(to); }
             return '';
         },
+        /* the hint for the transcriber: an English learner who may mix in words of their own language */
+        mixPrompt() {
+            let m = 'uz'; try { m = (window.LRLP && LRLP.main && LRLP.main()) || 'uz'; } catch (e) { }
+            const EX = { uz: 'Umm, so, uh, I live in Toshkent, near the, the bozor... mening fikrimcha it is, er, juda chiroyli. Hmm, yeah.', ru: 'Umm, so, uh, I live in, ну, in Moscow... I think it is, э-э, очень good. Hmm, yeah.', tr: 'Umm, so, uh, I live in, şey, Istanbul... I think it is, er, çok güzel. Hmm, yeah.', kk: 'Umm, so, uh, I live in Almaty... менің ойымша it is, er, өте good. Hmm, yeah.' };
+            return (EX[m] || 'Umm, so, uh, I think... I think the, the main reason is, er, because I— I really like it. Hmm, yeah.') + ' Verbatim transcript of an English learner who sometimes says words in their own language: write every word exactly as spoken, each in its own language, and keep every um, uh, er, repetition, false start and grammar mistake.';
+        },
         /* text the transcriber invents on silence or noise, or far more words than the time allows */
         junk(t, sec, prompt) {
             if (!t) return true;
             /* on noise the transcriber can echo its own prompt back */
             const nz = (x) => String(x || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-            const nt = nz(t); if (prompt && nt && nz(prompt).indexOf(nt) >= 0) return true;
+            const nt = nz(t); if (prompt && nt && nt.split(' ').length >= 2 && nz(prompt).indexOf(nt) >= 0) return true;
             if (/^(thank you\.?|thanks for watching[.!]?|you\.?|\.|bye\.?|subtitles by .*|please subscribe.*|transcribed by .*|the end\.?)$/i.test(t.trim())) return true;
-            if (/verbatim transcript|keep every um/i.test(t)) return true;
+            if (/verbatim transcript|keep every um|each in its own language/i.test(t)) return true;
             return !!(sec && words(t) > Math.max(12, sec * 5.5));
         },
         /* the verbatim recorder that runs next to live recognition */
@@ -928,12 +935,12 @@
         name: { sil: (t) => (words(t) >= 1 ? 900 : 1500), fin: 350, max: 20, idle: 9000, quiet: 6000 },
         call: { sil: (t) => (words(t) >= 1 ? 900 : 1500), fin: 350, max: 20, idle: 9000, quiet: 6000 },
         yn: { sil: 700, fin: 250, max: 8, idle: 3800, quiet: 99000 },
-        p1: { sil: (t) => (words(t) >= 6 ? 1150 : 1750) + (TRAIL.test(t) ? 900 : 0), fin: finAt(6, 550, 950), max: 60, idle: 10000, quiet: 6500 },
-        work: { sil: (t) => (words(t) >= 4 ? 1100 : 1700) + (TRAIL.test(t) ? 900 : 0), fin: finAt(4, 550, 950), max: 50, idle: 10000, quiet: 6500 },
-        p2r: { sil: (t) => (words(t) >= 6 ? 1150 : 1750) + (TRAIL.test(t) ? 900 : 0), fin: finAt(6, 550, 950), max: 45, idle: 10000, quiet: 6500 },
-        p3: { sil: (t) => (words(t) >= 10 ? 1500 : 2200) + (TRAIL.test(t) ? 900 : 0), fin: finAt(12, 850, 1300), max: 120, idle: 14000, quiet: 8000 },
+        p1: { sil: (t) => (words(t) >= 6 ? 2400 : 3200) + (TRAIL.test(t) ? 1200 : 0), fin: finAt(6, 1700, 2300), max: 60, idle: 10000, quiet: 6500 },
+        work: { sil: (t) => (words(t) >= 4 ? 2200 : 3000) + (TRAIL.test(t) ? 1200 : 0), fin: finAt(4, 1600, 2200), max: 50, idle: 10000, quiet: 6500 },
+        p2r: { sil: (t) => (words(t) >= 6 ? 2400 : 3200) + (TRAIL.test(t) ? 1200 : 0), fin: finAt(6, 1700, 2300), max: 45, idle: 10000, quiet: 6500 },
+        p3: { sil: (t) => (words(t) >= 10 ? 3000 : 3800) + (TRAIL.test(t) ? 1200 : 0), fin: finAt(12, 2300, 2900), max: 120, idle: 14000, quiet: 8000 },
         long: { sil: (t, el) => (el < 45 ? 4500 : 3000), max: 120, idle: 20000, quiet: 10000 },
-        more: { sil: (t) => (words(t) >= 8 ? 2600 : 4000), fin: finAt(8, 1500, NOFIN), max: 60, idle: 9000, quiet: 6000 },
+        more: { sil: (t) => (words(t) >= 8 ? 3200 : 4500), fin: finAt(8, 2400, NOFIN), max: 60, idle: 9000, quiet: 6000 },
         timed: { sil: (t) => (words(t) >= 8 ? 4000 : NOFIN), max: 30, quiet: 8000 }
     };
     function micReady(tok) {
