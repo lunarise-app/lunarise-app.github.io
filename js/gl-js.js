@@ -191,11 +191,11 @@ var SCALES=[1,.80,.64,.50,.40];
 var cv=null,gl=null,pgM=null,UM={},raf=0,t0=0,last=0,alive=false,scroll=false,sT=0,view='dashboard',cur={x:.8,y:.3,r:.3,t:0,a:0,m:0,ca:ICE.u,key:''},tgt=null,cam=[0,0],camT=[0,0],pw=0,ph=0,failed=false,spin=Math.random()*6,sci=0,ema=17,lastTick=0,frozen=false,frozenN=0,settle=0,fcount=0,nebTex=null,nebFb=null,nebW=0,nebH=0,nebAsp=0,nebDone=false,TX={},texKey={A:'',B:'',C:''},texLoad={};
 function strong(){try{return (navigator.deviceMemory||4)>=4&&(navigator.hardwareConcurrency||4)>=6}catch(e){return false}}
 /* the canvas is sized to the large viewport (CSS 100lvh), so the browser bar hiding or showing never stretches or moves it */
-var cW=0,cH=0,ro=null,clock=0,bgTex=null,bgFb=null,bgW=0,bgH=0,bgDirty=true,noFb=false;
+var fresh=0,cW=0,cH=0,ro=null,clock=0,bgTex=null,bgFb=null,bgW=0,bgH=0,bgDirty=true,noFb=false;
 /* until the observer reports, screen size stands in: reading innerWidth here would force an early layout of the whole page */
 function VW(){return cW||(ro?screen.width:innerWidth)}function VH(){return cH||(ro?screen.height:innerHeight)}
 /* the canvas size comes from a ResizeObserver, delivered after layout: reading it never forces a layout */
-function watchSize(){if(ro||!cv||!window.ResizeObserver)return;ro=new ResizeObserver(function(en){var r=en[0].contentRect,w=Math.round(r.width),h=Math.round(r.height);if(!w||!h||(w===cW&&h===cH))return;cW=w;cH=h;size();tgt=null;if(SM&&!alive){sDirty=true;sync()}});ro.observe(cv)}
+function watchSize(){if(ro||!cv||!window.ResizeObserver)return;ro=new ResizeObserver(function(en){var r=en[0].contentRect,w=Math.round(r.width),h=Math.round(r.height);if(!w||!h||(w===cW&&h===cH))return;if(cW&&w===cW&&Math.abs(h-cH)<cH*.3)return;/* only the browser bar moved: keep the sky as it is */cW=w;cH=h;size();tgt=null;if(SM&&!alive){sDirty=true;sync()}});ro.observe(cv)}
 function weak(){try{var m=navigator.deviceMemory||4,c=navigator.hardwareConcurrency||4;return m<=2||c<=1}catch(e){return false}}
 function spaceOn(){return H.classList.contains('th-space')}
 function sh(t,s){var o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){try{console.warn('[gl-space]',gl.getShaderInfoLog(o))}catch(e){}return null}return o}
@@ -226,7 +226,7 @@ function size(){if(!cv)return;if(ro&&!cW)return;
  var dpr=Math.min(window.devicePixelRatio||1,strong()?2:1.5),k=(SM?1:SCALES[Math.min(sci,SCALES.length-1)])*dpr,w=VW()*k,h=VH()*k,mx=SM?1.6e6:weak()?.4e6:(strong()?1.6e6:1e6); /* a still picture is drawn once, so it can be sharp */
  if(w*h>mx){var f=Math.sqrt(mx/(w*h));w*=f;h*=f}
  w=Math.max(160,Math.round(w));h=Math.max(160,Math.round(h));
- if(w!==pw||h!==ph){pw=w;ph=h;cv.width=w;cv.height=h;gl.viewport(0,0,w,h)}
+ if(w!==pw||h!==ph){pw=w;ph=h;cv.width=w;cv.height=h;gl.viewport(0,0,w,h);fresh=2}
  nebDone=false;bgDirty=true}
 function renderNebula(){
  nebDone=true;if(nebTex)try{gl.deleteTexture(nebTex)}catch(e){}nebTex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,nebTex);
@@ -299,7 +299,8 @@ function frame(ts){
  raf=requestAnimationFrame(frame);
  var td=ts-lastTick;lastTick=ts;
  /* while the page scrolls or is touched the sky holds perfectly still and the GPU is left to the page; time does not advance, so nothing jumps when it resumes */
- if(scroll){last=ts;return}
+ if(scroll&&!fresh){last=ts;return}
+ if(fresh)fresh--;
  if(!pw)return;
  if(!ready){if(!gl.getProgramParameter(pgM,PSC.COMPLETION_STATUS_KHR))return;ready=true;
   if(!gl.getProgramParameter(pgM,gl.LINK_STATUS)){try{pgM._s.forEach(function(o){if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.warn('[gl-space]',gl.getShaderInfoLog(o))})}catch(e){}stop();fail();return}
