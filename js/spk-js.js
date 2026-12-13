@@ -379,9 +379,9 @@
     const STT = {
         mode() { return SRC() && !this.srDead ? 'sr' : (window.MediaRecorder && navigator.mediaDevices && aiOk() && !this.recDead) ? 'rec' : 'type'; },
         start(o) {
-            this.stop(); this.o = o; this.base = ''; this.sess = ''; this.interim = ''; this.t0 = Date.now(); this.tFirst = 0; this.tLast = 0; this.conf = []; this.active = true; this.heard = false; this.paused = 0; this.quietSent = false; this.fin = false;
+            this.stop(); this.o = o; this.base = ''; this.sess = ''; this.interim = ''; this.t0 = Date.now(); this.tFirst = 0; this.tLast = 0; this.tSR = 0; this.conf = []; this.active = true; this.heard = false; this.paused = 0; this.quietSent = false; this.fin = false;
             const m = this.mode(); this.m = m;
-            if (m === 'sr') this.srStart(); else if (m === 'rec') this.recStart(); else { this.active = false; return o.onMode && o.onMode('type'); }
+            if (m === 'sr') { this.srStart(); if (this.dualOk()) this.dStart(); } else if (m === 'rec') this.recStart(); else { this.active = false; return o.onMode && o.onMode('type'); }
             this.tick = setInterval(() => this.watch(), 150);
         },
         text() { return (this.base + ' ' + this.sess + ' ' + this.interim).replace(/\s+/g, ' ').trim(); },
@@ -400,12 +400,13 @@
         pause() {
             if (!this.active || this.paused) return; this.paused = Date.now();
             if (this.m === 'sr' && this.r) { try { this.r.stop(); } catch (e) { } }
+            if (this.m === 'sr') { try { if (this.drec && this.drec.state === 'recording') this.drec.pause(); } catch (e) { } }
             else if (this.m === 'rec') { try { if (this.rec && this.rec.state === 'recording') this.rec.pause(); } catch (e) { } }
         },
         resume() {
             if (!this.active || !this.paused) return; const d = Date.now() - this.paused; this.paused = 0;
             this.t0 += d; if (this.tLast) this.tLast += d; if (this.tFirst) this.tFirst += d;
-            if (this.m === 'sr') { if (!this.r) this.srStart(); /* else: the session still closing restarts itself */ }
+            if (this.m === 'sr') { if (!this.r) this.srStart(); /* else: the session still closing restarts itself */ try { if (this.drec && this.drec.state === 'paused') this.drec.resume(); } catch (e) { } }
             else if (this.m === 'rec') { try { if (this.rec && this.rec.state === 'paused') this.rec.resume(); } catch (e) { } }
         },
         srStart() {
@@ -422,7 +423,7 @@
                 }
                 this.sess = fin; this.interim = intr; this.fin = !intr && !!fin;
                 if (this.paused) return;
-                const now = Date.now(); if (!this.tFirst) this.tFirst = now; this.tLast = now; this.heard = true;
+                const now = Date.now(); if (!this.tFirst) this.tFirst = now; this.tLast = now; this.tSR = now; this.heard = true;
                 this.o.onText && this.o.onText(this.text(), intr);
             };
             r.onerror = (ev) => {
@@ -454,7 +455,7 @@
                 this.vad = setInterval(() => {
                     if (this.paused) return;
                     an.getByteTimeDomainData(buf); let s = 0; for (let i = 0; i < buf.length; i++) { const v = (buf[i] - 128) / 128; s += v * v; } const rms = Math.sqrt(s / buf.length);
-                    if (n < 10) { floor += rms / 10; n++; return; }
+                    if (n < 10) { floor = n ? Math.min(floor, rms) : rms; n++; if (n === 10) floor = Math.min(floor, .03); return; }
                     if (rms > Math.max(.02, floor * 2.6 + .008)) { const now = Date.now(); if (!this.tFirst) this.tFirst = now; this.tLast = now; this.heard = true; o.onLevel && o.onLevel(Math.min(1, rms * 6)); }
                 }, 80);
             } catch (e) { }
@@ -464,32 +465,120 @@
             if (!this.active) return; this.active = false; clearInterval(this.tick); const o = this.o;
             const meta = { dur: this.tFirst ? Math.max(1, (this.tLast - this.tFirst) / 1000 + .9) : 0, el: (Date.now() - this.t0) / 1000, conf: this.conf.length ? this.conf.reduce((a, b) => a + b, 0) / this.conf.length : null, mode: this.m };
             if (this.m === 'rec') return this.recFinish(meta);
-            const t = this.text(); this.stop(); o.onDone && o.onDone(t, meta);
+            const t = this.text();
+            if (this.drec) {
+                const v = this.dTake(t, meta); meta.verb = v.p; meta.vheard = v.heard;
+                /* live recognition heard nothing while the recorder heard a real answer: recognition is fighting the microphone here, so write the rest down from recordings */
+                if (!t && v.heard && v.speech > 2500) this.srDead = true;
+            }
+            this.stop(); o.onDone && o.onDone(t, meta);
         },
         /* the recording is written down in the background: the test goes on at once */
         recFinish(meta) {
             const o = this.o, rec = this.rec, heard = this.heard;
             let resolve; const p = new Promise(r => { resolve = r; });
-            const end = () => { const ch = this.chunks || [], mime = this.mime; this.release(); if (!heard || !ch.length) return resolve(''); this.whisper(new Blob(ch, { type: mime })).then(resolve, () => resolve('')); };
+            const end = () => { const ch = this.chunks || [], mime = this.mime; this.release(); if (!heard || !ch.length) return resolve(''); this.whisper(new Blob(ch, { type: mime }), { sec: Math.max(2, meta.el || 0) }).then(resolve, () => resolve('')); };
             try { if (rec && rec.state !== 'inactive') { rec.onstop = end; rec.stop(); } else end(); } catch (e) { end(); }
             o.onDone && o.onDone('', Object.assign(meta, { later: p, heard }));
         },
-        async whisper(blob) {
-            const ext = /mp4|m4a/.test(blob.type) ? 'm4a' : /ogg/.test(blob.type) ? 'ogg' : 'webm';
-            for (const model of ['gpt-4o-mini-transcribe', 'whisper-1']) {
-                try {
-                    const fd = new FormData(); fd.append('file', blob, 'answer.' + ext); fd.append('model', model); fd.append('language', 'en'); fd.append('response_format', 'json'); fd.append('prompt', 'An English learner answering speaking test questions.');
-                    const r = await lrAIFetch('https://api.openai.com/v1/audio/transcriptions', { method: 'POST', headers: { Authorization: bearer() }, body: fd });
-                    if (r.ok) { const j = await r.json(); const t = String(j.text || '').trim(); return /^(thank you\.?|thanks for watching\.?|you\.?|\.)$/i.test(t) ? '' : t; }
-                } catch (e) { }
-            }
+        /* word for word: every um, repeat, false start and mistake is kept, because that is what the learner really said */
+        async whisper(blob, o) {
+            o = o || {}; const ext = /mp4|m4a/.test(blob.type) ? 'm4a' : /ogg/.test(blob.type) ? 'ogg' : 'webm';
+            const lang = o.lang === undefined ? 'en' : o.lang;
+            const prompt = o.prompt || 'Umm, so, uh, I think... I think the, the main reason is, er, because I— I really like it. Hmm, yeah. Verbatim transcript of an English learner: keep every um, uh, er, repetition, false start and grammar mistake exactly as spoken.';
+            const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), o.ms || 30000);
+            try {
+                for (const model of (this.tModels || ['gpt-4o-transcribe', 'gpt-4o-mini-transcribe', 'whisper-1'])) {
+                    try {
+                        const fd = new FormData(); fd.append('file', blob, 'answer.' + ext); fd.append('model', model); if (lang) fd.append('language', lang); fd.append('response_format', 'json'); fd.append('temperature', '0'); fd.append('prompt', prompt);
+                        const r = await lrAIFetch('https://api.openai.com/v1/audio/transcriptions', { method: 'POST', signal: ctl.signal, headers: { Authorization: bearer() }, body: fd });
+                        if (r.ok) {
+                            const j = await r.json(); const t = String(j.text || '').trim();
+                            /* remember the first model that works, so the next answer does not wait for one that is not available */
+                            if (!this.tModels || this.tModels[0] !== model) this.tModels = ['gpt-4o-transcribe', 'gpt-4o-mini-transcribe', 'whisper-1'].slice(['gpt-4o-transcribe', 'gpt-4o-mini-transcribe', 'whisper-1'].indexOf(model));
+                            return STT.junk(t, o.sec) ? '' : t;
+                        }
+                        if (r.status === 401 || r.status === 429) break;
+                    } catch (e) { if (ctl.signal.aborted) break; }
+                }
+            } finally { clearTimeout(to); }
             return '';
+        },
+        /* text the transcriber invents on silence or noise, or far more words than the time allows */
+        junk(t, sec) {
+            if (!t) return true;
+            if (/^(thank you\.?|thanks for watching[.!]?|you\.?|\.|bye\.?|subtitles by .*|please subscribe.*|transcribed by .*|the end\.?)$/i.test(t.trim())) return true;
+            if (/verbatim transcript|keep every um/i.test(t)) return true;
+            return !!(sec && words(t) > Math.max(12, sec * 5.5));
+        },
+        /* the verbatim recorder that runs next to live recognition */
+        dualOk() {
+            if (!(window.MediaRecorder && navigator.mediaDevices && navigator.mediaDevices.getUserMedia && aiOk())) return false;
+            try { if (localStorage.getItem('lr_spk_dual') === '0') return false; } catch (e) { }
+            return true;
+        },
+        async dStart() {
+            const gen = this.dGen = (this.dGen || 0) + 1; let stream;
+            try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); } catch (e) { return; }
+            if (!this.active || this.m !== 'sr' || gen !== this.dGen) { stream.getTracks().forEach(t => t.stop()); return; }
+            const mimes = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus']; const mime = mimes.find(m => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || '';
+            let rec; try { rec = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined); } catch (e) { stream.getTracks().forEach(t => t.stop()); return; }
+            const D = { stream, rec, ch: [], mime: rec.mimeType || mime || 'audio/webm', speech: 0, heard: false, t0: Date.now() };
+            rec.ondataavailable = (e) => { if (e.data && e.data.size) D.ch.push(e.data); };
+            try {
+                const ctx = TTS.ctx(); if (ctx && ctx.state === 'suspended') ctx.resume();
+                const an = ctx.createAnalyser(); an.fftSize = 1024; const src = ctx.createMediaStreamSource(stream); src.connect(an); D.src = src; const buf = new Uint8Array(an.fftSize); let floor = 0, n = 0;
+                D.vad = setInterval(() => {
+                    if (this.paused || !this.active) return;
+                    an.getByteTimeDomainData(buf); let s = 0; for (let i = 0; i < buf.length; i++) { const v = (buf[i] - 128) / 128; s += v * v; } const rms = Math.sqrt(s / buf.length);
+                    if (n < 10) { floor = n ? Math.min(floor, rms) : rms; n++; if (n === 10) floor = Math.min(floor, .03); return; }
+                    if (rms > Math.max(.022, floor * 2.8 + .01)) {
+                        D.speech += 80; D.heard = true; const o = this.o; o && o.onLevel && o.onLevel(Math.min(1, rms * 6), true);
+                        /* keep listening while the voice goes on, even when recognition is a little behind */
+                        const nw = Date.now(); if (this.heard && this.tSR && nw - this.tSR < 3000) this.tLast = Math.max(this.tLast, nw - 250);
+                    }
+                }, 80);
+            } catch (e) { }
+            this.drec = rec; this.dD = D;
+            try { rec.start(500); if (this.paused) rec.pause(); } catch (e) { this.dKill(); }
+        },
+        /* stop the recorder and write the answer down; resolves to the verbatim text, or to what live recognition heard */
+        dTake(srText, meta) {
+            const D = this.dD, rec = this.drec; this.drec = null; this.dD = null; this.dGen = (this.dGen || 0) + 1;
+            const heard = !!(D && D.heard), speech = D ? D.speech : 0;
+            const p = new Promise(resolve => {
+                if (!D) return resolve(srText);
+                const end = () => {
+                    clearInterval(D.vad); try { D.src && D.src.disconnect(); } catch (e) { } D.stream.getTracks().forEach(t => t.stop());
+                    if (!D.ch.length || (!heard && !srText)) return resolve(srText);
+                    const sec = Math.max(2, (meta && meta.el) || (Date.now() - D.t0) / 1000);
+                    this.whisper(new Blob(D.ch, { type: D.mime }), { sec }).then(t => resolve(STT.pickVerb(t, srText)), () => resolve(srText));
+                };
+                try { if (rec && rec.state !== 'inactive') { rec.onstop = end; rec.stop(); } else end(); } catch (e) { end(); }
+            });
+            return { p, heard, speech };
+        },
+        /* the recording wins when it is a fair copy of the answer; otherwise keep what live recognition heard */
+        pickVerb(v, sr) {
+            v = String(v || '').trim(); sr = String(sr || '').trim();
+            if (!v) return sr; if (!sr) return v;
+            const a = words(v), b = words(sr);
+            if (a < b * .55) return sr;
+            const set = new Set((sr.toLowerCase().match(/[a-z']+/g) || []));
+            const vw = v.toLowerCase().match(/[a-z']+/g) || [];
+            const shared = vw.filter(w => set.has(w)).length;
+            return b >= 4 && shared < Math.min(b, vw.length) * .3 ? sr : v;
+        },
+        dKill() {
+            const D = this.dD, rec = this.drec; this.drec = null; this.dD = null; this.dGen = (this.dGen || 0) + 1;
+            try { if (rec) { rec.onstop = null; if (rec.state !== 'inactive') rec.stop(); } } catch (e) { }
+            if (D) { clearInterval(D.vad); try { D.src && D.src.disconnect(); } catch (e) { } D.stream.getTracks().forEach(t => t.stop()); }
         },
         release() { clearInterval(this.vad); this.vad = 0; try { this.src && this.src.disconnect(); } catch (e) { } this.src = null; if (this.stream) { this.stream.getTracks().forEach(t => t.stop()); this.stream = null; } this.rec = null; },
         stop() {
             this.active = false; this.paused = 0; clearInterval(this.tick);
             const r = this.r; this.r = null; if (r) { try { r.onend = null; r.onresult = null; r.onerror = null; r.abort(); } catch (e) { } }
-            if (this.rec) { try { this.rec.onstop = null; if (this.rec.state !== 'inactive') this.rec.stop(); } catch (e) { } } this.release();
+            if (this.rec) { try { this.rec.onstop = null; if (this.rec.state !== 'inactive') this.rec.stop(); } catch (e) { } } this.release(); this.dKill();
         }
     };
 
@@ -705,6 +794,15 @@
         if (a === 'resume') { sheet(); return resume(); }
         if (a === 'again') return restart();
         if (a === 'menu') return close();
+        if (a === 'sfl') return toSuflyor();
+    }
+    /* the same questions again, now with the prompter that helps when you get stuck */
+    function sflItems() {
+        return SP.ans.filter(a => a.q && !/full name|what shall i call you/i.test(a.q)).map(a => ({ q: a.card ? a.card.t : a.q, part: a.part, sec: a.sec, card: a.card || null, view: a.view || null, last: a.a || '' }));
+    }
+    function toSuflyor() {
+        const items = sflItems(), exam = SP.exam; close();
+        setTimeout(() => { try { window.SFL && SFL.open({ exam, items, from: 'result' }); } catch (e) { console.warn('sfl', e); } }, 420);
     }
     function sheet(html) {
         const s = $('spk-sheet'); if (!s) return;
@@ -861,7 +959,16 @@
                     if (why === 'network') toast('Speech recognition needs the internet. Trying another way…');
                     hear(kind, s, tok, max).then(fin);
                 },
-                onDone: (t, meta) => { SP.lastLen = 0; fin({ t: t || '', meta }); }
+                onDone: (t, meta) => {
+                    SP.lastLen = 0;
+                    if (!t && meta && meta.verb && meta.vheard) {
+                        /* live recognition missed it but the recorder heard an answer: wait a moment for the written copy */
+                        setState('think'); $('spk-youl').innerHTML = '<span class="it">Writing down your answer…</span>';
+                        Promise.race([meta.verb, sleep(9000).then(() => '')]).then(v => { if (tok !== SP.tok) return; if (v) CAP.you(v); meta.verb = null; fin({ t: v || '', meta }); });
+                        return;
+                    }
+                    fin({ t: t || '', meta });
+                }
             }));
             if (!SP.mic) STT.pause();
             return () => { if (STT.o && STT.active) STT.stop(); };
@@ -884,10 +991,20 @@
             return () => { clearInterval(iv); SP.prepSkip = null; $('spk-ready').hidden = true; };
         });
     }
+    /* an answer and its follow-up, each written down word for word when a recording exists */
+    function joinVerb(v1, t1, v2, t2) {
+        if (!v1 && !v2) return null;
+        return Promise.all([v1 || Promise.resolve(t1), v2 || Promise.resolve(t2)]).then(([a, b]) => ((a || t1) + ' … ' + (b || t2)).trim(), () => (t1 + ' … ' + t2).trim());
+    }
     function record(s, r, extra) {
         const meta = r.meta || {}, a = { q: s.q, part: s.part, sec: s.sec, a: r.t || '', w: words(r.t), dur: Math.round(meta.dur || 0), conf: meta.conf, typed: !!meta.typed, target: s.target, card: s.k === 'p2' ? s.card : null, view: s.view || null };
         Object.assign(a, extra || {});
-        if (meta.later) { a.pending = true; const p = meta.later.then(t => { a.a = (a.a + ' ' + (t || '')).trim(); a.w = words(a.a); a.pending = false; }); SP.pend.push(p); }
+        if (meta.later) { a.pending = true; a.verbatim = true; const p = meta.later.then(t => { a.a = (a.a + ' ' + (t || '')).trim(); a.w = words(a.a); a.pending = false; }); SP.pend.push(p); }
+        else if (meta.verb) {
+            a.pending = true; a.srText = a.a;
+            const p = meta.verb.then(v => { v = String(v || '').trim(); if (v && v !== a.srText) { a.a = v; a.w = words(v); a.verbatim = true; } a.pending = false; }, () => { a.pending = false; });
+            SP.pend.push(p);
+        }
         SP.ans.push(a); return a;
     }
 
@@ -977,7 +1094,7 @@
                 fu = followUp(s, t);
                 if (!await sayAll([fu], tok)) { s.again = L; return; }
                 const r2 = await hear(s.kind, s, tok); if (!r2) { s.again = L; return; }
-                if (r2.t) { r.t = (t + ' … ' + r2.t).trim(); r.meta.dur = (r.meta.dur || 0) + (r2.meta.dur || 0); }
+                if (r2.t) { r.meta.verb = joinVerb(r.meta.verb, t, r2.meta.verb, r2.t); r.t = (t + ' … ' + r2.t).trim(); r.meta.dur = (r.meta.dur || 0) + (r2.meta.dur || 0); }
             }
             record(s, r, fu ? { fu } : null); return next();
         }
@@ -998,7 +1115,7 @@
         if (!r.meta.later && el < 55 && words(t) >= 8) {
             if (!await sayAll(['Can you tell me anything more about that?'], tok)) return;
             const r2 = await hear('more', s, tok, Math.max(20, 120 - el)); if (!r2) return;
-            if (r2.t) { r.t = (t + ' … ' + r2.t).trim(); r.meta.dur = (r.meta.dur || 0) + (r2.meta.dur || 0); }
+            if (r2.t) { r.meta.verb = joinVerb(r.meta.verb, t, r2.meta.verb, r2.t); r.t = (t + ' … ' + r2.t).trim(); r.meta.dur = (r.meta.dur || 0) + (r2.meta.dur || 0); }
         }
         ring(null); record(s, r); next();
     }
@@ -1097,7 +1214,7 @@
         const f = FILLERS.map(w => [w, cnt(w)]).filter(x => x[1] >= (x[0] === 'like' ? 4 : 1)).sort((a, b) => b[1] - a[1]).slice(0, 6);
         const wk = WEAK.map(w => [w, cnt(w)]).filter(x => x[1] >= 3).sort((a, b) => b[1] - a[1]).slice(0, 4);
         const chips = (arr, cls) => arr.map(x => `<span class="spr-fc ${cls}">${esc(x[0])} <b>×${x[1]}</b></span>`).join('');
-        const tip = f.length ? 'Fillers are normal, but too many make you sound unsure. Pause silently for a second instead of saying “um”.' : 'No filler words found. Your speech sounds clean. (Speech recognition can hide some “um” and “uh”.)';
+        const tip = f.length ? 'Fillers are normal, but too many make you sound unsure. Pause silently for a second instead of saying “um”.' : SP.ans.some(a => a.verbatim) ? 'No filler words found. Your answers were written down word for word, and your speech sounds clean.' : 'No filler words found. Your speech sounds clean. (Speech recognition can hide some “um” and “uh”.)';
         return `<section class="spr-box"><h4>Filler words and repeated words</h4>${f.length || wk.length ? `<div class="spr-fcs">${chips(f, 'f')}${chips(wk, 'w')}</div>` : ''}<p class="spr-tip">${tip}${wk.length ? ' Try stronger words instead of ' + wk.map(x => '“' + esc(x[0]) + '”').join(', ') + '.' : ''}</p></section>`;
     }
     function stats() {
@@ -1123,12 +1240,12 @@
     async function aiScore() {
         const S = stats(), ielts = SP.exam === 'ielts';
         const qOf = (a) => a.card ? a.card.t + ' (You should say: ' + a.card.b.join('; ') + '; and explain ' + a.card.x + ')' : a.view && a.view.arg ? 'Balanced argument on the statement: "' + a.view.arg.s + '"' : a.view && a.view.pic ? a.view.pic.t + ' ' + a.view.pic.q.join(' ') : a.q;
-        const lines = SP.ans.map((a, i) => `Q${i + 1} [Part ${a.sec || a.part}] ${qOf(a)}${a.fu ? ' (follow-up: ' + a.fu + ')' : ''}\nA${i + 1} (${a.typed ? 'typed' : a.dur + 's speaking, ' + a.w + ' words' + (a.dur ? ', ' + Math.round(a.w / (a.dur / 60)) + ' wpm' : '')}): ${a.a || '(no answer)'}`).join('\n');
+        const lines = SP.ans.map((a, i) => `Q${i + 1} [Part ${a.sec || a.part}] ${qOf(a)}${a.fu ? ' (follow-up: ' + a.fu + ')' : ''}\nA${i + 1} (${a.typed ? 'typed' : (a.verbatim ? 'verbatim, ' : '') + a.dur + 's speaking, ' + a.w + ' words' + (a.dur ? ', ' + Math.round(a.w / (a.dur / 60)) + ' wpm' : '')}): ${a.a || '(no answer)'}`).join('\n');
         const crit = 'Fluency and Coherence, Lexical Resource, Grammatical Range and Accuracy, Pronunciation';
         const sys = (ielts
             ? `You are a certified IELTS speaking examiner. Mark ONLY the candidate's answers with the official IELTS speaking band descriptors (${crit}).`
             : `You are a certified examiner for the Uzbekistan national CEFR multilevel speaking test (computer-based: Part 1.1 three personal questions, 30 s each; Part 1.2 comparing two pictures, 45/30/30 s; Part 2 one picture with three questions, 2 minutes; Part 3 a balanced argument for and against a statement, 2 minutes). Mark ONLY the candidate's answers on the multilevel 0-75 scale (65-75 = C1, 51-64 = B2, 38-50 = B1, 0-37 = below B1), judging ${crit}, task achievement and answer length for the time given.`) +
-            ` The answers come from automatic speech recognition: ignore missing punctuation and capital letters; a few words may be misrecognised. Pronunciation can only be estimated from indirect evidence (recognition confidence and how cleanly the speech was recognised): be cautious and say it is an estimate. Very short or missing answers lower the score; answers under 10 words cannot reach band 6. Be realistic and consistent.
+            ` The answers come from automatic speech recognition: ignore missing punctuation and capital letters; a few words may be misrecognised. Answers marked "verbatim" were written down word for word from a recording, with every um, uh, repetition and false start kept: use these as evidence for Fluency and Coherence, do not count them as grammar mistakes, and do not copy fillers into "fixes". Pronunciation can only be estimated from indirect evidence (recognition confidence and how cleanly the speech was recognised): be cautious and say it is an estimate. Very short or missing answers lower the score; answers under 10 words cannot reach band 6. Be realistic and consistent.
 Return ONLY minified JSON: {"overall":number,"score75":number,"cefr":"A1|A2|B1|B2|C1|C2","fc":{"band":number,"note":string},"lr":{"band":number,"note":string},"gra":{"band":number,"note":string},"pron":{"band":number,"note":string},"summary":string,"strengths":[string],"fixes":[{"you":string,"better":string,"why":string}],"answers":[{"i":number,"better":string}],"next":[string]}.
 "overall" and the four criterion bands are IELTS-style bands 0-9 in 0.5 steps; "score75" is the multilevel score 0-75 that matches them. Notes max 22 words. "fixes": up to 6 real mistakes copied from the answers with a corrected version and a short reason. "answers": for up to 3 of the weakest answers (i = question number), a natural model version of what the candidate wanted to say (band 8 / C1), max 70 words each. "strengths": 2-3 items. "next": 3 practical steps. Simple, clear English.`;
         const user = `${ielts ? 'IELTS Speaking' : 'CEFR multilevel Speaking'}: ${SP.mini ? 'two Part 1 questions' : SP.part ? 'Part ' + SP.part + ' only' : 'full test'}.\nAverage speaking rate: ${S.wpm || 'unknown'} wpm. Speech-recognition confidence: ${S.conf ? S.conf.toFixed(2) : 'not available'}.\n\n${lines}`.slice(0, 14000);
@@ -1176,8 +1293,9 @@ Return ONLY minified JSON: {"overall":number,"score75":number,"cefr":"A1|A2|B1|B
             ${o.local ? `<p class="spr-local">Check your internet and practise again to get full examiner notes, corrections and model answers.</p>` : ''}
             ${(o.strengths || []).length ? `<section class="spr-box"><h4>What you did well</h4><ul class="spr-ok">${o.strengths.map(x => `<li>${esc(x)}</li>`).join('')}</ul></section>` : ''}
             ${(o.fixes || []).length ? `<section class="spr-box"><h4>Fix these mistakes</h4>${o.fixes.slice(0, 6).map(f => `<div class="spr-fix"><p class="y">${esc(f.you)}</p><p class="b">${esc(f.better)}</p>${f.why ? `<small>${esc(f.why)}</small>` : ''}</div>`).join('')}</section>` : ''}
-            ${fillerHtml()}<section class="spr-box"><h4>Your answers</h4>${SP.ans.map((a, i) => `<details class="spr-a"${better[i + 1] ? ' open' : ''}><summary><span>Part ${esc(a.sec || a.part)}</span>${esc(a.card ? a.card.t : a.q)}</summary><p class="you">${a.a ? esc(a.a) : '<em>No answer</em>'}</p><small>${a.typed ? 'Typed' : a.dur ? mmss(a.dur) + ' · ' + a.w + ' words' : ''}</small>${better[i + 1] ? `<div class="spr-better"><b>Model answer</b><p>${esc(better[i + 1])}</p></div>` : ''}</details>`).join('')}</section>
+            ${fillerHtml()}<section class="spr-box"><h4>Your answers</h4>${SP.ans.map((a, i) => `<details class="spr-a"${better[i + 1] ? ' open' : ''}><summary><span>Part ${esc(a.sec || a.part)}</span>${esc(a.card ? a.card.t : a.q)}</summary><p class="you">${a.a ? esc(a.a) : '<em>No answer</em>'}</p><small>${a.typed ? 'Typed' : a.dur ? mmss(a.dur) + ' · ' + a.w + ' words' + (a.verbatim ? ' · word for word' : '') : ''}</small>${better[i + 1] ? `<div class="spr-better"><b>Model answer</b><p>${esc(better[i + 1])}</p></div>` : ''}</details>`).join('')}</section>
             ${(o.next || []).length ? `<section class="spr-box"><h4>Next steps</h4><ol>${o.next.slice(0, 4).map(x => `<li>${esc(x)}</li>`).join('')}</ol></section>` : ''}
+            ${window.SFL && sflItems().length ? `<button class="spr-sfl" data-a="sfl"><span class="spr-sfl-i" aria-hidden="true"></span><span><b>Practise these with Suflyor</b><small>The same questions with a live prompter. Get stuck? Say the word in your own language.</small></span></button>` : ''}
             <div class="spr-btns"><button class="spk-btn p" data-a="again">Practise again</button><button class="spk-btn ghost" data-a="menu">Choose another test</button></div>
         </div>`;
         $('spk-res').scrollTop = 0;
@@ -1238,7 +1356,18 @@ Return ONLY minified JSON: {"overall":number,"score75":number,"cefr":"A1|A2|B1|B
         sel(p) { SEL.part = p; rerenderLauncher(); },
         set(k, v) { SET[k] = v; saveSet(); rerenderLauncher(); },
         mini() { miniStart(); },
-        _SP: SP, _STT: STT, _TTS: TTS, _build: buildSteps, _stop: () => close(), _open: openTest
+        _SP: SP, _STT: STT, _TTS: TTS, _build: buildSteps, _stop: () => close(), _open: openTest,
+        /* for Suflyor: the same listening, voice and question banks */
+        isOpen: () => SP.open,
+        speak(text) { const tok = ++SP.tok; return TTS.say(text, tok, NOCAP); },
+        hush() { SP.tok++; TTS.stop(); },
+        voiceLevel() { try { return TTS.frame(); } catch (e) { return 0; } },
+        media: (item) => mediaHtml({ k: item.card ? 'p2' : 'c', stage: 1, card: item.card, view: item.view }),
+        questions(exam, part) {
+            const st = buildSteps(exam, part); SP.branch = null;
+            return st.filter(x => (x.k === 'ask' && x.kind !== 'name' && x.kind !== 'call') || x.k === 'p2' || x.k === 'c').map(x => ({ q: x.k === 'p2' ? x.card.t : x.view && x.view.pic ? x.view.pic.t : x.view && x.view.arg ? x.view.arg.s : x.q, part: x.part, sec: x.sec, card: x.k === 'p2' ? x.card : null, view: x.view || null, t: x.t || (x.k === 'p2' ? 120 : x.part === 3 ? 60 : 40) }));
+        },
+        words
     };
     /* hook into the Exams page */
     window.certSpeak = function () { return launcherHtml(); };
