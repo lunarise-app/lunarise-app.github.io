@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" class="dark">
-<head><meta charset="UTF-8"><script>try{if(localStorage.getItem('lr_layout')==='cards')document.documentElement.classList.add('lr-cards')}catch(e){}</script><!--v112:head--><script id="lr-v112">(function(){try{
+<head><script>/* the offline cache is registered for every visitor, the installed app and the Play Store app included, as soon as the page has loaded */if('serviceWorker' in navigator&&window.isSecureContext)addEventListener('load',function(){setTimeout(function(){navigator.serviceWorker.getRegistration('./').then(function(r){if(!r)return navigator.serviceWorker.register('sw.js',{scope:'./'})}).catch(function(){})},1500)});</script><meta charset="UTF-8"><script>try{if(localStorage.getItem('lr_layout')==='cards')document.documentElement.classList.add('lr-cards')}catch(e){}</script><!--v112:head--><script id="lr-v112">(function(){try{
 var ua=navigator.userAgent||'',H=document.documentElement;
 /* speed-test robots and crawlers get the plain page: no opening film, no WebGL space (same content) */
 var lab=/Lighthouse|HeadlessChrome|PTST|GTmetrix|Googlebot|bingbot|Chrome-Lighthouse/i.test(ua)||navigator.webdriver===true;
@@ -62,13 +62,15 @@ if(kind==='phone'){var t=0;var re=function(){clearTimeout(t);t=setTimeout(put,25
         var drop = function () { lock = false; try { ov.remove(); st.remove(); } catch (e) { } };
         var fin = false, t = setTimeout(function () { if (!fin) { fin = true; drop(); } }, 9000);
         fetch(DBURL + '/club/cfg/push/server.json').then(function (r) { return r.json(); }).then(function (url) {
-            if (typeof url !== 'string' || !/^https:\/\//.test(url)) throw 0;
+            if (typeof url !== 'string' || !/^https:\/\/script\.google\.com\/macros\/s\/[\w-]{20,120}\/exec$/.test(url)) throw 0;
             return fetch(url, { method: 'POST', body: JSON.stringify({ op: 'acct_get', id: tok }) });
         }).then(function (r) { return r.json(); }).then(function (j) {
             if (!j || !j.ok || !j.snap) throw 0;
             var o = JSON.parse(j.snap); if (!o || !o.k || !o.k.lunarise_user) throw 0;
             lock = false;
-            Object.keys(o.k).forEach(function (k) { if (typeof o.k[k] === 'string') try { osi.call(localStorage, k, o.k[k]); } catch (e) { } });
+            /* only the app's own progress keys are restored: the same list the normal cloud sync uses */
+            var SKIP0 = /^(lunarise_ai_key|lr_acct|lr_tw_|lr_geo|lr_hi|lr_fs|lr_own|lr_owner|lr_adm|lr_gadm|lr_sup_|lr_ctl_ack|lr_tg_user|lr_live|lr_news|lr_vlast|lr_spk_last|lunarise_perf2|lunarise_lite|lr_test|lr_gr_done)/;
+            Object.keys(o.k).forEach(function (k) { if (typeof o.k[k] === 'string' && /^(lunarise_|lr_|lc_|lq_)/.test(k) && !SKIP0.test(k) && !/_cache2?$/.test(k)) try { osi.call(localStorage, k, o.k[k]); } catch (e) { } });
             try { var u = JSON.parse(o.k.lunarise_user); u.registered = true; osi.call(localStorage, 'lunarise_user', JSON.stringify(u)); } catch (e) { }
             lock = true;
             try { localStorage.setItem('lr_acct', tok); sessionStorage.setItem('lr_reg_asked', '1'); } catch (e) { }
@@ -364,7 +366,7 @@ html.ib-arrow #lr-ib .ib-go{visibility:hidden}
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@500;600;700;800;900&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-    <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js" integrity="sha384-HAH79XdRvHr6axVGh4xQWVCp14kcd32bNk4Xu0sHDHtFQ42n6BAM8ykvB47dGz6D" crossorigin="anonymous"></script>
     
     <style>
         body {
@@ -8883,7 +8885,7 @@ html.o3-open #lr-ib{display:none!important}
     function cookie() { var m = /(?:^|;\s*)lr_acct=([a-z0-9]{16,48})/.exec(D.cookie); return m ? m[1] : ''; }
     function setCookie(id) { try { D.cookie = 'lr_acct=' + id + ';max-age=63072000;path=/;SameSite=Lax;Secure'; } catch (e) { } }
     var srvP = null;
-    function server() { return srvP || (srvP = fetch(DBURL + '/club/cfg/push/server.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (s) { return typeof s === 'string' && /^https:\/\//.test(s) ? s : null; }).catch(function () { return null; }).then(function (s) { if (!s) srvP = null; return s; })); }
+    function server() { return srvP || (srvP = fetch(DBURL + '/club/cfg/push/server.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (s) { return typeof s === 'string' && /^https:\/\/script\.google\.com\/macros\/s\/[\w-]{20,120}\/exec$/.test(s) ? s : null; }).catch(function () { return null; }).then(function (s) { if (!s) srvP = null; return s; })); }
     function call(body, ms, keep) {
         return server().then(function (url) {
             if (!url) throw new Error('nosrv');
@@ -9008,7 +9010,14 @@ html.o3-open #lr-ib{display:none!important}
             try { if (window.firebase && firebase.apps.length) firebase.auth().signOut(); } catch (e) { }
             setTimeout(function () { location.replace(location.pathname + '?nointro=1'); }, 400);
         };
-        (id ? gTok().then(function (tk) { return call({ op: 'acct_del', id: id, idToken: tk || undefined }, 8000); }) : Promise.resolve()).then(fin, fin);
+        /* the copy on this phone is wiped only once the cloud copy is gone (or the server says there is none):
+           when the server cannot be reached nothing is wiped, so the learner can try again and the account code still works */
+        (id ? gTok().then(function (tk) { return call({ op: 'acct_del', id: id, idToken: tk || undefined }, 15000); }) : Promise.resolve()).then(fin, function (e) {
+            var m = String(e && e.message || '');
+            if (m && m !== 'net' && m !== 'nosrv' && m !== 'fail') return fin();
+            btn.disabled = false; btn.__arm = 0;
+            btn.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> Could not reach the server. Nothing was deleted. Tap to try again';
+        });
     }
     window.LRACCT = { push: push, ui: ui, tag: tag, untag: untag, code: function () { return pretty(myId()); }, restore: fromCode };
     if (D.readyState === 'complete') setTimeout(wire, 500); else addEventListener('load', function () { setTimeout(wire, 500); });
@@ -14693,7 +14702,7 @@ if (typeof module !== 'undefined') module.exports = LunaChess;
 
     </script>
 
-    <script src="js/part04.js?v=aa317e0f9a"></script>
+    <script src="js/part04.js?v=037e3b56d6"></script>
 
 <div id="grammar-lesson-modal" class="hidden fixed inset-0 z-[100] bg-slate-950/90 backdrop-blur-md p-3 sm:p-6 overflow-y-auto">
     <div class="grammar-modal-pro max-w-5xl mx-auto my-4 glass-card rounded-3xl border border-violet-500/30 shadow-2xl overflow-hidden">
@@ -14881,7 +14890,7 @@ if (typeof module !== 'undefined') module.exports = LunaChess;
 <!--cball:js--><script id="cball-js" src="js/cball-js.js?v=f398431ffb"></script><!--/cball:js-->
 <!--spk:js--><script id="spk-js" src="js/spk-js.js?v=1f3ecae27b"></script><!--/spk:js-->
 <!--sfl:js--><script id="sfl-js" src="js/sfl-js.js?v=e79e2d4188"></script><!--/sfl:js-->
-<!--club:js--><script id="club-js" src="js/club-js.js?v=5ea986f11f"></script><!--/club:js--><!--rm:js--><script id="rm-js" src="js/rm-js.js?v=ac06ac3484"></script><!--/rm:js-->
+<!--club:js--><script id="club-js" src="js/club-js.js?v=f9fe7a1a5a"></script><!--/club:js--><!--rm:js--><script id="rm-js" src="js/rm-js.js?v=ac06ac3484"></script><!--/rm:js-->
 <!--ux:js--><script id="ux-js" src="js/ux-js.js?v=a2072f54c0"></script>
 <script id="lrw-js">
 /* ===== Word languages: one list of 14 (Uzbek and Russian included) in the Dictionary, the Hub's Quick lookup,
@@ -15693,7 +15702,7 @@ if (typeof module !== 'undefined') module.exports = LunaChess;
 </script><!--/rs:js-->
 <!--bk:js--><script id="bk-js" src="js/bk-js.js?v=4cef49a447"></script><!--/bk:js-->
 <!--gx:js--><script id="gx-js" src="js/gx-js.js?v=d76dcd4104"></script><!--/gx:js-->
-<!--ax:js--><script id="ax-js" src="js/ax-js.js?v=9cd373a019"></script><!--/ax:js-->
+<!--ax:js--><script id="ax-js" src="js/ax-js.js?v=195d551de5"></script><!--/ax:js-->
 <!--mv:js--><script id="mv-js" src="js/mv-js.js?v=e000c530cd"></script><!--/mv:js-->
 <!--sg:js--><script id="sg-js">
 /* ===== Smooth guard: a device that cannot keep the full effects smooth gets Lite mode by itself (once) =====
@@ -15729,9 +15738,9 @@ if (typeof module !== 'undefined') module.exports = LunaChess;
     if (document.readyState === 'complete') go(); else addEventListener('load', go);
 })();
 </script><!--/sg:js-->
-<!--ob3:js--><script id="ob3-js" src="js/ob3-js.js?v=ec33b78674"></script><!--/ob3:js-->
-<!--adm:js--><script id="adm-js" src="js/adm-js.js?v=9910792c2a"></script><!--/adm:js-->
-<!--hs:js--><script id="hs-js" src="js/hs-js.js?v=b4eac279a9"></script><script id="ib-js2">
+<!--ob3:js--><script id="ob3-js" src="js/ob3-js.js?v=f3a32f4cfe"></script><!--/ob3:js-->
+<!--adm:js--><script id="adm-js" src="js/adm-js.js?v=fd47a57c8c"></script><!--/adm:js-->
+<!--hs:js--><script id="hs-js" src="js/hs-js.js?v=91d9eccc2d"></script><script id="ib-js2">
 /* ===== The owner's live alert: when someone writes and LunaRise is open, a banner slides in from the top with a soft chime
    (when LunaRise is closed, the phone shows the usual notification with its sound). ===== */
 (function () {
@@ -15856,7 +15865,7 @@ if (typeof module !== 'undefined') module.exports = LunaChess;
         busy = true;
         try {
             if (!srv) srv = await fetch(DB + '/club/cfg/push/server.json').then(r => r.ok ? r.json() : null).catch(() => null);
-            if (typeof srv !== 'string' || !/^https:\/\//.test(srv)) throw 0;
+            if (typeof srv !== 'string' || !/^https:\/\/script\.google\.com\/macros\/s\/[\w-]{20,120}\/exec$/.test(srv)) throw 0;
             const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 20000);
             const j = await fetch(srv + '?live=1', { signal: ctl.signal }).then(r => r.json()).finally(() => clearTimeout(to));
             if (j && j.ok) { D = { at: Date.now(), yt: j.yt || [], tg: j.tg || [] }; LS.set('lr_live', D); index(); }
@@ -15873,7 +15882,7 @@ if (typeof module !== 'undefined') module.exports = LunaChess;
     try { caches.open('lr-prefs').then(c => c.put('/lr-ta', new Response(JSON.stringify({ on: alertsOn() ? 1 : 0 })))); } catch (e) { }
     window.LRLIVE = { pic: (kind, h) => pics[kind][String(h || '').replace(/^@/, '').toLowerCase()] || '', load, paint, _d: () => D };
 })();
-</script><script id="xp-js" src="js/xp-js.js?v=c9e332d6cb"></script><script id="ig-js" src="js/ig-js.js?v=e48e1aadf3"></script><script id="gv-js" src="js/gv-js.js?v=64636b44f7"></script><script id="lp-js">
+</script><script id="xp-js" src="js/xp-js.js?v=e50e744172"></script><script id="ig-js" src="js/ig-js.js?v=e48e1aadf3"></script><script id="gv-js" src="js/gv-js.js?v=64636b44f7"></script><script id="lp-js">
 
 window.LRLP = (function () {
     const D = document, R = {};
@@ -16518,7 +16527,9 @@ void main(){
     function limits() { const p = planOf(); return p ? { ai: p.ai, wr: p.wr, sp: p.sp, mock: p.mock } : FREE; }
     function used() { try { const x = JSON.parse(localStorage.getItem('lr_ai_use') || 'null'); return x && x.d === day() ? x : { d: day(), n: 0 }; } catch (e) { return { d: day(), n: 0 }; } }
     function bump() { const x = used(); x.n++; try { localStorage.setItem('lr_ai_use', JSON.stringify(x)); } catch (e) { } return x.n; }
-    window.LR_LIMITS = { on: true, limits, used: () => used().n, plan: planOf, bump,
+    /* a request that never got an answer (no internet, server busy) gives its place back */
+    function refund() { const x = used(); if (x.n > 0) x.n--; try { localStorage.setItem('lr_ai_use', JSON.stringify(x)); } catch (e) { } }
+    window.LR_LIMITS = { on: true, limits, used: () => used().n, plan: planOf, bump, refund,
         /* true when one more AI request is allowed today (counts it); shows a friendly message when it is not */
         take() { const cap = limits().ai; if (this.on && cap < UNL && used().n >= cap) { try { showToast('You used today’s ' + cap + ' AI requests. They come back at midnight, or go PRO for more.'); } catch (e) { } try { setTimeout(() => window.openSubscriptionModal && openSubscriptionModal(), 900); } catch (e) { } return false; } bump(); return true; } };
     function wrap() {
@@ -16665,7 +16676,7 @@ void main(){
 <!--fm:css-->
 <!--fm:js--><script id="fm-js" src="js/fm-js.js?v=989e9c8d93"></script>
 <!--cr:css-->
-<!--cr:js--><script id="cr-js" src="js/cr-js.js?v=455ffbbdd7"></script>
+<!--cr:js--><script id="cr-js" src="js/cr-js.js?v=35ab448ba1"></script>
 <!--gw:css-->
 <!--gw:js--><script id="gw-js" src="js/gw-js.js?v=05dfb49bb3"></script>
 <!--fix:css-->
@@ -16985,7 +16996,7 @@ window.addEventListener('load',function(){full=true;later()});
 /* a new section on screen: check its headings */
 try{new MutationObserver(function(){later()}).observe(document.body,{attributes:true,attributeFilter:['data-view']})}catch(x){}
 })();</script><!--/v112:a11y-->
-<script id="lr-layout" src="js/lr-layout.js?v=d82125a003"></script><script id="lcs-js" src="js/lcs-js.js?v=5f8cb3a886"></script><script id="mv2-js" src="js/mv2-js.js?v=259ef6dd74"></script><script id="adm4-js" src="js/adm4-js.js?v=b1f583b15c"></script><script id="adm4-promo">(function(){try{var m=/[?&]promo=([A-Za-z0-9_-]{4,24})/.exec(location.search);if(!m)return;var code=m[1].toUpperCase(),n=0;
+<script id="lr-layout" src="js/lr-layout.js?v=d82125a003"></script><script id="lcs-js" src="js/lcs-js.js?v=5f8cb3a886"></script><script id="mv2-js" src="js/mv2-js.js?v=259ef6dd74"></script><script id="adm4-js" src="js/adm4-js.js?v=321c8de666"></script><script id="adm4-promo">(function(){try{var m=/[?&]promo=([A-Za-z0-9_-]{4,24})/.exec(location.search);if(!m)return;var code=m[1].toUpperCase(),n=0;
 var t=setInterval(function(){n++;if(n>120){clearInterval(t);return}
  var i=document.getElementById('promo-input');if(typeof window.openSubscriptionModal!=='function'||!i||document.querySelector('.onb-open,#onboarding:not(.hidden)'))return;
  clearInterval(t);try{window.openSubscriptionModal()}catch(e){}i.value=code;try{window.promoSay&&promoSay('Code '+code+' is ready. Tap Redeem.')}catch(e){}

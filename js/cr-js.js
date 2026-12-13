@@ -77,6 +77,16 @@
     const ref = (p) => DB.db.ref(p);
     async function get(p) { if (DB.mock) return DB.mock.get(p); const s = await ref(p).once('value'); return s.val(); }
     async function put(p, v) { if (DB.mock) return DB.mock.set(p, v); return ref(p).set(v); }
+    /* a homework result that could not be sent waits on this phone and is sent again when the connection is back */
+    const OUTK = 'lr_cr_outbox';
+    const outGet = () => { try { const o = JSON.parse(localStorage.getItem(OUTK) || '{}'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } };
+    async function putOrQueue(p, v) { try { await put(p, v); } catch (e) { try { const o = outGet(); o[p] = v; localStorage.setItem(OUTK, JSON.stringify(o)); } catch (x) { } throw e; } }
+    let outBusy = false;
+    async function flushOutbox() {
+        const o = outGet(), ks = Object.keys(o); if (!ks.length || outBusy || !navigator.onLine) return; outBusy = true;
+        try { await dbInit(); for (const k of ks) { if (!DB.uid || k.indexOf('/sub/' + DB.uid + '/') < 0) continue; try { await put(k, o[k]); const n = outGet(); delete n[k]; localStorage.setItem(OUTK, JSON.stringify(n)); } catch (e) { } } } catch (e) { } finally { outBusy = false; }
+    }
+    addEventListener('online', () => { flushOutbox(); }); setTimeout(() => { flushOutbox(); }, 8000);
     async function upd(p, v) { if (DB.mock) return DB.mock.update(p, v); return ref(p).update(v); }
     function watch(p, cb) { if (DB.mock) return DB.mock.on(p, cb); const r = ref(p); const f = (s) => cb(s.val()); r.on('value', f, () => cb(null)); return () => r.off('value', f); }
     const newId = () => DB.mock ? DB.mock.key() : ref('cls').push().key;
@@ -158,13 +168,15 @@
         const m = await get('cf/' + cid + '/' + fid + '/m'); if (!m) return null;
         const parts = []; for (let i = 0; i < m.k; i++) parts.push(await get('cf/' + cid + '/' + fid + '/c/' + i) || '');
         const bin = atob(parts.join('')), arr = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
-        const b = new Blob([arr], { type: m.m || 'application/octet-stream' }); FCACHE.set(ck, b); return b;
+        /* the stored type is whatever the uploader said: only known-safe types are kept, so an HTML file can never open as a page of this site */
+        const t = String(m.m || '').toLowerCase(), safeT = /^(image\/(png|jpeg|webp|gif)|audio\/[a-z0-9.+-]+|video\/(mp4|webm)|application\/pdf)$/.test(t) ? t : 'application/octet-stream';
+        const b = new Blob([arr], { type: safeT }); try { b.lrName = String(m.n || 'file').replace(/[\\/:*?"<>|]/g, '_').slice(0, 80); } catch (e) { } FCACHE.set(ck, b); return b;
     }
     /* reading a PDF's text for Luna (pdf.js, loaded only when a teacher adds a PDF) */
     let pdfP = null;
     function pdfLib() {
         if (pdfP) return pdfP;
-        pdfP = new Promise((res, rej) => { if (window.pdfjsLib) return res(window.pdfjsLib); const s = D.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js'; s.onload = () => { try { pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'; } catch (e) { } res(window.pdfjsLib); }; s.onerror = () => { pdfP = null; rej(new Error('pdf')); }; D.head.appendChild(s); });
+        pdfP = new Promise((res, rej) => { if (window.pdfjsLib) return res(window.pdfjsLib); const s = D.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js'; s.integrity = 'sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e'; s.crossOrigin = 'anonymous'; s.onload = () => { try { pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'; } catch (e) { } res(window.pdfjsLib); }; s.onerror = () => { pdfP = null; rej(new Error('pdf')); }; D.head.appendChild(s); });
         return pdfP;
     }
     async function pdfText(blob) {
@@ -955,7 +967,7 @@ Reply with JSON only: {"intro":"","mins":20,"secs":[...]}`;
             delete c.prog[pk]; save();
             if (first || !paid) {
                 try {
-                    await put('cls/' + PL.cid + '/sub/' + DB.uid + '/' + PL.hid, { n: (c.joined[PL.cid] || {}).me || '', done: 1, pct, prog: 100, xp, sc: scText, secs, weak, sum: s_(sum && sum.sum, 500), mis: PL.mis.slice(-20), dur: Math.round(PL.dur), lv: PL.lv, ps: PL.ps, att: PL.att, wr: s_(PL.wr, 6000), sp: s_(PL.sp, 4000), t: TS() });
+                    await putOrQueue('cls/' + PL.cid + '/sub/' + DB.uid + '/' + PL.hid, { n: (c.joined[PL.cid] || {}).me || '', done: 1, pct, prog: 100, xp, sc: scText, secs, weak, sum: s_(sum && sum.sum, 500), mis: PL.mis.slice(-20), dur: Math.round(PL.dur), lv: PL.lv, ps: PL.ps, att: PL.att, wr: s_(PL.wr, 6000), sp: s_(PL.sp, 4000), t: TS() });
                 } catch (e) { toast('Saved on this phone. It will reach your teacher when you are online'); }
             }
         }
@@ -1013,7 +1025,7 @@ Reply with JSON only: {"intro":"","mins":20,"secs":[...]}`;
             case 'sOpen': go('sClass', { cid: b.dataset.c }); break;
             case 'play': go('sPlay', { cid: b.dataset.c, hid: b.dataset.h }); break;
             case 'begin': PL.t0 = Date.now(); paintSec(); break;
-            case 'openFile': { busyBtn(b, 'Opening…'); const bl = await fileBlob(PL.cid, b.dataset.f).catch(() => null); freeBtn(b); if (bl) { const u = URL.createObjectURL(bl); if (/^image/.test(bl.type)) modal('<img class="cr-full" alt="" src="' + u + '"><div class="cr-row end"><button type="button" class="cr-btn" data-a="mclose">Close</button></div>'); else if (/^audio/.test(bl.type)) modal('<audio controls src="' + u + '" style="width:100%"></audio><div class="cr-row end"><button type="button" class="cr-btn" data-a="mclose">Close</button></div>'); else window.open(u, '_blank'); } else toast('Could not open the file'); break; }
+            case 'openFile': { busyBtn(b, 'Opening…'); const bl = await fileBlob(PL.cid, b.dataset.f).catch(() => null); freeBtn(b); if (bl) { const u = URL.createObjectURL(bl); if (/^image/.test(bl.type)) modal('<img class="cr-full" alt="" src="' + u + '"><div class="cr-row end"><button type="button" class="cr-btn" data-a="mclose">Close</button></div>'); else if (/^audio/.test(bl.type)) modal('<audio controls src="' + u + '" style="width:100%"></audio><div class="cr-row end"><button type="button" class="cr-btn" data-a="mclose">Close</button></div>'); else if (bl.type === 'application/pdf') window.open(u, '_blank', 'noopener'); else { const a = document.createElement('a'); a.href = u; a.download = bl.lrName || 'file'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); } } else toast('Could not open the file'); break; }
             case 'secNext': { const x = PL.pk.secs[PL.i]; if (x.k === 'learn') secDone({ p: null }); else if (PL.pend) { const r = PL.pend; PL.pend = null; secDone(r); } else secDone({ p: null }); break; }
             case 'hear': { const x = PL.pk.secs[PL.i]; lunaSay((x.ti ? x.ti + '. ' : '') + x.body + (x.ex && x.ex.length ? ' For example: ' + x.ex.slice(0, 3).join(' ') : '')); break; }
             case 'words': {

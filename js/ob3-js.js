@@ -119,7 +119,9 @@
         for (const model of ['gpt-4o-mini-transcribe', 'whisper-1']) {
             try {
                 const fd = new FormData(); fd.append('file', blob, 'answer.' + ext); fd.append('model', model); fd.append('language', 'en'); fd.append('response_format', 'json'); fd.append('prompt', 'An English learner answering IELTS speaking questions.');
-                const r = await lrAIFetch('https://api.openai.com/v1/audio/transcriptions', { method: 'POST', headers: { Authorization: 'Bearer ' + key() }, body: fd });
+                /* each try ends within 25 s, so a slow server cannot hold the test up (the second model is the retry) */
+                const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 25000);
+                const r = await lrAIFetch('https://api.openai.com/v1/audio/transcriptions', { method: 'POST', headers: { Authorization: 'Bearer ' + key() }, body: fd, signal: ctl.signal }).finally(() => clearTimeout(tm));
                 if (r.ok) { const j = await r.json(); const t = String(j.text || '').trim(); return /^(thank you\.?|thanks for watching\.?|you\.?|\.)$/i.test(t) ? '' : t; }
             } catch (e) { }
         }
@@ -419,7 +421,7 @@
         setOrb('think');
         let k = 0; const tick = setInterval(() => { const e = $('o3-saying'); if (!e) return clearInterval(tick); k = (k + 1) % SAYING.length; e.classList.remove('in'); void e.offsetWidth; e.textContent = SAYING[k]; e.classList.add('in'); }, 1800);
         const t0 = Date.now();
-        await Promise.race([Promise.all(transcribing.map(p => p && p.catch(() => ''))), new Promise(r => setTimeout(r, 30000))]);
+        await Promise.race([Promise.all(transcribing.map(p => p && p.catch(() => ''))), new Promise(r => setTimeout(r, 55000))]); /* both transcription tries (25 s each) fit inside this wait, so no spoken answer is scored as empty just for being slow */
         S.sp.forEach((x, i) => { if (x && !x.t && transcribing[i]) transcribing[i].then(t => { x.t = t; }); });
         let res = S.res || await analyse();
         if (!res) res = localScore();
