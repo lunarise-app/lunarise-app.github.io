@@ -496,7 +496,7 @@
                             const j = await r.json(); const t = String(j.text || '').trim();
                             /* remember the first model that works, so the next answer does not wait for one that is not available */
                             if (!this.tModels || this.tModels[0] !== model) this.tModels = ['gpt-4o-transcribe', 'gpt-4o-mini-transcribe', 'whisper-1'].slice(['gpt-4o-transcribe', 'gpt-4o-mini-transcribe', 'whisper-1'].indexOf(model));
-                            return STT.junk(t, o.sec) ? '' : t;
+                            return STT.junk(t, o.sec, prompt) ? '' : t;
                         }
                         if (r.status === 401 || r.status === 429) break;
                     } catch (e) { if (ctl.signal.aborted) break; }
@@ -505,8 +505,11 @@
             return '';
         },
         /* text the transcriber invents on silence or noise, or far more words than the time allows */
-        junk(t, sec) {
+        junk(t, sec, prompt) {
             if (!t) return true;
+            /* on noise the transcriber can echo its own prompt back */
+            const nz = (x) => String(x || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+            const nt = nz(t); if (prompt && nt && nz(prompt).indexOf(nt) >= 0) return true;
             if (/^(thank you\.?|thanks for watching[.!]?|you\.?|\.|bye\.?|subtitles by .*|please subscribe.*|transcribed by .*|the end\.?)$/i.test(t.trim())) return true;
             if (/verbatim transcript|keep every um/i.test(t)) return true;
             return !!(sec && words(t) > Math.max(12, sec * 5.5));
@@ -1208,6 +1211,8 @@
     const lvl75 = (s) => s >= 65 ? 'C1' : s >= 51 ? 'B2' : s >= 38 ? 'B1' : 'Below B1';
     const FILLERS = ['um', 'uh', 'er', 'erm', 'ah', 'hmm', 'you know', 'i mean', 'like', 'basically', 'actually', 'kind of', 'sort of'];
     const WEAK = ['very', 'good', 'really', 'thing', 'things', 'nice', 'bad', 'big', 'a lot'];
+    /* in a word-for-word answer: fillers and repeated words are marked */
+    function markFill(t) { return esc(t).replace(/\b(u+m+|u+h+|e+r+m*|hmm+|a+h+)\b/gi, '<mark class="f">$&</mark>').replace(/\b(\w+)(,? \1\b)+/gi, '<mark class="r">$&</mark>'); }
     function fillerHtml() {
         const txt = SP.ans.map(a => ' ' + String(a.a || '').toLowerCase().replace(/[^a-z' ]+/g, ' ') + ' ').join(' ');
         const cnt = (w) => (txt.match(new RegExp('\\s' + w.replace(' ', '\\s+') + '(?=\\s)', 'g')) || []).length;
@@ -1293,7 +1298,7 @@ Return ONLY minified JSON: {"overall":number,"score75":number,"cefr":"A1|A2|B1|B
             ${o.local ? `<p class="spr-local">Check your internet and practise again to get full examiner notes, corrections and model answers.</p>` : ''}
             ${(o.strengths || []).length ? `<section class="spr-box"><h4>What you did well</h4><ul class="spr-ok">${o.strengths.map(x => `<li>${esc(x)}</li>`).join('')}</ul></section>` : ''}
             ${(o.fixes || []).length ? `<section class="spr-box"><h4>Fix these mistakes</h4>${o.fixes.slice(0, 6).map(f => `<div class="spr-fix"><p class="y">${esc(f.you)}</p><p class="b">${esc(f.better)}</p>${f.why ? `<small>${esc(f.why)}</small>` : ''}</div>`).join('')}</section>` : ''}
-            ${fillerHtml()}<section class="spr-box"><h4>Your answers</h4>${SP.ans.map((a, i) => `<details class="spr-a"${better[i + 1] ? ' open' : ''}><summary><span>Part ${esc(a.sec || a.part)}</span>${esc(a.card ? a.card.t : a.q)}</summary><p class="you">${a.a ? esc(a.a) : '<em>No answer</em>'}</p><small>${a.typed ? 'Typed' : a.dur ? mmss(a.dur) + ' · ' + a.w + ' words' + (a.verbatim ? ' · word for word' : '') : ''}</small>${better[i + 1] ? `<div class="spr-better"><b>Model answer</b><p>${esc(better[i + 1])}</p></div>` : ''}</details>`).join('')}</section>
+            ${fillerHtml()}<section class="spr-box"><h4>Your answers</h4>${SP.ans.map((a, i) => `<details class="spr-a"${better[i + 1] ? ' open' : ''}><summary><span>Part ${esc(a.sec || a.part)}</span>${esc(a.card ? a.card.t : a.q)}</summary><p class="you">${a.a ? (a.verbatim ? markFill(a.a) : esc(a.a)) : '<em>No answer</em>'}</p><small>${a.typed ? 'Typed' : a.dur ? mmss(a.dur) + ' · ' + a.w + ' words' + (a.verbatim ? ' · word for word' : '') : ''}</small>${better[i + 1] ? `<div class="spr-better"><b>Model answer</b><p>${esc(better[i + 1])}</p></div>` : ''}</details>`).join('')}</section>
             ${(o.next || []).length ? `<section class="spr-box"><h4>Next steps</h4><ol>${o.next.slice(0, 4).map(x => `<li>${esc(x)}</li>`).join('')}</ol></section>` : ''}
             ${window.SFL && sflItems().length ? `<button class="spr-sfl" data-a="sfl"><span class="spr-sfl-i" aria-hidden="true"></span><span><b>Practise these with Suflyor</b><small>The same questions with a live prompter. Get stuck? Say the word in your own language.</small></span></button>` : ''}
             <div class="spr-btns"><button class="spk-btn p" data-a="again">Practise again</button><button class="spk-btn ghost" data-a="menu">Choose another test</button></div>
