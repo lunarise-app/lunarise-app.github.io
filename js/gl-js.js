@@ -192,12 +192,20 @@ var cv=null,gl=null,pgM=null,UM={},raf=0,t0=0,last=0,alive=false,scroll=false,sT
 function strong(){try{return (navigator.deviceMemory||4)>=4&&(navigator.hardwareConcurrency||4)>=6}catch(e){return false}}
 /* the canvas is sized to the large viewport (CSS 100lvh), so the browser bar hiding or showing never stretches or moves it */
 var cW=0,cH=0,ro=null,clock=0,bgTex=null,bgFb=null,bgW=0,bgH=0,bgDirty=true,noFb=false;
-function VW(){return cW||innerWidth}function VH(){return cH||innerHeight}
+/* until the observer reports, screen size stands in: reading innerWidth here would force an early layout of the whole page */
+function VW(){return cW||(ro?screen.width:innerWidth)}function VH(){return cH||(ro?screen.height:innerHeight)}
 /* the canvas size comes from a ResizeObserver, delivered after layout: reading it never forces a layout */
-function watchSize(){if(ro||!cv||!window.ResizeObserver)return;ro=new ResizeObserver(function(en){var r=en[0].contentRect,w=Math.round(r.width),h=Math.round(r.height);if(!w||!h||(w===cW&&h===cH))return;cW=w;cH=h;size();tgt=null});ro.observe(cv)}
+function watchSize(){if(ro||!cv||!window.ResizeObserver)return;ro=new ResizeObserver(function(en){var r=en[0].contentRect,w=Math.round(r.width),h=Math.round(r.height);if(!w||!h||(w===cW&&h===cH))return;cW=w;cH=h;size();tgt=null;if(SM&&!alive){sDirty=true;sync()}});ro.observe(cv)}
 function weak(){try{var m=navigator.deviceMemory||4,c=navigator.hardwareConcurrency||4;return m<=2||c<=1}catch(e){return false}}
 function spaceOn(){return H.classList.contains('th-space')}
 function sh(t,s){var o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){try{console.warn('[gl-space]',gl.getShaderInfoLog(o))}catch(e){}return null}return o}
+/* with KHR_parallel_shader_compile the driver compiles in the background: nothing here waits for it, the frame loop polls until it is done, so a slow GPU never freezes the page at start */
+var PSC=null,ready=true;
+/* reduced motion (also switched on by Android's 'remove animations' and battery saver): the same sky is drawn once, still, and redrawn only when the section or the size changes */
+var SM=false,stillT=0,nebOK=false,sDirty=false;
+function rmOn(){try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}}
+function progBg(fsrc){var vs=gl.createShader(gl.VERTEX_SHADER),fs=gl.createShader(gl.FRAGMENT_SHADER);gl.shaderSource(vs,VS);gl.shaderSource(fs,fsrc);gl.compileShader(vs);gl.compileShader(fs);var p=gl.createProgram();gl.attachShader(p,vs);gl.attachShader(p,fs);gl.bindAttribLocation(p,0,'a');gl.linkProgram(p);p._s=[vs,fs];return p}
+function locs(){['R','T','CAM','P','PA','CA','PM','MO','uN','uA','uB','uC','uBG','MODE','RK','RON'].forEach(function(n){UM[n]=gl.getUniformLocation(pgM,n)})}
 function prog(fsrc){var vs=sh(gl.VERTEX_SHADER,VS),fs=sh(gl.FRAGMENT_SHADER,fsrc);if(!vs||!fs)return null;var p=gl.createProgram();gl.attachShader(p,vs);gl.attachShader(p,fs);gl.bindAttribLocation(p,0,'a');gl.linkProgram(p);return gl.getProgramParameter(p,gl.LINK_STATUS)?p:null}
 function mount(){
  var bg=D.getElementById('lr-bg');if(!bg)return false;
@@ -206,15 +214,16 @@ function mount(){
  try{gl=cv.getContext('webgl',{alpha:false,antialias:false,depth:false,stencil:false,powerPreference:'default',preserveDrawingBuffer:false});}catch(e){gl=null}
  if(!gl){fail();return false}
  try{var pf=gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER,gl.HIGH_FLOAT);if(!pf||pf.precision<1){fail();return false}}catch(e){}
- pgM=prog(FS);if(!pgM){fail();return false}
+ try{PSC=gl.getExtension('KHR_parallel_shader_compile')}catch(e){PSC=null}
+ pgM=PSC?progBg(FS):prog(FS);if(!pgM){fail();return false}ready=!PSC;
  var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
  gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
- ['R','T','CAM','P','PA','CA','PM','MO','uN','uA','uB','uC','uBG','MODE','RK','RON'].forEach(function(n){UM[n]=gl.getUniformLocation(pgM,n)});
+ if(ready)locs();
  cv.addEventListener('webglcontextlost',function(e){e.preventDefault();stop();fail()});
  sci=weak()?2:0;watchSize();size();return true}
 function fail(){failed=true;alive=false;H.classList.remove('gl-space');try{if(cv&&cv.parentNode)cv.parentNode.removeChild(cv)}catch(e){}cv=null;gl=null;try{if(ro)ro.disconnect();ro=null;window.LRSPACE&&window.LRSPACE.heroNow&&window.LRSPACE.heroNow()}catch(e){}}
-function size(){if(!cv)return;
- var dpr=Math.min(window.devicePixelRatio||1,strong()?2:1.5),k=SCALES[Math.min(sci,SCALES.length-1)]*dpr,w=VW()*k,h=VH()*k,mx=weak()?.4e6:(strong()?1.6e6:1e6);
+function size(){if(!cv)return;if(ro&&!cW)return;
+ var dpr=Math.min(window.devicePixelRatio||1,strong()?2:1.5),k=(SM?1:SCALES[Math.min(sci,SCALES.length-1)])*dpr,w=VW()*k,h=VH()*k,mx=SM?1.6e6:weak()?.4e6:(strong()?1.6e6:1e6); /* a still picture is drawn once, so it can be sharp */
  if(w*h>mx){var f=Math.sqrt(mx/(w*h));w*=f;h*=f}
  w=Math.max(160,Math.round(w));h=Math.max(160,Math.round(h));
  if(w!==pw||h!==ph){pw=w;ph=h;cv.width=w;cv.height=h;gl.viewport(0,0,w,h)}
@@ -223,7 +232,7 @@ function renderNebula(){
  nebDone=true;if(nebTex)try{gl.deleteTexture(nebTex)}catch(e){}nebTex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,nebTex);
  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,1,1,0,gl.RGB,gl.UNSIGNED_BYTE,new Uint8Array([2,3,6]));
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
- var im=new Image();im.onload=function(){if(!gl||!nebTex)return;try{gl.bindTexture(gl.TEXTURE_2D,nebTex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);bgDirty=true}catch(e){}};
+ var im=new Image();im.onload=function(){if(!gl||!nebTex)return;try{gl.bindTexture(gl.TEXTURE_2D,nebTex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);bgDirty=true;nebOK=true}catch(e){}};im.onerror=function(){nebOK=true};
  try{im.src=window.LRTEX.neb}catch(e){}}
 function getTex(key,cb){
  if(TX[key]){cb();return}
@@ -291,7 +300,11 @@ function frame(ts){
  var td=ts-lastTick;lastTick=ts;
  /* while the page scrolls or is touched the sky holds perfectly still and the GPU is left to the page; time does not advance, so nothing jumps when it resumes */
  if(scroll){last=ts;return}
- var gap=ts-last;if(gap<(sci>=2?48:40))return;var dt=Math.min(.05,gap/1000);last=ts;
+ if(!pw)return;
+ if(!ready){if(!gl.getProgramParameter(pgM,PSC.COMPLETION_STATUS_KHR))return;ready=true;
+  if(!gl.getProgramParameter(pgM,gl.LINK_STATUS)){try{pgM._s.forEach(function(o){if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.warn('[gl-space]',gl.getShaderInfoLog(o))})}catch(e){}stop();fail();return}
+  locs();last=ts;ema=17;return}
+ var gap=ts-last;if(!SM&&gap<(sci>=2?48:40))return;var dt=SM?0:Math.min(.05,gap/1000);last=ts;
  if(D.hidden)return;
  clock+=dt;var T=clock+spin*20;
  var nv=D.body&&D.body.dataset.view||'dashboard';if(nv!==view||!tgt){target();settle=ts+2500;fcount=0;ema=17}
@@ -299,6 +312,7 @@ function frame(ts){
  var k=Math.min(1,dt*3.2),key=[tgt.t,tgt.c].join();
  if(key!==cur.key){cur.a=Math.max(0,cur.a-dt*3.2);if(cur.a<=.01){cur.key=key;cur.t=tgt.t;cur.x=tgt.x;cur.y=tgt.y;cur.r=tgt.r;cur.m=tgt.m;cur.ca=tgt.ca}}
  else{var ok=readyKey&&readyKey===wantKey;cur.a=ok?Math.min(1,cur.a+dt*1.6):Math.max(0,cur.a-dt*3.2);cur.x=lerp(cur.x,tgt.x,k);cur.y=lerp(cur.y,tgt.y,k);cur.r=lerp(cur.r,tgt.r,k);cur.m=tgt.m;cur.ca=tgt.ca}
+ var still=false;if(SM){var got=readyKey&&readyKey===wantKey,late=ts-stillT>3000;cur.key=key;cur.t=tgt.t;cur.x=tgt.x;cur.y=tgt.y;cur.r=tgt.r;cur.m=tgt.m;cur.ca=tgt.ca;cur.a=got?1:0;cam[0]=camT[0];cam[1]=camT[1];still=(got||late)&&(nebOK||late)}
  cam[0]=lerp(cam[0],camT[0],Math.min(1,dt*2));cam[1]=lerp(cam[1],camT[1],Math.min(1,dt*2));
  var dr=Math.sin(T*.05)*.5,dr2=Math.cos(T*.037)*.4;
  if(bgDirty)bakeBg();
@@ -313,21 +327,25 @@ function frame(ts){
  for(var ri=0;ri<16;ri++){var hx=Math.ceil(rk[ri*4+2]*ph*1.7)+2,bx=Math.round(rk[ri*4]*ph),by=Math.round(rk[ri*4+1]*ph);
   if(bx+hx<0||bx-hx>pw||by+hx<0||by-hx>ph)continue;gl.scissor(bx-hx,by-hx,hx*2,hx*2);gl.drawArrays(gl.TRIANGLES,0,3)}
  gl.disable(gl.SCISSOR_TEST);
+ if(SM){if(still){stop()}return}
  /* adaptive quality: lower the resolution (and finally give up) if frames are slow */
  if(!scroll&&ts>settle){ema=ema*.92+Math.min(td,120)*.08;if(++fcount>=40){fcount=0;if(ema>30){if(sci<SCALES.length-1){sci++;size();ema=17}else{cur.x=tgt.x;cur.y=tgt.y;cur.r=tgt.r;cur.a=1;cur.key=[tgt.t,tgt.c].join();cur.t=tgt.t;cur.ca=tgt.ca;cur.m=tgt.m;frozen=true;frozenN++;stop();return}}}}}
-function start(){if(alive||failed||frozen)return;if(!mount())return;alive=true;H.classList.add('gl-space');t0=0;last=0;target();size();raf=requestAnimationFrame(frame)}
+function start(){if(alive||failed||frozen)return;if(!mount())return;alive=true;stillT=performance.now();H.classList.add('gl-space');t0=0;last=0;target();size();raf=requestAnimationFrame(frame)}
 function stop(){alive=false;if(raf)cancelAnimationFrame(raf);raf=0}
 function sync(){
- if(failed||weak()){return}
+ if(failed)return;
  if(frozen&&frozenN<6&&D.body&&(D.body.dataset.view||'dashboard')!==view){frozen=false;ema=17;fcount=0}
- var want=spaceOn()&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
- if(want&&!alive)start();else if(!want&&alive){stop();H.classList.remove('gl-space')}
+ SM=rmOn()||weak();var want=spaceOn();
+ if(SM&&want&&!alive&&cv&&cv.parentNode&&H.classList.contains('gl-space')&&view===(D.body&&D.body.dataset.view||'dashboard')&&!sDirty)return;
+ sDirty=false;
+ if(want&&!alive)start();else if(!want&&(alive||H.classList.contains('gl-space'))){stop();H.classList.remove('gl-space')}
  if(want&&alive&&cv&&!cv.parentNode)mount()}
 addEventListener('scroll',function(){scroll=true;clearTimeout(sT);sT=setTimeout(function(){scroll=false},220)},{passive:true,capture:true});function busy(ms){scroll=true;clearTimeout(sT);sT=setTimeout(function(){scroll=false},ms||450)}addEventListener('pointerdown',function(){busy(650)},{passive:true,capture:true});addEventListener('keydown',function(){busy(300)},{passive:true,capture:true});
 addEventListener('resize',function(){if(ro)return;var w=innerWidth,h=innerHeight;if(w===cW&&Math.abs(h-cH)<cH*.2)return;cW=w;cH=h;size();tgt=null});
 D.addEventListener('visibilitychange',function(){if(!D.hidden){last=0;ema=17;fcount=0}});
 /* background never reacts to touch, scroll, mouse or tilt: it turns on its own */
 new MutationObserver(sync).observe(H,{attributes:true,attributeFilter:['class']});
+try{matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',function(){SM=rmOn()||weak();if(cv)size();sDirty=true;sync()})}catch(e){}
 function watchView(){if(D.body)new MutationObserver(sync).observe(D.body,{attributes:true,attributeFilter:['data-view']});else setTimeout(watchView,300)}watchView();
 window.LRGL={rocks:function(){return {a:Array.from(RKA),pw:pw,ph:ph}},on:function(){return alive&&!failed},start:sync,busy:busy};
 if(D.readyState==='complete')setTimeout(sync,200);else addEventListener('load',function(){setTimeout(sync,200)});
