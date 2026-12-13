@@ -625,7 +625,7 @@
     function orbSize() {
         const w = $('spk-orbw'), c = $('spk-orb'); if (!w || !c) return;
         const r = w.getBoundingClientRect(); if (!r.width || !r.height) return;
-        const S = Math.round(Math.max(90, Math.min(r.width, r.height * 1.12, 400))), d = Math.min(2, window.devicePixelRatio || 1);
+        const S = Math.round(Math.max(90, Math.min(r.width, r.height * 1.12, 400))), d = Math.min(2, window.devicePixelRatio || 1, 560 / S);
         if (S === ORB.S && d === ORB.dpr) return;
         ORB.S = S; ORB.dpr = d; c.width = Math.round(S * d); c.height = Math.round(S * d); c.style.width = c.style.height = S + 'px';
         w.style.setProperty('--S', S + 'px');
