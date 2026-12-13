@@ -13293,11 +13293,16 @@ const mentorAvatarCache = {};
             const ch = document.querySelector('#view-ai-chat .ai-chat'), v = document.getElementById('view-ai-chat'); if (!ch || !v || v.classList.contains('hidden')) return;
             const hd = document.querySelector('header.sticky'), hh = hd && getComputedStyle(hd).position === 'sticky' ? hd.offsetHeight : 0;
             const nav = document.querySelector('body > nav'), ncs = nav && getComputedStyle(nav), nh = nav && ncs.display !== 'none' && ncs.position !== 'static' ? nav.offsetHeight + (parseFloat(ncs.bottom) || 0) : 0;
-            const h = Math.max(460, Math.round((window.visualViewport ? visualViewport.height : innerHeight) - hh - nh - 20));
-            ch.style.setProperty('--ai-h', h + 'px');
+            /* keyboard open: the window keeps its size but the visible part shrinks; the bottom menu hides behind the keyboard */
+            const vv = window.visualViewport, kb = !!vv && innerHeight - vv.height > 120;
+            const h = kb ? Math.max(220, Math.round(vv.height - hh - 12)) : Math.max(460, Math.round((vv ? vv.height : innerHeight) - hh - nh - 20));
+            ch.style.setProperty('--ai-h', h + 'px'); ch.classList.toggle('kb', kb); ch.style.marginBottom = kb ? Math.round(innerHeight - vv.height) + 'px' : '';
+            /* sit the chat right on top of the keyboard, no empty gap */
+            if (kb) requestAnimationFrame(() => { const r = ch.getBoundingClientRect(), d = r.bottom - (vv.offsetTop + vv.height - 6); if (Math.abs(d) > 2) window.scrollBy({ top: d, behavior: 'instant' }); const st = document.getElementById('ai-chat-stream'); if (st) st.scrollTop = st.scrollHeight; });
             if (scroll) setTimeout(() => { const top = ch.getBoundingClientRect().top + scrollY - hh - 8; if (Math.abs(scrollY - top) > 4) window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' }); }, 160);
         }
         let aiFitT = 0; addEventListener('resize', () => { clearTimeout(aiFitT); aiFitT = setTimeout(() => aiFit(false), 150); });
+        if (window.visualViewport) visualViewport.addEventListener('resize', () => { clearTimeout(aiFitT); aiFitT = setTimeout(() => aiFit(false), 80); });
         function aiNewChat() { if (aiBusy) return; const c = aiChatObj(); if (!c.msgs.length) { showToast('This chat is already new'); return; } aiCurId = null; aiDraft = null; aiRender(); const i = document.getElementById('ai-chat-input'); if (i) i.focus(); }
         function aiOpenChat(id) { const c = aiChats().find(x => x.id === id); if (!c || aiBusy) return; aiCurId = id; aiRender(); aiHistClose(); aiTab('tutor'); }
         function aiRename(id) {
