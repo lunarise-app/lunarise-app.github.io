@@ -16,13 +16,17 @@
     function finish(fast) {
         if (ended) return; ended = true;
         try { sessionStorage.setItem('lr_intro', '1'); localStorage.setItem('lr_intro_seen', '1'); } catch (e) { }
-        root.classList.add('out'); if (fast) root.classList.add('fast');
-        setTimeout(() => {
-            cancelAnimationFrame(raf);
-            try { if (gl) { const x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } } catch (e) { }
-            root.remove(); H.classList.remove('lr-intro-on');
-            try { window.dispatchEvent(new Event('lr:intro-done')); } catch (e) { }
-        }, fast ? 420 : 900);
+        /* the page underneath must have arrived before the opening is lifted off it */
+        const lift = () => {
+            root.classList.add('out'); if (fast) root.classList.add('fast');
+            setTimeout(() => {
+                cancelAnimationFrame(raf);
+                try { if (gl) { const x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } } catch (e) { }
+                root.remove(); H.classList.remove('lr-intro-on');
+                try { window.dispatchEvent(new Event('lr:intro-done')); } catch (e) { }
+            }, fast ? 420 : 900);
+        };
+        if (document.readyState === 'loading') { showWord(); document.addEventListener('DOMContentLoaded', () => setTimeout(lift, 80), { once: true }); } else lift();
     }
     root.addEventListener('pointerdown', (e) => { if (started || e.target.closest('.li-skip')) finish(true); });
     document.addEventListener('keydown', function k(e) { if (ended) return document.removeEventListener('keydown', k); if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') finish(true); });
@@ -274,9 +278,8 @@ void main(){
     const pics = {};
     function loadPic(src) { return new Promise((res) => { if (!src) return res(null); const im = new Image(); im.decoding = 'async'; im.onload = () => res(im); im.onerror = () => res(null); im.src = src; }); }
     async function pictures() {
-        let X = window.LRTEX;
-        for (let i = 0; !X && i < 40; i++) { await new Promise(r => setTimeout(r, 50)); X = window.LRTEX; }
-        if (!X) return false;
+        /* the texture list loads at the end of the page; the opening starts before that, so it knows the two it needs */
+        const X = window.LRTEX || { earth: 'tex/earth.jpg?v=bf3ec26c26', eaux: 'tex/eaux.jpg?v=c8b14f8bdc' };
         const k = ['earth', 'eaux'], im = await Promise.all(k.map(n => loadPic(X[n])));
         k.forEach((n, i) => pics[n] = im[i]);
         return !!(pics.earth && pics.eaux);
@@ -296,7 +299,8 @@ void main(){
         gl.uniformMatrix3fv(U.uME, false, SC.ME);
         gl.uniform1f(U.uMR, MR); gl.uniform3fv(U.uM, SC.MOON); gl.uniform1f(U.uTex, 1); gl.uniform1f(U.uHQ, 0);
         // render size: sharp enough, light enough; it drops if the phone is slow
-        let scale = Math.min(window.devicePixelRatio || 1, 1.6) * (innerWidth * innerHeight > 1.4e6 ? .62 : .78);
+        /* full screen sharpness; only very large screens are drawn a little smaller */
+        let scale = Math.min(window.devicePixelRatio || 1, 2) * (innerWidth * innerHeight > 1.4e6 ? .85 : 1);
         let W = 0, Hh = 0, slow = 0, frames = 0, last = 0, t0 = 0, sumDt = 0, hic = 0, slowRun = 0, bail = 0;
         const size = () => { const w = Math.round(innerWidth * scale), h = Math.round(innerHeight * scale); if (w !== W || h !== Hh) { W = w; Hh = h; cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); } };
         const draw = (t) => {
@@ -323,12 +327,14 @@ void main(){
             if (ended) return;
             if (!t0) { t0 = now; last = now; }
             let dt = now - last; last = now;
-            if (dt > 220 && hic < 6) { hic++; t0 += dt - 33; }   // a single busy moment pauses the film instead of jumping
-            if (dt > 150) { if (++slowRun >= 8 && !bail) { bail = 1; showWord(); setTimeout(() => finish(), 1300); } } else slowRun = 0;   // a phone too slow for it: straight to the name
+            /* while the rest of the page is still arriving the phone is busy: the film waits instead of jumping, and is not judged slow */
+            const busy = document.readyState === 'loading' || performance.now() - (window.__lrDCL || 0) < 600;
+            if (dt > 220 && (hic < 6 || busy)) { if (!busy) hic++; t0 += dt - 33; }   // a single busy moment pauses the film instead of jumping
+            if (dt > 150 && !busy) { if (++slowRun >= 8 && !bail) { bail = 1; showWord(); setTimeout(() => finish(), 1300); } } else slowRun = 0;   // a phone too slow for it: straight to the name
             const t = (now - t0) / 1000 * KS;
-            if (frames < 60 && dt < 220) {
+            if (frames < 60 && dt < 220 && !busy) {
                 frames++; sumDt += dt;
-                if (frames % 12 === 0) { const avg = sumDt / 12; sumDt = 0; if (avg > 26 && slow < 3) { slow++; scale *= .74; } else if (avg > 75 && slow >= 3) { showWord(); setTimeout(() => finish(), 1300); return draw(t); } }
+                if (frames % 12 === 0) { const avg = sumDt / 12; sumDt = 0; if (avg > 26 && slow < 3) { slow++; scale *= .84; } else if (avg > 75 && slow >= 3) { showWord(); setTimeout(() => finish(), 1300); return draw(t); } }
             }
             draw(t);
             if (!wordShown && t > 3.05) { wordShown = true; showWord(); }
@@ -350,6 +356,7 @@ void main(){
         if (!pr) { try { if (cv) cv.remove(); } catch (e) { } return simple(); }
         play(pr);
     }
-    const ready = () => (window.requestIdleCallback ? requestIdleCallback(go, { timeout: 500 }) : setTimeout(go, 120));
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(ready, 60)); else setTimeout(ready, 60);
+    /* start at once: the opening now loads at the top of the page, so it plays while the rest of the page arrives */
+    document.addEventListener('DOMContentLoaded', () => { window.__lrDCL = performance.now(); });
+    setTimeout(go, 0);
 })();

@@ -88,8 +88,13 @@ html.lr-intro-on,html.lr-intro-on body{overflow:hidden!important}
 #lr-intro.out.fast{transition-duration:.4s,.45s}
 #lr-intro .li-sky{position:absolute;inset:0;pointer-events:none;background:radial-gradient(1px 1px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 27% 72%,#dfe6ff,transparent),radial-gradient(1.4px 1.4px at 41% 33%,#fff,transparent),radial-gradient(1px 1px at 58% 84%,#ffe9c9,transparent),radial-gradient(1.2px 1.2px at 66% 22%,#fff,transparent),radial-gradient(1px 1px at 79% 58%,#dfe6ff,transparent),radial-gradient(1.5px 1.5px at 88% 12%,#fff,transparent),radial-gradient(1px 1px at 93% 77%,#fff,transparent),radial-gradient(1px 1px at 6% 52%,#ffe9c9,transparent),radial-gradient(1.2px 1.2px at 35% 92%,#fff,transparent),radial-gradient(1px 1px at 50% 8%,#dfe6ff,transparent),radial-gradient(1px 1px at 72% 40%,#fff,transparent);background-size:420px 420px;opacity:.75;animation:liTw 4s ease-in-out infinite alternate}
 @keyframes liTw{from{opacity:.45}to{opacity:.85}}
-#lr-intro.gl.go .li-sky{opacity:0;transition:opacity 1.2s ease;animation:none}
-#lr-intro .li-cv{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.2s ease .1s}
+#lr-intro.gl.go .li-sky{opacity:0;transition:opacity .8s ease .7s;animation:none}
+#lr-intro .li-sky::before,#lr-intro .li-sky::after{content:"";position:absolute;inset:0;background:radial-gradient(1.8px 1.8px at 8% 30%,#fff,transparent),radial-gradient(1.4px 1.4px at 22% 12%,#e0e7ff,transparent),radial-gradient(2px 2px at 37% 58%,#fff,transparent),radial-gradient(1.3px 1.3px at 53% 26%,#ffe9c9,transparent),radial-gradient(1.7px 1.7px at 61% 71%,#fff,transparent),radial-gradient(1.3px 1.3px at 74% 9%,#dfe6ff,transparent),radial-gradient(2px 2px at 86% 46%,#fff,transparent),radial-gradient(1.4px 1.4px at 95% 88%,#e0e7ff,transparent),radial-gradient(1.6px 1.6px at 15% 83%,#fff,transparent),radial-gradient(1.3px 1.3px at 45% 95%,#fff,transparent);background-size:300px 300px}
+#lr-intro .li-sky::after{background-size:530px 530px;background-position:120px 60px;opacity:.7;animation:liTw 3s ease-in-out 1.2s infinite alternate-reverse}
+#lr-intro .li-glow{position:absolute;left:50%;top:38%;width:min(70vmin,520px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(226,232,255,.22) 0,rgba(165,180,252,.12) 30%,rgba(99,102,241,.05) 50%,transparent 68%);animation:liGl 2.6s ease-in-out infinite alternate}
+@keyframes liGl{from{opacity:.55;transform:translate(-50%,-50%) scale(.94)}to{opacity:1;transform:translate(-50%,-50%) scale(1.04)}}
+#lr-intro.gl.go .li-glow{opacity:0;transition:opacity .8s ease .5s;animation:none}
+#lr-intro .li-cv{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .7s ease}
 #lr-intro.gl.go .li-cv{opacity:1}
 /* the app icon, exactly where the phone's own splash screen shows it */
 /* while the page is getting ready: the icon breathes softly */
@@ -110,7 +115,10 @@ html.lr-intro-on,html.lr-intro-on body{overflow:hidden!important}
 /* without 3D: the icon rises a little and the name appears under it */
 #lr-intro.simple .li-word{top:50%;transform:translateY(-50%)}
 @media (prefers-reduced-motion:reduce){#lr-intro *{animation:none!important}#lr-intro .li-word b{letter-spacing:-.015em;filter:none;transform:none}}
-</style><script>(function(){try{var q=location.search,h=document.documentElement;if(/[?&](nointro|call|chat|remind|testcall|ans|gr)=?/.test(q))return;if(sessionStorage.getItem('lr_intro'))return;h.classList.add('lr-intro-on');}catch(e){}})();</script><script id="lr-guard">(function(){
+</style><script>(function(){try{var q=location.search,h=document.documentElement;if(/[?&](nointro|call|chat|remind|testcall|ans|gr)=?/.test(q))return;if(sessionStorage.getItem('lr_intro'))return;h.classList.add('lr-intro-on');
+/* the opening is drawn at once, before the rest of the (large) page has arrived: no black screen */
+var d=document.createElement('div');d.id='lr-intro';d.setAttribute('aria-label','LunaRise');d.innerHTML='<div class="li-sky" aria-hidden="true"></div><div class="li-glow" aria-hidden="true"></div><div class="li-word" aria-hidden="true"><b>Luna<span>Rise</span></b><i></i><small>Master English &amp; IELTS</small></div>';h.appendChild(d);
+var sc=document.createElement('script');sc.id='intro-js';sc.async=true;sc.src='js/intro-js.js?v=5bb134f3c1';document.head.appendChild(sc);}catch(e){}})();</script><script id="lr-guard">(function(){
 var H=document.documentElement,D=document,t0=Date.now(),shown=0;
 function ready(){try{return typeof window.navigateTo==='function'&&D.readyState!=='loading'&&D.body&&D.body.children.length>3&&(!H.classList.contains('lr-intro-on')||Date.now()-t0>30000)}catch(e){return false}}
 function wipe(){try{if('serviceWorker' in navigator)navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister()})});if(window.caches)caches.keys().then(function(k){k.forEach(function(n){caches.delete(n)})})}catch(e){}}
@@ -13419,7 +13427,7 @@ html.th-space #view-movies .mv-c{transition:transform .2s var(--ds-ease)}html.th
 </style>
 </head>
 <body class="min-h-screen text-slate-100 flex flex-col justify-between selection:bg-indigo-500 selection:text-white" data-view="dashboard">
-<!--intro:body--><div id="lr-intro" aria-label="LunaRise"><div class="li-sky" aria-hidden="true"></div><div class="li-word" aria-hidden="true"><b>Luna<span>Rise</span></b><i></i><small>Master English &amp; IELTS</small></div></div><!--/intro:body-->
+
 <script id="lr-tw-pos">(function () { try { var st = document.getElementById('lr-tw'), p = localStorage.getItem('lr_tw_pos'); if (!st || !p) return; var h = document.head, kids = h.children;
     for (var i = 0; i < kids.length; i++) { var el = kids[i]; if (el === st) continue; var s = el.tagName + '#' + (el.id || '') + '|' + (el.getAttribute('src') || el.getAttribute('href') || (el.textContent || '').replace(/\s+/g, ' ').slice(0, 60));
         if (s === p) { if (el.nextElementSibling !== st) h.insertBefore(st, el.nextElementSibling); return; } } } catch (e) { } })();</script>
@@ -13434,7 +13442,7 @@ html.th-space #view-movies .mv-c{transition:transform .2s var(--ds-ease)}html.th
         <div class="lb-noise"></div><div class="lb-vig"></div>
     </div>
 <script id="lr-space" src="js/lr-space.js?v=a1b9a11f84"></script>
-<!--intro:js--><script id="intro-js" src="js/intro-js.js?v=85f324a1a1"></script><!--/intro:js--><script id="ds-js" src="js/ds-js.js?v=2e8744c2ad" defer></script>
+<script id="ds-js" src="js/ds-js.js?v=2e8744c2ad" defer></script>
 
     <header class="sticky top-0 z-40 glass border-b border-slate-800 px-4 lg:px-8 py-3">
         <div class="max-w-7xl mx-auto flex items-center justify-between">
