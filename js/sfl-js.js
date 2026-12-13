@@ -463,7 +463,7 @@
     function ball(t, lv, rm) {
         const c = $('sfl-ball'); if (!c || !window.CBall) return;
         const w = c.clientWidth; if (!w) return;
-        const d = Math.min(2, devicePixelRatio || 1), px = Math.round(w * d);
+        const d = Math.min(2, devicePixelRatio || 1, 480 / w), px = Math.round(w * d);
         if (c.width !== px) { c.width = c.height = px; }
         if (!BS.b) BS.b = CBall.make({ n: 1400 });
         const P = BCOL[S.st] || BCOL.idle; for (let k = 0; k < 3; k++) for (let j = 0; j < 3; j++) BS.col[k][j] += (P[k][j] - BS.col[k][j]) * .08;
