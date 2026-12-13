@@ -4,11 +4,16 @@
    The Earth uses the same NASA images as the space background (built into the page; sharper copies when they are cached). */
 (function () {
     'use strict';
-    const root = document.getElementById('lr-intro'), H = document.documentElement;
-    if (!root || !H.classList.contains('lr-intro-on')) { if (root) root.remove(); return; }
+    /* The same file runs twice: on the page (the opening's layer, words, taps) and as a Web Worker that draws the film on an
+       OffscreenCanvas. In the worker the film keeps its own pace while the page underneath is still being read in. */
+    const WK = typeof document === 'undefined';
+    const root = WK ? null : document.getElementById('lr-intro'), H = WK ? null : document.documentElement;
+    if (!WK && (!root || !H.classList.contains('lr-intro-on'))) { if (root) root.remove(); return; }
     const $ = (s) => root.querySelector(s);
-    const qs = location.search;
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const qs = WK ? '' : location.search;
+    const reduce = !WK && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const SELF = WK ? '' : ((document.currentScript && document.currentScript.src) || '');
+    let wk = null;
     const DEBUG = /[?&]introT=([\d.]+)/.exec(qs);
     let ended = false, started = false, raf = 0, gl = null, cv = null;
 
@@ -20,7 +25,7 @@
         const lift = () => {
             root.classList.add('out'); if (fast) root.classList.add('fast');
             setTimeout(() => {
-                cancelAnimationFrame(raf);
+                cancelAnimationFrame(raf); if (wk) { try { wk.terminate(); } catch (e) { } wk = null; }
                 try { if (gl) { const x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } } catch (e) { }
                 root.remove(); H.classList.remove('lr-intro-on');
                 try { window.dispatchEvent(new Event('lr:intro-done')); } catch (e) { }
@@ -28,13 +33,15 @@
         };
         if (document.readyState === 'loading') { showWord(); document.addEventListener('DOMContentLoaded', () => setTimeout(lift, 80), { once: true }); } else lift();
     }
-    root.addEventListener('pointerdown', (e) => { if (started || e.target.closest('.li-skip')) finish(true); });
-    document.addEventListener('keydown', function k(e) { if (ended) return document.removeEventListener('keydown', k); if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') finish(true); });
-    const skip = $('.li-skip'); if (skip) skip.addEventListener('click', () => finish(true));
-    if (!DEBUG) setTimeout(() => { if (!ended) finish(); }, 13000);   // never in the way for long, whatever happens
+    if (!WK) {
+        root.addEventListener('pointerdown', (e) => { if (started || e.target.closest('.li-skip')) finish(true); });
+        document.addEventListener('keydown', function k(e) { if (ended) return document.removeEventListener('keydown', k); if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') finish(true); });
+        const skip = $('.li-skip'); if (skip) skip.addEventListener('click', () => finish(true));
+        if (!DEBUG) setTimeout(() => { if (!ended) finish(); }, 13000);   // never in the way for long, whatever happens
+    }
 
     /* ---------- the words ---------- */
-    const word = $('.li-word');
+    const word = WK ? null : $('.li-word');
     function showWord() { if (word) word.classList.add('in'); }
 
     /* ---------- without 3D (old phone, saving mode, motion turned off): a short calm version ---------- */
@@ -256,15 +263,19 @@ void main(){
     }
     const sunDir = (t) => SC.sunAt(t);
 
+    const GLOPT = { alpha: false, antialias: false, depth: false, stencil: false, premultipliedAlpha: false, preserveDrawingBuffer: !!DEBUG, powerPreference: 'high-performance' };
     function startGL() {
         cv = document.createElement('canvas'); cv.className = 'li-cv'; cv.setAttribute('aria-hidden', 'true');
-        gl = cv.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: false, premultipliedAlpha: false, preserveDrawingBuffer: !!DEBUG, powerPreference: 'high-performance' });
+        gl = cv.getContext('webgl2', GLOPT);
         if (!gl) return false;
+        root.insertBefore(cv, root.firstChild);
+        return buildFilm();
+    }
+    function buildFilm() {
         const sh = (t, src) => { const o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o); return o; };
         const vsO = sh(gl.VERTEX_SHADER, VS);
         const mk = (src) => { const f = sh(gl.FRAGMENT_SHADER, src), p = gl.createProgram(); gl.attachShader(p, vsO); gl.attachShader(p, f); gl.bindAttribLocation(p, 0, 'aP'); gl.linkProgram(p); return { p, f }; };
         const film = mk(FS);
-        root.insertBefore(cv, root.firstChild);
         const par = gl.getExtension('KHR_parallel_shader_compile');
         const ok = (x) => { if (gl.getProgramParameter(x.p, gl.LINK_STATUS)) return x.p; console.warn('[intro]', gl.getShaderInfoLog(x.f) || gl.getProgramInfoLog(x.p)); return null; };
         return new Promise((res) => {
@@ -285,25 +296,22 @@ void main(){
         return !!(pics.earth && pics.eaux);
     }
 
-    function play(prs) {
-        const pr = prs.film;
+    /* the film's drawing, the same on the page and in the worker; vw/vh are the screen size in CSS pixels */
+    function makeDraw(pr, sz) {
         const U = {}; ['uRes', 'uT', 'uC', 'uV', 'uTan', 'uS', 'uE', 'uCl', 'uSky', 'uTex', 'uExp', 'uHQ', 'uM', 'uMR', 'uME', 'uML', 'uSunP', 'uSunR', 'tDay', 'tFx'].forEach(n => U[n] = gl.getUniformLocation(pr, n));
         gl.useProgram(pr);
         const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
         gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
         const tex = (unit, im) => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); const an = gl.getExtension('EXT_texture_filter_anisotropic'); if (an) gl.texParameterf(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, 4); return t; };
         tex(0, pics.earth); tex(1, pics.eaux); gl.uniform1i(U.tDay, 0); gl.uniform1i(U.tFx, 1);
-        SC = makeScene(innerWidth, innerHeight);
+        SC = makeScene(sz.vw, sz.vh);
         gl.uniformMatrix3fv(U.uE, false, earthRot(SC.n0, 39.65, 66.96));   // Samarkand just under the horizon
         gl.uniformMatrix3fv(U.uSky, false, mm(rx(1.05), ry(.6)));
         gl.uniformMatrix3fv(U.uME, false, SC.ME);
         gl.uniform1f(U.uMR, MR); gl.uniform3fv(U.uM, SC.MOON); gl.uniform1f(U.uTex, 1); gl.uniform1f(U.uHQ, 0);
-        // render size: sharp enough, light enough; it drops if the phone is slow
-        /* full screen sharpness; only very large screens are drawn a little smaller */
-        let scale = Math.min(window.devicePixelRatio || 1, 2) * (innerWidth * innerHeight > 1.4e6 ? .85 : 1);
-        let W = 0, Hh = 0, slow = 0, frames = 0, last = 0, t0 = 0, sumDt = 0, hic = 0, slowRun = 0, bail = 0;
-        const size = () => { const w = Math.round(innerWidth * scale), h = Math.round(innerHeight * scale); if (w !== W || h !== Hh) { W = w; Hh = h; cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); } };
-        const draw = (t) => {
+        let W = 0, Hh = 0;
+        const size = () => { const w = Math.round(sz.vw * sz.scale), h = Math.round(sz.vh * sz.scale); if (w !== W || h !== Hh) { W = w; Hh = h; sz.cv.width = w; sz.cv.height = h; gl.viewport(0, 0, w, h); } };
+        return (t) => {
             size(); gl.useProgram(pr); const P = pose(t), S = sunDir(t);
             gl.uniform2f(U.uRes, W, Hh); gl.uniform1f(U.uT, t); gl.uniform3fv(U.uC, P.C);
             gl.uniformMatrix3fv(U.uV, false, [...P.r, ...P.u, ...V.k(P.f, -1)]); gl.uniform2f(U.uTan, P.tanX, P.tanY);
@@ -319,6 +327,15 @@ void main(){
             gl.uniform1f(U.uSunR, red);
             gl.drawArrays(gl.TRIANGLES, 0, 3);
         };
+    }
+    /* render size: full screen sharpness; only very large screens are drawn a little smaller; it drops if the phone is slow */
+    const firstScale = (dpr, w, h) => Math.min(dpr || 1, 2) * (w * h > 1.4e6 ? .85 : 1);
+
+    function play(prs) {
+        const sz = { vw: innerWidth, vh: innerHeight, scale: firstScale(window.devicePixelRatio, innerWidth, innerHeight), cv };
+        addEventListener('resize', () => { sz.vw = innerWidth; sz.vh = innerHeight; });
+        const draw = makeDraw(prs.film, sz);
+        let slow = 0, frames = 0, last = 0, t0 = 0, sumDt = 0, hic = 0, slowRun = 0, bail = 0;
         root.classList.add('gl');
         if (DEBUG) { window.LRIntro = { draw: (t) => draw(t), finish, pics: [pics.earth.width, pics.eaux.width] }; draw(+DEBUG[1]); started = true; root.classList.add('go'); if (+DEBUG[1] > 3) showWord(); return; }
         started = true; root.classList.add('go');
@@ -334,7 +351,7 @@ void main(){
             const t = (now - t0) / 1000 * KS;
             if (frames < 60 && dt < 220 && !busy) {
                 frames++; sumDt += dt;
-                if (frames % 12 === 0) { const avg = sumDt / 12; sumDt = 0; if (avg > 26 && slow < 3) { slow++; scale *= .84; } else if (avg > 75 && slow >= 3) { showWord(); setTimeout(() => finish(), 1300); return draw(t); } }
+                if (frames % 12 === 0) { const avg = sumDt / 12; sumDt = 0; if (avg > 26 && slow < 3) { slow++; sz.scale *= .84; } else if (avg > 75 && slow >= 3) { showWord(); setTimeout(() => finish(), 1300); return draw(t); } }
             }
             draw(t);
             if (!wordShown && t > 3.05) { wordShown = true; showWord(); }
@@ -350,12 +367,80 @@ void main(){
         const lite = (navigator.deviceMemory && navigator.deviceMemory <= 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 3);   // a weak phone gets the calm version
         const force3d = /[?&]intro=3d/.test(qs);
         if (!DEBUG && !force3d && (reduce || lite || /[?&]intro=simple/.test(qs)) || !window.WebGL2RenderingContext) return simple();
+        if (!DEBUG && !/[?&]intro=page/.test(qs) && inWorker()) return;
         let pr = null;
         try { const [p, ok] = await Promise.all([startGL(), pictures()]); pr = ok ? p : null; } catch (e) { console.warn('[intro]', e); }
         if (ended) return;
         if (!pr) { try { if (cv) cv.remove(); } catch (e) { } return simple(); }
         play(pr);
     }
+    /* ---------- the film in a worker: the page only lays the canvas down and listens ---------- */
+    function inWorker() {
+        try {
+            if (!SELF || !window.Worker || !window.OffscreenCanvas || !HTMLCanvasElement.prototype.transferControlToOffscreen) return false;
+            const c = document.createElement('canvas'); c.className = 'li-cv'; c.setAttribute('aria-hidden', 'true');
+            const off = c.transferControlToOffscreen();
+            const w = new Worker(SELF);
+            const X = window.LRTEX || { earth: 'tex/earth.jpg?v=bf3ec26c26', eaux: 'tex/eaux.jpg?v=c8b14f8bdc' };
+            const abs = (u) => new URL(u, location.href).href;
+            let alive = true;
+            const fallback = () => { if (!alive || ended) return; alive = false; try { w.terminate(); } catch (e) { } wk = null; try { c.remove(); } catch (e) { } if (started) finish(); else simple(); };
+            w.onerror = (e) => { if (e && e.preventDefault) e.preventDefault(); fallback(); };
+            w.onmessage = (e) => {
+                const m = e.data || {}; if (ended || !alive) return;
+                if (m.k === 'ready') { started = true; root.classList.add('gl', 'go'); w.postMessage({ k: 'size', vw: innerWidth, vh: innerHeight }); w.postMessage({ k: 'start' }); }
+                else if (m.k === 'word') showWord();
+                else if (m.k === 'end') finish(true);
+                else if (m.k === 'bail') { showWord(); setTimeout(() => finish(), 1300); }
+                else if (m.k === 'fail') fallback();
+            };
+            root.insertBefore(c, root.firstChild);
+            try { w.postMessage({ k: 'init', cv: off, vw: innerWidth, vh: innerHeight, dpr: window.devicePixelRatio || 1, tex: { earth: abs(X.earth), eaux: abs(X.eaux) } }, [off]); } catch (e) { try { w.terminate(); } catch (e2) { } try { c.remove(); } catch (e2) { } throw e; }
+            wk = w;
+            addEventListener('resize', () => { if (wk) wk.postMessage({ k: 'size', vw: innerWidth, vh: innerHeight }); });
+            setTimeout(() => { if (!started) fallback(); }, 9000);   // the 3D never got going: the calm version instead
+            return true;
+        } catch (e) { console.warn('[intro]', e); return false; }
+    }
+    function workerMain() {
+        let sz = null, draw = null, t0 = 0, last = 0, hic = 0, frames = 0, sumDt = 0, slow = 0, slowRun = 0, wordSent = false, running = false, raf2 = 0;
+        const tick = self.requestAnimationFrame ? (f) => self.requestAnimationFrame(f) : (f) => setTimeout(() => f(performance.now()), 16);
+        const say = (k) => self.postMessage({ k });
+        const frame = (now) => {
+            if (!running) { draw(0); raf2 = tick(frame); return; }   // the first shot holds until the page has faded the film in
+            if (!t0) { t0 = now; last = now; }
+            const dt = now - last; last = now;
+            if (dt > 220 && hic < 6) { hic++; t0 += dt - 33; }   // a single hiccup pauses the film instead of jumping
+            if (dt > 150) { if (++slowRun >= 8) { say('bail'); return; } } else slowRun = 0;   // too slow for it: straight to the name
+            const t = (now - t0) / 1000 * KS;
+            if (frames < 60 && dt < 220) {
+                frames++; sumDt += dt;
+                if (frames % 12 === 0) { const avg = sumDt / 12; sumDt = 0; if (avg > 26 && slow < 3) { slow++; sz.scale *= .84; } else if (avg > 75 && slow >= 3) { say('bail'); return; } }
+            }
+            draw(t);
+            if (!wordSent && t > 3.05) { wordSent = true; say('word'); }
+            if (t > T_ALL) return say('end');
+            raf2 = tick(frame);
+        };
+        self.onmessage = async (e) => {
+            const m = e.data || {};
+            if (m.k === 'init') {
+                try {
+                    gl = m.cv.getContext('webgl2', GLOPT); if (!gl) return say('fail');
+                    const load = async (u) => { const r = await fetch(u); if (!r.ok) throw new Error(r.status); return createImageBitmap(await r.blob()); };
+                    const [p, e1, e2] = await Promise.all([buildFilm(), load(m.tex.earth), load(m.tex.eaux)]);
+                    if (!p) return say('fail');
+                    pics.earth = e1; pics.eaux = e2;
+                    sz = { vw: m.vw, vh: m.vh, scale: firstScale(m.dpr, m.vw, m.vh), cv: m.cv };
+                    draw = makeDraw(p.film, sz); draw(0);
+                    say('ready'); raf2 = tick(frame);
+                } catch (err) { say('fail'); }
+            } else if (m.k === 'start') running = true;
+            else if (m.k === 'size' && sz) { sz.vw = m.vw; sz.vh = m.vh; }
+        };
+    }
+
+    if (WK) { workerMain(); return; }
     /* start at once: the opening now loads at the top of the page, so it plays while the rest of the page arrives */
     document.addEventListener('DOMContentLoaded', () => { window.__lrDCL = performance.now(); });
     setTimeout(go, 0);
