@@ -10,7 +10,7 @@
     const sleep = (ms) => new Promise(r => setTimeout(r, ms));
     const words = (t) => (String(t || '').trim().match(/[A-Za-zÀ-ɏ0-9']+/g) || []).length;
     const aiOk = () => { try { return typeof aiReady === 'function' && aiReady() && typeof lrAIFetch === 'function'; } catch (e) { return false; } };
-    const auth = () => { try { return typeof bearer === 'function' ? bearer() : ''; } catch (e) { return ''; } };
+    const auth = () => { try { return 'Bearer ' + (typeof aiKey === 'function' ? aiKey() : ''); } catch (e) { return ''; } };
     const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
     const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } };
     const vib = (p) => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) { } };
@@ -87,7 +87,7 @@
     }
     async function translate(it, said, heard) {
         const l = L();
-        const sys = `You help an English learner who got stuck while answering a speaking question in English. They said a word or an idea in ${l.n}. Reply ONLY with JSON {"heard":string,"en":string,"alt":string,"word":string}. "heard": what they said, cleaned, in ${l.n}. "en": the natural English they need to go on with their answer, max 12 words, fitting their sentence so far. "alt": a simpler way to say it, max 8 words. "word": the key English word. If they actually spoke English, correct it. If it is empty noise, return empty strings.`;
+        const sys = `You help an English learner who got stuck while answering a speaking question in English. They said a word or an idea in ${l.n}. Reply ONLY with JSON {"heard":string,"en":string,"alt":string,"word":string}. "heard": what they said, cleaned, in ${l.n}. "en": ONLY what they said, in natural English, shaped so it follows on from their last English words; do not add any idea they did not say; keep names of dishes, places, festivals and people as they are (for example "sumalak, which is made from wheat"); max 12 words. "alt": a simpler way to say the same thing, max 8 words. "word": the key English word. If they actually spoke English, correct it. If it is empty noise, return empty strings.`;
         const usr = 'Question: ' + qText(it) + '\nSaid so far in English: ' + (said ? '"' + tail(said, 50) + '"' : '(nothing yet)') + '\nThey said in ' + l.n + ': "' + heard + '"';
         return aiJSON(sys, usr, 7000, 160);
     }
@@ -171,6 +171,17 @@
     window.addEventListener('popstate', () => {
         if (S.skipPop) { S.skipPop = false; return; }
         if (S.open && !(history.state && history.state.sfl)) close(true);
+    });
+    /* on a computer: Space pauses, Enter goes to the next question, L asks in your language, Esc closes */
+    D.addEventListener('keydown', (e) => {
+        if (!S.open || e.ctrlKey || e.metaKey || e.altKey) return;
+        const tg = e.target, typing = tg && (/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName) || tg.isContentEditable);
+        if (typing) return;
+        if (e.key === 'Escape') { e.preventDefault(); if ($('sfl-sheet')) { sheet(); if (S.paused && S.pauseBy === 'sheet') togglePause(); } else askClose(); return; }
+        if (S.view !== 'run' || $('sfl-sheet')) return;
+        if (e.key === ' ' && !(tg && tg.tagName === 'BUTTON')) { e.preventDefault(); togglePause(); }
+        else if (e.key === 'Enter' && !(tg && tg.tagName === 'BUTTON')) { e.preventDefault(); nextQ(); }
+        else if ((e.key === 'l' || e.key === 'L') && aiOk()) { e.preventDefault(); S.nat ? nativeStop() : nativeStart(false); }
     });
     D.addEventListener('visibilitychange', () => { if (D.hidden && S.open && S.view === 'run' && !S.paused && S.st !== 'think') { togglePause(); S.pauseBy = 'hidden'; } });
     let WL = null;
@@ -336,7 +347,7 @@
     }
     function hideHelp(now) { const b = $('sfl-help'); if (!b) return; if (now) { b.hidden = true; b.innerHTML = ''; return; } b.classList.add('out'); setTimeout(() => { if (!S.freeze && b.classList.contains('out')) { b.hidden = true; b.innerHTML = ''; b.classList.remove('out'); } }, 320); }
     const FILL = /\b(u+m+|u+h+|e+r+m*|hmm+|a+h+|mm+)\b/gi;
-    function markFill(t) { return esc(t).replace(FILL, '<mark>$&</mark>').replace(/\b(\w+)( \1\b)+/gi, '<mark class="rp">$&</mark>'); }
+    function markFill(t) { return esc(t).replace(FILL, '<mark>$&</mark>').replace(/\b(\w+)(,? \1\b)+/gi, '<mark class="rp">$&</mark>'); }
     function caption(t, intr) {
         const y = $('sfl-you'); if (!y) return;
         const full = String(t || ''), fin = intr && full.endsWith(intr) ? full.slice(0, full.length - intr.length) : full;
@@ -687,5 +698,5 @@ body.sfl-lock{overflow:hidden}
 
     /* ---------- the Exams page card ---------- */
     function doneText() { const n = hist().length; return n ? n + (n === 1 ? ' session done' : ' sessions done') : 'Start your first session'; }
-    window.SFL = { open, close, doneText, _S: S, _hints: hints, _lang: lang };
+    window.SFL = { open, close, doneText, _S: S, _hints: hints, _tr: translate, _lang: lang };
 })();
