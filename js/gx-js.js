@@ -24,7 +24,7 @@
     };
     const GXT = {}; Object.keys(GX_RAW).forEach((l) => { const o = {}; GX_KEYS.forEach((k, i) => { o[k] = GX_RAW[l][i] || GX_RAW.en[i]; }); GXT[l] = o; });
 
-    const X = () => GXT[gLang()] || GXT.en;
+    const X = () => GXT.en;   /* the app speaks English: labels stay English, the lesson text follows the chosen language */
     const F = (s, n) => String(s).replace('{n}', n);
     const E = (s) => escapeHTML(s == null ? '' : s);
     const $ = (id) => document.getElementById(id);

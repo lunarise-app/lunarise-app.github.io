@@ -12232,7 +12232,7 @@ const GL_ORDER = ['uz', 'ru', 'tr', 'kk', 'ky', 'tg', 'ar', 'zh-CN', 'ja', 'ko',
 const gMem = {}, gBusy = {}; let gTitleMem = {};
 function gLang() { try { const x = state.user && state.user.xLang; if (GL_ORDER.includes(x)) return x; const c = state.user && state.user.gLang; return GL_ORDER.includes(c) ? c : 'uz'; } catch (e) { return 'uz'; } }
 function gMeta(c) { return trL(c || gLang()); }
-function gT() { return GL[gLang()] || GL.en; }
+function gT() { return GL.en; }   /* the app speaks English: lesson headings stay English, the explanations follow the chosen language */
 function gDir() { return gMeta().rtl ? 'rtl' : 'ltr'; }
 function gSetLang(c) {
     if (!GL_ORDER.includes(c)) return; pfPrefs(); state.user.gLang = c; pfSave(); gRenderBar();

@@ -49,7 +49,8 @@
         return c;
     }
     const L = () => langs().find(x => x.c === lang()) || FALL[0];
-    const tx = (k) => (T[lang()] || T.uz)[k];
+    /* the app speaks English: Suflyor's own words are English, naming the learner's language it listens for */
+    const tx = (k) => { const n = (L() || FALL[0]).n || 'your language'; return ({ stuck: 'Stuck? Say the word in ' + n + ' and I will give you the English.', listen: 'Say it in ' + n + ', I am listening…', nothing: 'Nothing was heard. Try again or carry on in English.', now: 'Now say it in English', btn: 'Say it in ' + n })[k]; };
 
     /* ---------- settings and saved progress ---------- */
     const SET = Object.assign({ voice: true, auto: true, exam: 'ielts', part: 1, lang: '' }, lsGet('lr_sfl_set', {}));
@@ -400,7 +401,7 @@
             const blob = ch.length ? new Blob(ch, { type: N.mime }) : null; natRelease(N);
             if (!N.heard || N.speech < 240 || !blob) return natEnd(tok, null);
             setState('think', 'Finding the English…');
-            const heard = await STT().whisper(blob, { lang: WCODE[lang()] != null ? WCODE[lang()] : lang(), prompt: tx('listen'), sec: (Date.now() - N.t0) / 1000, ms: 15000 });
+            const heard = await STT().whisper(blob, { lang: WCODE[lang()] != null ? WCODE[lang()] : lang(), prompt: (T[lang()] || {}).listen || '', sec: (Date.now() - N.t0) / 1000, ms: 15000 });
             if (tok !== S.tok || !heard) return natEnd(tok, null);
             const o = await translate(it, said, heard);
             if (tok !== S.tok) return;
