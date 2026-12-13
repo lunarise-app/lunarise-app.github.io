@@ -1,10 +1,11 @@
 /* Parallel Universe: Airport game layer. The player, the camera, input (touch joystick, drag to look, WASD), collisions,
    the people of the terminal (staff, passengers in the queue, travellers walking through), objectives and the HUD. */
-import { Vector3, Mesh, CircleGeometry, MeshBasicMaterial, CanvasTexture, ConeGeometry, TorusGeometry, Group, Object3D } from 'three';
+import { Vector3, Mesh, CircleGeometry, MeshBasicMaterial, MeshStandardMaterial, BoxGeometry, CanvasTexture, ConeGeometry, TorusGeometry, Group, Object3D } from 'three';
 import { createStage, quality } from './airport.js';
 import { person, damp } from './people.js';
-import { buildSuitcase, HALL } from './world.js';
-import { Talk } from './talk.js';
+import { buildSuitcase, HALL, AIR } from './world.js';
+import { Talk, Voice, sfx, card, passHTML, esc } from './talk.js';
+import { SCENES } from './scenes.js';
 
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 const angLerp = (a, b, k) => { let d = ((b - a + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI; return a + d * k; };
@@ -13,6 +14,7 @@ const angLerp = (a, b, k) => { let d = ((b - a + Math.PI) % (2 * Math.PI) + 2 * 
 export const CAST = {
     emily: 'business-female-04', playerM: 'male-adult-11', playerF: 'female-adult-01',
     staff: ['business-male-03', 'female-adult-12'], pilots: ['pilot-male-01', 'pilot-female-01'],
+    brooks: 'security-male-01', kapoor: 'police-male-01', officers: ['security-female-01', 'police-male-05'],
     crowd: ['female-adult-05', 'male-adult-03', 'male-adult-15', 'female-adult-10', 'male-adult-06', 'female-adult-12', 'business-male-03', 'female-adult-01', 'male-adult-11']
 };
 
@@ -22,10 +24,11 @@ function blobTex() {
     return new CanvasTexture(c);
 }
 
+const SPOT = { security: [.7, 99.3], passport: [-3, 112.85] };
 export function collide(p, r, solids) {
     for (let i = 0; i < solids.length; i++) {
         const s = solids[i];
-        if (p.x < s.x0 - r || p.x > s.x1 + r || p.z < s.z0 - r || p.z > s.z1 + r) continue;
+        if (s.off || p.x < s.x0 - r || p.x > s.x1 + r || p.z < s.z0 - r || p.z > s.z1 + r) continue;
         const cx = clamp(p.x, s.x0, s.x1), cz = clamp(p.z, s.z0, s.z1), dx = p.x - cx, dz = p.z - cz, d2 = dx * dx + dz * dz;
         if (d2 > 1e-8) { if (d2 < r * r) { const d = Math.sqrt(d2), k = (r - d) / d; p.x += dx * k; p.z += dz * k; } }
         else { /* centre inside the box: leave by the nearest side */
@@ -33,7 +36,7 @@ export function collide(p, r, solids) {
             if (m === l) p.x = s.x0 - r; else if (m === rr) p.x = s.x1 + r; else if (m === n) p.z = s.z0 - r; else p.z = s.z1 + r;
         }
     }
-    p.x = clamp(p.x, -58, 58); p.z = clamp(p.z, -15.6, HALL.z1 - .6);
+    p.x = clamp(p.x, -58, 58); p.z = clamp(p.z, -15.6, AIR.z1 - .6);
 }
 const inSolid = (x, z, solids, tags) => solids.some(s => x > s.x0 && x < s.x1 && z > s.z0 && z < s.z1 && tags.includes(s.tag));
 
@@ -53,6 +56,7 @@ export class AirportGame {
         this.Q = this.opts.q || quality();
         this.agents = []; this.keys = {}; this.joy = { x: 0, y: 0, on: false }; this.cy = Math.PI; this.cp = .22; this.dist = 3.4;
         this.clock0 = 13 * 60 + 20; this.t = 0; this.paused = true; this.step = 0;
+        this.npc = {}; this.done = {}; this.seat = '23A'; this.anims = []; this.voice = new Voice(); this.sfx = sfx;
     }
     async init(progress) {
         const S = this.S = createStage(this.host, { q: this.Q, base: this.base });
@@ -70,7 +74,7 @@ export class AirportGame {
         this.player = this.add(pl, { x: -6, z: -12, dir: [0, 1] }); this.player.r = .3;
         const A01 = this.W.live.counters.find(c => c.island === 'A' && c.no === 1);
         this.desk = A01;
-        this.emily = this.add(em, { x: A01.x + 1.05, z: A01.z, dir: [-1, 0], role: 'emily' });
+        this.emily = this.npc.emily = this.add(em, { x: A01.x + 1.05, z: A01.z, dir: [-1, 0], role: 'emily' });
         em.setExpr('polite');
         tickP();
         this.buildMarker();
@@ -78,7 +82,6 @@ export class AirportGame {
         /* the crowd streams in while the player reads the briefing */
         this.crowdReady = this.populate(av).catch(e => console.warn('crowd', e));
         tickP();
-        this.talk = new Talk(this);
         this.ui();
         return this;
     }
@@ -132,6 +135,21 @@ export class AirportGame {
                 if (id.startsWith('pilot') || Math.random() < .45) { a.bag = buildSuitcase(id.startsWith('pilot') ? 0x1a1a1a : [0x2b4c7e, 0x7a1f1f, 0x444444, 0x8c6d3f][i % 4]); this.S.sc.add(a.bag); P.pull = true; }
             }));
         }
+        /* past the check-in hall: the officers, a passenger at booth 3, people walking in the lounge */
+        const full = { shadow: Q > 1 };
+        jobs.push(person(av(CAST.brooks), Object.assign({ name: 'brooks' }, full)).then(P => { this.npc.brooks = this.add(P, { x: 1.9, z: 101.3, dir: [-.7, -1], role: 'officer' }); }).catch(e => console.warn('brooks', e)));
+        jobs.push(person(av(CAST.kapoor), Object.assign({ name: 'kapoor' }, full)).then(P => { this.npc.kapoor = this.add(P, { x: -3, z: 114.3, dir: [0, -1], role: 'officer' }); P.setExpr('neutral'); }).catch(e => console.warn('kapoor', e)));
+        jobs.push(load(CAST.officers[0]).then(P => P && this.add(P, { x: -10.1, z: 101.3, dir: [-.7, -1], role: 'staff' })));
+        jobs.push(load(CAST.officers[1]).then(P => P && this.add(P, { x: 3, z: 114.3, dir: [0, -1], role: 'staff' })));
+        jobs.push(load(CAST.crowd[4]).then(P => { if (!P) return; const a = this.add(P, { x: 3, z: 112.85, dir: [0, 1], role: 'served' }); a.gestT = 3; }));
+        const AR = [[[-14, 119], [14, 119], [14, 129], [-14, 129], [-14, 119]], [[15, 127], [-15, 127], [-15, 120], [15, 120], [15, 127]]];
+        for (let i = 0; i < (Q === 1 ? 2 : 4); i++) {
+            const route = AR[i % 2], id = i === 3 ? CAST.pilots[1] : CAST.crowd[(i * 4 + 2) % CAST.crowd.length];
+            jobs.push(load(id).then(P => {
+                if (!P) return; const k = (i >> 1) * 2; const a = this.add(P, { x: route[k][0], z: route[k][1], role: 'walker' }); a.route = route; a.wi = k + 1; a.speed = 1.05 + Math.random() * .3;
+                if (i % 2) { a.bag = buildSuitcase(0x2f5f4f); this.S.sc.add(a.bag); P.pull = true; }
+            }));
+        }
         await Promise.all(jobs);
     }
     buildMarker() {
@@ -146,8 +164,12 @@ export class AirportGame {
         return [
             { en: 'Find your flight on the Departures board', uz: "Uchish jadvalidan reysingizni toping", at: [0, 9.5], done: () => this.player.pos.z > 3 && this.player.pos.z < 11.5 && Math.abs(this.player.pos.x) < 7, after: () => this.toast('LA 214 · London Heathrow · 14:35', 'Check-in A 01–08 — Luna Air') },
             { en: 'Go to check-in A and join the queue', uz: "A check-in zonasiga borib navbatga turing", at: q.path[0], done: () => this.dist2(q.path[0]) < 2.2 },
-            { en: 'Follow the queue to the front', uz: "Navbat bo'ylab oldinga yuring", at: q.exit, done: () => this.dist2(q.exit) < 1.4, after: () => this.talk && this.talk.callNext() },
-            { en: 'Go to desk A 01 and talk to Emily', uz: "A 01 stoliga borib Emily bilan gaplashing", at: [this.desk.front.x, this.desk.z], done: () => this.talked }
+            { en: 'Follow the queue to the front', uz: "Navbat bo'ylab oldinga yuring", at: q.exit, done: () => this.dist2(q.exit) < 1.4, after: () => this.callNext() },
+            { en: 'Go to desk A 01 and talk to Emily', uz: "A 01 stoliga borib Emily bilan gaplashing", at: [this.desk.front.x, this.desk.z], done: () => this.done.checkin },
+            { en: 'Scan your boarding pass at the e-gates', uz: "E-gate'da boarding talonni skanerlang", at: [AIR.gates[2], 88.75], done: () => this.player.pos.z > 91 },
+            { en: 'Security, lane 2: talk to Officer Brooks', uz: "Xavfsizlik, 2-yo'lak: ofitser Brooks bilan gaplashing", at: SPOT.security, done: () => this.done.security },
+            { en: 'Passport control, booth 2: Officer Kapoor', uz: "Pasport nazorati, 2-kabina: ofitser Kapoor", at: SPOT.passport, done: () => this.done.passport },
+            { en: 'Walk into the departure lounge', uz: "Kutish zaliga o'ting", at: [0, 123], done: () => this.player.pos.z > 120, after: () => { this.toast('Welcome to the departure lounge ✈', 'Gate B12 · Boarding 13:55 — 2-bosqich tugadi!'); try { const d = JSON.parse(localStorage.getItem('pu_air') || '{}'); d.stage = Math.max(d.stage || 0, 2); localStorage.setItem('pu_air', JSON.stringify(d)); } catch (e) { } } }
         ];
     }
     dist2(p) { return Math.hypot(this.player.pos.x - p[0], this.player.pos.z - p[1]); }
@@ -169,8 +191,14 @@ export class AirportGame {
         const want = mag > .08 ? (run ? 3.1 : 1.45 * Math.max(.55, mag)) : 0;
         P.spd = damp(P.spd || 0, want, 8, dt);
         if (want > 0) P.dir = [vx, vz];
-        if (P.dir && P.spd > .02) { P.pos.x += P.dir[0] * P.spd * dt; P.pos.z += P.dir[1] * P.spd * dt; P.face(P.dir[0], P.dir[1]); }
+        if (this.auto) { /* walked by the scene (through the metal detector) */
+            const [tx, tz] = this.auto.pts[0], dx = tx - P.pos.x, dz = tz - P.pos.z, d = Math.hypot(dx, dz);
+            if (d < .06) { this.auto.pts.shift(); if (!this.auto.pts.length) { const cb = this.auto.cb; this.auto = null; P.spd = 0; cb && cb(); } }
+            else { P.spd = 1.15; const v = Math.min(P.spd * dt, d); P.pos.x += dx / d * v; P.pos.z += dz / d * v; P.face(dx, dz); }
+        } else if (P.dir && P.spd > .02) { P.pos.x += P.dir[0] * P.spd * dt; P.pos.z += P.dir[1] * P.spd * dt; P.face(P.dir[0], P.dir[1]); }
         collide(P.pos, P.r, solids);
+        this.gates(dt);
+        for (let i = this.anims.length - 1; i >= 0; i--) { const a = this.anims[i]; a.t += dt; const k = Math.min(1, a.t / a.dur); a.fn(k); if (k >= 1) this.anims.splice(i, 1); }
         P.P.speed = P.spd;
         /* everyone else */
         for (const a of this.agents) if (a !== P) this.think(a, dt);
@@ -184,7 +212,7 @@ export class AirportGame {
             a.yaw = angLerp(a.yaw, a.yawT == null ? a.yaw : a.yawT, Math.min(1, dt * 8));
             a.P.obj.position.copy(a.pos); a.P.obj.rotation.y = a.yaw; a.blob.position.x = a.pos.x; a.blob.position.z = a.pos.z;
             /* look at the player's head when close and in front */
-            if (a !== P && !a.route) { const d = this.dist2([a.pos.x, a.pos.z]); a.P.lookAt = d < (a.o.role === 'emily' ? 8 : 4.5) ? this.headPos : (a.o.role === 'served' ? null : a.P.lookAt); if (a.P.lookAt === this.headPos && d > 9) a.P.lookAt = null; }
+            if (a !== P && !a.route && !(this.talk && this.talk.agent === a)) { const d = this.dist2([a.pos.x, a.pos.z]); a.P.lookAt = d < (a.o.role === 'emily' ? 8 : 4.5) ? this.headPos : (a.o.role === 'served' ? null : a.P.lookAt); if (a.P.lookAt === this.headPos && d > 9) a.P.lookAt = null; }
             a.P.update(dt);
             if (a.bag) { const h = a.yaw + a.P.yaw0, bx = Math.sin(h), bz = Math.cos(h), sx = Math.cos(h), sz = -Math.sin(h); a.bag.position.set(a.pos.x - bx * .55 - sx * .28, 0, a.pos.z - bz * .55 - sz * .28); a.bag.rotation.set(-.35 * a.P.walk, h, 0); }
         }
@@ -215,11 +243,18 @@ export class AirportGame {
         let dist = this.dist;
         const ox = Math.sin(this.cy) * Math.cos(this.cp), oy = Math.sin(this.cp), oz = Math.cos(this.cy) * Math.cos(this.cp);
         /* keep the camera out of walls and check-in islands */
-        for (let d = .4; d <= this.dist; d += .2) if (inSolid(tgt.x + ox * d, tgt.z + oz * d, this.solids, ['island', 'wall', 'shop', 'board', 'column']) && tgt.y + oy * d < 4.5) { dist = Math.max(.6, d - .25); break; }
+        const roof = tgt.z > AIR.z0 ? AIR.ceil - .25 : 4.5;
+        for (let d = .4; d <= this.dist; d += .2) if ((inSolid(tgt.x + ox * d, tgt.z + oz * d, this.solids, ['island', 'wall', 'shop', 'board', 'column', 'booth', 'xray']) && tgt.y + oy * d < 4.5) || tgt.y + oy * d > roof) { dist = Math.max(.6, d - .25); break; }
         this.camD = damp(this.camD || dist, dist, dist < (this.camD || dist) ? 20 : 4, dt);
         cam.position.set(tgt.x + ox * this.camD, tgt.y + oy * this.camD, tgt.z + oz * this.camD);
-        if (this.inTalk && this.talkCam) { cam.position.lerp(this.talkCam.pos, 1 - Math.exp(-dt * 3)); this._lk = this._lk || this.talkCam.look.clone(); this._lk.lerp(this.talkCam.look, 1 - Math.exp(-dt * 3)); cam.lookAt(this._lk); return; }
-        this._lk = null;
+        if (this.inTalk && this.talkCam) {
+            /* glide from where the camera was to the two-shot; keep our own copy, the follow position above is reset every frame */
+            const k = 1 - Math.exp(-Math.min(dt, .1) * 3.5);
+            if (!this._cp) { this._cp = this._camPrev ? this._camPrev.clone() : cam.position.clone(); this._lk = this._lkPrev ? this._lkPrev.clone() : this.talkCam.look.clone(); }
+            this._cp.lerp(this.talkCam.pos, k); this._lk.lerp(this.talkCam.look, k); cam.position.copy(this._cp); cam.lookAt(this._lk); return;
+        }
+        this._cp = null; this._lk = null;
+        (this._camPrev = this._camPrev || new Vector3()).copy(cam.position); (this._lkPrev = this._lkPrev || new Vector3()).set(tgt.x, tgt.y + .1, tgt.z);
         cam.lookAt(tgt.x, tgt.y + .1, tgt.z);
     }
     objectiveTick(dt) {
@@ -228,10 +263,60 @@ export class AirportGame {
         if (!o) { this.marker.visible = false; return; }
         this.marker.visible = !this.inTalk; this.marker.position.set(o.at[0], Math.sin(this.S.t * 2.4) * .08, o.at[1]); this.marker.rotation.y += dt * 1.5;
         if (!this.paused && o.done()) { if (o.after) o.after(); this.step++; this.renderObjective(); }
-        /* talk prompt near Emily */
-        const near = this.dist2([this.desk.front.x, this.desk.z]) < 1.9 && this.step >= 2;
-        if (this.talkBtn) this.talkBtn.style.display = near && !this.inTalk ? 'flex' : 'none';
-        if (near && this.step === 2) { this.step = 3; this.renderObjective(); }
+        /* what the action button does here: talk to someone close, or scan at an e-gate */
+        let act = null;
+        if (!this.inTalk && !this.paused) {
+            for (const [id, at, r, ok] of [['checkin', [this.desk.front.x, this.desk.z], 1.9, () => this.step >= 2 && !this.done.checkin], ['security', SPOT.security, 1.9, () => this.done.checkin && !this.done.security], ['passport', SPOT.passport, 1.7, () => this.done.security && !this.done.passport]])
+                if (this.dist2(at) < r && ok() && this.npc[SCENES[id].npc]) { act = { k: 'talk', id, label: SCENES[id].btn }; break; }
+            if (!act) AIR.gates.forEach((x, i) => { if (!act && Math.abs(this.player.pos.x - x) < .42 && this.player.pos.z > 87.9 && this.player.pos.z < 89.75 && !this.W.live.air.flaps[i].want) act = { k: 'scan', i, label: 'Scan boarding pass' }; });
+        }
+        this.action = act;
+        if (this.talkBtn) { this.talkBtn.style.display = act ? 'flex' : 'none'; if (act && this.talkBtn._l !== act.label) { this.talkBtn._l = act.label; this.talkBtn.lastChild.textContent = ' ' + act.label; } }
+        if (act && act.id === 'checkin' && this.step === 2) { this.step = 3; this.renderObjective(); }
+    }
+    doAction() {
+        const a = this.action; if (!a || this.inTalk) return;
+        if (a.k === 'talk') { this.talk = new Talk(this, Object.assign({}, SCENES[a.id], { spot: g => a.id === 'checkin' ? [g.desk.front.x + .1 * g.desk.side, g.desk.z] : SPOT[a.id] })); this.talk.open(); return; }
+        if (a.k === 'scan') {
+            if (!this.done.checkin) { sfx('click'); this.toast('✕ Boarding pass yo‘q', 'Avval A zonada Emily bilan check-in qiling'); return; }
+            const f = this.W.live.air.flaps[a.i]; f.want = 1; f.at = this.t; sfx('beep'); this.toast('✓ LA 214 · London', "Eshik ochildi — o'ting");
+        }
+    }
+    callNext() { const E = this.emily; if (!E || this.inTalk) return; E.P.gesture = .6; setTimeout(() => { E.P.gesture = 0; }, 1200); this.voice.speak('emily', 'Next, please!', E.P, { silent: true }); }
+    /* e-gate flaps slide into the cabinets; the booth gate drops into the floor */
+    gates(dt) {
+        const A = this.W.live.air; if (!A) return; const P = this.player;
+        for (const f of A.flaps) {
+            if (f.want && (P.pos.z > 90.9 || this.t - f.at > 9)) f.want = 0;
+            f.open = damp(f.open, f.want, 5, dt); f.a.position.x = f.x - .215 - f.open * .44; f.b.position.x = f.x + .215 + f.open * .44; f.s.off = f.open > .55;
+            f.led.material.color.setHex(f.want ? 0x3ddc84 : 0xff3b30);
+        }
+        for (const b of A.boothGates) { b.open = damp(b.open, b.want, 3, dt); b.m.position.y = .5 - b.open * 1.0; b.s.off = b.open > .5; }
+    }
+    sceneDone(id) {
+        const A = this.W.live.air;
+        if (id === 'passport') A.boothGates[1].want = 1;
+    }
+    blocked(x, z) { return z > AIR.z1 - .3 || this.solids.some(s => !s.off && x > s.x0 - .2 && x < s.x1 + .2 && z > s.z0 - .2 && z < s.z1 + .2 && s.tag !== 'flap'); }
+    anim(dur, fn) { this.anims.push({ t: 0, dur, fn }); }
+    /* security: a tray rides the rollers into the X-ray and comes out the other side */
+    trayRun(i) {
+        const g = new Group(), tm = new MeshStandardMaterial({ color: 0x8d949c, roughness: .6 });
+        const b = (w, h, d, c, x, y, z, o) => { const m = new Mesh(new BoxGeometry(w, h, d), new MeshStandardMaterial(Object.assign({ color: c, roughness: .5 }, o || {}))); m.position.set(x, y, z); g.add(m); };
+        const tr = new Mesh(new BoxGeometry(.6, .09, .42), tm); tr.position.y = .045; g.add(tr);
+        if (i === 0) { b(.36, .025, .25, 0x2a2e35, -.07, .1, 0, { metalness: .6 }); b(.14, .1, .1, 0xcfe6f2, .2, .14, .08, { transparent: true, opacity: .6 }); }
+        else { b(.38, .07, .3, 0x24427a, -.05, .12, 0); b(.4, .02, .05, 0x5a3a22, .02, .17, -.12); b(.07, .012, .14, 0x111111, .22, .16, .1); }
+        const x = -1.1, z0 = 98.6 - i * .55, zE = 103.7 - i * .75; g.position.set(x, .78, z0); this.S.sc.add(g);
+        this.anim(1.4, k => { g.position.z = z0 + (99.6 - z0) * k; if (k >= 1) g.visible = false; });
+        setTimeout(() => { g.visible = true; g.position.z = 102.2; this.anim(1.6, k => { g.position.z = 102.2 + (zE - 102.2) * k; }); }, 3400);
+    }
+    walkThrough() {
+        const A = this.W.live.air, lm = A.archLight[0]; A.archBlock[0].off = true;
+        this.auto = { pts: [[.7, 99.9], [.7, 101.2]], cb: () => { sfx('chime'); lm.color.setHex(0x3ddc84); this.auto = { pts: [[.7, 102.3]], cb: null }; } };
+    }
+    flash() {
+        sfx('click'); const f = document.createElement('div'); f.style.cssText = 'position:absolute;inset:0;background:#fff;opacity:.85;transition:opacity .5s;pointer-events:none'; this.hud.appendChild(f);
+        requestAnimationFrame(() => requestAnimationFrame(() => { f.style.opacity = 0; })); setTimeout(() => f.remove(), 700);
     }
     /* ---------------- HUD ---------------- */
     ui() {
@@ -247,7 +332,7 @@ export class AirportGame {
         const docs = el('button', 'position:absolute;right:max(12px,env(safe-area-inset-right));top:calc(max(10px,env(safe-area-inset-top)) + 52px);width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(10,18,36,.72);color:#fff;pointer-events:auto;cursor:pointer;display:flex;align-items:center;justify-content:center', '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M8 17h8"/></svg>');
         docs.setAttribute('aria-label', 'Documents'); docs.onclick = () => this.showDocs(); hud.appendChild(docs);
         this.talkBtn = el('button', 'position:absolute;right:max(18px,env(safe-area-inset-right));bottom:max(28px,calc(env(safe-area-inset-bottom) + 20px));display:none;align-items:center;gap:8px;padding:14px 20px;border-radius:999px;border:0;background:linear-gradient(135deg,#ffd21f,#ffb300);color:#13233f;font:800 16px/1 "Plus Jakarta Sans",system-ui;box-shadow:0 8px 28px rgba(255,190,0,.45);pointer-events:auto;cursor:pointer', '<svg width="20" height="20" viewBox="0 0 24 24" fill="#13233f"><path d="M4 4h16v11H8l-4 4z"/></svg> Talk to Emily');
-        this.talkBtn.onclick = () => this.talk.open(); hud.appendChild(this.talkBtn);
+        this.talkBtn.onclick = () => this.doAction(); hud.appendChild(this.talkBtn);
         this.toastEl = el('div', 'position:absolute;left:50%;top:22%;transform:translate(-50%,-10px);opacity:0;transition:opacity .35s,transform .35s;background:rgba(10,18,36,.86);border:1px solid rgba(255,210,31,.5);border-radius:16px;padding:14px 20px;text-align:center;pointer-events:none;max-width:86vw');
         hud.appendChild(this.toastEl);
         /* touch joystick: appears where the left thumb lands; the rest of the screen turns the camera */
@@ -255,21 +340,26 @@ export class AirportGame {
         const jk = el('div', 'position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:rgba(255,255,255,.75);box-shadow:0 2px 10px rgba(0,0,0,.3)'); jb.appendChild(jk); hud.appendChild(jb); this.joyKnob = jk;
         this.hint = el('div', 'position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);font:600 12px/1.3 system-ui;color:rgba(255,255,255,.8);background:rgba(10,18,36,.5);padding:6px 12px;border-radius:999px;white-space:nowrap', matchMedia('(pointer:coarse)').matches ? "Chap tomonda barmoq bilan yuring · o'ngda suring — atrofga qarang" : "WASD — yurish · Shift — yugurish · sichqoncha bilan suring — atrofga qarash · E — gaplashish");
         hud.appendChild(this.hint);
-        this.renderObjective(); this.input();
+        Talk.prototype.css(); this.renderObjective(); this.input();
         this.clockTimer = setInterval(() => { const m = Math.floor(this.clock0 + this.t / 10); this.clockEl.textContent = String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); }, 500);
     }
     renderObjective() {
         const o = this.objectives[this.step];
         this.obj.innerHTML = o ? `<div style="font:700 10px/1 system-ui;letter-spacing:1.4px;color:#ffd21f;text-transform:uppercase;margin-bottom:6px">Vazifa ${this.step + 1}/${this.objectives.length}</div><div style="font:800 15px/1.3 'Plus Jakarta Sans',system-ui">${o.en}</div><div style="font:500 12px/1.35 system-ui;color:rgba(255,255,255,.7);margin-top:3px">${o.uz}</div>`
-            : `<div style="font:800 15px/1.3 system-ui">Check-in complete ✓</div>`;
+            : `<div style="font:800 15px/1.3 system-ui">✈ Departure lounge ✓</div><div style="font:500 12px/1.35 system-ui;color:rgba(255,255,255,.7);margin-top:3px">2-bosqich tugadi · keyingisi: boarding</div>`;
     }
     toast(a, b) {
         const t = this.toastEl; t.innerHTML = `<div style="font:800 18px/1.3 'Plus Jakarta Sans',system-ui;color:#ffd21f">${a}</div>${b ? `<div style="font:600 14px/1.35 system-ui;margin-top:4px">${b}</div>` : ''}`;
         t.style.opacity = 1; t.style.transform = 'translate(-50%,0)'; clearTimeout(this._tt); this._tt = setTimeout(() => { t.style.opacity = 0; t.style.transform = 'translate(-50%,-10px)'; }, 4200);
     }
-    showDocs() { this.talk && this.talk.showDocs(); }
+    showDocs() {
+        const top = this.done.checkin ? passHTML(this.seat) : `<div style="padding:18px"><div style="font:800 18px system-ui;margin-bottom:10px">Hujjatlaringiz</div>
+<div style="display:grid;gap:8px;font:600 14px/1.4 system-ui"><div>🛂 Passport: <b>FA1234567</b> (Uzbekistan)</div><div>🎫 Booking reference: <b>LR7Q2K</b></div><div>✈ Flight: <b>LA 214</b> → London Heathrow, <b>14:35</b></div><div>🧳 1 suitcase (checked, max 23 kg) · 🎒 1 cabin bag (max 8 kg)</div></div></div>`;
+        const st = [this.done.security && '✓ Security', this.done.passport && '✓ Passport control'].filter(Boolean).join(' · ');
+        card(this.hud, top + (st ? `<div style="margin:0 18px 10px;font:700 13px system-ui;color:#0a8a4a">${esc(st)}</div>` : '') + `<button class="pu-btn" data-x="close">Yopish</button>`);
+    }
     input() {
-        const cv = this.S.r.domElement, kd = e => { this.keys[e.code] = true; if (e.code === 'KeyE' && this.talkBtn.style.display !== 'none') this.talk.open(); }, ku = e => { this.keys[e.code] = false; };
+        const cv = this.S.r.domElement, kd = e => { this.keys[e.code] = true; if (e.code === 'KeyE') this.doAction(); }, ku = e => { this.keys[e.code] = false; };
         addEventListener('keydown', kd); addEventListener('keyup', ku);
         const ptr = new Map();
         const down = e => {

@@ -4,8 +4,8 @@ import { AirportGame } from './game.js';
 import { audio, VOICES } from './talk.js';
 
 const BRIEF = {
-    en: "Welcome to LunaRise International Airport! Today you are flying to London on Luna Air flight LA 214 at 14:35. First, find your flight on the departures board. Then check in at zone A. Speak English with everyone — I'm right here if you need help.",
-    uz: "LunaRise xalqaro aeroportiga xush kelibsiz! Bugun siz Luna Air kompaniyasining LA 214 reysida soat 14:35 da Londonga uchasiz. Avval uchish jadvalidan reysingizni toping. Keyin A zonasida ro'yxatdan o'ting. Hammaga ingliz tilida gapiring — yordam kerak bo'lsa, men shu yerdaman."
+    en: "Welcome to LunaRise International Airport! Today you are flying to London on Luna Air flight LA 214 at 14:35. First, find your flight on the departures board and check in at zone A. Then go through security and passport control to the departure lounge. Speak English with everyone — I'm right here if you need help.",
+    uz: "LunaRise xalqaro aeroportiga xush kelibsiz! Bugun siz Luna Air kompaniyasining LA 214 reysida soat 14:35 da Londonga uchasiz. Avval uchish jadvalidan reysingizni toping va A zonasida ro'yxatdan o'ting. Keyin xavfsizlik va pasport nazoratidan o'tib, kutish zaliga boring. Hammaga ingliz tilida gapiring — yordam kerak bo'lsa, men shu yerdaman."
 };
 
 let cur = null;
@@ -48,7 +48,7 @@ async function open(opts) {
     });
     load.querySelector('#pu-go').onclick = () => {
         audio(); load.remove(); g.paused = false;
-        g.talk.speak('luna', BRIEF.en, null);
+        g.voice.speak('luna', BRIEF.en, null, { silent: true });
     };
     return state;
 }
