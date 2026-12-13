@@ -10,6 +10,8 @@ import {
     Vector3, DoubleSide, Shape, ExtrudeGeometry, BufferGeometry, Float32BufferAttribute, LinearMipmapLinearFilter
 } from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { buildAirside, AIR } from './airside.js';
+export { AIR };
 
 export const HALL = { x0: -42, x1: 42, z0: -6, z1: 84, spring: 9, crown: 24 };
 
@@ -164,7 +166,7 @@ class Builder {
 /* ---------------- the airport ---------------- */
 export function buildAirport(q) {
     const M = mats(q), G = new Group(), solids = [], bld = new Builder(), live = { screens: [] };
-    const solid = (x0, z0, x1, z1, tag) => solids.push({ x0: Math.min(x0, x1), z0: Math.min(z0, z1), x1: Math.max(x0, x1), z1: Math.max(z0, z1), tag });
+    const solid = (x0, z0, x1, z1, tag) => { const o = { x0: Math.min(x0, x1), z0: Math.min(z0, z1), x1: Math.max(x0, x1), z1: Math.max(z0, z1), tag }; solids.push(o); return o; };
     const { x0, x1, z0, z1, spring, crown } = HALL;
 
     /* ===== outside: road, kerb, pavement, canopy ===== */
@@ -203,12 +205,13 @@ export function buildAirport(q) {
 
     /* ===== hall floor, back wall, side walls ===== */
     const fl = new Mesh(new PlaneGeometry(x1 - x0, z1 - z0), M.floor); fl.rotation.x = -Math.PI / 2; fl.position.set(0, 0, (z0 + z1) / 2); fl.receiveShadow = true; G.add(fl);
-    bld.box(M.wall, 0, 0, z1, x1 - x0, spring + 2, .4);
+    /* back wall with the way through to security (8 m wide, 4.6 m high) */
+    bld.box(M.wall, (x0 - 8) / 2, 0, z1, -8 - x0, spring + 2, .4); bld.box(M.wall, (x1 + 8) / 2, 0, z1, x1 - 8, spring + 2, .4); bld.box(M.wall, 0, 4.6, z1, 16, spring + 2 - 4.6, .4);
     bld.box(M.wall, x0, 0, (z0 + z1) / 2, .4, spring + 2, z1 - z0); bld.box(M.wall, x1, 0, (z0 + z1) / 2, .4, spring + 2, z1 - z0);
     const band = new MeshStandardMaterial({ color: 0x4a4d52, roughness: .25, metalness: .1 });
     for (const bx of [-24, -8, 8, 24]) bld.box(band, bx, 0, (z0 + z1) / 2, .5, .004, z1 - z0);
     for (let bz = z0 + 6; bz < z1; bz += 18) bld.box(band, 0, 0, bz, x1 - x0, .004, .3);
-    solid(x0 - 1, z0, x0 + .3, z1, 'wall'); solid(x1 - .3, z0, x1 + 1, z1, 'wall'); solid(x0, z1 - .3, x1, z1 + 1, 'wall');
+    solid(x0 - 1, z0, x0 + .3, z1, 'wall'); solid(x1 - .3, z0, x1 + 1, z1, 'wall'); solid(x0, z1 - .3, -8, z1 + .3, 'wall'); solid(8, z1 - .3, x1, z1 + .3, 'wall');
     /* side glazing high up on the walls */
     for (const sx of [x0 + .25, x1 - .25]) { const w = new Mesh(new PlaneGeometry(z1 - z0, 3), M.glass); w.rotation.y = Math.PI / 2; w.position.set(sx, spring - .5, (z0 + z1) / 2); G.add(w); }
 
@@ -376,11 +379,10 @@ export function buildAirport(q) {
     hang(0, 72, 9, [{ arrow: -Math.PI / 2 }, { t: 'Gates' }, { t: '· Passport control · Security', c: '#fff', s: 60 }]);
     hang(30, 24, 6, [{ arrow: Math.PI / 2 }, { t: 'Café · Exchange', s: 76 }], -Math.PI / 2);
 
-    /* ===== far end: the way to security (opens in the next part of the game) ===== */
-    bld.box(M.navy, 0, 0, z1 - 4, 16, 3.4, .3);
-    const sec = new Mesh(new PlaneGeometry(15, 3), new MeshBasicMaterial({ map: label([{ t: 'Passport Control  ·  Security' }, { t: 'Boarding pass and passport ready, please', c: '#fff', s: 60, b: false }], { w: 2048, h: 400, bg: '#0f2347', size: 120 }) }));
-    sec.position.set(0, 1.8, z1 - 4.17); sec.rotation.y = Math.PI; G.add(sec);
-    solid(-8, z1 - 4.4, 8, z1 - 3.6, 'security');
+    /* ===== far end: the way through to the e-gates, security and passport control ===== */
+    const sec = new Mesh(new PlaneGeometry(14, 1.9), new MeshBasicMaterial({ map: label([{ t: '↑  Security  ·  Passport Control  ·  Gates' }, { t: 'Boarding pass and passport ready, please', c: '#fff', s: 58, b: false }], { w: 2048, h: 280, bg: '#0f2347', size: 96 }) }));
+    sec.position.set(0, 5.75, z1 - .25); sec.rotation.y = Math.PI; G.add(sec);
+    buildAirside({ G, bld, M, solid, live, label });
 
     bld.build(G);
     return { group: G, solids, live, M };
