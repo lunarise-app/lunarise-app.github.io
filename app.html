@@ -13324,6 +13324,31 @@ html.th-space #view-reading .rl-tabs button{color:var(--ds-mute);font-family:var
 html.th-space #view-reading .rl-tabs button.on{background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 60%),linear-gradient(120deg,#6d5dfc,#9b5cff);box-shadow:0 8px 20px -10px rgba(124,92,255,.9);color:#fff}
 html.th-space #view-reading .rl-paper{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0)),#11132a!important}
 html.th-space #view-reading .rl-opt{transition:transform var(--ds-t2) var(--ds-spring),background var(--ds-t1),border-color var(--ds-t1)}
+/* === ds: AI Tutor === */
+html.th-space #view-ai-chat .ai-chat{position:relative;border-radius:var(--ds-r-xl)!important;border:1px solid var(--ds-line)!important;background:radial-gradient(120% 60% at 50% -10%,rgba(124,108,255,.16),transparent 60%),linear-gradient(180deg,rgba(18,20,44,.72),rgba(8,10,26,.82))!important;box-shadow:var(--ds-sh),var(--ds-hi)!important}
+html.th-space #view-ai-chat .ai-chat:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(160deg,rgba(178,107,255,.55),rgba(255,255,255,.06) 35%,transparent 60%,rgba(56,207,255,.3));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;z-index:0}
+html.th-space #view-ai-chat .ai-top{border-bottom:1px solid var(--ds-line)!important}
+html.th-space #view-ai-chat .ai-tb{border-radius:var(--ds-r-sm)!important;background:rgba(255,255,255,.06)!important;border:1px solid var(--ds-line)!important;color:var(--ds-ink)!important;transition:transform var(--ds-t1) var(--ds-spring),background var(--ds-t1),border-color var(--ds-t1)!important}
+html.th-space #view-ai-chat .ai-tb:hover{background:rgba(255,255,255,.1)!important;border-color:var(--ds-line-hi)!important}
+html.th-space #view-ai-chat .ai-tb:active,html.th-space #view-ai-chat .ax-card:active,html.th-space #view-ai-chat .ai-send:active{transform:scale(.94)!important}
+html.th-space #view-ai-chat .ai-tb.new{color:#fff!important;border-color:transparent!important;background:linear-gradient(180deg,rgba(255,255,255,.2),transparent 55%),linear-gradient(120deg,#6d5dfc,#9b5cff 60%,#c06bff)!important;box-shadow:0 8px 20px -8px rgba(124,108,255,.9)!important}
+html.th-space #view-ai-chat .ai-ttl,html.th-space #view-ai-chat .ax-tt{font-family:var(--ds-head)!important;letter-spacing:-.01em}
+html.th-space #view-ai-chat .ai-lpill{border-radius:99px!important;background:rgba(124,108,255,.14)!important;border:1px solid rgba(124,108,255,.35)!important;color:#d9d3ff!important}
+html.th-space #view-ai-chat .ai-welcome h3{font-family:var(--ds-head)!important;font-weight:800!important;letter-spacing:-.02em;background:linear-gradient(90deg,#fff,#cfc6ff 60%,#9fe6ff);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+html.th-space #view-ai-chat .ax-card{border-radius:var(--ds-r-lg)!important;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.025))!important;border:1px solid var(--ds-line)!important;box-shadow:var(--ds-hi),0 12px 28px -18px rgba(0,0,0,.8)!important;transition:transform var(--ds-t1) var(--ds-spring),border-color var(--ds-t1),background var(--ds-t1)!important}
+html.th-space #view-ai-chat .ax-card:hover{border-color:var(--ds-line-hi)!important;background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.04))!important}
+html.th-space #view-ai-chat .ax-card b{font-family:var(--ds-head);color:var(--ds-ink)}
+html.th-space #view-ai-chat .ax-card small{color:var(--ds-mute)!important}
+html.th-space #view-ai-chat .ai-comp{border-top:1px solid var(--ds-line)!important}
+html.th-space #view-ai-chat .ai-inrow{border-radius:var(--ds-r-lg)!important;background:rgba(255,255,255,.05)!important;border:1px solid var(--ds-line)!important;transition:border-color var(--ds-t1),box-shadow var(--ds-t1)!important}
+html.th-space #view-ai-chat .ai-inrow:focus-within{border-color:rgba(124,108,255,.6)!important;box-shadow:0 0 0 4px rgba(124,108,255,.18)!important}
+html.th-space #view-ai-chat .ai-send{background:linear-gradient(180deg,rgba(255,255,255,.2),transparent 55%),linear-gradient(120deg,#6d5dfc,#9b5cff 60%,#c06bff)!important;box-shadow:0 8px 22px -8px rgba(155,92,255,.95)!important;transition:transform var(--ds-t1) var(--ds-spring)!important}
+html.th-space #view-ai-chat .ai-m:not(.u) .ai-b{background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.035))!important;border:1px solid var(--ds-line)!important;box-shadow:var(--ds-hi)!important;color:#e9ecff!important}
+html.th-space #view-ai-chat .ai-m.u .ai-b{background:linear-gradient(180deg,rgba(255,255,255,.16),transparent 60%),linear-gradient(120deg,#6d5dfc,#9b5cff)!important;box-shadow:0 14px 30px -14px rgba(155,92,255,.9)!important}
+html.th-space.lite #view-ai-chat .ai-chat{background:linear-gradient(180deg,rgba(16,18,40,.94),rgba(8,10,24,.96))!important}
+html.th-space.lite #view-ai-chat .ax-card{background:rgba(26,28,56,.92)!important}
+html.th-space body #view-ai-chat .ai-inrow textarea#ai-chat-input,html.th-space body #view-ai-chat .ai-inrow textarea#ai-chat-input:focus{box-shadow:none!important;outline:0!important;border:0!important;background:transparent!important}
+@media (prefers-reduced-motion:reduce){html.th-space #view-ai-chat .ai-tb,html.th-space #view-ai-chat .ax-card,html.th-space #view-ai-chat .ai-send{transition:none!important}}
 </style>
 </head>
 <body class="min-h-screen text-slate-100 flex flex-col justify-between selection:bg-indigo-500 selection:text-white" data-view="dashboard">
@@ -13879,7 +13904,7 @@ html.th-space #view-reading .rl-opt{transition:transform var(--ds-t2) var(--ds-s
             <div id="ai-p-tutor" class="ai-pane">
                 <div class="ai-chat" id="ai-dropzone">
                     <div class="ax-fill"></div>
-                    <div class="ai-top"><button class="ai-tb" onclick="aiHistOpen()" aria-label="History"><i class="fa-solid fa-clock-rotate-left"></i></button><div class="ai-ttl" id="ai-ttl" onclick="aiRename(aiCurId)">New chat</div><button class="ai-tb new" onclick="aiNewChat()" aria-label="New chat"></button></div>
+                    <div class="ai-top"><button class="ai-tb" onclick="aiHistOpen()" aria-label="History"><i class="fa-solid fa-clock-rotate-left"></i></button><div class="ai-ttl" id="ai-ttl" onclick="aiRename(aiCurId)">New chat</div><button class="ai-tb new" onclick="aiNewChat()" aria-label="New chat"><i class="fa-solid fa-pen-to-square"></i></button></div>
                     <div id="ai-chat-stream" class="ai-stream"></div>
                     <div class="ai-comp">
                         <div id="ai-prev" class="ai-prev hidden"></div>
