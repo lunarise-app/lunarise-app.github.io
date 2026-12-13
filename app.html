@@ -16609,8 +16609,21 @@ void main(){
         ['Can I use it on my phone and computer?', 'Yes. Sign in with the same account and your plan works on every device.'],
         ['I have a promo code', 'Enter it at the bottom of this page. A code gives PRO at once.']
     ];
+    /* Inside the Google Play app digital plans may be sold only through Google Play Billing, so there it shows no prices
+       and no buy buttons: only the current plan and the promo-code box (codes from elsewhere may still be redeemed). */
+    const PLAY = window.LR_PLAY = (() => { try { const q = new URLSearchParams(location.search); if (q.get('source') === 'twa' || /^android-app:\/\/uz\.lunarise\.app/.test(D.referrer)) sessionStorage.setItem('lr_play', '1'); return sessionStorage.getItem('lr_play') === '1'; } catch (e) { return false; } })();
+    function playHtml() {
+        const u = U(), mine = planOf(u), n = used().n, lim = limits();
+        return '<div class="pr-wrap pr2"><div class="pr2-top"><div class="pr2-hero"><span class="pr2-crown"><i class="fa-solid fa-crown"></i></span><div><h3>LunaRise PRO</h3><p>A personal AI teacher, real exam practice and every feature. Have a PRO code? Enter it below.</p></div></div>' +
+            '<button type="button" class="pr-x" onclick="closeModal(\'modal-subscription\')" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div>' +
+            '<div class="pr2-now"><span>' + (mine ? '<i class="fa-solid fa-gem"></i>Your plan: <b>' + esc(mine.name) + '</b>' + (u.proUntil ? ' · until ' + new Date(u.proUntil).toLocaleDateString('en-GB') : '') : '<i class="fa-solid fa-seedling"></i>You are on <b>Free</b>') + '</span>' +
+            '<span class="pr2-use"><b>' + n + '</b>&nbsp;of ' + (lim.ai >= UNL ? 'unlimited' : lim.ai) + ' AI requests today<i style="--w:' + (lim.ai >= UNL ? 4 : Math.min(100, n / lim.ai * 100)).toFixed(0) + '%"></i></span></div>' +
+            '<p class="pr-note"><i class="fa-solid fa-circle-info"></i>AI request: one answer from Luna (AI Tutor, Coach, homework help). Writing and speaking checks count as AI requests too. Limits reset every day at midnight.</p>' +
+            '<div id="pr-promo"></div></div>';
+    }
     function html() {
         const u = U(), mine = planOf(u), n = used().n, lim = limits(), sale = onSale();
+        if (PLAY) return playHtml();
         return '<div class="pr-wrap pr2"><div class="pr2-top"><div class="pr2-hero"><span class="pr2-crown"><i class="fa-solid fa-crown"></i></span><div><h3>Speak English with confidence</h3><p>LunaRise PRO: a personal AI teacher, real exam practice and every feature, for less than one lesson with a tutor.</p></div></div>' +
             '<button type="button" class="pr-x" onclick="closeModal(\'modal-subscription\')" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div>' +
             (sale ? '<div class="pr2-sale" role="note"><span class="pr2-badge">🔥 ' + SALE_NAME + '</span><b>Up to 50% off every plan</b><span class="pr2-cd"><small>Price goes up in</small><b id="pr-cd">' + left() + '</b></span></div>' : '') +
@@ -16634,6 +16647,7 @@ void main(){
         const promo = $('promo-box');
         box.className = 'pr-box'; box.innerHTML = html();
         if (promo) { $('pr-promo').appendChild(promo); promo.classList.add('pr-promo'); }
+        if (PLAY) { const pm = $('promo-msg'); if (pm && /Support Center/.test(pm.textContent)) pm.textContent = 'Codes give 1 year of PRO. Each code works once.'; }
         m.classList.add('pr-modal');
         if (onSale() && !cdT) cdT = setInterval(tick, 1000);
     }
@@ -17369,7 +17383,7 @@ function reg(){try{return !!(state.user&&state.user.registered)}catch(e){return 
 function busy(){var h=D.documentElement;if(h.classList.contains('lr-intro-on')||h.classList.contains('o3-open')||D.body.classList.contains('spk-lock')||D.body.classList.contains('ws-lock'))return true;
  return !!(D.getElementById('lc-nag')||D.getElementById('lc-pn')||D.getElementById('lr-news')||D.getElementById('lr-gift')||D.getElementById('adm')||D.getElementById('lr-planad')||D.querySelector('#lyt-pick.on,.sc-incall,#spk.open,#mv-play'))}
 function flagOff(){try{return window.LR_FLAGS&&window.LR_FLAGS.planAd===false}catch(e){return false}}
-function canShow(){if(D.hidden||pro()||!reg()||busy()||flagOff()||!window.LR_PLANS)return false;
+function canShow(){if(window.LR_PLAY||D.hidden||pro()||!reg()||busy()||flagOff()||!window.LR_PLANS)return false;
  var v=D.body&&D.body.getAttribute('data-view');if(v&&v!=='dashboard')return false;
  var t=+ls(LSK)||0;return Date.now()>t}
 function usd(p){return '$'+p.price}
