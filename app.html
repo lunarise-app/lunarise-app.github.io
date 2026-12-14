@@ -7405,23 +7405,40 @@ html.gv-open,html.gv-open body{overflow:hidden!important}
 .lp-chev{width:9px;height:9px;border:solid rgba(255,255,255,.7);border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 4px 3px 2px;flex:none}
 .lp-sheet{position:fixed;inset:0;z-index:100000;display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .2s}
 .lp-sheet.in{opacity:1}
-.lp-bd{position:absolute;inset:0;background:rgba(5,4,20,.62);backdrop-filter:blur(4px)}
-.lp-card{position:relative;width:min(560px,100%);max-height:86vh;overflow:auto;padding:10px 16px max(18px,env(safe-area-inset-bottom));border-radius:26px 26px 0 0;background:#171335;border:1px solid rgba(255,255,255,.12);color:#fff;transform:translateY(30px);transition:transform .25s cubic-bezier(.2,.9,.3,1)}
+.lp-bd{position:absolute;inset:0;background:rgba(5,4,20,.66);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.lp-card{position:relative;display:flex;flex-direction:column;width:min(600px,100%);max-height:88vh;max-height:88dvh;padding:10px 16px max(18px,env(safe-area-inset-bottom));border-radius:28px 28px 0 0;background:linear-gradient(180deg,#1b1740,#141130);border:1px solid rgba(255,255,255,.1);box-shadow:0 -20px 60px rgba(0,0,0,.45);color:#fff;transform:translateY(40px);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
 .lp-sheet.in .lp-card{transform:none}
-@media (min-width:700px){.lp-sheet{align-items:center}.lp-card{border-radius:26px}}
-.lp-grab{width:44px;height:5px;border-radius:9px;background:rgba(255,255,255,.2);margin:0 auto 12px}
-.lp-card h3{margin:0 0 4px;font-size:20px;font-weight:800;color:#fff}
-.lp-card p{margin:0 0 14px;font-size:13.5px;color:#a5a3c9}
-.lp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.lp-o{position:relative;display:flex;align-items:center;gap:10px;padding:10px 34px 10px 12px;min-height:54px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#fff;text-align:left;cursor:pointer;font-family:inherit}
+@media (min-width:700px){.lp-sheet{align-items:center;padding:24px}.lp-card{border-radius:28px;padding:18px 20px 20px;box-shadow:0 30px 80px rgba(0,0,0,.55)}.lp-grab{display:none}}
+.lp-grab{width:44px;height:5px;border-radius:9px;background:rgba(255,255,255,.2);margin:0 auto 12px;flex:none}
+.lp-hd{display:flex;align-items:flex-start;gap:12px;flex:none}
+.lp-ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;flex:none;background:linear-gradient(135deg,rgba(143,125,255,.35),rgba(56,189,248,.25));border:1px solid rgba(143,125,255,.45);color:#d9d3ff;font-size:18px}
+.lp-tt{flex:1;min-width:0}
+.lp-card h3{margin:1px 0 3px;font-size:19px;font-weight:800;color:#fff;letter-spacing:-.01em}
+.lp-card p{margin:0;font-size:13px;line-height:1.4;color:#a5a3c9}
+.lp-x{width:38px;height:38px;flex:none;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:#d6d4f0;font-size:16px;cursor:pointer;display:grid;place-items:center;transition:background .15s}
+.lp-x:hover{background:rgba(255,255,255,.12)}
+.lp-now{display:flex;align-items:center;gap:12px;margin:14px 0 0;padding:10px 14px;border-radius:16px;background:linear-gradient(90deg,rgba(124,106,255,.22),rgba(124,106,255,.06));border:1px solid rgba(143,125,255,.4);flex:none}
+.lp-nf{font-size:26px;line-height:1}.lp-nt{display:flex;flex-direction:column;line-height:1.2;flex:1;min-width:0}
+.lp-nt small{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#a99dff}.lp-nt b{font-size:15.5px;font-weight:800}
+.lp-now em{font-style:normal;font-size:13px;color:#c7c3ea}
+.lp-sr{display:flex;align-items:center;gap:10px;margin:12px 0 0;padding:0 14px;height:46px;border-radius:14px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.12);color:#8d8ab3;flex:none;transition:border-color .15s,box-shadow .15s}
+.lp-sr:focus-within{border-color:#8f7dff;box-shadow:0 0 0 3px rgba(143,125,255,.22)}
+.lp-q{flex:1;min-width:0;height:100%;background:none;border:0;outline:0;color:#fff;font:inherit;font-size:15px}
+.lp-q::placeholder{color:#8d8ab3}.lp-q::-webkit-search-cancel-button{filter:invert(1);opacity:.6}
+.lp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px;overflow-y:auto;overscroll-behavior:contain;padding:2px;min-height:0}
+@media (min-width:560px){.lp-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.lp-none{padding:22px 8px;text-align:center;color:#a5a3c9;font-size:14px}.lp-none i{margin-right:6px}
+.lp-o{position:relative;display:flex;align-items:center;gap:10px;padding:10px 32px 10px 12px;min-height:56px;border-radius:14px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);color:#fff;text-align:left;cursor:pointer;font-family:inherit;transition:background .15s,border-color .15s,transform .12s}
+.lp-o:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18)}.lp-o:active{transform:scale(.98)}
+.lp-o[hidden]{display:none}
 .lp-o>i{font-style:normal;font-size:24px;line-height:1;flex:none}
 .lp-o>span{display:flex;flex-direction:column;min-width:0;line-height:1.2}
-.lp-o b{font-size:14.5px;font-weight:700}.lp-o small{font-size:12px;color:#a5a3c9}
-.lp-ck{position:absolute;right:11px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;border:2px solid rgba(255,255,255,.22)}
+.lp-o b{font-size:14.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lp-o small{font-size:12px;color:#a5a3c9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lp-ck{position:absolute;right:10px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;border:2px solid rgba(255,255,255,.2)}
 .lp-o[aria-checked=true]{background:rgba(124,106,255,.22);border-color:#8f7dff}
 .lp-o[aria-checked=true] .lp-ck{background:#8f7dff;border-color:#8f7dff}
-.lp-o[aria-checked=true] .lp-ck::after{content:"";position:absolute;left:5px;top:2px;width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
-.lp-o:focus-visible,.lp-b:focus-visible{outline:2px solid #fbbf24;outline-offset:2px}
+.lp-o[aria-checked=true] .lp-ck::after{content:"";position:absolute;left:4px;top:1px;width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.lp-o:focus-visible,.lp-b:focus-visible,.lp-x:focus-visible{outline:2px solid #fbbf24;outline-offset:2px}
 .gl-chips:has(.lp-b),.ai-chips:has(.lp-b),.rl-chips:has(.lp-b){display:block!important;overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important}
 .mwfc-langs:has(.lp-b),.lrw-strip:has(.lp-b){overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important}
 .gl-head:has(+ .gl-chips .lp-b) .gl-now{display:none}.lp-row{margin:12px 0 0}.pf-lpb .lp-b{width:auto;min-width:150px}@media (prefers-reduced-motion:reduce){.lp-sheet,.lp-card{transition:none}}
@@ -15815,7 +15832,7 @@ addEventListener('load',function(){setTimeout(function(){(window.requestIdleCall
 </script><!--/rs:js-->
 <!--bk:js--><script id="bk-js" src="js/bk-js.js?v=4cef49a447"></script><!--/bk:js-->
 <!--gx:js--><script id="gx-js" src="js/gx-js.js?v=ed6ffc7bdd"></script><!--/gx:js-->
-<!--ax:js--><script id="ax-js" src="js/ax-js.js?v=195d551de5"></script><!--/ax:js-->
+<!--ax:js--><script id="ax-js" src="js/ax-js.js?v=1d4b1881a6"></script><!--/ax:js-->
 <!--mv:js--><script id="mv-js" src="js/mv-js.js?v=e000c530cd"></script><!--/mv:js-->
 <!--sg:js--><script id="sg-js">
 /* ===== Smooth guard: a device that cannot keep the full effects smooth gets Lite mode by itself (once) =====
@@ -16032,21 +16049,70 @@ window.LRLP = (function () {
         return '<button type="button" class="lp-b' + (small ? ' sm' : '') + '" data-k="' + k + '" onclick="LRLP.open(\'' + k + '\')" aria-haspopup="dialog" aria-label="' + esc(c.title) + ': ' + esc(it.n) + '"><i>' + it.f + '</i><span><small>' + esc(c.title) + '</small><b>' + esc(it.n) + '</b></span><em class="lp-chev" aria-hidden="true"></em></button>';
     }
     function sync(k) { D.querySelectorAll('.lp-b[data-k="' + k + '"]').forEach((b) => { const t = D.createElement('div'); t.innerHTML = btn(k, b.classList.contains('sm')); b.replaceWith(t.firstChild); }); }
-    function close(picked) { const el = D.getElementById('lp-sheet'); if (!el) return; const k = el.dataset.k; el.classList.remove('in'); setTimeout(() => el.remove(), 220); D.removeEventListener('keydown', onKey); try { if (R[k] && R[k].done) R[k].done(!!picked); } catch (e) { } }
-    function onKey(e) { if (e.key === 'Escape') close(); }
+    let opener = null;
+    function close(picked) {
+        const el = D.getElementById('lp-sheet'); if (!el) return; const k = el.dataset.k;
+        el.classList.remove('in'); el.id = ''; setTimeout(() => el.remove(), 220); D.removeEventListener('keydown', onKey, true);
+        try { if (opener && opener.isConnected) opener.focus({ preventScroll: true }); } catch (e) { } opener = null;
+        try { if (R[k] && R[k].done) R[k].done(!!picked); } catch (e) { }
+    }
+    const fold = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    function visible(el) { return Array.prototype.slice.call(el.querySelectorAll('.lp-o:not([hidden])')); }
+    function onKey(e) {
+        const el = D.getElementById('lp-sheet'); if (!el) return;
+        if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); return; }
+        if (e.key === 'Tab') {
+            const f = Array.prototype.slice.call(el.querySelectorAll('.lp-x,.lp-q,.lp-o:not([hidden])')).filter((x) => x.offsetParent !== null && (x.tabIndex >= 0 || x === D.activeElement));
+            if (!f.length) return; const i = f.indexOf(D.activeElement);
+            if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+            return;
+        }
+        const nav = { ArrowDown: 2, ArrowUp: -2, ArrowRight: 1, ArrowLeft: -1 }[e.key];
+        if (nav === undefined) return;
+        const v = visible(el); if (!v.length) return;
+        const cols = Math.max(1, Math.round(el.querySelector('.lp-grid').clientWidth / Math.max(1, v[0].offsetWidth)));
+        const step = Math.abs(nav) === 2 ? Math.sign(nav) * cols : nav;
+        const i = v.indexOf(D.activeElement);
+        if (i < 0) { if (D.activeElement && D.activeElement.classList.contains('lp-q') && e.key === 'ArrowDown') { e.preventDefault(); v[0].focus(); } return; }
+        e.preventDefault(); e.stopPropagation(); const j = i + step;
+        if (j < 0) { const q = el.querySelector('.lp-q'); if (q) q.focus(); return; }
+        v[Math.min(v.length - 1, j)].focus();
+    }
+    function row(l, cur) {
+        return '<button type="button" class="lp-o" role="radio" aria-checked="' + (l.c === cur) + '" tabindex="' + (l.c === cur ? 0 : -1) + '" data-c="' + esc(l.c) + '" data-s="' + esc(fold(l.n + ' ' + (l.nat || '') + ' ' + l.c)) + '"><i>' + l.f + '</i><span><b>' + esc(l.n) + '</b>' + (l.nat && l.nat !== l.n ? '<small' + (l.rtl ? ' dir="rtl"' : '') + '>' + esc(l.nat) + '</small>' : '') + '</span><em class="lp-ck" aria-hidden="true"></em></button>';
+    }
     function open(k) {
-        const c = R[k]; if (!c) return; const old = D.getElementById('lp-sheet'); if (old) old.remove();
-        const cur = curOf(k).c, list = items(k).slice().sort((x, y) => (y.pin ? 1 : 0) - (x.pin ? 1 : 0) || (x.pin ? 0 : String(x.n).localeCompare(String(y.n), 'en')));
-        const el = D.createElement('div'); el.id = 'lp-sheet'; el.dataset.k = k; el.className = 'lp-sheet'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', c.title);
-        el.innerHTML = '<div class="lp-bd"></div><div class="lp-card"><div class="lp-grab"></div><h3>' + esc(c.title) + '</h3><p>' + esc(c.sub || 'English stays the main language.') + '</p><div class="lp-grid" role="radiogroup">' +
-            list.map((l) => '<button type="button" class="lp-o" role="radio" aria-checked="' + (l.c === cur) + '" data-c="' + esc(l.c) + '"><i>' + l.f + '</i><span><b>' + esc(l.n) + '</b>' + (l.nat && l.nat !== l.n ? '<small' + (l.rtl ? ' dir="rtl"' : '') + '>' + esc(l.nat) + '</small>' : '') + '</span><em class="lp-ck" aria-hidden="true"></em></button>').join('') + '</div></div>';
+        const c = R[k]; if (!c) return; const old = D.getElementById('lp-sheet'); const keep = old ? opener : null; if (old) { old.remove(); D.removeEventListener('keydown', onKey, true); }
+        opener = keep || D.activeElement && D.activeElement !== D.body ? D.activeElement : null;
+        const cl = curOf(k), cur = cl.c, list = items(k).slice().sort((x, y) => (y.pin ? 1 : 0) - (x.pin ? 1 : 0) || (x.pin ? 0 : String(x.n).localeCompare(String(y.n), 'en')));
+        const many = list.length > 8;
+        const el = D.createElement('div'); el.id = 'lp-sheet'; el.dataset.k = k; el.className = 'lp-sheet'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'lp-ttl');
+        el.innerHTML = '<div class="lp-bd"></div><div class="lp-card"><div class="lp-grab" aria-hidden="true"></div>' +
+            '<div class="lp-hd"><div class="lp-ic" aria-hidden="true"><i class="fa-solid fa-language"></i></div><div class="lp-tt"><h3 id="lp-ttl">' + esc(c.title) + '</h3><p>' + esc(c.sub || 'English stays the main language.') + '</p></div>' +
+            '<button type="button" class="lp-x" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div>' +
+            (cl.n ? '<div class="lp-now"><span class="lp-nf">' + cl.f + '</span><span class="lp-nt"><small>Current language</small><b>' + esc(cl.n) + '</b></span>' + (cl.nat && cl.nat !== cl.n ? '<em' + (cl.rtl ? ' dir="rtl"' : '') + '>' + esc(cl.nat) + '</em>' : '') + '</div>' : '') +
+            (many ? '<label class="lp-sr"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input class="lp-q" type="search" placeholder="Search ' + list.length + ' languages" aria-label="Search languages" autocomplete="off" spellcheck="false"></label>' : '') +
+            '<div class="lp-grid" role="radiogroup" aria-label="' + esc(c.title) + '">' + list.map((l) => row(l, cur)).join('') + '</div>' +
+            '<div class="lp-none" hidden><i class="fa-solid fa-circle-question"></i> No language matches “<b></b>”.</div></div>';
         el.addEventListener('click', (e) => {
-            if (e.target.classList.contains('lp-bd')) { close(); return; }
+            if (e.target.classList.contains('lp-bd') || e.target.closest('.lp-x')) { close(); return; }
             const o = e.target.closest('.lp-o'); if (!o) return;
-            const code = o.dataset.c; close(true); try { c.pick(code); } catch (x) { } setTimeout(() => sync(k), 0);
+            const code = o.dataset.c; close(true); try { c.pick(code); } catch (x) { } setTimeout(() => { sync(k); const nb = D.querySelector('.lp-b[data-k="' + k + '"]'); if (nb && (D.activeElement === D.body || !D.activeElement)) try { nb.focus({ preventScroll: true }); } catch (x) { } }, 0);
         });
-        D.body.appendChild(el); D.addEventListener('keydown', onKey);
-        requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('in')));
+        const q = el.querySelector('.lp-q');
+        if (q) q.addEventListener('input', () => {
+            const t = fold(q.value.trim()); let n = 0;
+            el.querySelectorAll('.lp-o').forEach((o) => { const hit = !t || o.dataset.s.indexOf(t) >= 0; o.hidden = !hit; if (hit) n++; });
+            const no = el.querySelector('.lp-none'); no.hidden = n > 0; no.querySelector('b').textContent = q.value.trim();
+        });
+        if (q) q.addEventListener('keydown', (e) => { if (e.key === 'Enter') { const v = visible(el); if (v.length === 1) v[0].click(); } });
+        D.body.appendChild(el); D.addEventListener('keydown', onKey, true);
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+            if (!el.isConnected || el.id !== 'lp-sheet') return;
+            el.classList.add('in');
+            const sel = el.querySelector('.lp-o[aria-checked="true"]') || el.querySelector('.lp-o');
+            try { if (sel) { sel.scrollIntoView({ block: 'nearest' }); sel.focus({ preventScroll: true }); } } catch (e) { }
+        }));
     }
     return { reg, btn, sync, syncAll, open, close, std, main, set: setMain };
 })();
@@ -17546,5 +17612,110 @@ function show(){if(el||!canShow())return;var P=window.LR_PLANS;sel=Math.min(2,P.
 window.LR_PLANAD={show:show,reset:function(){ls(LSK,'0')}};
 setTimeout(show,75000);setInterval(show,90000);
 })();
-</script></body>
+</script><style id="tu-css">
+/* ===== AI Tutor 3: a calm, modern chat (no spinning borders, no glow), docked chat list on wide screens ===== */
+html #view-ai-chat{--tu-bg:#0a0f22;--tu-panel:#0e1430;--tu-line:rgba(148,163,184,.16);--tu-line2:rgba(148,163,184,.26);--tu-txt:#e6e9f5;--tu-mut:#9aa4c4;--tu-acc:#818cf8;--tu-acc2:#a78bfa}
+html #view-ai-chat>.ax-aur{display:none}
+html #view-ai-chat .ai-chat{border-radius:24px;background:var(--tu-bg);box-shadow:0 30px 60px -44px rgba(0,0,0,.95),0 0 0 1px var(--tu-line);height:calc(100dvh - 210px);min-height:480px;max-height:900px}
+html #view-ai-chat .ai-chat::before{display:none!important;animation:none!important}
+html #view-ai-chat .ax-fill{inset:0;border-radius:24px;background:radial-gradient(90% 50% at 50% -10%,rgba(99,102,241,.16),transparent 70%),var(--tu-bg)}
+html[data-dev=tablet] #view-ai-chat .ai-chat,html[data-dev=desktop] #view-ai-chat .ai-chat{height:calc(100dvh - 150px)}
+html #view-ai-chat .ai-top{background:rgba(10,15,34,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--tu-line)!important}
+html #view-ai-chat .ai-top .ax-pmc{display:inline-flex;align-items:center;gap:5px;color:var(--tu-mut)!important;font-weight:600}
+html #view-ai-chat .ai-top .ax-pmc i{color:var(--tu-acc)}
+/* messages */
+html #view-ai-chat .ai-stream{padding:22px clamp(12px,3vw,28px) 10px;gap:20px;scroll-behavior:smooth}
+html #view-ai-chat .ai-stream>*{width:100%;max-width:780px;margin-left:auto;margin-right:auto}
+html #view-ai-chat .ai-m{animation:tuMsg .32s cubic-bezier(.2,.7,.2,1) both;transform:none}
+@keyframes tuMsg{from{opacity:0;transform:translateY(8px)}}
+html #view-ai-chat .tu-av{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;color:#fde68a;background:linear-gradient(145deg,#312e81,#1e1b4b);box-shadow:0 0 0 1px rgba(165,180,252,.35)}
+html #view-ai-chat .tu-av::after{display:none}
+html #view-ai-chat .ai-m.ax-a .ai-b,html #view-ai-chat .ai-m.ax-tmp .ai-b{background:transparent;border:0;box-shadow:none;padding:3px 0 0;color:var(--tu-txt);font-size:15.5px;line-height:1.7;max-width:100%}
+html #view-ai-chat .ai-m.ax-a .ai-b b,html #view-ai-chat .ai-m.ax-a .ai-b strong{color:#fff;font-weight:700}
+html #view-ai-chat .ax-ans p{margin:0 0 .75em}
+html #view-ai-chat .ax-ans .ax-h{color:#fff;font-weight:800;font-size:16.5px;margin:1.1em 0 .45em;letter-spacing:-.01em}
+html #view-ai-chat .ax-ans .ax-h.big{font-size:18.5px}
+html #view-ai-chat .ax-ans ul,html #view-ai-chat .ax-ans ol{margin:0 0 .8em;padding-left:1.35em}
+html #view-ai-chat .ax-ans li{margin:.28em 0}
+html #view-ai-chat .ax-ans li::marker{color:var(--tu-acc)}
+html #view-ai-chat .ax-ans code{font:500 .88em ui-monospace,SFMono-Regular,Menlo,monospace;background:rgba(148,163,184,.14);border-radius:6px;padding:.1em .38em;color:#e0e7ff}
+html #view-ai-chat .ax-ans blockquote.ax-q{margin:.4em 0 .9em;padding:.55em .9em;border-left:3px solid var(--tu-acc);background:rgba(129,140,248,.08);border-radius:0 10px 10px 0;color:#d6dbf0}
+html #view-ai-chat .ax-ans .ax-hr{border:0;border-top:1px solid var(--tu-line);margin:1.1em 0}
+/* tables: rounded, striped, scroll sideways on small screens */
+html #view-ai-chat .ax-tw{margin:.5em 0 1em;overflow-x:auto;border:1px solid var(--tu-line2);border-radius:14px;background:rgba(255,255,255,.02);-webkit-overflow-scrolling:touch}
+html #view-ai-chat .ax-t{width:100%;border-collapse:collapse;font-size:14px;line-height:1.5;min-width:420px}
+html #view-ai-chat .ax-t th{position:sticky;top:0;background:#151b3d;color:#c7d2fe;font-weight:700;text-align:left;font-size:12.5px;letter-spacing:.02em;text-transform:none;padding:10px 12px;border-bottom:1px solid var(--tu-line2);white-space:nowrap}
+html #view-ai-chat .ax-t td{padding:9px 12px;border-bottom:1px solid var(--tu-line);vertical-align:top;color:#dfe4f5}
+html #view-ai-chat .ax-t tbody tr:nth-child(even) td{background:rgba(148,163,184,.05)}
+html #view-ai-chat .ax-t tbody tr:last-child td{border-bottom:0}
+html #view-ai-chat .ax-t td:first-child{font-weight:600;color:#fff}
+/* code */
+html #view-ai-chat .ax-code{margin:.5em 0 1em;border-radius:14px;overflow:hidden;border:1px solid var(--tu-line2);background:#070a18}
+html #view-ai-chat .ax-ch{display:flex;align-items:center;justify-content:space-between;padding:7px 12px;background:#11163a;font:600 12px ui-monospace,monospace;color:#a5b4fc}
+html #view-ai-chat .ax-ch button{display:inline-flex;gap:6px;align-items:center;font:600 12px system-ui;color:#cbd5e1;padding:4px 8px;border-radius:8px}
+html #view-ai-chat .ax-ch button:hover{background:rgba(255,255,255,.08);color:#fff}
+html #view-ai-chat .ax-code pre{margin:0;padding:12px 14px;overflow-x:auto;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:#e2e8f0;background:transparent;border:0}
+/* the learner's message */
+html #view-ai-chat .ai-m.u{flex-direction:column;align-items:flex-end;gap:4px}
+html #view-ai-chat .ai-m.u .ai-b{background:#272d57;border:1px solid rgba(165,180,252,.18);box-shadow:none;color:#f1f3ff;border-radius:20px 20px 6px 20px;padding:10px 15px;font-size:15px;line-height:1.55;max-width:min(82%,620px)}
+html #view-ai-chat .tu-uacts{display:flex;gap:2px;opacity:0;transition:opacity .2s}
+html #view-ai-chat .ai-m.u:hover .tu-uacts,html #view-ai-chat .ai-m.u:focus-within .tu-uacts{opacity:1}
+@media (hover:none){html #view-ai-chat .tu-uacts{opacity:.75}}
+html #view-ai-chat .tu-uacts button{width:30px;height:30px;border-radius:9px;color:var(--tu-mut);font-size:12.5px;display:grid;place-items:center}
+html #view-ai-chat .tu-uacts button:hover{background:rgba(255,255,255,.07);color:#fff}
+/* answer actions and follow-ups */
+html #view-ai-chat .ax-acts{gap:2px;margin-top:2px}
+html #view-ai-chat .ax-acts button{border-radius:9px;color:var(--tu-mut);background:transparent;border:0;padding:6px 8px;font-size:12.5px}
+html #view-ai-chat .ax-acts button:hover{background:rgba(255,255,255,.07);color:#fff}
+html #view-ai-chat .ax-nx{margin-top:10px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+html #view-ai-chat .ax-nx button{border-radius:12px;background:rgba(129,140,248,.08);border:1px solid rgba(129,140,248,.25);color:#dfe3ff;padding:8px 12px;font-size:13.5px;text-align:left}
+html #view-ai-chat .ax-nx button:hover{background:rgba(129,140,248,.16)}
+html #view-ai-chat .tu-rv{animation:tuIn .42s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--tu-d,0ms)}
+@keyframes tuIn{from{opacity:0;transform:translateY(6px)}}
+html #view-ai-chat .tu-stopped .ai-b{color:var(--tu-mut)!important;font-size:14px!important}
+/* the composer */
+html #view-ai-chat .ai-comp{padding:8px clamp(10px,3vw,24px) 14px}
+html #view-ai-chat .ai-comp>*{max-width:780px;margin-left:auto;margin-right:auto}
+html #view-ai-chat .ai-inrow{border-radius:24px;background:#121838;border:1px solid var(--tu-line2);box-shadow:0 10px 30px -18px rgba(0,0,0,.9);transition:border-color .2s,box-shadow .2s}
+html #view-ai-chat .ai-inrow:focus-within{border-color:rgba(129,140,248,.6);box-shadow:0 0 0 4px rgba(129,140,248,.12),0 10px 30px -18px rgba(0,0,0,.9)}
+html #view-ai-chat .ai-send{background:linear-gradient(145deg,#818cf8,#6366f1);box-shadow:none;color:#fff;transition:transform .15s,background .2s}
+html #view-ai-chat .ai-send:hover{transform:scale(1.06)}
+html #view-ai-chat .ai-send.tu-stop{background:#eef2ff;color:#1e1b4b}
+html #view-ai-chat .ai-send.tu-stop i{font-size:12px}
+/* the welcome screen */
+html #view-ai-chat .tu-wel{max-width:720px;padding:10px 4px 18px;gap:0;animation:tuMsg .4s both}
+html #view-ai-chat .tu-hero{display:flex;flex-direction:column;align-items:center;text-align:center}
+html #view-ai-chat .tu-mark{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;font-size:24px;color:#fde68a;background:linear-gradient(145deg,#3730a3,#1e1b4b);box-shadow:0 0 0 1px rgba(165,180,252,.35),0 16px 36px -16px rgba(99,102,241,.9);margin-bottom:14px}
+html #view-ai-chat .tu-hero h3{margin:0;font:800 clamp(24px,4.6vw,32px)/1.15 'Outfit',system-ui,sans-serif;letter-spacing:-.02em;color:#fff;background:none;-webkit-text-fill-color:currentColor}
+html #view-ai-chat .tu-hero p{margin:8px auto 18px;max-width:440px;font-size:14px;color:var(--tu-mut)}
+html #view-ai-chat .tu-modes{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:0 auto 16px;max-width:640px}
+html #view-ai-chat .tu-modes button{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;border:1px solid var(--tu-line2);background:rgba(255,255,255,.03);color:#cdd3ea;font:600 13px 'Plus Jakarta Sans',system-ui,sans-serif;transition:background .2s,border-color .2s,color .2s}
+html #view-ai-chat .tu-modes button i{font-size:12px;color:var(--tu-acc)}
+html #view-ai-chat .tu-modes button:hover{background:rgba(255,255,255,.07);color:#fff}
+html #view-ai-chat .tu-modes button.on{background:#eef2ff;border-color:#eef2ff;color:#1e1b4b}
+html #view-ai-chat .tu-modes button.on i{color:#4f46e5}
+html #view-ai-chat .tu-sugs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%}
+@media (max-width:420px){html #view-ai-chat .tu-sugs{grid-template-columns:1fr}html #view-ai-chat .tu-modes{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}html #view-ai-chat .tu-modes::-webkit-scrollbar{display:none}html #view-ai-chat .tu-modes button{flex:none}}
+html #view-ai-chat .tu-sug{display:flex;align-items:center;gap:12px;text-align:left;padding:13px 14px;border-radius:16px;border:1px solid var(--tu-line);background:rgba(255,255,255,.03);color:var(--tu-txt);transition:background .2s,border-color .2s,transform .2s;animation:tuMsg .4s both;animation-delay:var(--d)}
+html #view-ai-chat .tu-sug:hover{background:rgba(255,255,255,.06);border-color:var(--tu-line2);transform:translateY(-1px)}
+html #view-ai-chat .tu-si{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:rgba(129,140,248,.14);color:#c7d2fe;font-size:14px}
+html #view-ai-chat .tu-st{display:flex;flex-direction:column;min-width:0;flex:1}
+html #view-ai-chat .tu-st b{font-size:14px;color:#fff;font-weight:700}
+html #view-ai-chat .tu-st small{font-size:12.5px;color:var(--tu-mut);margin-top:1px}
+html #view-ai-chat .tu-sa{font-size:12px;color:var(--tu-mut);opacity:0;transform:translateX(-4px);transition:opacity .2s,transform .2s}
+html #view-ai-chat .tu-sug:hover .tu-sa{opacity:1;transform:none}
+/* wide screens: the chat list docked on the left */
+html #view-ai-chat #ai-p-tutor.tu-dock{display:grid;grid-template-columns:288px minmax(0,1fr);gap:14px;align-items:stretch;transition:grid-template-columns .3s cubic-bezier(.32,.72,0,1)}
+html #view-ai-chat #ai-p-tutor.tu-dock.tu-col{grid-template-columns:0 minmax(0,1fr);gap:0}
+html #view-ai-chat .ax-dr.dock{position:relative;inset:auto;z-index:1;pointer-events:auto;min-width:0;overflow:hidden}
+html #view-ai-chat .tu-col .ax-dr.dock{visibility:hidden}
+html #view-ai-chat .ax-dr.dock .ax-dbg{display:none}
+html #view-ai-chat .ax-dr.dock .ax-dp{position:absolute;inset:0;width:auto;transform:none;transition:none;border-radius:24px;border:1px solid var(--tu-line);background:var(--tu-panel);box-shadow:none;padding-top:0}
+html #view-ai-chat .ax-dr.dock .ax-dh .ax-db[onclick="AX.close()"]{display:none}
+/* the chat menu (both docked and as a drawer) */
+.ax-dp .ax-new{border-radius:14px}
+.ax-dp .ax-modes button span{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:rgba(129,140,248,.14);color:#c7d2fe;font-size:13px}
+.ax-dp .ax-ci.on{background:rgba(129,140,248,.14)}
+@media (prefers-reduced-motion:reduce){html #view-ai-chat .ai-m,html #view-ai-chat .tu-rv,html #view-ai-chat .tu-sug,html #view-ai-chat .tu-wel{animation:none!important}}
+</style></body>
 </html>
