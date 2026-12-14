@@ -20,12 +20,12 @@
     const SET = () => Object.assign({ q: 'smart', len: 'long', pics: 'auto', pm: 'tutor' }, (state.user && state.user.axSet) || {});
     function setSet(k, v) { state.user.axSet = Object.assign(SET(), { [k]: v }); pfSave(); }
     const PERS = {
-        tutor: { ic: '💬', n: 'All-round tutor', d: 'Any question, any subject', p: '' },
-        homework: { ic: '📝', n: 'Homework helper', d: 'Step-by-step solutions', p: 'MODE — Homework helper: solve the task step by step and number the steps; explain WHY each step works; check the final answer; then give one similar practice task and put its answer at the very end under "Answer:".' },
-        teacher: { ic: '🎓', n: 'Deep explainer', d: 'Full lessons with examples', p: 'MODE — Deep explainer: teach the topic like the best teacher. Start with a one-sentence simple definition, then explain step by step under ### headings with real-life examples, one analogy, a small table when it helps, common mistakes or misconceptions, a short summary, and a 3-question mini quiz with the answers at the end.' },
-        speaking: { ic: '🎤', n: 'IELTS Speaking', d: 'Examiner + band score', p: 'MODE — IELTS Speaking examiner: ask ONE question or cue card at a time. After each answer give "🎯 Estimated band" (Fluency, Lexical Resource, Grammar, Pronunciation hints), "✅ Corrections", "🚀 Band-8 version", then ask the next question. Stay in examiner mode until the learner stops.' },
-        vocab: { ic: '📚', n: 'Word coach', d: 'Meaning, examples, level', p: 'MODE — Word coach: for any word, phrase or topic give the simple meaning, translation, CEFR level, pronunciation tip, 3 natural example sentences, collocations, synonyms and antonyms, and one common mistake.' },
-        translate: { ic: '🌐', n: 'Translator', d: 'Natural translations + notes', p: 'MODE — Translator: translate the user\'s text between English and the learner\'s language (detect the direction). Give the best natural translation first, then 1-2 alternatives with nuance notes, and explain tricky words or grammar briefly.' }
+        tutor: { fa: 'fa-comments', ic: '💬', n: 'All-round tutor', d: 'Any question, any subject', p: '' },
+        homework: { fa: 'fa-pen-ruler', ic: '📝', n: 'Homework helper', d: 'Step-by-step solutions', p: 'MODE — Homework helper: solve the task step by step and number the steps; explain WHY each step works; check the final answer; then give one similar practice task and put its answer at the very end under "Answer:".' },
+        teacher: { fa: 'fa-graduation-cap', ic: '🎓', n: 'Deep explainer', d: 'Full lessons with examples', p: 'MODE — Deep explainer: teach the topic like the best teacher. Start with a one-sentence simple definition, then explain step by step under ### headings with real-life examples, one analogy, a small table when it helps, common mistakes or misconceptions, a short summary, and a 3-question mini quiz with the answers at the end.' },
+        speaking: { fa: 'fa-microphone-lines', ic: '🎤', n: 'IELTS Speaking', d: 'Examiner + band score', p: 'MODE — IELTS Speaking examiner: ask ONE question or cue card at a time. After each answer give "🎯 Estimated band" (Fluency, Lexical Resource, Grammar, Pronunciation hints), "✅ Corrections", "🚀 Band-8 version", then ask the next question. Stay in examiner mode until the learner stops.' },
+        vocab: { fa: 'fa-book-open', ic: '📚', n: 'Word coach', d: 'Meaning, examples, level', p: 'MODE — Word coach: for any word, phrase or topic give the simple meaning, translation, CEFR level, pronunciation tip, 3 natural example sentences, collocations, synonyms and antonyms, and one common mistake.' },
+        translate: { fa: 'fa-language', ic: '🌐', n: 'Translator', d: 'Natural translations + notes', p: 'MODE — Translator: translate the user\'s text between English and the learner\'s language (detect the direction). Give the best natural translation first, then 1-2 alternatives with nuance notes, and explain tricky words or grammar briefly.' }
     };
     const persOf = (c) => PERS[c && c.pm] ? c.pm : 'tutor';
 
@@ -64,6 +64,7 @@ ${p.p}`;
         if (ft) t = ft + '\n\n' + t;
         return t;
     }
+    let AB = null, STOPPED = false;   // the request in flight, and whether the learner stopped it
     async function ask(chat) {
         const s = SET(), ctx = aiCtx(), userN = chat.msgs.filter((m) => m.r === 'u').length, first = userN === 1;
         const last = chat.msgs[chat.msgs.length - 1], imgs = (LIVE.get(last) || {}).imgs || [];
@@ -79,11 +80,11 @@ ${p.p}`;
         if (imgs.length && !aiOwnKey() && LR_AI_PROXY) {
             // pictures go through the server's tutor route (it accepts big images); the extra rules ride along as a system message
             const extra = (sysPrompt(chat, first).replace(AI_PROMPTS.tutor, '') + aiLangRule('tutor', ctx)).slice(0, 6800);
-            const r = await fetch(LR_AI_PROXY, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ mode: 'tutor', messages: [{ role: 'system', content: extra }].concat(msgs.slice(-11)), ctx, device: promoDevice() }) });
+            const r = await fetch(LR_AI_PROXY, { method: 'POST', signal: AB && AB.signal, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ mode: 'tutor', messages: [{ role: 'system', content: extra }].concat(msgs.slice(-11)), ctx, device: promoDevice() }) });
             const j = await r.json(); if (!j.ok) throw { code: j.error || 'upstream' }; return j.text || '';
         }
         const body = { model: s.q === 'fast' ? 'gpt-4o-mini' : 'gpt-4o', temperature: .6, max_tokens: s.len === 'long' ? 3500 : 1200, messages: [{ role: 'system', content: sys }].concat(msgs) };
-        const c = new AbortController(), to = setTimeout(() => c.abort(), 90000); let r;
+        const c = AB || new AbortController(), to = setTimeout(() => c.abort(), 90000); let r;
         try { r = await lrAIFetch('https://api.openai.com/v1/chat/completions', { method: 'POST', signal: c.signal, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key }, body: JSON.stringify(body) }); } finally { clearTimeout(to); }
         if (!r.ok) { if (r.status === 404 && body.model === 'gpt-4o') { setSet('q', 'fast'); return ask(chat); } throw { code: r.status === 401 ? 'key' : r.status === 429 ? 'quota' : 'upstream' }; }
         const j = await r.json(); return (j.choices && j.choices[0] && j.choices[0].message.content) || '';
@@ -193,10 +194,10 @@ ${p.p}`;
         if (u) {
             const att = (m.att || []).map((a) => a.k === 'img' ? '' : `<span class="ax-fc"><i class="fa-solid ${FICON(a.n)}"></i><b>${E(a.n)}</b>${a.info ? `<small>${E(a.info)}</small>` : ''}</span>`).join('');
             const pics = (live.imgs || []).map((s) => `<img class="ai-pic ax-up" src="${s}" alt="photo">`).join('') || ((m.att || []).some((a) => a.k === 'img') ? `<span class="ax-fc img"><i class="fa-solid fa-image"></i><b>${(m.att || []).filter((a) => a.k === 'img').length} photo${(m.att || []).filter((a) => a.k === 'img').length > 1 ? 's' : ''}</b></span>` : '');
-            return `<div dir="auto" class="ai-b">${pics ? `<div class="ax-ups">${pics}</div>` : ''}${att ? `<div class="ax-fcs">${att}</div>` : ''}${E(String(m.t || '').replace(/^📷\s*/, '')).replace(/\n/g, '<br>')}</div>`;
+            return `<div dir="auto" class="ai-b">${pics ? `<div class="ax-ups">${pics}</div>` : ''}${att ? `<div class="ax-fcs">${att}</div>` : ''}${E(String(m.t || '').replace(/^📷\s*/, '')).replace(/\n/g, '<br>')}</div><div class="tu-uacts"><button type="button" onclick="AX.copy(${i})" aria-label="Copy message"><i class="fa-regular fa-copy"></i></button><button type="button" onclick="AX.edit(${i})" aria-label="Edit and send again"><i class="fa-solid fa-pen"></i></button></div>`;
         }
         const lastA = i === chat.msgs.length - 1;
-        return `<div class="ai-av">🤖</div><div class="ax-col"><div dir="auto" class="ai-b ax-ans">${md(m.t)}${galHtml(m, i)}</div>
+        return `<div class="ai-av tu-av" aria-hidden="true"><i class="fa-solid fa-moon"></i></div><div class="ax-col"><div dir="auto" class="ai-b ax-ans">${md(m.t)}${galHtml(m, i)}</div>
             <div class="ax-acts"><button type="button" onclick="AX.say(${i})" aria-label="Listen"><i class="fa-solid fa-volume-high"></i><span>Listen</span></button><button type="button" onclick="AX.copy(${i})" aria-label="Copy"><i class="fa-regular fa-copy"></i><span>Copy</span></button><button type="button" class="${m.bm ? 'on' : ''}" onclick="AX.save(${i})" aria-label="Save answer"><i class="fa-${m.bm ? 'solid' : 'regular'} fa-bookmark"></i><span>${m.bm ? 'Saved' : 'Save'}</span></button>${!m.gal && !m.galq ? `<button type="button" onclick="AX.pics(${i})" aria-label="Show pictures"><i class="fa-regular fa-image"></i><span>Pictures</span></button>` : ''}${lastA ? `<button type="button" onclick="AX.again()" aria-label="Try again"><i class="fa-solid fa-rotate-right"></i><span>Again</span></button>` : ''}</div>
             ${lastA && m.nx && m.nx.length ? `<div class="ax-nx">${m.nx.map((q, k) => `<button type="button" dir="auto" onclick="AX.next(${k})"><i class="fa-solid fa-arrow-turn-down-right"></i>${E(q)}</button>`).join('')}</div>` : ''}</div>`;
     }
@@ -212,6 +213,7 @@ ${p.p}`;
     function render() {
         const st = $('ai-chat-stream'); if (!st) return; st.innerHTML = ''; st.dataset.ready = 1; const c = aiChatObj();
         c.msgs.forEach((m, i) => paint(c, m, i)); if (!c.msgs.length) aiWelcome(); titleBar(); st.scrollTop = st.scrollHeight;
+        if (DOCK) drawRender();
     }
     window.aiRender = render;
     // the old single-message painter (used for errors and the typing dots)
@@ -219,7 +221,7 @@ ${p.p}`;
     window.aiAdd = function (role, text, err, img) { const d = add0.apply(this, arguments); if (d && role !== 'user') d.classList.add('ax-tmp'); return d; };
     function titleBar() {
         const e = $('ai-ttl'), c = aiChatObj(); if (!e) return; const p = PERS[persOf(c)];
-        e.innerHTML = `<span class="ax-tt">${E(c.title || 'New chat')}</span><span class="ax-pmc">${p.ic} ${E(p.n)}</span>`;
+        e.innerHTML = `<span class="ax-tt">${E(c.title || 'New chat')}</span><span class="ax-pmc"><i class="fa-solid ${p.fa}"></i> ${E(p.n)}</span>`;
     }
     window.aiTitleBar = titleBar;
 
@@ -315,7 +317,7 @@ ${p.p}`;
         if (imgs.length) LIVE.set(m, Object.assign(LIVE.get(m) || {}, { imgs }));
         const st = $('ai-chat-stream'); const w = st && st.querySelector('.ai-welcome'); if (w) w.remove();
         chat.msgs.push(m); chat.ts = Date.now(); paint(chat, m, chat.msgs.length - 1);
-        if (!chat.saved) { chat.saved = 1; chat.title = aiTitleOf(msg); chat.mode = 'tutor'; aiChats().unshift(chat); aiDraft = null; trim(); titleBar(); }
+        if (!chat.saved) { chat.saved = 1; chat.title = aiTitleOf(msg); chat.mode = 'tutor'; aiChats().unshift(chat); aiDraft = null; trim(); titleBar(); if (DOCK) drawRender(); }
         pfSave();
         if (!aiReady()) { aiAdd('assistant', aiErrText({ code: 'noai' }), true); aiSetupOpen(); return; }
         await answer(chat, PIC_ASK.test(msg));
@@ -326,36 +328,81 @@ ${p.p}`;
         chat.msgs.forEach((x, i) => { if (x.nx && x.r === 'a') { const d = st && st.querySelector(`.ai-m[data-i="${i}"] .ax-nx`); if (d) d.remove(); } });
         const typing = aiAdd('assistant', '…', true); typing.querySelector('.ai-b').className = 'ai-b'; typing.querySelector('.ai-b').innerHTML = `<div class="ai-typing"><i></i><i></i><i></i></div><span class="ax-think">${SET().q === 'fast' ? 'Thinking…' : 'Thinking carefully…'}</span>`;
         st.scrollTop = st.scrollHeight;
-        aiBusy = true; const sb = $('ai-send'); if (sb) sb.disabled = true;
+        aiBusy = true; const sb = $('ai-send'); busyUi(true);
+        AB = new AbortController(); STOPPED = false;
         try {
-            const out = await ask(chat), o = parse(out);
+            let out;
+            try { out = await ask(chat); } catch (e) { if (STOPPED) throw { code: 'stopped' }; if (e && e.name === 'AbortError') throw { code: 'timeout' }; throw e; }
+            if (STOPPED) throw { code: 'stopped' };
+            const o = parse(out);
             typing.remove();
             const a = { r: 'a', t: o.text || '…' }; if (o.next.length) a.nx = o.next;
             chat.msgs.push(a); chat.msgs = chat.msgs.slice(-80); chat.ts = Date.now();
             if (o.title && chat.msgs.filter((x) => x.r === 'u').length === 1 && !chat.named) { const em = /^\p{Extended_Pictographic}️?/u.exec(o.title); chat.ic = em ? em[0] : ''; chat.title = o.title.replace(/^\p{Extended_Pictographic}️?\s*/u, '').slice(0, 48) || chat.title; titleBar(); }
-            pfSave(); const i = chat.msgs.indexOf(a); const d = paint(chat, a, i);
+            pfSave(); const i = chat.msgs.indexOf(a); const d = paint(chat, a, i); reveal(d);
             if (d && st) { const top = d.getBoundingClientRect().top - st.getBoundingClientRect().top + st.scrollTop - 12; st.scrollTop = Math.min(top, st.scrollHeight); }
             try { pfFeed('ai', 'Practised with AI Tutor'); } catch (e) { }
-            let qs = o.imgs; if (!qs.length && wantPics) { const q = (chat.msgs[i - 1] || {}).t || ''; qs = await askQueries(q, a.t.slice(0, 1500)); }
-            if (qs.length) picsFor(chat, a, qs);
+            /* the text is in: the learner can type again while pictures load in the background */
+            aiBusy = false; AB = null; busyUi(false);
+            (async () => { try { let qs = o.imgs; if (!qs.length && wantPics) { const q = (chat.msgs[i - 1] || {}).t || ''; qs = await askQueries(q, a.t.slice(0, 1500)); } if (qs && qs.length) picsFor(chat, a, qs); } catch (x) { } })();
             if (drawerOpen()) drawRender();
         } catch (e) {
-            typing.remove(); const eb = aiAdd('assistant', aiErrText(e), true); if (eb) eb.querySelector('.ai-b').insertAdjacentHTML('beforeend', '<button type="button" class="ax-retry" onclick="AX.retry(this)"><i class="fa-solid fa-rotate-right"></i> Try again</button>'); pfSave(); if (e && (e.code === 'key' || e.code === 'noai')) aiSetupOpen();
+            typing.remove();
+            if (e && e.code === 'stopped') { aiBusy = false; AB = null; busyUi(false); const n = aiAdd('assistant', 'Stopped. Tap “Try again” for a new answer.', true); if (n) { n.classList.add('tu-stopped'); n.querySelector('.ai-b').insertAdjacentHTML('beforeend', '<button type="button" class="ax-retry" onclick="AX.retry(this)"><i class="fa-solid fa-rotate-right"></i> Try again</button>'); } return; }
+            if (e && e.code === 'timeout') e = { code: 'net' };
+            const eb = aiAdd('assistant', aiErrText(e), true); if (eb) eb.querySelector('.ai-b').insertAdjacentHTML('beforeend', '<button type="button" class="ax-retry" onclick="AX.retry(this)"><i class="fa-solid fa-rotate-right"></i> Try again</button>'); pfSave(); if (e && (e.code === 'key' || e.code === 'noai')) aiSetupOpen();
         }
-        aiBusy = false; if (sb) sb.disabled = false; const inp = $('ai-chat-input'); if (inp && matchMedia('(pointer:fine)').matches) inp.focus();
+        aiBusy = false; AB = null; busyUi(false); const inp = $('ai-chat-input'); if (inp && matchMedia('(pointer:fine)').matches) inp.focus();
+    }
+    /* the send button turns into a stop button while the AI is writing */
+    function busyUi(on) {
+        const b = $('ai-send'); if (!b) return;
+        b.disabled = false; b.classList.toggle('tu-stop', !!on);
+        b.setAttribute('aria-label', on ? 'Stop the answer' : 'Send');
+        b.innerHTML = on ? '<i class="fa-solid fa-stop"></i>' : '<i class="fa-solid fa-arrow-up"></i>';
+        const v = $('view-ai-chat'); if (v) v.classList.toggle('tu-busy', !!on);
+    }
+    /* a new answer comes in block by block (headings, paragraphs, lists, tables), quickly and smoothly */
+    function reveal(d) {
+        if (!d || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const box = d.querySelector('.ax-ans'); if (!box) return;
+        const kids = Array.from(box.children).slice(0, 40), step = Math.max(28, Math.min(70, 900 / Math.max(1, kids.length)));
+        kids.forEach((k, n) => { k.style.setProperty('--tu-d', Math.round(n * step) + 'ms'); k.classList.add('tu-rv'); });
+        const acts = d.querySelectorAll('.ax-acts,.ax-nx'); acts.forEach((k) => { k.style.setProperty('--tu-d', Math.round(kids.length * step) + 'ms'); k.classList.add('tu-rv'); });
+        setTimeout(() => { kids.concat(Array.from(acts)).forEach((k) => { k.classList.remove('tu-rv'); k.style.removeProperty('--tu-d'); }); }, kids.length * step + 900);
     }
     function trim() { const L = aiChats(); if (L.length <= 80) return; const keep = L.filter((c) => c.pin), rest = L.filter((c) => !c.pin).sort((a, b) => b.ts - a.ts).slice(0, Math.max(0, 80 - keep.length)); state.user.aiChats = keep.concat(rest); }
 
     /* ---------- the side panel ---------- */
-    let DV = 'main', menuFor = null;
+    let DV = 'main', menuFor = null, DOCK = false;
     const drawerOpen = () => { const d = $('ax-dr'); return !!(d && d.classList.contains('open')); };
+    /* wide screens (tablet landscape, computer): the chat list stays docked on the left, like a desktop chat app */
+    const wideMQ = matchMedia('(min-width: 1000px)');
+    function dockSync() {
+        const pane = $('ai-p-tutor'); if (!pane) return;
+        let d = $('ax-dr');
+        if (wideMQ.matches) {
+            if (!d) { d = document.createElement('div'); d.id = 'ax-dr'; d.className = 'ax-dr'; d.innerHTML = '<div class="ax-dbg" onclick="AX.close()"></div><aside class="ax-dp" aria-label="Chats and settings"></aside>'; }
+            if (d.parentNode !== pane) pane.insertBefore(d, pane.firstChild);
+            const was = DOCK; DOCK = true; d.classList.add('dock', 'open'); pane.classList.add('tu-dock');
+            if (!was) { try { pane.classList.toggle('tu-col', !!localStorage.getItem('tu_col')); } catch (e) { } }
+            document.documentElement.classList.remove('ax-lock');
+            if (!was) DV = 'main';
+            drawRender();
+        } else if (DOCK) {
+            DOCK = false; pane.classList.remove('tu-dock', 'tu-col');
+            if (d) { d.classList.remove('dock', 'open'); document.body.appendChild(d); }
+        }
+    }
+    let dockRaf = 0; wideMQ.addEventListener ? wideMQ.addEventListener('change', () => { cancelAnimationFrame(dockRaf); dockRaf = requestAnimationFrame(dockSync); }) : wideMQ.addListener(dockSync);
     function drOpen() {
+        if (DOCK) { AX.dockToggle(); return; }
         let d = $('ax-dr');
         if (!d) { d = document.createElement('div'); d.id = 'ax-dr'; d.className = 'ax-dr'; d.innerHTML = '<div class="ax-dbg" onclick="AX.close()"></div><aside class="ax-dp" role="dialog" aria-modal="true" aria-label="AI menu"></aside>'; document.body.appendChild(d); }
         DV = 'main'; menuFor = null; drawRender(); requestAnimationFrame(() => d.classList.add('open')); document.documentElement.classList.add('ax-lock');
         try { history.pushState({ axdr: 1 }, ''); } catch (e) { }
     }
-    function drClose(fromPop) { const d = $('ax-dr'); if (!d || !d.classList.contains('open')) return; d.classList.remove('open'); document.documentElement.classList.remove('ax-lock'); if (!fromPop) { try { if (history.state && history.state.axdr) history.back(); } catch (e) { } } }
+    function drClose(fromPop) { if (DOCK) return; const d = $('ax-dr'); if (!d || !d.classList.contains('open')) return; d.classList.remove('open'); document.documentElement.classList.remove('ax-lock'); if (!fromPop) { try { if (history.state && history.state.axdr) history.back(); } catch (e) { } } }
     addEventListener('popstate', () => { const lb = $('ax-lb'); if (lb && lb.classList.contains('open') && !(history.state && history.state.axlb)) { lb.classList.remove('open'); return; } if (drawerOpen() && !(history.state && history.state.axdr)) drClose(true); });
     window.aiHistOpen = drOpen; window.aiHistClose = () => drClose(false); window.aiHistRender = () => { if (drawerOpen()) drawRender(); };
     function groupOf(ts) { const d = new Date(ts), t = new Date(); t.setHours(0, 0, 0, 0); const day = 864e5; if (d >= t) return 'Today'; if (d >= t - day) return 'Yesterday'; if (d >= t - 7 * day) return 'Previous 7 days'; if (d >= t - 30 * day) return 'Previous 30 days'; return 'Earlier'; }
@@ -389,9 +436,9 @@ ${p.p}`;
             <div class="ax-dl">${list.length ? order.filter((g) => groups[g]).map((g) => `<div class="ax-g">${g === 'Pinned' ? '<i class="fa-solid fa-thumbtack"></i> ' : ''}${g}</div>` + groups[g].map(chatRow).join('')).join('') : `<div class="ax-empty"><i class="fa-regular fa-comments"></i><p>${q ? 'No chats match.' : 'Your chats will be saved here, named by their topic.'}</p></div>`}</div>
             <div class="ax-g">Tools</div>
             <button type="button" class="ax-tool" onclick="AX.view('saved')"><span class="ax-ti" style="--c:#f59e0b"><i class="fa-solid fa-bookmark"></i></span><span><b>Saved answers</b><small>${nSaved} saved</small></span><i class="fa-solid fa-chevron-right"></i></button>
-            <div class="ax-box"><div class="ax-bh"><i class="fa-solid fa-wand-magic-sparkles"></i> Mode for this chat</div><div class="ax-modes">${Object.keys(PERS).map((k) => `<button type="button" class="${persOf(cur) === k ? 'on' : ''}" onclick="AX.mode('${k}')"><span>${PERS[k].ic}</span><b>${PERS[k].n}</b><small>${PERS[k].d}</small></button>`).join('')}</div></div>
+            <div class="ax-box"><div class="ax-bh"><i class="fa-solid fa-wand-magic-sparkles"></i> Mode for this chat</div><div class="ax-modes">${Object.keys(PERS).map((k) => `<button type="button" class="${persOf(cur) === k ? 'on' : ''}" onclick="AX.mode('${k}')"><span><i class="fa-solid ${PERS[k].fa}"></i></span><b>${PERS[k].n}</b><small>${PERS[k].d}</small></button>`).join('')}</div></div>
             <div class="ax-box"><div class="ax-bh"><i class="fa-solid fa-sliders"></i> Answers</div>
-              <div class="ax-row"><span>Brain</span>${seg('q', [['smart', '🧠 Smart'], ['fast', '⚡ Fast']])}</div>
+              <div class="ax-row"><span>Brain</span>${seg('q', [['smart', 'Smart'], ['fast', 'Fast']])}</div>
               <div class="ax-row"><span>Length</span>${seg('len', [['long', 'Detailed'], ['short', 'Short']])}</div>
               <div class="ax-row"><span>Pictures</span>${seg('pics', [['auto', 'When useful'], ['ask', 'When I ask']])}</div></div>
             <div class="ax-two"><button type="button" class="ax-tool sm" onclick="AX.share()"><i class="fa-solid fa-share-nodes"></i> Share this chat</button><button type="button" class="ax-tool sm" onclick="AX.copyChat()"><i class="fa-regular fa-copy"></i> Copy this chat</button></div>
@@ -416,15 +463,55 @@ ${p.p}`;
         const z = $('ai-dropzone'); if (z && !z.dataset.ax) { z.dataset.ax = 1; z.addEventListener('drop', (e) => { const fs = e.dataTransfer && e.dataTransfer.files; if (fs && fs.length > 1) { e.preventDefault(); e.stopImmediatePropagation(); z.classList.remove('drag'); pickFiles(fs); } }, true); }
         const top = document.querySelector('#view-ai-chat .ai-top button[onclick="aiHistOpen()"]'); if (top) { top.innerHTML = '<i class="fa-solid fa-bars-staggered"></i>'; top.setAttribute('aria-label', 'Menu and chat history'); top.classList.add('ax-menu'); }
         const inp = $('ai-chat-input'); if (inp && !inp.placeholder) inp.placeholder = 'Ask anything…';
+        const sb = $('ai-send'); if (sb && !sb.dataset.tu) { sb.dataset.tu = 1; sb.removeAttribute('onclick'); sb.type = 'button'; sb.setAttribute('aria-label', 'Send'); sb.addEventListener('click', () => { if (aiBusy) AX.stop(); else sendChatMessage(); }); }
         if (z) z.addEventListener('scroll', () => { if (z.scrollLeft) z.scrollLeft = 0; }, { passive: true });   // its glow is wider than the card: never let it slide sideways
         document.addEventListener('click', (e) => { const pm = $('ax-pm'); if (pm && !pm.hidden && !e.target.closest('.ax-plus')) plusMenu(false); });
     }
     function plusMenu(on) { const pm = $('ax-pm'), b = document.querySelector('.ax-pb'); if (!pm) return; pm.hidden = on == null ? !pm.hidden : !on; if (b) b.setAttribute('aria-expanded', String(!pm.hidden)); }
     window.aiPaste = function (e) { const fs = Array.from((e.clipboardData || {}).items || []).filter((x) => x.kind === 'file').map((x) => x.getAsFile()).filter(Boolean); if (fs.length) { e.preventDefault(); pickFiles(fs); } };
     const enter0 = window.aiEnter, init0 = window.aiInit;
-    if (typeof enter0 === 'function') window.aiEnter = function () { const r = enter0.apply(this, arguments); composer(); titleBar(); return r; };
+    if (typeof enter0 === 'function') window.aiEnter = function () { const r = enter0.apply(this, arguments); composer(); titleBar(); dockSync(); return r; };
     if (typeof init0 === 'function') window.aiInit = function () { const r = init0.apply(this, arguments); composer(); return r; };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', composer); else composer();
+
+    /* ---------- the welcome screen: a greeting, the six modes and ideas for the chosen mode ---------- */
+    const SUG = {
+        tutor: [{ fa: 'fa-spell-check', t: 'Fix my sentence', d: 'Grammar, words and style', fill: 'Please correct my English and explain each change: ' },
+            { fa: 'fa-scale-balanced', t: 'Compare two tenses', d: 'With a clear table', send: 'Compare present perfect and past simple in a table: form, use, time words and two examples each.' },
+            { fa: 'fa-lightbulb', t: 'Explain anything', d: 'Any subject, step by step', fill: 'Explain simply: ' },
+            { fa: 'fa-camera', t: 'Photo of homework', d: 'I read it and help', photo: 1 }],
+        homework: [{ fa: 'fa-camera', t: 'Photo of a task', d: 'Solved step by step', photo: 1 },
+            { fa: 'fa-square-root-variable', t: 'Maths problem', d: 'Every step explained', fill: 'Solve step by step: ' },
+            { fa: 'fa-flask', t: 'Science question', d: 'Clear and correct', fill: 'Help me with this science question: ' },
+            { fa: 'fa-file-lines', t: 'Check my essay', d: 'Mistakes and a better version', fill: 'Check my essay, list the mistakes in a table and give an improved version:\n\n' }],
+        teacher: [{ fa: 'fa-layer-group', t: 'Conditionals', d: 'Zero to third, in one table', send: 'Teach me all English conditionals (zero, first, second, third, mixed) with a summary table and examples.' },
+            { fa: 'fa-shuffle', t: 'Passive voice', d: 'Every tense, with a table', send: 'Teach me the passive voice in every tense with a table of forms and real examples.' },
+            { fa: 'fa-list-check', t: 'Articles a / an / the', d: 'Rules and common mistakes', send: 'Teach me when to use a, an, the and no article, with a rules table and common mistakes.' },
+            { fa: 'fa-book', t: 'Any topic', d: 'A full lesson', fill: 'Give me a full lesson on: ' }],
+        speaking: [{ fa: 'fa-microphone-lines', t: 'Part 1 interview', d: 'Short questions about you', send: "Let's practise IELTS Speaking Part 1. Act as the examiner and ask me the first question." },
+            { fa: 'fa-id-card', t: 'Part 2 cue card', d: '1–2 minute long turn', send: 'Give me an IELTS Speaking Part 2 cue card and time me: I will answer in my next message.' },
+            { fa: 'fa-comments', t: 'Part 3 discussion', d: 'Deeper questions', send: "Let's practise IELTS Speaking Part 3. Ask me one discussion question." },
+            { fa: 'fa-chart-simple', t: 'Band score table', d: 'What each band needs', send: 'Show the IELTS Speaking band descriptors for bands 5 to 8 in a simple table.' }],
+        vocab: [{ fa: 'fa-magnifying-glass', t: 'Explain a word', d: 'Meaning, level, examples', fill: 'Explain the word: ' },
+            { fa: 'fa-arrows-left-right', t: 'Synonyms', d: 'Which one to use, in a table', fill: 'Give me synonyms of this word in a table with the difference and an example: ' },
+            { fa: 'fa-link', t: 'Collocations', d: 'Words that go together', fill: 'Give me common collocations with: ' },
+            { fa: 'fa-star', t: 'Topic words', d: 'Useful IELTS vocabulary', fill: 'Give me 15 useful IELTS words for the topic: ' }],
+        translate: [{ fa: 'fa-language', t: 'Translate a text', d: 'Natural, with notes', fill: 'Translate naturally: ' },
+            { fa: 'fa-comment-dots', t: 'How do I say…', d: 'In natural English', fill: 'How do I say this in natural English: ' },
+            { fa: 'fa-envelope', t: 'Formal letter', d: 'Polite and correct', fill: 'Translate this into a polite formal English letter: ' },
+            { fa: 'fa-table', t: 'Phrase table', d: 'Everyday phrases', send: 'Give me 12 everyday English phrases with translations in a table.' }]
+    };
+    window.aiWelcome = function () {
+        const st = $('ai-chat-stream'); if (!st || st.querySelector('.ai-m')) return;
+        let w = st.querySelector('.ai-welcome'); if (!w) { w = document.createElement('div'); w.className = 'ai-welcome tu-wel'; st.appendChild(w); }
+        const c = aiChatObj(), k = c.pm && PERS[c.pm] ? c.pm : SET().pm, mode = PERS[k] ? k : 'tutor';
+        const h = new Date().getHours(), hi = h < 5 ? 'Good evening' : h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
+        const nm = String((state.user && state.user.firstName) || '').trim().split(/\s+/)[0];
+        w.innerHTML = `<div class="tu-hero"><div class="tu-mark" aria-hidden="true"><i class="fa-solid fa-moon"></i></div><h3>${E(hi)}${nm ? ', ' + E(nm) : ''}</h3><p>Ask about English, IELTS, homework or any subject. Pick a mode or just type.</p></div>
+            <div class="tu-modes" role="tablist" aria-label="Mode">${Object.keys(PERS).map((x) => `<button type="button" role="tab" aria-selected="${x === mode}" class="${x === mode ? 'on' : ''}" onclick="AX.wmode('${x}')"><i class="fa-solid ${PERS[x].fa}"></i><span>${E(PERS[x].n)}</span></button>`).join('')}</div>
+            <div class="tu-sugs">${SUG[mode].map((x, n) => `<button type="button" class="tu-sug" style="--d:${n * 50}ms" onclick="AX.sug(${n})"><span class="tu-si"><i class="fa-solid ${x.fa}"></i></span><span class="tu-st"><b>${E(x.t)}</b><small>${E(x.d)}</small></span><i class="fa-solid fa-arrow-right tu-sa" aria-hidden="true"></i></button>`).join('')}</div>`;
+    };
+    function curMode() { const c = aiChatObj(); return c.pm && PERS[c.pm] ? c.pm : (PERS[SET().pm] ? SET().pm : 'tutor'); }
 
     /* ---------- public actions ---------- */
     const at = (i) => { const c = aiChatObj(); return [c, c.msgs[i]]; };
@@ -454,7 +541,12 @@ ${p.p}`;
         copyChat() { const c = aiChatObj(); if (!c.msgs.length) { showToast('This chat is empty'); return; } copyText(chatText(c), 'Chat copied'); },
         copyCode(b) { const c = b.closest('.ax-code'); if (c) copyText(c.querySelector('code').textContent, 'Code copied'); },
         set(k, v) { setSet(k, v); drawRender(); },
-        mode(k) { if (!PERS[k]) return; const c = aiChatObj(); c.pm = k; setSet('pm', k); pfSave(); titleBar(); drawRender(); showToast(PERS[k].ic + ' ' + PERS[k].n + ' mode'); },
-        _parse: parse, _md: md, _find: findPics, _read: readFile
+        mode(k) { if (!PERS[k]) return; const c = aiChatObj(); c.pm = k; setSet('pm', k); pfSave(); titleBar(); drawRender(); showToast(PERS[k].n + ' mode'); if (!c.msgs.length) render(); },
+        wmode(k) { if (!PERS[k]) return; const c = aiChatObj(); c.pm = k; setSet('pm', k); titleBar(); window.aiWelcome(); if (DOCK) drawRender(); },
+        sug(n) { const x = (SUG[curMode()] || [])[n]; if (!x) return; if (x.photo) { const f = $('ai-file'); if (f) f.click(); return; } if (x.send) { sendChatMessage(x.send); return; } const i = $('ai-chat-input'); if (!i) return; i.value = x.fill; aiGrow(i); i.focus(); try { i.setSelectionRange(i.value.length, i.value.length); } catch (e) { } },
+        stop() { if (!aiBusy || !AB) return; STOPPED = true; try { AB.abort(); } catch (e) { } },
+        edit(i) { if (aiBusy) return; const c = aiChatObj(), m = c.msgs[i]; if (!m || m.r !== 'u') return; const inp = $('ai-chat-input'); c.msgs = c.msgs.slice(0, i); c.ts = Date.now(); pfSave(); render(); if (inp) { inp.value = String(m.t || ''); aiGrow(inp); inp.focus(); try { inp.setSelectionRange(inp.value.length, inp.value.length); } catch (e) { } } },
+        dockToggle() { const p = $('ai-p-tutor'); if (!p) return; const col = !p.classList.contains('tu-col'); p.classList.toggle('tu-col', col); try { localStorage.setItem('tu_col', col ? '1' : ''); } catch (e) { } },
+        _parse: parse, _md: md, _find: findPics, _read: readFile, _dock: () => DOCK
     };
 })();
