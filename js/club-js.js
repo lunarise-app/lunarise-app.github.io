@@ -1008,7 +1008,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
         sheet(`<p class="sc-sh-t">${esc(uinfo(u).n || L('Learner'))}</p>
             <button class="kc-sh-b" onclick="CLUB.closeSheet();CLUB.srch()">${I('search')}${LE('Search this chat')}</button>
             <button class="kc-sh-b" onclick="CLUB.ttlSheet()">${I('clock')}${LE('Disappearing messages')}${th.ttl ? ` · ${LE(TTLS.find(x => x[0] === th.ttl)[1])}` : ''}</button>
-            ${th.pin ? `<button class="kc-sh-b" onclick="CLUB.closeSheet();CLUB.pinGo()">${I('bookmark')}${LE('Go to pinned message')}</button>` : ''}
+            ${th.pin ? `<button class="kc-sh-b" onclick="CLUB.closeSheet();CLUB.pinGo()">${I('pin')}${LE('Go to pinned message')}<small class="kc-shx">${esc(th.pin.x || '')}</small></button><button class="kc-sh-b" onclick="CLUB.pin(null)">${I('x')}${LE('Unpin')}</button>` : ''}
             <button class="kc-sh-b" onclick="CLUB.safety('${q}')">${I('shield')}${LE('Encryption and security code')}</button>
             <button class="kc-sh-b" onclick="CLUB.closeSheet();CLUB.who('${q}')">${I('user')}${LE('View profile')}</button>
             <button class="kc-sh-b ghost" onclick="CLUB.closeSheet()">${LE('Cancel')}</button>`, 'kc-sheet');
@@ -1081,12 +1081,18 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
             if (C.th === th) pinPaint();
         });
     }
+    const pinBarOn = () => !!lsGet('lr_club_pinbar', 0);
+    function setPinBar(on) { lsSet('lr_club_pinbar', on ? 1 : 0); toast(on ? '📌 ' + L('Pinned messages show at the top of chats') : L('Pinned bar hidden. Pinned messages stay marked in the chat.')); }
     function pinPaint() {
         const b = $('kc-pinbar'), th = C.th; if (!b || !th) return;
-        const key = th.pin ? th.pin.id + '|' + th.pin.x : ''; if (b.dataset.k === key) return; b.dataset.k = key;
+        const pid = th.pin ? th.pin.id : '';
+        document.querySelectorAll('#sc-msgs .sc-m.pinned').forEach(n => { if (n.dataset.id !== pid) n.classList.remove('pinned'); });
+        if (pid) { const n = document.querySelector('#sc-msgs .sc-m[data-id="' + CSS.escape(pid) + '"]'); if (n) n.classList.add('pinned'); }
+        const key = (pinBarOn() ? '1|' : '0|') + (th.pin ? th.pin.id + '|' + th.pin.x : ''); if (b.dataset.k === key) return; b.dataset.k = key;
+        if (!pinBarOn()) { b.hidden = true; b.innerHTML = ''; return; }
         if (!th.pin) { b.hidden = true; b.innerHTML = ''; return; }
         b.hidden = false;
-        b.innerHTML = `<button type="button" class="kc-pin-go" onclick="CLUB.pinGo()">${I('bookmark')}<span><b>${LE('Pinned message')}</b><small>${esc(th.pin.x || '📎')}</small></span></button><button type="button" class="kc-ib sm" onclick="CLUB.pin(null)" aria-label="${LE('Unpin')}">${I('x')}</button>`;
+        b.innerHTML = `<button type="button" class="kc-pin-go" onclick="CLUB.pinGo()">${I('pin')}<span><b>${LE('Pinned message')}</b><small>${esc(th.pin.x || '📎')}</small></span></button><button type="button" class="kc-ib sm" onclick="CLUB.pin(null)" aria-label="${LE('Unpin')}">${I('x')}</button>`;
     }
     async function pin(id) {
         const th = C.th; closeSheet(); if (!th || !C.db) return; const ref = thBase(th).child('pin');
@@ -1094,7 +1100,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
             if (!id) { await ref.remove(); return toast(L('Unpinned')); }
             const r = C.msgs[id]; if (!r) return; const x = r.m.v ? '🎤 ' + L('Voice message') : plainOf(r.dec) || '📎';
             await ref.set({ u: C.uid, t: C.TS, s: await sealStr(th.u, 'pin|' + th.cid, 'pin', JSON.stringify({ id, x: x.slice(0, 120) })) });
-            toast('📌 ' + L('Pinned for both of you'));
+            toast('📌 ' + L('Pinned for both of you') + (pinBarOn() ? '' : ' · ' + L('find it in ⋯ menu')));
         } catch (e) { toast(L('Could not pin. Check your internet.')); }
     }
     function flashMsg(id) {
@@ -1108,7 +1114,8 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
     function srch() {
         const b = $('kc-sbar'); if (!b) return;
         if (!b.hidden) return srchClose();
-        b.hidden = false; b.innerHTML = `${I('search')}<input id="kc-sq" type="text" enterkeyhint="search" placeholder="${LE('Search this chat')}" autocomplete="off" oninput="CLUB.srchRun(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();CLUB.srchStep(event.shiftKey?-1:1)}if(event.key==='Escape')CLUB.srchClose()"><span id="kc-sn" class="kc-sn"></span><button type="button" class="kc-ib sm" onclick="CLUB.srchStep(-1)" aria-label="${LE('Previous')}">${I('chev')}</button><button type="button" class="kc-ib sm dn" onclick="CLUB.srchStep(1)" aria-label="${LE('Next')}">${I('chev')}</button><button type="button" class="kc-ib sm" onclick="CLUB.srchClose()" aria-label="${LE('Close')}">${I('x')}</button>`;
+        b.hidden = false; const hd = b.closest('.kc-th-hd'); if (hd) hd.classList.add('srch');
+        b.innerHTML = `<button type="button" class="kc-ib" onclick="CLUB.srchClose()" aria-label="${LE('Close search')}">${I('back')}</button><label class="kc-sfield">${I('search')}<input id="kc-sq" type="text" enterkeyhint="search" placeholder="${LE('Search this chat')}" autocomplete="off" oninput="CLUB.srchRun(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();CLUB.srchStep(event.shiftKey?-1:1)}if(event.key==='Escape')CLUB.srchClose()"><span id="kc-sn" class="kc-sn"></span></label><button type="button" class="kc-ib up" onclick="CLUB.srchStep(-1)" aria-label="${LE('Previous')}">${I('chev')}</button><button type="button" class="kc-ib dn" onclick="CLUB.srchStep(1)" aria-label="${LE('Next')}">${I('chev')}</button>`;
         const i = $('kc-sq'); if (i) i.focus();
     }
     function srchRun(q) {
@@ -1124,7 +1131,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
         const id = S.ids[S.i], n = document.querySelector('#sc-msgs .sc-m[data-id="' + CSS.escape(id) + '"]'); if (n) n.classList.add('cur'); flashMsg(id);
         const sn = $('kc-sn'); if (sn) sn.textContent = (S.i + 1) + '/' + S.ids.length;
     }
-    function srchClose() { const b = $('kc-sbar'); if (b) { b.hidden = true; b.innerHTML = ''; } C.srch = null; document.querySelectorAll('#sc-msgs .sc-m.hit').forEach(n => n.classList.remove('hit', 'cur')); }
+    function srchClose() { const b = $('kc-sbar'); if (b) { b.hidden = true; b.innerHTML = ''; const hd = b.closest('.kc-th-hd'); if (hd) hd.classList.remove('srch'); } C.srch = null; document.querySelectorAll('#sc-msgs .sc-m.hit').forEach(n => n.classList.remove('hit', 'cur')); }
 
     /* ---------- disappearing messages ---------- */
     function ttlOn(th) {
@@ -1214,11 +1221,11 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
         const th = C.th; if (!th || th.on) return; th.on = true;
         const base = C.db.ref('club/dm/' + th.cid); let first = true; const t0 = Date.now();
         const mq = base.child('m').orderByChild('t').limitToLast(150);
-        th.q = Promise.resolve(); const s1 = listen(mq, 'child_added', s => { const raw = s.val(), key = s.key; if (!raw || C.th !== th) return; if (typeof raw.ex === 'number' && expire(th, key, raw.ex)) return; const late = !first; th.q = th.q.then(() => openMsg(th.u, dmChat(th.cid), key, raw)).then(m => { if (!m || C.th !== th) return; m._cid = th.cid; pushNode(msgNode(key, m, 'dm')); mediaFill($('sc-msgs')); if (late && m.u !== C.uid && Date.now() - t0 > 800) pop(); paintTicks(); }).catch(e => console.warn('[dm]', e)); }, e => { if (denied(e)) { sysMsg('This chat needs the new database rules.'); permWarn('chats'); } });
+        th.q = Promise.resolve(); const s1 = listen(mq, 'child_added', s => { const raw = s.val(), key = s.key; if (!raw || C.th !== th) return; if (typeof raw.ex === 'number' && expire(th, key, raw.ex)) return; const late = !first; th.q = th.q.then(() => openMsg(th.u, dmChat(th.cid), key, raw)).then(m => { if (!m || C.th !== th) return; m._cid = th.cid; pushNode(msgNode(key, m, 'dm')); mediaFill($('sc-msgs')); if (th.pin && th.pin.id === key) pinPaint(); if (late && m.u !== C.uid && Date.now() - t0 > 800) pop(); paintTicks(); }).catch(e => console.warn('[dm]', e)); }, e => { if (denied(e)) { sysMsg('This chat needs the new database rules.'); permWarn('chats'); } });
         setTimeout(() => { first = false; const b = $('sc-msgs'); if (b && !b.querySelector('.sc-m,.sc-ev') && C.th === th) { const p = uinfo(th.u); const d = document.createElement('div'); d.className = 'sc-hello sc-empty-m'; d.innerHTML = `${av(th.u, 72, { dot: false, flag: 1 })}<b>${esc(p.n || 'Your friend')}</b><span>You are friends. Send a message, a voice note, or call.</span>`; pushNode(d); } }, 900);
         const s2 = listen(base.child('r'), 'value', s => { th.read = s.val() || {}; paintTicks(); });
         const s3 = listen(base.child('ty/' + th.u), 'value', s => { const t = s.val(); th.typ = t && now() - t < 6000; C.typingIn = C.typingIn || {}; C.typingIn[th.cid] = th.typ; paintTyping(); clearTimeout(th.tyT); if (th.typ) th.tyT = setTimeout(() => { th.typ = false; paintTyping(); }, 6000); });
-        const s4 = listen(mq, 'child_changed', s => { const raw = s.val(), key = s.key; if (!raw || C.th !== th) return; th.q = th.q.then(() => openMsg(th.u, dmChat(th.cid), key, raw)).then(m => { if (!m || C.th !== th) return; m._cid = th.cid; const old = document.querySelector('#club-root .sc-m[data-id="' + CSS.escape(key) + '"]'); if (!old) return; const nn = msgNode(key, m, 'dm'); old.replaceWith(nn); if (C.buf) { const i = C.buf.indexOf(old); if (i >= 0) C.buf[i] = nn; } mediaFill($('sc-msgs')); paintTicks(); }).catch(e => console.warn('[dm]', e)); }); th.subs = [s1, s2, s3, s4, rxOn(th), pinOn(th), ttlOn(th)]; markRead(); setTimeout(() => { if (C.th === th) upsBack(th); }, 950);
+        const s4 = listen(mq, 'child_changed', s => { const raw = s.val(), key = s.key; if (!raw || C.th !== th) return; th.q = th.q.then(() => openMsg(th.u, dmChat(th.cid), key, raw)).then(m => { if (!m || C.th !== th) return; m._cid = th.cid; const old = document.querySelector('#club-root .sc-m[data-id="' + CSS.escape(key) + '"]'); if (!old) return; const nn = msgNode(key, m, 'dm'); old.replaceWith(nn); if (C.buf) { const i = C.buf.indexOf(old); if (i >= 0) C.buf[i] = nn; } mediaFill($('sc-msgs')); if (th.pin && th.pin.id === key) pinPaint(); paintTicks(); }).catch(e => console.warn('[dm]', e)); }); th.subs = [s1, s2, s3, s4, rxOn(th), pinOn(th), ttlOn(th)]; markRead(); setTimeout(() => { if (C.th === th) upsBack(th); }, 950);
     }
     function closeThreadSubs() { const th = C.th; if (!th) return; mediaFree(th.cid); (th.exT || []).forEach(clearTimeout); th.exT = []; C.srch = null; if (C.edit) editClear(true); (th.subs || []).forEach(f => f()); th.subs = []; th.on = false; clearTimeout(th.tyT); if (C.db) C.db.ref('club/dm/' + th.cid + '/ty/' + C.uid).remove().catch(() => { }); }
     function markRead() { const th = C.th; if (!th || !C.db || !C.fr[th.u]) return; const up = {}; up['dm/' + th.cid + '/r/' + C.uid] = C.TS; if (C.inbox[th.cid]) up['inbox/' + C.uid + '/' + th.cid + '/n'] = 0; C.db.ref('club').update(up).catch(() => { }); }
@@ -1592,15 +1599,16 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
     function attach() {
         if (!C.th) return toast('Open a chat with a friend to send files');
         if (!C.fr[C.th.u]) return toast('You need to be friends to send files');
-        const old = $('sc-attm'); if (old) { old.remove(); return; }
-        const comp = $('sc-comp'); if (!comp) return;
+        const ab = document.querySelector('#sc-comp .sc-att');
+        const old = $('sc-attm'); if (old) { old.remove(); if (ab) ab.classList.remove('open'); return; }
+        const comp = $('sc-comp'); if (!comp) return; if (ab) ab.classList.add('open');
         comp.insertAdjacentHTML('beforeend', `<div class="sc-attm" id="sc-attm" role="menu">
             <button type="button" role="menuitem" onclick="CLUB.pick('media')"><span class="sc-attic g">${I('image')}</span><span><b>Photo or video</b><small>From your gallery or camera</small></span></button>
             <button type="button" role="menuitem" onclick="CLUB.pick('file')"><span class="sc-attic b">${I('file')}</span><span><b>File</b><small>PDF, documents, anything up to 25 MB</small></span></button></div>`);
-        setTimeout(() => document.addEventListener('pointerdown', function off(e) { const m = $('sc-attm'); if (m && !m.contains(e.target) && !e.target.closest('.sc-att')) { m.remove(); } if (!$('sc-attm')) document.removeEventListener('pointerdown', off, true); }, true), 0);
+        setTimeout(() => document.addEventListener('pointerdown', function off(e) { const m = $('sc-attm'); if (m && !m.contains(e.target) && !e.target.closest('.sc-att')) { m.remove(); } if (!$('sc-attm')) { const b = document.querySelector('#sc-comp .sc-att'); if (b) b.classList.remove('open'); document.removeEventListener('pointerdown', off, true); } }, true), 0);
     }
     function pick(what) {
-        const m = $('sc-attm'); if (m) m.remove();
+        const m = $('sc-attm'); if (m) m.remove(); const ab = document.querySelector('#sc-comp .sc-att'); if (ab) ab.classList.remove('open');
         let inp = $('sc-file'); if (inp) inp.remove();
         inp = document.createElement('input'); inp.type = 'file'; inp.id = 'sc-file'; inp.multiple = true; inp.hidden = true;
         inp.accept = what === 'media' ? 'image/*,video/*' : '*/*';
@@ -2461,6 +2469,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
         swap: '<svg viewBox="0 0 24 24"><path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg>',
         eye: '<svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
         bookmark: '<svg viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4-6 4z"/></svg>',
+        pin: '<svg viewBox="0 0 24 24"><path d="M9.5 3.5h5l-.8 5.2 3.3 3.3v1.5H7v-1.5l3.3-3.3zM12 13.5V21"/></svg>',
         pen: '<svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg>',
         hand: '<svg viewBox="0 0 24 24"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M11 10.5v-6a1.5 1.5 0 0 1 3 0V11"/><path d="M14 10.5V6a1.5 1.5 0 0 1 3 0v7"/><path d="M17 9.5a1.5 1.5 0 0 1 3 0V15a7 7 0 0 1-7 7h-1a7 7 0 0 1-5.6-2.8L3.2 16a1.6 1.6 0 0 1 2.4-2.1L8 16"/></svg>',
         plus: '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
@@ -2827,6 +2836,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
                 <button class="kc-row" onclick="CLUB.tab('practice')"><span class="kc-ri d">${I('mic')}</span><span class="kc-rt"><b>${LE('Solo practice')}</b><small>${LE('Speak and get AI feedback')}</small></span>${I('chev')}</button>
                 <button class="kc-row" onclick="CLUB.savedSheet()"><span class="kc-ri a">${I('bookmark')}</span><span class="kc-rt"><b>${LE('Saved phrases')}</b><small>${LE('Words and corrections you kept')}</small></span><em>${savedList().length}</em></button>
                 <button class="kc-row" onclick="CLUB.blockedList()"><span class="kc-ri e">${I('shield')}</span><span class="kc-rt"><b>${LE('Blocked learners')}</b><small>${LE('People you will not see again')}</small></span><em>${blocked().length}</em></button>
+                <label class="kc-row"><span class="kc-ri b">${I('pin')}</span><span class="kc-rt"><b>${LE('Pinned message bar')}</b><small>${LE('Show the pinned message at the top of each chat')}</small></span><input type="checkbox" class="kc-sw" ${pinBarOn() ? 'checked' : ''} onchange="CLUB.setPinBar(this.checked)"></label>
                 <button class="kc-row" onclick="CLUB.backupAsk()"><span class="kc-ri c">${I('shield')}</span><span class="kc-rt"><b>${LE('Chat backup')}</b><small>${lsGet('lr_club_bak', 0) ? LE('Encrypted backup is on') : LE('Set a password to keep your chats on a new phone')}</small></span>${I('chev')}</button>
                 <button class="kc-row" onclick="CLUB.rules()"><span class="kc-ri b">${I('info')}</span><span class="kc-rt"><b>${LE('Club rules and safety')}</b><small>${LE('How to stay safe in the club')}</small></span>${I('chev')}</button>
             </section>`;
@@ -3025,9 +3035,9 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
             <header class="kc-th-hd"><button class="kc-ib sc-thback" onclick="CLUB.back()" aria-label="${LE('Back to chats')}">${I('back')}</button>
                 <button class="kc-th-who" onclick="CLUB.who('${jq(u)}')">${av(u, 40)}<span><b><span data-nm="${esc(u)}">${esc(p.n || L('Learner'))}</span> <i>${flag(p.c)}</i><em class="kc-ttlb" id="kc-ttlb" aria-hidden="true">${I('clock')}</em>${p.l ? ` <em class="kc-lv">${esc(p.l)}</em>` : ''}</b><small id="sc-th-st">${esc(lastSeenL(u))}</small></span></button>
                 ${fr ? `<button class="kc-ib green" onclick="CLUB.vcall('${jq(u)}')" aria-label="${LE('Video call')}" title="${LE('Video call')}">${I('video')}</button>` : ''}<button class="kc-ib green" onclick="CLUB.callU('${jq(u)}')" aria-label="${LE('Voice call')}" title="${LE('Voice call')}">${I('phone')}</button>
-                <button class="kc-ib" onclick="CLUB.thMenu()" aria-label="${LE('More')}">${I('more')}</button></header>
-            <button type="button" class="kc-e2" onclick="CLUB.safety('${jq(u)}')">${I('shield')}<span>${LE('Messages and calls are end-to-end encrypted. Tap to verify.')}</span></button>
-            <div class="kc-pinbar" id="kc-pinbar" hidden></div><div class="kc-sbar" id="kc-sbar" hidden></div>
+                <button class="kc-ib" onclick="CLUB.thMenu()" aria-label="${LE('More')}">${I('more')}</button>
+                <div class="kc-hsrch" id="kc-sbar" hidden></div></header>
+            <div class="kc-pinbar" id="kc-pinbar" hidden></div>
             <div class="kc-msgs" id="sc-msgs" aria-live="polite"></div>
             <div class="sc-typing kc-typing" id="sc-typing" hidden><span><i></i><i></i><i></i></span></div>
             ${fr ? composer({ voice: 1, attach: 1 }) : composer({ off: L('You are no longer friends. Add each other again to chat.') })}
@@ -3080,7 +3090,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
         else if (dec.k === 'r') { const qn = dec.qu === C.uid ? L('You') : (uinfo(dec.qu).n || L('Learner')); body = `<div class="kc-quote"><b>${esc(qn)}</b><span>${esc(dec.qx)}</span></div><p>${esc(scrub(dec.x)).replace(/\n/g, '<br>')}</p>`; }
         else body = `<p>${esc(scrub(dec.x)).replace(/\n/g, '<br>')}</p>`;
         const can = dec.k !== 'd';
-        d.innerHTML = (showAv ? `<span class="kc-mav">${cont ? '' : av(m.u, 30, { dot: false })}</span>` : '') + `<div class="sc-b kc-b"${can ? ` onclick="CLUB.mMenu('${jq(id)}')" oncontextmenu="event.preventDefault();CLUB.mMenu('${jq(id)}')"` : ''}>${name}${body}<span class="kc-meta">${m.ex ? `<i class="kc-exi" title="${LE('Disappearing')}">${I('clock')}</i>` : ''}${m.ed && dec.k !== 'd' ? `<i class="kc-edl">${LE('edited')}</i>` : ''}<time>${hhmm(m.t)}</time>${tick}</span></div>${ctx === 'dm' ? `<div class="kc-rxs">${rxHtml(id)}</div>` : ''}`;
+        d.innerHTML = (showAv ? `<span class="kc-mav">${cont ? '' : av(m.u, 30, { dot: false })}</span>` : '') + `<div class="sc-b kc-b"${can ? ` onclick="CLUB.mMenu('${jq(id)}')" oncontextmenu="event.preventDefault();CLUB.mMenu('${jq(id)}')"` : ''}>${name}${body}<span class="kc-meta"><i class="kc-pini" aria-label="${LE('Pinned')}">${I('pin')}</i>${m.ex ? `<i class="kc-exi" title="${LE('Disappearing')}">${I('clock')}</i>` : ''}${m.ed && dec.k !== 'd' ? `<i class="kc-edl">${LE('edited')}</i>` : ''}<time>${hhmm(m.t)}</time>${tick}</span></div>${ctx === 'dm' ? `<div class="kc-rxs">${rxHtml(id)}</div>` : ''}`;
         if (m.v) { C.vnotes = C.vnotes || {}; C.vnotes[id] = { v: m.v, d: m.d, u: m.u, src: ctx === 'pair' ? 'callv' : 'dmv', cid: ctx === 'pair' ? (C.pair && C.pair.cid) : (C.th && C.th.cid), peer: ctx === 'pair' ? (C.pair && C.pair.peer.uid) : (C.th && C.th.u) }; }
         if (ctx === 'room' && !me) ensureUser(m.u);
         return d;
@@ -3103,7 +3113,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
             ${voice ? b('textlines', 'Voice to text', `CLUB.vtt('${q}')`) : ''}
             ${txt ? b('bookmark', 'Save', `CLUB.mSave('${q}')`) : ''}
             ${canEdit(r) ? b('edit', 'Edit', `CLUB.mEdit('${q}')`) : ''}
-            ${ctx === 'dm' && dec.k !== 'd' ? b('bookmark', pinned ? 'Unpin' : 'Pin', pinned ? `CLUB.pin(null)` : `CLUB.pin('${q}')`) : ''}
+            ${ctx === 'dm' && dec.k !== 'd' ? b('pin', pinned ? 'Unpin' : 'Pin', pinned ? `CLUB.pin(null)` : `CLUB.pin('${q}')`) : ''}
             ${canRecall ? b('trash', 'Unsend', `CLUB.mRecall('${q}')`, 'red') : ''}
         </div>`, 'kc-sheet kc-msheet');
     }
@@ -4054,7 +4064,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
         mMenu, mReply, replyClear, mCopy, mListen, mCorrect, corrPrev, corrAI, corrSend, mExplain, mSave, mRecall,
         mf, moNew, moTxt, moTag, moUnpick, moPhoto, moRec, moFix, moUseFix, moPost, moLike, moCmts, moCmt, moCmtDel, moCorrect, moCorrSend, moTr, moSay, moMenu, moDel, moReport, moRefresh, moView, moPlay,
         vrJoin, vrLeave, vrMin, vrOpen, vrNew, vrPick, vrCreate, vrQuick, vrInvite, vrInviteGo, vrKick, vrForget, vrSeat, vrSeatTap, vrMute, vrHand, vrReact, vrRxSheet, vrTopicNext, vrChatSend, vrTapAudio,
-        safety, verify, keyReplace, mReact, mEdit, editClear, pin, pinGo, srch, srchRun, srchStep, srchClose, ttlSheet, ttlSet, thMenu, backupAsk, backupSave, restoreGo, restoreSkip, dlMedia,
+        safety, verify, keyReplace, mReact, mEdit, editClear, pin, pinGo, setPinBar, srch, srchRun, srchStep, srchClose, ttlSheet, ttlSet, thMenu, backupAsk, backupSave, restoreGo, restoreSkip, dlMedia,
         _L: L, _lang: () => CLL, _vr: () => C.vr, _uid: () => C.uid, _e2e: () => E
     });
 })();
