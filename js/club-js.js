@@ -193,7 +193,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
         try { await fbInit(); } catch (e) { return false; }
         if (C.svc) return true; C.svc = true;
         loadCaches();
-        presence(); publishMe(false);
+        presence(); publishMe(false); eBoot().catch(() => { });
         const on = (path, fn, what) => C.db.ref(path).on('value', s => fn(s.val() || {}), e => { if (denied(e)) permWarn(what); });
         on('club/pres', v => { C.pres = v; paintPresence(); }, 'pres');
         on('club/fr/' + C.uid, v => { const add = Object.keys(v).filter(u => !C.fr[u]); C.fr = v; Object.keys(v).forEach(ensureUser); if (C.frReady && add.length) add.forEach(u => { const n = (C.users[u] || {}).n; if (n) toast('🤝 ' + n + ' is now your friend'); }); C.frReady = true; paintFriendsBits(); }, 'friends');
@@ -495,7 +495,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
     /*−*/
     function convList() {
         const rows = new Map();
-        Object.keys(C.inbox).forEach(cid => { const u = other(cid); if (!u || isBlocked(u)) return; const b = C.inbox[cid] || {}; rows.set(u, { u, cid, t: b.t || 0, x: b.x || '', f: b.f, n: b.n || 0, k: b.k }); });
+        Object.keys(C.inbox).forEach(cid => { const u = other(cid); if (!u || isBlocked(u)) return; const b = C.inbox[cid] || {}; rows.set(u, { u, cid, t: b.t || 0, x: ibText(cid, b), f: b.f, n: b.n || 0, k: b.k }); });
         Object.keys(C.fr).forEach(u => { if (!rows.has(u) && !isBlocked(u)) rows.set(u, { u, cid: dmId(C.uid, u), t: (C.fr[u] || {}).t || 0, x: '', n: 0, fresh: 1 }); });
         let list = [...rows.values()].sort((a, b) => (b.t || 0) - (a.t || 0));
         const q = (C.q || '').trim().toLowerCase(); if (q) list = list.filter(r => (uinfo(r.u).n || '').toLowerCase().includes(q));
@@ -549,10 +549,16 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
     let player = null; const vurl = {};
     async function vSrc(id, n) {
         if (vurl[id]) return vurl[id];
-        let data = typeof n.v === 'string' && n.v.startsWith('data:') ? n.v : null;
-        if (!data && n.cid && C.db) { try { data = (await C.db.ref('club/' + n.src + '/' + n.cid + '/' + id).once('value')).val(); } catch (e) { data = null; } }
-        if (!data) return null;
-        try { const b = await (await fetch(data)).blob(); vurl[id] = URL.createObjectURL(b); } catch (e) { vurl[id] = data; }
+        let data = typeof n.v === 'string' && n.v.startsWith('data:audio/') ? n.v : null;
+        if (!data && n.cid && C.db) {
+            try {
+                const raw = (await C.db.ref('club/' + n.src + '/' + n.cid + '/' + id).once('value')).val();
+                data = await openStr(n.peer, 'voice|' + n.cid, id, n.u, raw);
+            } catch (e) { data = null; }
+        }
+        /* only audio we made ourselves: never a web address planted in a message */
+        if (typeof data !== 'string' || !data.startsWith('data:audio/')) return null;
+        try { const b = await (await fetch(data)).blob(); vurl[id] = URL.createObjectURL(b); } catch (e) { return null; }
         return vurl[id];
     }
     async function playV(id) {
@@ -717,7 +723,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
         base.child('end').onDisconnect().set(C.uid).catch(() => { });
         sysMsg(`You're talking with ${p.n} from ${cname(p.c)} ${flag(p.c)}. Say hi!`); ding();
         const mq = base.child('m').orderByChild('t').limitToLast(120);
-        const s1 = listen(mq, 'child_added', s => { const m = s.val(); if (!m) return; m.n = m.u === C.uid ? C.me.n : p.n; m.c = m.u === C.uid ? C.me.c : p.c; pushNode(msgNode(s.key, m, 'pair')); if (m.u !== C.uid) pop(); });
+        let pq = Promise.resolve(); const pr = C.pair; const s1 = listen(mq, 'child_added', s => { const raw = s.val(), key = s.key; if (!raw) return; pq = pq.then(() => openMsg(p.uid, pairChat(cid), key, raw)).then(m => { if (!m || C.pair !== pr) return; m.n = m.u === C.uid ? C.me.n : p.n; m.c = m.u === C.uid ? C.me.c : p.c; pushNode(msgNode(key, m, 'pair')); if (m.u !== C.uid) pop(); }).catch(e => console.warn('[pair]', e)); });
         const s2 = listen(base.child('end'), 'value', s => { const v = s.val(); if (v && v !== C.uid && C.pair && !C.pair.ended) partnerLeft(); });
         const s3 = listen(base.child('rtc'), 'value', s => { const v = s.val() || {}; if (C.pair) C.pair.lastRtc = v; if (v.req && v.req !== C.uid && !v.acc && !v.hang && !C.vc && (!C.inc || C.inc.cid !== cid)) showIncoming({ cid, kind: 'pair', peer: { uid: p.uid, n: p.n, c: p.c } }); if (C.inc && C.inc.cid === cid && (!v.req || v.hang || v.acc) && !C.vc) hideIncoming(); });
         C.pair.subs = [s1, s2, s3];
@@ -753,7 +759,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
             await C.db.ref('club/req/' + u + '/' + C.uid).set({ n: C.me.n, c: C.me.c, l: C.me.l, t: C.TS });
             const o = lsGet(LSO, {}); o[u] = Date.now(); lsSet(LSO, o);
             toast('✓ Friend request sent'); vib(10);
-            if (C.v === 'pair') { const s = $('sc-pfb'); if (s) s.innerHTML = `<button class="sc-chipb" disabled>${I('check')}Request sent</button>`; if (C.pair && C.pair.cid) C.db.ref('club/calls/' + C.pair.cid + '/m').push({ u: C.uid, x: '👋 I sent you a friend request', t: C.TS }).catch(() => { }); }
+            if (C.v === 'pair') { const s = $('sc-pfb'); if (s) s.innerHTML = `<button class="sc-chipb" disabled>${I('check')}Request sent</button>`; if (C.pair && C.pair.cid) pairPush({ x: '👋 I sent you a friend request' }).catch(() => { }); }
         } catch (e) { if (denied(e)) permWarn('friends'); else toast('⚠ Could not send the request'); }
     }
     async function acceptReq(u) {
@@ -772,14 +778,194 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
     }
     /*−*/
 
+    /* ================= end-to-end encryption =================
+       Message text, voice notes, photos, files, chat previews and call set-up are sealed on this device with a key only
+       the two people in the chat can make (see js/club-e2ee.js). The database keeps ciphertext, so nobody else can read
+       a chat: not other learners, not the site owner, not the database host. */
+    const E = { peers: {}, warned: {}, p: null, ok: false };
+    function eBoot() {
+        if (E.p) return E.p;
+        E.p = (async () => {
+            if (!window.LRE2E || !LRE2E.ok) throw new Error('This browser cannot encrypt messages');
+            const me = await LRE2E.identity(C.uid);
+            const ref = C.db.ref('club/keys/' + C.uid);
+            const pub = (await ref.once('value')).val();
+            if (pub && LRE2E.validJwk(pub) && (pub.x !== me.jwk.x || pub.y !== me.jwk.y)) {
+                /* this account already has a key from before (another phone, or app data cleared): offer the backup first */
+                let bak = null; try { bak = (await C.db.ref('club/bak/' + C.uid).once('value')).val(); } catch (e) { }
+                if (bak && bak.c) { E.needRestore = bak; restoreAsk(bak); return me; }
+            }
+            if (!pub || pub.x !== me.jwk.x || pub.y !== me.jwk.y) await ref.set(LRE2E.publicRecord());
+            E.ok = true; setTimeout(purgeOld, 8000);
+            return me;
+        })();
+        E.p.catch(e => { console.warn('[e2ee]', e); E.p = null; });
+        return E.p;
+    }
+    async function peerKey(u) {
+        const c = E.peers[u]; if (c && Date.now() - c.at < 600000) return c;
+        const r = (await C.db.ref('club/keys/' + u).once('value')).val();
+        if (!r || !LRE2E.validJwk(r)) { const e = new Error('nokey'); e.u = u; throw e; }
+        const st = await LRE2E.checkPeer(u, r);
+        E.peers[u] = { jwk: { x: r.x, y: r.y }, st: st.state, at: Date.now() };
+        if (st.state === 'changed' && !E.warned[u]) { E.warned[u] = 1; keyChanged(u); }
+        return E.peers[u];
+    }
+    async function chatKey(u, chat) { await eBoot(); if (E.needRestore) throw new Error('restore'); const p = await peerKey(u); return LRE2E.pairKey(u, p.jwk, chat); }
+    /* a message for the database: who and when stay readable (needed for order and ticks), everything else is sealed */
+    async function sealMsg(peer, chat, id, body) {
+        const k = await chatKey(peer, chat);
+        const box = await LRE2E.seal(k, body, { chat, from: C.uid, id });
+        return Object.assign({ u: C.uid, t: C.TS }, box);
+    }
+    async function openMsg(peer, chat, id, m) {
+        if (!m || m.e !== 1) return null;
+        try {
+            const k = await chatKey(peer, chat);
+            const o = await LRE2E.open(k, m, { chat, from: m.u, id });
+            const out = (o && typeof o === 'object' && !Array.isArray(o)) ? o : {};
+            delete out.u; delete out.t;
+            return Object.assign(out, { u: m.u, t: m.t, sealed: 1 });
+        } catch (e) { return { u: m.u, t: m.t, lock: 1, x: '🔒 ' + (e && e.message === 'restore' ? 'Restore your backup to read this message' : 'This message can’t be opened on this device') }; }
+    }
+    async function sealStr(peer, chat, id, s) { const k = await chatKey(peer, chat); return 'E1:' + JSON.stringify(await LRE2E.seal(k, { s }, { chat, from: C.uid, id })); }
+    async function openStr(peer, chat, id, from, v) {
+        if (typeof v !== 'string' || v.slice(0, 3) !== 'E1:') throw new Error('not-sealed');
+        const k = await chatKey(peer, chat); const o = await LRE2E.open(k, JSON.parse(v.slice(3)), { chat, from, id });
+        if (!o || typeof o.s !== 'string') throw new Error('bad'); return o.s;
+    }
+    const dmChat = (cid) => 'dm|' + cid, pairChat = (cid) => 'pair|' + cid;
+    /* tell the person if a friend's key changed (new phone, or someone trying to sit in the middle) */
+    function keyChanged(u) {
+        const n = (uinfo(u) || {}).n || 'Your friend';
+        toast('🔐 ' + n + '’s security code changed. Check it in their chat before sharing anything private.');
+        if (C.th && C.th.u === u) sysMsg('🔐 ' + n + '’s security code changed. This happens when they reinstall the app or use a new phone. Compare codes to be sure.');
+    }
+    /* the 60-digit code two friends can compare to be sure nobody is in the middle */
+    async function safety(u) {
+        try {
+            await eBoot(); const p = await peerKey(u), me = LRE2E.publicRecord(); const code = await LRE2E.safetyCode(me, p.jwk);
+            const n = esc((uinfo(u) || {}).n || 'your friend');
+            sheet(`<p class="sc-sh-t">${I('shield')} Encryption</p>
+                <p class="kc-e2-l">Messages, voice notes, photos and calls with ${n} are end-to-end encrypted. Only you two can read them — not LunaRise, not anyone else.</p>
+                <pre class="kc-e2-code" aria-label="Security code">${esc(code)}</pre>
+                <p class="kc-e2-l">Compare this code with ${n} (in person or on a call). If it matches, nobody is in the middle.</p>
+                <button class="sc-btn" onclick="CLUB.verify('${jq(u)}')">${I('check')} The codes match</button>
+                ${p.st === 'verified' ? '<p class="kc-e2-ok">✓ Verified</p>' : ''}`);
+        } catch (e) { toast(e && e.message === 'nokey' ? '⏳ Your friend needs to open the new Speaking Club once' : '⚠ Could not load the security code'); }
+    }
+    async function verify(u) { await LRE2E.markVerified(u); if (E.peers[u]) E.peers[u].st = 'verified'; closeSheet(); toast('✓ Verified'); }
+    /* ---------- backup of the key with a password, so a new phone can read old chats ---------- */
+    function backupAsk() {
+        sheet(`<p class="sc-sh-t">${I('shield')} Chat backup</p>
+            <p class="kc-e2-l">Your chats are encrypted with a key that lives only on this phone. Set a password to keep an encrypted copy of the key, so you can read your chats on a new phone.</p>
+            <p class="kc-e2-l"><b>If you forget the password, nobody can recover your chats — not even LunaRise.</b></p>
+            <input class="sc-in" id="kc-bp1" type="password" autocomplete="new-password" placeholder="Password (at least 8 characters)" maxlength="128">
+            <input class="sc-in" id="kc-bp2" type="password" autocomplete="new-password" placeholder="Repeat the password" maxlength="128">
+            <button class="sc-btn" id="kc-bpgo" onclick="CLUB.backupSave()">${I('check')} Save backup</button>`);
+    }
+    async function backupSave() {
+        const a = ($('kc-bp1') || {}).value || '', b = ($('kc-bp2') || {}).value || '';
+        if (a.length < 8) return toast('Use at least 8 characters');
+        if (a !== b) return toast('The passwords are not the same');
+        const go = $('kc-bpgo'); if (go) { go.disabled = true; go.textContent = 'Encrypting…'; }
+        try { await eBoot(); const blob = await LRE2E.backup(a); await C.db.ref('club/bak/' + C.uid).set(blob); lsSet('lr_club_bak', Date.now()); closeSheet(); toast('✓ Backup saved'); }
+        catch (e) { console.warn('[bak]', e); toast('⚠ Backup not saved. Check your connection.'); if (go) { go.disabled = false; go.textContent = 'Save backup'; } }
+    }
+    function restoreAsk(bak) {
+        sheet(`<p class="sc-sh-t">${I('shield')} Restore your chats</p>
+            <p class="kc-e2-l">This account has an encrypted chat backup. Enter your backup password to read your chats on this device.</p>
+            <input class="sc-in" id="kc-rp" type="password" autocomplete="current-password" placeholder="Backup password" maxlength="128">
+            <button class="sc-btn" id="kc-rpgo" onclick="CLUB.restoreGo()">${I('check')} Restore</button>
+            <button class="sc-btn ghost" onclick="CLUB.restoreSkip()">Start without old chats</button>`);
+    }
+    async function restoreGo() {
+        const pw = ($('kc-rp') || {}).value || ''; const bak = E.needRestore; if (!bak || !pw) return;
+        const go = $('kc-rpgo'); if (go) { go.disabled = true; go.textContent = 'Checking…'; }
+        try { await LRE2E.restore(C.uid, pw, bak); E.needRestore = null; E.p = null; E.peers = {}; await eBoot(); closeSheet(); toast('✓ Chats restored'); if (C.th) { const u = C.th.u; closeThreadSubs(); C.th = null; dm(u); } }
+        catch (e) { toast(e && e.message === 'wrong-pass' ? '⚠ Wrong password' : '⚠ Could not restore. Try again.'); if (go) { go.disabled = false; go.textContent = 'Restore'; } }
+    }
+    async function restoreSkip() {
+        if (!confirm('Start with a new key? Old chats on this account stay unreadable on this device.')) return;
+        try { E.needRestore = null; await C.db.ref('club/keys/' + C.uid).set(LRE2E.publicRecord()); await C.db.ref('club/bak/' + C.uid).remove(); E.ok = true; closeSheet(); toast('New key ready. Set a backup password in Me → Chat backup.'); }
+        catch (e) { toast('⚠ Could not save. Check your connection.'); }
+    }
+    /* the old club kept chats in plain text: once this account is on encryption, its old plain messages are deleted */
+    async function purgeOld() {
+        if (lsGet('lr_club_purged', 0) >= 2) return;
+        try {
+            const fr = Object.keys(C.fr || {}), up = {};
+            for (const u of fr) {
+                const cid = dmId(C.uid, u), s = await C.db.ref('club/dm/' + cid + '/m').once('value'), v = s.val() || {};
+                Object.keys(v).forEach(id => { const m = v[id]; if (m && m.e !== 1) { up['dm/' + cid + '/m/' + id] = null; up['dmv/' + cid + '/' + id] = null; } });
+                const ib = (C.inbox || {})[cid]; if (ib && typeof ib.x === 'string' && ib.x.slice(0, 3) !== 'E1:') { up['inbox/' + C.uid + '/' + cid + '/x'] = null; }
+            }
+            if (Object.keys(up).length) await C.db.ref('club').update(up);
+            const n = lsGet('lr_club_purged', 0) + 1; lsSet('lr_club_purged', fr.length ? 2 : n);
+        } catch (e) { console.warn('[e2ee purge]', e); }
+    }
+    /* ---------- photos, videos and files: encrypted in 256 KB pieces ---------- */
+    const CHUNK = 262144;
+    async function encUpload(th, mid, blob, prog, cancelled) {
+        const k = await chatKey(th.u, 'file|' + th.cid), n = Math.ceil(blob.size / CHUNK);
+        for (let i = 0; i < n; i++) {
+            if (cancelled()) { C.db.ref('club/dmf/' + th.cid + '/' + mid).remove().catch(() => { }); throw new Error('cancelled'); }
+            const bytes = new Uint8Array(await blob.slice(i * CHUNK, Math.min(blob.size, (i + 1) * CHUNK)).arrayBuffer());
+            const box = await LRE2E.sealBytes(k, bytes, { chat: 'file|' + th.cid, from: C.uid, id: mid + ':' + i });
+            for (let t = 0; ; t++) { try { await C.db.ref('club/dmf/' + th.cid + '/' + mid + '/' + i).set(box); break; } catch (e) { if (t >= 3 || denied(e)) throw e; await sleep(1200 * (t + 1)); } }
+            prog((i + 1) / n);
+        }
+        return n;
+    }
+    const mediaLoading = {};
+    function mediaBlobUrl(mid) {
+        const m = MEDIA.msgs[mid]; if (!m || !m.f) return Promise.reject(new Error('gone'));
+        const f = m.f; if (MEDIA.local[f.id]) return Promise.resolve(MEDIA.local[f.id]);
+        if (mediaLoading[mid]) return mediaLoading[mid];
+        const cid = m._cid, peer = other(cid);
+        mediaLoading[mid] = (async () => {
+            const k = await chatKey(peer, 'file|' + cid), n = Math.max(1, Math.min(400, +f.ch || 1)), parts = [];
+            for (let i = 0; i < n; i++) {
+                const box = (await C.db.ref('club/dmf/' + cid + '/' + mid + '/' + i).once('value')).val();
+                parts.push(await LRE2E.openBytes(k, box, { chat: 'file|' + cid, from: m.u, id: mid + ':' + i }));
+            }
+            const mt = /^[\w.+-]+\/[\w.+-]+$/.test(f.mt || '') ? f.mt : f.k === 'img' ? 'image/jpeg' : f.k === 'vid' ? 'video/mp4' : 'application/octet-stream';
+            const url = URL.createObjectURL(new Blob(parts, { type: mt })); MEDIA.local[f.id] = url; return url;
+        })();
+        mediaLoading[mid].catch(() => { delete mediaLoading[mid]; });
+        return mediaLoading[mid];
+    }
+    /* photos in view are decrypted as they appear; videos and files when tapped */
+    function mediaFill(root) {
+        (root || document).querySelectorAll('[data-emid]:not([data-eon])').forEach(el => {
+            el.dataset.eon = '1'; const mid = el.dataset.emid;
+            mediaBlobUrl(mid).then(url => { const im = document.createElement('img'); im.alt = ''; im.src = url; el.querySelectorAll('img').forEach(x => x.remove()); el.appendChild(im); el.classList.remove('loading'); })
+                .catch(() => { el.classList.add('fail'); });
+        });
+    }
+    async function dlMedia(mid) {
+        const m = MEDIA.msgs[mid]; if (!m || !m.f) return; toast('🔓 Decrypting…');
+        try { const url = await mediaBlobUrl(mid); const a = document.createElement('a'); a.href = url; a.download = String(m.f.n || 'file').replace(/[\\/:*?"<>|]/g, '_').slice(0, 120); document.body.appendChild(a); a.click(); a.remove(); }
+        catch (e) { toast('⚠ Could not open this file'); }
+    }
+
     /* ================= direct messages ================= */
+    /* chat-list previews are sealed too: opened here, kept only in memory */
+    const IBX = {};
+    function ibText(cid, b) { const x = b && b.x; if (typeof x !== 'string' || !x) return ''; if (x.slice(0, 3) !== 'E1:') return ''; const c = IBX[cid]; return c && c.raw === x ? c.s : '🔒 …'; }
+    function ibOpen(cid, b) {
+        const x = b && b.x; if (typeof x !== 'string' || x.slice(0, 3) !== 'E1:') return Promise.resolve('');
+        const c = IBX[cid]; if (c && c.raw === x) return Promise.resolve(c.s);
+        return openStr(other(cid), 'ib|' + cid, 'ib', b.f, x).then(t => { IBX[cid] = { raw: x, s: t }; return t; }, () => { IBX[cid] = { raw: x, s: '🔒 Encrypted message' }; return IBX[cid].s; });
+    }
     function onInbox(v) {
         const old = C.inbox; C.inbox = v;
+        Promise.all(Object.keys(v).map(cid => ibOpen(cid, v[cid]))).then(() => { if (C.v === 'shell' && C.tab === 'chats') paintConvs(); }).catch(() => { });
         Object.keys(v).forEach(cid => {
             const b = v[cid], o = old[cid]; ensureUser(other(cid));
             if (C.inboxReady && b && b.f && b.f !== C.uid && (!o || (b.t || 0) > (o.t || 0)) && !isBlocked(other(cid))) {
                 const viewing = C.th && C.th.cid === cid && (C.v === 'thread' || (C.v === 'shell' && C.tab === 'chats')) && !document.hidden && isClubVisible();
-                if (!viewing) { pop(); const n = uinfo(other(cid)).n || 'A friend'; toast('💬 ' + n + ': ' + String(b.x || '').slice(0, 60)); if (document.hidden) notifyAway(n + ' sent you a message'); }
+                if (!viewing) { pop(); const n = uinfo(other(cid)).n || 'A friend'; ibOpen(cid, b).then(x => toast('💬 ' + n + ': ' + String(x || '').slice(0, 60))); if (document.hidden) notifyAway(n + ' sent you a message'); }
             }
         });
         C.inboxReady = true;
@@ -804,11 +990,11 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
         const th = C.th; if (!th || th.on) return; th.on = true;
         const base = C.db.ref('club/dm/' + th.cid); let first = true; const t0 = Date.now();
         const mq = base.child('m').orderByChild('t').limitToLast(150);
-        const s1 = listen(mq, 'child_added', s => { const m = s.val(); if (!m || C.th !== th) return; pushNode(msgNode(s.key, m, 'dm')); if (!first && m.u !== C.uid && Date.now() - t0 > 800) pop(); paintTicks(); }, e => { if (denied(e)) { sysMsg('This chat needs the new database rules.'); permWarn('chats'); } });
+        th.q = Promise.resolve(); const s1 = listen(mq, 'child_added', s => { const raw = s.val(), key = s.key; if (!raw || C.th !== th) return; const late = !first; th.q = th.q.then(() => openMsg(th.u, dmChat(th.cid), key, raw)).then(m => { if (!m || C.th !== th) return; m._cid = th.cid; pushNode(msgNode(key, m, 'dm')); mediaFill($('sc-msgs')); if (late && m.u !== C.uid && Date.now() - t0 > 800) pop(); paintTicks(); }).catch(e => console.warn('[dm]', e)); }, e => { if (denied(e)) { sysMsg('This chat needs the new database rules.'); permWarn('chats'); } });
         setTimeout(() => { first = false; const b = $('sc-msgs'); if (b && !b.querySelector('.sc-m,.sc-ev') && C.th === th) { const p = uinfo(th.u); const d = document.createElement('div'); d.className = 'sc-hello sc-empty-m'; d.innerHTML = `${av(th.u, 72, { dot: false, flag: 1 })}<b>${esc(p.n || 'Your friend')}</b><span>You are friends. Send a message, a voice note, or call.</span>`; pushNode(d); } }, 900);
         const s2 = listen(base.child('r'), 'value', s => { th.read = s.val() || {}; paintTicks(); });
         const s3 = listen(base.child('ty/' + th.u), 'value', s => { const t = s.val(); th.typ = t && now() - t < 6000; C.typingIn = C.typingIn || {}; C.typingIn[th.cid] = th.typ; paintTyping(); clearTimeout(th.tyT); if (th.typ) th.tyT = setTimeout(() => { th.typ = false; paintTyping(); }, 6000); });
-        const s4 = listen(mq, 'child_changed', s => { const m = s.val(); if (!m || C.th !== th) return; const old = document.querySelector('#club-root .sc-m[data-id="' + CSS.escape(s.key) + '"]'); if (!old) return; const nn = msgNode(s.key, m, 'dm'); old.replaceWith(nn); if (C.buf) { const i = C.buf.indexOf(old); if (i >= 0) C.buf[i] = nn; } paintTicks(); }); th.subs = [s1, s2, s3, s4]; markRead(); setTimeout(() => { if (C.th === th) upsBack(th); }, 950);
+        const s4 = listen(mq, 'child_changed', s => { const raw = s.val(), key = s.key; if (!raw || C.th !== th) return; th.q = th.q.then(() => openMsg(th.u, dmChat(th.cid), key, raw)).then(m => { if (!m || C.th !== th) return; m._cid = th.cid; const old = document.querySelector('#club-root .sc-m[data-id="' + CSS.escape(key) + '"]'); if (!old) return; const nn = msgNode(key, m, 'dm'); old.replaceWith(nn); if (C.buf) { const i = C.buf.indexOf(old); if (i >= 0) C.buf[i] = nn; } mediaFill($('sc-msgs')); paintTicks(); }).catch(e => console.warn('[dm]', e)); }); th.subs = [s1, s2, s3, s4]; markRead(); setTimeout(() => { if (C.th === th) upsBack(th); }, 950);
     }
     function closeThreadSubs() { const th = C.th; if (!th) return; (th.subs || []).forEach(f => f()); th.subs = []; th.on = false; clearTimeout(th.tyT); if (C.db) C.db.ref('club/dm/' + th.cid + '/ty/' + C.uid).remove().catch(() => { }); }
     function markRead() { const th = C.th; if (!th || !C.db || !C.fr[th.u]) return; const up = {}; up['dm/' + th.cid + '/r/' + C.uid] = C.TS; if (C.inbox[th.cid]) up['inbox/' + C.uid + '/' + th.cid + '/n'] = 0; C.db.ref('club').update(up).catch(() => { }); }
@@ -818,10 +1004,15 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
     let tyLast = 0;
     function typing(t) { grow(t); if (!C.th || !C.db) return; if (Date.now() - tyLast > 2500 && t.value.trim()) { tyLast = Date.now(); const r = C.db.ref('club/dm/' + C.th.cid + '/ty/' + C.uid); r.set(C.TS).catch(() => { }); r.onDisconnect().remove().catch(() => { }); } }
     /* voice notes: the audio goes to its own place and is downloaded only when someone presses play */
+    /* a message in a random-partner chat, sealed for the two of you */
+    async function pairPush(body) {
+        const pr = C.pair; if (!pr || !C.db) return; const ref = C.db.ref('club/calls/' + pr.cid + '/m').push();
+        await ref.set(await sealMsg(pr.peer.uid, pairChat(pr.cid), ref.key, body));
+    }
     async function sendVoice(url, d, w) {
         if (C.v === 'pair' && C.pair && !C.pair.ended) {
             const cid = C.pair.cid, id = C.db.ref('club/calls/' + cid + '/m').push().key, up = {};
-            up['callv/' + cid + '/' + id] = url; up['calls/' + cid + '/m/' + id] = { u: C.uid, t: C.TS, v: 'r', d, w }; (C.pendIds = C.pendIds || new Set()).add(id);
+            const pu = C.pair.peer.uid; try { up['callv/' + cid + '/' + id] = await sealStr(pu, 'voice|' + cid, id, url); up['calls/' + cid + '/m/' + id] = await sealMsg(pu, pairChat(cid), id, { v: 'r', d, w }); } catch (e) { return toast('⚠ Could not encrypt the voice message'); } (C.pendIds = C.pendIds || new Set()).add(id);
             try { await C.db.ref('club').update(up); markSent(id); } catch (e) { markSent(id, true); if (denied(e)) permWarn('voice'); else toast('⚠ Voice message not sent. Check your connection.'); }
             return;
         }
@@ -833,11 +1024,14 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
         const th = th0 || C.th; if (!th || !C.db) return;
         if (!C.fr[th.u]) return toast('You need to be friends to chat');
         const id = mid || C.db.ref('club/dm/' + th.cid + '/m').push().key, up = {};
-        if (body.vd) { up['dmv/' + th.cid + '/' + id] = body.vd; body = Object.assign({}, body); delete body.vd; (C.pendIds = C.pendIds || new Set()).add(id); }
-        up['dm/' + th.cid + '/m/' + id] = Object.assign({ u: C.uid, t: C.TS }, body);
-        up['dm/' + th.cid + '/ty/' + C.uid] = null; tyLast = 0;
-        up['inbox/' + C.uid + '/' + th.cid] = { x: String(pv).slice(0, 80), t: C.TS, f: C.uid, n: 0 };
-        const ib = 'inbox/' + th.u + '/' + th.cid + '/'; up[ib + 'x'] = String(pv).slice(0, 80); up[ib + 't'] = C.TS; up[ib + 'f'] = C.uid; up[ib + 'n'] = firebase.database.ServerValue.increment(1);
+        try {
+            if (body.vd) { up['dmv/' + th.cid + '/' + id] = await sealStr(th.u, 'voice|' + th.cid, id, body.vd); body = Object.assign({}, body); delete body.vd; (C.pendIds = C.pendIds || new Set()).add(id); }
+            up['dm/' + th.cid + '/m/' + id] = await sealMsg(th.u, dmChat(th.cid), id, body);
+            const pvx = await sealStr(th.u, 'ib|' + th.cid, 'ib', String(pv).slice(0, 80));
+            up['dm/' + th.cid + '/ty/' + C.uid] = null; tyLast = 0;
+            up['inbox/' + C.uid + '/' + th.cid] = { x: pvx, t: C.TS, f: C.uid, n: 0 };
+            const ib = 'inbox/' + th.u + '/' + th.cid + '/'; up[ib + 'x'] = pvx; up[ib + 't'] = C.TS; up[ib + 'f'] = C.uid; up[ib + 'n'] = firebase.database.ServerValue.increment(1);
+        } catch (e) { markSent(id, true); return toast(e && e.message === 'nokey' ? '⏳ ' + ((uinfo(th.u) || {}).n || 'Your friend') + ' needs to open the new Speaking Club once before you can chat (it sets up encryption).' : e && e.message === 'restore' ? '🔐 Restore your chat backup first (Me → Chat backup)' : '⚠ Could not encrypt the message'); }
         try { await C.db.ref('club').update(up); if (th === C.th) sent(); markSent(id); }
         catch (e) { markSent(id, true); if (denied(e)) permWarn('chats'); else toast('⚠ Message not sent. Check your connection.'); }
     }
@@ -864,6 +1058,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
     }
     function block(u, silent) {
         closeSheet(); const b = blocked(); if (!b.includes(u)) { b.push(u); lsSet(LSB, b.slice(-300)); }
+        if (C.db && u) C.db.ref('club/blk/' + C.uid + '/' + u).set(true).catch(() => { });
         document.querySelectorAll(`#sc-msgs .sc-m[data-u="${CSS.escape(u)}"]`).forEach(n => n.remove());
         C.buf = (C.buf || []).filter(n => !(n.dataset && n.dataset.u === u));
         if (!silent) toast('Blocked. You will not see them again.');
@@ -873,7 +1068,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
         if (C.reqIn[u]) declineReq(u);
         paintOnline(); if (C.v === 'shell') render();
     }
-    function unblock(u) { lsSet(LSB, blocked().filter(x => x !== u)); blockedList(); }
+    function unblock(u) { lsSet(LSB, blocked().filter(x => x !== u)); if (C.db && u) C.db.ref('club/blk/' + C.uid + '/' + u).remove().catch(() => { }); blockedList(); }
     async function report(u) {
         closeSheet();
         const lines = [...document.querySelectorAll(`#sc-msgs .sc-m[data-u="${CSS.escape(u)}"] p`)].slice(-8).map(p => p.textContent).join(' | ');
@@ -1156,7 +1351,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
     /* ================= photos, videos and files in chats =================
        Picked files are checked; photos are made lighter (longest side 2048 px); then everything goes up in 4 MB pieces to the
        LunaRise server, which keeps it in Google Drive. The chat message carries a tiny preview, so it shows at once. */
-    const MEDIA_MAX = { img: 15 * 1048576, vid: 95 * 1048576, file: 50 * 1048576 };   // Drive plays videos inline only below 100 MB
+    const MEDIA_MAX = { img: 8 * 1048576, vid: 25 * 1048576, file: 25 * 1048576 };   // sent encrypted in 256 KB pieces
     const kindOf = (f) => (/^image\/(jpeg|png|webp|gif|avif|bmp)$/i.test(f.type) || /\.(jpe?g|png|webp|gif|avif|bmp)$/i.test(f.name)) ? 'img' : (/^video\//i.test(f.type) || /\.(mp4|mov|webm|m4v|3gp|mkv)$/i.test(f.name)) ? 'vid' : 'file';
     const fmtSize = (n) => n < 1024 ? n + ' B' : n < 1048576 ? Math.round(n / 1024) + ' KB' : (n / 1048576).toFixed(n < 10485760 ? 1 : 0) + ' MB';
     const dImg = (id, w) => 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(id) + '&sz=w' + (w || 1280);
@@ -1176,7 +1371,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
         const comp = $('sc-comp'); if (!comp) return;
         comp.insertAdjacentHTML('beforeend', `<div class="sc-attm" id="sc-attm" role="menu">
             <button type="button" role="menuitem" onclick="CLUB.pick('media')"><span class="sc-attic g">${I('image')}</span><span><b>Photo or video</b><small>From your gallery or camera</small></span></button>
-            <button type="button" role="menuitem" onclick="CLUB.pick('file')"><span class="sc-attic b">${I('file')}</span><span><b>File</b><small>PDF, documents, anything up to 50 MB</small></span></button></div>`);
+            <button type="button" role="menuitem" onclick="CLUB.pick('file')"><span class="sc-attic b">${I('file')}</span><span><b>File</b><small>PDF, documents, anything up to 25 MB</small></span></button></div>`);
         setTimeout(() => document.addEventListener('pointerdown', function off(e) { const m = $('sc-attm'); if (m && !m.contains(e.target) && !e.target.closest('.sc-att')) { m.remove(); } if (!$('sc-attm')) document.removeEventListener('pointerdown', off, true); }, true), 0);
     }
     function pick(what) {
@@ -1273,8 +1468,8 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
                 : job.p.k === 'vid' ? await prepVid(job.p) : { blob: job.p.f, meta: { k: 'file', n: (job.p.f.name || 'file').slice(0, 120), s: job.p.f.size, mt: job.p.f.type || 'application/octet-stream' } };
             if (blob.size > MEDIA_MAX[meta.k]) throw new Error('file too big');
             setP(.03);
-            const id = await upload(blob, meta, (x) => setP(.03 + x * .95), () => job.cancel);
-            meta.id = id; meta.s = blob.size; MEDIA.local[id] = job.p.url;
+            meta.ch = await encUpload(job.th, job.mid, blob, (x) => setP(.03 + x * .95), () => job.cancel);
+            const id = job.mid; meta.id = id; meta.e = 1; meta.s = blob.size; MEDIA.local[id] = job.p.url;
             if (job.cancel) throw new Error('cancelled');
             Object.keys(meta).forEach(k => meta[k] == null && delete meta[k]);
             const pv = meta.k === 'img' ? '📷 Photo' : meta.k === 'vid' ? '🎬 Video' : '📎 ' + meta.n;
@@ -1355,7 +1550,9 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
         const src = local || MEDIA.local[id];
         if (f.k === 'img') {
             const fth = safeImg(f.th), th = fth ? ` style="--ar:${ar.toFixed(3)};background-image:url('${fth}')"` : ` style="--ar:${ar.toFixed(3)}"`;
-            const img = src ? `<img src="${src}" alt=""${f.w ? '' : ` onload="this.parentNode.style.setProperty('--ar',Math.max(.5,Math.min(2,this.naturalWidth/this.naturalHeight)).toFixed(3))"`}>` : id ? `<img src="${dImg(id, 720)}" alt="" loading="lazy" decoding="async" onerror="CLUB.imgFail(this,'${jq(id)}')">` : '';
+            const img = src ? `<img src="${src}" alt=""${f.w ? '' : ` onload="this.parentNode.style.setProperty('--ar',Math.max(.5,Math.min(2,this.naturalWidth/this.naturalHeight)).toFixed(3))"`}>` : '';
+            if (id && f.e) return `<button type="button" class="sc-mimg${src ? '' : ' loading'}"${th}${src ? '' : ` data-emid="${esc(mid)}"`} onclick="CLUB.viewMedia('${jq(mid)}')" aria-label="Open photo">${img}</button>${cap}`;
+            if (id) return `<div class="sc-mimg fail"${th}></div>${cap}`;
             return id ? `<button type="button" class="sc-mimg"${th} onclick="CLUB.viewMedia('${jq(mid)}')" aria-label="Open photo">${img}</button>${cap}` : `<div class="sc-mimg"${th}>${img}${up}</div>${cap}`;
         }
         if (f.k === 'vid') {
@@ -1364,19 +1561,20 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
             return id ? `<button type="button" class="sc-mvid"${st} onclick="CLUB.viewMedia('${jq(mid)}')" aria-label="Play video">${inner}<span class="sc-mplay">${I('play')}</span></button>${cap}` : `<div class="sc-mvid"${st}>${inner}${up}</div>${cap}`;
         }
         const name = esc(f.n || 'File');
-        return (id ? `<a class="sc-mfile" href="${dFile(id)}" target="_blank" rel="noopener" download="${name}">` : `<div class="sc-mfile">`) +
-            `<span class="sc-mfic">${esc(extOf(f.n))}</span><span class="sc-mfn"><b>${name}</b><small>${f.s ? fmtSize(f.s) : ''}</small></span>${id ? `<span class="sc-mdl">${I('down')}</span>` : up}` + (id ? '</a>' : '</div>') + cap;
+        return (id ? `<button type="button" class="sc-mfile" onclick="CLUB.dlMedia('${jq(mid)}')">` : `<div class="sc-mfile">`) +
+            `<span class="sc-mfic">${esc(extOf(f.n))}</span><span class="sc-mfn"><b>${name}</b><small>${f.s ? fmtSize(Number(f.s) || 0) : ''}</small></span>${id ? `<span class="sc-mdl">${I('down')}</span>` : up}` + (id ? '</button>' : '</div>') + cap;
     }
     /* ---------- full screen: photo viewer and video player ---------- */
     function viewMedia(mid) {
         const m = MEDIA.msgs[mid]; if (!m || !m.f || !m.f.id) return;
+        if (m.f.e && !MEDIA.local[m.f.id]) { toast('🔓 Decrypting…'); mediaBlobUrl(mid).then(() => viewMedia(mid), () => toast('⚠ Could not open this file')); return; }
         const f = m.f, id = f.id, local = MEDIA.local[id];
         closeViewer();
         const d = document.createElement('div'); d.className = 'sc-lb'; d.id = 'sc-lb'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', f.k === 'vid' ? 'Video' : 'Photo');
         const body = f.k === 'img'
             ? `<img src="${local || dImg(id, 2048)}" alt="Photo" onerror="this.onerror=null;this.src='${jq(dImg2(id, 2048))}'">`
-            : `<video src="${local || dFile(id)}" controls autoplay playsinline ${safeImg(f.th) ? `poster="${safeImg(f.th)}"` : ''} onerror="CLUB.vidFail()"></video><div class="sc-lbfail" hidden><p>This video can’t play here.</p><a href="${dView(id)}" target="_blank" rel="noopener">Open video</a></div>`;
-        d.innerHTML = `<div class="sc-lbtop"><button type="button" class="sc-icb" onclick="CLUB.closeViewer()" aria-label="Close">${I('x')}</button><span>${m.x ? esc(scrub(m.x)).slice(0, 80) : ''}</span><a class="sc-icb" href="${dView(id)}" target="_blank" rel="noopener" aria-label="Open original">${I('expand')}</a></div><div class="sc-lbbody">${body}</div>`;
+            : `<video src="${local || dFile(id)}" controls autoplay playsinline ${safeImg(f.th) ? `poster="${safeImg(f.th)}"` : ''} onerror="CLUB.vidFail()"></video><div class="sc-lbfail" hidden><p>This video can’t play here.</p><button type="button" class="sc-btn" onclick="CLUB.dlMedia('${jq(mid)}')">Save video</button></div>`;
+        d.innerHTML = `<div class="sc-lbtop"><button type="button" class="sc-icb" onclick="CLUB.closeViewer()" aria-label="Close">${I('x')}</button><span>${m.x ? esc(scrub(m.x)).slice(0, 80) : ''}</span><button type="button" class="sc-icb" onclick="CLUB.dlMedia('${jq(mid)}')" aria-label="Save">${I('down')}</button></div><div class="sc-lbbody">${body}</div>`;
         document.body.appendChild(d); requestAnimationFrame(() => d.classList.add('in'));
         d.addEventListener('click', e => { if (e.target.classList.contains('sc-lbbody')) closeViewer(); });
         document.addEventListener('keydown', lbKey);
@@ -1539,6 +1737,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
     async function callU(u, video) {
         closeSheet(); if (!u) return; if (!quotaOk()) return; if (!C.db) { await enter(); if (!C.db) return; }
         if (C.vc) return maxCall();
+        if (C.vr) return toast('🎙️ Leave the voice room first');
         if (C.pair && !C.pair.ended && C.pair.peer.uid === u) return callPair();
         await ensureUser(u, true);
         const can = callAllowed(u); if (!can.ok) return toast(can.why === 'Offline' ? (uinfo(u).n || 'They') + (C.fr[u] && uinfo(u).pa !== 1 ? ' is offline, and their phone can’t ring yet: they haven’t allowed notifications in LunaRise' : ' is offline right now') : can.why === 'In a call' ? (uinfo(u).n || 'They') + ' is in another call' : can.why === 'Friends only' ? (uinfo(u).n || 'This learner') + ' only takes calls from friends' : 'You cannot call this learner');
@@ -1553,7 +1752,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
             C.db.ref('club/calls/' + cid + '/rtc/hang').onDisconnect().set(C.uid).catch(() => { });
         } catch (e) { if (denied(e)) permWarn('calls'); endCallLocal('failed'); return; }
         try { await C.db.ref('club/ring/' + u).set({ cid, f: C.uid, n: C.me.n, c: C.me.c, t: C.TS }); C.db.ref('club/ring/' + u).onDisconnect().remove().catch(() => { }); r.ringing = true; }
-        catch (e) { endCallLocal(denied(e) ? 'busy' : 'failed'); return; }
+        catch (e) { try { await C.db.ref('club/calls/' + cid).remove(); } catch (x) { } endCallLocal(denied(e) ? 'busy' : 'failed'); return; }
         if (C.vc !== r) return;
         listenRtc(r); ringBackLoop(r);
         // friends with call alerts get a ringing alert on their phone, even if LunaRise is closed there
@@ -1582,16 +1781,19 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
         r.to = setTimeout(() => { if (C.vc === r && r.st === 'ringing') hangup('noanswer'); }, 40000);
     }
     function ringBackLoop(r) { const tick = () => { if (C.vc !== r || r.st !== 'ringing') return; ringBack(); r.rb = setTimeout(tick, 3200); }; r.rb = setTimeout(tick, 400); }
+    /* call set-up (network addresses and the call's own encryption fingerprints) is sealed too, so nobody can sit in the middle of a call */
+    const rtcSeal = (r, id, str) => sealStr(r.peer.uid, 'rtc|' + r.cid, id, str);
+    const rtcOpen = (r, id, v) => openStr(r.peer.uid, 'rtc|' + r.cid, id, r.peer.uid, v);
     function listenRtc(r) { r.sub = listen(rtcRef(r.cid), 'value', s => rtcOnValue(r, s.val() || {})); }
     function rtcOnValue(r, v) {
         if (C.vc !== r) return;
         if (v.hang && v.hang !== C.uid) { endCallLocal(r.st === 'live' ? 'ended' : r.role === 'caller' ? (v.busy ? 'busy' : 'declined') : 'cancelled'); return; }
         if (r.role === 'caller' && v.seen && !r.saw) { r.saw = 1; if (r.alerted) { r.alerted = false; pushCall('cancel', { to: r.peer.uid, cid: r.cid, why: 'answered' }); paintCall(); } }
         if (r.role === 'caller' && v.acc && !r.pc) { r.st = 'connecting'; if (r.ringing) { C.db.ref('club/ring/' + r.peer.uid).onDisconnect().cancel().catch(() => { }); r.ringing = false; } if (r.alerted) { r.alerted = false; pushCall('cancel', { to: r.peer.uid, cid: r.cid, why: 'answered' }); } paintCall(); makeOffer(r); }
-        if (r.role === 'callee' && v.offer && !r.gotOffer && r.pc) { r.gotOffer = true; takeOffer(r, JSON.parse(v.offer)); }
-        if (r.role === 'caller' && v.answer && !r.gotAns && r.pc) { r.gotAns = true; r.pc.setRemoteDescription(JSON.parse(v.answer)).then(() => flush(r)).catch(e => console.warn(e)); }
+        if (r.role === 'callee' && v.offer && !r.gotOffer && r.pc) { r.gotOffer = true; rtcOpen(r, 'offer', v.offer).then(x => takeOffer(r, JSON.parse(x))).catch(e => { console.warn('[rtc]', e); hangup('failed'); }); }
+        if (r.role === 'caller' && v.answer && !r.gotAns && r.pc) { r.gotAns = true; rtcOpen(r, 'answer', v.answer).then(x => r.pc.setRemoteDescription(JSON.parse(x))).then(() => flush(r)).catch(e => { console.warn('[rtc]', e); hangup('failed'); }); }
         const theirs = r.role === 'caller' ? v.cb : v.ca;
-        if (theirs) Object.keys(theirs).sort().forEach(k => { if (!r.seen[k]) { r.seen[k] = 1; try { addCand(r, JSON.parse(theirs[k])); } catch (e) { } } });
+        if (theirs) Object.keys(theirs).sort().forEach(k => { if (!r.seen[k]) { r.seen[k] = 1; rtcOpen(r, 'ice', theirs[k]).then(x => addCand(r, JSON.parse(x))).catch(() => { }); } });
     }
     /* clearer voice: mono Opus with error correction and a steady bitrate */
     function tuneOpus(sdp) {
@@ -1625,7 +1827,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
             try { dcAttach(r, pc.createDataChannel('ctl', { ordered: true })); } catch (e) { }
         }
         pc.ondatachannel = (e) => { if (e.channel && e.channel.label === 'ctl' && C.vc === r) dcAttach(r, e.channel); };
-        pc.onicecandidate = (e) => { if (e.candidate && C.vc === r) rtcRef(r.cid).child(r.role === 'caller' ? 'ca' : 'cb').push(JSON.stringify(e.candidate)).catch(() => { }); };
+        pc.onicecandidate = (e) => { if (e.candidate && C.vc === r) rtcSeal(r, 'ice', JSON.stringify(e.candidate)).then(x => rtcRef(r.cid).child(r.role === 'caller' ? 'ca' : 'cb').push(x)).catch(() => { }); };
         pc.ontrack = (e) => {
             if (C.vc !== r) return;
             if (e.track.kind === 'video') {
@@ -1656,7 +1858,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
         return pc;
     }
     function boostSender(r) { try { r.pc.getSenders().forEach(s => { if (!s.track || s.track.kind !== 'audio') return; const p = s.getParameters(); if (!p.encodings || !p.encodings.length) p.encodings = [{}]; p.encodings[0].maxBitrate = 40000; p.encodings[0].priority = 'high'; p.encodings[0].networkPriority = 'high'; s.setParameters(p).catch(() => { }); }); } catch (e) { } }
-    async function makeOffer(r) { try { const pc = makePc(r); const o = await pc.createOffer({ offerToReceiveAudio: true }); o.sdp = tuneOpus(o.sdp); await pc.setLocalDescription(o); await rtcRef(r.cid).update({ offer: JSON.stringify(pc.localDescription) }); } catch (e) { console.warn(e); hangup('failed'); } }
+    async function makeOffer(r) { try { const pc = makePc(r); const o = await pc.createOffer({ offerToReceiveAudio: true }); o.sdp = tuneOpus(o.sdp); await pc.setLocalDescription(o); await rtcRef(r.cid).update({ offer: await rtcSeal(r, 'offer', JSON.stringify(pc.localDescription)) }); } catch (e) { console.warn(e); hangup('failed'); } }
     async function takeOffer(r, o) {
         try {
             const pc = r.pc; await pc.setRemoteDescription(o);
@@ -1665,7 +1867,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
                 if (t) { r.vt = t; try { t.direction = 'sendrecv'; } catch (e) { } try { if (t.sender.setStreams) t.sender.setStreams(r.mic); } catch (e) { } prefCodecs(t); if (r.cam) await t.sender.replaceTrack(r.cam.getVideoTracks()[0]).catch(() => { }); }
                 else { r.peerVer = -1; if (r.vid) camOff(r); }
             }
-            const a = await pc.createAnswer(); a.sdp = tuneOpus(a.sdp); await pc.setLocalDescription(a); await rtcRef(r.cid).update({ answer: JSON.stringify(pc.localDescription) }); flush(r); paintCall();
+            const a = await pc.createAnswer(); a.sdp = tuneOpus(a.sdp); await pc.setLocalDescription(a); await rtcRef(r.cid).update({ answer: await rtcSeal(r, 'answer', JSON.stringify(pc.localDescription)) }); flush(r); paintCall();
         } catch (e) { console.warn(e); hangup('failed'); }
     }
     function addCand(r, c) { if (r.pc && r.pc.remoteDescription) r.pc.addIceCandidate(c).catch(() => { }); else r.pend.push(c); }
@@ -1814,6 +2016,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
     function hideIncoming() { clearInterval(C.timers.ring); const inc = C.inc; C.inc = null; if (inc) swStop(inc.cid); if (inc && inc.sub) inc.sub(); const d = $('sc-inc'); if (d) { d.classList.remove('in'); setTimeout(() => d.remove(), 250); } if (!C.vc) oncall(false); }
     async function accept(video) {
         const inc = C.inc; if (!inc || C.vc) return; if (!quotaOk()) return decline(); inc.answered = true; clearInterval(C.timers.ring); vac();
+        if (C.vr) { try { vrLeave(); } catch (e) { } }   // answering a call takes you out of the voice room: never two microphones at once
         let mic; try { mic = await getMic(); } catch (e) { toast('⚠ Allow microphone access to answer'); return decline(); }
         const vx = canVideo(inc.peer.uid, inc.kind);
         let cam = null; if (video === true && vx) { try { cam = await getCam('user'); } catch (e) { toast('📷 The camera is blocked — answering by voice'); } }
@@ -1857,7 +2060,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
     }
     async function callEvent(u, body, pv) {
         const cid = dmId(C.uid, u), id = C.db.ref('club/dm/' + cid + '/m').push().key, up = {};
-        up['dm/' + cid + '/m/' + id] = Object.assign({ u: C.uid, t: C.TS }, body);
+        try { up['dm/' + cid + '/m/' + id] = await sealMsg(u, dmChat(cid), id, body); pv = await sealStr(u, 'ib|' + cid, 'ib', String(pv).slice(0, 80)); } catch (e) { return; }
         up['inbox/' + C.uid + '/' + cid] = { x: pv, t: C.TS, f: C.uid, n: 0 };
         const ib = 'inbox/' + u + '/' + cid + '/'; up[ib + 'x'] = pv; up[ib + 't'] = C.TS; up[ib + 'f'] = C.uid; if (body.k === 'missed') up[ib + 'n'] = firebase.database.ServerValue.increment(1);
         try { await C.db.ref('club').update(up); } catch (e) { }
@@ -2399,6 +2602,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
                 <button class="kc-row" onclick="CLUB.tab('practice')"><span class="kc-ri d">${I('mic')}</span><span class="kc-rt"><b>${LE('Solo practice')}</b><small>${LE('Speak and get AI feedback')}</small></span>${I('chev')}</button>
                 <button class="kc-row" onclick="CLUB.savedSheet()"><span class="kc-ri a">${I('bookmark')}</span><span class="kc-rt"><b>${LE('Saved phrases')}</b><small>${LE('Words and corrections you kept')}</small></span><em>${savedList().length}</em></button>
                 <button class="kc-row" onclick="CLUB.blockedList()"><span class="kc-ri e">${I('shield')}</span><span class="kc-rt"><b>${LE('Blocked learners')}</b><small>${LE('People you will not see again')}</small></span><em>${blocked().length}</em></button>
+                <button class="kc-row" onclick="CLUB.backupAsk()"><span class="kc-ri c">${I('shield')}</span><span class="kc-rt"><b>${LE('Chat backup')}</b><small>${lsGet('lr_club_bak', 0) ? LE('Encrypted backup is on') : LE('Set a password to keep your chats on a new phone')}</small></span>${I('chev')}</button>
                 <button class="kc-row" onclick="CLUB.rules()"><span class="kc-ri b">${I('info')}</span><span class="kc-rt"><b>${LE('Club rules and safety')}</b><small>${LE('How to stay safe in the club')}</small></span>${I('chev')}</button>
             </section>`;
     }
@@ -2597,6 +2801,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
                 <button class="kc-th-who" onclick="CLUB.who('${jq(u)}')">${av(u, 40)}<span><b><span data-nm="${esc(u)}">${esc(p.n || L('Learner'))}</span> <i>${flag(p.c)}</i>${p.l ? ` <em class="kc-lv">${esc(p.l)}</em>` : ''}</b><small id="sc-th-st">${esc(lastSeenL(u))}</small></span></button>
                 ${fr ? `<button class="kc-ib green" onclick="CLUB.vcall('${jq(u)}')" aria-label="${LE('Video call')}" title="${LE('Video call')}">${I('video')}</button>` : ''}<button class="kc-ib green" onclick="CLUB.callU('${jq(u)}')" aria-label="${LE('Voice call')}" title="${LE('Voice call')}">${I('phone')}</button>
                 <button class="kc-ib" onclick="CLUB.who('${jq(u)}')" aria-label="${LE('More')}">${I('more')}</button></header>
+            <button type="button" class="kc-e2" onclick="CLUB.safety('${jq(u)}')">${I('shield')}<span>${LE('Messages and calls are end-to-end encrypted. Tap to verify.')}</span></button>
             <div class="kc-msgs" id="sc-msgs" aria-live="polite"></div>
             <div class="sc-typing kc-typing" id="sc-typing" hidden><span><i></i><i></i><i></i></span></div>
             ${fr ? composer({ voice: 1, attach: 1 }) : composer({ off: L('You are no longer friends. Add each other again to chat.') })}
@@ -2637,6 +2842,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
         const name = showAv && !cont ? `<button class="kc-nm" style="--hu:${hue(m.u)}" onclick="CLUB.who('${jq(m.u)}')"><span data-nm="${esc(m.u)}">${esc(m.n || uinfo(m.u).n || L('Learner'))}</span></button>` : '';
         const tick = me && ctx === 'dm' ? `<span class="sc-tk" aria-label="${LE('sent')}">${I('check')}${I('check')}</span>` : '';
         let body;
+        if (m.f && typeof m.f === 'object' && !['img', 'vid', 'file'].includes(m.f.k)) m.f = null;
         if (m.f && m.f.k && ctx === 'dm') { MEDIA.msgs[id] = m; body = mediaHtml(id, m.f, m.x); d.classList.add('media', 'mk-' + m.f.k); if (!m.x && m.f.k !== 'file') d.classList.add('bare'); }
         else if (m.v) {
             const tx = vttGet(id);
@@ -2649,7 +2855,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
         else body = `<p>${esc(scrub(dec.x)).replace(/\n/g, '<br>')}</p>`;
         const can = dec.k !== 'd';
         d.innerHTML = (showAv ? `<span class="kc-mav">${cont ? '' : av(m.u, 30, { dot: false })}</span>` : '') + `<div class="sc-b kc-b"${can ? ` onclick="CLUB.mMenu('${jq(id)}')" oncontextmenu="event.preventDefault();CLUB.mMenu('${jq(id)}')"` : ''}>${name}${body}<span class="kc-meta"><time>${hhmm(m.t)}</time>${tick}</span></div>`;
-        if (m.v) { C.vnotes = C.vnotes || {}; C.vnotes[id] = { v: m.v, d: m.d, src: ctx === 'pair' ? 'callv' : 'dmv', cid: ctx === 'pair' ? (C.pair && C.pair.cid) : (C.th && C.th.cid) }; }
+        if (m.v) { C.vnotes = C.vnotes || {}; C.vnotes[id] = { v: m.v, d: m.d, u: m.u, src: ctx === 'pair' ? 'callv' : 'dmv', cid: ctx === 'pair' ? (C.pair && C.pair.cid) : (C.th && C.th.cid), peer: ctx === 'pair' ? (C.pair && C.pair.peer.uid) : (C.th && C.th.u) }; }
         if (ctx === 'room' && !me) ensureUser(m.u);
         return d;
     }
@@ -2725,7 +2931,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
         closeSheet(); const body = encCorr(o, f);
         try {
             if (C.th && C.v !== 'pair') await sendDm({ x: body.slice(0, 600) }, '✎ ' + f);
-            else if (C.pair && !C.pair.ended) { await C.db.ref('club/calls/' + C.pair.cid + '/m').push({ u: C.uid, x: body.slice(0, 300), t: C.TS }); sent(); }
+            else if (C.pair && !C.pair.ended) { await pairPush({ x: body.slice(0, 300) }); sent(); }
             vib(10);
         } catch (e) { toast(L('Message not sent. Try again.')); }
     }
@@ -2760,10 +2966,10 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
     async function mRecall(id) {
         const r = C.msgs[id]; if (!r || !C.th) return;
         try {
-            await C.db.ref('club/dm/' + C.th.cid + '/m/' + id).set({ u: C.uid, t: r.m.t, x: SEP + 'D' });
+            { const th = C.th, up = {}; up['dm/' + th.cid + '/m/' + id] = Object.assign(await sealMsg(th.u, dmChat(th.cid), id, { x: SEP + 'D' }), { t: r.m.t }); up['dmv/' + th.cid + '/' + id] = null; up['dmf/' + th.cid + '/' + id] = null; await C.db.ref('club').update(up); }
             const n = document.querySelector('#club-root .sc-m[data-id="' + CSS.escape(id) + '"]');
             if (n) { const nn = msgNode(id, { u: C.uid, t: r.m.t, x: SEP + 'D' }, 'dm'); n.replaceWith(nn); }
-            try { if ((C.inbox[C.th.cid] || {}).f === C.uid) { const up = {}; up['inbox/' + C.uid + '/' + C.th.cid + '/x'] = SEP + 'D'; up['inbox/' + C.th.u + '/' + C.th.cid + '/x'] = SEP + 'D'; C.db.ref('club').update(up).catch(() => { }); } } catch (e) { }
+            try { if ((C.inbox[C.th.cid] || {}).f === C.uid) { const th = C.th, d = await sealStr(th.u, 'ib|' + th.cid, 'ib', SEP + 'D'), up = {}; up['inbox/' + C.uid + '/' + th.cid + '/x'] = d; up['inbox/' + th.u + '/' + th.cid + '/x'] = d; C.db.ref('club').update(up).catch(() => { }); } } catch (e) { }
             toast(L('Message unsent'));
         } catch (e) { toast(L('This message cannot be unsent any more')); }
     }
@@ -2902,7 +3108,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
         C.lastSend = Date.now(); inp.value = ''; grow(inp); inp.focus(); hideFix(); replyClear();
         try {
             if (dmMode) return sendDm({ x: body }, x);
-            if (pair) { await C.db.ref('club/calls/' + C.pair.cid + '/m').push({ u: C.uid, x: body, t: C.TS }); sent(); }
+            if (pair) { await pairPush({ x: body }); sent(); }
         } catch (er) { console.warn('send', er); inp.value = raw; grow(inp); toast(L('Message not sent. Try again.')); }
     }
 
@@ -2982,7 +3188,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
         const b = document.querySelector(`[data-mov="${CSS.escape(id)}"]`);
         if (moPlayer && moPlayer._id === id) { if (moPlayer.paused) moPlayer.play().catch(() => { }); else moPlayer.pause(); return; }
         if (moPlayer) { moPlayer.pause(); moPlayer = null; }
-        if (!MOV[id]) { if (b) b.classList.add('ld'); try { const d = (await C.db.ref('club/mov/' + id).once('value')).val(); if (d) { const bl = await (await fetch(d)).blob(); MOV[id] = URL.createObjectURL(bl); } } catch (e) { } if (b) b.classList.remove('ld'); }
+        if (!MOV[id]) { if (b) b.classList.add('ld'); try { const d = (await C.db.ref('club/mov/' + id).once('value')).val(); if (typeof d === 'string' && d.startsWith('data:audio/')) { const bl = await (await fetch(d)).blob(); MOV[id] = URL.createObjectURL(bl); } } catch (e) { } if (b) b.classList.remove('ld'); }
         if (!MOV[id]) return toast(L('Could not load this voice note'));
         const a = new Audio(MOV[id]); a._id = id; moPlayer = a; const p = C.moAll && C.moAll[id];
         const set = (on) => { if (!b) return; b.classList.toggle('on', on); b.querySelector('.kc-mo-vp').innerHTML = on ? I('pause') : I('play'); };
@@ -3185,7 +3391,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
             const n = ps.length, sp = ps.filter(p => p.s >= 0).length, mine = C.vr && C.vr.rid === m.id;
             ps.slice(0, 5).forEach(p => ensureUser(p.u));
             return `<button class="kc-room${n ? ' live' : ''}${mine ? ' mine' : ''}" style="--g:linear-gradient(135deg,${m.g})" onclick="CLUB.vrJoin('${jq(m.id)}')">
-                <span class="kc-room-e">${m.e}</span>
+                <span class="kc-room-e">${esc(m.e)}</span>
                 <span class="kc-room-t"><b>${esc(vrTitle(m))}</b><small>${esc(vrTopic(m))}</small>
                     <span class="kc-room-m"><span class="kc-lv">${esc(m.lv === 'All' ? L('All levels') : m.lv)}</span>${m.off ? '' : `<span class="kc-room-h">${I('crown')} ${esc(m.hn || '')}</span>`}</span></span>
                 <span class="kc-room-r">${n ? `<span class="kc-faces">${ps.slice(0, 4).map(p => av(p.u, 26, { dot: false })).join('')}</span><em><i class="kc-live"></i>${n}${sp ? ` · ${I('mic')}${sp}` : ''}</em>` : `<em class="idle">${LE('Be the first')}</em>`}<span class="kc-room-go">${mine ? LE('Open') : LE('Join')}</span></span></button>`;
@@ -3250,7 +3456,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
         try { await me.remove(); } catch (e) { }
         try { const ib = C.db.ref('club/vrs/' + rid + '/' + C.uid); ib.onDisconnect().cancel(); ib.remove().catch(() => { }); } catch (e) { }
         const left = Object.keys(r.ps || {}).filter(u => u !== C.uid);
-        if (!left.length) { const up = {}; if (!r.meta.off) up['vri/' + rid] = null; up['vrm/' + rid] = null; up['vrx/' + rid] = null; up['vrs/' + rid] = null; C.db.ref('club').update(up).catch(() => { }); }
+        if (!left.length && !r.meta.off && r.meta.h === C.uid) C.db.ref('club/vri/' + rid).remove().catch(() => { });
         const au = $('kc-vr-audio'); if (au && !C.vr) au.innerHTML = '';
         presence(true); vrPill(); endTone();
         if (!quiet) { C.v = 'shell'; C.tab = 'rooms'; render(); }
@@ -3261,7 +3467,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
         if (!show) { if (p) p.remove(); return; }
         if (!p) { p = document.createElement('div'); p.id = 'kc-vrpill'; p.className = 'kc-vrpill'; document.body.appendChild(p); }
         const m = C.vr.meta, n = Object.keys(C.vr.ps || {}).length;
-        p.innerHTML = `<button class="kc-vrp-o" onclick="CLUB.vrOpen()"><span class="kc-vrp-eq"><i></i><i></i><i></i></span><span><b>${m.e} ${esc(vrTitle(m))}</b><small>${LE('{n} in the room', { n })}${C.vr.seat >= 0 ? ' · ' + (C.vr.mu ? LE('muted') : LE('on the mic')) : ''}</small></span></button>${C.vr.seat >= 0 ? `<button class="kc-ib sm" onclick="CLUB.vrMute()" aria-label="${LE('Microphone')}">${I(C.vr.mu ? 'micoff' : 'mic')}</button>` : ''}<button class="kc-ib sm red" onclick="CLUB.vrLeave()" aria-label="${LE('Leave')}">${I('x')}</button>`;
+        p.innerHTML = `<button class="kc-vrp-o" onclick="CLUB.vrOpen()"><span class="kc-vrp-eq"><i></i><i></i><i></i></span><span><b>${esc(m.e)} ${esc(vrTitle(m))}</b><small>${LE('{n} in the room', { n })}${C.vr.seat >= 0 ? ' · ' + (C.vr.mu ? LE('muted') : LE('on the mic')) : ''}</small></span></button>${C.vr.seat >= 0 ? `<button class="kc-ib sm" onclick="CLUB.vrMute()" aria-label="${LE('Microphone')}">${I(C.vr.mu ? 'micoff' : 'mic')}</button>` : ''}<button class="kc-ib sm red" onclick="CLUB.vrLeave()" aria-label="${LE('Leave')}">${I('x')}</button>`;
     }
     function vrOpen() { try { if (!isClubVisible()) navigateTo('club'); } catch (e) { } C.v = 'vroom'; render(); }
     function vrDiff(a, b) {
@@ -3407,7 +3613,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
         const m = r.meta;
         return `<div class="lc kc-solo kc-vr" style="--g:linear-gradient(135deg,${m.g})">
             <header class="kc-top"><button class="kc-ib" onclick="CLUB.vrMin()" aria-label="${LE('Minimise')}">${I('down')}</button>
-                <div class="kc-ttl"><h1>${m.e} ${esc(vrTitle(m))}</h1><p id="kc-vr-sub">${esc(vrTopic(m))}</p></div>
+                <div class="kc-ttl"><h1>${esc(m.e)} ${esc(vrTitle(m))}</h1><p id="kc-vr-sub">${esc(vrTopic(m))}</p></div>
                 <button class="kc-ib red" onclick="CLUB.vrLeave()" aria-label="${LE('Leave')}">${I('exit')}</button></header>
             <main class="kc-vr-main">
                 <button class="kc-vr-tap" id="kc-vr-tap" hidden onclick="CLUB.vrTapAudio()">${I('spk')} ${LE('Tap to hear the room')}</button>
@@ -3484,6 +3690,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
         mMenu, mReply, replyClear, mCopy, mListen, mCorrect, corrPrev, corrAI, corrSend, mExplain, mSave, mRecall,
         mf, moNew, moTxt, moTag, moUnpick, moPhoto, moRec, moFix, moUseFix, moPost, moLike, moCmts, moCmt, moCmtDel, moCorrect, moCorrSend, moTr, moSay, moMenu, moDel, moReport, moRefresh, moView, moPlay,
         vrJoin, vrLeave, vrMin, vrOpen, vrNew, vrPick, vrCreate, vrQuick, vrSeat, vrSeatTap, vrMute, vrHand, vrReact, vrRxSheet, vrTopicNext, vrChatSend, vrTapAudio,
-        _L: L, _lang: () => CLL, _vr: () => C.vr, _uid: () => C.uid
+        safety, verify, backupAsk, backupSave, restoreGo, restoreSkip, dlMedia,
+        _L: L, _lang: () => CLL, _vr: () => C.vr, _uid: () => C.uid, _e2e: () => E
     });
 })();

@@ -4654,7 +4654,19 @@ body.spk-lock{overflow:hidden}
 
 
 
-</style><style id="club3-css">/* ===== LunaRise Speaking Club 3 — a full-screen messenger for English practice ===== */
+</style><style id="club3-css">/* end-to-end encryption */
+.kc-e2{display:flex;align-items:center;gap:8px;margin:8px auto 2px;max-width:min(92%,460px);padding:7px 12px;border:1px solid rgba(250,204,21,.22);border-radius:12px;background:rgba(250,204,21,.08);color:#fde68a;font:600 12px/1.35 inherit;text-align:left;cursor:pointer}
+.kc-e2 svg{flex:none;width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2}
+.kc-e2:hover{background:rgba(250,204,21,.13)}
+html:not(.dark) .kc-e2{color:#854d0e;background:#fef9c3;border-color:#fde68a}
+.kc-e2-l{margin:6px 0 10px;font-size:14px;line-height:1.5;opacity:.9}
+.kc-e2-code{margin:10px 0;padding:14px;border-radius:14px;background:rgba(127,127,127,.12);font:600 17px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;text-align:center;white-space:pre-wrap}
+.kc-e2-ok{margin-top:10px;color:#22c55e;font-weight:700;text-align:center}
+.sc-mimg.loading{position:relative;overflow:hidden}
+.sc-mimg.loading::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.14) 50%,transparent 70%);animation:kcShim 1.2s linear infinite}
+@keyframes kcShim{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+button.sc-mfile{width:100%;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+/* ===== LunaRise Speaking Club 3 — a full-screen messenger for English practice ===== */
 #view-club,.sc-sheet-bg,.kc-vrpill{--kc-ink:#f3f5ff;--kc-mute:#a3abc8;--kc-dim:#6f7896;--kc-line:rgba(255,255,255,.08);--kc-line2:rgba(255,255,255,.15);--kc-s1:rgba(255,255,255,.045);--kc-s2:rgba(255,255,255,.075);--kc-s3:rgba(255,255,255,.12);--kc-acc:var(--h1,#6366f1);--kc-acc2:var(--h2,#8b5cf6);--kc-acc3:var(--h3,#22d3ee);--kc-green:#22c55e;--kc-red:#f43f5e;--kc-blue:#3b82f6;--kc-amber:#f59e0b;--kc-grad:linear-gradient(135deg,var(--kc-acc),var(--kc-acc2));--kc-ease:cubic-bezier(.2,.9,.25,1.15);--kc-r:22px}
 .kc-vrpill svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
 /* ---------- the frame ---------- */
@@ -15009,7 +15021,7 @@ addEventListener('load',function(){setTimeout(function(){(window.requestIdleCall
 <!--cball:js--><script id="cball-js" src="js/cball-js.js?v=f398431ffb"></script><!--/cball:js-->
 <!--spk:js--><script id="spk-js" src="js/spk-js.js?v=1f3ecae27b"></script><!--/spk:js-->
 <!--sfl:js--><script id="sfl-js" src="js/sfl-js.js?v=d897fb865a"></script><!--/sfl:js-->
-<!--club:js--><script id="club-js" src="js/club-js.js?v=ae2b22881c"></script><!--/club:js--><!--rm:js--><script id="rm-js" src="js/rm-js.js?v=ac06ac3484"></script><!--/rm:js-->
+<!--club:js--><script id="club-e2ee" src="js/club-e2ee.js?v=7324cc000c"></script><script id="club-js" src="js/club-js.js?v=30ea75e347"></script><!--/club:js--><!--rm:js--><script id="rm-js" src="js/rm-js.js?v=ac06ac3484"></script><!--/rm:js-->
 <!--ux:js--><script id="ux-js" src="js/ux-js.js?v=a2072f54c0"></script>
 <script id="lrw-js">
 /* ===== Word languages: one list of 14 (Uzbek and Russian included) in the Dictionary, the Hub's Quick lookup,
