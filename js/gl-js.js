@@ -128,8 +128,8 @@ var FS='precision highp float;uniform vec2 R;uniform float T;uniform vec2 CAM;un
 '  vec3 atm=ty<.5?vec3(.28,.56,1.):ty<1.5?vec3(1.,.80,.56):ty<2.5?vec3(1.,.86,.62):ty<3.5?CA:vec3(1.,.58,.38);',
 '  float side=clamp(dot(normalize(q+1e-4),normalize(SN.xy+1e-4))*.5+.5,.10,1.);',
 '  float aw=ty<.5?1.:ty<2.5?.40:ty<3.5?.8:.35;',
-'  col+=atm*exp(-(r-1.)*(ty<.5?11.:7.))*rs(.985,1.012,r)*side*(ty<.5?.16:.16)*aw*PM;',
-'  col+=atm*exp(-(r-1.)*34.)*rs(.985,1.012,r)*side*(ty<.5?.45:.22)*aw*PM;',
+'  col+=atm*exp(-(r-1.)*(ty<.5?11.:7.))*rs(.985,1.012,r)*side*(ty<.5?.07:.16)*aw*PM;',
+'  col+=atm*exp(-(r-1.)*34.)*rs(.985,1.012,r)*side*(ty<.5?.20:.22)*aw*PM;',
 '  col+=atm*exp(-max(r-1.,0.)*3.6)*rs(.9,1.,r)*side*side*.025*aw*PM;',
 /* moon */
 '  vec3 mcol=vec3(0.);float ma=0.;float mfront=0.;',
@@ -146,15 +146,16 @@ var FS='precision highp float;uniform vec2 R;uniform float T;uniform vec2 CAM;un
 '    float zs=r2<1.?sqrt(1.-r2):-9.;ringFront=step(zs,pz);}}',
 '  if(ringA>0.&&ringFront<.5)col=mix(col,ringC,ringA*PM);',
 /* body */
-'  if(r2<1.){vec3 n=vec3(q,sqrt(1.-r2));float dif=dot(n,SN);float lit=ty<.5?rs(-.06,.22,dif):rs(-.10,.40,dif);',
+'  if(r2<1.){vec3 n=vec3(q,sqrt(1.-r2));float dif=dot(n,SN);float lit=ty<.5?rs(-.08,.30,dif):rs(-.10,.40,dif);',
 '   vec3 p3=PMx*n;vec2 tu=sph(p3);vec3 day;',
 '   if(ty<.5){',
-'    float lb=.45*log2(1./max(n.z,.12));vec3 d=TXL(uA,tu,LD.x+lb).rgb;d=pow(d,vec3(1.12));float lm=dot(d,vec3(.33));float wat=rs(.02,.22,d.b-max(d.r,d.g)*.9);d=mix(vec3(lm),d,mix(.92,.78,wat));d=mix(d*vec3(1.04,1.0,.90),d*vec3(.30,.48,.78)+vec3(.004,.010,.024),wat);',
-'    vec3 ax=TXL(uB,tu,LD.y+lb).rgb;vec2 cu=tu+vec2(T*.0012,0.);float cl=rs(.42,.95,TXL(uB,cu,LD.y+lb).r)*.62;',
-'    float shw=rs(.3,.9,TXL(uB,cu-vec2(.003,-.002),LD.y+lb).r);d*=1.-.30*shw*(1.-cl);',
-'    float rv=max(dot(reflect(-SN,n),vec3(0.,0.,1.)),0.);float sp=ax.b*(pow(rv,140.)*.45+pow(rv,18.)*.035);',
+'    float lb=.45*log2(1./max(n.z,.12));vec3 d=TXL(uA,tu,LD.x+lb).rgb;float wat=rs(.02,.22,d.b-max(d.r,d.g)*.9);d=pow(d,vec3(1.10));float lm=dot(d,vec3(.33));d=mix(vec3(lm),d,.80)*vec3(1.04,.98,.90)*.92;d=mix(d,vec3(.010,.030,.075)+d*vec3(.08,.12,.20),wat);',
+'    vec3 ax=TXL(uB,tu,LD.y+lb).rgb;vec2 cu=tu+vec2(T*.0012,0.);float cl=rs(.16,.80,TXL(uB,cu,LD.y+lb).r)*.92;',
+'    float shw=rs(.3,.9,TXL(uB,cu-vec2(.003,-.002),LD.y+lb).r);d*=1.-.38*shw*(1.-cl);',
+'    float rv=max(dot(reflect(-SN,n),vec3(0.,0.,1.)),0.);float sp=ax.b*(pow(rv,90.)*.10+pow(rv,10.)*.025);',
 '    day=d*(.006+1.18*lit);day=mix(day,vec3(.92,.94,.97)*(.006+.98*lit),cl);day+=vec3(.9,.95,1.)*sp*lit*(1.-cl);',
 /* city lights on the night side, fading out through twilight */
+'    float hz=.03+.46*pow(1.-n.z,1.6);day=mix(day,vec3(.22,.36,.64)*(.004+.95*lit),hz*(1.-cl*.5));',
 '    float nl=ax.g;day+=vec3(1.,.74,.40)*(nl*1.9+nl*nl*1.4)*rs(.03,-.12,dif)*(1.-cl*.7);',
 '   }else if(ty<1.5||ty<2.5){',
 '    float jet=.0042*sin(tu.y*31.4+.6)+.0016*sin(tu.y*75.+2.);float ph0=fract(T*.022),ph1=fract(T*.022+.5);vec2 t0=tu-vec2(jet*ph0*14.,0.),t1=tu-vec2(jet*ph1*14.,0.);vec3 d=mix(texture2D(uA,t0).rgb,texture2D(uA,t1).rgb,abs(ph0-.5)*2.);d=pow(d,vec3(.95));d=mix(vec3(dot(d,vec3(.33))),d,ty<1.5?1.12:1.0);d*=ty<1.5?vec3(1.04,.97,.88):vec3(1.02,.96,.82);',
@@ -252,8 +253,8 @@ function getTex(key,cb){
  var safe=function(){try{up()}catch(e){im.onerror()}};im.onload=function(){if(im.decode)im.decode().then(safe,safe);else safe()};
  im.onerror=function(){var q=texLoad[key];texLoad[key]=null;q.forEach(function(f){f(true)})};
  im.src=src}
-/* sharp Earth: a 4096 px map with country borders on capable devices, 2048 px elsewhere; the old small files stay for the opening film */
-function srcKey(k){if(k==='earth')return (LODX&&MAXT>=4096&&strong())?'earthhd':'earthmd';if(k==='eaux')return 'eauxhd';return k}
+/* sharp Earth: NASA Blue Marble for the current month (real snow and seasons) with faint country borders, 4096 px on capable devices, 2048 px elsewhere; the old small files stay for the opening film */
+function srcKey(k){if(k==='earth'){var mo=('0'+(new Date().getUTCMonth()+1)).slice(-2);return 'e'+mo+((LODX&&MAXT>=4096&&strong())?'h':'m')}if(k==='eaux')return 'eauxhd';return k}
 function keysFor(t,c){
  if(t===0)return{A:'earth',B:'eaux',C:'moon'};
  if(t===1)return{A:'jupiter',B:'',C:'moon'};
@@ -282,6 +283,15 @@ var sgC=null,sgT=0;function sunGeo(){var now=Date.now();if(sgC&&now-sgT<20000)re
  var L=(280.460+.9856474*n)%360,g=((357.528+.9856003*n)%360)*R,lam=(L+1.915*Math.sin(g)+.020*Math.sin(2*g))*R,eps=(23.439-4e-7*n)*R;
  var dec=Math.asin(Math.sin(eps)*Math.sin(lam)),ra=Math.atan2(Math.cos(eps)*Math.sin(lam),Math.cos(lam)),gmst=((280.46061837+360.98564736629*n)%360)*R;
  var lon=ra-gmst;lon=Math.atan2(Math.sin(lon),Math.cos(lon));sgC=[Math.cos(dec)*Math.cos(lon),Math.sin(dec),-Math.cos(dec)*Math.sin(lon)];return sgC}
+/* the globe starts turned so its sunlit side faces the viewer (lit from the upper left, like the other planets); it then turns on its own */
+function faceSpin(){try{var g=sunGeo(),t=-.41,ct=Math.cos(t),st=Math.sin(t),want=[-.30,.18,.94],best=0,bv=-9;
+ for(var i=0;i<360;i+=2){var a=i*Math.PI/180,c=Math.cos(a),s=Math.sin(a);
+  /* columns of rotY(a)*rotZ(t), as the shader builds them; the Sun in view space is SG dotted with each column */
+  var c0=[c*ct,st,-s*ct],c1=[-c*st,ct,s*st],c2=[s,0,c];
+  var v=[g[0]*c0[0]+g[1]*c0[1]+g[2]*c0[2],g[0]*c1[0]+g[1]*c1[1]+g[2]*c1[2],g[0]*c2[0]+g[1]*c2[1]+g[2]*c2[2]];
+  var d=v[0]*want[0]+v[1]*want[1]+v[2]*want[2];if(d>bv){bv=d;best=a}}
+ return best/2.1}catch(e){return Math.random()*6}}
+spin=faceSpin();
 window.LRSUN=function(){var s=sunGeo();return {lat:Math.asin(s[1])*57.2958,lon:Math.atan2(-s[2],s[0])*57.2958}};
 function h11(p){p=p*.1031;p-=Math.floor(p);p*=p+33.33;p*=p+p;return p-Math.floor(p)}
 function fmod(a,b){return a-b*Math.floor(a/b)}
