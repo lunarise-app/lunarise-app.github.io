@@ -357,7 +357,7 @@
             if (q.has('remind')) { q.delete('remind'); const rest = q.toString(); history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + location.hash); }
         } catch (e) { }
     })();
-    if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', (e) => { if (e.data && e.data.type === 'lr-remind') { try { navigateTo('dashboard'); } catch (x) { } } });
+    if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', (e) => { if (e.data && e.data.type === 'lr-remind') { try { navigateTo(e.data.go === 'dictionary' ? 'dictionary' : 'dashboard'); } catch (x) { } } });
 
     /* ---------- start ---------- */
     function watchPanel() {
