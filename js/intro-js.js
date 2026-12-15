@@ -1,6 +1,6 @@
 
 /* ===== LunaRise opening (WebGL2): the app icon turns into the real Moon, rising over the Earth at sunrise; then the name =====
-   It plays once, the first time the app is opened, before sign-up or the Hub. Tap anywhere to skip.
+   It plays once per visit (each time the app is opened), before sign-up or the Hub. Tap anywhere to skip.
    The Earth uses the same NASA images as the space background (built into the page; sharper copies when they are cached). */
 (function () {
     'use strict';
@@ -20,7 +20,7 @@
     /* ---------- the end: fade out, then the page underneath (sign-up for new learners, otherwise the Hub) ---------- */
     function finish(fast) {
         if (ended) return; ended = true;
-        try { sessionStorage.setItem('lr_intro', '1'); localStorage.setItem('lr_intro_seen', '1'); } catch (e) { }
+        try { sessionStorage.setItem('lr_intro', '1'); } catch (e) { }
         /* the page underneath must have arrived before the opening is lifted off it */
         const lift = () => {
             root.classList.add('out'); if (fast) root.classList.add('fast');
@@ -329,7 +329,7 @@ void main(){
         };
     }
     /* render size: full screen sharpness; only very large screens are drawn a little smaller; it drops if the phone is slow */
-    const firstScale = (dpr, w, h) => { const d = Math.min(dpr || 1, 2), px = w * h * d * d, MAX = 9e5; return px > MAX ? d * Math.sqrt(MAX / px) : d; };   /* at most ~0.9 million pixels: smooth on tablets too */
+    const firstScale = (dpr, w, h) => Math.min(dpr || 1, 2) * (w * h > 1.4e6 ? .85 : 1);
 
     function play(prs) {
         const sz = { vw: innerWidth, vh: innerHeight, scale: firstScale(window.devicePixelRatio, innerWidth, innerHeight), cv };

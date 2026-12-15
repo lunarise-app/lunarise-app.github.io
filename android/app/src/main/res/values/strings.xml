@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sc_speak">Speaking Club</string>
+    <string name="sc_speak_l">Speaking Club: talk with learners</string>
+    <string name="sc_dict">Dictionary</string>
+    <string name="sc_dict_l">Look up a word</string>
+    <string name="sc_ai">AI Tutor</string>
+    <string name="sc_ai_l">Chat with your AI tutor</string>
+    <string name="assetStatements" translatable="false">[{\"relation\": [\"delegate_permission/common.handle_all_urls\"], \"target\": {\"namespace\": \"web\", \"site\": \"https://lunarise-app.github.io\"}}]</string>
+</resources>
