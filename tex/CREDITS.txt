@@ -1,1 +1,3 @@
 tex/earth.jpg: surface detail from NASA "Land Ocean Ice" Blue Marble (public domain, via Wikimedia Commons: Land_ocean_ice_2048.jpg), colour graded to match the original texture.
+tex/earthhd.jpg, tex/earthmd.jpg, tex/eauxhd.jpg: Earth day map, night lights and clouds by Solar System Scope (solarsystemscope.com/textures), CC BY 4.0, based on NASA imagery. Country borders: Natural Earth (public domain).
+tex/neb.jpg: Milky Way panorama by Solar System Scope (CC BY 4.0), from ESO/S. Brunier imagery.
