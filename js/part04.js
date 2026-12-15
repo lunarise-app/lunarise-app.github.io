@@ -36,6 +36,12 @@
             d.innerHTML = '<span style="flex:1">⚠️ Your browser is blocking saving, so your progress may be lost. Open this file directly in Chrome (not inside another app) and allow site data.</span><button style="font-size:16px;line-height:1" onclick="this.parentNode.remove()" aria-label="Close">✕</button>';
             document.body.appendChild(d);
         }
+        /* word caches keep the newest 600 words each, so they never fill the phone's storage and block saving progress */
+        window.lrCacheSave = function (k, obj, max) {
+            max = max || 600;
+            try { const ks = Object.keys(obj); if (ks.length > max) ks.slice(0, ks.length - max).forEach(x => { delete obj[x]; }); localStorage.setItem(k, JSON.stringify(obj)); }
+            catch (e) { try { const ks = Object.keys(obj); ks.slice(0, Math.ceil(ks.length / 2)).forEach(x => { delete obj[x]; }); localStorage.setItem(k, JSON.stringify(obj)); } catch (x) { try { localStorage.removeItem(k); } catch (y) { } } }
+        };
         function lrPut(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { lrWarn(); return false; } }
         function pfSave() { if (window.lrBlockSave) return; try {
                 /* never let a page that failed to load the profile write a blank guest over a signed-up learner */
@@ -8041,7 +8047,11 @@ Respond ONLY with minified JSON: {"title":string,"topic":string (1-2 English wor
             let streak = 0; const d = new Date();
             if (!u.activity[dayKey(d)]) d.setDate(d.getDate() - 1);
             while (u.activity[dayKey(d)]) { streak++; d.setDate(d.getDate() - 1); }
-            streak = Math.max(streak, parseInt(localStorage.getItem('lunarise_grammar_streak') || '0', 10) || 0);
+            try {   // the grammar streak counts only while it is alive: studied today or yesterday (local days)
+                const gl = localStorage.getItem('lunarise_grammar_last_day'), y = new Date(); y.setDate(y.getDate() - 1);
+                if (typeof grammarDayKey === 'function' && (gl === grammarDayKey() || gl === grammarDayKey(y)))
+                    streak = Math.max(streak, parseInt(localStorage.getItem('lunarise_grammar_streak') || '0', 10) || 0);
+            } catch (e) { }
             const known = u.known.filter(w => words.includes(w)).length;
             const examN = Object.values(u.examLog || {}).reduce((a, b) => a + b.n, 0);
             const xp = words.length * 10 + lookups * 2 + (words.length || lookups || examN || u.gamePts || known ? streak : 0) * 25 + known * 15 + examN * 20 + ((u.chess && (u.chess.w * 40 + u.chess.d * 15)) || 0) + (u.gamePts || 0);
@@ -8637,7 +8647,7 @@ Respond ONLY with minified JSON: {"title":string,"topic":string (1-2 English wor
             try { result = await google; } catch (e) { try { result = await memory; } catch (e2) { } }
             if (result) {
                 uzCache[key] = result;
-                try { localStorage.setItem('lunarise_uz_cache', JSON.stringify(uzCache)); } catch (e) { }
+                window.lrCacheSave('lunarise_uz_cache', uzCache);
             } else {
                 uzNetDownUntil = Date.now() + 60000;
             }
@@ -8737,7 +8747,9 @@ Respond ONLY with minified JSON: {"title":string,"topic":string (1-2 English wor
             function paint() {
                 if (myToken !== dictSearchToken) return;
                 if (!uz && !eng && !ru) {
-                    if (d1 && d2 && d3) container.innerHTML = lxNotFound(w);
+                    if (d1 && d2 && d3) container.innerHTML = navigator.onLine === false
+                        ? '<div class="glass rounded-2xl p-6 text-center text-slate-300"><div style="font-size:30px">📡</div><b class="block text-white mt-2">No internet</b><span class="text-sm text-slate-400">Connect to the internet to look up new words. Your saved words still work.</span></div>'
+                        : lxNotFound(w);
                     return;
                 }
                 const item = Object.assign({ word: w, ipa: '', pos: '', def: '', ex: '', syn: [], defs: [] }, eng || {});
@@ -8865,7 +8877,7 @@ Respond ONLY with minified JSON: {"title":string,"topic":string (1-2 English wor
                 if (!tag) return null;
                 const lvl = levelFromFreq(parseFloat(tag.slice(2)));
                 lvlCache[lower] = lvl;
-                try { localStorage.setItem('lunarise_lvl_cache', JSON.stringify(lvlCache)); } catch (e) { }
+                window.lrCacheSave('lunarise_lvl_cache', lvlCache);
                 return lvl;
             } catch (e) { return null; }
         }
@@ -8922,7 +8934,7 @@ Respond ONLY with minified JSON: {"title":string,"topic":string (1-2 English wor
             try { result = await google; } catch (e) { try { result = await memory; } catch (e2) { } }
             if (result) {
                 ruCache[key] = result;
-                try { localStorage.setItem('lunarise_ru_cache', JSON.stringify(ruCache)); } catch (e) { }
+                window.lrCacheSave('lunarise_ru_cache', ruCache);
             } else {
                 ruNetDownUntil = Date.now() + 60000;
             }
@@ -9117,7 +9129,7 @@ Respond ONLY with minified JSON: {"title":string,"topic":string (1-2 English wor
             try {
                 const r = await googleTr(t, 'uz', 3000);
                 defCache[key] = r.main;
-                try { localStorage.setItem('lunarise_def_cache', JSON.stringify(defCache)); } catch (e) { }
+                window.lrCacheSave('lunarise_def_cache', defCache);
                 return r.main;
             } catch (e) { return null; }
         }
@@ -13468,22 +13480,25 @@ const mentorAvatarCache = {};
 
 
 /* ===== Grammar Ultra controls ===== */
-function grammarTodayKey(){return new Date().toISOString().slice(0,10)}
-function touchGrammarStreak(){
+/* the learner's own calendar day (not UTC: in Uzbekistan, 00:00-05:00 would count as yesterday) */
+function grammarDayKey(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function grammarTodayKey(){return grammarDayKey()}
+function touchGrammarStreak(){ try {
     const today=grammarTodayKey();
     const last=localStorage.getItem('lunarise_grammar_last_day');
     let streak=parseInt(localStorage.getItem('lunarise_grammar_streak')||'0',10)||0;
     if(last!==today){
         const prev=new Date(); prev.setDate(prev.getDate()-1);
-        const yesterday=prev.toISOString().slice(0,10);
+        const yesterday=grammarDayKey(prev);
         streak=last===yesterday?streak+1:1;
         localStorage.setItem('lunarise_grammar_streak',String(streak));
         localStorage.setItem('lunarise_grammar_last_day',today);
     }
     const el=document.getElementById('grammar-streak'); if(el) el.textContent=streak;
+    } catch (e) { console.warn('[grammar streak]', e); }
 }
 function updateGrammarAnalytics(){
-    const scores=JSON.parse(localStorage.getItem('lunarise_grammar_scores')||'{}');
+    let scores={}; try { scores=JSON.parse(localStorage.getItem('lunarise_grammar_scores')||'{}')||{}; } catch (e) { }
     const vals=Object.values(scores).map(Number).filter(Number.isFinite);
     const acc=vals.length?Math.round(vals.reduce((a,b)=>a+b,0)/vals.length):0;
     const weak=grammarModules.filter(m=>!scores[m.id] || Number(scores[m.id])<80).length;
@@ -13558,7 +13573,7 @@ window.addEventListener('DOMContentLoaded',()=>{
     const d=localStorage.getItem('lunarise_grammar_density'); if(d==='compact')document.getElementById('view-grammar')?.classList.add('grammar-density-compact');
 });
 const _oldOpenGrammarLesson=openGrammarLesson;
-openGrammarLesson=function(id){ touchGrammarStreak(); _oldOpenGrammarLesson(id); };
+openGrammarLesson=function(id){ try { touchGrammarStreak(); } catch (e) { } return _oldOpenGrammarLesson(id); };
 const _oldNextGrammar=nextGrammarQuestion;
 nextGrammarQuestion=function(){ _oldNextGrammar(); setTimeout(updateGrammarAnalytics,50); };
 
@@ -13577,7 +13592,11 @@ nextGrammarQuestion=function(){ _oldNextGrammar(); setTimeout(updateGrammarAnaly
                     if (!String(state.user.avatar || '').startsWith('data:')) { state.user.avatar = makeAvatar('😎', '#6366f1', '#a855f7'); pfSave(); }
                     updateHeaderUI();
                     try { if (!lrRegistered()) lrAskReg(); } catch (e) { }
-                } catch(e) { console.error('User restore error:', e); }
+                } catch(e) {
+                    console.error('User restore error:', e);
+                    /* the saved profile is damaged: keep a copy, and bring the last good backup back instead of saving a blank guest over it */
+                    try { if (e instanceof SyntaxError) { localStorage.setItem('lunarise_user_bad', saved); localStorage.removeItem('lunarise_user'); lrRecover().then(ok => { if (!ok) { try { openProfileModal(); } catch (x) { } } }).catch(() => { }); } } catch (x) { }
+                }
             } else {
                 try { updateHeaderUI(); } catch (e) { }
                 try { sessionStorage.setItem('lr_reg_asked', '1'); } catch (e) { }

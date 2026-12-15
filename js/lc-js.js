@@ -807,9 +807,11 @@ void main(){
     }
     RUN.rec = async (btn) => {
         if (RC.rec) return speakStop();
-        stopVoice();
+        if (RC.starting) return;   // a second tap while the phone asks for the microphone
+        stopVoice(); RC.starting = true;
         try { RC.mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); }
-        catch (e) { toast('🎙 The microphone is blocked: you can type instead'); return RUN.typed(); }
+        catch (e) { RC.starting = false; toast('🎙 The microphone is blocked: you can type instead'); return RUN.typed(); }
+        RC.starting = false;
         const mime = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg'].find(m => window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || '';
         try { RC.rec = new MediaRecorder(RC.mic, mime ? { mimeType: mime } : undefined); } catch (e) { stopRec(); return RUN.typed(); }
         RC.chunks = []; RC.rec.ondataavailable = (e) => { if (e.data && e.data.size) RC.chunks.push(e.data); };
@@ -860,7 +862,7 @@ void main(){
             '"pass" is true when the answer is on topic, long enough (at least half the target time, or 25+ words when typed) and score is 5 or more.' + langNote() +
             ' Reply JSON only: {"score":0-10,"pass":true|false,"mistakes":[{"wrong":"words the learner said","right":"correct version","why":"max 18 words"}],"better":"one or two of their sentences rewritten at a higher level","praise":"one specific compliment","next":"one tip","say":"2 short warm spoken sentences of feedback"}';
         const j = await aiJson(sys, JSON.stringify({ question: t.p.prompt, answer: text.slice(0, 1600) }), { max: 1100, temp: .3, ms: 45000 });
-        if (!j || j.score == null) { if (st) st.textContent = 'Luna could not check it right now. Try again in a moment.'; const b = D.querySelector('.lc-micb'); if (b) b.disabled = false; return; }
+        if (!j || j.score == null) { if (st) st.textContent = 'Luna could not check it right now. Try again in a moment.'; const b = D.querySelector('.lc-micb'); if (b) b.disabled = false; const tb = D.querySelector('[data-a="tcheck"]'); if (tb) { tb.disabled = false; tb.innerHTML = I('spark') + 'Check with Luna'; } if (typed) toast(navigator.onLine === false ? 'No internet: Luna can check it when you are online' : 'Luna could not check it right now. Try again in a moment.'); return; }
         j.pass = !!j.pass && num(j.score, 0, 10, 0) >= 5 && (typed ? wc(text) >= 25 : dur >= t.p.sec * .5);
         if (st) st.textContent = j.pass ? 'Done! Here is Luna’s feedback' : 'Here is Luna’s feedback. Try once more to finish the task';
         const b = D.querySelector('.lc-micb'); if (b) { b.disabled = false; b.querySelector('.lc-i').outerHTML = I('retry'); b.setAttribute('aria-label', 'Try again'); }

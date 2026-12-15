@@ -784,8 +784,9 @@ Reply with JSON only: {"intro":"","mins":20,"secs":[...]}`;
         if (!ok && norm(t) !== norm(q.q) && aiOk()) { busyBtn(btn, 'Checking…'); const j = await ai('You check one corrected English sentence. Is the student\'s version fully correct and does it fix the mistake (other correct wordings are fine)? Reply JSON only: {"ok":true|false,"why":"max 18 words"}', JSON.stringify({ wrong: q.q, model: q.a, student: t }), { max: 120, temp: 0 }); freeBtn(btn); if (j) { ok = !!j.ok; if (j.why) why = j.why; } }
         if (ok) F.ok++; else addMis(q.q, t, q.a);
         mood(ok ? 'happy' : 'sad', 900);
+        if (!EL || !$('cr-qf')) return;   // the learner left while it was being checked
         $('cr-qf').innerHTML = '<div class="cr-fb ' + (ok ? 'ok' : 'no') + '"><b>' + (ok ? 'Correct!' : 'Correct version: “' + esc(q.a) + '”') + '</b> ' + esc(why || '') + '</div><div class="cr-row end"><button type="button" class="cr-btn pri" data-a="fixNext">' + (F.i >= F.qs.length - 1 ? 'Finish' : 'Next') + I('next') + '</button></div>';
-        EL.querySelector('form[data-f="fix"] button').disabled = true;
+        const fb = EL.querySelector('form[data-f="fix"] button'); if (fb) fb.disabled = true;
     }
     function fixNext() { const F = PL.F; if (F.i < F.qs.length - 1) { F.i++; fixPaint(); } else secDone({ p: Math.round(F.ok / F.qs.length * 100) }); }
     /* ---- build sentences ---- */
@@ -831,7 +832,7 @@ Reply with JSON only: {"intro":"","mins":20,"secs":[...]}`;
     async function aplay(btn) {
         const x = PL.pk.secs[PL.i];
         if (AU.el && !AU.el.paused) { AU.el.pause(); btn.innerHTML = I('play'); return; }
-        if (AU.el && AU.el.dataset.f === x.file && AU.el.currentTime > 0 && !AU.el.ended) { AU.el.play(); btn.innerHTML = I('pause'); return; }
+        if (AU.el && AU.el.dataset.f === x.file && AU.el.currentTime > 0 && !AU.el.ended) { AU.el.play(); btn.innerHTML = I('pause'); cancelAnimationFrame(AU.raf); const g = () => { if (!AU.el || AU.el.paused) { AU.raf = 0; return; } const e = $('cr-apos'); if (e && AU.el.duration) e.style.width = (AU.el.currentTime / AU.el.duration * 100) + '%'; AU.raf = requestAnimationFrame(g); }; g(); return; }
         if (PL.plays <= 0) { toast('No plays left'); return; }
         btn.disabled = true;
         const b = await fileBlob(PL.cid, x.file).catch(() => null); btn.disabled = false;
@@ -839,8 +840,9 @@ Reply with JSON only: {"intro":"","mins":20,"secs":[...]}`;
         if (!AU.el || AU.el.dataset.f !== x.file) { AU.el = new Audio(URL.createObjectURL(b)); AU.el.dataset.f = x.file; }
         PL.plays--; $('cr-aleft').textContent = PL.plays + (PL.plays === 1 ? ' play left' : ' plays left');
         AU.el.currentTime = 0; AU.el.play().catch(() => { }); btn.innerHTML = I('pause');
-        AU.el.onended = () => { btn.innerHTML = I('play'); };
-        const f = () => { const e = $('cr-apos'); if (e && AU.el.duration) e.style.width = (AU.el.currentTime / AU.el.duration * 100) + '%'; AU.raf = requestAnimationFrame(f); }; f();
+        AU.el.onended = () => { btn.innerHTML = I('play'); cancelAnimationFrame(AU.raf); };
+        cancelAnimationFrame(AU.raf);   // one progress loop at a time
+        const f = () => { if (!AU.el || AU.el.paused) { AU.raf = 0; return; } const e = $('cr-apos'); if (e && AU.el.duration) e.style.width = (AU.el.currentTime / AU.el.duration * 100) + '%'; AU.raf = requestAnimationFrame(f); }; f();
     }
     /* ---- writing ---- */
     function wc() { const t = ($('cr-wt') || {}).value || '', n = (t.trim().match(/[A-Za-z’']+/g) || []).length, x = PL.pk.secs[PL.i], e = $('cr-wc'); if (e) { e.textContent = n + ' words' + (x && x.min ? ' / ' + x.min : ''); e.classList.toggle('ok', !!x && n >= x.min); } return n; }
@@ -880,7 +882,10 @@ Reply with JSON only: {"intro":"","mins":20,"secs":[...]}`;
     async function rec(btn) {
         const x = PL.pk.secs[PL.i];
         if (RC.rec) return recStop(x);
-        try { RC.mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); } catch (e) { toast('🎙 Allow the microphone to answer'); return; }
+        if (RC.starting) return;   // a second tap while the phone asks for the microphone
+        RC.starting = true;
+        try { RC.mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); } catch (e) { RC.starting = false; toast('🎙 Allow the microphone to answer'); return; }
+        RC.starting = false;
         const mime = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4'].find(m => window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || '';
         try { RC.rec = new MediaRecorder(RC.mic, mime ? { mimeType: mime } : undefined); } catch (e) { stopRec(); toast('Recording is not supported here'); return; }
         RC.ch = []; RC.rec.ondataavailable = (e) => { if (e.data && e.data.size) RC.ch.push(e.data); }; RC.rec.start(400); RC.t0 = Date.now();
@@ -892,7 +897,7 @@ Reply with JSON only: {"intro":"","mins":20,"secs":[...]}`;
         const dur = Math.round((Date.now() - RC.t0) / 1000);
         const blob = await new Promise(res => { r.onstop = () => res(new Blob(RC.ch, { type: r.mimeType || 'audio/webm' })); try { r.stop(); } catch (e) { res(new Blob(RC.ch)); } });
         stopRec(); const st = $('cr-mst'); if (st) st.innerHTML = '<i class="cr-spin"></i>Luna is writing down what you said…';
-        if (dur < 3) { if (st) st.textContent = 'Too short. Tap and answer again.'; speakPaint(x); return; }
+        if (dur < 3) { speakPaint(x); const s2 = $('cr-mst'); if (s2) s2.textContent = 'Too short. Tap and answer again.'; return; }
         const t = await whisper(blob, 'en', 'An English learner answering a speaking question.');
         if (!t) { if (st) st.textContent = 'Luna could not hear words. Check the microphone and try again.'; const b = EL.querySelector('.cr-micb'); if (b) { b.classList.remove('on'); b.innerHTML = I('speak'); } return; }
         PL.ans[PL.si] = { t, d: dur }; PL.si++; speakPaint(x);

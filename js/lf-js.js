@@ -785,12 +785,18 @@ void main(){
             } catch (e) { res(); }
         });
     }
-    function hush() { VT++; stopStory(); if (CUR) { try { CUR.pause(); } catch (e) { } CUR = null; } try { speechSynthesis.cancel(); } catch (e) { } }
+    function hush() { VT++; stopStory(); if (CUR) { try { CUR.pause(); if (CUR._done) CUR._done(); } catch (e) { } CUR = null; } try { speechSynthesis.cancel(); } catch (e) { } }
     async function say(text, tok) {
         if (!voiceOn()) return;
         const b = await Promise.race([ttsBlob(text), sleep(1800).then(() => null)]); if (tok !== VT) return;
         await new Promise(res => {
-            if (b) { const a = new Audio(URL.createObjectURL(b)); CUR = a; a.playbackRate = Math.min(1.25, spd()); a.onended = res; a.onerror = res; a.play().catch(res); return; }
+            if (b) {
+                /* the game always moves on: when the sound ends, fails, is stopped (voice off) or the phone interrupts it */
+                const url = URL.createObjectURL(b), a = new Audio(url); let fin = false;
+                const done = () => { if (fin) return; fin = true; clearTimeout(cap); try { URL.revokeObjectURL(url); } catch (e) { } res(); };
+                const cap = setTimeout(done, 15000); a._done = done; CUR = a; a.playbackRate = Math.min(1.25, spd());
+                a.onended = done; a.onerror = done; a.onpause = () => setTimeout(() => { if (a.paused && !a.ended) done(); }, 400); a.play().catch(done); return;
+            }
             synth(text, tok, .9 * spd()).then(res);
         });
     }

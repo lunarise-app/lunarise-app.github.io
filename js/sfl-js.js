@@ -187,7 +187,8 @@
     });
     D.addEventListener('visibilitychange', () => { if (D.hidden && S.open && S.view === 'run' && !S.paused && S.st !== 'think') { togglePause(); S.pauseBy = 'hidden'; } });
     let WL = null;
-    async function wake(on) { try { if (on && 'wakeLock' in navigator) WL = await navigator.wakeLock.request('screen'); else if (!on && WL) { WL.release(); WL = null; } } catch (e) { } }
+    async function wake(on) { try { if (on && 'wakeLock' in navigator) { const w = await navigator.wakeLock.request('screen'); w.addEventListener('release', () => { if (WL === w) WL = null; }); if (!S.open) { w.release(); return; } WL = w; } else if (!on && WL) { WL.release(); WL = null; } } catch (e) { } }
+    D.addEventListener('visibilitychange', () => { if (!D.hidden && S.open && S.view === 'run' && WL === null) wake(true); });
 
     /* ---------- launcher ---------- */
     function home() {

@@ -459,7 +459,7 @@ Reply with JSON only: {"words":[{"w":"","pos":"","ipa":"","def":"","ex":""}],"gr
             a.map((x, i) => '<button type="button" class="dw-tile" data-a="mt" data-s="a" data-k="' + esc(x.k) + '" style="grid-column:1;grid-row:' + (i + 1) + '">' + esc(x.t) + '</button>').join('') +
             b.map((x, i) => '<button type="button" class="dw-tile" data-a="mt" data-s="b" data-k="' + esc(x.k) + '" style="grid-column:2;grid-row:' + (i + 1) + '">' + esc(x.t) + '</button>').join('') + '</div></div>';
     };
-    AFTER.match = () => { MT.tm = setInterval(() => { const e = $('dw-mt'); if (e) e.textContent = Math.round((Date.now() - MT.t0) / 1000) + 's'; }, 500); };
+    AFTER.match = () => { clearInterval(MT.tm); MT.tm = setInterval(() => { const e = $('dw-mt'); if (e) e.textContent = Math.round((Date.now() - MT.t0) / 1000) + 's'; }, 500); };
     function matchTap(b) {
         if (b.classList.contains('ok')) return;
         if (!MT.sel || MT.sel.dataset.s === b.dataset.s) { if (MT.sel) MT.sel.classList.remove('sel'); MT.sel = b; b.classList.add('sel'); if (b.dataset.s === 'a') sayWord(b.dataset.k); return; }
