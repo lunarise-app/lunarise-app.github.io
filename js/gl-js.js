@@ -327,18 +327,17 @@ function frame(ts){
  raf=0;if(!alive||!gl)return;
  raf=requestAnimationFrame(frame);
  var td=ts-lastTick;lastTick=ts;
- /* while the page scrolls or is touched the sky holds perfectly still and the GPU is left to the page; time does not advance, so nothing jumps when it resumes */
- if(scroll&&!fresh){last=ts;return}
+ /* while the page scrolls or is touched the planet keeps turning, only drawn a little less often, so the page stays smooth */
  if(fresh)fresh--;
  if(!pw)return;
  if(!ready){if(!gl.getProgramParameter(pgM,PSC.COMPLETION_STATUS_KHR))return;ready=true;
   if(!gl.getProgramParameter(pgM,gl.LINK_STATUS)&&LODX){/* a driver that lists the mip extension but will not compile it: build the plain shader instead */LODX=null;pgM=progBg(fsSrc());ready=false;return}
   if(!gl.getProgramParameter(pgM,gl.LINK_STATUS)){try{pgM._s.forEach(function(o){if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.warn('[gl-space]',gl.getShaderInfoLog(o))})}catch(e){}stop();fail();return}
   locs();last=ts;ema=17;return}
- var gap=ts-last,idle=ts-lastIn>15000;if(!SM&&gap<(idle?66:sci>=2?48:40))return;var dt=SM?0:Math.min(idle?.09:.05,gap/1000);last=ts;
+ var gap=ts-last,idle=ts-lastIn>15000;if(!SM&&gap<(idle||slowF?66:scroll?50:sci>=2?48:40))return;var dt=SM?0:Math.min(idle?.09:.05,gap/1000);last=ts;
  if(D.hidden)return;
  clock+=dt;var T=clock+spin*20;
- var nv=D.body&&D.body.dataset.view||'dashboard';if(nv!==view||!tgt){target();settle=ts+2500;fcount=0;ema=17}
+ var nv=D.body&&D.body.dataset.view||'dashboard';if(nv!==view||!tgt){var first=!tgt&&!qEnd;target();settle=ts+2500;fcount=0;ema=17;if(first)qEnd=ts+14000}
  if(!nebDone)renderNebula();
  var k=Math.min(1,dt*3.2),key=[tgt.t,tgt.c].join();
  if(key!==cur.key){cur.a=Math.max(0,cur.a-dt*3.2);if(cur.a<=.01){cur.key=key;cur.t=tgt.t;cur.x=tgt.x;cur.y=tgt.y;cur.r=tgt.r;cur.m=tgt.m;cur.ca=tgt.ca}}
@@ -361,8 +360,9 @@ function frame(ts){
  gl.disable(gl.SCISSOR_TEST);
  if(SM){if(still){stop()}return}
  /* adaptive quality: lower the resolution (and finally give up) if frames are slow */
- if(!scroll&&ts>settle){ema=ema*.92+Math.min(td,120)*.08;if(++fcount>=40){fcount=0;if(ema>30){if(sci<SCALES.length-1){sci++;size();ema=17}else{cur.x=tgt.x;cur.y=tgt.y;cur.r=tgt.r;cur.a=1;cur.key=[tgt.t,tgt.c].join();cur.t=tgt.t;cur.ca=tgt.ca;cur.m=tgt.m;frozen=true;frozenN++;stop();return}}}}}
-var held=false,lostN=0;D.addEventListener('visibilitychange',function(){if(D.visibilityState==='visible'&&failed&&lostN&&lostN<6&&!held)setTimeout(function(){hold(false)},400)});
+ /* only in the first seconds, so the picture never changes sharpness later; a slow device then simply draws fewer frames, the planet never stops */
+ if(!scroll&&ts>settle&&!slowF){ema=ema*.92+Math.min(td,120)*.08;if(++fcount>=40){fcount=0;if(ema>30){if(ts<qEnd&&sci<(weak()?SCALES.length-1:2)){sci++;size();ema=17}else slowF=true}}}}
+var held=false,lostN=0,slowF=false,qEnd=0;D.addEventListener('visibilitychange',function(){if(D.visibilityState==='visible'&&failed&&lostN&&lostN<6&&!held)setTimeout(function(){hold(false)},400)});
 function start(){if(alive||failed||frozen||held)return;if(!mount())return;alive=true;stillT=performance.now();H.classList.add('gl-space');t0=0;last=0;target();size();raf=requestAnimationFrame(frame)}
 function stop(){alive=false;if(raf)cancelAnimationFrame(raf);raf=0}
 function sync(){
