@@ -87,15 +87,21 @@
             location.href = 'market://details?id=' + PKG;
         } else window.open(PLAY, '_blank', 'noopener');
     }
+    /* reloads only when a newer LunaRise is really waiting (a new service worker), after it has taken over */
     async function update() {
+        if (navigator.onLine === false) { toast('No internet right now'); return; }
         toast('Checking for an update…');
         try {
             const r = navigator.serviceWorker && await navigator.serviceWorker.getRegistration();
-            if (r) await r.update();
-            const v = await fetch('app.html', { method: 'HEAD', cache: 'no-store' });
-            if (v.ok) { toast('✨ Updating LunaRise…'); setTimeout(() => location.reload(), 700); return; }
-        } catch (e) { }
-        toast(navigator.onLine === false ? 'No internet right now' : 'You already have the newest LunaRise');
+            if (!r) { toast('You already have the newest LunaRise'); return; }
+            await r.update();
+            const w = r.installing || r.waiting;
+            if (!w) { toast('You already have the newest LunaRise'); return; }
+            toast('✨ Updating LunaRise…');
+            const go = () => setTimeout(() => location.reload(), 300);
+            navigator.serviceWorker.addEventListener('controllerchange', go, { once: true });
+            setTimeout(go, 8000);
+        } catch (e) { toast('Could not check right now'); }
     }
     function settingsCard() {
         const p = D.querySelector('[data-panel="settings"]');

@@ -155,13 +155,14 @@ void main(){
             gl.enableVertexAttribArray(4); gl.vertexAttribPointer(4, 2, gl.FLOAT, false, 8, 0);    // aQ: which corner of its little quad
             const ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx, gl.STATIC_DRAW);
             gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.clearColor(7 / 255, 11 / 255, 22 / 255, 1);
-            gl.uniform1f(U.uRm, lay.rm); gl.uniform1f(U.uGal, lay.gal);
+            gl.uniform1f(U.uRm, lay.rm); gl.uniform1f(U.uGal, lay.gal); rm0 = lay.rm; gal0 = lay.gal;
         }
+        let rm0 = 0, gal0 = 0;   // the crescent is built at this size; a turned screen keeps it and only re-centres
         function resize(cv) {
             const lay = layout(vw, vh), sc = Math.min(dpr, 2, Math.sqrt(2.6e6 / Math.max(1, vw * vh)));
             const w = Math.max(1, Math.round(vw * sc)), h = Math.max(1, Math.round(vh * sc));
             if (w !== W || h !== H) { W = w; H = h; cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); }
-            gl.uniform2f(U.uV, vw, vh); gl.uniform2f(U.uM, 0, lay.my); gl.uniform1f(U.uRm, lay.rm); gl.uniform1f(U.uGal, lay.gal);
+            gl.uniform2f(U.uV, vw, vh); gl.uniform2f(U.uM, 0, lay.my); gl.uniform1f(U.uRm, rm0 || lay.rm); gl.uniform1f(U.uGal, gal0 || lay.gal);
         }
         let canvas = null, quick = false;
         const draw = (t, x) => { gl.uniform1f(U.uT, t); gl.uniform1f(U.uX, x); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawElements(gl.TRIANGLES, N * 6, gl.UNSIGNED_SHORT, 0); };
@@ -208,6 +209,7 @@ void main(){
        PAGE: the layer, the words, when to leave
        ===================================================================================================== */
     const D = document, H = D.documentElement, root = D.getElementById('lr-open');
+    window.__lrOpenRun = 1;   // the page's safety net (app.html) sees the opening is running
     if (!root || !H.classList.contains('lr-open-on')) { if (root) root.remove(); return; }
     const SELF = (D.currentScript && D.currentScript.src) || '';
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;

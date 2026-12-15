@@ -52,7 +52,9 @@ self.addEventListener('fetch', (e) => {
     if (EXT.test(req.url) || (u0.origin === self.location.origin && /\/(icon|badge|favicon|apple-touch)[\w-]*\.png$/.test(u0.pathname))) {
         e.respondWith((async () => {
             const c = await caches.open(KEEP); const hit = await c.match(req);
-            const net = fetch(req).then((r) => { if (r && (r.ok || r.type === 'opaque')) { const cp = r.clone(); c.put(req, cp).then(trimKeep).catch(() => { }); } return r; });
+            /* asked with CORS (these CDNs allow it), so only real, good answers are kept and they take little room */
+            const net = fetch(u0.origin === self.location.origin ? req : new Request(req.url, { mode: 'cors', credentials: 'omit' })).catch(() => fetch(req))
+                .then((r) => { if (r && r.ok) { const cp = r.clone(); c.put(req, cp).then(trimKeep).catch(() => { }); } return r; });
             if (hit) { e.waitUntil(net.catch(() => { })); return hit; }
             return net;
         })());
