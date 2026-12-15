@@ -335,7 +335,8 @@ function frame(ts){
   if(!gl.getProgramParameter(pgM,gl.LINK_STATUS)){try{pgM._s.forEach(function(o){if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.warn('[gl-space]',gl.getShaderInfoLog(o))})}catch(e){}stop();fail();return}
   locs();last=ts;ema=17;return}
  var gap=ts-last,idle=ts-lastIn>15000;if(!SM&&gap<(idle||slowF?66:scroll?50:sci>=2?48:40))return;var dt=SM?0:Math.min(idle?.09:.05,gap/1000);last=ts;
- if(D.hidden)return;
+ /* hidden, or fully covered by the opening film: nothing to draw, so the film gets the whole graphics chip */
+ if(D.hidden||H.classList.contains('lr-intro-on'))return;
  clock+=dt;var T=clock+spin*20;
  var nv=D.body&&D.body.dataset.view||'dashboard';if(nv!==view||!tgt){var first=!tgt&&!qEnd;target();settle=ts+2500;fcount=0;ema=17;if(first)qEnd=ts+14000}
  if(!nebDone)renderNebula();

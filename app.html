@@ -203,7 +203,7 @@ html.lr-intro-on,html.lr-intro-on body{overflow:hidden!important}
 </style><script>(function(){try{var q=location.search,h=document.documentElement;if(/[?&](nointro|call|chat|remind|testcall|ans|gr)=?/.test(q))return;if(sessionStorage.getItem('lr_intro'))return;h.classList.add('lr-intro-on');
 /* the opening is drawn at once, before the rest of the (large) page has arrived: no black screen */
 var d=document.createElement('div');d.id='lr-intro';d.setAttribute('aria-label','LunaRise');d.innerHTML='<div class="li-sky" aria-hidden="true"></div><div class="li-glow" aria-hidden="true"></div><div class="li-mark" aria-hidden="true"></div><div class="li-word" aria-hidden="true"><b>Luna<span>Rise</span></b><i></i><small>Master English &amp; IELTS</small></div>';h.appendChild(d);
-var sc=document.createElement('script');sc.id='intro-js';sc.async=true;sc.src='js/intro-js.js?v=1e7377f1db';document.head.appendChild(sc);}catch(e){}})();</script><script id="lr-guard">(function(){
+var sc=document.createElement('script');sc.id='intro-js';sc.async=true;sc.src='js/intro-js.js?v=a3859fcb51';document.head.appendChild(sc);}catch(e){}})();</script><script id="lr-guard">(function(){
 var H=document.documentElement,D=document,t0=Date.now(),shown=0;
 function ready(){try{return typeof window.navigateTo==='function'&&D.readyState!=='loading'&&D.body&&D.body.children.length>3&&(!H.classList.contains('lr-intro-on')||Date.now()-t0>30000)}catch(e){return false}}
 function wipe(){try{if('serviceWorker' in navigator)navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister()})});if(window.caches)caches.keys().then(function(k){k.forEach(function(n){caches.delete(n)})})}catch(e){}}
@@ -17327,7 +17327,7 @@ if(go&&/^(dictionary|ai-chat|club|grammar|listening|games|reading|movies|certifi
 var goNow=function(){setTimeout(function(){try{navigateTo(go)}catch(e){}},350)};
 if(D.readyState==='complete')goNow();else addEventListener('load',goNow,{once:true})}
 })();
-</script><script id="dv-js" src="js/dv-js.js?v=702fc624aa"></script><script id="gl-tex" src="js/gl-tex.js?v=94fb1f28fb"></script><script id="gl-js" src="js/gl-js.js?v=2a87caa29e"></script><script id="hub2-js">(function(){'use strict';
+</script><script id="dv-js" src="js/dv-js.js?v=702fc624aa"></script><script id="gl-tex" src="js/gl-tex.js?v=94fb1f28fb"></script><script id="gl-js" src="js/gl-js.js?v=8d84d65f80"></script><script id="hub2-js">(function(){'use strict';
 var tries=0;
 function T(s){return(s&&s.textContent||'').replace(/\s+/g,' ')}
 function go(){
