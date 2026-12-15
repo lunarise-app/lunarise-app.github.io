@@ -2240,7 +2240,7 @@ body.pf-lock{overflow:hidden}
 .hb-hero-in{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .hb-date{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#a5b4fc}
 .hb-h1{font-size:32px;line-height:1.1;font-weight:900;color:#fff;margin:6px 0 8px}
-.hb-wave{display:inline-block;transform-origin:70% 70%;animation:hbWave 2.4s ease-in-out infinite}
+.hb-wave{display:inline-block;transform-origin:70% 70%;animation:hbWave 2.4s ease-in-out 4}
 @keyframes hbWave{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(16deg)}20%{transform:rotate(-8deg)}40%{transform:rotate(-4deg)}50%{transform:rotate(10deg)}}
 .hb-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;font-size:11px;font-weight:800;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#e0e7ff;backdrop-filter:blur(6px)}
 .hb-ring{position:relative;width:104px;height:104px;flex:none}
@@ -13538,6 +13538,7 @@ html.th-space #view-dashboard :is(.hb-hero,.hb-card,#lc-card,#st-card,#hb-quick>
 html.lite.th-space #view-dashboard :is(.hb-card,#lc-card,#st-card){background:linear-gradient(165deg,rgba(24,27,60,.70),rgba(10,12,30,.78))!important}
 /* === ds: perf — animations that repaint every frame (box-shadow, background-position) play a few times, then rest === */
 html.th-space .dl3-moon{animation-iteration-count:3!important}
+.dl3-moon{position:relative;animation:none!important}.dl3-moon::after{content:'';position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 12px rgba(244,239,220,.035),0 0 80px rgba(244,239,220,.16);opacity:0;pointer-events:none;animation:dl3glow 6s ease-in-out 3}@keyframes dl3glow{50%{opacity:1}}@media (prefers-reduced-motion:reduce){.dl3-moon::after{animation:none}}
 html.th-space .p3-shine{animation-iteration-count:2!important}
 html.th-space .ob-grad{animation-iteration-count:2!important}
 /* === ds: stage 5 press feedback === */
@@ -15314,18 +15315,20 @@ addEventListener('load',function(){setTimeout(function(){(window.requestIdleCall
         const L = left(), frac = S.st === 'idle' ? 1 : Math.max(0, Math.min(1, L / S.dur)), brk = S.mode === 'break' && S.st !== 'idle', c = $('st-card');
         if (c) {
             c.classList.toggle('run', S.st === 'run' && !brk); c.classList.toggle('brk', brk); c.classList.toggle('lock', S.st !== 'idle');
-            $('st-time').textContent = fmt(L); $('st-mode').textContent = S.st === 'idle' ? 'Ready' : brk ? (S.st === 'pause' ? 'Break · paused' : 'Break') : S.st === 'pause' ? 'Paused' : 'Studying';
-            $('st-end').textContent = S.st === 'run' ? 'Ends at ' + new Date(S.endAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : S.st === 'pause' ? 'Tap Resume to continue' : '';
-            $('st-arc').style.strokeDashoffset = (1000 * (1 - frac)).toFixed(1); const a = frac * Math.PI * 2; const d = $('st-dot'); d.setAttribute('cx', (100 + Math.cos(a) * 88).toFixed(1)); d.setAttribute('cy', (100 + Math.sin(a) * 88).toFixed(1));
+            const tx = (id, v) => { const e = $(id); if (e && e.textContent !== v) e.textContent = v; };
+            tx('st-time', fmt(L)); tx('st-mode', S.st === 'idle' ? 'Ready' : brk ? (S.st === 'pause' ? 'Break · paused' : 'Break') : S.st === 'pause' ? 'Paused' : 'Studying');
+            tx('st-end', S.st === 'run' ? 'Ends at ' + new Date(S.endAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : S.st === 'pause' ? 'Tap Resume to continue' : '');
+            const off = (1000 * (1 - frac)).toFixed(1), arc = $('st-arc'); if (arc.style.strokeDashoffset !== off) arc.style.strokeDashoffset = off; const a = frac * Math.PI * 2, d = $('st-dot'), cx = (100 + Math.cos(a) * 88).toFixed(1), cy = (100 + Math.sin(a) * 88).toFixed(1); if (d.getAttribute('cx') !== cx) d.setAttribute('cx', cx); if (d.getAttribute('cy') !== cy) d.setAttribute('cy', cy);
             if (!fast) {
                 c.querySelectorAll('#st-pre button').forEach(b => b.classList.toggle('on', +b.dataset.m === S.pick)); c.querySelectorAll('#st-snd [data-s]').forEach(b => b.classList.toggle('on', b.dataset.s === S.snd));
                 const inp = $('st-min'); if (document.activeElement !== inp) inp.value = S.pick;
                 if (S.day !== today()) { S.day = today(); S.min = 0; S.n = 0; }
-                $('st-today').textContent = 'Today · ' + (S.min >= 60 ? Math.floor(S.min / 60) + ' h ' + (S.min % 60) + ' min' : S.min + ' min') + (S.n ? ' · ' + S.n + ' session' + (S.n > 1 ? 's' : '') : '');
-                $('st-sub').textContent = S.st === 'idle' ? 'Choose how long you will study' : brk ? 'Rest your eyes, stretch, drink water' : 'Stay focused — the alarm will tell you when to rest';
-                $('st-btns').innerHTML = S.st === 'idle' ? `<button type="button" class="st-b p" data-a="start">${IC.play} Start studying · ${mins(S.pick * 60000)}</button>`
+                tx('st-today', 'Today · ' + (S.min >= 60 ? Math.floor(S.min / 60) + ' h ' + (S.min % 60) + ' min' : S.min + ' min') + (S.n ? ' · ' + S.n + ' session' + (S.n > 1 ? 's' : '') : ''));
+                tx('st-sub', S.st === 'idle' ? 'Choose how long you will study' : brk ? 'Rest your eyes, stretch, drink water' : 'Stay focused — the alarm will tell you when to rest');
+                const bh = S.st === 'idle' ? `<button type="button" class="st-b p" data-a="start">${IC.play} Start studying · ${mins(S.pick * 60000)}</button>`
                     : S.st === 'run' ? `<button type="button" class="st-b p" data-a="pause">${IC.pause} Pause</button><button type="button" class="st-b" data-a="add">+5 min</button><button type="button" class="st-b r" data-a="stop">${IC.stop} Stop</button>`
                         : `<button type="button" class="st-b p" data-a="resume">${IC.play} Resume</button><button type="button" class="st-b r" data-a="stop">${IC.stop} Stop</button>`;
+                const bt = $('st-btns'); if (bt.dataset.h !== bh) { bt.dataset.h = bh; bt.innerHTML = bh; }
             }
         }
         pill(L, frac, brk);
@@ -15339,7 +15342,7 @@ addEventListener('load',function(){setTimeout(function(){(window.requestIdleCall
         $('st-pt').textContent = fmt(L); $('st-pa').style.strokeDasharray = (frac * 100).toFixed(1) + ' 100'; const pp = $('st-pp'), want = S.st === 'run' ? 'pause' : 'play'; if (pp.dataset.i !== want) { pp.dataset.i = want; pp.innerHTML = IC[want]; }
     }
     window.StudyTimer = { start, pause, resume, stop, add, test: () => play(S.snd), _s: () => S, _finishNow: () => { if (S.st === 'run') { S.endAt = Date.now() - 1; } } };
-    function boot() { mount(); if (S.st === 'run') { if (Date.now() >= S.endAt) finish(); else loop(); } else paint(); setInterval(() => { if (S.st !== 'run') paint(true); }, 1500); }
+    function boot() { mount(); if (S.st === 'run') { if (Date.now() >= S.endAt) finish(); else loop(); } else paint(); setInterval(() => { if (S.st !== 'run' && !document.hidden) paint(true); }, 1500); }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(boot, 50)); else setTimeout(boot, 50);
     const _nav = window.navigateTo; if (typeof _nav === 'function') navigateTo = function (v) { const r = _nav.apply(this, arguments); if (v === 'dashboard') setTimeout(mount, 30); setTimeout(() => paint(true), 60); return r; };
 })();
@@ -17309,7 +17312,7 @@ if(go&&/^(dictionary|ai-chat|club|grammar|listening|games|reading|movies|certifi
 var goNow=function(){setTimeout(function(){try{navigateTo(go)}catch(e){}},350)};
 if(D.readyState==='complete')goNow();else addEventListener('load',goNow,{once:true})}
 })();
-</script><script id="dv-js" src="js/dv-js.js?v=702fc624aa"></script><script id="gl-tex" src="js/gl-tex.js?v=94fb1f28fb"></script><script id="gl-js" src="js/gl-js.js?v=200bb1bf57"></script><script id="hub2-js">(function(){'use strict';
+</script><script id="dv-js" src="js/dv-js.js?v=702fc624aa"></script><script id="gl-tex" src="js/gl-tex.js?v=94fb1f28fb"></script><script id="gl-js" src="js/gl-js.js?v=86501aec3a"></script><script id="hub2-js">(function(){'use strict';
 var tries=0;
 function T(s){return(s&&s.textContent||'').replace(/\s+/g,' ')}
 function go(){
