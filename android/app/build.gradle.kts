@@ -25,8 +25,8 @@ android {
         applicationId = "uz.lunarise.app"
         minSdk = 24
         targetSdk = 36
-        versionCode = 3
-        versionName = "2.1.0"
+        versionCode = 4
+        versionName = "2.2.0"
 
         resValue("string", "appName", "LunaRise — Learn English")
         resValue("string", "launcherName", "LunaRise")
@@ -34,6 +34,7 @@ android {
         resValue("string", "launchUrl", "https://$host$launchPath")
         resValue("string", "webManifestUrl", "https://$host/manifest.json")
         resValue("string", "providerAuthority", "uz.lunarise.app.fileprovider")
+        resValue("string", "shareTarget", "{\\\"action\\\":\\\"https://$host/app.html\\\",\\\"method\\\":\\\"GET\\\",\\\"params\\\":{\\\"title\\\":\\\"title\\\",\\\"text\\\":\\\"text\\\"}}")  // quotes escaped for the XML string
         resValue("color", "night", night)
     }
 

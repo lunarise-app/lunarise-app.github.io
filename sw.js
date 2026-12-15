@@ -13,6 +13,7 @@ const APPLE = /iPhone|iPad|iPod|Macintosh/.test(self.navigator.userAgent) && !/C
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil((async () => {
     try { if (self.registration.navigationPreload) await self.registration.navigationPreload.enable(); } catch (x) { }
+    try { for (const k of await caches.keys()) if (/^lr-(keep|code|pages)-/.test(k) && ![PAGES, CODE, KEEP].includes(k)) await caches.delete(k); } catch (x) { }
     await self.clients.claim();
 })()));
 
@@ -27,6 +28,9 @@ const OFFLINE = '<!doctype html><meta charset="utf-8"><meta name="viewport" cont
     '<button onclick="location.reload()" style="font:600 15px system-ui;padding:12px 22px;border:0;border-radius:14px;background:#e0e7ff;color:#1e1b4b">Try again</button></div>';
 /* the page's code files and planet textures carry their version in the address (js/x.js?v=…): kept on the phone, so the next opens need no download */
 const CODE = 'lr-code-1';
+const KEEP = 'lr-keep-1';
+const EXT = /^https:\/\/(fonts\.googleapis\.com\/css2|fonts\.gstatic\.com\/s\/|cdnjs\.cloudflare\.com\/ajax\/libs\/font-awesome\/|cdn\.jsdelivr\.net\/npm\/canvas-confetti@)/;
+async function trimKeep() { const c = await caches.open(KEEP); const k = await c.keys(); for (let i = 0; i < k.length - 60; i++) await c.delete(k[i]); }
 self.addEventListener('fetch', (e) => {
     const req = e.request;
     if (req.method !== 'GET') return;
@@ -40,6 +44,17 @@ self.addEventListener('fetch', (e) => {
                 e.waitUntil((async () => { await c.put(req, copy); const keys = await c.keys(); for (const k of keys) { const ku = new URL(k.url); if (ku.pathname === u0.pathname && ku.search !== u0.search) await c.delete(k); } })().catch(() => { }));
             }
             return res;
+        })());
+        return;
+    }
+    /* fonts, the icon font and small libraries from CDNs, and the site's own icons: kept, so the app looks right with no internet.
+       The saved copy answers at once and is refreshed in the background. */
+    if (EXT.test(req.url) || (u0.origin === self.location.origin && /\/(icon|badge|favicon|apple-touch)[\w-]*\.png$/.test(u0.pathname))) {
+        e.respondWith((async () => {
+            const c = await caches.open(KEEP); const hit = await c.match(req);
+            const net = fetch(req).then((r) => { if (r && (r.ok || r.type === 'opaque')) { const cp = r.clone(); c.put(req, cp).then(trimKeep).catch(() => { }); } return r; });
+            if (hit) { e.waitUntil(net.catch(() => { })); return hit; }
+            return net;
         })());
         return;
     }
@@ -132,13 +147,15 @@ async function remind(d) {
     if (!d.test && !APPLE && await visibleClient()) return;
     return self.registration.showNotification(d.title || 'LunaRise', {
         body: d.body || '', icon: ICON, badge: BADGE, tag: 'lr-remind', renotify: true, vibrate: [180, 90, 180],
-        timestamp: Date.now(), data: { type: 'remind', url: d.url || './?remind=1' }
+        timestamp: Date.now(), data: { type: 'remind', url: d.url || './?remind=1' },
+        actions: [{ action: 'study', title: '▶ Study 5 minutes' }, { action: 'words', title: '📖 Dictionary' }]
     });
 }
 /* the owner's news for everyone: shown in the app when it is open, as a notification when it is not */
 async function news(d) {
     const vis = await visibleClient();
     if (vis && !APPLE) { vis.postMessage({ type: 'lr-news' }); return; }
+    badge();
     return self.registration.showNotification(d.title || 'LunaRise', { body: d.body || '', icon: ICON, badge: BADGE, tag: d.tag || 'lr-news', timestamp: Date.now(), data: { type: 'news' } });
 }
 async function ring(d) {
@@ -167,8 +184,10 @@ async function ring(d) {
     if (stop[d.cid] === 'done') { open.forEach(n => n.close()); return; }
     if (!stop[d.cid]) await missed(d, open);
 }
+const badge = () => { try { if (self.navigator.setAppBadge) return self.navigator.setAppBadge().catch(() => { }); } catch (x) { } };
 async function missed(d, open) {
     (open || await self.registration.getNotifications({ tag: 'call-' + d.cid })).forEach(n => n.close());
+    badge();
     await self.registration.showNotification('Missed call from ' + (d.name || 'a friend'), { body: 'Tap to open LunaRise and call back', icon: ICON, badge: ICON, tag: 'missed-' + d.cid, data: { type: 'missed', from: d.from, cid: d.cid } });
 }
 async function cancel(d) {
@@ -206,14 +225,14 @@ function onClick(e) {
     const url = new URL('./', self.registration.scope);
     if (d.type === 'call') { url.searchParams.set('call', d.cid); url.searchParams.set('from', d.from || ''); if (e.action === 'answer') url.searchParams.set('ans', '1'); }
     else if (d.type === 'missed' && d.from) url.searchParams.set('chat', d.from);
-    else if (d.type === 'remind') url.searchParams.set('remind', '1');
+    else if (d.type === 'remind') { url.searchParams.set('remind', '1'); if (e.action === 'words') url.searchParams.set('go', 'dictionary'); }
     else if (d.type === 'news') url.searchParams.set('news', '1');
     else if (d.type === 'adm') url.searchParams.set('inbox', '1');
     else if (d.type === 'test') url.searchParams.set('testcall', '1');
     e.waitUntil((async () => {
         const all = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
         const w = all.find(c => c.url.startsWith(self.registration.scope));
-        if (w) { w.postMessage({ type: d.type === 'call' ? 'lr-call' : d.type === 'remind' ? 'lr-remind' : d.type === 'news' ? 'lr-news' : 'lr-open', cid: d.cid, from: d.from, ans: e.action === 'answer' }); try { await w.focus(); } catch (x) { } return; }
+        if (w) { w.postMessage({ type: d.type === 'call' ? 'lr-call' : d.type === 'remind' ? 'lr-remind' : d.type === 'news' ? 'lr-news' : 'lr-open', cid: d.cid, from: d.from, ans: e.action === 'answer', go: e.action === 'words' ? 'dictionary' : '' }); try { await w.focus(); } catch (x) { } return; }
         return self.clients.openWindow(url.href);
     })());
 }
