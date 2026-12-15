@@ -929,7 +929,7 @@ void main(){
     /* ---------- the reminder in the middle of the screen ---------- */
     function busyScreen() {
         const h = D.documentElement;
-        if (h.classList.contains('lr-intro-on') || h.classList.contains('o3-open') || $('lc-pn') || $('lc-nag') || $('lr-ibs') || $('lr-news') || $('lr-gift') || $('adm') || document.querySelector('#lyt-pick.on') || $('mv-play')) return true;
+        if (h.classList.contains('lr-open-on') || h.classList.contains('o3-open') || $('lc-pn') || $('lc-nag') || $('lr-ibs') || $('lr-news') || $('lr-gift') || $('adm') || document.querySelector('#lyt-pick.on') || $('mv-play')) return true;
         const gm = $('grammar-lesson-modal'); if (gm && !gm.classList.contains('hidden')) return true;
         if (D.querySelector('.sc-call.on, .sc-incall, #sc-call.on, .ch-modal.show, .fc-modal:not(.hidden)')) return true;
         return false;

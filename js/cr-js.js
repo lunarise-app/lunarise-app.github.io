@@ -1097,7 +1097,7 @@ Reply with JSON only: {"intro":"","mins":20,"secs":[...]}`;
         let cid = ''; try { cid = (new URLSearchParams(location.search).get('class') || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); } catch (e) { }
         if (!/^[A-Z2-9]{6}$/.test(cid)) return;
         const go2 = () => { const c = CR(); if (c.joined[cid]) { c.role = 'student'; save(); open('sClass', { cid }); } else open('sJoin', { cid }); };
-        let tries = 0; const wait = () => { tries++; const busy = D.querySelector('#lr-intro:not([hidden]), .intro-on'); if (busy && tries < 20) return setTimeout(wait, 700); go2(); };
+        let tries = 0; const wait = () => { tries++; const busy = D.querySelector('#lr-open, .intro-on'); if (busy && tries < 20) return setTimeout(wait, 700); go2(); };
         setTimeout(wait, 1200);
     }
     if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', fromLink); else fromLink();

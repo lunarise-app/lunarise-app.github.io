@@ -130,8 +130,8 @@
         });
     }
     function whenIntroDone(fn) {
-        if (!H.classList.contains('lr-intro-on')) return setTimeout(fn, 150);
-        var mo = new MutationObserver(function () { if (!H.classList.contains('lr-intro-on')) { mo.disconnect(); setTimeout(fn, 350); } });
+        if (!H.classList.contains('lr-open-on')) return setTimeout(fn, 150);
+        var mo = new MutationObserver(function () { if (!H.classList.contains('lr-open-on')) { mo.disconnect(); setTimeout(fn, 350); } });
         mo.observe(H, { attributes: true, attributeFilter: ['class'] });
     }
     function hide() {

@@ -147,7 +147,7 @@ function mark(){if(!pick)return;pick.querySelectorAll('.lyt-op').forEach(functio
 function closePick(){if(pick)pick.classList.remove('on')}
 window.lrLayout={open:function(){openPick(false)},set:function(m){apply(m);put(m)},mode:function(){return mode}};
 /* first time: after sign-up and the level test, once the Hub is in front of the learner */
-function busy(){try{if(H.classList.contains('lr-intro-on')||H.classList.contains('o3-open'))return true;
+function busy(){try{if(H.classList.contains('lr-open-on')||H.classList.contains('o3-open'))return true;
  var m=D.querySelectorAll('[id^="modal-"]');for(var i=0;i<m.length;i++){if(!m[i].classList.contains('hidden')&&m[i].offsetParent!==null)return true}
  var dl=D.querySelectorAll('[role="dialog"][aria-modal="true"]');for(var j=0;j<dl.length;j++){var e=dl[j];if(e.id==='lyt-pick'||e.id==='lyt-sheet')continue;var cs=getComputedStyle(e),r=e.getBoundingClientRect();if(cs.display!=='none'&&cs.visibility!=='hidden'&&+cs.opacity>.5&&r.width>0&&r.height>0)return true}
  var ids=['lc-pn','lu3-intro','lr-ibs','lr-news','lr-gift','lr-recover','adm'];for(var k=0;k<ids.length;k++){var o=D.getElementById(ids[k]);if(o&&vis(o))return true}}catch(e){}return false}
@@ -163,7 +163,7 @@ function firstShow(){var v=D.getElementById('view-dashboard');if(!v||D.getElemen
  var hero=v.querySelector(':scope > .hb-hero');if(hero)v.insertBefore(f,hero.nextSibling);else v.insertBefore(f,v.firstChild);
  f.querySelectorAll('.lyt-op').forEach(function(b){b.onclick=function(){var m=b.getAttribute('data-m');try{localStorage.setItem('lr_layout_asked','1')}catch(e){}put(m);if(m!==mode)apply(m);f.classList.add('out');setTimeout(function(){f.remove()},260)}})}
 function wait(){if(get()||asked())return;var n=0,t=setInterval(function(){n++;if(get()||asked()||n>800){clearInterval(t);var f=D.getElementById('lyt-first');if(f&&(get()||asked()))f.remove();return}
- if(registered()&&hubVisible()&&!H.classList.contains('lr-intro-on')){clearInterval(t);firstShow()}},900)}
+ if(registered()&&hubVisible()&&!H.classList.contains('lr-open-on')){clearInterval(t);firstShow()}},900)}
 function init(){apply(mode);wait();
  /* the hub can be redrawn: keep the cards in place */
  var v=D.getElementById('view-dashboard');if(v&&window.MutationObserver){new MutationObserver(function(){if(mode==='cards'&&!D.getElementById('lyt-hub'))build()}).observe(v,{childList:true})}}
@@ -199,7 +199,7 @@ function settle(){if(mode!=='cards')return;var c=ctr();if(!c||!dashOn())return;v
 function unmountAll(){Object.keys(mnt).forEach(unmount);act=null;var tr=trk();if(tr)Array.prototype.forEach.call(tr.querySelectorAll('.lyt-act'),function(x){x.classList.remove('lyt-act')})}
 function remountAll(){unhideAll();return;var tr=trk();if(!tr)return;Array.prototype.forEach.call(tr.querySelectorAll('.lyt-card[data-view]'),function(c){var id=c.getAttribute('data-view');if(warmed[id]&&!mnt[id])mount(c,id)});unhideAll()}
 function warmNext(){return;clearTimeout(warmT);if(mode!=='cards')return;
- var tr=trk();if(!tr||D.hidden||H.classList.contains('lr-intro-on')||!dashOn()||performance.now()-lastSc<500||busy()){warmT=setTimeout(warmNext,1500);return}
+ var tr=trk();if(!tr||D.hidden||H.classList.contains('lr-open-on')||!dashOn()||performance.now()-lastSc<500||busy()){warmT=setTimeout(warmNext,1500);return}
  var cs=Array.prototype.slice.call(tr.children),m=cs.indexOf(ctr()),best=null,bd=1e9;
  cs.forEach(function(c,i){var id=c.getAttribute('data-view');if(!id||mnt[id]||id==='club')return;var d=Math.abs(i-m);if(d<bd){bd=d;best=c}});
  if(!best){warmT=setTimeout(warmNext,4000);return}

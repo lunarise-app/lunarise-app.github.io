@@ -157,7 +157,7 @@ var shown=false;
 function check(){
  var v=$('view-dashboard');if(!v)return;
  var vis=!v.classList.contains('hidden');
- if(vis&&!shown&&H.classList.contains('lr-intro-on')){setTimeout(check,250);return}
+ if(vis&&!shown&&H.classList.contains('lr-open-on')){setTimeout(check,250);return}
  if(vis&&!shown){watchChips();fixChips();requestAnimationFrame(enter)}
  shown=vis;
 }
