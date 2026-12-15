@@ -794,6 +794,8 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
                 /* this account already has a key from before (another phone, or app data cleared): offer the backup first */
                 let bak = null; try { bak = (await C.db.ref('club/bak/' + C.uid).once('value')).val(); } catch (e) { }
                 if (bak && bak.c) { E.needRestore = bak; restoreAsk(bak); return me; }
+                /* no backup: replacing the key would make this account's chats on the other device unreadable, so ask first */
+                if (!E.forceKey && !(await keyReplaceAsk())) { E.needRestore = { none: 1 }; return me; }
             }
             if (!pub || pub.x !== me.jwk.x || pub.y !== me.jwk.y) await ref.set(LRE2E.publicRecord());
             E.ok = true; setTimeout(purgeOld, 8000);
@@ -804,17 +806,32 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
     }
     async function peerKey(u) {
         const c = E.peers[u]; if (c && Date.now() - c.at < 600000) return c;
-        const r = (await C.db.ref('club/keys/' + u).once('value')).val();
+        const r = (await Promise.race([C.db.ref('club/keys/' + u).once('value'), sleep(12000).then(() => { throw new Error('timeout'); })])).val();
         if (!r || !LRE2E.validJwk(r)) { const e = new Error('nokey'); e.u = u; throw e; }
         const st = await LRE2E.checkPeer(u, r);
         E.peers[u] = { jwk: { x: r.x, y: r.y }, st: st.state, at: Date.now() };
         if (st.state === 'changed' && !E.warned[u]) { E.warned[u] = 1; keyChanged(u); }
         return E.peers[u];
     }
-    async function chatKey(u, chat) { await eBoot(); if (E.needRestore) throw new Error('restore'); const p = await peerKey(u); return LRE2E.pairKey(u, p.jwk, chat); }
+    async function chatKey(u, chat, send) {
+        await eBoot(); if (E.needRestore) throw new Error('restore'); const p = await peerKey(u);
+        /* nothing new is sealed to a changed key until the user has looked at it (Encryption sheet → Accept) */
+        if (send && p.st === 'changed' && u !== C.uid) { keyChanged(u, true); throw new Error('changed'); }
+        return LRE2E.pairKey(u, p.jwk, chat);
+    }
+    function keyReplaceAsk() {
+        return new Promise(ok => {
+            E.kra = ok;
+            sheet(`<p class="sc-sh-t">${I('shield')} This account is used on another device</p>
+                <p class="kc-e2-l">Your encrypted chats were set up on another phone or browser, and there is no backup. If you continue here, that device won’t be able to read new messages.</p>
+                <button class="sc-btn" onclick="CLUB.keyReplace(true)">${I('check')} Use this device</button>
+                <button class="sc-btn ghost" onclick="CLUB.keyReplace(false)">Not now</button>`);
+        });
+    }
+    function keyReplace(yes) { const f = E.kra; E.kra = null; closeSheet(); if (f) f(!!yes); if (!yes) toast('🔒 Chats stay locked on this device. Open Me → Chat backup to change this.'); else if (E.needRestore && E.needRestore.none) { E.forceKey = true; E.needRestore = null; E.p = null; E.peers = {}; clearIbx(); eBoot().catch(() => { }); } }
     /* a message for the database: who and when stay readable (needed for order and ticks), everything else is sealed */
     async function sealMsg(peer, chat, id, body) {
-        const k = await chatKey(peer, chat);
+        const k = await chatKey(peer, chat, true);
         const box = await LRE2E.seal(k, body, { chat, from: C.uid, id });
         return Object.assign({ u: C.uid, t: C.TS }, box);
     }
@@ -828,7 +845,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
             return Object.assign(out, { u: m.u, t: m.t, sealed: 1 });
         } catch (e) { return { u: m.u, t: m.t, lock: 1, x: '🔒 ' + (e && e.message === 'restore' ? 'Restore your backup to read this message' : 'This message can’t be opened on this device') }; }
     }
-    async function sealStr(peer, chat, id, s) { const k = await chatKey(peer, chat); return 'E1:' + JSON.stringify(await LRE2E.seal(k, { s }, { chat, from: C.uid, id })); }
+    async function sealStr(peer, chat, id, s) { const k = await chatKey(peer, chat, true); return 'E1:' + JSON.stringify(await LRE2E.seal(k, { s }, { chat, from: C.uid, id })); }
     async function openStr(peer, chat, id, from, v) {
         if (typeof v !== 'string' || v.slice(0, 3) !== 'E1:') throw new Error('not-sealed');
         const k = await chatKey(peer, chat); const o = await LRE2E.open(k, JSON.parse(v.slice(3)), { chat, from, id });
@@ -836,8 +853,9 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
     }
     const dmChat = (cid) => 'dm|' + cid, pairChat = (cid) => 'pair|' + cid;
     /* tell the person if a friend's key changed (new phone, or someone trying to sit in the middle) */
-    function keyChanged(u) {
+    function keyChanged(u, sending) {
         const n = (uinfo(u) || {}).n || 'Your friend';
+        if (sending) return toast('🔐 ' + n + '’s security code changed. Check it and tap Accept in the Encryption sheet before sending.');
         toast('🔐 ' + n + '’s security code changed. Check it in their chat before sharing anything private.');
         if (C.th && C.th.u === u) sysMsg('🔐 ' + n + '’s security code changed. This happens when they reinstall the app or use a new phone. Compare codes to be sure.');
     }
@@ -854,19 +872,21 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
                 ${p.st === 'verified' ? '<p class="kc-e2-ok">✓ Verified</p>' : ''}`);
         } catch (e) { toast(e && e.message === 'nokey' ? '⏳ Your friend needs to open the new Speaking Club once' : '⚠ Could not load the security code'); }
     }
-    async function verify(u) { await LRE2E.markVerified(u); if (E.peers[u]) E.peers[u].st = 'verified'; closeSheet(); toast('✓ Verified'); }
+    async function verify(u) { await LRE2E.markVerified(u); if (E.peers[u]) E.peers[u].st = 'verified'; delete E.warned[u]; closeSheet(); toast('✓ Verified'); }
     /* ---------- backup of the key with a password, so a new phone can read old chats ---------- */
     function backupAsk() {
+        if (E.needRestore) { if (E.needRestore.none) return keyReplaceAsk(); if (E.needRestore.c) return restoreAsk(E.needRestore); }
         sheet(`<p class="sc-sh-t">${I('shield')} Chat backup</p>
             <p class="kc-e2-l">Your chats are encrypted with a key that lives only on this phone. Set a password to keep an encrypted copy of the key, so you can read your chats on a new phone.</p>
             <p class="kc-e2-l"><b>If you forget the password, nobody can recover your chats — not even LunaRise.</b></p>
-            <input class="sc-in" id="kc-bp1" type="password" autocomplete="new-password" placeholder="Password (at least 8 characters)" maxlength="128">
+            <input class="sc-in" id="kc-bp1" type="password" autocomplete="new-password" placeholder="Password (at least 12 characters)" maxlength="128">
             <input class="sc-in" id="kc-bp2" type="password" autocomplete="new-password" placeholder="Repeat the password" maxlength="128">
             <button class="sc-btn" id="kc-bpgo" onclick="CLUB.backupSave()">${I('check')} Save backup</button>`);
     }
     async function backupSave() {
         const a = ($('kc-bp1') || {}).value || '', b = ($('kc-bp2') || {}).value || '';
-        if (a.length < 8) return toast('Use at least 8 characters');
+        if (E.needRestore) return toast('Restore or replace the old key first');
+        if (a.length < 12 || new Set(a).size < 6) return toast('Use at least 12 characters, not all the same (a short sentence works well)');
         if (a !== b) return toast('The passwords are not the same');
         const go = $('kc-bpgo'); if (go) { go.disabled = true; go.textContent = 'Encrypting…'; }
         try { await eBoot(); const blob = await LRE2E.backup(a); await C.db.ref('club/bak/' + C.uid).set(blob); lsSet('lr_club_bak', Date.now()); closeSheet(); toast('✓ Backup saved'); }
@@ -882,26 +902,30 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
     async function restoreGo() {
         const pw = ($('kc-rp') || {}).value || ''; const bak = E.needRestore; if (!bak || !pw) return;
         const go = $('kc-rpgo'); if (go) { go.disabled = true; go.textContent = 'Checking…'; }
-        try { await LRE2E.restore(C.uid, pw, bak); E.needRestore = null; E.p = null; E.peers = {}; await eBoot(); closeSheet(); toast('✓ Chats restored'); if (C.th) { const u = C.th.u; closeThreadSubs(); C.th = null; dm(u); } }
+        try { await LRE2E.restore(C.uid, pw, bak); E.needRestore = null; E.p = null; E.peers = {}; clearIbx(); await eBoot(); closeSheet(); toast('✓ Chats restored'); if (C.th) { const u = C.th.u; closeThreadSubs(); C.th = null; dm(u); } }
         catch (e) { toast(e && e.message === 'wrong-pass' ? '⚠ Wrong password' : '⚠ Could not restore. Try again.'); if (go) { go.disabled = false; go.textContent = 'Restore'; } }
     }
     async function restoreSkip() {
         if (!confirm('Start with a new key? Old chats on this account stay unreadable on this device.')) return;
-        try { E.needRestore = null; await C.db.ref('club/keys/' + C.uid).set(LRE2E.publicRecord()); await C.db.ref('club/bak/' + C.uid).remove(); E.ok = true; closeSheet(); toast('New key ready. Set a backup password in Me → Chat backup.'); }
+        try { E.needRestore = null; await C.db.ref('club/keys/' + C.uid).set(LRE2E.publicRecord()); await C.db.ref('club/bak/' + C.uid).remove(); E.ok = true; clearIbx(); setTimeout(purgeOld, 4000); closeSheet(); toast('New key ready. Set a backup password in Me → Chat backup.'); }
         catch (e) { toast('⚠ Could not save. Check your connection.'); }
     }
     /* the old club kept chats in plain text: once this account is on encryption, its old plain messages are deleted */
     async function purgeOld() {
         if (lsGet('lr_club_purged', 0) >= 2) return;
         try {
-            const fr = Object.keys(C.fr || {}), up = {};
+            const fr = Object.keys(C.fr || {}); if (!fr.length && !C.frReady) return;
+            let bad = 0;
+            /* one friend at a time: a friend who blocked us must not stop the clean-up for everyone else */
             for (const u of fr) {
-                const cid = dmId(C.uid, u), s = await C.db.ref('club/dm/' + cid + '/m').once('value'), v = s.val() || {};
-                Object.keys(v).forEach(id => { const m = v[id]; if (m && m.e !== 1) { up['dm/' + cid + '/m/' + id] = null; up['dmv/' + cid + '/' + id] = null; } });
-                const ib = (C.inbox || {})[cid]; if (ib && typeof ib.x === 'string' && ib.x.slice(0, 3) !== 'E1:') { up['inbox/' + C.uid + '/' + cid + '/x'] = null; }
+                try {
+                    const cid = dmId(C.uid, u), s = await C.db.ref('club/dm/' + cid + '/m').once('value'), v = s.val() || {}, up = {};
+                    Object.keys(v).forEach(id => { const m = v[id]; if (m && m.e !== 1) { up['dm/' + cid + '/m/' + id] = null; up['dmv/' + cid + '/' + id] = null; } });
+                    const ib = (C.inbox || {})[cid]; if (ib && typeof ib.x === 'string' && ib.x.slice(0, 3) !== 'E1:') { up['inbox/' + C.uid + '/' + cid + '/x'] = null; }
+                    if (Object.keys(up).length) await C.db.ref('club').update(up);
+                } catch (e) { if (!denied(e)) bad++; }
             }
-            if (Object.keys(up).length) await C.db.ref('club').update(up);
-            const n = lsGet('lr_club_purged', 0) + 1; lsSet('lr_club_purged', fr.length ? 2 : n);
+            if (!bad) lsSet('lr_club_purged', 2);
         } catch (e) { console.warn('[e2ee purge]', e); }
     }
     /* ---------- photos, videos and files: encrypted in 256 KB pieces ---------- */
@@ -912,24 +936,35 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
             if (cancelled()) { C.db.ref('club/dmf/' + th.cid + '/' + mid).remove().catch(() => { }); throw new Error('cancelled'); }
             const bytes = new Uint8Array(await blob.slice(i * CHUNK, Math.min(blob.size, (i + 1) * CHUNK)).arrayBuffer());
             const box = await LRE2E.sealBytes(k, bytes, { chat: 'file|' + th.cid, from: C.uid, id: mid + ':' + i });
-            for (let t = 0; ; t++) { try { await C.db.ref('club/dmf/' + th.cid + '/' + mid + '/' + i).set(box); break; } catch (e) { if (t >= 3 || denied(e)) throw e; await sleep(1200 * (t + 1)); } }
+            for (let t = 0; ; t++) { try { await C.db.ref('club/dmf/' + th.cid + '/' + mid + '/' + i).set(box); break; } catch (e) { if (t > 0 && denied(e)) break; if (t >= 3 || denied(e)) throw e; await sleep(1200 * (t + 1)); } }
             prog((i + 1) / n);
         }
         return n;
     }
     const mediaLoading = {};
+    /* decrypted photos and files live in memory only while their chat is open */
+    function mediaFree(cid) {
+        Object.keys(MEDIA.msgs).forEach(mid => {
+            const m = MEDIA.msgs[mid]; if (!m || m._cid !== cid || MEDIA.up[mid]) return;
+            const id = m.f && m.f.id, url = id && MEDIA.local[id];
+            if (url && m.u !== C.uid) { try { URL.revokeObjectURL(url); } catch (e) { } delete MEDIA.local[id]; }
+            delete MEDIA.msgs[mid]; delete mediaLoading[mid];
+        });
+    }
     function mediaBlobUrl(mid) {
         const m = MEDIA.msgs[mid]; if (!m || !m.f) return Promise.reject(new Error('gone'));
         const f = m.f; if (MEDIA.local[f.id]) return Promise.resolve(MEDIA.local[f.id]);
         if (mediaLoading[mid]) return mediaLoading[mid];
         const cid = m._cid, peer = other(cid);
         mediaLoading[mid] = (async () => {
-            const k = await chatKey(peer, 'file|' + cid), n = Math.max(1, Math.min(400, +f.ch || 1)), parts = [];
+            const lim = MEDIA_MAX[f.k] || 26214400, n = Math.max(1, +f.ch || 1);
+            if (n > Math.ceil(lim / CHUNK) + 1 || (+f.s || 0) > lim + 1024) throw new Error('too-big');
+            const k = await chatKey(peer, 'file|' + cid), parts = [];
             for (let i = 0; i < n; i++) {
                 const box = (await C.db.ref('club/dmf/' + cid + '/' + mid + '/' + i).once('value')).val();
                 parts.push(await LRE2E.openBytes(k, box, { chat: 'file|' + cid, from: m.u, id: mid + ':' + i }));
             }
-            const mt = /^[\w.+-]+\/[\w.+-]+$/.test(f.mt || '') ? f.mt : f.k === 'img' ? 'image/jpeg' : f.k === 'vid' ? 'video/mp4' : 'application/octet-stream';
+            const mt = f.k === 'img' ? (/^image\/(jpeg|png|gif|webp|avif)$/.test(f.mt || '') ? f.mt : 'image/jpeg') : f.k === 'vid' ? (/^video\/(mp4|webm|quicktime)$/.test(f.mt || '') ? f.mt : 'video/mp4') : 'application/octet-stream';
             const url = URL.createObjectURL(new Blob(parts, { type: mt })); MEDIA.local[f.id] = url; return url;
         })();
         mediaLoading[mid].catch(() => { delete mediaLoading[mid]; });
@@ -951,12 +986,12 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
 
     /* ================= direct messages ================= */
     /* chat-list previews are sealed too: opened here, kept only in memory */
-    const IBX = {};
+    const IBX = {}; function clearIbx() { Object.keys(IBX).forEach(k => delete IBX[k]); }
     function ibText(cid, b) { const x = b && b.x; if (typeof x !== 'string' || !x) return ''; if (x.slice(0, 3) !== 'E1:') return ''; const c = IBX[cid]; return c && c.raw === x ? c.s : '🔒 …'; }
     function ibOpen(cid, b) {
         const x = b && b.x; if (typeof x !== 'string' || x.slice(0, 3) !== 'E1:') return Promise.resolve('');
         const c = IBX[cid]; if (c && c.raw === x) return Promise.resolve(c.s);
-        return openStr(other(cid), 'ib|' + cid, 'ib', b.f, x).then(t => { IBX[cid] = { raw: x, s: t }; return t; }, () => { IBX[cid] = { raw: x, s: '🔒 Encrypted message' }; return IBX[cid].s; });
+        return openStr(other(cid), 'ib|' + cid, 'ib', b.f, x).then(t => { IBX[cid] = { raw: x, s: t }; return t; }, () => '🔒 Encrypted message');
     }
     function onInbox(v) {
         const old = C.inbox; C.inbox = v;
@@ -996,7 +1031,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
         const s3 = listen(base.child('ty/' + th.u), 'value', s => { const t = s.val(); th.typ = t && now() - t < 6000; C.typingIn = C.typingIn || {}; C.typingIn[th.cid] = th.typ; paintTyping(); clearTimeout(th.tyT); if (th.typ) th.tyT = setTimeout(() => { th.typ = false; paintTyping(); }, 6000); });
         const s4 = listen(mq, 'child_changed', s => { const raw = s.val(), key = s.key; if (!raw || C.th !== th) return; th.q = th.q.then(() => openMsg(th.u, dmChat(th.cid), key, raw)).then(m => { if (!m || C.th !== th) return; m._cid = th.cid; const old = document.querySelector('#club-root .sc-m[data-id="' + CSS.escape(key) + '"]'); if (!old) return; const nn = msgNode(key, m, 'dm'); old.replaceWith(nn); if (C.buf) { const i = C.buf.indexOf(old); if (i >= 0) C.buf[i] = nn; } mediaFill($('sc-msgs')); paintTicks(); }).catch(e => console.warn('[dm]', e)); }); th.subs = [s1, s2, s3, s4]; markRead(); setTimeout(() => { if (C.th === th) upsBack(th); }, 950);
     }
-    function closeThreadSubs() { const th = C.th; if (!th) return; (th.subs || []).forEach(f => f()); th.subs = []; th.on = false; clearTimeout(th.tyT); if (C.db) C.db.ref('club/dm/' + th.cid + '/ty/' + C.uid).remove().catch(() => { }); }
+    function closeThreadSubs() { const th = C.th; if (!th) return; mediaFree(th.cid); (th.subs || []).forEach(f => f()); th.subs = []; th.on = false; clearTimeout(th.tyT); if (C.db) C.db.ref('club/dm/' + th.cid + '/ty/' + C.uid).remove().catch(() => { }); }
     function markRead() { const th = C.th; if (!th || !C.db || !C.fr[th.u]) return; const up = {}; up['dm/' + th.cid + '/r/' + C.uid] = C.TS; if (C.inbox[th.cid]) up['inbox/' + C.uid + '/' + th.cid + '/n'] = 0; C.db.ref('club').update(up).catch(() => { }); }
     /*−*/
     function paintTyping() { const t = $('sc-typing'); if (t && C.th) t.hidden = !C.th.typ; paintThread(); if (C.v === 'shell' && C.tab === 'chats') paintConvs(); }
@@ -1793,7 +1828,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
         if (r.role === 'callee' && v.offer && !r.gotOffer && r.pc) { r.gotOffer = true; rtcOpen(r, 'offer', v.offer).then(x => takeOffer(r, JSON.parse(x))).catch(e => { console.warn('[rtc]', e); hangup('failed'); }); }
         if (r.role === 'caller' && v.answer && !r.gotAns && r.pc) { r.gotAns = true; rtcOpen(r, 'answer', v.answer).then(x => r.pc.setRemoteDescription(JSON.parse(x))).then(() => flush(r)).catch(e => { console.warn('[rtc]', e); hangup('failed'); }); }
         const theirs = r.role === 'caller' ? v.cb : v.ca;
-        if (theirs) Object.keys(theirs).sort().forEach(k => { if (!r.seen[k]) { r.seen[k] = 1; rtcOpen(r, 'ice', theirs[k]).then(x => addCand(r, JSON.parse(x))).catch(() => { }); } });
+        if (theirs) Object.keys(theirs).sort().forEach(k => { if (!r.seen[k]) { r.seen[k] = 1; rtcOpen(r, 'ice', theirs[k]).then(x => addCand(r, JSON.parse(x))).catch(() => { delete r.seen[k]; }); } });
     }
     /* clearer voice: mono Opus with error correction and a steady bitrate */
     function tuneOpus(sdp) {
@@ -3348,75 +3383,182 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
     /* =================== Voice rooms: live audio for up to 8 speakers and 8 listeners ===================
        Every learner on a seat sends one Opus stream to each person in the room (a small mesh, WebRTC).
        Listeners only receive. Seats, hands and mute live in club/vrp; signalling goes through club/vrs. */
-    const VR_OFFICIAL = [
-        { id: 'coffee', ti: 'Morning Coffee', tp: 'Small talk for every level', lv: 'All', e: '☕', g: '#f59e0b,#ef4444' },
-        { id: 'ielts', ti: 'IELTS Speaking Lab', tp: 'Practise Parts 1, 2 and 3 together', lv: 'IELTS', e: '🎯', g: '#ec4899,#8b5cf6' },
-        { id: 'begin', ti: "Beginners' Corner", tp: 'Slow, simple and friendly English', lv: 'A2', e: '🌱', g: '#10b981,#06b6d4' },
-        { id: 'debate', ti: 'Debate Club', tp: 'Opinions, news and big ideas', lv: 'B2', e: '⚡', g: '#6366f1,#0ea5e9' },
-        { id: 'movies', ti: 'Movies and Music', tp: 'Talk about what you watch and hear', lv: 'B1', e: '🎬', g: '#f43f5e,#a855f7' },
-        { id: 'travel', ti: 'Travel Stories', tp: 'Places, trips and cultures', lv: 'All', e: '✈️', g: '#14b8a6,#3b82f6' }
-    ];
-    const VR_SEATS = 8, VR_MAX = 16, VR_EMO = ['☕', '🎯', '🌱', '⚡', '🎬', '✈️', '🎮', '📚', '💬', '🎵', '⚽', '🍜'], VR_RX = ['👏', '😂', '❤️', '🔥', '👍', '😮'];
+    /* Rooms are private. Only invited people can find a room, see who is in it, read its chat or join.
+       The host makes a random room key. Each invite carries that key, sealed for the new member with the
+       pairwise key of inviter and invitee (club/vrk/{rid}/{uid}). The room's name, topic and chat are sealed
+       with the room key; call set-up between two people is sealed with their pairwise key.
+       When the host removes someone, a new room key is made and handed to everyone who stays. */
+    const VR_SEATS = 8, VR_MAX = 16, VR_MEMBERS = 50, VR_EMO = ['☕', '🎯', '🌱', '⚡', '🎬', '✈️', '🎮', '📚', '💬', '🎵', '⚽', '🍜'], VR_RX = ['👏', '😂', '❤️', '🔥', '👍', '😮'];
     const GRADS = ['#f59e0b,#ef4444', '#ec4899,#8b5cf6', '#10b981,#06b6d4', '#6366f1,#0ea5e9', '#f43f5e,#a855f7', '#14b8a6,#3b82f6'];
-    function vrMeta(rid) {
-        const o = VR_OFFICIAL.find(x => x.id === rid); if (o) return Object.assign({ off: 1 }, o);
-        const m = (C.vrIdx || {})[rid]; if (!m) return null;
-        return { id: rid, ti: String(m.ti || 'Room').slice(0, 40), tp: String(m.tp || '').slice(0, 80), lv: m.lv || 'All', e: VR_EMO.includes(m.e) ? m.e : '💬', g: GRADS[hue(rid) % GRADS.length], h: m.h, hn: m.hn, t: m.t };
+    const VRK = {}, vrkChat = (rid) => 'vrk|' + rid, vrChat = (rid) => 'vr|' + rid, vrsChat = (rid) => 'vrs|' + rid;
+    /* the room key: from memory, or unwrapped from my invite */
+    async function vrKey(rid, fresh) {
+        if (VRK[rid] && !fresh) return VRK[rid];
+        await eBoot(); if (E.needRestore) throw new Error('restore');
+        const w = (await C.db.ref('club/vrk/' + rid + '/' + C.uid).once('value')).val();
+        if (!w || typeof w.b !== 'string' || !w.k) throw new Error('notmember');
+        const pk = await chatKey(w.b, vrkChat(rid));
+        const k = await LRE2E.unwrap(w.k, pk, { chat: vrkChat(rid), from: w.b, id: C.uid }, true);
+        return (VRK[rid] = { k, kv: w.kv || 0 });
     }
-    const vrTitle = (m) => m.off ? L(m.ti) : m.ti, vrTopic = (m) => m.off ? L(m.tp) : m.tp;
+    async function vrWrap(rid, key, kv, u) {
+        const pk = await chatKey(u, vrkChat(rid));
+        return { b: C.uid, k: await LRE2E.wrapFor(key, pk, { chat: vrkChat(rid), from: C.uid, id: u }), kv, t: C.TS };
+    }
+    const vrSealMeta = (rid, key, o) => LRE2E.seal(key, o, { chat: vrChat(rid), from: C.uid, id: 'meta' });
+    function vrMeta(rid) {
+        const m = (C.vrIdx || {})[rid]; if (!m) return null;
+        const g = GRADS[hue(rid) % GRADS.length];
+        if (m.lock) return { id: rid, lock: 1, ti: L('Private room'), tp: m.lock === 'restore' ? L('Restore your chat backup to open this room') : L('This room can’t be opened on this device'), lv: 'All', e: '🔒', g, h: m.h, t: m.t };
+        return { id: rid, ti: String(m.ti || 'Room').slice(0, 40), tp: String(m.tp || '').slice(0, 80), lv: ['All', 'A2', 'B1', 'B2', 'C1', 'IELTS'].includes(m.lv) ? m.lv : 'All', e: VR_EMO.includes(m.e) ? m.e : '💬', g, h: m.h, hn: String(m.hn || '').slice(0, 40), t: m.t };
+    }
+    const vrTitle = (m) => m.ti, vrTopic = (m) => m.tp;
     function vrListOn() {
         if (C.vrLOff || !C.db) return;
-        const a = C.db.ref('club/vri'), b = C.db.ref('club/vrp');
-        const fa = s => { C.vrIdx = s.val() || {}; vrPaintList(); }, fb = s => { C.vrPs = s.val() || {}; C.vrErr = null; vrPaintList(); };
-        const er = e => { if (denied(e)) { C.vrErr = 'rules'; vrPaintList(); } };
-        a.on('value', fa, er); b.on('value', fb, er);
-        C.vrLOff = () => { a.off('value', fa); b.off('value', fb); };
+        C.vrIdx = C.vrIdx || {}; C.vrPs = C.vrPs || {}; const subs = {}, ref = C.db.ref('club/vrin/' + C.uid);
+        const f = s => {
+            const v = s.val() || {}; C.vrErr = null;
+            Object.keys(subs).forEach(rid => { if (!v[rid]) { subs[rid](); delete subs[rid]; delete C.vrIdx[rid]; delete C.vrPs[rid]; delete VRK[rid]; } });
+            Object.keys(v).forEach(rid => {
+                if (subs[rid]) return; subs[rid] = vrWatch(rid);
+                const by = v[rid] && v[rid].b; if (C.vrInReady && by && by !== C.uid && !isBlocked(by)) { ensureUser(by); setTimeout(() => toast('🎙️ ' + LE('{n} invited you to a voice room', { n: (uinfo(by).n || L('A friend')) })), 600); }
+            });
+            C.vrInReady = true; vrPaintList();
+        };
+        ref.on('value', f, e => { if (denied(e)) { C.vrErr = 'rules'; vrPaintList(); } });
+        C.vrLOff = () => { ref.off('value', f); Object.keys(subs).forEach(k => subs[k]()); C.vrInReady = false; };
+    }
+    function vrWatch(rid) {
+        const a = C.db.ref('club/vri/' + rid), b = C.db.ref('club/vrp/' + rid);
+        const fa = async s => {
+            const v = s.val(); if (!v || !v.m) { delete C.vrIdx[rid]; vrPaintList(); return; }
+            try {
+                let kk = await vrKey(rid); if ((v.kv || 0) !== kk.kv) kk = await vrKey(rid, true);
+                const o = await LRE2E.open(kk.k, v.m, { chat: vrChat(rid), from: v.h, id: 'meta' });
+                C.vrIdx[rid] = { ti: o.ti, tp: o.tp, lv: o.lv, e: o.e, hn: o.hn, h: v.h, t: v.t };
+                if (C.vr && C.vr.rid === rid) { C.vr.meta = vrMeta(rid); const h = document.querySelector('.kc-vr .kc-ttl h1'); if (h) h.textContent = C.vr.meta.e + ' ' + C.vr.meta.ti; }
+            } catch (e) { C.vrIdx[rid] = { lock: e && e.message === 'restore' ? 'restore' : 1, h: v.h, t: v.t }; }
+            vrPaintList();
+        };
+        const fb = s => { C.vrPs[rid] = s.val() || {}; vrPaintList(); };
+        a.on('value', fa, () => { }); b.on('value', fb, () => { });
+        return () => { a.off('value', fa); b.off('value', fb); };
     }
     function vrRooms() {
-        const ps = C.vrPs || {}, list = VR_OFFICIAL.map(o => vrMeta(o.id));
-        Object.keys(C.vrIdx || {}).forEach(id => { const m = vrMeta(id); const n = Object.keys(ps[id] || {}).length; if (m && (n || now() - (m.t || 0) < 180000)) list.push(m); });
-        return list.map(m => ({ m, ps: Object.keys(ps[m.id] || {}).filter(u => !isBlocked(u)).map(u => Object.assign({ u }, ps[m.id][u])) }))
-            .sort((a, b) => (b.ps.length ? 1 : 0) - (a.ps.length ? 1 : 0) || b.ps.length - a.ps.length || (a.m.off ? 0 : 1) - (b.m.off ? 0 : 1));
+        const ps = C.vrPs || {};
+        return Object.keys(C.vrIdx || {}).map(vrMeta).filter(Boolean)
+            .map(m => ({ m, ps: Object.keys(ps[m.id] || {}).filter(u => !isBlocked(u)).map(u => Object.assign({ u }, ps[m.id][u])) }))
+            .sort((a, b) => b.ps.length - a.ps.length || (b.m.t || 0) - (a.m.t || 0));
     }
     function vrListHtml() {
-        return `<section class="kc-hero vr"><div class="kc-hero-t"><p class="kc-kick">${I('waves')} ${LE('Live now')}</p><h2>${LE('Voice rooms')}</h2><p>${LE('Join a live conversation. Listen first, then take a seat and speak. Up to 8 speakers in a room.')}</p>
-            <div class="kc-hero-b"><button class="kc-btn big" onclick="CLUB.vrQuick()">${I('bolt')}<span>${LE('Join a live room')}</span></button><button class="kc-btn big alt" onclick="CLUB.vrNew()">${I('plus')}<span>${LE('Create a room')}</span></button></div></div>
+        return `<section class="kc-hero vr"><div class="kc-hero-t"><p class="kc-kick">${I('shield')} ${LE('Private and encrypted')}</p><h2>${LE('Voice rooms')}</h2><p>${LE('Make a room for your friends. Only people you invite can find it, see who is inside, read the chat or join.')}</p>
+            <div class="kc-hero-b"><button class="kc-btn big" onclick="CLUB.vrNew()">${I('plus')}<span>${LE('Create a room')}</span></button></div></div>
             <div class="kc-hero-eq" aria-hidden="true">${'<i></i>'.repeat(9)}</div></section>
             <div class="kc-rooms" id="kc-rooms"></div>`;
     }
     function vrPaintList() {
         const el = $('kc-rooms'); if (!el) return;
         if (C.vrErr === 'rules') { el.innerHTML = `<div class="kc-empty">${I('waves')}<h3>${LE('Voice rooms are opening soon')}</h3><p>${LE('This part of the club is being switched on. Chats and calls already work.')}</p></div>`; return; }
-        el.innerHTML = vrRooms().map(({ m, ps }) => {
+        const list = vrRooms();
+        if (!list.length) { el.innerHTML = `<div class="kc-empty">${I('users')}<h3>${LE('No rooms yet')}</h3><p>${LE('Create a room and invite your friends. Rooms you are invited to appear here.')}</p></div>`; return; }
+        el.innerHTML = list.map(({ m, ps }) => {
             const n = ps.length, sp = ps.filter(p => p.s >= 0).length, mine = C.vr && C.vr.rid === m.id;
             ps.slice(0, 5).forEach(p => ensureUser(p.u));
             return `<button class="kc-room${n ? ' live' : ''}${mine ? ' mine' : ''}" style="--g:linear-gradient(135deg,${m.g})" onclick="CLUB.vrJoin('${jq(m.id)}')">
                 <span class="kc-room-e">${esc(m.e)}</span>
                 <span class="kc-room-t"><b>${esc(vrTitle(m))}</b><small>${esc(vrTopic(m))}</small>
-                    <span class="kc-room-m"><span class="kc-lv">${esc(m.lv === 'All' ? L('All levels') : m.lv)}</span>${m.off ? '' : `<span class="kc-room-h">${I('crown')} ${esc(m.hn || '')}</span>`}</span></span>
-                <span class="kc-room-r">${n ? `<span class="kc-faces">${ps.slice(0, 4).map(p => av(p.u, 26, { dot: false })).join('')}</span><em><i class="kc-live"></i>${n}${sp ? ` · ${I('mic')}${sp}` : ''}</em>` : `<em class="idle">${LE('Be the first')}</em>`}<span class="kc-room-go">${mine ? LE('Open') : LE('Join')}</span></span></button>`;
+                    <span class="kc-room-m"><span class="kc-lv">${esc(m.lv === 'All' ? L('All levels') : m.lv)}</span>${m.lock ? '' : `<span class="kc-room-h">${m.h === C.uid ? I('crown') + ' ' + LE('Your room') : I('shield') + ' ' + esc(m.hn || '')}</span>`}</span></span>
+                <span class="kc-room-r">${n ? `<span class="kc-faces">${ps.slice(0, 4).map(p => av(p.u, 26, { dot: false })).join('')}</span><em><i class="kc-live"></i>${n}${sp ? ` · ${I('mic')}${sp}` : ''}</em>` : `<em class="idle">${LE('Quiet now')}</em>`}<span class="kc-room-go">${mine ? LE('Open') : LE('Join')}</span></span></button>`;
         }).join('');
     }
-    function vrQuick() { const r = vrRooms().find(x => x.ps.length && x.ps.length < VR_MAX) || vrRooms()[0]; if (r) vrJoin(r.m.id); }
+    function vrQuick() { vrNew(); }
     function vrNew() {
         if (!C.db) return; C.vrDraft = { e: '💬', lv: 'All' };
         sheet(`<p class="sc-sh-t">${I('waves')} ${LE('Create a room')}</p>
+            <p class="kc-e2-l">${I('shield')} ${LE('Private: only people you invite can see and join it.')}</p>
             <label class="kc-f"><span>${LE('Room name')}</span><input id="kc-vr-ti" maxlength="40" placeholder="${LE('e.g. Weekend plans')}"></label>
             <label class="kc-f"><span>${LE('What will you talk about?')}</span><input id="kc-vr-tp" maxlength="80" placeholder="${LE('e.g. Hobbies, films, travel tips')}"></label>
             <div class="kc-f"><span>${LE('Level')}</span><div class="kc-chips sm">${['All', 'A2', 'B1', 'B2', 'C1', 'IELTS'].map(x => `<button type="button" class="${x === 'All' ? 'on' : ''}" onclick="CLUB.vrPick(this,'lv','${x}')">${x === 'All' ? LE('All levels') : x}</button>`).join('')}</div></div>
             <div class="kc-f"><span>${LE('Icon')}</span><div class="kc-emos">${VR_EMO.map(x => `<button type="button" class="${x === '💬' ? 'on' : ''}" onclick="CLUB.vrPick(this,'e','${x}')">${x}</button>`).join('')}</div></div>
-            <button class="kc-btn big wide" onclick="CLUB.vrCreate()">${I('mic')}<span>${LE('Start the room')}</span></button>`, 'kc-sheet');
+            <button class="kc-btn big wide" id="kc-vr-go" onclick="CLUB.vrCreate()">${I('mic')}<span>${LE('Start the room')}</span></button>`, 'kc-sheet');
         setTimeout(() => { const i = $('kc-vr-ti'); if (i) i.focus(); }, 100);
     }
     function vrPick(b, k, v) { C.vrDraft[k] = v; b.parentNode.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); }
+    function vrErrToast(e) {
+        const m = e && e.message;
+        toast(m === 'restore' ? L('Restore your chat backup first') : m === 'nokey' ? L('Your friend needs to open the latest version of the app first') : m === 'notmember' ? L('You are not in this room any more') : denied(e) ? L('Voice rooms are opening soon') : L('Something went wrong. Check your internet.'));
+    }
     async function vrCreate() {
         const ti = scrub((($('kc-vr-ti') || {}).value || '').trim()).slice(0, 40), tp = scrub((($('kc-vr-tp') || {}).value || '').trim()).slice(0, 80);
         if (ti.length < 3) return toast(L('Give the room a name'));
-        const id = C.db.ref('club/vri').push().key, d = C.vrDraft || {};
-        try { await C.db.ref('club/vri/' + id).set({ ti, tp, lv: d.lv || 'All', e: d.e || '💬', h: C.uid, hn: C.me.n, t: C.TS }); }
-        catch (e) { return toast(denied(e) ? L('Voice rooms are opening soon') : L('Could not create the room. Check your internet.')); }
-        C.vrIdx = Object.assign({}, C.vrIdx, { [id]: { ti, tp, lv: d.lv, e: d.e, h: C.uid, hn: C.me.n, t: now() } });
-        closeSheet(); await vrJoin(id); setTimeout(() => { if (C.vr && C.vr.rid === id) vrSeat(0); }, 400);
+        const go = $('kc-vr-go'); if (go) { if (go.disabled) return; go.disabled = true; }
+        const id = C.db.ref('club/vri').push().key, d = C.vrDraft || {}, o = { ti, tp, lv: d.lv || 'All', e: d.e || '💬', hn: C.me.n };
+        try {
+            const key = await LRE2E.newSenderKey(), kv = Date.now();
+            const up = {}; up['vrk/' + id + '/' + C.uid] = await vrWrap(id, key, kv, C.uid); up['vrin/' + C.uid + '/' + id] = { b: C.uid, t: C.TS };
+            await C.db.ref('club').update(up);
+            await C.db.ref('club/vri/' + id).set({ h: C.uid, t: C.TS, kv, m: await vrSealMeta(id, key, o) });
+            VRK[id] = { k: key, kv };
+        } catch (e) { if (go) go.disabled = false; return vrErrToast(e); }
+        C.vrIdx = Object.assign({}, C.vrIdx, { [id]: Object.assign({ h: C.uid, t: now() }, o) });
+        closeSheet(); await vrJoin(id); setTimeout(() => { if (C.vr && C.vr.rid === id) { vrSeat(0); vrInvite(); } }, 400);
+    }
+
+    /* ---------- members: invite, remove, leave for good ---------- */
+    async function vrMembers(rid) { return (await C.db.ref('club/vrk/' + rid).once('value')).val() || {}; }
+    async function vrInvite() {
+        const r = C.vr; if (!r) return;
+        let mem = {}; try { mem = await vrMembers(r.rid); } catch (e) { return vrErrToast(e); }
+        if (C.vr !== r) return; r.mem = mem;
+        const host = r.meta.h === C.uid, fr = Object.keys(C.fr || {}).filter(u => !isBlocked(u) && !mem[u]), ms = Object.keys(mem).filter(u => u !== C.uid);
+        fr.concat(ms).forEach(u => ensureUser(u));
+        const row = (u, btn) => `<div class="kc-mrow">${av(u, 36, { dot: false })}<span>${esc(uinfo(u).n || L('Learner'))}${r.meta.h === u ? ' ' + I('crown') : ''}</span>${btn}</div>`;
+        sheet(`<p class="sc-sh-t">${I('users')} ${LE('People in this room')}</p>
+            <p class="kc-e2-l">${I('shield')} ${LE('Only invited people can find this room. Invite friends below.')}</p>
+            <h4 class="kc-mh">${LE('Invite friends')}</h4>
+            ${fr.length ? fr.map(u => row(u, `<button class="kc-btn sm" onclick="CLUB.vrInviteGo('${jq(u)}',this)">${LE('Invite')}</button>`)).join('') : `<p class="kc-mnone">${LE('All your friends are already here. Add more friends in Partners.')}</p>`}
+            <h4 class="kc-mh">${LE('Members')} · ${Object.keys(mem).length}</h4>
+            ${row(C.uid, `<em>${LE('You')}</em>`)}
+            ${ms.map(u => row(u, host ? `<button class="kc-btn sm alt" onclick="CLUB.vrKick('${jq(u)}',this)">${LE('Remove')}</button>` : '')).join('')}
+            <button class="kc-sh-b red" onclick="CLUB.vrForget()">${I('trash')}${host ? LE('Delete this room') : LE('Leave this room for good')}</button>`, 'kc-sheet');
+    }
+    async function vrInviteGo(u, b) {
+        const r = C.vr; if (!r || !u) return; if (b) b.disabled = true;
+        try {
+            if (Object.keys(r.mem || {}).length >= VR_MEMBERS) throw Object.assign(new Error('full'), {});
+            const kk = await vrKey(r.rid), up = {};
+            up['vrk/' + r.rid + '/' + u] = await vrWrap(r.rid, kk.k, kk.kv, u); up['vrin/' + u + '/' + r.rid] = { b: C.uid, t: C.TS };
+            await C.db.ref('club').update(up);
+            (r.mem = r.mem || {})[u] = 1;
+            if (b) { b.textContent = L('Invited'); b.classList.add('alt'); }
+            vrChatSys(LE('{n} was invited', { n: uinfo(u).n || L('Learner') }));
+        } catch (e) { if (b) b.disabled = false; if (e && e.message === 'full') return toast(L('This room is full')); vrErrToast(e); }
+    }
+    /* the host removes someone: a fresh key for everyone who stays, so the removed person can't read on */
+    async function vrKick(u, b) {
+        const r = C.vr; if (!r || r.meta.h !== C.uid || u === C.uid) return; if (b) b.disabled = true;
+        try {
+            const mem = await vrMembers(r.rid), key = await LRE2E.newSenderKey(), kv = Date.now(), up = {};
+            for (const m of Object.keys(mem)) { if (m !== u) up['vrk/' + r.rid + '/' + m] = await vrWrap(r.rid, key, kv, m); }
+            up['vrk/' + r.rid + '/' + u] = null; up['vrin/' + u + '/' + r.rid] = null; up['vrp/' + r.rid + '/' + u] = null; up['vrm/' + r.rid] = null;
+            const o = C.vrIdx[r.rid] || {}; up['vri/' + r.rid] = { h: C.uid, t: C.TS, kv, m: await vrSealMeta(r.rid, key, { ti: o.ti || r.meta.ti, tp: o.tp || r.meta.tp, lv: o.lv || r.meta.lv, e: o.e || r.meta.e, hn: C.me.n }) };
+            await C.db.ref('club').update(up);
+            VRK[r.rid] = { k: key, kv }; delete (r.mem || {})[u]; vrDrop(u, true);
+            if (b) { const row = b.closest('.kc-mrow'); if (row) row.remove(); }
+            vrChatSys(LE('{n} was removed. The room has a new key.', { n: uinfo(u).n || L('Learner') }));
+        } catch (e) { if (b) b.disabled = false; vrErrToast(e); }
+    }
+    async function vrForget() {
+        const r = C.vr; if (!r) return; const rid = r.rid, host = r.meta.h === C.uid;
+        if (!confirm(host ? L('Delete this room for everyone?') : L('Leave this room? You will need a new invite to come back.'))) return;
+        closeSheet();
+        let mem = {}; if (host) { try { mem = await vrMembers(rid); } catch (e) { } }
+        await vrLeave(true);
+        const up = {};
+        if (host) { Object.keys(mem).forEach(u => { up['vrin/' + u + '/' + rid] = null; }); up['vri/' + rid] = null; up['vrm/' + rid] = null; up['vrp/' + rid] = null; up['vrk/' + rid] = null; }
+        else { up['vrk/' + rid + '/' + C.uid] = null; up['vrin/' + C.uid + '/' + rid] = null; }
+        try { await C.db.ref('club').update(up); } catch (e) { vrErrToast(e); }
+        delete VRK[rid]; if (C.vrIdx) delete C.vrIdx[rid]; C.v = 'shell'; C.tab = 'rooms'; render();
     }
 
     /* ---------- joining, leaving ---------- */
@@ -3425,6 +3567,8 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
         if (C.vr && C.vr.rid === rid) { C.v = 'vroom'; render(); return; }
         if (C.vc) return toast(L('Finish the call first'));
         const meta = vrMeta(rid); if (!meta) return toast(L('This room has ended'));
+        if (meta.lock) return toast(meta.tp);
+        try { await vrKey(rid); } catch (e) { return vrErrToast(e); }
         const n = Object.keys((C.vrPs || {})[rid] || {}).length; if (n >= VR_MAX) return toast(L('This room is full. Try another one.'));
         if (C.vr) await vrLeave(true);
         if (C.pair && !C.pair.ended) await endPair(); if (C.v === 'search') stopSearch();
@@ -3434,17 +3578,30 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
         /* the inbox is cleared and heard before anyone can see us: an offer sent the moment we appear is never lost */
         const inbox = C.db.ref('club/vrs/' + rid + '/' + C.uid);
         try { await inbox.remove(); inbox.onDisconnect().remove(); } catch (e) { }
-        r.offs.push(listen(inbox, 'child_added', s => { const m = s.val(); s.ref.remove().catch(() => { }); if (C.vr === r) vrSig(m); }));
+        r.iq = Promise.resolve();
+        r.offs.push(listen(inbox, 'child_added', s => {
+            const m = s.val(), k = s.key; s.ref.remove().catch(() => { });
+            if (!m || typeof m.f !== 'string' || m.f === C.uid || isBlocked(m.f)) return;
+            r.iq = r.iq.then(async () => { if (C.vr !== r) return; const o = JSON.parse(await openStr(m.f, vrsChat(rid), k, m.f, m.s)); if (o && typeof o === 'object') await vrSig(Object.assign(o, { f: m.f })); }).catch(e => console.warn('[vr] open signal', e && e.message));
+        }));
         const base = 'club/vrp/' + rid + '/' + C.uid, me = C.db.ref(base);
         try { await me.onDisconnect().remove(); await me.set({ n: C.me.n, c: C.me.c, l: C.me.l, s: -1, mu: 1, hd: 0, t: C.TS }); }
         catch (e) { r.offs.forEach(f => { try { f(); } catch (x) { } }); C.vr = null; return toast(denied(e) ? L('Voice rooms are opening soon') : L('Could not join. Check your internet.')); }
         r.offs.push(listen(C.db.ref('club/vrp/' + rid), 'value', s => { if (C.vr !== r) return; const old = r.ps; r.ps = s.val() || {}; vrDiff(old, r.ps); vrSync(); vrPaintStage(); }));
-        r.offs.push(listen(C.db.ref('club/vrm/' + rid).orderByChild('t').limitToLast(40), 'child_added', s => { if (C.vr !== r) return; const m = s.val(); if (m && !isBlocked(m.u)) vrChatAdd(m); }));
+        r.cq = Promise.resolve();
+        r.offs.push(listen(C.db.ref('club/vrm/' + rid).orderByChild('t').limitToLast(40), 'child_added', s => {
+            if (C.vr !== r) return; const m = s.val(), id = s.key; if (!m || m.e !== 1 || typeof m.u !== 'string' || isBlocked(m.u)) return;
+            r.cq = r.cq.then(async () => {
+                const ctx = { chat: vrChat(rid), from: m.u, id }; let o;
+                try { o = await LRE2E.open((await vrKey(rid)).k, m, ctx); } catch (e) { o = await LRE2E.open((await vrKey(rid, true)).k, m, ctx); }
+                if (C.vr === r && o) vrChatAdd({ id, u: m.u, t: m.t, n: o.n, x: o.x });
+            }).catch(() => { });
+        }));
+        r.offs.push(listen(C.db.ref('club/vrk/' + rid + '/' + C.uid), 'value', s => { if (C.vr === r && !s.exists() && Date.now() - r.t0 > 2000) { vrLeave(); toast(L('You are not in this room any more')); } }));
         r.offs.push(listen(C.db.ref('club/vrx/' + rid), 'child_added', s => { const m = s.val(); if (C.vr === r && m && m.u !== C.uid && (m.t || 0) > now() - 8000) vrFloat(m.e, m.u); }));
         r.lvlT = setInterval(vrLevels, 140);
         r.mtT = setInterval(vrMeter, 1000);
         C.v = 'vroom'; render(); presence(true); vrPill();
-        if (meta.off) { const t = now(); try { C.db.ref('club/vrm/' + rid).orderByChild('t').endAt(t - 6 * 3600e3).limitToFirst(40).once('value').then(s => { const v = s.val(); if (v) { const up = {}; Object.keys(v).forEach(k => { up[k] = null; }); C.db.ref('club/vrm/' + rid).update(up).catch(() => { }); } }).catch(() => { }); } catch (e) { } }
     }
     async function vrLeave(quiet) {
         const r = C.vr; if (!r) return; C.vr = null;
@@ -3455,8 +3612,6 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
         try { me.onDisconnect().cancel(); } catch (e) { }
         try { await me.remove(); } catch (e) { }
         try { const ib = C.db.ref('club/vrs/' + rid + '/' + C.uid); ib.onDisconnect().cancel(); ib.remove().catch(() => { }); } catch (e) { }
-        const left = Object.keys(r.ps || {}).filter(u => u !== C.uid);
-        if (!left.length && !r.meta.off && r.meta.h === C.uid) C.db.ref('club/vri/' + rid).remove().catch(() => { });
         const au = $('kc-vr-audio'); if (au && !C.vr) au.innerHTML = '';
         presence(true); vrPill(); endTone();
         if (!quiet) { C.v = 'shell'; C.tab = 'rooms'; render(); }
@@ -3504,7 +3659,15 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
         return p;
     }
     async function vrOffer(p) { try { const o = await p.pc.createOffer(); await p.pc.setLocalDescription(o); vrSend(p.u, { k: 'o', d: p.pc.localDescription.sdp }); } catch (e) { console.warn('[vr] offer', e); } }
-    function vrSend(to, m) { const r = C.vr; if (!r || !C.db) return; C.db.ref('club/vrs/' + r.rid + '/' + to).push(Object.assign({ f: C.uid, t: C.TS }, m)).catch(() => { }); }
+    /* sealed for that one person, and sent in order (an ICE candidate must not overtake its offer) */
+    function vrSend(to, m) {
+        const r = C.vr; if (!r || !C.db) return; r.sq = r.sq || {};
+        r.sq[to] = (r.sq[to] || Promise.resolve()).then(async () => {
+            if (C.vr !== r) return; const ref = C.db.ref('club/vrs/' + r.rid + '/' + to).push();
+            const s = await sealStr(to, vrsChat(r.rid), ref.key, JSON.stringify(m)); if (C.vr !== r) return;
+            await ref.set({ f: C.uid, t: C.TS, s });
+        }).catch(e => console.warn('[vr] send', e && e.message));
+    }
     function vrFlush(p) { const a = p.pend.splice(0); a.forEach(c => p.pc.addIceCandidate(c).catch(() => { })); }
     async function vrSig(m) {
         const r = C.vr; if (!r || !m || !m.f || m.f === C.uid || isBlocked(m.f)) return;
@@ -3595,7 +3758,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
 
     /* ---------- chat inside the room ---------- */
     function vrChatAdd(m) {
-        const r = C.vr; if (!r) return; const k = (m.u || '') + (m.t || '') + (m.x || ''); if (r.seen[k]) return; r.seen[k] = 1;
+        const r = C.vr; if (!r) return; const k = m.id || ((m.u || '') + (m.t || '') + (m.x || '')); if (r.seen[k]) return; r.seen[k] = 1;
         r.chat.push({ u: m.u, n: m.n, x: scrub(String(m.x || '')).slice(0, 200), t: m.t }); if (r.chat.length > 60) r.chat.shift();
         const box = $('kc-vr-chat'); if (box) { box.insertAdjacentHTML('beforeend', vrLine(r.chat[r.chat.length - 1])); box.scrollTop = box.scrollHeight; }
     }
@@ -3604,7 +3767,11 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
     async function vrChatSend(e) {
         e.preventDefault(); const r = C.vr, i = $('kc-vr-x'); if (!r || !i) return; const x = scrub(i.value.trim()).slice(0, 200); if (!x) return;
         if (Date.now() - (r.lastMsg || 0) < 800) return; r.lastMsg = Date.now(); i.value = '';
-        try { await C.db.ref('club/vrm/' + r.rid).push({ u: C.uid, n: C.me.n, x, t: C.TS }); } catch (er) { i.value = x; toast(L('Message not sent. Try again.')); }
+        try {
+            const ref = C.db.ref('club/vrm/' + r.rid).push(), kk = await vrKey(r.rid);
+            const box = await LRE2E.seal(kk.k, { n: C.me.n, x }, { chat: vrChat(r.rid), from: C.uid, id: ref.key });
+            await ref.set(Object.assign({ u: C.uid, t: C.TS }, box));
+        } catch (er) { i.value = x; toast(L('Message not sent. Try again.')); }
     }
 
     /* ---------- the room screen ---------- */
@@ -3614,6 +3781,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
         return `<div class="lc kc-solo kc-vr" style="--g:linear-gradient(135deg,${m.g})">
             <header class="kc-top"><button class="kc-ib" onclick="CLUB.vrMin()" aria-label="${LE('Minimise')}">${I('down')}</button>
                 <div class="kc-ttl"><h1>${esc(m.e)} ${esc(vrTitle(m))}</h1><p id="kc-vr-sub">${esc(vrTopic(m))}</p></div>
+                <button class="kc-ib" onclick="CLUB.vrInvite()" aria-label="${LE('People and invites')}">${I('users')}</button>
                 <button class="kc-ib red" onclick="CLUB.vrLeave()" aria-label="${LE('Leave')}">${I('exit')}</button></header>
             <main class="kc-vr-main">
                 <button class="kc-vr-tap" id="kc-vr-tap" hidden onclick="CLUB.vrTapAudio()">${I('spk')} ${LE('Tap to hear the room')}</button>
@@ -3689,8 +3857,8 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
         setLang: setClubLang, langSheet, pf, pq, pmore, callNow, pickInt, toastL, speak, saveText, savedSheet, unsave, trSheet, trGo, trClose, trPick, trSetL, trSwap, trIn, trClear, trPaste, trHist, trHistClr, trAct, trMic, trDraft, vtt,
         mMenu, mReply, replyClear, mCopy, mListen, mCorrect, corrPrev, corrAI, corrSend, mExplain, mSave, mRecall,
         mf, moNew, moTxt, moTag, moUnpick, moPhoto, moRec, moFix, moUseFix, moPost, moLike, moCmts, moCmt, moCmtDel, moCorrect, moCorrSend, moTr, moSay, moMenu, moDel, moReport, moRefresh, moView, moPlay,
-        vrJoin, vrLeave, vrMin, vrOpen, vrNew, vrPick, vrCreate, vrQuick, vrSeat, vrSeatTap, vrMute, vrHand, vrReact, vrRxSheet, vrTopicNext, vrChatSend, vrTapAudio,
-        safety, verify, backupAsk, backupSave, restoreGo, restoreSkip, dlMedia,
+        vrJoin, vrLeave, vrMin, vrOpen, vrNew, vrPick, vrCreate, vrQuick, vrInvite, vrInviteGo, vrKick, vrForget, vrSeat, vrSeatTap, vrMute, vrHand, vrReact, vrRxSheet, vrTopicNext, vrChatSend, vrTapAudio,
+        safety, verify, keyReplace, backupAsk, backupSave, restoreGo, restoreSkip, dlMedia,
         _L: L, _lang: () => CLL, _vr: () => C.vr, _uid: () => C.uid, _e2e: () => E
     });
 })();

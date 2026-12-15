@@ -2,86 +2,319 @@
   "rules": {
     ".read": false,
     ".write": false,
-
-    "acct": { "$uid": { ".read": "auth != null && auth.uid === $uid", ".write": "auth != null && auth.uid === $uid" } },
-    "ctl":  { "$uid": { ".read": "auth != null && auth.uid === $uid" } },
-    "rm":   { "$uid": { ".read": "auth != null && auth.uid === $uid", ".write": "auth != null && auth.uid === $uid" } },
-    "fm":   { "$v": { "$k": { ".read": "auth != null", ".write": "auth != null", ".validate": "newData.val() === null || (newData.isString() && newData.val().length < 400000) || newData.hasChildren()" } } },
-    "mk":   { "$v": { "$k": { ".read": "auth != null", ".write": "auth != null", ".validate": "newData.val() === null || (newData.isString() && newData.val().length < 400000) || newData.hasChildren()" } } },
-
+    "acct": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    },
+    "ctl": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid"
+      }
+    },
+    "rm": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    },
+    "fm": {
+      "$v": {
+        "$k": {
+          ".read": "auth != null",
+          ".write": "auth != null",
+          ".validate": "newData.val() === null || (newData.isString() && newData.val().length < 400000) || newData.hasChildren()"
+        }
+      }
+    },
+    "mk": {
+      "$v": {
+        "$k": {
+          ".read": "auth != null",
+          ".write": "auth != null",
+          ".validate": "newData.val() === null || (newData.isString() && newData.val().length < 400000) || newData.hasChildren()"
+        }
+      }
+    },
     "club": {
-      "cfg":  { ".read": true },
-
-      "keys": { "$uid": { ".read": "auth != null", ".write": "auth != null && auth.uid === $uid",
-        ".validate": "newData.hasChildren(['x','y']) && newData.child('x').isString() && newData.child('y').isString() && newData.child('x').val().length <= 44 && newData.child('y').val().length <= 44" } },
-      "bak":  { "$uid": { ".read": "auth != null && auth.uid === $uid", ".write": "auth != null && auth.uid === $uid",
-        ".validate": "newData.val() === null || (newData.child('c').isString() && newData.child('c').val().length < 4000)" } },
-
-      "users": { "$uid": { ".read": "auth != null", ".write": "auth != null && auth.uid === $uid",
-        ".validate": "newData.val() === null || (newData.child('n').isString() && newData.child('n').val().length <= 24)" } },
-      "ux":    { "$uid": { ".read": "auth != null", ".write": "auth != null && auth.uid === $uid" } },
-      "av":    { "$uid": { ".read": "auth != null", ".write": "auth != null && auth.uid === $uid",
-        ".validate": "newData.val() === null || (newData.isString() && newData.val().beginsWith('data:image/') && newData.val().length < 300000)" } },
-      "pres":   { ".read": "auth != null", "$uid": { ".write": "auth != null && auth.uid === $uid" } },
-      "online": { ".read": "auth != null", "$room": { "$uid": { ".write": "auth != null && auth.uid === $uid" } } },
-      "push":   { "$uid": { ".write": "auth != null && auth.uid === $uid" } },
-      "blk":    { "$uid": { ".read": "auth != null && auth.uid === $uid", "$o": { ".write": "auth != null && auth.uid === $uid", ".validate": "newData.val() === null || newData.val() === true" } } },
-
-      "q": { ".read": "auth != null",
-        "$uid": { ".write": "auth != null && auth.uid === $uid",
-          "m": { ".write": "auth != null && (auth.uid === $uid || (!data.exists() && newData.isString()))" } } },
-
-      "ring": { "$uid": { ".read": "auth != null && auth.uid === $uid",
-        ".write": "auth != null && (auth.uid === $uid || (!data.exists() && newData.child('f').val() === auth.uid && !root.child('club/blk/' + $uid + '/' + auth.uid).exists()) || data.child('f').val() === auth.uid)" } },
-
-      "req": { "$to": { ".read": "auth != null && auth.uid === $to",
-        "$from": { ".read": "auth != null && auth.uid === $from", ".write": "auth != null && (auth.uid === $to || (auth.uid === $from && (!newData.exists() || !root.child('club/blk/' + $to + '/' + $from).exists())))" } } },
-      "fr": { "$a": { ".read": "auth != null && auth.uid === $a",
-        "$b": { ".write": "auth != null && (auth.uid === $a || auth.uid === $b) && (!newData.exists() || data.exists() || root.child('club/req/' + auth.uid + '/' + (auth.uid === $a ? $b : $a)).exists())" } } },
-
-      "dm": { "$cid": {
-        ".read":  "auth != null && ($cid.beginsWith(auth.uid + '_') || $cid.endsWith('_' + auth.uid))",
-        ".write": "auth != null && ($cid.beginsWith(auth.uid + '_') || $cid.endsWith('_' + auth.uid)) && root.child('club/fr/' + auth.uid + '/' + $cid.replace(auth.uid, '').replace('_', '')).exists() && !root.child('club/blk/' + $cid.replace(auth.uid, '').replace('_', '') + '/' + auth.uid).exists()",
-        "m": { ".indexOn": ["t"], "$id": { ".validate": "newData.val() === null || (newData.child('u').val() === auth.uid && newData.child('e').val() === 1 && newData.child('c').isString() && newData.child('c').val().length < 40000)" } } } },
-      "dmv": { "$cid": {
-        ".read":  "auth != null && ($cid.beginsWith(auth.uid + '_') || $cid.endsWith('_' + auth.uid))",
-        ".write": "auth != null && ($cid.beginsWith(auth.uid + '_') || $cid.endsWith('_' + auth.uid))",
-        "$id": { ".validate": "newData.val() === null || (newData.isString() && newData.val().beginsWith('E1:') && newData.val().length < 1200000)" } } },
-      "dmf": { "$cid": {
-        ".read":  "auth != null && ($cid.beginsWith(auth.uid + '_') || $cid.endsWith('_' + auth.uid))",
-        ".write": "auth != null && ($cid.beginsWith(auth.uid + '_') || $cid.endsWith('_' + auth.uid)) && root.child('club/fr/' + auth.uid + '/' + $cid.replace(auth.uid, '').replace('_', '')).exists()",
-        "$id": { "$i": { ".validate": "newData.val() === null || (newData.child('e').val() === 1 && newData.child('c').isString() && newData.child('c').val().length < 360000)" } } } },
-      "inbox": { "$uid": { ".read": "auth != null && auth.uid === $uid",
-        "$cid": { ".write": "auth != null && ($cid.beginsWith(auth.uid + '_') || $cid.endsWith('_' + auth.uid)) && ($cid.beginsWith($uid + '_') || $cid.endsWith('_' + $uid)) && (auth.uid === $uid || (root.child('club/fr/' + $uid + '/' + auth.uid).exists() && !root.child('club/blk/' + $uid + '/' + auth.uid).exists()))",
-          "x": { ".validate": "newData.val() === null || (newData.isString() && newData.val().beginsWith('E1:') && newData.val().length < 2000)" } } } },
-
-      "calls": { "$cid": {
-        ".read":  "auth != null && (data.child('meta/a').val() === auth.uid || data.child('meta/b').val() === auth.uid)",
-        ".write": "auth != null && (data.child('meta/a').val() === auth.uid || data.child('meta/b').val() === auth.uid || (!data.exists() && (newData.child('meta/a').val() === auth.uid || newData.child('meta/b').val() === auth.uid)))",
-        "m": { ".indexOn": ["t"], "$id": { ".validate": "newData.val() === null || (newData.child('u').val() === auth.uid && newData.child('e').val() === 1)" } } } },
-      "callv": { "$cid": {
-        ".read":  "auth != null && (root.child('club/calls/' + $cid + '/meta/a').val() === auth.uid || root.child('club/calls/' + $cid + '/meta/b').val() === auth.uid)",
-        ".write": "auth != null && (root.child('club/calls/' + $cid + '/meta/a').val() === auth.uid || root.child('club/calls/' + $cid + '/meta/b').val() === auth.uid)" } },
-
-      "reports": { "$id": { ".write": "auth != null && !data.exists() && newData.child('by').val() === auth.uid" } },
-
-      "mo":  { ".read": "auth != null", ".indexOn": ["t", "u"],
-        "$id": { ".write": "auth != null && (data.exists() ? data.child('u').val() === auth.uid : newData.child('u').val() === auth.uid)" } },
-      "mop": { "$id": { ".read": "auth != null", ".write": "auth != null && (!data.exists() || root.child('club/mo/' + $id + '/u').val() === auth.uid)" } },
-      "mov": { "$id": { ".read": "auth != null", ".write": "auth != null && (!data.exists() || root.child('club/mo/' + $id + '/u').val() === auth.uid)" } },
-      "mol": { "$id": { ".read": "auth != null", "$u": { ".write": "auth != null && auth.uid === $u" } } },
-      "moc": { "$id": { ".read": "auth != null",
-        "$k": { ".write": "auth != null && ((!data.exists() && newData.child('u').val() === auth.uid) || data.child('u').val() === auth.uid || root.child('club/mo/' + $id + '/u').val() === auth.uid)" } } },
-
-      "vri": { ".read": "auth != null",
-        "$id": { ".write": "auth != null && ((!data.exists() && newData.child('h').val() === auth.uid) || data.child('h').val() === auth.uid)" } },
-      "vrp": { ".read": "auth != null", "$rid": { "$u": { ".write": "auth != null && auth.uid === $u" } } },
-      "vrm": { "$rid": { ".read": "auth != null && root.child('club/vrp/' + $rid + '/' + auth.uid).exists()", ".indexOn": ["t"],
-        "$k": { ".write": "auth != null && ((!data.exists() && newData.child('u').val() === auth.uid) || data.child('u').val() === auth.uid)" } } },
-      "vrx": { "$rid": { ".read": "auth != null && root.child('club/vrp/' + $rid + '/' + auth.uid).exists()",
-        "$k": { ".write": "auth != null && ((!data.exists() && newData.child('u').val() === auth.uid) || data.child('u').val() === auth.uid)" } } },
-      "vrs": { "$rid": { "$to": { ".read": "auth != null && auth.uid === $to", ".write": "auth != null && auth.uid === $to",
-        "$k": { ".write": "auth != null && (auth.uid === $to || (!data.exists() && newData.child('f').val() === auth.uid))" } } } }
+      "cfg": {
+        ".read": true
+      },
+      "keys": {
+        "$uid": {
+          ".read": "auth != null",
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.hasChildren(['x','y']) && newData.child('x').isString() && newData.child('y').isString() && newData.child('x').val().length >= 42 && newData.child('x').val().length <= 44 && newData.child('y').val().length >= 42 && newData.child('y').val().length <= 44"
+        }
+      },
+      "bak": {
+        "$uid": {
+          ".read": "auth != null && auth.uid === $uid",
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.val() === null || (newData.child('c').isString() && newData.child('c').val().length < 4000)"
+        }
+      },
+      "users": {
+        "$uid": {
+          ".read": "auth != null",
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.val() === null || (newData.child('n').isString() && newData.child('n').val().length <= 24)"
+        }
+      },
+      "ux": {
+        "$uid": {
+          ".read": "auth != null",
+          ".write": "auth != null && auth.uid === $uid"
+        }
+      },
+      "av": {
+        "$uid": {
+          ".read": "auth != null",
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.val() === null || (newData.isString() && newData.val().beginsWith('data:image/') && newData.val().length < 300000)"
+        }
+      },
+      "pres": {
+        ".read": "auth != null",
+        "$uid": {
+          ".write": "auth != null && auth.uid === $uid"
+        }
+      },
+      "online": {
+        ".read": "auth != null",
+        "$room": {
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid"
+          }
+        }
+      },
+      "push": {
+        "$uid": {
+          ".write": "auth != null && auth.uid === $uid"
+        }
+      },
+      "blk": {
+        "$uid": {
+          ".read": "auth != null && auth.uid === $uid",
+          "$o": {
+            ".write": "auth != null && auth.uid === $uid",
+            ".validate": "newData.val() === null || newData.val() === true"
+          }
+        }
+      },
+      "q": {
+        ".read": "auth != null",
+        "$uid": {
+          ".write": "auth != null && auth.uid === $uid",
+          "m": {
+            ".write": "auth != null && (auth.uid === $uid || (!data.exists() && newData.isString()))"
+          }
+        }
+      },
+      "ring": {
+        "$uid": {
+          ".read": "auth != null && auth.uid === $uid",
+          ".write": "auth != null && (auth.uid === $uid || (!data.exists() && newData.child('f').val() === auth.uid && !root.child('club/blk/' + $uid + '/' + auth.uid).exists()) || data.child('f').val() === auth.uid)"
+        }
+      },
+      "req": {
+        "$to": {
+          ".read": "auth != null && auth.uid === $to",
+          "$from": {
+            ".read": "auth != null && auth.uid === $from",
+            ".write": "auth != null && ((auth.uid === $to && !newData.exists()) || (auth.uid === $from && (!newData.exists() || !root.child('club/blk/' + $to + '/' + $from).exists())))"
+          }
+        }
+      },
+      "fr": {
+        "$a": {
+          ".read": "auth != null && auth.uid === $a",
+          "$b": {
+            ".write": "auth != null && (auth.uid === $a || auth.uid === $b) && (!newData.exists() || data.exists() || root.child('club/req/' + auth.uid + '/' + (auth.uid === $a ? $b : $a)).exists())"
+          }
+        }
+      },
+      "dm": {
+        "$cid": {
+          ".read": "auth != null && ($cid.beginsWith(auth.uid + '_') || $cid.endsWith('_' + auth.uid))",
+          ".write": "auth != null && ($cid.beginsWith(auth.uid + '_') || $cid.endsWith('_' + auth.uid)) && root.child('club/fr/' + auth.uid + '/' + $cid.replace(auth.uid, '').replace('_', '')).exists() && !root.child('club/blk/' + $cid.replace(auth.uid, '').replace('_', '') + '/' + auth.uid).exists()",
+          "m": {
+            ".indexOn": [
+              "t"
+            ],
+            "$id": {
+              ".validate": "newData.val() === null || (newData.child('u').val() === auth.uid && newData.child('e').val() === 1 && newData.child('c').isString() && newData.child('c').val().length < 40000)"
+            }
+          }
+        }
+      },
+      "dmv": {
+        "$cid": {
+          ".read": "auth != null && ($cid.beginsWith(auth.uid + '_') || $cid.endsWith('_' + auth.uid))",
+          ".write": "auth != null && ($cid.beginsWith(auth.uid + '_') || $cid.endsWith('_' + auth.uid)) && !newData.exists()",
+          "$id": {
+            ".validate": "newData.val() === null || (newData.isString() && newData.val().beginsWith('E1:') && newData.val().length < 1200000)",
+            ".write": "auth != null && ($cid.beginsWith(auth.uid + '_') || $cid.endsWith('_' + auth.uid)) && ((!data.exists() && root.child('club/fr/' + auth.uid + '/' + $cid.replace(auth.uid, '').replace('_', '')).exists() && !root.child('club/blk/' + $cid.replace(auth.uid, '').replace('_', '') + '/' + auth.uid).exists()) || !newData.exists())"
+          }
+        }
+      },
+      "dmf": {
+        "$cid": {
+          ".read": "auth != null && ($cid.beginsWith(auth.uid + '_') || $cid.endsWith('_' + auth.uid))",
+          ".write": "auth != null && ($cid.beginsWith(auth.uid + '_') || $cid.endsWith('_' + auth.uid)) && !newData.exists()",
+          "$id": {
+            "$i": {
+              ".validate": "newData.val() === null || (newData.child('e').val() === 1 && newData.child('c').isString() && newData.child('c').val().length < 360000)",
+              ".write": "auth != null && ($cid.beginsWith(auth.uid + '_') || $cid.endsWith('_' + auth.uid)) && !data.exists() && root.child('club/fr/' + auth.uid + '/' + $cid.replace(auth.uid, '').replace('_', '')).exists() && !root.child('club/blk/' + $cid.replace(auth.uid, '').replace('_', '') + '/' + auth.uid).exists()"
+            },
+            ".write": "auth != null && ($cid.beginsWith(auth.uid + '_') || $cid.endsWith('_' + auth.uid)) && !newData.exists()"
+          }
+        }
+      },
+      "inbox": {
+        "$uid": {
+          ".read": "auth != null && auth.uid === $uid",
+          "$cid": {
+            ".write": "auth != null && ($cid.beginsWith(auth.uid + '_') || $cid.endsWith('_' + auth.uid)) && ($cid.beginsWith($uid + '_') || $cid.endsWith('_' + $uid)) && (auth.uid === $uid || (root.child('club/fr/' + $uid + '/' + auth.uid).exists() && !root.child('club/blk/' + $uid + '/' + auth.uid).exists()))",
+            "x": {
+              ".validate": "newData.val() === null || (newData.isString() && newData.val().beginsWith('E1:') && newData.val().length < 2000)"
+            }
+          }
+        }
+      },
+      "calls": {
+        "$cid": {
+          ".read": "auth != null && (data.child('meta/a').val() === auth.uid || data.child('meta/b').val() === auth.uid)",
+          ".write": "auth != null && (data.child('meta/a').val() === auth.uid || data.child('meta/b').val() === auth.uid || (!data.exists() && (newData.child('meta/a').val() === auth.uid || newData.child('meta/b').val() === auth.uid)))",
+          "m": {
+            ".indexOn": [
+              "t"
+            ],
+            "$id": {
+              ".validate": "newData.val() === null || (newData.child('u').val() === auth.uid && newData.child('e').val() === 1 && newData.child('c').isString() && newData.child('c').val().length < 40000)"
+            }
+          }
+        }
+      },
+      "callv": {
+        "$cid": {
+          ".read": "auth != null && (root.child('club/calls/' + $cid + '/meta/a').val() === auth.uid || root.child('club/calls/' + $cid + '/meta/b').val() === auth.uid)",
+          ".write": "auth != null && (root.child('club/calls/' + $cid + '/meta/a').val() === auth.uid || root.child('club/calls/' + $cid + '/meta/b').val() === auth.uid)"
+        }
+      },
+      "reports": {
+        "$id": {
+          ".write": "auth != null && !data.exists() && newData.child('by').val() === auth.uid"
+        }
+      },
+      "mo": {
+        ".read": "auth != null",
+        ".indexOn": [
+          "t",
+          "u"
+        ],
+        "$id": {
+          ".write": "auth != null && (data.exists() ? data.child('u').val() === auth.uid : newData.child('u').val() === auth.uid)"
+        }
+      },
+      "mop": {
+        "$id": {
+          ".read": "auth != null",
+          ".write": "auth != null && (!data.exists() || root.child('club/mo/' + $id + '/u').val() === auth.uid)"
+        }
+      },
+      "mov": {
+        "$id": {
+          ".read": "auth != null",
+          ".write": "auth != null && (!data.exists() || root.child('club/mo/' + $id + '/u').val() === auth.uid)"
+        }
+      },
+      "mol": {
+        "$id": {
+          ".read": "auth != null",
+          "$u": {
+            ".write": "auth != null && auth.uid === $u"
+          }
+        }
+      },
+      "moc": {
+        "$id": {
+          ".read": "auth != null",
+          "$k": {
+            ".write": "auth != null && ((!data.exists() && newData.child('u').val() === auth.uid) || data.child('u').val() === auth.uid || root.child('club/mo/' + $id + '/u').val() === auth.uid)"
+          }
+        }
+      },
+      "vri": {
+        "$rid": {
+          ".read": "auth != null && root.child('club/vrk/' + $rid + '/' + auth.uid).exists()",
+          ".write": "auth != null && ((!data.exists() && newData.child('h').val() === auth.uid && root.child('club/vrk/' + $rid + '/' + auth.uid).exists()) || data.child('h').val() === auth.uid)",
+          ".validate": "!newData.exists() || (newData.hasChildren(['h','t','kv','m']) && newData.child('h').val() === auth.uid && newData.child('kv').isNumber() && newData.child('m/e').val() === 1 && newData.child('m/iv').isString() && newData.child('m/c').isString() && newData.child('m/c').val().length < 2000)"
+        }
+      },
+      "vrp": {
+        "$rid": {
+          ".read": "auth != null && root.child('club/vrk/' + $rid + '/' + auth.uid).exists()",
+          ".write": "auth != null && !newData.exists() && root.child('club/vri/' + $rid + '/h').val() === auth.uid",
+          "$u": {
+            ".write": "auth != null && ((auth.uid === $u && (root.child('club/vrk/' + $rid + '/' + auth.uid).exists() || !newData.exists())) || (!newData.exists() && root.child('club/vri/' + $rid + '/h').val() === auth.uid))"
+          }
+        }
+      },
+      "vrm": {
+        "$rid": {
+          ".read": "auth != null && root.child('club/vrk/' + $rid + '/' + auth.uid).exists()",
+          ".indexOn": [
+            "t"
+          ],
+          ".write": "auth != null && !newData.exists() && root.child('club/vri/' + $rid + '/h').val() === auth.uid",
+          "$k": {
+            ".write": "auth != null && ((!data.exists() && root.child('club/vrk/' + $rid + '/' + auth.uid).exists() && newData.child('u').val() === auth.uid) || (!newData.exists() && (data.child('u').val() === auth.uid || root.child('club/vri/' + $rid + '/h').val() === auth.uid)))",
+            ".validate": "!newData.exists() || (newData.child('e').val() === 1 && newData.child('c').isString() && newData.child('c').val().length < 4000)"
+          }
+        }
+      },
+      "vrx": {
+        "$rid": {
+          ".read": "auth != null && root.child('club/vrk/' + $rid + '/' + auth.uid).exists()",
+          "$k": {
+            ".write": "auth != null && ((!data.exists() && root.child('club/vrk/' + $rid + '/' + auth.uid).exists() && newData.child('u').val() === auth.uid) || (!newData.exists() && data.child('u').val() === auth.uid))"
+          }
+        }
+      },
+      "vrs": {
+        "$rid": {
+          "$to": {
+            ".read": "auth != null && auth.uid === $to",
+            ".write": "auth != null && auth.uid === $to",
+            "$k": {
+              ".write": "auth != null && (auth.uid === $to || (!data.exists() && root.child('club/vrk/' + $rid + '/' + auth.uid).exists() && newData.child('f').val() === auth.uid))",
+              ".validate": "!newData.exists() || (newData.child('s').isString() && newData.child('s').val().beginsWith('E1:') && newData.child('s').val().length < 20000)"
+            }
+          }
+        }
+      },
+      "vrk": {
+        "$rid": {
+          ".read": "auth != null && data.child(auth.uid).exists()",
+          ".write": "auth != null && !newData.exists() && root.child('club/vri/' + $rid + '/h').val() === auth.uid",
+          "$u": {
+            ".read": "auth != null && auth.uid === $u",
+            ".write": "auth != null && ((!data.exists() && newData.child('b').val() === auth.uid && ((root.child('club/vrk/' + $rid + '/' + auth.uid).exists() && root.child('club/fr/' + $u + '/' + auth.uid).exists() && !root.child('club/blk/' + $u + '/' + auth.uid).exists()) || ($u === auth.uid && !root.child('club/vri/' + $rid).exists() && !root.child('club/vrk/' + $rid).exists()))) || (data.exists() && newData.exists() && root.child('club/vri/' + $rid + '/h').val() === auth.uid && newData.child('b').val() === auth.uid) || (!newData.exists() && (auth.uid === $u || root.child('club/vri/' + $rid + '/h').val() === auth.uid)))",
+            ".validate": "!newData.exists() || (newData.hasChildren(['b','k','kv','t']) && newData.child('kv').isNumber() && newData.child('k/e').val() === 1 && newData.child('k/iv').isString() && newData.child('k/c').isString() && newData.child('k/c').val().length < 400)"
+          }
+        }
+      },
+      "vrin": {
+        "$u": {
+          ".read": "auth != null && auth.uid === $u",
+          "$rid": {
+            ".write": "auth != null && (auth.uid === $u || (newData.exists() && root.child('club/vrk/' + $rid + '/' + auth.uid).exists() && root.child('club/fr/' + $u + '/' + auth.uid).exists() && !root.child('club/blk/' + $u + '/' + auth.uid).exists()) || (!newData.exists() && root.child('club/vri/' + $rid + '/h').val() === auth.uid))",
+            ".validate": "!newData.exists() || (newData.hasChildren(['b','t']) && newData.child('b').val() === auth.uid)"
+          }
+        }
+      }
     }
   }
 }

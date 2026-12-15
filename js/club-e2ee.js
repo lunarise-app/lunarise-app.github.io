@@ -122,10 +122,11 @@
     function wrapFor(senderKey, pk, ctx) {
         return S.exportKey('raw', senderKey).then(function (raw) { return seal(pk, { k: b64(raw) }, ctx); });
     }
-    function unwrap(box, pk, ctx) {
+    /* ext: true when a member may hand the key on (private voice rooms: any member can invite) */
+    function unwrap(box, pk, ctx, ext) {
         return open(pk, box, ctx).then(function (o) {
             if (!o || typeof o.k !== 'string') throw new Error('bad-wrap');
-            return S.importKey('raw', unb64(o.k), { name: 'AES-GCM' }, false, ['encrypt', 'decrypt']);
+            return S.importKey('raw', unb64(o.k), { name: 'AES-GCM' }, !!ext, ['encrypt', 'decrypt']);
         });
     }
 
@@ -144,12 +145,13 @@
         return fpOf(jwk).then(function (fp) {
             return get('peer:' + peerUid).then(function (old) {
                 if (!old) return put('peer:' + peerUid, { fp: fp, t: Date.now() }).then(function () { return { fp: fp, state: 'new' }; });
-                if (old.fp === fp) return { fp: fp, state: old.ok ? 'verified' : 'known' };
-                return put('peer:' + peerUid, { fp: fp, t: Date.now(), was: old.fp }).then(function () { return { fp: fp, state: 'changed', was: old.fp }; });
+                /* a changed key stays "changed" (across reloads) until the user checks it and accepts it */
+                if (old.fp === fp) return { fp: fp, state: old.ch ? 'changed' : old.ok ? 'verified' : 'known', was: old.was };
+                return put('peer:' + peerUid, { fp: fp, t: Date.now(), was: old.ch ? old.was : old.fp, ch: 1 }).then(function () { return { fp: fp, state: 'changed', was: old.fp }; });
             });
         });
     }
-    function markVerified(peerUid) { return get('peer:' + peerUid).then(function (r) { if (r) { r.ok = true; return put('peer:' + peerUid, r); } }); }
+    function markVerified(peerUid) { return get('peer:' + peerUid).then(function (r) { if (r) { r.ok = true; delete r.ch; delete r.was; return put('peer:' + peerUid, r); } }); }
 
     /* ---------- passphrase backup (optional) ---------- */
     var KDF_IT = 600000;
@@ -160,7 +162,7 @@
     }
     function backup(pass) {
         if (!ME) return Promise.reject(new Error('no-identity'));
-        if (!pass || pass.length < 8) return Promise.reject(new Error('weak-pass'));
+        if (!pass || pass.length < 12 || new Set(pass).size < 6) return Promise.reject(new Error('weak-pass'));
         var salt = rnd(16), iv = rnd(12);
         return Promise.all([S.exportKey('jwk', ME.priv), passKey(pass, salt)]).then(function (r) {
             return S.encrypt({ name: 'AES-GCM', iv: iv, additionalData: ENC.encode('lr-backup|' + ME.uid) }, r[1], ENC.encode(JSON.stringify(r[0])));
