@@ -2097,7 +2097,8 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
         const full = isClubVisible() && !inCard();
         document.documentElement.classList.toggle('lrc-full', full);
         const r = root(); if (r) r.classList.toggle('lrc-card', !full);
-        vvFit();
+        /* sized on the next frame (CSS falls back to 100dvh until then): reading the visual viewport here forced a full layout on every render */
+        requestAnimationFrame(vvFit);
     }
     function vvFit() {
         const r = root(); if (!r) return; const vv = window.visualViewport;

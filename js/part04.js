@@ -807,6 +807,9 @@
 ];
 
         function navigateTo(viewId) { try { window.LRGL && LRGL.busy(900); } catch (e) { }
+            /* back to the top before the views change: layout is still clean here, so reading the scroll
+               position is free; read after the switch it forced a full style and layout pass on every tap */
+            try { if ((window.pageYOffset || 0) > 0) window.scrollTo(0, 0); } catch (e) { }
             try { const ti = document.getElementById('shx-in'); if (ti && viewId !== 'certificates') { ti.value = ''; ti.blur(); } } catch (e) { }
             if (viewId === 'ai-chat') setTimeout(() => { try { aiEnter(); } catch (e) { console.error(e); } }, 0);
             lbSetView(viewId);
@@ -836,7 +839,6 @@
                 }
             });
 
-            if ((window.pageYOffset || 0) > 0) window.scrollTo(0, 0);
         }
 
         function makeAvatar(emoji, c1, c2) {
@@ -1362,8 +1364,8 @@
                 }
             }
             function frame(ts) { return; requestAnimationFrame(frame); if (document.hidden || document.body.classList.contains("lite") || ts - last < 50) return; last = ts; draw(ts); }
-            size(); window.addEventListener('resize', size);
-            if (reduce) draw(0); else requestAnimationFrame(frame);
+            /* the sky is drawn by the WebGL layer; this canvas only paints one still frame for reduced motion */
+            if (reduce) { size(); window.addEventListener('resize', size); draw(0); }
             // mouse tilt on cards
             const SEL = '.hb-tile,.ce-exam,.pf-stat,.pf-badge,.hb-wod,.pf-avwrap';
             let cur = null;

@@ -14824,7 +14824,7 @@ if (typeof module !== 'undefined') module.exports = LunaChess;
 
     </script>
 
-    <script src="js/part04.js?v=f22abbb4b9"></script>
+    <script src="js/part04.js?v=6f8785a52f"></script>
 
 <div id="grammar-lesson-modal" class="hidden fixed inset-0 z-[100] bg-slate-950/90 backdrop-blur-md p-3 sm:p-6 overflow-y-auto">
     <div class="grammar-modal-pro max-w-5xl mx-auto my-4 glass-card rounded-3xl border border-violet-500/30 shadow-2xl overflow-hidden">
@@ -15020,7 +15020,7 @@ addEventListener('load',function(){setTimeout(function(){(window.requestIdleCall
 <!--cball:js--><script id="cball-js" src="js/cball-js.js?v=f398431ffb"></script><!--/cball:js-->
 <!--spk:js--><script id="spk-js" src="js/spk-js.js?v=1f3ecae27b"></script><!--/spk:js-->
 <!--sfl:js--><script id="sfl-js" src="js/sfl-js.js?v=d897fb865a"></script><!--/sfl:js-->
-<!--club:js--><script id="club-js" src="js/club-js.js?v=f9fe7a1a5a"></script><!--/club:js--><!--rm:js--><script id="rm-js" src="js/rm-js.js?v=ac06ac3484"></script><!--/rm:js-->
+<!--club:js--><script id="club-js" src="js/club-js.js?v=ae2b22881c"></script><!--/club:js--><!--rm:js--><script id="rm-js" src="js/rm-js.js?v=ac06ac3484"></script><!--/rm:js-->
 <!--ux:js--><script id="ux-js" src="js/ux-js.js?v=a2072f54c0"></script>
 <script id="lrw-js">
 /* ===== Word languages: one list of 14 (Uzbek and Russian included) in the Dictionary, the Hub's Quick lookup,
@@ -15153,7 +15153,7 @@ addEventListener('load',function(){setTimeout(function(){(window.requestIdleCall
         wrap.classList.add('gc-row');
         wrap.innerHTML = cats.map(cat => { const on = activeGrammarCategory === cat; return `<button type="button" class="grammar-cat-btn gc-chip ${on ? 'on' : ''}" data-cat="${esc(cat)}" aria-pressed="${on}">${esc(cat)}<em>${catCount(cat)}</em></button>`; }).join('');
         wrap.onclick = e => { const b = e.target.closest && e.target.closest('.gc-chip'); if (b) setGrammarCategory(b.dataset.cat); };
-        const on = wrap.querySelector('.gc-chip.on'); if (on && wrap.scrollWidth > wrap.clientWidth + 4) { try { wrap.scrollTo({ left: Math.max(0, on.offsetLeft - 16), behavior: 'smooth' }); } catch (e) { wrap.scrollLeft = on.offsetLeft - 16; } }
+        const on = wrap.querySelector('.gc-chip.on'); if (on && document.body.dataset.view === 'grammar' && wrap.scrollWidth > wrap.clientWidth + 4) { try { wrap.scrollTo({ left: Math.max(0, on.offsetLeft - 16), behavior: 'smooth' }); } catch (e) { wrap.scrollLeft = on.offsetLeft - 16; } }
     };
     function focusResults(label) {
         const pill = $('grammar-results-count'), grid = $('grammar-modules-grid'); if (!grid) return;
@@ -15417,7 +15417,8 @@ addEventListener('load',function(){setTimeout(function(){(window.requestIdleCall
             const ok = !(n > 20 && slow / n > .35); B.classList.toggle('lq-noblur', !ok); try { localStorage.setItem('lq_blur', JSON.stringify({ ok, t: Date.now() })); } catch (e) { } };
         setTimeout(() => requestAnimationFrame(tick), 3000);
     }
-    function boot() { lenses(); credit(); perfProbe(); }
+    /* the tab lens is placed after the first frame, when layout is already done, instead of forcing an early layout */
+    function boot() { credit(); perfProbe(); requestAnimationFrame(() => lensSoon(0)); }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
     try { document.fonts && document.fonts.ready.then(() => lensSoon(0)); } catch (e) { }
     addEventListener('load', () => lensSoon(60));
