@@ -1,0 +1,11 @@
+# build output and machine settings: never committed
+.gradle/
+build/
+app/build/
+local.properties
+*.jks
+*.keystore
+keypass*
+signing.properties
+*.apk
+*.aab

@@ -200,10 +200,10 @@ html.lr-intro-on,html.lr-intro-on body{overflow:hidden!important}
 /* without 3D: the icon rises a little and the name appears under it */
 #lr-intro.simple .li-word{top:50%;transform:translateY(-50%)}
 @media (prefers-reduced-motion:reduce){#lr-intro *{animation:none!important}#lr-intro .li-word b{letter-spacing:-.015em;filter:none;transform:none}}
-</style><script>(function(){try{var q=location.search,h=document.documentElement;if(/[?&](nointro|call|chat|remind|testcall|ans|gr)=?/.test(q))return;if(sessionStorage.getItem('lr_intro')||localStorage.getItem('lr_intro_seen'))return;h.classList.add('lr-intro-on');
+</style><script>(function(){try{var q=location.search,h=document.documentElement;if(/[?&](nointro|call|chat|remind|testcall|ans|gr)=?/.test(q))return;if(sessionStorage.getItem('lr_intro'))return;h.classList.add('lr-intro-on');
 /* the opening is drawn at once, before the rest of the (large) page has arrived: no black screen */
 var d=document.createElement('div');d.id='lr-intro';d.setAttribute('aria-label','LunaRise');d.innerHTML='<div class="li-sky" aria-hidden="true"></div><div class="li-glow" aria-hidden="true"></div><div class="li-mark" aria-hidden="true"></div><div class="li-word" aria-hidden="true"><b>Luna<span>Rise</span></b><i></i><small>Master English &amp; IELTS</small></div>';h.appendChild(d);
-var sc=document.createElement('script');sc.id='intro-js';sc.async=true;sc.src='js/intro-js.js?v=c11a38a1d1';document.head.appendChild(sc);}catch(e){}})();</script><script id="lr-guard">(function(){
+var sc=document.createElement('script');sc.id='intro-js';sc.async=true;sc.src='js/intro-js.js?v=1e7377f1db';document.head.appendChild(sc);}catch(e){}})();</script><script id="lr-guard">(function(){
 var H=document.documentElement,D=document,t0=Date.now(),shown=0;
 function ready(){try{return typeof window.navigateTo==='function'&&D.readyState!=='loading'&&D.body&&D.body.children.length>3&&(!H.classList.contains('lr-intro-on')||Date.now()-t0>30000)}catch(e){return false}}
 function wipe(){try{if('serviceWorker' in navigator)navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister()})});if(window.caches)caches.keys().then(function(k){k.forEach(function(n){caches.delete(n)})})}catch(e){}}
@@ -254,7 +254,10 @@ sp.innerHTML='<div class="ls-sky"></div><div class="ls-haze"></div><div class="l
 '<div class="ls-word"><b>Luna<span>Rise</span></b><small>Learn English · IELTS · CEFR</small></div><div class="ls-bar"><i></i></div>';
 H.appendChild(sp)}}catch(e){}
 /* the launch screen leaves once the app is ready; in the app it first finishes its opening (about 1.6 s) so it never cuts off mid-motion */
-function hide(){var q=D.getElementById('lr-splash');if(!q||q.__out)return;var wait=window.__lrAppMode?1650-(Date.now()-t0):0;if(wait>0){if(!q.__w){q.__w=1;setTimeout(function(){q.__w=0;hide()},wait)}return}q.__out=1;q.classList.add('out');setTimeout(function(){if(q.parentNode)q.parentNode.removeChild(q);var c=D.getElementById('lr-launch-css');if(c)c.remove()},600)}
+/* and only once the first screen has finished building (no more elements being added for a moment), so no half-built Hub ever shows */
+var lm=Date.now(),tr=0,mo=null;try{mo=new MutationObserver(function(){lm=Date.now()});mo.observe(H,{childList:true,subtree:true})}catch(e){}
+function settled(){var n=Date.now();if(!tr)tr=n;return (D.readyState==='complete'&&n-lm>260)||n-tr>3500}
+function hide(){var q=D.getElementById('lr-splash');if(!q||q.__out){if(mo){mo.disconnect();mo=null}return}if(!settled()){if(!q.__s){q.__s=1;setTimeout(function(){q.__s=0;hide()},120)}return}var wait=window.__lrAppMode?1650-(Date.now()-t0):0;if(wait>0){if(!q.__w){q.__w=1;setTimeout(function(){q.__w=0;hide()},wait)}return}q.__out=1;q.classList.add('out');setTimeout(function(){if(q.parentNode)q.parentNode.removeChild(q);var c=D.getElementById('lr-launch-css');if(c)c.remove()},600)}
 (function fast(){try{if(ready()&&!H.classList.contains('lr-veil')){hide();return}}catch(e){}if(Date.now()-t0<60000)setTimeout(fast,80)})();
 var iv=setInterval(function(){
  try{
