@@ -321,6 +321,8 @@ function bakeBg(){
   gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,nebTex);gl.activeTexture(gl.TEXTURE0); /* never sample the texture being drawn into */
   gl.drawArrays(gl.TRIANGLES,0,3);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,pw,ph);
  }catch(e){noFb=true;try{gl.bindFramebuffer(gl.FRAMEBUFFER,null)}catch(x){}}}
+/* after 15 s with no touch, key or wheel the sky is only drifting, so it is drawn at ~15 fps instead of 25: the same motion, about 40% less GPU and battery */
+var lastIn=performance.now();['pointerdown','keydown','wheel','touchstart'].forEach(function(e){D.addEventListener(e,function(){lastIn=performance.now()},{passive:true,capture:true})});
 function frame(ts){
  raf=0;if(!alive||!gl)return;
  raf=requestAnimationFrame(frame);
@@ -333,7 +335,7 @@ function frame(ts){
   if(!gl.getProgramParameter(pgM,gl.LINK_STATUS)&&LODX){/* a driver that lists the mip extension but will not compile it: build the plain shader instead */LODX=null;pgM=progBg(fsSrc());ready=false;return}
   if(!gl.getProgramParameter(pgM,gl.LINK_STATUS)){try{pgM._s.forEach(function(o){if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.warn('[gl-space]',gl.getShaderInfoLog(o))})}catch(e){}stop();fail();return}
   locs();last=ts;ema=17;return}
- var gap=ts-last;if(!SM&&gap<(sci>=2?48:40))return;var dt=SM?0:Math.min(.05,gap/1000);last=ts;
+ var gap=ts-last,idle=ts-lastIn>15000;if(!SM&&gap<(idle?66:sci>=2?48:40))return;var dt=SM?0:Math.min(idle?.09:.05,gap/1000);last=ts;
  if(D.hidden)return;
  clock+=dt;var T=clock+spin*20;
  var nv=D.body&&D.body.dataset.view||'dashboard';if(nv!==view||!tgt){target();settle=ts+2500;fcount=0;ema=17}
