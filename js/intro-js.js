@@ -59,7 +59,7 @@ precision highp float;
 uniform vec2 uRes;uniform float uT;uniform vec3 uC;uniform mat3 uV;uniform vec2 uTan;uniform vec3 uS;uniform mat3 uE;
 uniform float uCl;uniform mat3 uSky;uniform float uTex;uniform float uExp;uniform float uHQ;
 uniform vec3 uM;uniform float uMR;uniform mat3 uME;uniform vec3 uML;uniform vec3 uSunP;uniform float uSunR;
-uniform sampler2D tDay,tFx;
+uniform sampler2D tDay,tFx,tMW;uniform float uBake;
 out vec4 oC;
 const float PI=3.14159265,TAU=6.28318531;
 const float RA=1.022,HR=.0026,HM=.0009;
@@ -128,8 +128,7 @@ vec3 starsI(vec3 rd,float m){
  return acc;}
 // a quieter Milky Way than the background one (fewer layers: it only has to look right for five seconds)
 float fbm4(vec3 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*n3(p);p=p*2.03+vec3(1.7,9.2,3.1);a*=.5;}return s;}
-vec3 milky(vec3 rd,out float m){
- vec3 q=uSky*rd;
+vec3 milkyQ(vec3 q,out float m){
  float band=exp(-pow(q.y*2.6,2.));
  vec3 w=vec3(fbm4(q*1.4+2.1),fbm4(q*1.4+7.7),0.);
  float d=fbm4(q*2.+w*1.4);
@@ -164,13 +163,15 @@ vec3 flare(vec2 ndc,float onE){
  vec3 col=warm*(core+glow+rays)+vec3(.55,.72,1.)*streak*(.55+.45*uSunR);
  return col*v;}
 void main(){
+ // once, at the start: the Milky Way is drawn into a small sky map, so each frame only looks it up
+ if(uBake>.5){vec2 e=gl_FragCoord.xy/uRes;float lo=(e.x-.5)*TAU,la=(.5-e.y)*PI;vec3 q=vec3(cos(la)*sin(lo),sin(la),cos(la)*cos(lo));float mm;vec3 c=milkyQ(q,mm);oC=vec4(min(c*5.,vec3(1.)),mm);return;}
  vec2 ndc=gl_FragCoord.xy/uRes*2.-1.;
  vec3 rd=normalize(uV*vec3(ndc.x*uTan.x,ndc.y*uTan.y,-1.));
  vec3 C=uC;float b=dot(C,rd),cc=dot(C,C),dd=sqrt(max(cc-b*b,0.));
  float pw=2.*uTan.y/uRes.y*sqrt(max(cc-1.,.01));
  float cov=b<0.?clamp((1.-dd)/pw+.5,0.,1.):0.;
  // stars and the Milky Way, then the Moon in front of them
- float m;vec3 far=milky(rd,m)+starsI(rd,m)+vec3(.004,.006,.016);
+ vec3 sq=uSky*rd;vec4 mw=textureLod(tMW,vec2(atan(sq.x,sq.z)/TAU+.5,.5-asin(clamp(sq.y,-1.,1.))/PI),0.);float m=mw.a;vec3 far=mw.rgb*.2+starsI(rd,m)+vec3(.004,.006,.016);
  vec3 mc=C-uM;float mb=dot(mc,rd),md=sqrt(max(dot(mc,mc)-mb*mb,0.));
  if(mb<0.){float mpw=2.*uTan.y/uRes.y*length(mc);float mcov=clamp((uMR-md)/mpw+.5,0.,1.);
   if(mcov>0.){float tm=-mb-sqrt(max(uMR*uMR-md*md,0.));vec3 pm=C+rd*tm;if(md>uMR)pm=uM+normalize(C+rd*(-mb)-uM)*uMR;far=mix(far,moon(pm,rd),mcov);}}
@@ -298,12 +299,21 @@ void main(){
 
     /* the film's drawing, the same on the page and in the worker; vw/vh are the screen size in CSS pixels */
     function makeDraw(pr, sz) {
-        const U = {}; ['uRes', 'uT', 'uC', 'uV', 'uTan', 'uS', 'uE', 'uCl', 'uSky', 'uTex', 'uExp', 'uHQ', 'uM', 'uMR', 'uME', 'uML', 'uSunP', 'uSunR', 'tDay', 'tFx'].forEach(n => U[n] = gl.getUniformLocation(pr, n));
+        const U = {}; ['uRes', 'uT', 'uC', 'uV', 'uTan', 'uS', 'uE', 'uCl', 'uSky', 'uTex', 'uExp', 'uHQ', 'uM', 'uMR', 'uME', 'uML', 'uSunP', 'uSunR', 'tDay', 'tFx', 'tMW', 'uBake'].forEach(n => U[n] = gl.getUniformLocation(pr, n));
         gl.useProgram(pr);
         const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
         gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
         const tex = (unit, im) => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); const an = gl.getExtension('EXT_texture_filter_anisotropic'); if (an) gl.texParameterf(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, 4); return t; };
         tex(0, pics.earth); tex(1, pics.eaux); gl.uniform1i(U.tDay, 0); gl.uniform1i(U.tFx, 1);
+        /* the Milky Way is the same in every frame: drawn once into a small sky map instead of 60 times a second */
+        const mwT = gl.createTexture(); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, mwT);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1024, 512, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.bindTexture(gl.TEXTURE_2D, null);   // not bound while it is being drawn into
+        const fb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, mwT, 0);
+        gl.uniform1i(U.tMW, 2); gl.viewport(0, 0, 1024, 512); gl.uniform2f(U.uRes, 1024, 512); gl.uniform1f(U.uBake, 1); gl.drawArrays(gl.TRIANGLES, 0, 3);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.deleteFramebuffer(fb); gl.uniform1f(U.uBake, 0); gl.bindTexture(gl.TEXTURE_2D, mwT); gl.activeTexture(gl.TEXTURE0);
         SC = makeScene(sz.vw, sz.vh);
         gl.uniformMatrix3fv(U.uE, false, earthRot(SC.n0, 39.65, 66.96));   // Samarkand just under the horizon
         gl.uniformMatrix3fv(U.uSky, false, mm(rx(1.05), ry(.6)));
@@ -328,8 +338,10 @@ void main(){
             gl.drawArrays(gl.TRIANGLES, 0, 3);
         };
     }
-    /* render size: full screen sharpness; only very large screens are drawn a little smaller; it drops if the phone is slow */
-    const firstScale = (dpr, w, h) => Math.min(dpr || 1, 2) * (w * h > 1.4e6 ? .85 : 1);
+    /* render size: sharp, but never more than ~1.6 million pixels (a big tablet is drawn a touch smaller); it drops further if the device is slow */
+    const firstScale = (dpr, w, h) => { const d = Math.min(dpr || 1, 2), px = w * h * d * d, MAX = 1.6e6; return px > MAX ? d * Math.sqrt(MAX / px) : d; };
+    /* at most 60 frames a second: a 90 or 120 Hz screen would otherwise draw the film two times more often for nothing */
+    const MIN_GAP = 15.5;
 
     function play(prs) {
         const sz = { vw: innerWidth, vh: innerHeight, scale: firstScale(window.devicePixelRatio, innerWidth, innerHeight), cv };
@@ -343,6 +355,7 @@ void main(){
         const frame = (now) => {
             if (ended) return;
             if (!t0) { t0 = now; last = now; }
+            else if (now - last < MIN_GAP) { raf = requestAnimationFrame(frame); return; }
             let dt = now - last; last = now;
             /* while the rest of the page is still arriving the phone is busy: the film waits instead of jumping, and is not judged slow */
             const busy = document.readyState === 'loading' || performance.now() - (window.__lrDCL || 0) < 600;
@@ -351,7 +364,7 @@ void main(){
             const t = (now - t0) / 1000 * KS;
             if (frames < 60 && dt < 220 && !busy) {
                 frames++; sumDt += dt;
-                if (frames % 12 === 0) { const avg = sumDt / 12; sumDt = 0; if (avg > 26 && slow < 3) { slow++; sz.scale *= .84; } else if (avg > 75 && slow >= 3) { showWord(); setTimeout(() => finish(), 1300); return draw(t); } }
+                if (frames % 8 === 0) { const avg = sumDt / 8; sumDt = 0; if (avg > 24 && slow < 4) { slow++; sz.scale *= .8; } else if (avg > 75 && slow >= 3) { showWord(); setTimeout(() => finish(), 1300); return draw(t); } }
             }
             draw(t);
             if (!wordShown && t > 3.05) { wordShown = true; showWord(); }
@@ -407,15 +420,16 @@ void main(){
         const tick = self.requestAnimationFrame ? (f) => self.requestAnimationFrame(f) : (f) => setTimeout(() => f(performance.now()), 16);
         const say = (k) => self.postMessage({ k });
         const frame = (now) => {
-            if (!running) { draw(0); raf2 = tick(frame); return; }   // the first shot holds until the page has faded the film in
+            if (!running) { raf2 = tick(frame); return; }   // the first shot (already drawn) holds until the page has faded the film in
             if (!t0) { t0 = now; last = now; }
+            else if (now - last < MIN_GAP) { raf2 = tick(frame); return; }
             const dt = now - last; last = now;
             if (dt > 220 && hic < 6) { hic++; t0 += dt - 33; }   // a single hiccup pauses the film instead of jumping
             if (dt > 150) { if (++slowRun >= 8) { say('bail'); return; } } else slowRun = 0;   // too slow for it: straight to the name
             const t = (now - t0) / 1000 * KS;
             if (frames < 60 && dt < 220) {
                 frames++; sumDt += dt;
-                if (frames % 12 === 0) { const avg = sumDt / 12; sumDt = 0; if (avg > 26 && slow < 3) { slow++; sz.scale *= .84; } else if (avg > 75 && slow >= 3) { say('bail'); return; } }
+                if (frames % 8 === 0) { const avg = sumDt / 8; sumDt = 0; if (avg > 24 && slow < 4) { slow++; sz.scale *= .8; } else if (avg > 75 && slow >= 3) { say('bail'); return; } }
             }
             draw(t);
             if (!wordSent && t > 3.05) { wordSent = true; say('word'); }
