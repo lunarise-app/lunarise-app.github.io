@@ -16,7 +16,7 @@ var HASH=[
 /* pass 1: nebula + milky way, drawn once into a small texture */
 /* pass 2: everything else, every frame */
 var FS='precision highp float;uniform vec2 R;uniform float T;uniform vec2 CAM;uniform vec4 P;uniform vec3 PA;uniform vec3 CA;uniform float PM;uniform float MO;uniform sampler2D uN;uniform sampler2D uA;uniform sampler2D uB;uniform sampler2D uC;uniform sampler2D uBG;uniform float MODE;uniform vec4 RK[16];uniform float RON;uniform vec3 SG;uniform vec2 LD;\n'+HASH+'\n'+[
-'vec3 SUN=vec3(-.72,.34,.60);',
+'vec3 SUN=vec3(-.60,.30,.74);',
 'float star(vec2 uv,float sc,float seed,float par,float thr,float rmax,out vec3 col){',
 ' vec2 p=(uv+CAM*par)*sc;vec2 id=floor(p);vec2 f=fract(p)-.5;',
 ' float ex=h21(id+seed);vec2 o=(vec2(h21(id+seed+1.7),h21(id+seed+9.2))-.5)*.7;',
@@ -122,7 +122,7 @@ var FS='precision highp float;uniform vec2 R;uniform float T;uniform vec2 CAM;un
 ' if(PM>.01&&P.w>4.5){col=mix(col,bhole(uv,P.xy,P.z,col),PM);}else if(PM>.01){',
 '  vec2 ce=P.xy;float rr=P.z;vec2 q=(uv-ce)/rr;float r2=dot(q,q);float r=sqrt(r2);float ty=P.w;',
 '  float ice=(ty>2.5&&ty<3.5)?1.:0.;float uran=ice*step(.4,CA.x);float tilt=ice>.5?(uran>.5?-1.71:-.49):PA.x;',
-'  float ro=ty<.5?.055:ty<1.5?.13:ty<2.5?.12:ty<3.5?(uran>.5?-.076:.08):.053;mat3 PMx=rotY(PA.y+T*ro)*rotZ(tilt);',
+'  float ro=ty<.5?.084:ty<1.5?.13:ty<2.5?.12:ty<3.5?(uran>.5?-.076:.08):.053;mat3 PMx=rotY(PA.y+T*ro)*rotZ(tilt);',
 /* Earth is lit by the real Sun: SG is the point under the Sun right now (from the date and time), carried round with the globe */
 '  vec3 SN=ty<.5?normalize(SG*PMx):SUN;',
 '  vec3 atm=ty<.5?vec3(.28,.56,1.):ty<1.5?vec3(1.,.80,.56):ty<2.5?vec3(1.,.86,.62):ty<3.5?CA:vec3(1.,.58,.38);',
@@ -142,11 +142,11 @@ var FS='precision highp float;uniform vec2 R;uniform float T;uniform vec2 CAM;un
 '  if(ty>1.5&&ty<2.5){float pz=-(nr.x*q.x+nr.y*q.y)/nr.z;vec3 Pp=vec3(q,pz);float rd=length(Pp);',
 '   if(rd>1.25&&rd<2.35){float tx=(rd-1.25)/1.10;vec3 rcol=texture2D(uB,vec2(tx,.25)).rgb;float rden=texture2D(uB,vec2(tx,.75)).r;',
 '    ringA=clamp(rden*1.25,0.,1.)*rs(1.25,1.32,rd)*rs(2.35,2.28,rd);ringA*=1.-.80*rs(1.93,1.955,rd)*rs(2.04,2.015,rd);ringA*=1.-.65*rs(2.205,2.212,rd)*rs(2.222,2.215,rd);float b=dot(Pp,SUN);float c=dot(Pp,Pp)-1.;float dsc=b*b-c;float shd=(b<0.&&dsc>0.)?1.:0.;',
-'    ringC=rcol*mix(1.,.08,shd)*(.55+.55*abs(dot(nr,SUN)));',
+'    ringC=rcol*vec3(1.,.94,.84)*mix(1.,.08,shd)*(.55+.55*abs(dot(nr,SUN)));',
 '    float zs=r2<1.?sqrt(1.-r2):-9.;ringFront=step(zs,pz);}}',
 '  if(ringA>0.&&ringFront<.5)col=mix(col,ringC,ringA*PM);',
 /* body */
-'  if(r2<1.){vec3 n=vec3(q,sqrt(1.-r2));float dif=dot(n,SN);float lit=ty<.5?rs(-.08,.30,dif):rs(-.10,.40,dif);',
+'  if(r2<1.){vec3 n=vec3(q,sqrt(1.-r2));float dif=dot(n,SN);float lit=ty<.5?rs(-.08,.30,dif):pow(max(dif,0.),1.08)*pow(n.z,.12)+rs(-.06,.05,dif)*.015;',
 '   vec3 p3=PMx*n;vec2 tu=sph(p3);vec3 day;',
 '   if(ty<.5){',
 '    float lb=.45*log2(1./max(n.z,.12));vec3 d=TXL(uA,tu,LD.x+lb).rgb;float wat=rs(.02,.22,d.b-max(d.r,d.g)*.9);d=pow(d,vec3(1.10));float lm=dot(d,vec3(.33));d=mix(vec3(lm),d,.80)*vec3(1.04,.98,.90)*.92;d=mix(d,vec3(.010,.030,.075)+d*vec3(.08,.12,.20),wat);',
@@ -158,13 +158,13 @@ var FS='precision highp float;uniform vec2 R;uniform float T;uniform vec2 CAM;un
 '    float hz=.03+.46*pow(1.-n.z,1.6);day=mix(day,vec3(.22,.36,.64)*(.004+.95*lit),hz*(1.-cl*.5));',
 '    float nl=ax.g;day+=vec3(1.,.74,.40)*(nl*1.9+nl*nl*1.4)*rs(.03,-.12,dif)*(1.-cl*.7);',
 '   }else if(ty<1.5||ty<2.5){',
-'    float jet=.0042*sin(tu.y*31.4+.6)+.0016*sin(tu.y*75.+2.);float ph0=fract(T*.022),ph1=fract(T*.022+.5);vec2 t0=tu-vec2(jet*ph0*14.,0.),t1=tu-vec2(jet*ph1*14.,0.);vec3 d=mix(texture2D(uA,t0).rgb,texture2D(uA,t1).rgb,abs(ph0-.5)*2.);d=pow(d,vec3(.95));d=mix(vec3(dot(d,vec3(.33))),d,ty<1.5?1.12:1.0);d*=ty<1.5?vec3(1.04,.97,.88):vec3(1.02,.96,.82);',
-'    day=d*(.012+1.12*lit);day*=1.+.06*sin(tu.y*170.+sin(tu.x*26.+T*.04)*1.6)*(ty<1.5?1.:.5);',
+'    float jet=.0042*sin(tu.y*31.4+.6)+.0016*sin(tu.y*75.+2.);float ph0=fract(T*.022),ph1=fract(T*.022+.5);vec2 t0=tu-vec2(jet*ph0*14.,0.),t1=tu-vec2(jet*ph1*14.,0.);vec3 d=mix(texture2D(uA,t0).rgb,texture2D(uA,t1).rgb,abs(ph0-.5)*2.);d=pow(d,vec3(.95));d=mix(vec3(dot(d,vec3(.33))),d,ty<1.5?1.12:1.0);d=mix(vec3(dot(d,vec3(.33))),d,ty<1.5?.82:.88)*(ty<1.5?vec3(1.02,.97,.90):vec3(1.,.95,.85));',
+'    day=d*(.004+1.40*lit);day*=1.+.06*sin(tu.y*170.+sin(tu.x*26.+T*.04)*1.6)*(ty<1.5?1.:.5);',
 '    if(ty>1.5){float dn=dot(nr,SUN);float tq=-dot(nr,n)/(abs(dn)>.05?dn:.05);if(tq>0.){vec3 Qs=n+SUN*tq;float rq=length(Qs);if(rq>1.25&&rq<2.35){float al=clamp(texture2D(uB,vec2((rq-1.25)/1.10,.75)).r*1.25,0.,1.)*rs(1.25,1.32,rq)*rs(2.35,2.28,rq);day*=1.-.88*al;}}}',
 '   }else{',
-'    vec3 d=texture2D(uA,tu).rgb;float lu=dot(d,vec3(.33));if(ty>3.5){d=mix(vec3(lu),d,1.1)*vec3(1.08,.90,.78);}else if(uran>.5){d=mix(vec3(lu),d,.5)*vec3(.70,.90,.94);}else{d=mix(vec3(lu),d,.6)*vec3(.36,.56,1.02);}day=d*(.012+1.12*lit);day*=1.+.035*sin(tu.y*70.+sin(tu.x*12.+T*.03)*.8);',
+'    vec3 d=texture2D(uA,tu).rgb;float lu=dot(d,vec3(.33));if(ty>3.5){d=mix(vec3(lu),d,.86)*vec3(.98,.84,.72);}else if(uran>.5){d=mix(vec3(lu),d,.5)*vec3(.70,.90,.94);}else{d=mix(vec3(lu),d,.5)*vec3(.46,.63,.93);}day=d*(.004+1.40*lit);day*=1.+.035*sin(tu.y*70.+sin(tu.x*12.+T*.03)*.8);',
 '   }',
-'   float limb=pow(n.z,.55);day*=.55+.45*limb;',
+'   float limb=pow(n.z,.55);day*=ty<.5?.55+.45*limb:.85+.15*limb;',
 '   float fre=pow(1.-n.z,2.4);day+=atm*fre*(.03+.55*lit)*aw*(ty<.5?.95:.55);',
 '   float tm=rs(.0,.2,dif)*rs(.42,.12,dif);day+=vec3(1.,.55,.28)*tm*fre*.22*aw;',
 '   float edge=rs(1.,.992,r);col=mix(col,day,edge*PM);}',
@@ -180,13 +180,13 @@ var FS='precision highp float;uniform vec2 R;uniform float T;uniform vec2 CAM;un
 
 /* hero planet per view: type 0 Earth, 1 Jupiter, 2 Saturn, 3 ice giant (c:u Uranus / n Neptune), 4 Mars, 5 black hole; position+radius landscape / portrait */
 var V={
- dashboard:{t:0,L:[.82,.44,.50],Pt:[.80,.22,.30]},
+ dashboard:{t:0,L:[.80,.44,.56],Pt:[.78,.23,.34]},
  certificates:{t:1,L:[.84,.40,.52],Pt:[.82,.20,.32]},
  reading:{t:4,L:[.86,.46,.34],Pt:[.80,.22,.20]},
  dictionary:{t:2,L:[.84,.46,.30],Pt:[.78,.20,.20]},
  grammar:{t:3,L:[.84,.42,.40],Pt:[.80,.20,.26],c:'n'},
  games:{t:5,L:[.82,.40,.40],Pt:[.80,.20,.26]},
- 'ai-chat':{t:0,L:[.84,.40,.40],Pt:[.80,.20,.26]},
+ 'ai-chat':{t:0,L:[.82,.40,.46],Pt:[.78,.21,.30]},
  profile:{t:3,L:[.84,.42,.46],Pt:[.80,.22,.30],c:'u'},
  club:{t:3,L:[.86,.40,.36],Pt:[.80,.20,.24],c:'n'},
  chess:{t:1,L:[.84,.42,.38],Pt:[.80,.20,.24]},
@@ -290,7 +290,7 @@ function faceSpin(){try{var g=sunGeo(),t=-.41,ct=Math.cos(t),st=Math.sin(t),want
   var c0=[c*ct,st,-s*ct],c1=[-c*st,ct,s*st],c2=[s,0,c];
   var v=[g[0]*c0[0]+g[1]*c0[1]+g[2]*c0[2],g[0]*c1[0]+g[1]*c1[1]+g[2]*c1[2],g[0]*c2[0]+g[1]*c2[1]+g[2]*c2[2]];
   var d=v[0]*want[0]+v[1]*want[1]+v[2]*want[2];if(d>bv){bv=d;best=a}}
- return best/2.1}catch(e){return Math.random()*6}}
+ return best/2.68}catch(e){return Math.random()*6}}
 spin=faceSpin();
 window.LRSUN=function(){var s=sunGeo();return {lat:Math.asin(s[1])*57.2958,lon:Math.atan2(-s[2],s[0])*57.2958}};
 function h11(p){p=p*.1031;p-=Math.floor(p);p*=p+33.33;p*=p+p;return p-Math.floor(p)}
@@ -343,7 +343,7 @@ function frame(ts){
  else{var ok=readyKey&&readyKey===wantKey;cur.a=ok?Math.min(1,cur.a+dt*1.6):Math.max(0,cur.a-dt*3.2);cur.x=lerp(cur.x,tgt.x,k);cur.y=lerp(cur.y,tgt.y,k);cur.r=lerp(cur.r,tgt.r,k);cur.m=tgt.m;cur.ca=tgt.ca}
  var still=false;if(SM){var got=readyKey&&readyKey===wantKey,late=ts-stillT>3000;cur.key=key;cur.t=tgt.t;cur.x=tgt.x;cur.y=tgt.y;cur.r=tgt.r;cur.m=tgt.m;cur.ca=tgt.ca;cur.a=got?1:0;cam[0]=camT[0];cam[1]=camT[1];still=(got||late)&&(nebOK||late)}
  cam[0]=lerp(cam[0],camT[0],Math.min(1,dt*2));cam[1]=lerp(cam[1],camT[1],Math.min(1,dt*2));
- var dr=Math.sin(T*.05)*.5,dr2=Math.cos(T*.037)*.4;
+ var dr=Math.sin(T*.05)*.16,dr2=Math.cos(T*.037)*.12;
  if(bgDirty)bakeBg();
  gl.useProgram(pgM);bindTex();if(!noFb){gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,bgTex);gl.activeTexture(gl.TEXTURE0)}
  gl.uniform1i(UM.uN,0);gl.uniform1i(UM.uA,1);gl.uniform1i(UM.uB,2);gl.uniform1i(UM.uC,3);gl.uniform1i(UM.uBG,4);gl.uniform1f(UM.MODE,noFb?2:1);
