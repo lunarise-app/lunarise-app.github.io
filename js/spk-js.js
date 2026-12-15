@@ -1180,9 +1180,10 @@
     }
     function clock() { clearInterval(SP.clockT); SP.clockT = setInterval(() => { const c = $('spk-clock'); if (c && SP.t0 && !SP.paused) c.textContent = mmss((Date.now() - SP.t0) / 1000); }, 500); }
     let WL = null;
-    async function wake(on) { try { if (on && 'wakeLock' in navigator) { WL = await navigator.wakeLock.request('screen'); } else if (!on && WL) { WL.release(); WL = null; } } catch (e) { } }
+    async function wake(on) { try { if (on && 'wakeLock' in navigator) { const w = await navigator.wakeLock.request('screen'); w.addEventListener('release', () => { if (WL === w) WL = null; }); if (!SP.open || SP.done) { w.release(); return; } WL = w; } else if (!on && WL) { WL.release(); WL = null; } } catch (e) { } }
 
     function openTest(exam, part, mini) {
+        SP.gen = (SP.gen || 0) + 1;   // a marking still running for an earlier test then knows it is stale
         const v = overlay(); v.classList.add('open'); v.dataset.exam = exam; document.body.classList.add('spk-lock');
         Object.assign(SP, { open: true, started: false, starting: false, paused: false, done: false, mic: true, exam, part, mini: !!mini, i: 0, ans: [], pend: [], t0: 0, name: '', nextAck: null, fuSeen: {}, fu3: 0, lastLen: 0 });
         abortAll(); TTS.dev = false; TTS.v = '';
@@ -1274,13 +1275,13 @@ Return ONLY minified JSON: {"overall":number,"score75":number,"cefr":"A1|A2|B1|B
         return null;
     }
     async function finish(early) {
-        if (SP.done) return; SP.done = true; abortAll(); TTS.stop(); STT.stop(); clearInterval(SP.clockT); wake(false); ring(null);
+        if (SP.done) return; SP.done = true; const gen = SP.gen; abortAll(); TTS.stop(); STT.stop(); clearInterval(SP.clockT); wake(false); ring(null);
         const v = $('spk'); v.querySelector('.spk-bot').hidden = true; $('spk-type').hidden = true; setState('think');
         const res = $('spk-res'); res.hidden = false; $('spk-main').hidden = true; $('spk-prog').hidden = true;
-        if (SP.pend.length) { res.innerHTML = waitHtml('Writing down your last answers…'); await Promise.race([Promise.all(SP.pend), sleep(20000)]); if (!SP.open) return; }
+        if (SP.pend.length) { res.innerHTML = waitHtml('Writing down your last answers…'); await Promise.race([Promise.all(SP.pend), sleep(20000)]); if (!SP.open || gen !== SP.gen) return; }
         if (!SP.ans.filter(a => a.a).length) { res.innerHTML = `<div class="spr"><div class="spr-empty"><h3>No answers yet</h3><p>Answer at least one question to get a score.</p><button class="spk-btn p" data-a="again">Start again</button><button class="spk-btn ghost" data-a="menu">Close</button></div></div>`; return; }
         res.innerHTML = waitHtml('Emma is marking your answers');
-        let o = aiOk() ? await aiScore() : null; if (!SP.open) return;
+        let o = aiOk() ? await aiScore() : null; if (!SP.open || gen !== SP.gen) return;
         if (!o) o = localScore();
         renderResult(o);
     }

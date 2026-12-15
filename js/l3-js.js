@@ -918,10 +918,11 @@ void main(){
     function wWant() { return WOK() && micOn() && L.vis && !document.hidden && !L.wfail && L.others.size === 0 && !L.reading; }
     function wSync() { if (wWant()) { if (!W.on) wStart(); } else if (W.on) wStop(); }
     async function wStart() {
-        if (W.on) return; W.on = true;
+        if (W.on) return; W.on = true; const my = W.gen = (W.gen || 0) + 1;   // a stop+start during the permission prompt makes the first start stale
         try {
-            W.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
-            if (!W.on) { W.stream.getTracks().forEach(t => t.stop()); return; }
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+            if (!W.on || my !== W.gen) { stream.getTracks().forEach(t => t.stop()); return; }
+            W.stream = stream; clearInterval(W.tm);
             const AC = window.AudioContext || window.webkitAudioContext; W.ctx = new AC(); const src = W.ctx.createMediaStreamSource(W.stream); W.an = W.ctx.createAnalyser(); W.an.fftSize = 1024; src.connect(W.an);
             const buf = new Uint8Array(W.an.fftSize); W.voice = 0; W.last = 0; W.floor = 0.012; W.rec = null;
             W.tm = setInterval(() => {

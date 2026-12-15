@@ -423,8 +423,10 @@
         const t0 = Date.now();
         await Promise.race([Promise.all(transcribing.map(p => p && p.catch(() => ''))), new Promise(r => setTimeout(r, 55000))]); /* both transcription tries (25 s each) fit inside this wait, so no spoken answer is scored as empty just for being slow */
         S.sp.forEach((x, i) => { if (x && !x.t && transcribing[i]) transcribing[i].then(t => { x.t = t; }); });
-        let res = S.res || await analyse();
-        if (!res) res = localScore();
+        let res = null;
+        try { res = S.res || await analyse(); } catch (e) { console.warn('[level test]', e); }
+        if (!res) { try { res = localScore(); } catch (e) { console.warn('[level test]', e); } }
+        if (!res) { clearInterval(tick); toast('Something went wrong with the test. You can take it again from your Profile.'); return skip(); }
         await new Promise(r => setTimeout(r, Math.max(0, 3200 - (Date.now() - t0))));
         clearInterval(tick); S.res = res; save(); go('done');
     }
@@ -460,8 +462,10 @@
         let wb = ww < 30 ? 4 : ww < 50 ? 4.5 : ww < 70 ? 5.5 : ww < 90 ? 6 : 6.5; if (ww >= 50 && wu / ww > .6) wb += .5;
         const wri = f.W.skipped ? null : { band: wb, note: 'This is a rough estimate from the length and variety of your ' + ww + ' words. The AI examiner could not read it.' };
         let sb = words < 20 ? 3.5 : words < 60 ? 4.5 : words < 120 ? 5.5 : words < 200 ? 6 : 6.5; if (words > 60 && uniq / Math.max(1, words) > .55) sb += .5;
-        const parts = [[gb, .15], [rb, .15], [sb, .35]]; if (lis) parts.push([lis.band, .15]); if (wri) parts.push([wri.band, .2]); const wsum = parts.reduce((a, x) => a + x[1], 0), band = Math.round(parts.reduce((a, x) => a + x[0] * x[1], 0) / wsum * 2) / 2;
-        return { band, cefr: cefrOf(band), listening: lis, writing: wri, grammar: { band: gb, note: g + ' of 5 grammar answers were right.' }, reading: { band: rb, note: r + ' of 3 reading answers were right.' }, speaking: { band: sb, note: words ? 'You spoke about ' + words + ' words in total.' : 'Your speaking could not be heard, so this part is a rough guess.' }, strengths: [], improve: ['Speak for longer: aim for 3–4 sentences in every answer.', 'Use linking words: because, however, for example.'], answers: [], summary: 'This is an estimate made on your device, because the AI examiner could not be reached. Take the test again later in Profile for a full AI result.', local: 1 };
+        /* the learner spoke but the recordings could not be written down (no internet, server busy): speaking is not counted, rather than scored as silence */
+        const unheard = !words && (S.sp || []).some(x => x && x.dur > 0 && !x.typed);
+        const parts = unheard ? [[gb, .15], [rb, .15]] : [[gb, .15], [rb, .15], [sb, .35]]; if (lis) parts.push([lis.band, .15]); if (wri) parts.push([wri.band, .2]); const wsum = parts.reduce((a, x) => a + x[1], 0), band = Math.round(parts.reduce((a, x) => a + x[0] * x[1], 0) / wsum * 2) / 2;
+        return { band, cefr: cefrOf(band), listening: lis, writing: wri, grammar: { band: gb, note: g + ' of 5 grammar answers were right.' }, reading: { band: rb, note: r + ' of 3 reading answers were right.' }, speaking: { band: unheard ? band : sb, note: words ? 'You spoke about ' + words + ' words in total.' : unheard ? 'Your recordings could not be checked (no connection), so speaking is not counted in this band. Try the speaking test again later.' : 'Your speaking could not be heard, so this part is a rough guess.' }, strengths: [], improve: ['Speak for longer: aim for 3–4 sentences in every answer.', 'Use linking words: because, however, for example.'], answers: [], summary: 'This is an estimate made on your device, because the AI examiner could not be reached. Take the test again later in Profile for a full AI result.', local: 1 };
     }
 
     /* ---------- 8 · the result ---------- */
