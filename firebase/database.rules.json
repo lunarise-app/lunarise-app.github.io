@@ -138,13 +138,65 @@
       "dm": {
         "$cid": {
           ".read": "auth != null && ($cid.beginsWith(auth.uid + '_') || $cid.endsWith('_' + auth.uid))",
-          ".write": "auth != null && ($cid.beginsWith(auth.uid + '_') || $cid.endsWith('_' + auth.uid)) && root.child('club/fr/' + auth.uid + '/' + $cid.replace(auth.uid, '').replace('_', '')).exists() && !root.child('club/blk/' + $cid.replace(auth.uid, '').replace('_', '') + '/' + auth.uid).exists()",
           "m": {
             ".indexOn": [
-              "t"
+              "t",
+              "ex"
             ],
             "$id": {
-              ".validate": "newData.val() === null || (newData.child('u').val() === auth.uid && newData.child('e').val() === 1 && newData.child('c').isString() && newData.child('c').val().length < 40000)"
+              ".validate": "newData.child('u').val() === auth.uid && newData.child('e').val() === 1 && newData.child('c').isString() && newData.child('c').val().length < 40000 && (!newData.child('ex').exists() || (newData.child('ex').isNumber() && newData.child('ex').val() > 0))",
+              ".write": "auth != null && ($cid.beginsWith(auth.uid + '_') || $cid.endsWith('_' + auth.uid)) && root.child('club/fr/' + auth.uid + '/' + $cid.replace(auth.uid, '').replace('_', '')).exists() && !root.child('club/blk/' + $cid.replace(auth.uid, '').replace('_', '') + '/' + auth.uid).exists() && (!data.exists() || data.child('u').val() === auth.uid || (!newData.exists() && (data.child('e').val() !== 1 || (data.child('ex').isNumber() && data.child('ex').val() <= now))))"
+            }
+          },
+          "rx": {
+            "$mid": {
+              ".write": "auth != null && ($cid.beginsWith(auth.uid + '_') || $cid.endsWith('_' + auth.uid)) && root.child('club/fr/' + auth.uid + '/' + $cid.replace(auth.uid, '').replace('_', '')).exists() && !root.child('club/blk/' + $cid.replace(auth.uid, '').replace('_', '') + '/' + auth.uid).exists() && !newData.exists() && (!root.child('club/dm/' + $cid + '/m/' + $mid).exists() || root.child('club/dm/' + $cid + '/m/' + $mid).child('u').val() === auth.uid || (root.child('club/dm/' + $cid + '/m/' + $mid).child('ex').isNumber() && root.child('club/dm/' + $cid + '/m/' + $mid).child('ex').val() <= now))",
+              "$u": {
+                ".write": "auth != null && ($cid.beginsWith(auth.uid + '_') || $cid.endsWith('_' + auth.uid)) && root.child('club/fr/' + auth.uid + '/' + $cid.replace(auth.uid, '').replace('_', '')).exists() && !root.child('club/blk/' + $cid.replace(auth.uid, '').replace('_', '') + '/' + auth.uid).exists() && $u === auth.uid",
+                ".validate": "newData.isString() && newData.val().beginsWith('E1:') && newData.val().length < 600"
+              }
+            }
+          },
+          "pin": {
+            ".write": "auth != null && ($cid.beginsWith(auth.uid + '_') || $cid.endsWith('_' + auth.uid)) && root.child('club/fr/' + auth.uid + '/' + $cid.replace(auth.uid, '').replace('_', '')).exists() && !root.child('club/blk/' + $cid.replace(auth.uid, '').replace('_', '') + '/' + auth.uid).exists()",
+            ".validate": "newData.hasChildren(['u','t','s']) && newData.child('u').val() === auth.uid && newData.child('s').isString() && newData.child('s').val().beginsWith('E1:') && newData.child('s').val().length < 1500",
+            "u": {
+              ".validate": true
+            },
+            "t": {
+              ".validate": true
+            },
+            "s": {
+              ".validate": true
+            },
+            "$other": {
+              ".validate": false
+            }
+          },
+          "ttl": {
+            ".write": "auth != null && ($cid.beginsWith(auth.uid + '_') || $cid.endsWith('_' + auth.uid)) && root.child('club/fr/' + auth.uid + '/' + $cid.replace(auth.uid, '').replace('_', '')).exists() && !root.child('club/blk/' + $cid.replace(auth.uid, '').replace('_', '') + '/' + auth.uid).exists()",
+            ".validate": "newData.hasChildren(['s','u','t']) && newData.child('u').val() === auth.uid && (newData.child('s').val() === 0 || newData.child('s').val() === 3600 || newData.child('s').val() === 86400 || newData.child('s').val() === 604800)",
+            "s": {
+              ".validate": true
+            },
+            "u": {
+              ".validate": true
+            },
+            "t": {
+              ".validate": true
+            },
+            "$other": {
+              ".validate": false
+            }
+          },
+          "r": {
+            "$u": {
+              ".write": "auth != null && ($cid.beginsWith(auth.uid + '_') || $cid.endsWith('_' + auth.uid)) && root.child('club/fr/' + auth.uid + '/' + $cid.replace(auth.uid, '').replace('_', '')).exists() && !root.child('club/blk/' + $cid.replace(auth.uid, '').replace('_', '') + '/' + auth.uid).exists() && $u === auth.uid"
+            }
+          },
+          "ty": {
+            "$u": {
+              ".write": "auth != null && ($cid.beginsWith(auth.uid + '_') || $cid.endsWith('_' + auth.uid)) && root.child('club/fr/' + auth.uid + '/' + $cid.replace(auth.uid, '').replace('_', '')).exists() && !root.child('club/blk/' + $cid.replace(auth.uid, '').replace('_', '') + '/' + auth.uid).exists() && $u === auth.uid"
             }
           }
         }
