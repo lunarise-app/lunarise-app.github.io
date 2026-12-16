@@ -265,10 +265,49 @@ html.lt-full #lt{position:fixed;left:0;right:0;top:var(--lt-top,0px);height:var(
 #lt .lt-lb .x{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:14px}
 #lt .lt-lb .pv,#lt .lt-lb .nx{position:absolute;top:50%;translate:0 -50%}#lt .lt-lb .pv{left:10px}#lt .lt-lb .nx{right:10px}
 @media (prefers-reduced-motion:reduce){#lt *{animation:none!important;transition:none!important}}
+#lt .lt-caret{display:inline-block;width:.55em;height:1.05em;margin-left:2px;vertical-align:-.15em;border-radius:3px;background:linear-gradient(180deg,var(--a),#ff4f8b);animation:ltblink .9s steps(2) infinite}
+@keyframes ltblink{50%{opacity:.15}}
+#lt .lt-m.typing .lt-acts,#lt .lt-m.typing .lt-nx{visibility:hidden}
+#lt .lt-code pre code{background:none;padding:0;border-radius:0;font-size:inherit}
+@media (max-width:600px){#lt .lt-acts button>span{display:none}#lt .lt-acts{gap:0}#lt .lt-acts button{padding:0 9px}}
+#lt .lt-acts{flex-wrap:wrap}
+#lt .lt-ver{display:inline-flex;align-items:center;gap:0;margin:0 2px;color:var(--mu);font-size:12.5px}
+#lt .lt-ver em{font-style:normal;font-variant-numeric:tabular-nums;padding:0 2px}
+#lt .lt-ver button{width:28px;padding:0!important;justify-content:center}
+#lt .lt-ver button:disabled{opacity:.3;cursor:default;background:none!important}
+#lt .lt-m.u.editing{align-items:stretch}#lt .lt-m.u.editing .lt-uacts{display:none}
+#lt .lt-ed{width:min(100%,640px);margin-left:auto;border-radius:20px;border:1px solid rgba(255,122,89,.5);background:#1d1714;padding:10px 12px;box-shadow:0 0 0 4px rgba(255,122,89,.1)}
+#lt .lt-ed textarea{width:100%;resize:none;font-size:var(--fs);line-height:1.55;min-height:70px;display:block}
+#lt .lt-ed>div{display:flex;align-items:center;gap:8px;margin-top:8px}
+#lt .lt-ed small{flex:1;color:var(--mu);font-size:11.5px}
+#lt .lt-ed .lt-btn{height:34px;padding:0 14px}
+#lt .lt-docp{position:absolute;inset:0;z-index:26;display:flex;flex-direction:column;background:linear-gradient(180deg,#191513,#100e0d);animation:ltin .3s ease both}
+#lt .lt-dh{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--ln);flex:none}
+#lt .lt-dh b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#lt .lt-dh small{color:var(--mu);font-size:11.5px}
+#lt .lt-dh .lt-ib{width:36px;height:36px}
+#lt .lt-dic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(255,122,89,.25),rgba(124,196,255,.18));color:var(--a2);flex:none}
+#lt .lt-db{flex:1;min-height:0;overflow-y:auto;padding:22px 18px 40px}
+#lt .lt-doca{max-width:680px;margin:0 auto;border-left:0;padding:0;font-family:Charter,'Iowan Old Style',Georgia,serif;font-size:calc(var(--fs) + 1px);line-height:1.75}
+#lt .lt-doca h4{font-family:var(--rf)}
+@media (min-width:1000px){#lt .lt-docp{position:relative;inset:auto;flex:0 0 min(600px,46%);border-left:1px solid var(--ln);animation:ltslide .35s cubic-bezier(.2,.8,.2,1) both}#lt.doc .lt-side{display:none}}
+@keyframes ltslide{from{transform:translateX(30px);opacity:0}}
+#lt .lt-h2{margin:16px 0 8px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--a2)}
+#lt .lt-hint{color:var(--mu);font-size:12.5px;margin:-4px 0 8px}
+#lt .lt-stys{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px}
+#lt .lt-stys button{text-align:left;padding:10px 12px;border-radius:14px;border:1px solid var(--ln);background:var(--p1)}
+#lt .lt-stys button b{display:block;font-size:13.5px}#lt .lt-stys button small{color:var(--mu);font-size:11.5px}
+#lt .lt-stys button.on{border-color:var(--a);background:rgba(255,122,89,.12)}
+#lt .lt-tal{display:block;font-size:13px;font-weight:700;margin:8px 0}
+#lt .lt-ta{display:block;width:100%;margin-top:6px;resize:vertical;min-height:58px;font-weight:400!important;font-size:13.5px!important;line-height:1.45;padding:9px 12px!important;border-radius:14px!important;border:1px solid var(--ln)!important;background:var(--p1)!important}
+#lt .lt-ta:focus{border-color:rgba(255,122,89,.6)!important}
+#lt .lt-keys>div{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--ln);font-size:14px}
+#lt kbd{font:600 12px ui-monospace,monospace;padding:3px 7px;border-radius:7px;background:var(--p2);border:1px solid var(--ln);border-bottom-width:2px}
 `;
 
 /* ---------- settings and modes ---------- */
-const SET = () => Object.assign({ q: 'smart', len: 'long', pics: 'auto', pm: 'tutor', read: 0, fs: 'm' }, U().axSet || {});
+const SET = () => Object.assign({ q: 'smart', len: 'long', pics: 'auto', pm: 'tutor', read: 0, fs: 'm', sty: 'normal', me: '', how: '', type: 1 }, U().axSet || {});
+const STYLES = { normal: ['Normal', 'Balanced, clear answers', ''], simple: ['Simple', 'Easy words, short sentences', 'STYLE: use very simple English-learner friendly wording, short sentences and one easy example.'], explain: ['Explanatory', 'Teaches step by step', 'STYLE: teach like a patient teacher: explain the reasoning step by step, give examples and end with a one-line summary.'], formal: ['Formal', 'Academic, IELTS-style', 'STYLE: write in a formal, academic register suitable for IELTS and university work.'], friendly: ['Friendly', 'Warm and encouraging', 'STYLE: be warm, casual and encouraging, like a friendly older student; light emoji are fine.'] };
 function setSet(k, v) { U().axSet = Object.assign(SET(), { [k]: v }); save(); }
 const MODES = {
     tutor: { fa: 'fa-comments', ic: '💬', c: '#ff7a59', n: 'Tutor', d: 'Any question, any subject', p: '',
@@ -315,7 +354,7 @@ FILES: an attached file's text is between <<<FILE and FILE>>>. Read all of it an
 PICTURES: the app shows real photos from Wikipedia and Wikimedia Commons under your answer. ${s.pics === 'auto' ? 'When pictures would really help (animals, plants, places, buildings, people, objects, food, art, inventions, science phenomena, history) or' : 'Only'} when the user asks to see pictures, add a line [[IMG: search words | search words]] (1-3 short English searches). Never say you cannot show pictures.
 QUIZ: when the user asks for a quiz, test or practice questions, write one short line, then ONE line [[QUIZ: {"t":"short title","q":[{"q":"question","o":["option","option","option","option"],"a":0,"why":"one short reason in ${L}"}]}]] with 5 questions (valid JSON on one line, "a" = index of the right option). Do not repeat the questions in the text.
 ${first ? `TITLE: this is the first message of a new chat. Add a line [[TITLE: one emoji + a 2-5 word title in ${L}]].\n` : ''}FOLLOW-UPS: add a line [[NEXT: question | question | question]] with 2-3 short follow-up questions the learner may want to ask next, in ${L}.
-${p.p}`;
+${p.p}${(STYLES[s.sty] || STYLES.normal)[2] ? '\n' + STYLES[s.sty][2] : ''}${s.me ? '\nABOUT THE LEARNER (written by them; use it when it helps): ' + String(s.me).slice(0, 600) : ''}${s.how ? '\nHOW THE LEARNER WANTS ANSWERS (follow it unless it breaks the rules above): ' + String(s.how).slice(0, 600) : ''}`;
 }
 function parse(t) {
     const o = { imgs: [], title: '', next: [], quiz: null };
@@ -337,7 +376,7 @@ function parse(t) {
 const PIC_ASK = /(rasm|surat|tasvir|ko['ʻ’`‘]?rsat|foto|photo|picture|\bpics?\b|image|show me|покажи|фото|картин|изображ|تصویر|صورة|छवि|तस्वीर|图片|照片|imagen)/iu;
 function msgText(m) { let t = String(m.t || ''); const ft = (LIVE.get(m) && LIVE.get(m).ft) || m.ft; if (ft) t = ft + '\n\n' + t; if (m.qz) t += '\n[A quiz was shown: ' + m.qz.q.map((x) => x.q).join(' / ').slice(0, 400) + ']'; return t; }
 let AB = null, STOPPED = false, BUSY = false;
-async function ask(chat) {
+async function ask(chat, hint) {
     const s = SET(), ctx = aiCtx(), first = chat.msgs.filter((m) => m.r === 'u').length === 1;
     const last = chat.msgs[chat.msgs.length - 1], imgs = (LIVE.get(last) || {}).imgs || [];
     let msgs = chat.msgs.slice(-18).map((m) => ({ role: m.r === 'u' ? 'user' : 'assistant', content: msgText(m) }));
@@ -347,7 +386,7 @@ async function ask(chat) {
     if (JSON.stringify(msgs).length > budget) msgs[msgs.length - 1].content = String(msgs[msgs.length - 1].content).slice(0, budget - 2000);
     if (imgs.length) msgs[msgs.length - 1].content = [{ type: 'text', text: String(msgs[msgs.length - 1].content) }].concat(imgs.map((u) => ({ type: 'image_url', image_url: { url: u } })));
     msgs = aiTail('tutor', msgs, ctx);
-    { const L = msgs[msgs.length - 1], note = '\n[Write any [[IMG: …]] search words in English. End your reply with ' + (first ? 'the [[TITLE: …]] line and ' : '') + 'the [[NEXT: … | … | …]] line.]'; if (L && typeof L.content === 'string') L.content += note; else if (L && Array.isArray(L.content)) L.content = L.content.concat([{ type: 'text', text: note.trim() }]); }
+    { const L = msgs[msgs.length - 1], note = (hint ? '\n[The learner did not like your previous answer to this: ' + hint + ' Write a better answer.]' : '') + '\n[Write any [[IMG: …]] search words in English. End your reply with ' + (first ? 'the [[TITLE: …]] line and ' : '') + 'the [[NEXT: … | … | …]] line.]'; if (L && typeof L.content === 'string') L.content += note; else if (L && Array.isArray(L.content)) L.content = L.content.concat([{ type: 'text', text: note.trim() }]); }
     const key = aiKey(); if (!key) throw { code: 'noai' };
     if (imgs.length && !aiOwnKey() && LR_AI_PROXY) {
         /* photos go through the server's tutor route (it takes big images); the extra rules ride along as a system message */
@@ -358,7 +397,7 @@ async function ask(chat) {
     const body = { model: s.q === 'fast' ? 'gpt-4o-mini' : 'gpt-4o', temperature: .6, max_tokens: s.len === 'long' ? 3500 : 1200, messages: [{ role: 'system', content: sys }].concat(msgs) };
     const c = AB || new AbortController(), to = setTimeout(() => c.abort(), 90000); let r;
     try { r = await lrAIFetch('https://api.openai.com/v1/chat/completions', { method: 'POST', signal: c.signal, hi: true, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key }, body: JSON.stringify(body) }); } finally { clearTimeout(to); }
-    if (!r.ok) { if (r.status === 404 && body.model === 'gpt-4o') { setSet('q', 'fast'); return ask(chat); } throw { code: r.status === 401 ? 'key' : r.status === 429 ? 'quota' : 'upstream' }; }
+    if (!r.ok) { if (r.status === 404 && body.model === 'gpt-4o') { setSet('q', 'fast'); return ask(chat, hint); } throw { code: r.status === 401 ? 'key' : r.status === 429 ? 'quota' : 'upstream' }; }
     const j = await r.json(); return (j.choices && j.choices[0] && j.choices[0].message.content) || '';
 }
 async function mini(sys, user, max) {
@@ -559,7 +598,7 @@ function shell() {
 function paintTop() {
     if (!root) return; const c = cur(), l = trL(aiLang());
     $('#lt-flag', root).textContent = l.f + ' ' + (l.c === 'en' ? 'EN' : l.c.slice(0, 2).toUpperCase());
-    $('#lt-sub', root).textContent = c.msgs.length ? ((c.ic ? c.ic + ' ' : '') + (c.title || 'New chat')) : MODES[modeOf(c)].n + ' · ' + (SET().q === 'fast' ? 'Fast' : 'Smart');
+    $('#lt-sub', root).textContent = c.msgs.length ? ((c.ic ? c.ic + ' ' : '') + (c.title || 'New chat')) : MODES[modeOf(c)].n + ' · ' + (SET().q === 'fast' ? 'Fast' : 'Smart') + (SET().sty !== 'normal' && STYLES[SET().sty] ? ' · ' + STYLES[SET().sty][0] : '');
     root.classList.toggle('fs-s', SET().fs === 's'); root.classList.toggle('fs-l', SET().fs === 'l');
     const i = $('#ai-chat-input', root); if (i) i.dir = l.rtl ? 'rtl' : 'auto';
     const off = $('#lt-off', root); if (off) off.hidden = navigator.onLine !== false;
@@ -619,9 +658,12 @@ function msgHtml(c, m, i) {
         '<div class="lt-acts"><button type="button" data-a="say" data-i="' + i + '" aria-label="Listen"><i class="fa-solid fa-volume-high"></i><span>Listen</span></button><button type="button" data-a="copy" data-i="' + i + '" aria-label="Copy"><i class="fa-regular fa-copy"></i><span>Copy</span></button>' +
         '<button type="button" class="' + (m.bm ? 'on' : '') + '" data-a="bm" data-i="' + i + '" aria-label="Save answer"><i class="fa-' + (m.bm ? 'solid' : 'regular') + ' fa-bookmark"></i><span>' + (m.bm ? 'Saved' : 'Save') + '</span></button>' +
         (!m.gal && !m.galq ? '<button type="button" data-a="pics" data-i="' + i + '" aria-label="Pictures"><i class="fa-regular fa-image"></i><span>Pictures</span></button>' : '') +
+        (String(m.t || '').length > 500 ? '<button type="button" data-a="doc" data-i="' + i + '" aria-label="Open as a document"><i class="fa-solid fa-up-right-and-down-left-from-center"></i><span>Open</span></button>' : '') +
+        '<button type="button" class="' + (m.fb === 1 ? 'on' : '') + '" data-a="fbup" data-i="' + i + '" aria-label="Good answer"><i class="fa-' + (m.fb === 1 ? 'solid' : 'regular') + ' fa-thumbs-up"></i></button><button type="button" class="' + (m.fb === -1 ? 'on' : '') + '" data-a="fbdown" data-i="' + i + '" aria-label="Bad answer"><i class="fa-' + (m.fb === -1 ? 'solid' : 'regular') + ' fa-thumbs-down"></i></button>' +
         (lastA ? '<button type="button" data-a="again" aria-label="Try again"><i class="fa-solid fa-rotate-right"></i></button>' : '') +
+        (lastA && m.vs && m.vs.length > 1 ? '<span class="lt-ver"><button type="button" data-a="ver" data-i="' + i + '" data-d="-1" aria-label="Previous version"' + (m.vi ? '' : ' disabled') + '><i class="fa-solid fa-chevron-left"></i></button><em>' + (m.vi + 1) + ' / ' + m.vs.length + '</em><button type="button" data-a="ver" data-i="' + i + '" data-d="1" aria-label="Next version"' + (m.vi < m.vs.length - 1 ? '' : ' disabled') + '><i class="fa-solid fa-chevron-right"></i></button></span>' : '') +
         '<button type="button" data-a="more" data-i="' + i + '" aria-label="More"><i class="fa-solid fa-ellipsis"></i></button></div>' +
-        (lastA && m.nx && m.nx.length ? '<div class="lt-nx">' + m.nx.map((q, k) => '<button type="button" dir="auto" data-a="next" data-k="' + k + '"><i class="fa-solid fa-arrow-turn-down-right"></i>' + E(q) + '</button>').join('') + '</div>' : '');
+        (lastA && m.nx && m.nx.length ? '<div class="lt-nx">' + m.nx.map((q, k) => '<button type="button" dir="auto" data-a="next" data-k="' + k + '"><i class="fa-solid fa-arrow-right-long"></i>' + E(q) + '</button>').join('') + '</div>' : '');
 }
 function paint(c, m, i) {
     const w = $('#lt-wrap', root); if (!w) return null;
@@ -690,30 +732,125 @@ async function send(textOverride) {
     if (navigator.onLine === false) { errBox({ code: 'net' }); return; }
     await answer(c, PIC_ASK.test(msg));
 }
-async function answer(c, wantPics) {
+async function answer(c, wantPics, opt) {
+    opt = opt || {};
     c.msgs.forEach((x, i) => { if (x.nx && x.r === 'a') { const d = $('.lt-m[data-i="' + i + '"] .lt-nx', root); if (d) d.remove(); } });
     $$('.lt-tmp', root).forEach((x) => x.remove());
     BUSY = true; aiBusy = true; busyUi(true); think(true); AB = new AbortController(); STOPPED = false;
     try {
         let out;
-        try { out = await ask(c); } catch (e) { if (STOPPED) throw { code: 'stopped' }; if (e && e.name === 'AbortError') throw { code: 'net' }; throw e; }
+        try { out = await ask(c, opt.hint); } catch (e) { if (STOPPED) throw { code: 'stopped' }; if (e && e.name === 'AbortError') throw { code: 'net' }; throw e; }
         if (STOPPED) throw { code: 'stopped' };
         const o = parse(out); think(false);
         const a = { r: 'a', t: o.text || (o.quiz ? '' : '…'), ts: Date.now() }; if (o.next.length) a.nx = o.next; if (o.quiz) a.qz = o.quiz;
+        if (opt.vs && opt.vs.length) { a.vs = opt.vs.concat([{}]).slice(-MAX_VER); a.vi = a.vs.length - 1; }
         c.msgs.push(a); c.msgs = c.msgs.slice(-80); c.ts = Date.now();
         if (o.title && c.msgs.filter((x) => x.r === 'u').length === 1 && !c.named) { const em = /^\p{Extended_Pictographic}️?/u.exec(o.title); c.ic = em ? em[0] : ''; c.title = o.title.replace(/^\p{Extended_Pictographic}️?\s*/u, '').slice(0, 48) || c.title; }
-        save(); const i = c.msgs.indexOf(a); const d = cur() === c ? paint(c, a, i) : null; reveal(d);
-        if (d) { const top = d.offsetTop - 8; st.scrollTop = Math.min(top, st.scrollHeight); }
-        paintTop(); sidePaint();
+        save(); const i = c.msgs.indexOf(a); paintTop(); sidePaint();
+        const d = cur() === c ? paint(c, a, i) : null;
+        if (d) { st.scrollTop = Math.max(0, d.offsetTop - 8); await typeOut(d, a); if (cur() === c) paint(c, a, i); }
         try { pfFeed('ai', 'Practised with Luna Tutor'); } catch (e) { }
         BUSY = false; aiBusy = false; AB = null; busyUi(false);
         if (SET().read || VOICE.on) say(i, VOICE.on);
         (async () => { try { let qs = o.imgs; if (!qs.length && wantPics) { const q = (c.msgs[i - 1] || {}).t || ''; qs = await askQueries(q, a.t.slice(0, 1500)); } if (qs && qs.length) picsFor(c, a, qs); } catch (x) { } })();
     } catch (e) {
         think(false); BUSY = false; aiBusy = false; AB = null; busyUi(false);
-        errBox(e); save(); if (VOICE.on) voiceState('idle', 'Something went wrong. Tap to try again.');
+        if (opt.prev && c.msgs[c.msgs.length - 1] !== opt.prev) { c.msgs.push(opt.prev); if (cur() === c) paint(c, opt.prev, c.msgs.length - 1); }
+        if (!(opt.prev && e && e.code === 'stopped')) errBox(e);
+        save(); if (VOICE.on) voiceState('idle', 'Something went wrong. Tap to try again.');
     }
     downBtn();
+}
+/* the answer is written out live, like a person typing; tap stop to show it all at once */
+let TYPE = null;
+function typeOut(d, m) {
+    const box = d && $('.lt-ans', d), full = String(m.t || '');
+    if (!box || !SET().type || full.length < 60 || matchMedia('(prefers-reduced-motion: reduce)').matches) { reveal(d); return Promise.resolve(); }
+    const me = TYPE = { stop: false }, total = full.length, dur = Math.min(3200, 450 + total * 1.6), t0 = performance.now();
+    d.classList.add('typing'); let last = -1;
+    return new Promise((res) => {
+        const done = () => { d.classList.remove('typing'); if (TYPE === me) TYPE = null; res(); };
+        const step = (now) => {
+            if (me.stop || !d.isConnected) { done(); return; }
+            const k = Math.min(1, (now - t0) / dur);
+            let n = k >= 1 ? total : Math.floor(total * (1 - Math.pow(1 - k, 1.35)));
+            if (n < total) { const sp = full.indexOf(' ', n); n = sp < 0 ? total : sp; }
+            if (n !== last) {
+                last = n; let part = full.slice(0, n); if ((part.match(/```/g) || []).length % 2) part += '\n```';
+                const near = st.scrollHeight - st.scrollTop - st.clientHeight < 140;
+                box.innerHTML = md(part) + (n < total ? '<span class="lt-caret"></span>' : '');
+                if (near && d.offsetTop + d.offsetHeight > st.scrollTop + st.clientHeight) st.scrollTop = st.scrollHeight;
+            }
+            if (k >= 1) done(); else requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+    });
+}
+const MAX_VER = 6;
+const snap = (m) => JSON.parse(JSON.stringify({ t: m.t, nx: m.nx || null, qz: m.qz || null, qa: m.qa || null, qi: m.qi || 0, qdone: m.qdone || 0, gal: m.gal || null, fb: m.fb || 0 }));
+function setVer(m, k) {
+    if (!m.vs || k < 0 || k >= m.vs.length || k === m.vi) return;
+    m.vs[m.vi] = snap(m); const v = m.vs[k] || {};
+    ['t', 'nx', 'qz', 'qa', 'qi', 'qdone', 'gal', 'fb'].forEach((f) => { if (v[f] == null || v[f] === 0) delete m[f]; else m[f] = v[f]; });
+    if (m.t == null) m.t = '…'; m.vi = k; m.galq = null; save();
+}
+function regen(hint) {
+    if (BUSY) return; const c = cur(), prev = c.msgs[c.msgs.length - 1]; if (!prev || prev.r !== 'a') return;
+    let vs; if (prev.vs) { prev.vs[prev.vi] = snap(prev); vs = prev.vs.slice(); } else vs = [snap(prev)];
+    c.msgs.pop(); const d = $('.lt-m[data-i="' + c.msgs.length + '"]', root); if (d) d.remove();
+    if (!aiReady()) { c.msgs.push(prev); render(); errBox({ code: 'noai' }); return; }
+    answer(c, false, { vs, prev, hint });
+}
+/* edit a question in place, then ask again from there */
+function editOpen(i) {
+    const c = cur(), m = c.msgs[i]; if (BUSY || !m || m.r !== 'u') return;
+    const d = $('.lt-m[data-i="' + i + '"]', root); if (!d) return; const ub = $('.lt-ub', d); if (!ub) return;
+    $$('.lt-ed', root).forEach((x) => { const dd = x.closest('.lt-m'); if (dd) paint(c, c.msgs[+dd.dataset.i], +dd.dataset.i); });
+    d.classList.add('editing');
+    ub.outerHTML = '<div class="lt-ed"><textarea dir="auto" aria-label="Edit your message">' + E(String(m.t || '').replace(/^📷\s*/, '')) + '</textarea><div><small>' + ((m.att || []).length ? 'Your attachments stay with it · ' : '') + 'Luna answers again from here</small><button type="button" class="lt-btn" data-a="edcancel" data-i="' + i + '">Cancel</button><button type="button" class="lt-btn pri" data-a="edsave" data-i="' + i + '">Send</button></div></div>';
+    const ta = $('.lt-ed textarea', d); ta.style.height = Math.min(260, Math.max(70, ta.scrollHeight)) + 'px'; ta.focus(); try { ta.setSelectionRange(ta.value.length, ta.value.length); } catch (e) { }
+}
+function editSave(i) {
+    const c = cur(), m = c.msgs[i], ta = $('.lt-m[data-i="' + i + '"] .lt-ed textarea', root); if (BUSY || !m || !ta) return;
+    const t = ta.value.trim(); if (!t) { ta.focus(); return; }
+    const nm = { r: 'u', t, ts: Date.now() }; if (m.att) nm.att = m.att; if (m.ft) nm.ft = m.ft; const lv = LIVE.get(m); if (lv) LIVE.set(nm, lv);
+    c.msgs = c.msgs.slice(0, i); c.msgs.push(nm); c.ts = Date.now(); save(); render();
+    if (!aiReady()) { errBox({ code: 'noai' }); return; }
+    if (navigator.onLine === false) { errBox({ code: 'net' }); return; }
+    answer(c, PIC_ASK.test(t));
+}
+/* a long answer opens as a clean document beside the chat */
+let DOC = null;
+function docTitle(c, m) { const h = /^#{1,3}\s+(.+)$/m.exec(String(m.t || '')); return (h ? h[1].replace(/[*`]/g, '') : c.title || 'Luna Tutor').slice(0, 70); }
+function docOpen(i) {
+    const c = cur(), m = c.msgs[i]; if (!m || m.r !== 'a') return; docClose(); DOC = { c, m, i };
+    const p = D.createElement('div'); p.className = 'lt-docp'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', 'Document');
+    const words = String(m.t).split(/\s+/).filter(Boolean).length;
+    p.innerHTML = '<div class="lt-dh"><span class="lt-dic"><i class="fa-solid fa-file-lines"></i></span><span style="min-width:0;flex:1"><b>' + E(docTitle(c, m)) + '</b><small>' + words + ' words · ' + Math.max(1, Math.round(words / 200)) + ' min read</small></span>' +
+        '<button type="button" class="lt-ib" data-a="dcopy" aria-label="Copy"><i class="fa-regular fa-copy"></i></button><button type="button" class="lt-ib" data-a="ddl" aria-label="Download"><i class="fa-solid fa-download"></i></button><button type="button" class="lt-ib" data-a="dprint" aria-label="Print or save as PDF"><i class="fa-solid fa-print"></i></button><button type="button" class="lt-ib" data-a="dclose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div>' +
+        '<div class="lt-db"><article class="lt-ans lt-doca" dir="auto">' + md(m.t) + '</article></div>';
+    $('.lt-body', root).appendChild(p); root.classList.add('doc');
+}
+function docClose() { const p = $('.lt-docp', root); if (p) p.remove(); DOC = null; if (root) root.classList.remove('doc'); }
+function fileName(t, ext) { return (String(t).replace(/[^\p{L}\p{N} _-]/gu, '').trim().replace(/\s+/g, '-').slice(0, 50) || 'luna') + ext; }
+function download(name, text, type) {
+    try { const u = URL.createObjectURL(new Blob([text], { type: (type || 'text/markdown') + ';charset=utf-8' })), a = D.createElement('a'); a.href = u; a.download = name; D.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); toast('Downloaded ' + name); } catch (e) { toast('Could not download'); }
+}
+function printDoc(title, html) {
+    const f = D.createElement('iframe'); f.style.cssText = 'position:fixed;width:0;height:0;border:0;right:0;bottom:0'; D.body.appendChild(f);
+    const w = f.contentWindow, d = w.document;
+    d.open(); d.write('<!doctype html><html><head><meta charset="utf-8"><title>' + E(title) + '</title><style>body{font:15px/1.6 Georgia,serif;color:#111;max-width:720px;margin:32px auto;padding:0 20px}h1{font:800 24px system-ui,sans-serif;margin:0 0 4px}.m{color:#777;font:12px system-ui,sans-serif;margin-bottom:22px}h4{font:800 17px system-ui,sans-serif;margin:1.2em 0 .4em}table{border-collapse:collapse;width:100%;margin:.6em 0}td,th{border:1px solid #bbb;padding:6px 8px;text-align:left}th{background:#f1ece9}pre{background:#f5f2f0;padding:10px;border-radius:8px;white-space:pre-wrap}.lt-code>div{display:none}blockquote{border-left:3px solid #ff7a59;margin:.6em 0;padding:4px 12px;color:#444}</style></head><body><h1>' + E(title) + '</h1><div class="m">Luna Tutor · LunaRise · ' + new Date().toLocaleDateString() + '</div>' + html + '</body></html>'); d.close();
+    setTimeout(() => { try { w.focus(); w.print(); } catch (e) { toast('Printing is not available here: use Download'); } setTimeout(() => f.remove(), 60000); }, 250);
+}
+function chatMd(c) { return '# ' + (c.ic ? c.ic + ' ' : '') + c.title + '\n\n_' + new Date(c.ts).toLocaleString() + ' · Luna Tutor_\n\n' + c.msgs.map((m) => (m.r === 'u' ? '## 🙋 You\n\n' : '## ✨ Luna\n\n') + String(m.t || '') + (m.qz ? '\n\n' + m.qz.q.map((x, k) => (k + 1) + '. ' + x.q + '\n' + x.o.map((o, z) => '   - ' + 'ABCDE'[z] + ') ' + o + (z === x.a ? ' ✓' : '')).join('\n')).join('\n') : '')).join('\n\n---\n\n') + '\n'; }
+function fbSheet(i) {
+    sheet(sbh('What was wrong?') + '<p style="color:var(--mu);font-size:13px;margin:-4px 0 10px">' + (i === cur().msgs.length - 1 ? 'Luna will write a better answer.' : 'Thanks, this helps Luna improve.') + '</p><div style="display:grid;gap:2px">' +
+        FB.map((x, k) => '<button type="button" class="lt-li" data-a="fbwhy" data-i="' + i + '" data-k="' + k + '"><i class="fa-solid ' + x[0] + '"></i>' + x[1] + '</button>').join('') + '</div>');
+}
+const FB = [['fa-circle-xmark', 'It is not correct', 'it had mistakes or wrong facts. Check every fact carefully.'], ['fa-compress', 'Too long', 'it was too long. Answer much more briefly.'], ['fa-brain', 'Too hard to understand', 'it was too hard to understand. Use simpler words and an easy example.'], ['fa-language', 'Wrong language', 'it was not in the language I need. Follow the answer-language rule exactly.'], ['fa-bullseye', 'It did not answer my question', 'it did not answer what I asked. Answer my exact question directly first.'], ['fa-list', 'Too short, I need more', 'it was too short. Give a fuller answer with examples.']];
+function keysSheet() {
+    const K = [['Enter', 'Send'], ['Shift + Enter', 'New line'], ['/', 'Type a message'], ['Ctrl + K', 'Search chats'], ['Ctrl + Shift + O', 'New chat'], ['Ctrl + Shift + C', 'Copy the last answer'], ['Esc', 'Stop, or close a window']];
+    sheet(sbh('Keyboard shortcuts') + '<div class="lt-keys">' + K.map((x) => '<div><span>' + x[1] + '</span><span>' + x[0].split(' + ').map((k) => '<kbd>' + k + '</kbd>').join(' + ') + '</span></div>').join('') + '</div>');
 }
 function grow() { const i = $('#ai-chat-input', root); if (!i) return; i.style.height = 'auto'; i.style.height = Math.min(i.scrollHeight, 150) + 'px'; }
 function fillInput(t) { const i = $('#ai-chat-input', root); if (!i) return; i.value = t; grow(); i.focus(); try { i.setSelectionRange(i.value.length, i.value.length); } catch (e) { } }
@@ -783,9 +920,15 @@ function setSheet() {
         '<div class="lt-row"><span>Answers<small>How long Luna writes</small></span>' + seg('len', [['long', 'Detailed'], ['short', 'Short']]) + '</div>' +
         '<div class="lt-row"><span>Pictures<small>Real photos under answers</small></span>' + seg('pics', [['auto', 'When useful'], ['ask', 'When I ask']]) + '</div>' +
         '<div class="lt-row"><span>Read answers aloud<small>Every new answer</small></span>' + seg('read', [[0, 'Off'], [1, 'On']]) + '</div>' +
+        '<div class="lt-row"><span>Live typing<small>Answers appear word by word</small></span>' + seg('type', [[1, 'On'], [0, 'Off']]) + '</div>' +
         '<div class="lt-row"><span>Text size</span>' + seg('fs', [['s', 'A−'], ['m', 'A'], ['l', 'A+']]) + '</div>' +
+        '<div class="lt-h2">Answer style</div><div class="lt-stys">' + Object.keys(STYLES).map((k) => '<button type="button" class="' + (s.sty === k ? 'on' : '') + '" data-a="set" data-k="sty" data-v="' + k + '"><b>' + STYLES[k][0] + '</b><small>' + STYLES[k][1] + '</small></button>').join('') + '</div>' +
+        '<div class="lt-h2">Personal instructions</div><p class="lt-hint">Luna reads these in every chat. Keep them short.</p>' +
+        '<label class="lt-tal">About you<textarea class="lt-ta" data-k="me" maxlength="600" rows="2" dir="auto" placeholder="e.g. I am in 10th grade, my IELTS goal is 7.0, I like football and coding">' + E(s.me) + '</textarea></label>' +
+        '<label class="lt-tal">How should Luna answer?<textarea class="lt-ta" data-k="how" maxlength="600" rows="2" dir="auto" placeholder="e.g. Always give 2 examples, correct my English mistakes, use tables">' + E(s.how) + '</textarea></label>' +
         '<div class="lt-row"><span>Answer language<small>' + E(trL(aiLang()).n) + '</small></span><button type="button" class="lt-btn" data-a="lang">' + trL(aiLang()).f + ' Change</button></div>' +
-        '<div style="margin-top:12px;display:grid;gap:4px"><button type="button" class="lt-li" data-a="sharechat"><i class="fa-solid fa-share-nodes"></i>Share this chat</button><button type="button" class="lt-li" data-a="copychat"><i class="fa-regular fa-copy"></i>Copy this chat</button>' +
+        '<div style="margin-top:12px;display:grid;gap:4px"><button type="button" class="lt-li" data-a="sharechat"><i class="fa-solid fa-share-nodes"></i>Share this chat</button><button type="button" class="lt-li" data-a="copychat"><i class="fa-regular fa-copy"></i>Copy this chat</button><button type="button" class="lt-li" data-a="dlchat"><i class="fa-solid fa-download"></i>Download this chat<small>.md</small></button>' +
+        (matchMedia('(pointer:fine)').matches ? '<button type="button" class="lt-li" data-a="keys"><i class="fa-regular fa-keyboard"></i>Keyboard shortcuts</button>' : '') +
         '<button type="button" class="lt-li del" data-a="delall"><i class="fa-regular fa-trash-can"></i>Delete all chats</button></div>' +
         '<p style="color:#6f6763;font-size:11.5px;margin-top:12px">Chats are kept on this device and in your LunaRise account. All AI runs through the LunaRise server; no key is kept on your device.</p>');
 }
@@ -839,14 +982,14 @@ function drawer(on) {
 }
 function chatMenu(id) {
     const c = aiChats().find((x) => x.id === id); if (!c) return;
-    sheet(sbh(E(c.title)) + '<div style="display:grid;gap:2px"><button type="button" class="lt-li" data-a="pin" data-id="' + E(id) + '"><i class="fa-solid fa-thumbtack"></i>' + (c.pin ? 'Unpin' : 'Pin to the top') + '</button><button type="button" class="lt-li" data-a="crename" data-id="' + E(id) + '"><i class="fa-solid fa-pen"></i>Rename</button><button type="button" class="lt-li" data-a="sharechat" data-id="' + E(id) + '"><i class="fa-solid fa-share-nodes"></i>Share</button><button type="button" class="lt-li del" data-a="cdel" data-id="' + E(id) + '"><i class="fa-regular fa-trash-can"></i>Delete</button></div>');
+    sheet(sbh(E(c.title)) + '<div style="display:grid;gap:2px"><button type="button" class="lt-li" data-a="pin" data-id="' + E(id) + '"><i class="fa-solid fa-thumbtack"></i>' + (c.pin ? 'Unpin' : 'Pin to the top') + '</button><button type="button" class="lt-li" data-a="crename" data-id="' + E(id) + '"><i class="fa-solid fa-pen"></i>Rename</button><button type="button" class="lt-li" data-a="sharechat" data-id="' + E(id) + '"><i class="fa-solid fa-share-nodes"></i>Share</button><button type="button" class="lt-li" data-a="dlchat" data-id="' + E(id) + '"><i class="fa-solid fa-download"></i>Download<small>.md</small></button><button type="button" class="lt-li del" data-a="cdel" data-id="' + E(id) + '"><i class="fa-regular fa-trash-can"></i>Delete</button></div>');
 }
 function chatText(c) { return (c.ic ? c.ic + ' ' : '') + c.title + '\n' + new Date(c.ts).toLocaleString() + '\n\n' + c.msgs.map((m) => (m.r === 'u' ? 'You: ' : 'Luna: ') + String(m.t).replace(/\*\*/g, '') + (m.qz ? '\n' + m.qz.q.map((x, k) => (k + 1) + '. ' + x.q + '\n   ' + x.o.map((o, z) => 'ABCDE'[z] + ') ' + o).join('  ')).join('\n') : '')).join('\n\n'); }
 async function copyText(t, ok) { try { await navigator.clipboard.writeText(t); toast(ok || 'Copied'); } catch (e) { const a = D.createElement('textarea'); a.value = t; D.body.appendChild(a); a.select(); try { D.execCommand('copy'); toast(ok || 'Copied'); } catch (er) { toast('Could not copy'); } a.remove(); } }
 function share(title, t) { if (navigator.share) navigator.share({ title, text: t }).catch(() => { }); else copyText(t, 'Copied: paste it anywhere'); }
-function newChat() { if (BUSY) return; const c = cur(); if (!c.msgs.length) { const i = $('#ai-chat-input', root); if (i && matchMedia('(pointer:fine)').matches) i.focus(); return; } aiCurId = null; aiDraft = null; ATT = []; prevPaint(); render(); }
+function newChat() { if (BUSY) return; docClose(); const c = cur(); if (!c.msgs.length) { const i = $('#ai-chat-input', root); if (i && matchMedia('(pointer:fine)').matches) i.focus(); return; } aiCurId = null; aiDraft = null; ATT = []; prevPaint(); render(); }
 function openChat(id, i) {
-    if (BUSY) return; const c = aiChats().find((x) => x.id === id); if (!c) return; aiCurId = id; aiDraft = null; closeSheet(); if (DRAWER) drawer(false); render();
+    if (BUSY) return; const c = aiChats().find((x) => x.id === id); if (!c) return; docClose(); aiCurId = id; aiDraft = null; closeSheet(); if (DRAWER) drawer(false); render();
     if (i != null) setTimeout(() => { const d = $('.lt-m[data-i="' + i + '"]', root); if (d) { st.scrollTop = d.offsetTop - 10; d.classList.add('flash'); setTimeout(() => d.classList.remove('flash'), 1600); } }, 60);
 }
 function lightbox(i, k) {
@@ -873,7 +1016,7 @@ function onClick(e) {
         case 'vclose': voiceClose(); break;
         case 'vtap': voiceTap(); break;
         case 'rename': if (!c.saved) { toast('Send a message first, then you can rename the chat'); break; } { const n = prompt('Chat name', c.title); if (n != null) { c.title = aiTitleOf(n) || c.title; c.named = 1; save(); paintTop(); sidePaint(); } } break;
-        case 'send': if (BUSY) { if (AB) { STOPPED = true; try { AB.abort(); } catch (x) { } } } else send(); break;
+        case 'send': if (BUSY) { if (TYPE) { TYPE.stop = true; break; } if (AB) { STOPPED = true; try { AB.abort(); } catch (x) { } } } else send(); break;
         case 'mic': aiMic(); break;
         case 'plus': plus(); break;
         case 'pick': plus(false); $(el.dataset.w === 'cam' ? '#lt-cam' : el.dataset.w === 'doc' ? '#lt-doc' : '#lt-img', root).click(); break;
@@ -890,7 +1033,7 @@ function onClick(e) {
         case 'delall': closeSheet(); if (!confirm('Delete all chats? This cannot be undone.')) break; U().aiChats = []; save(); aiCurId = null; aiDraft = null; render(); break;
         case 'saved': if (DRAWER) drawer(false); savedSheet(); break;
         case 'settings': if (DRAWER) drawer(false); setSheet(); break;
-        case 'set': { let v = el.dataset.v; if (el.dataset.k === 'read') v = +v; setSet(el.dataset.k, v); setSheet(); paintTop(); if (el.dataset.k === 'read' && !v) try { speechSynthesis.cancel(); } catch (x) { } break; }
+        case 'set': { let v = el.dataset.v; if (el.dataset.k === 'read' || el.dataset.k === 'type') v = +v; setSet(el.dataset.k, v); { const sb = $('.lt-sb', root), y = sb ? sb.scrollTop : 0; setSheet(); const nb = $('.lt-sb', root); if (nb) nb.scrollTop = y; } paintTop(); if (el.dataset.k === 'read' && !v) try { speechSynthesis.cancel(); } catch (x) { } break; }
         case 'sharechat': { const x = el.dataset.id ? aiChats().find((y) => y.id === el.dataset.id) : c; closeSheet(); if (!x || !x.msgs.length) { toast('This chat is empty'); break; } share(x.title, chatText(x)); break; }
         case 'copychat': closeSheet(); if (!c.msgs.length) { toast('This chat is empty'); break; } copyText(chatText(c), 'Chat copied'); break;
         case 'shclose': closeSheet(); break;
@@ -899,7 +1042,20 @@ function onClick(e) {
         case 'copy': if (m) copyText(String(m.t), m.r === 'u' ? 'Copied' : 'Answer copied'); break;
         case 'bm': if (m) { m.bm = m.bm ? 0 : 1; save(); paint(c, m, i); toast(m.bm ? '🔖 Saved: find it under Saved' : 'Removed from saved'); } break;
         case 'pics': if (m && !m.galq) { const q = (c.msgs[i - 1] || {}).t || ''; m.galq = ['…']; paint(c, m, i); askQueries(q, String(m.t).slice(0, 1500)).then((qs) => { if (!qs.length) qs = [String(q).replace(/[^\p{L}\p{N} ]/gu, ' ').trim().split(/\s+/).slice(0, 4).join(' ')].filter(Boolean); if (!qs.length) { m.galq = null; m.gal = []; repaint(c, m); return; } picsFor(c, m, qs); }); } break;
-        case 'again': { if (BUSY) break; const last = c.msgs[c.msgs.length - 1]; if (!last || last.r !== 'a') break; c.msgs.pop(); const d = $('.lt-m[data-i="' + c.msgs.length + '"]', root); if (d) d.remove(); answer(c, false); break; }
+        case 'again': regen(); break;
+        case 'ver': if (m && m.vs && !BUSY) { setVer(m, m.vi + (+el.dataset.d)); paint(c, m, i); } break;
+        case 'fbup': if (m) { m.fb = m.fb === 1 ? 0 : 1; save(); paint(c, m, i); if (m.fb) toast('Thanks! 💛'); } break;
+        case 'fbdown': if (m) { if (m.fb === -1) { m.fb = 0; save(); paint(c, m, i); break; } m.fb = -1; save(); paint(c, m, i); fbSheet(i); } break;
+        case 'fbwhy': { closeSheet(); const f = FB[+el.dataset.k]; if (!f || !m) break; if (i === c.msgs.length - 1 && !BUSY) regen(f[2]); else toast('Thanks for telling Luna'); break; }
+        case 'doc': docOpen(i); break;
+        case 'dclose': docClose(); break;
+        case 'dcopy': if (DOC) copyText(String(DOC.m.t), 'Document copied'); break;
+        case 'ddl': if (DOC) download(fileName(docTitle(DOC.c, DOC.m), '.md'), '# ' + docTitle(DOC.c, DOC.m) + '\n\n' + String(DOC.m.t) + '\n'); break;
+        case 'dprint': if (DOC) printDoc(docTitle(DOC.c, DOC.m), md(DOC.m.t)); break;
+        case 'dlchat': { const x = el.dataset.id ? aiChats().find((y) => y.id === el.dataset.id) : c; closeSheet(); if (!x || !x.msgs.length) { toast('This chat is empty'); break; } download(fileName(x.title, '.md'), chatMd(x)); break; }
+        case 'keys': keysSheet(); break;
+        case 'edcancel': if (m) paint(c, m, i); break;
+        case 'edsave': editSave(i); break;
         case 'retry': { if (BUSY) break; const last = c.msgs[c.msgs.length - 1]; if (last && last.r === 'u') answer(c, PIC_ASK.test(last.t)); break; }
         case 'next': { const last = c.msgs[c.msgs.length - 1], q = last && last.nx && last.nx[+el.dataset.k]; if (q) send(q); break; }
         case 'more': moreSheet(i); break;
@@ -908,7 +1064,7 @@ function onClick(e) {
         case 'dict': closeSheet(); try { searchWord(el.dataset.w); } catch (x) { } break;
         case 'savewords': { const u = U(); u.savedWords = u.savedWords || []; const have = new Set(u.savedWords.map((x) => String(x).toLowerCase())); let n = 0; $$('.lt-wd input:checked:not(:disabled)', root).forEach((x) => { const w = x.dataset.w; if (w && !have.has(w.toLowerCase())) { u.savedWords.push(w); have.add(w.toLowerCase()); n++; } }); save(); closeSheet(); toast(n ? '★ ' + n + ' word' + (n > 1 ? 's' : '') + ' saved to My words' : 'No new words to save'); if (n) try { pfFeed('save', 'Saved ' + n + ' words from Luna Tutor'); } catch (x) { } const sc = D.getElementById('saved-words-count'); if (sc) sc.textContent = u.savedWords.length; break; }
         case 'sharemsg': closeSheet(); if (m) share('Luna Tutor', clean4say(m.t)); break;
-        case 'edit': { if (BUSY || !m || m.r !== 'u') break; c.msgs = c.msgs.slice(0, i); c.ts = Date.now(); save(); render(); fillInput(String(m.t || '')); break; }
+        case 'edit': editOpen(i); break;
         case 'ccode': { const b = el.closest('.lt-code'); if (b) copyText($('code', b).textContent, 'Code copied'); break; }
         case 'lb': lightbox(i, +el.dataset.k); break;
         case 'lbx': { const l = $('.lt-lb', root); if (l) l.remove(); break; }
@@ -943,11 +1099,17 @@ D.addEventListener('keydown', (e) => {
         const lb = $('.lt-lb', root); if (lb) { lb.remove(); e.stopPropagation(); return; }
         if ($('.lt-sheet', root)) { closeSheet(); e.stopPropagation(); return; }
         if (VOICE.on) { voiceClose(); e.stopPropagation(); return; }
+        if (DOC) { docClose(); e.stopPropagation(); return; }
         if (DRAWER) { drawer(false); e.stopPropagation(); return; }
+        if (TYPE) { TYPE.stop = true; return; }
         if (BUSY && AB) { STOPPED = true; try { AB.abort(); } catch (x) { } }
         return;
     }
-    if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'o' || e.key === 'O')) { e.preventDefault(); newChat(); }
+    const k = String(e.key || '').toLowerCase(), mod = e.ctrlKey || e.metaKey, typing = /^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || '') || (e.target && e.target.isContentEditable);
+    if (mod && e.shiftKey && k === 'o') { e.preventDefault(); newChat(); return; }
+    if (mod && !e.shiftKey && k === 'k') { e.preventDefault(); if (innerWidth >= 1000) { root.classList.remove('col'); sidePaint(); } else drawer(true); setTimeout(() => { const q = $(innerWidth >= 1000 ? '#lt-side .lt-qi' : '#lt-drp .lt-qi', root); if (q) q.focus(); }, 30); return; }
+    if (mod && e.shiftKey && k === 'c' && !typing) { const L = cur().msgs.filter((m) => m.r === 'a').pop(); if (L) { e.preventDefault(); copyText(String(L.t), 'Last answer copied'); } return; }
+    if (k === '/' && !mod && !typing && !$('.lt-sheet', root)) { e.preventDefault(); const i = $('#ai-chat-input', root); if (i) i.focus(); }
 }, true);
 
 function build() {
@@ -963,7 +1125,9 @@ function build() {
     inp.addEventListener('paste', (e) => { const fs = Array.from((e.clipboardData || {}).items || []).filter((x) => x.kind === 'file').map((x) => x.getAsFile()).filter(Boolean); if (fs.length) { e.preventDefault(); pickFiles(fs); } });
     inp.addEventListener('focus', () => setTimeout(fit, 250));
     ['lt-img', 'lt-cam', 'lt-doc'].forEach((id) => { $('#' + id, root).addEventListener('change', function () { pickFiles(this.files); this.value = ''; }); });
-    root.addEventListener('input', (e) => { if (e.target.classList.contains('lt-qi')) { QRY = e.target.value.trim(); sidePaint(); } });
+    root.addEventListener('input', (e) => { if (e.target.classList.contains('lt-qi')) { QRY = e.target.value.trim(); sidePaint(); } if (e.target.classList.contains('lt-ta')) { clearTimeout(e.target._t); const t = e.target; t._t = setTimeout(() => { setSet(t.dataset.k, t.value.trim().slice(0, 600)); }, 400); } if (e.target.closest('.lt-ed')) { const t = e.target; t.style.height = 'auto'; t.style.height = Math.min(260, Math.max(70, t.scrollHeight)) + 'px'; } });
+    root.addEventListener('change', (e) => { if (e.target.classList.contains('lt-ta')) { setSet(e.target.dataset.k, e.target.value.trim().slice(0, 600)); toast('Saved'); } });
+    root.addEventListener('keydown', (e) => { const ed = e.target.closest && e.target.closest('.lt-ed'); if (!ed) return; const i = +ed.closest('.lt-m').dataset.i; if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); paint(cur(), cur().msgs[i], i); } else if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && matchMedia('(pointer:fine)').matches) { e.preventDefault(); editSave(i); } });
     ['dragenter', 'dragover'].forEach((n) => root.addEventListener(n, (e) => { if (e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files')) { e.preventDefault(); root.classList.add('drag'); } }));
     ['dragleave', 'drop'].forEach((n) => root.addEventListener(n, (e) => { if (n === 'dragleave' && root.contains(e.relatedTarget)) return; root.classList.remove('drag'); if (n === 'drop' && e.dataTransfer && e.dataTransfer.files.length) { e.preventDefault(); pickFiles(e.dataTransfer.files); } }));
     st.addEventListener('scroll', downBtn, { passive: true });
