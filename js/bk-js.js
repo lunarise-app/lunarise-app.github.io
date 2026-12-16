@@ -127,7 +127,7 @@ Reply ONLY with JSON: {"title": short catchy English title, "subtitle": one line
 ${PHOTO}`;
     }
     function outline(b, focus) {
-        return b.ch.map((c, i) => { const near = focus == null || Math.abs(i - focus) <= 1; const s = near ? c.s : (c.s.split(/(?<=[.!?])\s/)[0] || c.s); return `${i + 1}. ${c.t} — ${s}`; }).join('\n');
+        return b.ch.map((c, i) => { const near = focus == null || Math.abs(i - focus) <= 1; const s = near ? c.s : (c.s.replace(/([.!?])\s/g, '$1\u0001').split('\u0001')[0] || c.s); return `${i + 1}. ${c.t} — ${s}`; }).join('\n');
     }
     function bookHead(b) {
         return `BOOK: "${b.title}"${b.subtitle ? ' — ' + b.subtitle : ''}. ${KIND(b)}, ${b.genre || 'story'}, for CEFR ${b.lv} readers. Topic asked for: ${b.topic}
@@ -198,7 +198,7 @@ Reply ONLY with JSON: {"paras": [${L.p} paragraph strings]}`;
         if (typeof a === 'string') a = a.split(/\n\s*\n/);
         if (!Array.isArray(a)) return [];
         a = a.map((p) => smart(typeof p === 'string' ? p : (p && (p.text || p.p)) || '')).filter((p) => p && !/^chapter\s+\d+\b[^.]{0,60}$/i.test(p));
-        if (a.length === 1) a = a[0].split(/(?<=[.!?”])\s+(?=[A-Z“])/).reduce((acc, s) => { const l = acc[acc.length - 1]; if (l && l.split(' ').length < 70) acc[acc.length - 1] = l + ' ' + s; else acc.push(s); return acc; }, []);
+        if (a.length === 1) a = a[0].replace(/([.!?”])\s+(?=[A-Z“])/g, '$1\u0001').split('\u0001').reduce((acc, s) => { const l = acc[acc.length - 1]; if (l && l.split(' ').length < 70) acc[acc.length - 1] = l + ' ' + s; else acc.push(s); return acc; }, []);
         return a;
     }
     const wc = (paras) => paras.join(' ').split(/\s+/).filter(Boolean).length;
