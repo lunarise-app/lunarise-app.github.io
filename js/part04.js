@@ -1907,9 +1907,11 @@
             if (caps) cues.forEach(c => { c[1] = c[1].toLowerCase().replace(/([.!?]["')\]]?\s+)([a-z])/g, (q, a, b) => a + b.toUpperCase()).replace(/\bi\b/g, 'I').replace(/\bi'(m|ll|ve|d)\b/g, "I'$1"); });
             const s = [], ts = []; let buf = '', bt = 0;
             const push = () => { let x = buf.replace(/\s+/g, ' ').trim(); buf = ''; if (!x || !/[A-Za-z]{2}/.test(x)) return; if (caps) x = x.replace(/(^|[.!?]\s+)([a-z])/g, (q, a, b) => a + b.toUpperCase()).replace(/\bi\b/g, 'I').replace(/\bi'(m|ll|ve|d)\b/g, "I'$1"); x = x.charAt(0).toUpperCase() + x.slice(1); s.push(x); ts.push(Math.round(bt * 10) / 10); };
-            const ABR = /\b(?:Mr|Mrs|Ms|Dr|St|Jr|Sr|vs|No|Mt|Prof|Gen|Lt|Col|Sgt|Capt|U\.S|U\.K|a\.m|p\.m|e\.g|i\.e)\.$/, SPLIT = /(?<!\b(?:Mr|Mrs|Ms|Dr|St|Jr|Sr|vs|No|Mt|Prof|Gen|Lt|Col|Sgt|Capt|U\.S|U\.K|a\.m|p\.m|e\.g|i\.e)\.)(?<=[.!?]["')\]]?)\s+(?=["'(\[]?[A-Z0-9])/;
+            const ABR = /\b(?:Mr|Mrs|Ms|Dr|St|Jr|Sr|vs|No|Mt|Prof|Gen|Lt|Col|Sgt|Capt|U\.S|U\.K|a\.m|p\.m|e\.g|i\.e)\.$/;
+            /* split a cue into sentences: at spaces after . ! ? (optionally a closing quote) before a capital or digit, but not after Mr. Dr. e.g. and the like (no lookbehind: older iPhones cannot parse it) */
+            const splitCue = (c) => { const out = [], re = /\s+(?=["'(\[]?[A-Z0-9])/g; let m, last = 0; while ((m = re.exec(c))) { if (!m.index) continue; const pre = c.slice(0, m.index); if (/[.!?]["')\]]?$/.test(pre) && !ABR.test(pre)) { out.push(c.slice(last, m.index)); last = m.index + m[0].length; } } out.push(c.slice(last)); return out; };
             for (const [t, c] of cues) {
-                const parts = c.split(SPLIT);
+                const parts = splitCue(c);
                 parts.forEach((p, i) => { if (!buf) bt = t; buf += (buf ? ' ' : '') + p; if (i < parts.length - 1 || (/[.!?]["')\]]?$/.test(p) && !ABR.test(p)) || buf.length > 170) push(); });
                 if (s.length >= 40) break;
             }
@@ -1947,7 +1949,7 @@
         }
         const shVids = () => cmItems().concat(SH_VIDEOS, state.user.shVideos || []);
 
-        function shvSplit(t) { return String(t || '').split(/\n+/).flatMap(l => l.trim().split(/(?<=[.!?])\s+/)).map(x => x.trim()).filter(x => x.length > 1); }
+        function shvSplit(t) { return String(t || '').split(/\n+/).flatMap(l => l.trim().replace(/([.!?])\s+/g, '$1\u0001').split('\u0001')).map(x => x.trim()).filter(x => x.length > 1); }
 
 
 
@@ -7776,7 +7778,7 @@ Respond ONLY with minified JSON: {"title":string,"topic":string (1-2 English wor
         }
         function rlLangPick() { rlLangChips(); LRLP.open('rl'); }
         function rlSentence(el, w) {
-            try { const box = el && el.closest('.rl-text'); if (!box) return ''; const t = box.textContent.replace(/\s+/g, ' ').trim(); const parts = t.split(/(?<=[.!?])\s+/); const lw = w.toLowerCase(); return (parts.find(x => x.toLowerCase().includes(lw)) || '').trim(); } catch (e) { return ''; }
+            try { const box = el && el.closest('.rl-text'); if (!box) return ''; const t = box.textContent.replace(/\s+/g, ' ').trim(); const parts = t.replace(/([.!?])\s+/g, '$1\u0001').split('\u0001'); const lw = w.toLowerCase(); return (parts.find(x => x.toLowerCase().includes(lw)) || '').trim(); } catch (e) { return ''; }
         }
         async function rlTr(text, lang) {
             const k = lang + '|' + text.toLowerCase(); if (rlTrMem[k]) return rlTrMem[k]; let out = null; const multi = /\s/.test(text.trim());
@@ -11955,7 +11957,7 @@ const GM_FIX = [[21,"Present Simple describes habits, routines and facts; Presen
 
 
 function escapeHTML(value) {
-    return String(value ?? "")
+    return String(value == null ? "" : value)
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
@@ -12055,8 +12057,8 @@ function setGrammarCategory(category) {
 }
 
 function filterGrammarModules() {
-    const q = (document.getElementById('grammar-search')?.value || '').trim().toLowerCase();
-    const level = document.getElementById('grammar-level-filter')?.value || 'all';
+    const q = ((document.getElementById('grammar-search') || {}).value || '').trim().toLowerCase();
+    const level = (document.getElementById('grammar-level-filter') || {}).value || 'all';
     let list = grammarModules.filter(m => {
         const hay = `${m.title} ${m.category} ${m.level} ${m.keys} ${m.definition} ${m.uz} ${m.ielts}`.toLowerCase();
         const matchesQ = !q || hay.includes(q);
@@ -12624,7 +12626,7 @@ const mentorAvatarCache = {};
 
         function filterMentors() {
             const input = document.getElementById('mentor-search-input');
-            const query = (input?.value || '').trim().toLowerCase();
+            const query = ((input && input.value) || '').trim().toLowerCase();
 
             if (!query) {
                 renderMentorsGrid(topMentors);
@@ -13522,8 +13524,8 @@ function practiceWeakGrammar(){
 function setGrammarView(mode){
     const panel=document.getElementById('view-grammar'); if(!panel)return;
     panel.classList.toggle('grammar-list-view',mode==='list');
-    document.getElementById('grammar-grid-view')?.classList.toggle('active',mode==='grid');
-    document.getElementById('grammar-list-view')?.classList.toggle('active',mode==='list');
+    { const _e = document.getElementById('grammar-grid-view'); if (_e) _e.classList.toggle('active',mode==='grid'); }
+    { const _e = document.getElementById('grammar-list-view'); if (_e) _e.classList.toggle('active',mode==='list'); }
     localStorage.setItem('lunarise_grammar_view',mode);
 }
 function toggleGrammarDensity(){
@@ -13532,7 +13534,7 @@ function toggleGrammarDensity(){
     localStorage.setItem('lunarise_grammar_density',panel.classList.contains('grammar-density-compact')?'compact':'comfortable');
 }
 function applyGrammarUltraFilters(list){
-    const status=document.getElementById('grammar-status-filter')?.value||'all';
+    const status=(document.getElementById('grammar-status-filter') || {}).value||'all';
     const scores=JSON.parse(localStorage.getItem('lunarise_grammar_scores')||'{}');
     const progress=JSON.parse(localStorage.getItem('lunarise_grammar_progress')||'{}');
     const fav=getGrammarFavorites();
@@ -13546,7 +13548,7 @@ function applyGrammarUltraFilters(list){
     });
 }
 function sortGrammarUltra(list){
-    const mode=document.getElementById('grammar-sort')?.value||'default';
+    const mode=(document.getElementById('grammar-sort') || {}).value||'default';
     const scores=JSON.parse(localStorage.getItem('lunarise_grammar_scores')||'{}');
     const levelRank={'A1-A2':1,'B1':2,'B2':3,'C1-C2':4};
     const a=[...list];
@@ -13557,8 +13559,8 @@ function sortGrammarUltra(list){
     return a;
 }
 function filterGrammarModules(){
-    const q=(document.getElementById('grammar-search')?.value||'').trim().toLowerCase();
-    const level=document.getElementById('grammar-level-filter')?.value||'all';
+    const q=((document.getElementById('grammar-search') || {}).value||'').trim().toLowerCase();
+    const level=(document.getElementById('grammar-level-filter') || {}).value||'all';
     let list=grammarModules.filter(m=>{
         const hay=`${m.title} ${m.category} ${m.level} ${m.keys} ${m.definition} ${m.uz} ${m.ru||''} ${m.ielts}`.toLowerCase();
         return (!q||hay.includes(q))&&(level==='all'||(window.gxLvMatch?gxLvMatch(m.level,level):m.level===level))&&(activeGrammarCategory==='All'||m.category===activeGrammarCategory);
@@ -13570,7 +13572,7 @@ function filterGrammarModules(){
 window.addEventListener('DOMContentLoaded',()=>{
     touchGrammarStreak(); updateGrammarAnalytics();
     const v=localStorage.getItem('lunarise_grammar_view'); if(v)setGrammarView(v);
-    const d=localStorage.getItem('lunarise_grammar_density'); if(d==='compact')document.getElementById('view-grammar')?.classList.add('grammar-density-compact');
+    const d=localStorage.getItem('lunarise_grammar_density'); if(d==='compact'){ const _e = document.getElementById('view-grammar'); if (_e) _e.classList.add('grammar-density-compact'); }
 });
 const _oldOpenGrammarLesson=openGrammarLesson;
 openGrammarLesson=function(id){ try { touchGrammarStreak(); } catch (e) { } return _oldOpenGrammarLesson(id); };

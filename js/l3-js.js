@@ -469,7 +469,7 @@ void main(){
         for (const n of pref) { const f = vs.find(v => v.name.indexOf(n) >= 0); if (f) return f; }
         return vs.find(v => (v.lang || '').toLowerCase().replace('_', '-') === code.toLowerCase()) || vs[0];
     }
-    function chunks(t) { const out = []; String(t).replace(/\s+/g, ' ').trim().split(/(?<=[.!?…。！？])\s+/).forEach(s => { while (s.length > 190) { let i = s.lastIndexOf(' ', 190); if (i < 60) i = 190; out.push(s.slice(0, i)); s = s.slice(i).trim(); } if (s) out.push(s); }); return out; }
+    function chunks(t) { const out = []; String(t).replace(/\s+/g, ' ').trim().replace(/([.!?…。！？])\s+/g, '$1\u0001').split('\u0001').forEach(s => { while (s.length > 190) { let i = s.lastIndexOf(' ', 190); if (i < 60) i = 190; out.push(s.slice(0, i)); s = s.slice(i).trim(); } if (s) out.push(s); }); return out; }
     async function speakBrowser(parts, code, my, text) {
         const syn = window.speechSynthesis;
         if (!syn || !window.SpeechSynthesisUtterance) { await sleep(Math.min(9000, parts.join(' ').length * 55)); return; }

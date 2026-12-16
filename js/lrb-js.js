@@ -108,7 +108,7 @@ var P=Object.assign({acc:'US',rate:1},B.jget(PK,{}));
 function savePref(){B.jset(PK,P)}
 function hist(){return B.jget(HK,[])}
 function pushHist(s){var h=hist().filter(function(x){return x.id!==s.id});h.unshift(s);B.jset(HK,h.slice(0,12))}
-function splitLines(t){return String(t||'').replace(/\s+/g,' ').split(/(?<=[.?!])\s+(?=[A-Z“"'‘(])/).map(function(x){return x.trim()}).filter(Boolean)}
+function splitLines(t){return String(t||'').replace(/\s+/g,' ').replace(/([.?!])\s+(?=[A-Z“"'‘(])/g,'$1\u0001').split('\u0001').map(function(x){return x.trim()}).filter(Boolean)}
 function builtins(){try{return listeningScenarios.map(function(s,i){return{id:'b'+i,builtin:1,title:s.title,desc:s.desc,level:['B1','B2','B2','C1'][i]||'B2',kind:i===0?'conversation':i===3?'lecture':'monologue',speakers:['Speaker'],lines:splitLines(s.text).map(function(t){return{s:0,t:t}}),qs:s.questions.map(function(q){return{q:q.q,o:q.opts.slice(),a:q.ans,why:''}}),vocab:[]}})}catch(e){return[]}}
 function valid(r){if(!r||!Array.isArray(r.lines)||r.lines.length<4||!Array.isArray(r.questions)||r.questions.length<3)return false;return r.questions.every(function(q){return q&&q.q&&Array.isArray(q.o)&&q.o.length>=3&&typeof q.a==='number'&&q.a>=0&&q.a<q.o.length})&&r.lines.every(function(l){return l&&String(l.t||'').trim()})}
 function norm(r,g){var sp=(Array.isArray(r.speakers)&&r.speakers.length?r.speakers:['Speaker']).map(String).slice(0,3);

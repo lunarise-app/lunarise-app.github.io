@@ -100,7 +100,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
     function listen(ref, ev, cb, err) { ref.on(ev, cb, err); return () => { try { ref.off(ev, cb); } catch (e) { } }; }
 
     /* ---------- moderation: no contacts, links or swearing in the club ---------- */
-    const BAD = /(?<!\p{L})(?:f+u+c+k\p{L}*|sh[i1]t\p{L}*|b[i1]tch\p{L}*|a+s+h[o0]le\p{L}*|dickhead\p{L}*|puss(?:y|ies)|c+u+n+t\p{L}*|wh[o0]re\p{L}*|slut\p{L}*|bastard\p{L}*|n[i1]gg\p{L}*|faggot\p{L}*|retard\p{L}*|motherf\p{L}*|сук[аиеоу]\p{L}*|бля\p{L}*|хуй\p{L}*|хуе\p{L}*|пизд\p{L}*|еба\p{L}*|ёба\p{L}*|ебл\p{L}*|мудак\p{L}*|jalab\p{L}*|qanjiq\p{L}*|sikay\p{L}*|sikaman\p{L}*|sikib\p{L}*|onangni\p{L}*|dalbayob\p{L}*|qo['’`]?toq\p{L}*)/giu;
+    const BAD = /(^|[^\p{L}])(?:f+u+c+k\p{L}*|sh[i1]t\p{L}*|b[i1]tch\p{L}*|a+s+h[o0]le\p{L}*|dickhead\p{L}*|puss(?:y|ies)|c+u+n+t\p{L}*|wh[o0]re\p{L}*|slut\p{L}*|bastard\p{L}*|n[i1]gg\p{L}*|faggot\p{L}*|retard\p{L}*|motherf\p{L}*|сук[аиеоу]\p{L}*|бля\p{L}*|хуй\p{L}*|хуе\p{L}*|пизд\p{L}*|еба\p{L}*|ёба\p{L}*|ебл\p{L}*|мудак\p{L}*|jalab\p{L}*|qanjiq\p{L}*|sikay\p{L}*|sikaman\p{L}*|sikib\p{L}*|onangni\p{L}*|dalbayob\p{L}*|qo['’`]?toq\p{L}*)/giu;
     function scrub(t) {
         return String(t || '')
             .replace(/[\u0000-\u0009\u000b-\u001f​-‏‪-‮]/g, ' ')
@@ -108,8 +108,8 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
             .replace(/\b(?:https?:\/\/|www\.)\S+/gi, '[link hidden]')
             .replace(/\b[\w-]+\.(?:com|ru|uz|net|org|me|io|ly|gg|xyz|tk|app|site|online)(?:\/\S*)?/gi, '[link hidden]')
             .replace(/(?:\+|\b)\d[\d\s().-]{6,}\d/g, '[number hidden]')
-            .replace(/(?<![\w])@[A-Za-z0-9_]{4,}/g, '[contact hidden]')
-            .replace(BAD, m => '•'.repeat(Math.min(m.length, 8)))
+            .replace(/(^|[^\w])@[A-Za-z0-9_]{4,}/g, '$1[contact hidden]')
+            .replace(BAD, (m, p) => p + '•'.repeat(Math.min(m.length - p.length, 8)))
             .replace(/[ \t]{2,}/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
     }
 
