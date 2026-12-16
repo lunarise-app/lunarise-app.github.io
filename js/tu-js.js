@@ -1,5 +1,5 @@
 /* ===== LunaRise Luna Tutor: the AI Tutor as its own full-screen app inside LunaRise =====
-   - nine modes: all-round tutor, homework, deep lessons, IELTS Speaking, IELTS Writing check, word coach,
+   - eight modes: all-round tutor, homework, deep lessons, live Speaking (any topic), IELTS Writing check, word coach,
      translator, quiz master (tappable quizzes with a score) and a friendly talk partner;
    - Smart (GPT-4o) or Fast brain, detailed or short answers, answers in any of 15 languages;
    - real photos from Wikipedia / Wikimedia Commons under answers; photos, camera and files (PDF, Word, PowerPoint, text, code);
@@ -297,32 +297,18 @@ html.lt-full #lt{position:fixed;left:0;right:0;top:var(--lt-top,0px);height:var(
 #lt .lt-vtop{width:100%;max-width:720px;display:flex;align-items:center;gap:10px}
 #lt .lt-vt{flex:1;min-width:0}#lt .lt-vt b{display:block;font-size:16px}#lt .lt-vt small{color:var(--mu);font-size:12.5px}
 #lt .lt-vclock{font-variant-numeric:tabular-nums;color:var(--mu);font-size:13px;padding:5px 10px;border-radius:99px;background:var(--p1);border:1px solid var(--ln)}
-#lt .lt-vparts{display:flex;gap:6px;margin-top:12px;padding:4px;border-radius:99px;background:var(--p1);border:1px solid var(--ln)}
-#lt .lt-vparts button{border:0;background:none;padding:7px 14px;border-radius:99px;font-size:13px;font-weight:700;color:var(--mu)}
-#lt .lt-vparts button.on{background:linear-gradient(135deg,var(--a),#ff4f8b);color:#fff}
 #lt .lt-vmid{flex:1;min-height:0;width:100%;max-width:640px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:10px 0}
-#lt .lt-vorb{--lv:0;--g:conic-gradient(from 0deg,var(--a),#ff4f8b,var(--b),var(--s),var(--a));width:clamp(140px,38vw,190px);aspect-ratio:1;border-radius:50%;border:0;position:relative;flex:none;background:none;transform:scale(calc(1 + var(--lv) * .16));box-shadow:0 0 calc(50px + var(--lv) * 90px) rgba(255,122,89,calc(.35 + var(--lv) * .4));transition:filter .3s}
-#lt .lt-vorb::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--g);animation:ltspin 12s linear infinite}
-#lt .lt-voice.rec .lt-vorb::before{animation-duration:3s}#lt .lt-voice.talk .lt-vorb::before{animation-duration:4s}
-#lt .lt-vorb::after{content:"";position:absolute;inset:6px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#3a2a24,#0b0908 70%)}
-#lt .lt-vorb i{position:absolute;inset:0;display:grid;place-items:center;font-size:32px;z-index:1}
-#lt .lt-vring{position:absolute;inset:-14px;border-radius:50%;border:2px solid rgba(255,122,89,.35);opacity:0}
-#lt .lt-voice.rec .lt-vorb{--g:conic-gradient(from 0deg,#ff4f8b,var(--a),#ff4f8b,#ffb199,#ff4f8b)}
-#lt .lt-voice.rec .lt-vring{animation:ltring 1.6s ease-out infinite}
-@keyframes ltring{0%{transform:scale(.92);opacity:.9}100%{transform:scale(1.25);opacity:0}}
-#lt .lt-voice.talk .lt-vorb{--g:conic-gradient(from 0deg,var(--b),#a78bfa,var(--a),var(--b))}
-#lt .lt-voice.wait .lt-vorb,#lt .lt-voice.prep .lt-vorb{filter:saturate(.6) brightness(.85)}
-#lt .lt-voice.off .lt-vorb{filter:grayscale(.9) brightness(.6)}
-#lt .lt-voice.hascard .lt-vorb{width:clamp(96px,24vw,130px)}
+#lt .lt-vorb{width:clamp(220px,min(62vw,42vh),340px);aspect-ratio:1;border-radius:50%;border:0;padding:0;position:relative;flex:none;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:filter .3s}
+#lt .lt-vorb canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#lt .lt-vorb:focus-visible{outline:2px solid var(--a);outline-offset:6px}
+#lt .lt-vring{position:absolute;inset:8%;border-radius:50%;border:2px solid rgba(52,211,153,.45);opacity:0;pointer-events:none}
+#lt .lt-voice.rec .lt-vring{animation:ltring 1.8s ease-out infinite}
+@keyframes ltring{0%{transform:scale(.95);opacity:.8}100%{transform:scale(1.22);opacity:0}}
 #lt .lt-vcap{width:100%;text-align:center;min-height:70px;max-height:30vh;overflow-y:auto}
 #lt .lt-vl{font-size:clamp(16px,4.4vw,19px);line-height:1.5;color:#fff}
 #lt .lt-vy{margin-top:10px;font-size:15px;line-height:1.45;color:#ffcfbf}
 #lt .lt-vy:not(:empty)::before{content:"You: ";color:var(--mu)}
 #lt .lt-vy.live{opacity:.85}
-#lt .lt-vcard{width:100%;padding:14px 16px;border-radius:18px;background:linear-gradient(135deg,rgba(255,212,138,.14),rgba(255,122,89,.08));border:1px solid rgba(255,212,138,.35);font-size:14.5px;line-height:1.5}
-#lt .lt-vcard small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--s);font-weight:800}
-#lt .lt-vcard b{display:block;font-size:16.5px;margin:4px 0 6px}#lt .lt-vcard span{color:var(--mu)}
-#lt .lt-vcard ul{margin:4px 0 6px;padding-left:1.2em;list-style:disc}
 #lt .lt-vbot{width:100%;max-width:560px;display:flex;flex-direction:column;align-items:center;gap:12px}
 #lt .lt-vst{font-size:14px;color:var(--mu);text-align:center;min-height:20px}
 #lt .lt-vbtns{display:flex;gap:10px;justify-content:center;width:100%}
@@ -343,8 +329,8 @@ const MODES = {
         sug: [['fa-camera', 'Photo of a task', 'Solved step by step', '#photo'], ['fa-square-root-variable', 'Maths problem', 'Every step explained', 'Solve step by step: '], ['fa-flask', 'Science question', 'Clear and correct', 'Help me with this science question: '], ['fa-file-lines', 'Summarise a text', 'Main points and new words', 'Summarise this text, list the main points and explain the difficult words:\n\n']] },
     teacher: { fa: 'fa-graduation-cap', ic: '🎓', c: '#7cc4ff', n: 'Lessons', d: 'Full lessons with examples', p: 'MODE — Deep explainer: teach the topic like the best teacher. Start with a one-sentence simple definition, then explain step by step under ### headings with real-life examples, one analogy, a small table when it helps, common mistakes, and finish with 3 quick check questions (answers at the very end).',
         sug: [['fa-layer-group', 'Conditionals', 'Zero to mixed, one table', '!Teach me all English conditionals (zero, first, second, third, mixed) with a summary table and examples.'], ['fa-shuffle', 'Passive voice', 'Every tense, with a table', '!Teach me the passive voice in every tense with a table of forms and real examples.'], ['fa-list-check', 'Articles a / an / the', 'Rules and mistakes', '!Teach me when to use a, an, the and no article, with a rules table and common mistakes.'], ['fa-book', 'Any topic', 'A full lesson', 'Give me a full lesson on: ']] },
-    speaking: { fa: 'fa-microphone-lines', ic: '🎤', c: '#ff4f8b', n: 'IELTS Speaking', d: 'Examiner + band score', p: 'MODE — IELTS Speaking examiner: ask ONE question or cue card at a time. After each answer give "🎯 Estimated band" (Fluency, Lexical Resource, Grammar, Pronunciation hints), "✅ Corrections", "🚀 Band-8 version" of the answer, then ask the next question. The learner may answer by voice.',
-        sug: [['fa-microphone-lines', 'Part 1 · live', 'Luna asks, you answer by voice', '#live:p1'], ['fa-id-card', 'Part 2 · cue card', '1 minute to prepare, 2 to talk', '#live:p2'], ['fa-comments', 'Part 3 · live', 'Deeper discussion', '#live:p3'], ['fa-keyboard', 'Practise by text', 'Typed answers, band score', "!Let's practise IELTS Speaking by text. Act as the examiner and ask me the first Part 1 question."]] },
+    speaking: { fa: 'fa-microphone-lines', ic: '🎙️', c: '#ff4f8b', n: 'Speaking', d: 'Talk about anything by voice', p: 'MODE — Speaking partner: be a warm, curious English conversation partner on any topic the learner likes. Keep replies short (2-4 sentences) and natural, ask one question back each time, and when the learner makes a clear mistake add one line at the end: "💡 Better: …" with the corrected sentence.',
+        sug: [['fa-comments', 'Talk about anything', 'You choose the topic', '#live:talk'], ['fa-dice', 'Surprise me', 'Luna picks a fun topic', '#live:talk:pick'], ['fa-hotel', 'Hotel check-in', 'A real-life situation', '#live:talk:hotel'], ['fa-briefcase', 'Job interview', 'Practise your answers', '#live:talk:job']] },
     writing: { fa: 'fa-file-pen', ic: '✍️', c: '#b794f6', n: 'IELTS Writing', d: 'Band score + better version', p: 'MODE — IELTS / CEFR writing examiner: when the learner sends an essay or letter, give: a table of the four criteria (Task, Coherence, Lexical Resource, Grammar) with a band and a one-line comment each; the overall band; a table of mistakes (Mistake | Correction | Why); 3 concrete next steps; then a "Band 8 version" of the whole text. When there is no text yet, give a real exam task (Task 1 or Task 2) and wait.',
         sug: [['fa-file-pen', 'Check my essay', 'Bands, mistakes, better version', 'Check my IELTS essay:\n\n'], ['fa-clipboard-question', 'Give me a Task 2', 'A real-style essay question', '!Give me an IELTS Writing Task 2 question. I will write my essay in my next message.'], ['fa-chart-line', 'Task 1 language', 'Describe charts and trends', '!Teach me the key language for IELTS Writing Task 1 (trends, comparisons, approximations) in tables with examples.'], ['fa-envelope', 'Check my letter', 'Formal or informal', 'Check my letter and improve it:\n\n']] },
     vocab: { fa: 'fa-book-open', ic: '📚', c: '#6ee7a8', n: 'Word coach', d: 'Meaning, level, examples', p: 'MODE — Word coach: for any word, phrase or topic give the simple meaning, translation, CEFR level, pronunciation tip, 3 natural example sentences, collocations, synonyms and antonyms, and one common mistake.',
@@ -352,9 +338,7 @@ const MODES = {
     translate: { fa: 'fa-language', ic: '🌐', c: '#5fd0e8', n: 'Translator', d: 'Natural, with notes', p: 'MODE — Translator: translate the user\'s text between English and the learner\'s language (detect the direction). Give the best natural translation first, then 1-2 alternatives with nuance notes, and explain tricky words.',
         sug: [['fa-language', 'Translate a text', 'Natural, with notes', 'Translate naturally: '], ['fa-comment-dots', 'How do I say…', 'In natural English', 'How do I say this in natural English: '], ['fa-envelope', 'Formal letter', 'Polite and correct', 'Translate this into a polite formal English letter: '], ['fa-table', 'Phrase table', 'Everyday phrases', '!Give me 12 everyday English phrases with translations in a table.']] },
     quiz: { fa: 'fa-circle-question', ic: '🧩', c: '#ffa94d', n: 'Quiz master', d: 'Tappable quizzes + score', p: 'MODE — Quiz master: every answer is a quiz. Write one short intro line, then the [[QUIZ: …]] line with 5 questions at the learner\'s level. After a quiz, offer the next one.',
-        sug: [['fa-spell-check', 'Grammar quiz', 'Tenses, articles, prepositions', '!Give me a 5-question grammar quiz at my level.'], ['fa-book-open', 'Vocabulary quiz', 'IELTS words', '!Give me a 5-question IELTS vocabulary quiz.'], ['fa-puzzle-piece', 'Phrasal verbs', 'Common ones', '!Quiz me on 5 common phrasal verbs.'], ['fa-earth-asia', 'Any topic', 'You choose', 'Make me a quiz about: ']] },
-    talk: { fa: 'fa-mug-hot', ic: '☕', c: '#f6ad55', n: 'Talk partner', d: 'Friendly chat + corrections', p: 'MODE — Talk partner: be a warm, curious English conversation partner. Keep replies short (2-5 sentences), ask one question back each time, and when the learner makes a mistake, add one line at the end: "💡 Better: …" with the corrected sentence.',
-        sug: [['fa-headset', 'Talk by voice', 'Luna starts, you just speak', '#live:talk'], ['fa-hotel', 'Hotel check-in', 'Role-play by voice', '#live:talk:hotel'], ['fa-briefcase', 'Job interview', 'Role-play by voice', '#live:talk:job'], ['fa-keyboard', 'Chat by text', 'Typed conversation', "!Let's chat in English. Ask me about my day."]] }
+        sug: [['fa-spell-check', 'Grammar quiz', 'Tenses, articles, prepositions', '!Give me a 5-question grammar quiz at my level.'], ['fa-book-open', 'Vocabulary quiz', 'IELTS words', '!Give me a 5-question IELTS vocabulary quiz.'], ['fa-puzzle-piece', 'Phrasal verbs', 'Common ones', '!Quiz me on 5 common phrasal verbs.'], ['fa-earth-asia', 'Any topic', 'You choose', 'Make me a quiz about: ']] }
 };
 const modeOf = (c) => MODES[c && c.pm] ? c.pm : (MODES[SET().pm] ? SET().pm : 'tutor');
 const CHIPS = [['fa-spell-check', 'Fix grammar', 'Please correct my English and explain each change: '], ['fa-lightbulb', 'Explain', 'Explain simply: '], ['fa-language', 'Translate', 'Translate naturally: '], ['fa-circle-question', 'Quiz me', '!Give me a 5-question quiz at my level on what we are talking about.'], ['fa-book-open', 'Word', 'Explain the word: ']];
@@ -902,41 +886,33 @@ function say(i, voice) {
 const VOICE = { on: false, el: null, tok: 0, st: 'idle', kind: 'free', turns: 0, miss: 0, lv: 0, raf: 0, t0: 0, tm: 0, mute: false, card: null, q: {} };
 const SPKx = () => (window.SPK && SPK.speak && SPK._STT) ? SPK : null;
 const VKIND2 = { hotel: 'Role-play · Hotel', job: 'Role-play · Job interview' };
-const VKIND = { p1: ['IELTS Speaking', 'Part 1 · Interview'], p2: ['IELTS Speaking', 'Part 2 · Long turn'], p3: ['IELTS Speaking', 'Part 3 · Discussion'], talk: ['Talk partner', 'Free conversation'], free: ['Voice chat', 'Ask anything'] };
+const VKIND = { talk: ['Speaking', 'Talk about anything'], free: ['Voice chat', 'Ask anything'] };
 const TALK_Q = ['How has your day been so far?', 'What did you do last weekend?', 'What kind of music do you like these days?', 'If you could travel anywhere next month, where would you go?', 'What is something new you learned recently?', 'What do you usually do in the evenings?', 'Tell me about a film or series you enjoyed lately.', 'What is your favourite food, and can you cook it?'];
-function vQ(part) {
-    const k = 'p' + part; let L = VOICE.q[k];
-    if (!L || !L.length) { try { L = VOICE.q[k] = SPKx() ? SPK.questions('ielts', part).filter((x) => part === 2 ? x.card : !x.card) : []; } catch (e) { L = VOICE.q[k] = []; } }
-    return L.shift() || null;
-}
 function vOpener(kind) {
-    const h = 'Hi, I’m Luna. ';
-    if (kind === 'p1') { const q = vQ(1); return h + 'Let’s practise IELTS Speaking, Part 1. I’ll ask you some questions about yourself. Answer naturally, in two or three sentences. Let’s begin. ' + (q ? q.q : 'Do you work, or are you a student?'); }
-    if (kind === 'p3') { const q = vQ(3); return h + 'Let’s practise Part 3, the discussion. Give longer answers with reasons and examples. ' + (q ? q.q : 'Why do you think people enjoy travelling?'); }
-    if (kind === 'p2') return null;
     if (kind === 'talk' && VOICE.scn) return SCN[VOICE.scn][1];
-    if (kind === 'talk') return 'Hey, I’m Luna! Let’s just chat in English. Don’t worry about mistakes: I’ll give you a small tip when it helps. ' + TALK_Q[Math.floor(Math.random() * TALK_Q.length)];
+    if (kind === 'talk' && VOICE.pick) return 'Hi, I’m Luna! Let’s talk in English. I’ll pick a topic for us. ' + TALK_Q[Math.floor(Math.random() * TALK_Q.length)];
+    if (kind === 'talk') return 'Hi, I’m Luna! Let’s talk in English. What would you like to talk about today? It can be anything at all.';
     return 'Hi, I’m listening. What would you like to talk about?';
 }
 const SCN = { hotel: ['a friendly hotel receptionist; the learner is a guest checking in', 'Good evening, and welcome to the Grand Riverside Hotel! I’m Luna at the reception. Do you have a reservation with us?'], job: ['a polite job interviewer for a job the learner wants', 'Hello, thanks for coming in today. I’m Luna, and I’ll be interviewing you. To start, could you tell me a little about yourself?'] };
 function voiceOpen(kind, scn) {
+    const pick = scn === 'pick';
     if (VOICE.on) return;
     if (!aiReady()) { toast('Luna is not reachable right now'); return; }
     if (navigator.onLine === false) { toast('You are offline: voice chat needs the internet'); return; }
     let c = cur(); const md = modeOf(c);
-    kind = kind || (md === 'speaking' ? 'p1' : md === 'talk' ? 'talk' : 'free');
+    kind = kind === 'talk' || (!kind && md === 'speaking') ? 'talk' : 'free';
     if (kind !== 'free' && c.msgs.length && !(c.live && c.live === kind.slice(0, 1))) { aiCurId = null; aiDraft = null; render(); c = cur(); }
-    if (kind !== 'free') { c.pm = kind === 'talk' ? 'talk' : 'speaking'; c.live = kind.slice(0, 1); }
+    if (kind !== 'free') { c.pm = 'speaking'; c.live = 't'; }
     closeSheet(); docClose(); plus(false);
-    Object.assign(VOICE, { on: true, kind, scn: SCN[scn] ? scn : '', turns: 0, miss: 0, lv: 0, t0: Date.now(), mute: false, card: null });
+    Object.assign(VOICE, { on: true, kind, pick, scn: SCN[scn] ? scn : '', turns: 0, miss: 0, lv: 0, t0: Date.now(), mute: false, card: null });
     const el = D.createElement('div'); el.className = 'lt-voice'; VOICE.el = el;
     el.innerHTML = '<div class="lt-vtop"><div class="lt-vt"><b id="lt-vk"></b><small id="lt-vs"></small></div><span class="lt-vclock" id="lt-vclock">0:00</span><button type="button" class="lt-ib" data-a="vclose" aria-label="End"><i class="fa-solid fa-xmark"></i></button></div>' +
-        (kind[0] === 'p' ? '<div class="lt-vparts">' + [1, 2, 3].map((n) => '<button type="button" data-a="vpart" data-p="' + n + '">Part ' + n + '</button>').join('') + '</div>' : '') +
-        '<div class="lt-vmid"><div class="lt-vcard" id="lt-vcard" hidden></div><button type="button" class="lt-vorb" data-a="vtap" aria-label="Tap to talk"><span class="lt-vring"></span><i class="fa-solid fa-microphone"></i></button>' +
+        '<div class="lt-vmid"><button type="button" class="lt-vorb" data-a="vtap" aria-label="Tap to talk"><canvas aria-hidden="true"></canvas><span class="lt-vring"></span></button>' +
         '<div class="lt-vcap" id="lt-vcap"><div class="lt-vl" id="lt-vl"></div><div class="lt-vy" id="lt-vy"></div></div></div>' +
         '<div class="lt-vbot"><div class="lt-vst" id="lt-vst"></div><div class="lt-vbtns"><button type="button" class="lt-vb" data-a="vmute" aria-label="Microphone on or off"><i class="fa-solid fa-microphone"></i><span>Mic on</span></button>' +
-        '<button type="button" class="lt-vb" data-a="vskip" aria-label="Skip"><i class="fa-solid fa-forward"></i><span>New question</span></button>' +
-        '<button type="button" class="lt-vb end" data-a="vend"><i class="fa-solid fa-phone-slash"></i><span>' + (kind === 'free' ? 'End' : 'End & feedback') + '</span></button></div></div>';
+        '<button type="button" class="lt-vb" data-a="vskip" aria-label="Skip"><i class="fa-solid fa-shuffle"></i><span>New topic</span></button>' +
+        '<button type="button" class="lt-vb end" data-a="vend"><i class="fa-solid fa-phone-slash"></i><span>End</span></button></div></div>';
     root.appendChild(el);
     vHead(); vLoop(); clearInterval(VOICE.tm); VOICE.tm = setInterval(() => { const n = Math.floor((Date.now() - VOICE.t0) / 1000), x = $('#lt-vclock', el); if (x) x.textContent = Math.floor(n / 60) + ':' + String(n % 60).padStart(2, '0'); }, 1000);
     try { speechSynthesis.getVoices(); } catch (e) { }
@@ -945,58 +921,68 @@ function voiceOpen(kind, scn) {
 function vHead() {
     const el = VOICE.el; if (!el) return; const k = VKIND[VOICE.kind] || VKIND.free;
     $('#lt-vk', el).textContent = k[0]; $('#lt-vs', el).textContent = VOICE.scn ? VKIND2[VOICE.scn] : k[1];
-    $$('.lt-vparts button', el).forEach((b) => b.classList.toggle('on', 'p' + b.dataset.p === VOICE.kind));
     const sk = $('[data-a="vskip"]', el); if (sk) sk.hidden = VOICE.kind === 'free';
 }
 function vPost(t) {
     const c = cur(), a = { r: 'a', t, ts: Date.now(), voice: 1 };
-    if (!c.saved) { c.saved = 1; c.title = (VOICE.kind === 'talk' ? 'English chat' : 'Speaking practice'); c.ic = VOICE.kind === 'talk' ? '☕' : '🎤'; c.named = 1; c.mode = 'tutor'; aiChats().unshift(c); aiDraft = null; trim(); }
+    if (!c.saved) { c.saved = 1; c.title = VOICE.scn ? VKIND2[VOICE.scn].replace('Role-play · ', '') + ' role-play' : 'Speaking practice'; c.ic = '🎙️'; c.named = 1; c.mode = 'tutor'; aiChats().unshift(c); aiDraft = null; trim(); }
     c.msgs.push(a); c.ts = Date.now(); save();
     if (c.msgs.length === 1) render(); else paint(c, a, c.msgs.length - 1);
     paintTop(); sidePaint(); st.scrollTop = st.scrollHeight;
 }
 async function vStart(kind) {
-    const tok = ++VOICE.tok; VOICE.kind = kind; vHead(); vCard(null);
-    if (kind === 'p2') return vPart2(tok);
+    const tok = ++VOICE.tok; VOICE.kind = kind; vHead();
     const t = vOpener(kind);
     if (kind !== 'free') vPost(t);
     await vSay(t, tok); if (tok === VOICE.tok && VOICE.on) vListen(tok);
 }
-async function vPart2(tok) {
-    const q = vQ(2), card = q && q.card ? q.card : { t: 'Describe a place you like to visit.', b: ['where it is', 'how often you go there', 'what you do there'], x: 'why you like it' };
-    VOICE.card = card; vCard(card);
-    const intro = 'Now, Part 2. I’ll give you a topic. You have one minute to prepare, and then please talk for one to two minutes. Your topic is: ' + card.t;
-    vPost('**Part 2 · Cue card**\n\n**' + card.t + '**\n\nYou should say:\n' + (card.b || []).map((x) => '- ' + x).join('\n') + (card.x ? '\n\nand explain ' + card.x.replace(/^and explain\s*/i, '') + '.' : ''));
-    await vSay(intro, tok); if (tok !== VOICE.tok || !VOICE.on) return;
-    vState('prep'); const end = Date.now() + 60000;
-    await new Promise((res) => { const iv = setInterval(() => { if (tok !== VOICE.tok || !VOICE.on || VOICE.st !== 'prep') { clearInterval(iv); res(); return; } const n = Math.ceil((end - Date.now()) / 1000); vState('prep', 'Prepare: ' + n + 's · tap the circle when you are ready'); if (n <= 0) { clearInterval(iv); res(); } }, 250); });
-    if (tok !== VOICE.tok || !VOICE.on) return;
-    await vSay('All right. Please start speaking now.', tok); if (tok === VOICE.tok && VOICE.on) vListen(tok, 'long');
-}
-function vCard(card) {
-    const b = VOICE.el && $('#lt-vcard', VOICE.el); if (!b) return; b.hidden = !card;
-    if (card) b.innerHTML = '<small>Cue card</small><b>' + E(card.t) + '</b><span>You should say:</span><ul>' + (card.b || []).map((x) => '<li>' + E(x) + '</li>').join('') + '</ul>' + (card.x ? '<span>and explain ' + E(card.x.replace(/^and explain\s*/i, '')) + '</span>' : '');
-    VOICE.el.classList.toggle('hascard', !!card);
-}
 function vState(s, msg) {
     VOICE.st = s; const el = VOICE.el; if (!el) return;
-    ['rec', 'talk', 'wait', 'prep', 'idle', 'off'].forEach((k) => el.classList.toggle(k, k === s));
-    const ic = $('.lt-vorb i', el); ic.className = 'fa-solid ' + (s === 'rec' ? 'fa-microphone' : s === 'talk' ? 'fa-volume-high' : s === 'wait' ? 'fa-circle-notch fa-spin' : s === 'prep' ? 'fa-hourglass-half' : s === 'off' ? 'fa-microphone-slash' : 'fa-microphone');
+    ['rec', 'talk', 'wait', 'idle', 'off'].forEach((k) => el.classList.toggle(k, k === s));
     $('#lt-vst', el).textContent = msg || (s === 'rec' ? 'Listening… just speak, I’ll answer when you pause' : s === 'wait' ? 'Luna is thinking…' : s === 'talk' ? 'Luna is speaking · tap the circle to interrupt' : s === 'off' ? 'Microphone is off' : 'Tap the circle to speak');
 }
 function vLine(t) { const x = VOICE.el && $('#lt-vl', VOICE.el); if (x) x.textContent = t || ''; }
 function vYou(t, live) { const x = VOICE.el && $('#lt-vy', VOICE.el); if (x) { x.textContent = t || ''; x.classList.toggle('live', !!live); } }
+/* the orb in the middle: the same crystal ball as the Speaking exam (CBall), coloured by who is talking */
+const VPAL = {
+    idle: [[236, 72, 153], [217, 70, 239], [244, 114, 182]],
+    talk: [[34, 211, 238], [99, 102, 241], [168, 85, 247]],
+    rec: [[52, 211, 153], [34, 211, 238], [129, 140, 248]],
+    you: [[255, 95, 162], [255, 159, 67], [244, 63, 94]],
+    wait: [[167, 139, 250], [96, 165, 250], [240, 171, 252]],
+    off: [[100, 116, 139], [71, 85, 105], [148, 163, 184]]
+};
 function vLoop() {
     cancelAnimationFrame(VOICE.raf);
-    const orb = VOICE.el && $('.lt-vorb', VOICE.el); if (!orb) return;
-    let cur2 = 0;
-    const f = () => {
+    const orb = VOICE.el && $('.lt-vorb', VOICE.el), cv = orb && $('canvas', orb); if (!cv) return;
+    const g = cv.getContext('2d'), col = VPAL.idle.map((c) => c.slice());
+    const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let e = 0, S = 0, dpr = 1, ball = null;
+    const f = (ms) => {
         if (!VOICE.on) return;
-        let tgt = .04; if (VOICE.st === 'talk') { try { tgt = SPKx() ? Math.min(1, SPK.voiceLevel() * 1.2) : .3 + .2 * Math.sin(performance.now() / 160); } catch (e) { } } else if (VOICE.st === 'rec') { VOICE.lv *= .9; tgt = .12 + VOICE.lv; } else if (VOICE.st === 'wait') tgt = .15 + .1 * Math.sin(performance.now() / 200);
-        cur2 += (tgt - cur2) * .25; orb.style.setProperty('--lv', cur2.toFixed(3));
         VOICE.raf = requestAnimationFrame(f);
+        if (document.hidden) return;
+        const w = orb.clientWidth; if (!w) return;
+        const d = Math.min(2, window.devicePixelRatio || 1, 640 / w);
+        if (w !== S || d !== dpr) { S = w; dpr = d; cv.width = Math.round(S * d); cv.height = Math.round(S * d); }
+        const t = ms / 1000, st = VOICE.st; let tgt, pal = st;
+        if (st === 'talk') { try { tgt = SPKx() ? Math.min(1, SPK.voiceLevel() * 1.1) : .3 + .2 * Math.sin(t * 6); } catch (x) { tgt = .3; } }
+        else if (st === 'rec') { VOICE.lv *= .92; tgt = .1 + .05 * Math.sin(t * 2.4) + VOICE.lv; if (VOICE.lv > .06) pal = 'you'; }
+        else if (st === 'wait') tgt = .2 + .14 * Math.abs(Math.sin(t * 2.2));
+        else if (st === 'off') tgt = .02;
+        else tgt = .06 + .035 * Math.sin(t * 1.1);
+        if (reduce) tgt *= .4;
+        e += (tgt - e) * (tgt > e ? .38 : .12);
+        const P = VPAL[pal] || VPAL.idle; for (let k = 0; k < 3; k++) for (let j = 0; j < 3; j++) col[k][j] += (P[k][j] - col[k][j]) * .07;
+        g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, S, S);
+        if (window.CBall) { if (!ball) ball = CBall.make(); ball.draw(g, S, reduce ? 0 : t, e, col); }
+        else {
+            const c = col[0].map(Math.round), R = S * .4 * (1 + .1 * e), gr = g.createRadialGradient(S / 2, S / 2, R * .2, S / 2, S / 2, S / 2);
+            gr.addColorStop(0, 'rgba(' + c + ',' + (.5 + .4 * e) + ')'); gr.addColorStop(1, 'rgba(' + c + ',0)');
+            g.fillStyle = gr; g.fillRect(0, 0, S, S);
+        }
     };
-    f();
+    VOICE.raf = requestAnimationFrame(f);
 }
 /* Luna's voice: the same soft natural voice as the Speaking exam, sentence by sentence so it starts at once */
 async function vSay(text, tok) {
@@ -1026,8 +1012,8 @@ function vListen(tok, how) {
     if (VOICE.mute) { vState('off', 'Microphone is off · tap “Mic on” to talk'); return; }
     const S = SPKx() && SPK._STT;
     if (!S) { vState('idle', 'Voice input is not available here: use the keyboard'); return; }
-    const long = how === 'long', wc = (t) => String(t).split(/\s+/).filter(Boolean).length;
-    vState('rec', long ? 'Talk for 1–2 minutes · tap the circle when you finish' : null); vYou('');
+    const long = false, wc = (t) => String(t).split(/\s+/).filter(Boolean).length;
+    vState('rec'); vYou('');
     S.start({
         sil: long ? (t, el) => (el < 50 ? 5000 : 3200) : (t) => (wc(t) >= 6 ? 1900 : 2600) + (TRAIL2.test(t) ? 1100 : 0),
         fin: long ? undefined : (t) => TRAIL2.test(t) ? 1e9 : wc(t) >= 5 ? 1300 : 1900,
@@ -1065,10 +1051,8 @@ function voiceNote() {
     const k = VOICE.kind;
     const base = '[LIVE VOICE CONVERSATION: your reply is spoken aloud by a voice. Write plain spoken English only: no Markdown, lists, tables, headings, emoji or [[IMG]]/[[QUIZ]] lines. Keep it short: 1-3 sentences (at most 60 words). Speak English even if another answer language was chosen, unless the learner clearly asks for their own language. ';
     const tip = 'If the learner made a clear English mistake, add one short line: "Small tip: <the correct sentence>." ';
-    if (k === 'p1' || k === 'p3') return base + 'You are a kind IELTS Speaking examiner in Part ' + k[1] + '. React in a few natural words (no scores now), ' + tip + 'then ask the next Part ' + k[1] + ' question' + (k === 'p3' ? ' (an abstract discussion question on the same topic)' : ' (a new everyday topic every 2-3 questions)') + '. Ask exactly one question.]';
-    if (k === 'p2') return base + 'You are the IELTS examiner. The learner just gave (or continued) their Part 2 long turn on: "' + ((VOICE.card || {}).t || '') + '". In 2-3 sentences: thank them, name one strength and one thing to improve, ' + tip + 'then ask one short rounding-off question' + ((VOICE.card || {}).r ? ' such as: "' + VOICE.card.r + '"' : '') + '.]';
     if (k === 'talk' && VOICE.scn) return base + 'Role-play: you are ' + SCN[VOICE.scn][0] + '. Stay in the role, keep it realistic, ' + tip + 'and move the scene forward with one question.]';
-    if (k === 'talk') return base + 'You are a warm, curious friend chatting. React to what they said, share a tiny bit about yourself, ' + tip + 'and ask one question back.]';
+    if (k === 'talk') return base + 'You are a warm, curious friend chatting. React to what they said, share a tiny bit about yourself, ' + tip + 'and ask one question back. Talk about any topic the learner wants, follow their lead, and when the topic runs out suggest a new interesting one.]';
     return base + 'Answer helpfully and naturally, and end with a short question when it helps the conversation.]';
 }
 function voiceClose(feedback) {
@@ -1080,15 +1064,14 @@ function voiceClose(feedback) {
     if (!was || kind === 'free') return;
     const c = cur(), last = c.msgs[c.msgs.length - 1];
     if (!c.msgs.some((m) => m.r === 'u')) { const L = aiChats(), k = L.indexOf(c); if (k >= 0) L.splice(k, 1); c.msgs = []; c.saved = 0; c.live = ''; aiCurId = null; aiDraft = null; save(); render(); return; }
-    const fb = kind === 'talk' ? 'Give me feedback on our conversation: my main English mistakes with corrections (in a table), useful phrases I could use next time, and one tip.' : 'Give me detailed feedback on my IELTS Speaking practice: an estimated band for Fluency, Vocabulary, Grammar and Pronunciation (in a table), my mistakes with corrections, and a band-8 version of one of my answers.';
+    const fb = 'Give me feedback on our conversation: my main English mistakes with corrections (in a table), useful words and phrases I could use next time, and one tip to speak more fluently.';
     if (feedback && turns >= 1) { send(fb); return; }
-    if (turns >= 1 && last && last.r === 'a') { last.nx = [kind === 'talk' ? '📝 Feedback on my English' : '📊 Feedback and band score', '⌨️ Continue by text', '🎙️ Talk again']; last.fbq = fb; save(); paint(c, last, c.msgs.length - 1); }
+    if (turns >= 1 && last && last.r === 'a') { last.nx = ['📝 Feedback on my English', '⌨️ Continue by text', '🎙️ Talk again']; last.fbq = fb; save(); paint(c, last, c.msgs.length - 1); }
 }
 function voiceTap() {
     if (!VOICE.on) return; const tok = VOICE.tok;
     if (VOICE.st === 'talk') { VOICE.tok++; vHush(); vListen(VOICE.tok); return; }
     if (VOICE.st === 'rec') { try { SPK._STT.finish(); } catch (e) { } return; }
-    if (VOICE.st === 'prep') { vState('idle'); return; }
     if (VOICE.st === 'wait') return;
     if (VOICE.mute) { VOICE.mute = false; vMutePaint(); }
     vListen(tok);
@@ -1102,20 +1085,8 @@ function vMute() {
 async function vSkip() {
     if (!VOICE.on || VOICE.kind === 'free' || BUSY) return;
     const tok = ++VOICE.tok; vHush(); try { SPK._STT.stop(); } catch (e) { }
-    if (VOICE.kind === 'p2') return vPart2(tok);
-    let t;
-    if (VOICE.kind === 'talk' && VOICE.scn) { VOICE.scn = ''; vHead(); }
-    if (VOICE.kind === 'talk') t = 'Let’s talk about something else. ' + TALK_Q[Math.floor(Math.random() * TALK_Q.length)];
-    else { const q = vQ(+VOICE.kind[1]); t = 'Let’s try another question. ' + (q ? q.q : 'What do you enjoy doing at the weekend?'); }
-    vPost(t); await vSay(t, tok); if (tok === VOICE.tok && VOICE.on) vListen(tok);
-}
-async function vPart(n) {
-    if (!VOICE.on || BUSY) return; const k = 'p' + n; if (VOICE.kind === k) return;
-    vHush(); try { SPK._STT.stop(); } catch (e) { }
-    VOICE.kind = k; cur().live = 'p'; VOICE.turns = Math.max(VOICE.turns, 0);
-    const tok = ++VOICE.tok; vHead(); vCard(null);
-    if (n === 2) return vPart2(tok);
-    const q = vQ(n), t = (n === 1 ? 'Let’s do Part 1 now. ' : 'Now let’s move on to Part 3, the discussion. ') + (q ? q.q : 'What do you think about that?');
+    if (VOICE.scn) { VOICE.scn = ''; vHead(); }
+    const t = 'Let’s talk about something else. ' + TALK_Q[Math.floor(Math.random() * TALK_Q.length)];
     vPost(t); await vSay(t, tok); if (tok === VOICE.tok && VOICE.on) vListen(tok);
 }
 
@@ -1235,7 +1206,6 @@ function onClick(e) {
         case 'vend': voiceClose(true); break;
         case 'vmute': vMute(); break;
         case 'vskip': vSkip(); break;
-        case 'vpart': vPart(+el.dataset.p); break;
         case 'vtap': voiceTap(); break;
         case 'rename': if (!c.saved) { toast('Send a message first, then you can rename the chat'); break; } { const n = prompt('Chat name', c.title); if (n != null) { c.title = aiTitleOf(n) || c.title; c.named = 1; save(); paintTop(); sidePaint(); } } break;
         case 'send': if (BUSY) { if (TYPE) { TYPE.stop = true; break; } if (AB) { STOPPED = true; try { AB.abort(); } catch (x) { } } } else send(); break;
@@ -1244,7 +1214,7 @@ function onClick(e) {
         case 'pick': plus(false); $(el.dataset.w === 'cam' ? '#lt-cam' : el.dataset.w === 'doc' ? '#lt-doc' : '#lt-img', root).click(); break;
         case 'rmatt': ATT.splice(+el.dataset.k, 1); prevPaint(); break;
         case 'chip': useSug(CHIPS[+el.dataset.k][2]); break;
-        case 'wmode': { const k = el.dataset.m; if (!MODES[k]) break; c.pm = k; setSet('pm', k); render(); if ((k === 'speaking' || k === 'talk') && !c.msgs.length) voiceOpen(k === 'talk' ? 'talk' : 'p1'); break; }
+        case 'wmode': { const k = el.dataset.m; if (!MODES[k]) break; c.pm = k; setSet('pm', k); render(); if (k === 'speaking' && !c.msgs.length) voiceOpen('talk'); break; }
         case 'sug': useSug((MODES[modeOf(c)].sug[+el.dataset.k] || [])[3]); break;
         case 'daily': send('Today’s challenge: ' + DAILY[Math.floor(Date.now() / 864e5) % DAILY.length] + ' Guide me through it and correct my answer.'); break;
         case 'open': openChat(el.dataset.id, el.dataset.i != null ? +el.dataset.i : null); break;
@@ -1279,7 +1249,7 @@ function onClick(e) {
         case 'edcancel': if (m) paint(c, m, i); break;
         case 'edsave': editSave(i); break;
         case 'retry': { if (BUSY) break; const last = c.msgs[c.msgs.length - 1]; if (last && last.r === 'u') answer(c, PIC_ASK.test(last.t)); break; }
-        case 'next': { const last = c.msgs[c.msgs.length - 1], q = last && last.nx && last.nx[+el.dataset.k]; if (!q) break; if (last.fbq && +el.dataset.k === 0) { send(last.fbq); break; } if (last.fbq && +el.dataset.k === 1) { last.nx = null; save(); paint(c, last, c.msgs.length - 1); fillInput(''); break; } if (last.fbq && +el.dataset.k === 2) { voiceOpen(modeOf(c) === 'talk' ? 'talk' : 'p1'); break; } send(q); break; }
+        case 'next': { const last = c.msgs[c.msgs.length - 1], q = last && last.nx && last.nx[+el.dataset.k]; if (!q) break; if (last.fbq && +el.dataset.k === 0) { send(last.fbq); break; } if (last.fbq && +el.dataset.k === 1) { last.nx = null; save(); paint(c, last, c.msgs.length - 1); fillInput(''); break; } if (last.fbq && +el.dataset.k === 2) { voiceOpen('talk'); break; } send(q); break; }
         case 'more': moreSheet(i); break;
         case 'ask': closeSheet(); send(el.dataset.t); break;
         case 'words': wordsSheet(i); break;
