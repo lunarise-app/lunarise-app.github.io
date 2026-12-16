@@ -68,12 +68,17 @@ function parseG(d) {
     ((d && d[1]) || []).forEach((g) => { const ws = (g[1] || []).filter(Boolean).slice(0, 6); if (g[0] && ws.length) alts.push({ pos: g[0], w: ws.map(deEnt) }); });
     return { main: deEnt(main), rm: deEnt(rm), alts: alts, det: typeof d[2] === 'string' ? d[2] : '' };
 }
-function gt(q, sl, tl, ms) {
+/* translation: Google (two routes), then Luna (AI). No crowd-sourced fallback: it gave wrong single-word translations. */
+function gt(q, sl, tl, ms, noAI) {
     const k = sl + '|' + tl + '|' + q; if (mem[k]) return Promise.resolve(mem[k]);
     return J('https://translate.googleapis.com/translate_a/single?client=gtx&sl=' + encodeURIComponent(sl) + '&tl=' + encodeURIComponent(tl) + '&dt=t&dt=bd&dt=rm&q=' + encodeURIComponent(q), ms || 7000)
         .then((d) => { const r = parseG(d); if (!r) throw new Error('empty'); return (mem[k] = r); })
-        .catch(() => J('https://api.mymemory.translated.net/get?langpair=' + encodeURIComponent((sl === 'auto' ? 'Autodetect' : sl) + '|' + tl) + '&q=' + encodeURIComponent(q.slice(0, 450)), 7000)
-            .then((d) => { const t = d && d.responseData && d.responseData.translatedText; if (!t || /MYMEMORY WARNING|INVALID/i.test(t)) throw new Error('fail'); return (mem[k] = { main: deEnt(t), rm: '', alts: [], det: '' }); }));
+        .catch(() => J('https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=' + encodeURIComponent(sl) + '&tl=' + encodeURIComponent(tl) + '&q=' + encodeURIComponent(q), ms || 7000)
+            .then((d) => { let t = Array.isArray(d) ? d[0] : ''; if (Array.isArray(t)) t = t[0]; if (!t || typeof t !== 'string') throw new Error('empty'); return (mem[k] = { main: deEnt(t).trim(), rm: '', alts: [], det: '' }); }))
+        .catch((e) => {
+            if (noAI) throw e;
+            return aiTr(q, sl, tl).then((t) => { if (!t) throw new Error('fail'); return (mem[k] = { main: t, rm: '', alts: [], det: '', ai: 1 }); });
+        });
 }
 function parseDict(d) {
     if (!Array.isArray(d) || !d[0]) return null; let us = null, uk = null, any = null, ipa = '';
@@ -108,13 +113,13 @@ async function extras(w) {
 }
 const TT = { uz: 'uzb', ru: 'rus', tr: 'tur', ar: 'ara', es: 'spa', fr: 'fra', de: 'deu', 'zh-CN': 'cmn', ja: 'jpn', ko: 'kor', hi: 'hin', pt: 'por', it: 'ita', kk: 'kaz' };
 function tatoeba(w, lang) {
-    const m = TT[lang] || 'rus';
-    return J('https://api.tatoeba.org/unstable/sentences?lang=eng&q=' + encodeURIComponent('=' + w) + '&sort=relevance&trans:lang=' + m + '&showtrans=matching&limit=12', 6000).then((d) => {
-        const o = []; ((d && d.data) || []).forEach((r) => {
-            if (o.length >= 5 || !r.text || r.text.length > 150) return; let tr = '';
-            [].concat.apply([], r.translations || []).forEach((t) => { if (!tr && t && t.lang === m) tr = t.text; }); o.push({ en: r.text, tr: tr });
-        }); return o;
-    }).catch(() => []);
+    const m = TT[lang] || 'rus', seen = {}, o = [];
+    const u = (q) => J('https://api.tatoeba.org/unstable/sentences?lang=eng&q=' + encodeURIComponent(q) + '&sort=relevance&showtrans=all&limit=20', 6000);
+    const take = (d) => ((d && d.data) || []).forEach((r) => {
+        const t = String(r.text || '').trim(), key = t.toLowerCase(); if (o.length >= 6 || t.length < 12 || t.length > 140 || seen[key]) return; seen[key] = 1;
+        let tr = ''; [].concat.apply([], r.translations || []).forEach((x) => { if (!tr && x && x.lang === m) tr = x.text; }); o.push({ en: t, tr: tr });
+    });
+    return u('=' + w).then(take, () => { }).then(() => o.length >= 3 ? 0 : u(w).then(take, () => { })).then(() => o);
 }
 function levelOf(w) {
     return new Promise((res) => {
@@ -124,28 +129,61 @@ function levelOf(w) {
 }
 function suggest(q) { return J('https://api.datamuse.com/sug?max=8&s=' + encodeURIComponent(q), 3000).then((a) => (a || []).map((x) => x.word)).catch(() => []); }
 
-/* Luna's coach notes (AI) */
-const AK = 'lr_dz_ai';
-async function coach(w, lang) {
-    const k = lang + '|' + w.toLowerCase(), c = lsJ(AK, {}); if (c[k]) return c[k];
-    let key = ''; try { key = aiKey(); } catch (e) { }
-    if (!key || typeof lrAIFetch !== 'function') return null;
-    const ln = L(lang).n;
-    const sys = 'You are Luna, a warm expert English teacher writing a learner\'s dictionary entry. The learner\'s native language is ' + ln + '. Reply with JSON only, no markdown:\n' +
-        '{"fix":"correct spelling if the input is misspelled, else empty","kind":"word|phrasal verb|idiom|phrase","simple":"one easy English sentence that explains the meaning","native":"the meaning explained in ' + ln + ', 1-2 short sentences","register":"neutral|formal|informal|slang",' +
-        '"forms":[{"w":"word-family member","p":"part of speech"}],"collocations":["6 natural collocations"],"examples":[{"en":"example sentence","tr":"its ' + ln + ' translation","lvl":"A2|B1|B2|C1"}],' +
-        '"mistakes":[{"wrong":"typical learner mistake","right":"correct version","why":"short reason in ' + ln + '"}],"tip":"a short memory trick in ' + ln + '","ielts":"one IELTS-style sentence using it"}\n' +
-        'Give 5 examples from everyday to IELTS level, 2-3 mistakes, up to 5 forms. Keep everything accurate, short and natural.';
-    for (const model of ['gpt-4o-mini', 'gpt-4o']) {
-        const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 30000);
+/* ---------- Luna (AI) ---------- */
+function aiOn() { try { return typeof lrAIFetch === 'function' && typeof aiKey === 'function' && !!aiKey(); } catch (e) { return false; } }
+async function aiCall(sys, user, json, ms, models) {
+    if (!aiOn()) return null;
+    for (const model of (models || ['gpt-4o-mini', 'gpt-4o'])) {
+        const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), ms || 40000);
         try {
-            const r = await lrAIFetch('https://api.openai.com/v1/chat/completions', { method: 'POST', signal: ctl.signal, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key }, body: JSON.stringify({ model: model, temperature: 0.4, response_format: { type: 'json_object' }, messages: [{ role: 'system', content: sys }, { role: 'user', content: w }] }) });
+            const body = { model: model, temperature: 0.2, messages: [{ role: 'system', content: sys }, { role: 'user', content: user }] }; if (json) body.response_format = { type: 'json_object' };
+            const r = await lrAIFetch('https://api.openai.com/v1/chat/completions', { method: 'POST', signal: ctl.signal, hi: true, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + aiKey() }, body: JSON.stringify(body) });
             if (!r.ok) continue;
-            const j = await r.json(), tx = String((((j.choices || [])[0] || {}).message || {}).content || ''), m = tx.match(/\{[\s\S]*\}/);
-            if (m) { const o = JSON.parse(m[0]); const cc = lsJ(AK, {}); cc[k] = o; const ks = Object.keys(cc); while (ks.length > 80) delete cc[ks.shift()]; lsJSet(AK, cc); return o; }
+            const j = await r.json(), tx = String((((j.choices || [])[0] || {}).message || {}).content || '').trim();
+            if (!json) { if (tx) return tx; continue; }
+            const m = tx.match(/\{[\s\S]*\}/); if (m) return JSON.parse(m[0]);
         } catch (e) { } finally { clearTimeout(to); }
     }
     return null;
+}
+const lname = (c) => c === 'en' ? 'English' : c === 'auto' ? 'the source language (detect it)' : L(c).n;
+async function aiTr(q, sl, tl) {
+    const t = await aiCall('You are a professional translator. Translate the user\'s text from ' + lname(sl) + ' into ' + lname(tl) + '. Keep the meaning exact and natural. For a single word give its standard dictionary translation. Reply with the translation only, no quotes, no notes.', q, false, 20000);
+    return t ? t.replace(/^["“«]|["”»]$/g, '').trim() : '';
+}
+/* one call per word and language: the checked translation (Google's candidates are judged against the meaning),
+   the word in all 14 languages, 5 graded examples with translations, and the coach notes. Kept on the device. */
+const AK = 'lr_dz_p3'; try { localStorage.removeItem('lr_dz_p2'); } catch (e) { }
+const clean1 = (x) => String(x == null ? '' : x).split('\n')[0].replace(/^["“«]|["”»]$/g, '').trim().slice(0, 80);
+async function pack(E, lang) {
+    const k = lang + '|' + E.w.toLowerCase(), c = lsJ(AK, {}); if (c[k]) return c[k];
+    const ln = L(lang).n, d = E.d, g = E.tr[lang];
+    const mean = d && d.m ? d.m.slice(0, 3).map((m) => m.pos + ': ' + m.defs.slice(0, 2).map((x) => x.d).join(' | ')).join('\n') : '(no dictionary entry: it may be a phrase, phrasal verb or idiom)';
+    const cand = g && !g.ai ? g.main + (g.alts && g.alts.length ? ' (other options: ' + g.alts.map((a) => a.pos + ': ' + a.w.join(', ')).join('; ') + ')' : '') : '(none)';
+    const keys = LANGS.map((l) => '"' + l.c + '":"' + l.n + '"').join(',');
+    const sys = 'You are Luna, an expert lexicographer and English teacher. You build a learner\'s dictionary entry. The learner speaks ' + ln + '.\n' +
+        'The user message gives the English word, its meanings from a dictionary, and Google Translate\'s ' + ln + ' candidates (they can be wrong or be another sense).\n' +
+        'Reply with JSON only:\n{"fix":"correct spelling if the word is misspelled, else empty","kind":"word|phrasal verb|idiom|phrase",' +
+        '"best":"the correct ' + ln + ' translation of the MAIN meaning, 1-3 words, exactly as a good bilingual dictionary gives it. If Google\'s first candidate is correct for the main meaning, use it unchanged.",' +
+        '"google_ok":true,"tr":{' + keys + '},' +
+        '"simple":"one easy English sentence that explains the main meaning","native":"the meaning explained in ' + ln + ', 1-2 short sentences","register":"neutral|formal|informal|slang",' +
+        '"forms":[{"w":"word-family member","p":"part of speech"}],"collocations":["6 natural collocations"],' +
+        '"examples":[{"en":"natural example sentence that uses the word in its main meaning","tr":"accurate ' + ln + ' translation of that sentence","lvl":"A2|B1|B2|C1"}],' +
+        '"mistakes":[{"wrong":"typical learner mistake","right":"correct version","why":"short reason in ' + ln + '"}],"tip":"a short memory trick in ' + ln + '","ielts":"one IELTS-style sentence using it"}\n' +
+        'Rules:\n- MAIN meaning = the most common everyday meaning a learner meets (for "fair": just/reasonable; for "bat": the animal or the sports bat, whichever is more common), not a rare or old sense.\n' +
+        '- Keep the part of speech of the main meaning: a verb is translated as a verb in its dictionary form (decide = qaror qilmoq / решать / karar vermek), an adjective as an adjective, a noun as a singular noun.\n' +
+        '- A phrasal verb, idiom or phrase is translated as a whole by its real meaning (give up = voz kechmoq / сдаваться / vazgeçmek), never word by word and never only its first word.\n' +
+        '- In "tr" replace each language name with that translation in that language and its own script: real words of that language only, never English, never Russian for Kazakh, no transliteration, no explanation, never empty.\n' +
+        '- Use the plain standard word a good bilingual dictionary gives, not a rare or invented one.\n' +
+        '- Example translations must translate the whole sentence naturally and use the same meaning.\n' +
+        '- "google_ok" is false when Google\'s first candidate is wrong for the main meaning or has the wrong part of speech. Give exactly 5 examples from everyday to IELTS level, 2-3 mistakes, up to 5 forms.';
+    const o = await aiCall(sys, 'Word: ' + E.w + '\nMeanings:\n' + mean + '\nGoogle ' + ln + ' candidates: ' + cand, true, 45000, ['gpt-4o', 'gpt-4o-mini']);
+    if (!o || typeof o !== 'object') return null;
+    o.best = clean1(o.best); const tr = {}; LANGS.forEach((l) => { const v = clean1(o.tr && o.tr[l.c]); if (v) tr[l.c] = v; }); o.tr = tr;
+    o.examples = (Array.isArray(o.examples) ? o.examples : []).filter((x) => x && x.en).slice(0, 5).map((x) => ({ en: String(x.en).trim(), tr: String(x.tr || '').trim(), lvl: String(x.lvl || '').slice(0, 2) }));
+    if (!o.best && !Object.keys(tr).length && !o.examples.length) return null;
+    const cc = lsJ(AK, {}); cc[k] = o; const ks = Object.keys(cc); while (ks.length > 120) delete cc[ks.shift()]; lsJSet(AK, cc);
+    return o;
 }
 
 /* ---------- speech ---------- */
@@ -437,7 +475,13 @@ function openWord(q) {
     const inp = $('#dict-search-input', root); if (inp && innerWidth >= 900) inp.value = q;
     showWord();
     let E = eGet(q) || { w: q, t: Date.now() };
-    S.E = E; E.tr = E.tr || {}; E.ex = E.ex || {};
+    S.E = E; E.tr = E.tr || {}; E.ex = E.ex || {}; E.ai = E.ai || {}; E.xt = E.xt || {};
+    /* entries saved by the first version: old coach notes without checked translations, and unchecked translations, are redone */
+    if (navigator.onLine !== false) {
+        Object.keys(E.ai).forEach((c) => { if (!E.ai[c] || !E.ai[c].tr) delete E.ai[c]; });
+        if (E.tr[lang] && !E.tr[lang].chk && !E.ai[lang]) delete E.tr[lang];
+        if (!E.ai[lang]) delete E.all;
+    }
     const off = navigator.onLine === false;
     if (off && !E.d && !E.tr[lang]) { pane.innerHTML = offCard(q); return; }
     paintWord(E);
@@ -445,17 +489,18 @@ function openWord(q) {
     try { logLookup(q); } catch (e) { }
     if (off) return;
     const done = () => { if (my === S.tok) { E.t = Date.now(); ePut(q, E); } };
-    const jobs = [];
-    if (E.d === undefined || (E.d === null && Date.now() - (E.dt || 0) > 864e5)) jobs.push(dictApi(q).then((d) => { E.d = d; E.dt = Date.now(); if (d && d.word) E.w = d.word; if (my === S.tok) { paintHero(E); paintMeanings(E); paintMore(E); if (!d) autoCoach(E); } }, () => { if (my === S.tok) { paintHero(E); paintMeanings(E); } }));
-    else if (E.d === null) autoCoach(E);
-    if (!E.tr[lang]) jobs.push(trWord(q, lang).then((r) => { E.tr[lang] = r; if (my === S.tok) paintTr(E); }, () => { if (my === S.tok) paintTr(E, true); }));
+    const jobs = [], first = [];
+    if (E.d === undefined || (E.d === null && Date.now() - (E.dt || 0) > 864e5)) { const j = dictApi(q).then((d) => { E.d = d; E.dt = Date.now(); if (d && d.word) E.w = d.word; if (my === S.tok) { paintHero(E); paintMeanings(E); paintMore(E); fillEx(E); } }, () => { if (my === S.tok) { paintHero(E); paintMeanings(E); } }); jobs.push(j); first.push(j); }
+    if (!E.tr[lang] || E.tr[lang].ai) { const j = trWord(q, lang).then((r) => { if (!(E.ai[lang] && E.tr[lang] && E.tr[lang].chk)) E.tr[lang] = r; if (my === S.tok) paintTr(E); }, () => { if (my === S.tok) paintTr(E, !E.ai[lang]); }); jobs.push(j); first.push(j); }
     if (!E.lv) jobs.push(levelOf(q).then((l) => { E.lv = l || ''; if (my === S.tok) paintHero(E); }));
     if (!E.x) jobs.push(extras(q).then((x) => { E.x = x; if (my === S.tok) { paintHero(E); paintMore(E); } }));
-    if (!E.ex[lang]) jobs.push(tatoeba(q, lang).then((a) => { E.ex[lang] = a; if (my === S.tok) paintEx(E); }));
+    if (!E.ex[lang]) jobs.push(tatoeba(q, lang).then((a) => { E.ex[lang] = a; if (my === S.tok) { paintEx(E); fillEx(E); } }));
+    /* Luna checks the translation and writes examples as soon as the dictionary and Google have answered */
+    if (!E.ai[lang]) { const p = Promise.race([Promise.all(first.map((x) => x.catch(() => 0))), new Promise((r) => setTimeout(r, 4000))]).then(() => runPack(E, lang, my)); jobs.push(p); }
     Promise.all(jobs).then(done, done);
 }
 /* the word's translation: Google first, a second try after a short pause, then the free fallback (inside gt) */
-function trWord(q, lang) { return gt(q, 'en', lang, 6000).catch(() => new Promise((r) => setTimeout(r, 900)).then(() => gt(q, 'en', lang, 8000))); }
+function trWord(q, lang, ai) { return gt(q, 'en', lang, 6000, true).catch(() => new Promise((r) => setTimeout(r, 900)).then(() => gt(q, 'en', lang, 8000, !ai))); }
 function paintWord(E) {
     const l = L(S.lang);
     pane.innerHTML = '<button type="button" class="dz-btn dz-back-w" data-a="wback" style="margin-bottom:12px"><i class="fa-solid fa-arrow-left"></i> Search</button>' +
@@ -490,11 +535,13 @@ function paintHero(E) {
     E._ph = ph;
 }
 function paintTr(E, fail) {
-    const el = $('#dz-trc', root); if (!el) return; const l = L(S.lang), r = E.tr[S.lang];
-    if (!r) { el.innerHTML = '<div class="dz-h"><span>' + l.f + '</span> ' + esc(l.n) + '</div>' + (fail ? '<div class="dz-mu">Translation is not available right now. <button type="button" class="dz-chip" data-a="retry">Try again</button></div>' : '<div class="dz-sk" style="height:24px;width:50%"></div>'); return; }
-    el.innerHTML = '<div class="dz-h"><span>' + l.f + '</span> ' + esc(l.n) + '<button type="button" data-a="lang" style="margin-left:auto;border:0;background:none;color:var(--g);font-size:11px;letter-spacing:.5px">CHANGE</button></div>' +
+    const el = $('#dz-trc', root); if (!el) return; const l = L(S.lang), r = E.tr[S.lang], P = E.ai[S.lang];
+    if (!r) { el.innerHTML = '<div class="dz-h"><span>' + l.f + '</span> ' + esc(l.n) + '</div>' + (fail && !S.packing ? '<div class="dz-mu">Translation is not available right now. <button type="button" class="dz-chip" data-a="retry">Try again</button></div>' : '<div class="dz-sk" style="height:24px;width:50%"></div>'); return; }
+    const badge = r.chk ? '<span class="dz-tag" style="color:#86efac;border-color:rgba(134,239,172,.4);text-transform:none;letter-spacing:0" title="Luna checked this translation against the meaning"><i class="fa-solid fa-circle-check"></i> Checked</span>' : (S.packing === E ? '<span class="dz-tag" style="text-transform:none;letter-spacing:0"><i class="fa-solid fa-spinner fa-spin"></i> Checking…</span>' : '');
+    el.innerHTML = '<div class="dz-h"><span>' + l.f + '</span> ' + esc(l.n) + ' ' + badge + '<button type="button" data-a="lang" style="margin-left:auto;border:0;background:none;color:var(--g);font-size:11px;letter-spacing:.5px">CHANGE</button></div>' +
         '<div style="display:flex;align-items:flex-start;gap:10px"><div style="flex:1;min-width:0"' + (l.rtl ? ' dir="rtl"' : '') + '><div class="main">' + esc(r.main) + '</div>' + (r.rm ? '<div class="rm">' + esc(r.rm) + '</div>' : '') + '</div>' +
         '<button type="button" class="dz-ib" data-a="trsay" aria-label="Listen"><i class="fa-solid fa-volume-high"></i></button></div>' +
+        (P && P.native ? '<p class="dz-mu" style="margin-top:8px"' + (l.rtl ? ' dir="rtl"' : '') + '>' + esc(P.native) + '</p>' : '') +
         (r.alts && r.alts.length ? '<div class="dz-alt">' + r.alts.slice(0, 4).map((a) => '<small>' + esc(a.pos) + '</small><div class="dz-chips">' + a.w.map((x) => '<span class="dz-chip t">' + esc(x) + '</span>').join('') + '</div>').join('') + '</div>' : '');
 }
 function paintMeanings(E) {
@@ -502,39 +549,69 @@ function paintMeanings(E) {
     if (d === undefined) { el.innerHTML = '<div class="dz-card"><div class="dz-sk" style="width:25%"></div><div class="dz-sk"></div><div class="dz-sk" style="width:80%"></div></div>'; return; }
     if (!d) { el.innerHTML = '<div class="dz-card"><div class="dz-h"><i class="fa-solid fa-book-open"></i> Meaning</div><p class="dz-mu">No dictionary entry for “' + esc(E.w) + '” (it may be a phrase, an idiom or a name). Luna explains it below.</p></div>'; return; }
     el.innerHTML = d.m.map((m, mi) => '<div class="dz-card dz-fade"><span class="dz-pos">' + esc(m.pos) + '</span><ol class="dz-defs">' + m.defs.map((x, di) => '<li>' + esc(x.d) +
-        (x.e ? '<span class="dz-ex" data-a="extr" data-t="' + esc(x.e) + '"><span class="s" data-a="exsay" data-t="' + esc(x.e) + '"><i class="fa-solid fa-volume-high"></i></span>' + mark(x.e, E.w) + '</span>' : '') + '</li>').join('') + '</ol>' +
+        (x.e ? '<span class="dz-ex" data-a="exsay" data-t="' + esc(x.e) + '"><span class="s"><i class="fa-solid fa-volume-high"></i></span>' + mark(x.e, E.w) + '<span class="x" data-x="' + esc(x.e) + '"' + (L(S.lang).rtl ? ' dir="rtl"' : '') + '>' + esc((E.xt[S.lang] || {})[x.e] || '') + '</span></span>' : '') + '</li>').join('') + '</ol>' +
         (m.syn.length ? '<div class="dz-alt"><small>Synonyms</small><div class="dz-chips">' + m.syn.slice(0, 10).map((s) => '<button type="button" class="dz-chip g" data-a="open" data-w="' + esc(s) + '">' + esc(s) + '</button>').join('') + '</div></div>' : '') +
         (m.ant.length ? '<div class="dz-alt"><small style="color:#fda4af">Opposites</small><div class="dz-chips">' + m.ant.slice(0, 8).map((s) => '<button type="button" class="dz-chip r" data-a="open" data-w="' + esc(s) + '">' + esc(s) + '</button>').join('') + '</div></div>' : '') + '</div>').join('');
 }
 function mark(t, w) { const s = esc(t), b = String(w).toLowerCase().split(' ')[0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&').slice(0, Math.max(3, w.length - 2)); try { return s.replace(new RegExp('\\b(' + b + '[a-z]*)', 'ig'), '<b style="color:var(--g2);font-style:normal">$1</b>'); } catch (e) { return s; } }
+function exItems(E) {
+    const P = E.ai[S.lang], seen = {}, out = [], xt = E.xt[S.lang] || {};
+    const add = (x) => { const k = String(x.en || '').toLowerCase().trim(); if (!k || seen[k]) return; seen[k] = 1; out.push({ en: x.en, tr: x.tr || xt[x.en] || '', lv: x.lv || x.lvl || '' }); };
+    (P && P.examples || []).forEach(add); (E.ex[S.lang] || []).forEach(add);
+    if (E.d && E.d.m) E.d.m.forEach((m) => m.defs.forEach((d) => { if (d.e && out.length < 10) add({ en: d.e }); }));
+    return out.slice(0, 10);
+}
 function paintEx(E) {
-    const el = $('#dz-exs', root); if (!el) return; const a = E.ex[S.lang], c = E.ai && E.ai[S.lang], l = L(S.lang);
-    const items = [].concat(a || [], (c && c.examples || []).map((x) => ({ en: x.en, tr: x.tr, lv: x.lvl })));
-    el.innerHTML = '<div class="dz-h"><i class="fa-solid fa-quote-left"></i> Examples</div>' + (a === undefined && !items.length ? '<div class="dz-sk"></div><div class="dz-sk" style="width:75%"></div>' :
-        items.length ? items.map((x) => '<span class="dz-ex" data-a="extr" data-t="' + esc(x.en) + '"' + (x.tr ? ' data-done="1"' : '') + '><span class="s" data-a="exsay" data-t="' + esc(x.en) + '"><i class="fa-solid fa-volume-high"></i></span>' + mark(x.en, E.w) +
-            (x.lv && LVC[x.lv] ? ' <span class="dz-tag" style="font-style:normal;color:' + LVC[x.lv] + '">' + x.lv + '</span>' : '') + (x.tr ? '<span class="x"' + (l.rtl ? ' dir="rtl"' : '') + '>' + esc(x.tr) + '</span>' : '') + '</span>').join('') :
-            '<p class="dz-mu">No ready sentences yet. Tap <b>Luna coach</b> for 5 examples with translations.</p>');
+    const el = $('#dz-exs', root); if (!el) return; const l = L(S.lang), items = exItems(E), wait = E.ex[S.lang] === undefined || S.packing === E;
+    el.innerHTML = '<div class="dz-h"><i class="fa-solid fa-quote-left"></i> Examples' + (items.length ? ' <span class="dz-tag" style="letter-spacing:0">' + items.length + '</span>' : '') + '</div>' +
+        items.map((x) => '<span class="dz-ex" data-a="exsay" data-t="' + esc(x.en) + '"><span class="s"><i class="fa-solid fa-volume-high"></i></span>' + mark(x.en, E.w) +
+            (x.lv && LVC[x.lv] ? ' <span class="dz-tag" style="font-style:normal;color:' + LVC[x.lv] + '">' + x.lv + '</span>' : '') +
+            '<span class="x" data-x="' + esc(x.en) + '"' + (l.rtl ? ' dir="rtl"' : '') + '>' + (x.tr ? esc(x.tr) : '<i class="fa-solid fa-ellipsis fa-fade"></i>') + '</span></span>').join('') +
+        (wait ? '<div class="dz-sk"></div><div class="dz-sk" style="width:75%"></div>' : items.length ? '' : '<p class="dz-mu">Examples could not load. <button type="button" class="dz-chip" data-a="repack">Try again</button></p>');
+}
+/* every example sentence (meanings and Examples) gets its translation, two at a time, Google first */
+function fillEx(E) {
+    const lang = S.lang, my = S.tok, xt = E.xt[lang] = E.xt[lang] || {};
+    const todo = [];
+    exItems(E).forEach((x) => { if (!x.tr && todo.indexOf(x.en) < 0) todo.push(x.en); });
+    if (E.d && E.d.m) E.d.m.forEach((m) => m.defs.forEach((d) => { if (d.e && !xt[d.e] && todo.indexOf(d.e) < 0) todo.push(d.e); }));
+    const put = (en, t) => { $$('[data-x]', pane).forEach((n) => { if (n.getAttribute('data-x') === en) n.textContent = t; }); };
+    todo.slice(0, 14).forEach((en) => { if (xt[en]) put(en, xt[en]); });
+    let i = 0, live = 2; const list = todo.filter((en) => !xt[en]).slice(0, 14), miss = [];
+    const end = () => {
+        if (--live > 0 || my !== S.tok) return;
+        if (!miss.length) { if (list.length) ePut(E.w, E); return; }
+        /* Google could not answer: Luna translates every missing sentence in one go */
+        aiCall('Translate each English sentence into ' + L(lang).n + '. Natural, exact meaning. Reply with JSON only: {"t":["translation 1","translation 2"]} in the same order.', JSON.stringify(miss), true, 30000)
+            .then((o) => { const t = o && Array.isArray(o.t) ? o.t : []; miss.forEach((en, k) => { const v = String(t[k] || '').trim(); if (v) xt[en] = v; if (my === S.tok) put(en, v); }); ePut(E.w, E); }, () => { });
+    };
+    const next = () => { if (my !== S.tok) return; if (i >= list.length) return end(); const en = list[i++]; gt(en, 'en', lang, 7000, true).then((r) => { xt[en] = r.main; if (my === S.tok) put(en, r.main); }, () => { miss.push(en); }).then(next); };
+    next(); next();
 }
 function paintAll(E) {
-    const el = $('#dz-all', root); if (!el) return; const all = E.all;
-    el.innerHTML = '<div class="dz-h"><i class="fa-solid fa-earth-asia"></i> In 14 languages</div>' + (all ? '<div class="dz-lg">' + LANGS.map((l) => '<button type="button" class="dz-lgi" data-a="allsay" data-c="' + l.c + '"><span class="f">' + l.f + '</span><span><b' + (l.rtl ? ' dir="rtl"' : '') + '>' + esc(all[l.c] || '…') + '</b><small>' + esc(l.n) + '</small></span></button>').join('') + '</div>' :
-        '<p class="dz-mu" style="margin-bottom:10px">See “' + esc(E.w) + '” in Uzbek, Russian, Turkish, Arabic, Spanish, French, German, Chinese, Japanese, Korean, Hindi, Portuguese, Italian and Kazakh at once.</p><button type="button" class="dz-btn pri" data-a="all"><i class="fa-solid fa-earth-asia"></i> Show all 14</button>');
+    const el = $('#dz-all', root); if (!el) return; const P = E.ai[S.lang], all = Object.assign({}, E.all || {}, P && P.tr || {});
+    if (E.tr[S.lang] && E.tr[S.lang].chk) all[S.lang] = E.tr[S.lang].main;
+    const have = LANGS.filter((l) => all[l.c]).length;
+    el.innerHTML = '<div class="dz-h"><i class="fa-solid fa-earth-asia"></i> In 14 languages' + (P ? ' <span class="dz-tag" style="color:#86efac;border-color:rgba(134,239,172,.4);text-transform:none;letter-spacing:0"><i class="fa-solid fa-circle-check"></i> Checked</span>' : '') + '</div>' +
+        (have ? '<div class="dz-lg">' + LANGS.map((l) => '<button type="button" class="dz-lgi" data-a="allsay" data-c="' + l.c + '"><span class="f">' + l.f + '</span><span><b' + (l.rtl ? ' dir="rtl"' : '') + '>' + esc(all[l.c] || '…') + '</b><small>' + esc(l.n) + '</small></span></button>').join('') + '</div>' :
+            S.packing === E ? '<div class="dz-sk"></div><div class="dz-sk" style="width:70%"></div>' :
+            '<p class="dz-mu" style="margin-bottom:10px">See “' + esc(E.w) + '” in all 14 languages at once.</p><button type="button" class="dz-btn pri" data-a="all"><i class="fa-solid fa-earth-asia"></i> Show all 14</button>');
 }
 function paintCoach(E, busy) {
     const el = $('#dz-coach', root); if (!el) return; const c = E.ai && E.ai[S.lang], l = L(S.lang);
     if (!c) {
         el.innerHTML = '<div class="dz-h"><i class="fa-solid fa-wand-magic-sparkles" style="color:var(--t)"></i> Luna coach</div>' + (busy ? '<div class="dz-sk"></div><div class="dz-sk" style="width:80%"></div><div class="dz-sk" style="width:60%"></div>' :
-            '<p class="dz-mu" style="margin-bottom:10px">An easy explanation in ' + esc(l.n) + ', word family, collocations, 5 graded examples, common mistakes and a memory trick.</p><button type="button" class="dz-btn pri" data-a="coach" style="background:linear-gradient(135deg,#a7f3e9,var(--t))"><i class="fa-solid fa-wand-magic-sparkles"></i> Explain with Luna</button>');
+            '<p class="dz-mu" style="margin-bottom:10px">An easy explanation in ' + esc(l.n) + ', word family, collocations, common mistakes and a memory trick.</p><button type="button" class="dz-btn pri" data-a="repack" style="background:linear-gradient(135deg,#a7f3e9,var(--t))"><i class="fa-solid fa-wand-magic-sparkles"></i> Explain with Luna</button>');
         return;
     }
     const rtl = l.rtl ? ' dir="rtl"' : '';
     el.innerHTML = '<div class="dz-h"><i class="fa-solid fa-wand-magic-sparkles" style="color:var(--t)"></i> Luna coach' + (c.register && c.register !== 'neutral' ? '<span class="dz-tag" style="margin-left:auto;text-transform:none">' + esc(c.register) + '</span>' : '') + '</div>' +
         (c.fix && c.fix.toLowerCase() !== E.w.toLowerCase() ? '<p>Did you mean <button type="button" class="dz-chip g" data-a="open" data-w="' + esc(c.fix) + '">' + esc(c.fix) + '</button>?</p>' : '') +
-        (c.simple ? '<p><b>' + esc(c.simple) + '</b></p>' : '') + (c.native ? '<p' + rtl + ' style="color:#a7f3e9">' + l.f + ' ' + esc(c.native) + '</p>' : '') +
+        (c.simple ? '<p><b>' + esc(c.simple) + '</b></p>' : '') +
         (c.forms && c.forms.length ? '<div class="dz-alt"><small>Word family</small><div class="dz-chips">' + c.forms.map((f) => '<button type="button" class="dz-chip" data-a="open" data-w="' + esc(f.w) + '">' + esc(f.w) + ' <i style="color:var(--mu);font-size:12px">' + esc(f.p || '') + '</i></button>').join('') + '</div></div>' : '') +
         (c.collocations && c.collocations.length ? '<div class="dz-alt"><small>Collocations</small><div class="dz-chips">' + c.collocations.map((x) => '<button type="button" class="dz-chip g" data-a="exsay" data-t="' + esc(x) + '">' + esc(x) + '</button>').join('') + '</div></div>' : '') +
         (c.mistakes && c.mistakes.length ? '<div class="dz-alt"><small style="color:#fda4af">Common mistakes</small><div class="dz-mist">' + c.mistakes.map((m) => '<div><s>' + esc(m.wrong) + '</s> → <b>' + esc(m.right) + '</b><br><span class="dz-mu"' + rtl + '>' + esc(m.why || '') + '</span></div>').join('') + '</div></div>' : '') +
-        (c.ielts ? '<div class="dz-alt"><small>IELTS sentence</small><span class="dz-ex" data-a="extr" data-t="' + esc(c.ielts) + '"><span class="s" data-a="exsay" data-t="' + esc(c.ielts) + '"><i class="fa-solid fa-volume-high"></i></span>' + mark(c.ielts, E.w) + '</span></div>' : '') +
+        (c.ielts ? '<div class="dz-alt"><small>IELTS sentence</small><span class="dz-ex" data-a="exsay" data-t="' + esc(c.ielts) + '"><span class="s"><i class="fa-solid fa-volume-high"></i></span>' + mark(c.ielts, E.w) + '</span></div>' : '') +
         (c.tip ? '<div class="dz-alt"><small>Memory trick</small><div class="dz-tip"' + rtl + '>💡 ' + esc(c.tip) + '</div></div>' : '');
 }
 function paintMore(E) {
@@ -543,22 +620,34 @@ function paintMore(E) {
     const blk = (t, ic, a, cls, say) => a && a.length ? '<div class="dz-card dz-fade"><div class="dz-h"><i class="fa-solid ' + ic + '"></i> ' + t + '</div><div class="dz-chips">' + a.map((w) => '<button type="button" class="dz-chip ' + (cls || '') + '" data-a="' + (say ? 'exsay' : 'open') + '" ' + (say ? 'data-t' : 'data-w') + '="' + esc(w) + '">' + esc(w) + '</button>').join('') + '</div></div>' : '';
     el.innerHTML = blk('Collocations: words that go together', 'fa-link', x.col, 'g', true) + blk('Similar words', 'fa-shuffle', x.sim, 't') + blk('Rhymes', 'fa-music', x.rhy, '');
 }
-function autoCoach(E) { if (!(E.ai && E.ai[S.lang])) runCoach(E); }
-async function runCoach(E) {
-    if (navigator.onLine === false) { toast('Luna needs the internet'); return; }
-    const my = S.tok, lang = S.lang; paintCoach(E, true);
-    const c = await coach(E.w, lang);
+const same = (a, b) => { const n = (x) => String(x || '').toLowerCase().replace(/[.,;:!?()"“”«»'’\-]/g, ' ').replace(/\s+/g, ' ').trim(); a = n(a); b = n(b); return !!a && !!b && (a === b || a.split(' / ').concat(a.split(' , ')).indexOf(b) >= 0); };
+async function runPack(E, lang, my) {
+    if (my !== S.tok || navigator.onLine === false) return;
+    if (!aiOn()) { paintCoach(E); paintEx(E); paintAll(E); return; }
+    S.packing = E; paintTr(E); paintEx(E); paintAll(E); paintCoach(E, true);
+    let P = null; try { P = await pack(E, lang); } catch (e) { }
+    if (S.packing === E) S.packing = null;
     if (my !== S.tok) return;
-    if (!c) { paintCoach(E); toast('Luna is not available right now. Try again in a moment.'); return; }
-    E.ai = E.ai || {}; E.ai[lang] = c; ePut(E.w, E); paintCoach(E); paintEx(E);
-    try { pfFeed('ai', 'Luna explained “' + E.w + '”'); } catch (e) { }
+    if (!P) { paintTr(E, !E.tr[lang]); paintEx(E); paintAll(E); paintCoach(E); fillEx(E); return; }
+    E.ai[lang] = P;
+    /* the translation shown is Luna's checked one (dictionary form, right sense); Google's other options stay below it */
+    const g = E.tr[lang];
+    if (P.best) {
+        if (g && !g.ai && same(g.main, P.best)) g.chk = 1;
+        else E.tr[lang] = { main: P.best, rm: '', alts: g && !g.ai ? g.alts : [], det: '', chk: 1 };
+    }
+    E.all = Object.assign({}, E.all || {}, P.tr);
+    ePut(E.w, E); paintTr(E); paintEx(E); paintAll(E); paintCoach(E); fillEx(E);
+    if (P.fix && P.fix.toLowerCase() !== E.w.toLowerCase()) toast('Did you mean “' + P.fix + '”?');
 }
 async function showAll(E) {
-    const my = S.tok, el = $('#dz-all', root); E.all = E.all || {}; paintAll(E);
-    await Promise.all(LANGS.map((l) => (E.all[l.c] ? Promise.resolve() : (E.tr[l.c] ? Promise.resolve(E.tr[l.c]) : trWord(E.w, l.c)).then((r) => { E.all[l.c] = r.main; if (!E.tr[l.c]) { E.tr[l.c] = r; if (l.c === S.lang && my === S.tok) paintTr(E); } if (my === S.tok && el) { const b = $('[data-c="' + l.c + '"] b', el); if (b) b.textContent = r.main; } }, () => { E.all[l.c] = '—'; }))));
+    const my = S.tok; E.all = E.all || {}; const el = $('#dz-all', root);
+    if (el) el.innerHTML = '<div class="dz-h"><i class="fa-solid fa-earth-asia"></i> In 14 languages</div><div class="dz-sk"></div><div class="dz-sk" style="width:70%"></div>';
+    let i = 0; const list = LANGS.filter((l) => !E.all[l.c]);
+    const next = () => { if (i >= list.length) return Promise.resolve(); const l = list[i++]; return (E.tr[l.c] ? Promise.resolve(E.tr[l.c]) : gt(E.w, 'en', l.c, 7000, true)).then((r) => { E.all[l.c] = r.main; }, () => { }).then(next); };
+    await Promise.all([next(), next(), next()]);
     if (my === S.tok) { ePut(E.w, E); paintAll(E); }
 }
-
 /* pronunciation check: say the word, Luna listens */
 function sayIt(E) {
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition, out = $('#dz-sayr', root); if (!SR || !out) return;
@@ -736,16 +825,10 @@ function onClick(e) {
         case 'share': if (E) share(E.w + (E.d && E.d.ipa ? ' ' + E.d.ipa : '') + (E.tr[S.lang] ? ' — ' + E.tr[S.lang].main : '') + '\nLunaRise Dictionary'); break;
         case 'trsay': if (E && E.tr[S.lang]) speak(E.tr[S.lang].main, L(S.lang).v, .95, L(S.lang).n); break;
         case 'retry': if (E) { const lang = S.lang, my = S.tok; paintTr(E); trWord(E.w, lang).then((r) => { E.tr[lang] = r; ePut(E.w, E); if (my === S.tok) paintTr(E); }, () => { if (my === S.tok) paintTr(E, true); }); } break;
-        case 'exsay': speak(el.dataset.t, 'en-US', .95); break;
-        case 'extr': {
-            if (el.dataset.done) { speak(el.dataset.t, 'en-US', .95); break; }
-            el.dataset.done = '1'; const x = D.createElement('span'); x.className = 'x'; x.textContent = '…'; if (L(S.lang).rtl) x.dir = 'rtl'; el.appendChild(x);
-            gt(el.dataset.t, 'en', S.lang).then((r) => { x.textContent = r.main; }, () => { x.textContent = 'Translation not available'; delete el.dataset.done; });
-            break;
-        }
+        case 'exsay': speak(el.dataset.t || el.closest('[data-t]').dataset.t, 'en-US', .95); break;
         case 'all': if (E) showAll(E); break;
         case 'allsay': if (E && E.all && E.all[el.dataset.c]) { const l = L(el.dataset.c); speak(E.all[l.c], l.v, .95, l.n); } break;
-        case 'coach': if (E) runCoach(E); break;
+        case 'repack': if (E) runPack(E, S.lang, S.tok); break;
         case 'swap': { S.dir = S.dir === 'en>x' ? 'x>en' : 'en>x'; lsSet('lr_dn_dir', S.dir); if (S.trLast) S.trText = S.trLast.t; trView(); break; }
         case 'trmic': trMic(el); break;
         case 'trsrc': if (S.trText) speak(S.trText, S.dir === 'en>x' ? 'en-US' : L(S.lang).v, 1, L(S.lang).n); break;
