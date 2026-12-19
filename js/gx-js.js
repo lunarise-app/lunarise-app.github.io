@@ -306,19 +306,26 @@ Write exactly ${n} NEW multiple-choice fill-in-the-blank questions that test thi
     window.gqStart = async function () {
         const m = currentGrammarModule, N = N_Q, tok = ++QT; currentGrammarSet = null; gqNote = '';
         let pool = gqUnseen(m);
+        /* tense topics: the on-device engine fills the test at once, no internet needed */
+        const tz = () => { if (window.LRTZ && LRTZ.has(m.id) && pool.length < N + 8) pool = pool.concat(LRTZ.make(m.id, N + 8 - pool.length, pool)); };
+        tz();
         if (pool.length < N && aiReady()) {
+            /* never leave the test empty: wait for the AI teacher a short time only; what it writes later is kept for the next test */
             $('grammar-modal-content').innerHTML = `<div class="gl-wait"><i class="fa-solid fa-circle-notch fa-spin"></i> Creating ${N} brand-new questions for you…</div>`;
-            await gqGenerate(m, N + 4 - Math.min(pool.length, N)); if (tok !== QT || currentGrammarModule !== m) return; pool = gqUnseen(m);
-            if (pool.length < N) { await gqGenerate(m, N + 2 - pool.length); if (tok !== QT || currentGrammarModule !== m) return; pool = gqUnseen(m); }
-        }
+            const gen = gqGenerate(m, N + 4 - Math.min(pool.length, N)).catch(() => 0);
+            const done = await Promise.race([gen.then(() => true), new Promise((r) => setTimeout(() => r(false), 14000))]); if (tok !== QT || currentGrammarModule !== m) return; pool = gqUnseen(m);
+            if (done && pool.length < N) { await Promise.race([gqGenerate(m, N + 2 - pool.length).catch(() => 0), new Promise((r) => setTimeout(r, 9000))]); if (tok !== QT || currentGrammarModule !== m) return; pool = gqUnseen(m); }
+            tz();
+        } else if (aiReady() && !(window.LRTZ && LRTZ.has(m.id)) && pool.length < N * 2 && !gqStart._bg) { gqStart._bg = 1; gqGenerate(m, 12).catch(() => 0).then(() => { gqStart._bg = 0; }); }
         if (!pool.length) { const all = gqLoad('lunarise_gq_seen_v1'); delete all[m.id]; gqSave('lunarise_gq_seen_v1', all); pool = gqAll(m); gqNote = 'You have seen every question for this topic — starting a new round. Connect to the internet to get brand-new ones.'; }
-        else if (pool.length < N) gqNote = 'Only ' + pool.length + ' unseen questions left offline. Connect to the internet for more.';
+        else if (pool.length < N) gqNote = aiReady() ? 'Here are ' + pool.length + ' questions now. The AI teacher is still writing more — they will be in your next test.' : 'Only ' + pool.length + ' unseen questions left offline. Connect to the internet for more.';
         let pick = gqShuffle(pool).slice(0, N + 8);
         const base = new Set((m.quiz || []).map(gqKey)), old = pick.filter((q) => !base.has(gqKey(q)) && q[5] !== 1);
         if (old.length && aiReady()) {
             $('grammar-modal-content').innerHTML = `<div class="gl-wait"><i class="fa-solid fa-circle-notch fa-spin"></i> Checking your questions…</div>`;
-            const keep = new Set((await gqCheck(old)).map(gqKey)); if (tok !== QT || currentGrammarModule !== m) return;
-            const bank = gqLoad('lunarise_gq_bank_v1'); bank[m.id] = (bank[m.id] || []).filter((q) => { const k = gqKey(q); if (keep.has(k)) { q[5] = 1; return true; } return !old.some((x) => gqKey(x) === k); }); gqSave('lunarise_gq_bank_v1', bank);
+            const chk = await Promise.race([gqCheck(old), new Promise((r) => setTimeout(() => r(null), 8000))]); if (tok !== QT || currentGrammarModule !== m) return;
+            const keep = new Set((chk || old).map(gqKey));
+            if (chk) { const bank = gqLoad('lunarise_gq_bank_v1'); bank[m.id] = (bank[m.id] || []).filter((q) => { const k = gqKey(q); if (keep.has(k)) { q[5] = 1; return true; } return !old.some((x) => gqKey(x) === k); }); gqSave('lunarise_gq_bank_v1', bank); }
             pick = pick.filter((q) => base.has(gqKey(q)) || q[5] === 1 || keep.has(gqKey(q)));
         }
         currentGrammarSet = pick.slice(0, N).map(gqMix); currentGrammarSet._m = m.id; currentGrammarQuizIndex = 0; currentGrammarScore = 0; currentGrammarAnswered = false;
