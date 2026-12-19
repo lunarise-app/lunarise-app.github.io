@@ -230,12 +230,21 @@ Write the IELTS SPEAKING test. Schema: {"p1":{"topic":"","qs":["5 Part 1 questio
         lines.push({ t: 'That is the end of Part ' + p + '.' + (p < 4 ? ' You now have half a minute to check your answers.' : ' You now have two minutes to check your answers.'), voice: NARR, pauseAfter: p < 4 ? 20 : 0 });
         return lines;
     }
-    async function prepTrack(n, p, L, onp) {
-        const lines = partTrack(n, p, L); let done = 0;
-        const jobs = lines.map((l, i) => async () => { l.blob = await ttsBlob(l.t, l.voice.v, l.voice.ins, n + '_' + p + '_' + i + '_' + VER); done++; if (onp) onp(done / lines.length); });
-        const q = jobs.slice(); await Promise.all([0, 1, 2, 3].map(async () => { while (q.length) await q.shift()(); }));
-        return lines;
+    /* one preparation per part: it starts as soon as the Listening page opens, and Start only waits for what is not ready yet */
+    const PT = new Map();
+    function prepTrack(n, p, L, onp) {
+        const k = n + '_' + p; let job = PT.get(k);
+        if (!job) {
+            const lines = partTrack(n, p, L); job = { lines, done: 0, subs: new Set() };
+            const jobs = lines.map((l, i) => async () => { l.blob = await ttsBlob(l.t, l.voice.v, l.voice.ins, n + '_' + p + '_' + i + '_' + VER); job.done++; job.subs.forEach(f => { try { f(job.done / lines.length); } catch (e) { } }); });
+            const q = jobs.slice(); job.p = Promise.all([0, 1, 2, 3].map(async () => { while (q.length) await q.shift()(); })).then(() => lines);
+            job.p.catch(() => PT.delete(k)); PT.set(k, job);
+            if (PT.size > 8) PT.delete(PT.keys().next().value);
+        }
+        if (onp) { job.subs.add(onp); onp(job.done / job.lines.length); job.p.then(() => job.subs.delete(onp), () => job.subs.delete(onp)); }
+        return job.p;
     }
+    function prepAll(n, from) { (async () => { for (let p = from; p <= 4; p++) { if (!T || T.n !== n) return; try { await prepTrack(n, p, T.parts[p - 1], null); } catch (e) { } } })(); }
 
     /* ---------- marking: the official IELTS Academic band tables ---------- */
     const LB = [[39, 9], [37, 8.5], [35, 8], [32, 7.5], [30, 7], [26, 6.5], [23, 6], [18, 5.5], [16, 5], [13, 4.5], [10, 4], [8, 3.5], [6, 3], [4, 2.5], [2, 2], [1, 1], [0, 0]];
@@ -390,7 +399,16 @@ Write the IELTS SPEAKING test. Schema: {"p1":{"topic":"","qs":["5 Part 1 questio
 
     /* ===================== LISTENING ===================== */
     const AU = { el: null, tok: 0 };
-    function stopAudio() { AU.tok++; if (AU.el) { try { AU.el.pause(); } catch (e) { } AU.el = null; } try { speechSynthesis.cancel(); } catch (e) { } AMP.v = 0; }
+    function stopAudio() { AU.tok++; AU.on = 0; if (AU.el) { try { AU.el.pause(); } catch (e) { } AU.el = null; } try { speechSynthesis.cancel(); } catch (e) { } AMP.v = 0; }
+    /* one audio element for the whole recording, switched on by the Start tap: phones (iPhone above all) then let every part play */
+    const SIL = 'data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//OEwAAAAAAAAAAAAEluZm8AAAAPAAAABwAAA2AAVVVVVVVVVVVVVVVVVVVxcXFxcXFxcXFxcXFxcY6Ojo6Ojo6Ojo6Ojo6Oqqqqqqqqqqqqqqqqqqqqx8fHx8fHx8fHx8fHx8fj4+Pj4+Pj4+Pj4+Pj4///////////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQEIAAAAAAAAANgmVBi7QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//NExAAAAANIAAAAAExBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExFMAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKYAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV';
+    function player() {
+        if (AU.p) return AU.p;
+        const a = new Audio(); a.preload = 'auto'; a.setAttribute('playsinline', ''); AU.p = a;
+        try { const ctx = window.__fmCtx = window.__fmCtx || new (window.AudioContext || window.webkitAudioContext)(); const src = ctx.createMediaElementSource(a); const an = ctx.createAnalyser(); an.fftSize = 256; src.connect(an); an.connect(ctx.destination); AU.an = an; } catch (e) { AU.an = null; }
+        return a;
+    }
+    function unlock() { try { const a = player(); if (window.__fmCtx && window.__fmCtx.state === 'suspended') window.__fmCtx.resume(); a.src = SIL; const pr = a.play(); if (pr && pr.catch) pr.catch(() => { }); } catch (e) { } }
     async function runListening(n) {
         const t = TS(n);
         go('wait', { t: 'Preparing the Listening test…' });
@@ -404,9 +422,12 @@ Write the IELTS SPEAKING test. Schema: {"p1":{"topic":"","qs":["5 Part 1 questio
         showNav(1, 40, t.ans);
         EL.querySelectorAll('.fm-lpart').forEach((e, i) => { e.hidden = i + 1 < (t.lp || 1); });
         if (t.lp > 1) $('fm-psub').textContent = 'You left during Part ' + t.lp + '. It starts again from the beginning of Part ' + t.lp + '.';
+        const first = Math.min(4, t.lp || 1);
+        prepTrack(n, first, parts[first - 1], (f) => { const e = $('fm-ppos'); if (e && !AU.on) e.style.width = (f * 100) + '%'; const st = $('fm-pst'); if (st && !AU.on) st.textContent = f >= 1 ? 'Ready · the recording is loaded' : 'Loading the recording… ' + Math.round(f * 100) + '%'; }).catch(() => { });
+        prepAll(n, first);
     }
     async function playListening(btn) {
-        const n = T.n, t = TS(n), tok = ++AU.tok; btn.remove();
+        const n = T.n, t = TS(n), tok = ++AU.tok; btn.remove(); AU.on = 1; unlock();
         for (let p = t.lp || 1; p <= 4; p++) {
             if (tok !== AU.tok) return;
             t.lp = p; persist();
@@ -414,7 +435,7 @@ Write the IELTS SPEAKING test. Schema: {"p1":{"topic":"","qs":["5 Part 1 questio
             const el = $('fm-lp' + p); if (el) el.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' });
             $('fm-pst').textContent = 'Part ' + p + ' · preparing the recording…';
             const lines = await prepTrack(n, p, T.parts[p - 1], (f) => { const e = $('fm-ppos'); if (e) e.style.width = (f * 100) + '%'; });
-            if (p < 4) prepTrack(n, p + 1, T.parts[p], null).catch(() => { });
+            if (p < 4) prepAll(n, p + 1);
             if (tok !== AU.tok) return;
             for (let i = 0; i < lines.length; i++) {
                 if (tok !== AU.tok) return; const l = lines[i];
@@ -436,13 +457,14 @@ Write the IELTS SPEAKING test. Schema: {"p1":{"topic":"","qs":["5 Part 1 questio
     function playLine(l, tok) {
         return new Promise(res => {
             if (!l.blob) return sysSpeak(l, tok).then(res);
-            const a = new Audio(URL.createObjectURL(l.blob)); AU.el = a;
-            let ctx = null, an = null, raf = 0;
-            try { ctx = window.__fmCtx = window.__fmCtx || new (window.AudioContext || window.webkitAudioContext)(); const src = ctx.createMediaElementSource(a); an = ctx.createAnalyser(); an.fftSize = 256; src.connect(an); an.connect(ctx.destination); if (ctx.state === 'suspended') ctx.resume(); } catch (e) { an = null; }
+            const a = player(); AU.el = a; try { if (a._u) URL.revokeObjectURL(a._u); } catch (e) { } a._u = URL.createObjectURL(l.blob); a.src = a._u;
+            let raf = 0; const an = AU.an;
             const buf = new Uint8Array(256);
             const f = () => { if (an) { an.getByteTimeDomainData(buf); let s = 0; for (let i = 0; i < buf.length; i++) { const x = (buf[i] - 128) / 128; s += x * x; } AMP.v = Math.min(1, Math.sqrt(s / buf.length) * 4.5); } EL && EL.querySelectorAll('.fm-eq i').forEach((b, i) => { b.style.transform = 'scaleY(' + (.25 + AMP.v * (1 + .6 * Math.sin(Date.now() / 90 + i))) + ')'; }); raf = requestAnimationFrame(f); }; f();
             const end = () => { cancelAnimationFrame(raf); AMP.v = 0; res(); };
-            a.onended = end; a.onerror = end; a.play().catch(end);
+            a.onended = end; a.onerror = end;
+            try { if (window.__fmCtx && window.__fmCtx.state === 'suspended') window.__fmCtx.resume(); } catch (e) { }
+            const pr = a.play(); if (pr && pr.catch) pr.catch((err) => { if (err && err.name === 'NotAllowedError') { a.onended = a.onerror = null; cancelAnimationFrame(raf); sysSpeak(l, tok).then(end); } else if (!(err && err.name === 'AbortError')) end(); });
         });
     }
     function sysSpeak(l, tok) {
