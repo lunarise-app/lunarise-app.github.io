@@ -2,7 +2,7 @@
    and the page itself kept for offline use (this also lets the browser offer "Install app").
    A call alert rings (sound + vibration) every few seconds until the call is answered, ends or times out.
    A reminder is one friendly notification; it is skipped if LunaRise is already open on screen. */
-const VERSION = 'lr-sw-255';
+const VERSION = 'lr-sw-256';
 const PAGES = 'lr-pages-1';
 const ICON = './icon-192.png?v=7';
 const BADGE = './badge-96.png?v=7';   // the small white moon in the phone's status bar
@@ -29,6 +29,7 @@ const OFFLINE = '<!doctype html><meta charset="utf-8"><meta name="viewport" cont
 /* the page's code files and planet textures carry their version in the address (js/x.js?v=…): kept on the phone, so the next opens need no download */
 const CODE = 'lr-code-1';
 const KEEP = 'lr-keep-1';
+const AUD = 'lr-audio-1';
 const EXT = /^https:\/\/(fonts\.googleapis\.com\/css2|fonts\.gstatic\.com\/s\/|cdnjs\.cloudflare\.com\/ajax\/libs\/font-awesome\/|cdn\.jsdelivr\.net\/npm\/canvas-confetti@)/;
 async function trimKeep() { const c = await caches.open(KEEP); const k = await c.keys(); for (let i = 0; i < k.length - 60; i++) await c.delete(k[i]); }
 self.addEventListener('fetch', (e) => {
@@ -43,6 +44,16 @@ self.addEventListener('fetch', (e) => {
                 const copy = res.clone();
                 e.waitUntil((async () => { await c.put(req, copy); const keys = await c.keys(); for (const k of keys) { const ku = new URL(k.url); if (ku.pathname === u0.pathname && ku.search !== u0.search) await c.delete(k); } })().catch(() => { }));
             }
+            return res;
+        })());
+        return;
+    }
+    /* the ready-made listening recordings (audio/lx/<key>.mp3): their names never change, so a kept copy answers at once, even offline */
+    if (u0.origin === self.location.origin && /\/audio\/lx\/[\w-]+\.mp3$/.test(u0.pathname) && !req.headers.get('range')) {
+        e.respondWith((async () => {
+            const c = await caches.open(AUD); const hit = await c.match(req); if (hit) return hit;
+            const res = await fetch(req);
+            if (res && res.ok && res.status === 200) { const copy = res.clone(); e.waitUntil(c.put(req, copy).then(async () => { const k = await c.keys(); for (let i = 0; i < k.length - 900; i++) await c.delete(k[i]); }).catch(() => { })); }
             return res;
         })());
         return;

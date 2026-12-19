@@ -2536,8 +2536,14 @@ function luxHash(s) { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h <
 function luxDb() { return new Promise((res, rej) => { try { const r = indexedDB.open('lunarise_lux', 1); r.onupgradeneeded = () => r.result.createObjectStore('c'); r.onsuccess = () => res(r.result); r.onerror = () => rej(); } catch (e) { rej(e); } }); }
 async function luxCGet(k) { try { const db = await luxDb(); return await new Promise(res => { const q = db.transaction('c').objectStore('c').get(k); q.onsuccess = () => res(q.result || null); q.onerror = () => res(null); }); } catch (e) { return null; } }
 async function luxCPut(k, v) { try { const db = await luxDb(); db.transaction('c', 'readwrite').objectStore('c').put(v, k); } catch (e) { } }
-async function luxTTS(text, voice, style) {
-    const key = aiKey(); if (!key) throw 0; const ck = luxHash('v3|' + voice + '|' + style + '|' + text), hit = await luxCGet(ck); if (hit) return hit;
+/* the built-in mocks have their recording made once and kept on the site (audio/lx/<key>.mp3): it opens at once, for everyone, with no AI wait */
+const LUX_STATIC = 'audio/lx/';
+async function luxStatic(ck) { try { const r = await fetch(LUX_STATIC + ck + '.mp3'); if (r.ok) { const b = await r.arrayBuffer(); if (b.byteLength > 300) return b; } } catch (e) { } return null; }
+function luxLineKey(p, l) { const v = luxVoiceFor(p, l.s), st = l.s === 'N' ? 'Calm, neutral exam announcer voice, steady pace.' : (p.style || 'Natural conversational speech') + '.'; return luxHash('v3|' + v + '|' + st + '|' + l.t); }
+async function luxTTS(text, voice, style, stat) {
+    const ck = luxHash('v3|' + voice + '|' + style + '|' + text);
+    if (stat) { const b = await luxStatic(ck); if (b) return b; }
+    const key = aiKey(); if (!key) throw 0; const hit = await luxCGet(ck); if (hit) return hit;
     for (const model of ['gpt-4o-mini-tts', 'tts-1']) {
         const body = { model, voice: model === 'tts-1' && !LUX_T1.includes(voice) ? (/^(coral|sage)$/.test(voice) ? 'nova' : /^(ash)$/.test(voice) ? 'onyx' : 'alloy') : voice, input: text, response_format: 'mp3' };
         if (model === 'gpt-4o-mini-tts') body.instructions = 'British English accent unless told otherwise. ' + style + ' Speak like a real recording made for an English listening exam: natural rhythm, believable pauses and intonation, clear but not slow, never theatrical.'; else body.speed = .96;
@@ -2558,11 +2564,11 @@ function luxScriptSet(p, m) {
 async function luxPrepare(p, m, onP) {
     const set = luxScriptSet(p, m), all = [].concat(set.intro, set.now, set.main, set.again, set.end), u = {}; all.forEach(l => { u[l.s + '|' + l.t] = l; });
     const uniq = Object.keys(u), style = (p.style || 'Natural conversational speech') + '.', clips = {}; let done = 0, i = 0, got = 0, fatal = null;
-    set.engine = 'sys'; if (!aiKey()) return set;
+    const stat = !!(m && m._stat); set.engine = 'sys'; if (!aiKey() && !stat) return set;
     /* every line is fetched on its own (one retry): a line that fails is read by the device voice, the rest keep the real AI voices */
-    async function one(l) { const v = luxVoiceFor(p, l.s), st = l.s === 'N' ? 'Calm, neutral exam announcer voice, steady pace.' : style; try { return await luxTTS(l.t, v, st); } catch (e) { if (e && e.code) throw e; await luxWait(600); return await luxTTS(l.t, v, st); } }
+    async function one(l) { const v = luxVoiceFor(p, l.s), st = l.s === 'N' ? 'Calm, neutral exam announcer voice, steady pace.' : style; try { return await luxTTS(l.t, v, st, stat); } catch (e) { if (e && e.code) throw e; if (!aiKey()) throw e; await luxWait(600); return await luxTTS(l.t, v, st, stat); } }
     async function worker() { while (i < uniq.length && !fatal) { const k = uniq[i++], l = u[k]; try { const buf = await one(l); const url = URL.createObjectURL(new Blob([buf], { type: 'audio/mpeg' })); clips[k] = { url, dur: await luxDur(url, l.t.split(/\s+/).length) }; got++; } catch (e) { if (e && e.code) fatal = e.code; } done++; onP && onP(done / uniq.length); } }
-    await Promise.all([worker(), worker(), worker(), worker()]);
+    await Promise.all(Array.from({ length: stat ? 8 : 4 }, worker));
     if (fatal) lx.ttsErr = fatal;
     if (!got) return set;
     Object.keys(set).forEach(k => Array.isArray(set[k]) && set[k].forEach(l => { l.clip = clips[l.s + '|' + l.t]; })); set.engine = 'ai'; return set;
@@ -5228,12 +5234,12 @@ lx.preps = {};
 function certListen() { return lx.stage === 'run' ? luxRun() : lx.stage === 'result' ? luxResult() : luxMenu(); }
 function luxLog() { const u = state.user; return Array.isArray(u.luxLog) ? u.luxLog : (u.luxLog = []); }
 function luxMenu() {
-    lx.exam = cert.exam; const ielts = cert.exam === 'ielts', all = luxMocks(cert.exam), sel = Math.min(Math.max(lx.sel[cert.exam] || 0, 0), all.length - 1), m = luxBuild(all[sel]), hist = luxLog().filter(h => h.exam === cert.exam).slice(-5).reverse();
+    lx.exam = cert.exam; const ielts = cert.exam === 'ielts', all = luxMocks(cert.exam), sel = Math.min(Math.max(lx.sel[cert.exam] || 0, 0), all.length - 1), m = luxBuild(all[sel]); setTimeout(() => luxWarm(all[sel]), 400); const hist = luxLog().filter(h => h.exam === cert.exam).slice(-5).reverse();
     const best = {}; luxLog().filter(h => h.exam === cert.exam && h.scope === 'full').forEach(h => { const v = ielts ? 'B' + h.score : h.score; if (!best[h.mock] || h.raw > best[h.mock + '#']) { best[h.mock] = v; best[h.mock + '#'] = h.raw; } });
     const kinds = { gap: 'Completion', mcq: 'Multiple choice', match: 'Matching', map: 'Map labelling' };
     return certHead((ielts ? 'IELTS' : 'CEFR') + ' · Listening Studio', ielts ? 'Full mock tests · 4 sections · 40 questions · audio plays once' : 'Multilevel-style mocks · 6 parts · 35 questions · each recording plays twice') +
         `<div class="lx-modes"><button class="${lx.mode === 'exam' ? 'on' : ''}" onclick="luxMode('exam')"><i class="fa-solid fa-stopwatch"></i><b>Exam mode</b><small>Real timing · no pause · ${ielts ? 'audio once' : 'audio twice'}</small></button><button class="${lx.mode === 'practice' ? 'on' : ''}" onclick="luxMode('practice')"><i class="fa-solid fa-sliders"></i><b>Practice mode</b><small>Pause · replay · speed control</small></button></div>
-        <div class="lx-eng"><i class="fa-solid ${aiKey() ? 'fa-wave-square' : 'fa-volume-low'}"></i> ${aiKey() ? 'Realistic AI voices — different speakers, British accents. First load of each part takes ~20 s, then it is saved offline on this device.' : 'Using your device’s voices. Connect AI in settings for realistic multi-speaker audio.'}</div>
+        <div class="lx-eng"><i class="fa-solid fa-wave-square"></i> ${(all[sel] && (all[sel].lazy || all[sel].nw)) ? 'Realistic AI voices — different speakers and accents. A new 2026 test makes its audio in the background while you read the questions.' : 'Studio-recorded voices — different speakers and accents. The audio is ready the moment you press Start.'}</div>
         <div class="lx-grid">${all.map((m0, mi) => { const bs = best[m0.title]; return `<button class="lx-chip ${mi === sel ? 'on' : ''} ${bs ? 'got' : ''}" onclick="luxSel2(${mi})"><b>${mi + 1}</b>${bs ? `<small>${bs}</small>` : ''}</button>`; }).join('')}</div>
         <div class="lx-mock"><div class="lx-mh"><div class="lx-mi2"><i class="fa-solid fa-headphones-simple"></i></div><div class="min-w-0"><div class="lx-mt2">${luxE(m.title)}</div><div class="lx-ms">${luxE(m.sub || '')} · ${m.total} questions · ~${ielts ? 40 : 35} min</div></div></div>
           <button class="lx-full" onclick="luxStart(${sel},'full')"><i class="fa-solid fa-play"></i> Start full mock <small>${m.total} questions</small></button>
@@ -5242,9 +5248,18 @@ function luxMenu() {
         ${hist.length ? `<div class="ce-card"><div class="ce-label">Recent results</div>${hist.map(h => `<div class="lx-hi"><b>${luxE(h.mock)}${h.scope === 'full' ? '' : ' · ' + (ielts ? 'S' : 'P') + (h.scope + 1)}</b><span>${h.raw}/${h.total}</span><em>${ielts ? 'Band ' + h.score : h.score}</em><small>${new Date(h.ts).toLocaleDateString([], { day: 'numeric', month: 'short' })}</small></div>`).join('')}</div>` : ''}`;
 }
 function luxSel2(i) { lx.sel[cert.exam] = i; renderCert(); }
+/* the mock shown in the menu: its recording starts downloading before Start is pressed (built-in mocks only) */
+function luxWarm(raw, upto) {
+    try {
+        if (!raw || raw.lazy || raw.nw) return; const m = luxBuild(raw); if (!m || !m.parts || !m.parts.length) return;
+        luxWarm.done = luxWarm.done || {}; const urls = [];
+        m.parts.slice(0, upto || 1).forEach(p => { const set = luxScriptSet(p, m); Object.keys(set).forEach(k => Array.isArray(set[k]) && set[k].forEach(l => { const u = LUX_STATIC + luxLineKey(p, l) + '.mp3'; if (!luxWarm.done[u]) { luxWarm.done[u] = 1; urls.push(u); } })); });
+        let i = 0; const w = async () => { while (i < urls.length) { const u = urls[i++]; try { await fetch(u); } catch (e) { } } }; for (let k = 0; k < 4; k++) w();
+    } catch (e) { }
+}
 function luxMode(m) { lx.mode = m; renderCert(); }
 function luxStart(mi, scope) {
-    luxStop(); const m = luxBuild(luxMocks(cert.exam)[mi]); lx.mock = m; lx.scope = scope; lx.pi = scope === 'full' ? 0 : scope; lx.ans = {}; lx.done = {}; lx.preps = {}; lx.pend = {}; lx.pp = {}; lx.expl = {}; lx.trans = {}; lx.res = null; lx.stage = 'run'; lx.t0 = Date.now(); lx.phase = 'idle';
+    luxStop(); const raw = luxMocks(cert.exam)[mi], m = luxBuild(raw); m._stat = !(raw && (raw.lazy || raw.nw)); lx.mock = m; lx.scope = scope; lx.pi = scope === 'full' ? 0 : scope; lx.ans = {}; lx.done = {}; lx.preps = {}; lx.pend = {}; lx.pp = {}; lx.expl = {}; lx.trans = {}; lx.res = null; lx.stage = 'run'; lx.t0 = Date.now(); lx.phase = 'idle';
     renderCert(); luxTopTimer(); luxLoad(lx.pi); certTop();
 }
 function luxParts() { return lx.scope === 'full' ? lx.mock.parts.map((p, i) => i) : [lx.scope]; }
@@ -5274,7 +5289,9 @@ async function luxLoad(i) {
     const m = lx.mock; lx.pi = i; lx.phase = 'loading'; lx.prog = (lx.pp && lx.pp[i]) || 0; luxAudioUI(); luxFootUI(); const mk = m;
     if (!lx.preps[i]) { const set = await luxPrep(i); if (lx.mock !== mk) return; lx.preps[i] = set; }
     if (lx.mock !== mk || lx.pi !== i) return; lx.engine = lx.preps[i].engine || 'sys'; lx.phase = lx.done[i] ? 'done' : 'ready'; luxAudioUI(); luxFootUI();
-    const idxs = luxParts(), nx = idxs[idxs.indexOf(i) + 1]; if (nx != null && !lx.preps[nx]) luxPrep(nx).then(set => { if (lx.mock === mk) lx.preps[nx] = set; });   // the next section is ready by the time this one ends
+    /* every later section is made ready in the background, one after another, so no section ever waits for its audio */
+    const idxs = luxParts(), rest = idxs.slice(idxs.indexOf(i) + 1);
+    (async () => { for (const nx of rest) { if (lx.mock !== mk) return; if (!lx.preps[nx]) { const set = await luxPrep(nx); if (lx.mock === mk) lx.preps[nx] = set; } } })();
 }
 function luxTab(i) { if (i === lx.pi) return; if (lx.mode === 'exam' && !lx.done[i]) return; if (lx.phase !== 'ready' && lx.phase !== 'done' && lx.mode === 'exam') { showToast('Finish this section first'); return; } luxStop(); lx.pi = i; lx.spk = ''; renderCert(); luxTopTimer(); luxLoad(i); }
 function luxSpkChips(p) { const ids = Object.keys(p.spk || {}); return ids.map(id => `<span class="${lx.spk === id ? 'on' : ''}"><i>${luxE((p.spk[id].n || id)[0])}</i>${luxE(p.spk[id].n || id)}</span>`).join(''); }
@@ -5282,7 +5299,7 @@ function luxAudioUI() {
     const el = ce('lx-audio'); if (!el || !lx.mock) return; const m = lx.mock, p = m.parts[lx.pi], ie = m.exam === 'ielts', ph = lx.phase, practice = lx.mode === 'practice';
     const viz = `<div class="lx-viz ${ph === 'playing' && !lx.paused ? 'on' : ''} ${lx.spk === 'N' ? 'n' : ''}">${'<i></i>'.repeat(18)}</div>`;
     let title = '', sub = '', body = '';
-    if (ph === 'loading') { title = 'Preparing audio…'; sub = lx.engine === 'sys' ? 'Using device voices' : Math.round(lx.prog * 100) + '% · generating the speakers'; body = `<div class="lx-pb"><i style="width:${Math.round(lx.prog * 100)}%"></i></div>`; }
+    if (ph === 'loading') { title = 'Preparing audio…'; sub = m._stat ? Math.round(lx.prog * 100) + '% · loading the recording' : Math.round(lx.prog * 100) + '% · generating the speakers'; body = `<div class="lx-pb"><i style="width:${Math.round(lx.prog * 100)}%"></i></div>`; }
     else if (ph === 'ready') { title = (ie ? 'Section ' : 'Part ') + p.no + ' is ready'; sub = `${p.read}s reading time · ${p.plays === 1 ? 'audio plays once' : 'audio plays twice'}${lx.engine === 'sys' ? ' · device voices' : ''}`; body = `<button class="lx-start" onclick="luxRunPart(${lx.pi})"><i class="fa-solid fa-play"></i> Start ${ie ? 'section' : 'part'} ${p.no}</button>`; }
     else if (ph === 'intro') { title = 'Instructions'; sub = 'Listen to the announcer'; body = ''; }
     else if (ph === 'reading') { title = 'Reading time'; sub = 'Look at the questions now'; body = `<div class="lx-cd"><b>${Math.max(0, lx.cd)}</b><small>seconds</small></div><button class="lx-skip" onclick="lx.skip&&lx.skip()">Skip</button>`; }
