@@ -17,6 +17,7 @@
     const I = {
         star: '<svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>',
         check: '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+        plus: '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
         play: '<svg viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4zM15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg>',
         x: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
         back: '<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',
@@ -100,6 +101,23 @@
         hint(item.word);
     };
 
+    /* add words typed by the learner (one word or several, split by commas): letters, spaces, ' and - only */
+    function addWords(raw) {
+        const u = U(); u.savedWords = u.savedWords || []; const have = new Set(u.savedWords.map(x => String(x).toLowerCase())), added = [], bad = [], dup = [];
+        String(raw || '').split(/[,;\n]+/).map(x => x.trim().replace(/\s+/g, ' ').replace(/^[^A-Za-z]+|[^A-Za-z]+$/g, '')).filter(Boolean).slice(0, 30).forEach(w => {
+            if (!/^[A-Za-z][A-Za-z' -]{0,39}$/.test(w)) { bad.push(w); return; }
+            const k = w.toLowerCase(); if (have.has(k)) { dup.push(w); return; } have.add(k); u.savedWords.push(/^[A-Z]{2,}$/.test(w) ? w : k); added.push(k);
+        });
+        if (added.length) {
+            try { u.savedLog = u.savedLog || {}; const d = dayKey(); u.savedLog[d] = (u.savedLog[d] || 0) + added.length; } catch (e) { }
+            try { pfFeed('save', 'Saved “' + added.join(', ') + '” to flashcards'); } catch (e) { }
+            save(); toast(added.length === 1 ? '“' + added[0] + '” added to your flashcards ⭐' : added.length + ' words added to your flashcards ⭐');
+        } else if (dup.length) toast('“' + dup[0] + '” is already in your flashcards');
+        else if (bad.length) toast('Type an English word: letters only, like “journey”');
+        return added;
+    }
+    window.lrAddWords = addWords;
+
     /* ================= My words ================= */
     const MW = { f: 'all', q: '' };
     function status(w) { const k = known().some(x => x.toLowerCase() === w.toLowerCase()); if (k) return 'known'; return seen().some(x => x.toLowerCase() === w.toLowerCase()) ? 'learning' : 'new'; }
@@ -107,7 +125,7 @@
         let v = $('mw'); if (v) return v;
         v = document.createElement('div'); v.id = 'mw'; v.className = 'mw'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-label', 'My words');
         v.innerHTML = `<div class="mw-top"><button class="mw-ib" onclick="MWX.close()" aria-label="Back">${I.back}</button><div class="mw-tt"><b>My words</b><small id="mw-sub"></small></div></div>
-            <div class="mw-tools"><input id="mw-q" type="search" placeholder="Search my words" autocomplete="off" oninput="MWX.search(this.value)"><div class="mw-filt" id="mw-filt"></div></div>
+            <div class="mw-tools"><form class="mw-add" onsubmit="MWX.add(event)"><input id="mw-new" type="text" placeholder="Add a word, e.g. journey, borrow" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" maxlength="300" aria-label="Add a word to your flashcards"><button type="submit">${I.plus || '+'}<span>Add</span></button></form><input id="mw-q" type="search" placeholder="Search my words" autocomplete="off" oninput="MWX.search(this.value)"><div class="mw-filt" id="mw-filt"></div></div>
             <div class="mw-list" id="mw-list"></div>
             <div class="mw-bot" id="mw-bot"></div>`;
         document.body.appendChild(v); return v;
@@ -129,7 +147,8 @@
         close() { const v = $('mw'); if (v) v.classList.remove('open'); document.body.classList.remove('mw-lock'); try { if (!window.lxCurUx && !document.getElementById('view-dictionary').classList.contains('hidden')) window.lxHome(); } catch (e) { } },
         search(q) { MW.q = q || ''; mwPaint(); },
         filter(f) { MW.f = f; mwPaint(); },
-        remove(w) { try { removeSavedWord(w); } catch (e) { } toast('Removed “' + w + '”'); mwPaint(); }
+        remove(w) { try { removeSavedWord(w); } catch (e) { } toast('Removed “' + w + '”'); mwPaint(); },
+        add(e) { if (e) e.preventDefault(); const i = $('mw-new'); if (!i) return; const a = addWords(i.value); if (a.length) { i.value = ''; MW.f = 'all'; MW.q = ''; const q = $('mw-q'); if (q) q.value = ''; mwPaint(); } i.focus(); }
     };
     window.showSavedWords = function () { const v = mwEl(); MW.q = ''; const q = $('mw-q'); if (q) q.value = ''; mwPaint(); v.classList.add('open'); document.body.classList.add('mw-lock'); };
     window.lxSavedClose = function () { MWX.close(); };
@@ -194,7 +213,8 @@
     function fcEl() {
         let v = $('mwfc'); if (v) return v;
         v = document.createElement('div'); v.id = 'mwfc'; v.className = 'mwfc'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-label', 'Flashcards');
-        v.innerHTML = `<div class="mwfc-top"><button class="mw-ib" onclick="FCX.close()" aria-label="Close">${I.x}</button><div class="mwfc-prog"><i id="fc2-bar"></i></div><span id="fc2-n" class="mwfc-n"></span><button class="mwfc-mode" id="fc2-mode" onclick="FCX.mode()" aria-label="Switch which side shows first"></button></div>
+        v.innerHTML = `<div class="mwfc-top"><button class="mw-ib" onclick="FCX.close()" aria-label="Close">${I.x}</button><div class="mwfc-prog"><i id="fc2-bar"></i></div><span id="fc2-n" class="mwfc-n"></span><button class="mw-ib sm mwfc-plus" onclick="FCX.addOpen()" aria-label="Add a word">${I.plus || '+'}</button><button class="mwfc-mode" id="fc2-mode" onclick="FCX.mode()" aria-label="Switch which side shows first"></button></div>
+            <form class="mwfc-addf" id="fc2-add" hidden onsubmit="FCX.addGo(event)"><input id="fc2-new" type="text" placeholder="Add a word to this deck" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" maxlength="300" aria-label="Add a word"><button type="submit">Add</button><button type="button" class="ghost" onclick="FCX.addClose()" aria-label="Cancel">${I.x}</button></form>
             <div class="mwfc-stage" id="fc2-stage"><div class="mwfc-card" id="fc2-card" onclick="FCX.flip()"><div class="f front" id="fc2-front"></div><div class="f back" id="fc2-back"></div></div>
                 <div class="mwfc-lbar"><div class="mwfc-langs" id="fc2-langs" role="radiogroup" aria-label="Translation language"></div><button class="mwfc-all" id="fc2-all" onclick="FCX.all()" aria-label="See this word in all ${FCL.length} languages">${I.globe}<span>All ${FCL.length}</span></button></div>
                 <p class="mwfc-tip" id="fc2-tip">Tap the card to flip · swipe right if you know it</p></div>
@@ -262,6 +282,9 @@
     window.FCX = {
         flip() { const c = $('fc2-card'); if (c.dataset.skipClick) return; c.classList.toggle('flip'); $('fc2-tip').classList.add('off'); if (FC.rev && c.classList.contains('flip')) say(FC.q[0], 'en-GB'); },
         mode() { FC.rev = !FC.rev; fcShow(); },
+        addOpen() { const f = $('fc2-add'); if (!f) return; f.hidden = !f.hidden; if (!f.hidden) setTimeout(() => { const i = $('fc2-new'); if (i) i.focus(); }, 30); },
+        addClose() { const f = $('fc2-add'); if (f) f.hidden = true; },
+        addGo(e) { if (e) e.preventDefault(); const i = $('fc2-new'); if (!i) return; const a = addWords(i.value); if (!a.length) { i.focus(); return; } i.value = ''; FC.q = FC.q || []; const at = Math.min(1, FC.q.length); FC.q.splice(at, 0, ...a); FC.total = (FC.total || 0) + a.length; if ($('fc2-done') && !$('fc2-done').hidden) { $('fc2-done').hidden = true; $('fc2-stage').hidden = false; $('fc2-acts').hidden = false; FC.q = a.slice(); FC.total = a.length; FC.first = 0; FC.seen = {}; } fcShow(true); FCX.addClose(); },
         lang(c) { if (!FCL.some(l => l.c === c)) return; U().fcLang = c; save(); fcShow(true); },
         pick(c) { FCX.lang(c); if (FC.sheet) { document.querySelectorAll('#fc2-sh-l .mwfc-lr').forEach(b => { const on = b.dataset.c === c; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); setTimeout(() => fcSheetClose(), 220); } },
         retry() { fcShow(true); },
@@ -290,14 +313,14 @@
     }
     window.fcOpen = function (only) {
         let words = saved().slice(); if (!only && window.SRS) { const dw = SRS.list(); if (dw.length) words = dw.slice(); } if (only === 'todo') { const k = known().map(x => x.toLowerCase()); words = words.filter(w => !k.includes(w.toLowerCase())); if (!words.length) words = saved().slice(); }
-        if (!words.length) { toast('Save some words first — search a word and tap Save'); try { showSavedWords(); } catch (e) { } return; }
+        if (!words.length) { toast('Add your first words to start the flashcards'); try { showSavedWords(); setTimeout(() => { const i = $('mw-new'); if (i) i.focus(); }, 250); } catch (e) { } return; }
         for (let i = words.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [words[i], words[j]] = [words[j], words[i]]; }
         FC.q = words; FC.total = words.length; FC.first = 0; FC.seen = {}; fcVoiceLoad();
         const v = fcEl(); if (FC.sheet) fcSheetClose(false); $('fc2-stage').hidden = false; $('fc2-acts').hidden = false; $('fc2-done').hidden = true; v.classList.add('open'); document.body.classList.add('mw-lock'); fcShow();
     };
     window.fcClose = function () { FCX.close(); };
     document.addEventListener('keydown', (e) => {
-        const f = $('mwfc'); if (f && f.classList.contains('open')) { if (FCX.sheetOpen()) { if (e.key === 'Escape') FCX.sheetClose(); return; } const ui = e.target && e.target.closest && e.target.closest('.mwfc-lbar,.mwfc-top,.mwfc-done'); if (e.key === 'Escape') FCX.close(); else if (ui) return; else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); FCX.flip(); } else if (e.key === 'ArrowRight') FCX.answer(true); else if (e.key === 'ArrowLeft') FCX.answer(false); return; }
+        const f = $('mwfc'); if (f && f.classList.contains('open')) { if (FCX.sheetOpen()) { if (e.key === 'Escape') FCX.sheetClose(); return; } const ui = e.target && e.target.closest && e.target.closest('.mwfc-lbar,.mwfc-top,.mwfc-done,.mwfc-addf,input,textarea,select,button'); if (e.key === 'Escape') FCX.close(); else if (ui) return; else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); FCX.flip(); } else if (e.key === 'ArrowRight') FCX.answer(true); else if (e.key === 'ArrowLeft') FCX.answer(false); return; }
         const m = $('mw'); if (m && m.classList.contains('open') && e.key === 'Escape') MWX.close();
     });
 
