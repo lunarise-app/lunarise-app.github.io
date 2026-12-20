@@ -139,6 +139,7 @@
         if ($('dp-core-css')) return;
         var st = D.createElement('style'); st.id = 'dp-core-css';
         st.textContent = [
+            '#pf-dmenu #dp-card{margin:4px 0 14px;border-radius:22px;padding:16px 14px 14px}#pf-dmenu #dp-card h2{font-size:19px}#pf-dmenu #dp-card .dpc-wx{min-height:64px}#pf-dmenu #dp-card .dpc-wx .tp{font-size:28px}#pf-dmenu #dp-card .dpc-wx .ic{font-size:30px}#pf-dmenu #dp-card .dpc-pill{font-size:11px;padding:6px 9px}#pf-dmenu #dp-card .dpc-go{padding:13px 14px;font-size:15px}' +
             '#dp-card{position:relative;margin:14px 0;border-radius:28px;padding:18px 18px 16px;color:#f2f4ff;background:radial-gradient(120% 90% at 100% 0%,rgba(88,101,242,.28),transparent 60%),radial-gradient(90% 80% at 0% 100%,rgba(20,184,166,.18),transparent 60%),linear-gradient(160deg,#141a35,#0b0f22);border:1px solid rgba(255,255,255,.1);box-shadow:0 18px 50px -20px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.08);overflow:hidden;font-family:inherit}',
             '#dp-card *{box-sizing:border-box}',
             '#dp-card .dpc-top{display:block}',
@@ -196,14 +197,15 @@
     }
 
     /* ---------- Home card ---------- */
-    function host() { return D.getElementById('view-dashboard'); }
+    /* the Daily Task card lives in the menu dashboard (the ☰ drawer), not on the Hub */
+    function host() { return D.getElementById('pf-dmenu'); }
     function ensureCard() {
         var v = host(); if (!v) return null;
         var c = $('dp-card');
-        if (!c) { c = D.createElement('section'); c.id = 'dp-card'; c.setAttribute('aria-label', 'Daily Task'); }
-        var after = $('lc-card') || v.querySelector('.hb-hero');
-        if (after && after.parentNode) { if (after.nextSibling !== c) after.parentNode.insertBefore(c, after.nextSibling); }
-        else if (!c.parentNode) v.insertBefore(c, v.firstChild);
+        if (!c) { c = D.createElement('section'); c.id = 'dp-card'; c.className = 'dp-in-menu'; c.setAttribute('aria-label', 'Daily Task'); }
+        var after = v.querySelector('.pf-duser');
+        if (after) { if (after.nextSibling !== c) v.insertBefore(c, after.nextSibling); }
+        else if (c.parentNode !== v) v.insertBefore(c, v.firstChild);
         return c;
     }
     function wxHTML() {
@@ -245,7 +247,7 @@
     D.addEventListener('click', function (e) {
         var b = e.target.closest && e.target.closest('[data-dpc]'); if (!b) return;
         var k = b.getAttribute('data-dpc');
-        if (k === 'go') open();
+        if (k === 'go') { try { if (b.closest('#pf-drawer') && typeof pfDrawer === 'function') pfDrawer(false); } catch (er) { } open(); }
         else if (k === 'city') citySheet();
     });
 

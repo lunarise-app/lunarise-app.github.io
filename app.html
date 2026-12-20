@@ -16466,7 +16466,7 @@ var t=setInterval(function(){n++;if(n>120){clearInterval(t);return}
  var i=document.getElementById('promo-input');if(typeof window.openSubscriptionModal!=='function'||!i||document.querySelector('.onb-open,#onboarding:not(.hidden)'))return;
  clearInterval(t);try{window.openSubscriptionModal()}catch(e){}i.value=code;try{window.promoSay&&promoSay('Code '+code+' is ready. Tap Redeem.')}catch(e){}
  try{history.replaceState(null,'',location.pathname+location.search.replace(/([?&])promo=[^&]*&?/,'$1').replace(/[?&]$/,'')+location.hash)}catch(e){}
-},500)}catch(e){}})();</script><script id="dp-js" src="js/dp-js.js?v=d7eb2fbcfb" data-dp-data="c0b3b2efe8" data-dp-app="12b1fb8082" data-dp-eng="287eed7b80"></script><script id="lr-tg">/* Telegram Mini App: when the site is opened inside Telegram it fills the screen, matches the theme and remembers the invite code */
+},500)}catch(e){}})();</script><script id="dp-js" src="js/dp-js.js?v=38f14a12b1" data-dp-data="c0b3b2efe8" data-dp-app="12b1fb8082" data-dp-eng="287eed7b80"></script><script id="lr-tg">/* Telegram Mini App: when the site is opened inside Telegram it fills the screen, matches the theme and remembers the invite code */
 (function(){'use strict';var h=location.hash||'',q=location.search||'';
 if(!/tgWebApp/i.test(h+q)&&!(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData))return;
 document.documentElement.classList.add('tg-app');
@@ -16496,7 +16496,7 @@ function refresh(){var n=SRS.list().length;if(!chip){chip=D.createElement('butto
 var css=D.createElement('style');css.textContent='#srs-chip{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:3300;transform:translate(-50%,24px);opacity:0;pointer-events:none;display:flex;align-items:center;gap:10px;height:48px;padding:0 8px 0 16px;border-radius:999px;border:1px solid rgba(165,180,252,.35);background:linear-gradient(135deg,rgba(30,27,75,.94),rgba(49,26,94,.94));color:#eef0ff;font:700 14px/1 "Plus Jakarta Sans",system-ui,sans-serif;box-shadow:0 18px 40px -12px rgba(124,58,237,.6);cursor:pointer;transition:opacity .3s,transform .35s cubic-bezier(.2,1.2,.4,1)}#srs-chip.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}#srs-chip i{width:9px;height:9px;border-radius:50%;background:#fbbf24;box-shadow:0 0 0 0 rgba(251,191,36,.7);animation:srsP 1.8s infinite}#srs-chip span{height:34px;padding:0 16px;border-radius:999px;display:grid;place-items:center;background:linear-gradient(135deg,#fbbf24,#fb7185);color:#1a1030;font-weight:800}@keyframes srsP{70%{box-shadow:0 0 0 9px rgba(251,191,36,0)}100%{box-shadow:0 0 0 0 rgba(251,191,36,0)}}@media (prefers-reduced-motion:reduce){#srs-chip{transition:none}#srs-chip i{animation:none}}';D.head.appendChild(css);
 setInterval(refresh,2500);setTimeout(refresh,1500);
 })();
-</script><script id="lr-lab" src="js/lr-lab.js?v=fa41e11306"></script><script id="lr-dl" src="js/lr-dl.js?v=29def5728d"></script><script id="lrb-js" src="js/lrb-js.js?v=fbed5e93ee"></script><script id="nav-js">
+</script><script id="lr-lab" src="js/lr-lab.js?v=fa41e11306"></script><script id="lr-dl" src="js/lr-dl.js?v=84080a86f2"></script><script id="dlm-js" src="js/dlm-js.js?v=2f81171f93"></script><script id="lrb-js" src="js/lrb-js.js?v=fbed5e93ee"></script><script id="nav-js">
 /* ============ LunaRise navigation: Back button, Android back key, history for every page ============ */
 (function () {
     'use strict';
@@ -16544,6 +16544,7 @@ setInterval(refresh,2500);setTimeout(refresh,1500);
 var GROUPS=[
 {h:'Learn',l:[
  {v:'certificates',t:'Exams',s:'IELTS & CEFR full practice',i:'fa-award',g:'#f59e0b,#ef4444'},
+ {f:'LRDP.open()',t:'Daily Task',s:'Quest map · 500 tasks',i:'fa-map-location-dot',g:'#6366f1,#22d3ee'},
  {v:'reading',t:'Reading Lab',s:'Passages with exam questions',i:'fa-book-open-reader',g:'#f43f5e,#fb923c'},
  {v:'grammar',t:'Grammar',s:'120+ topics with quizzes',i:'fa-layer-group',g:'#8b5cf6,#6366f1'},
  {f:'ML.open()',t:'Moon Library',s:'Real books, tap any word',i:'fa-book',g:'#0ea5e9,#6366f1'}]},
