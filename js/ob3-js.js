@@ -1,6 +1,6 @@
 
 /* ===== LunaRise welcome: sign up (name or Google) -> goal (IELTS or CEFR) -> level test -> AI result =====
-   The level test: 5 grammar questions, one short reading with 3 questions, and 3 speaking questions that an AI
+   The level test: 8 grammar questions (A2 to C2), one short reading with 3 questions, and 3 speaking questions that an AI
    examiner asks out loud (IELTS Part 1, a short Part 2 talk, Part 3). Nothing is marked on the way: at the end the AI
    reads every answer together and gives an IELTS band and a CEFR level. Premium liquid glass over the real Earth. */
 (function () {
@@ -29,7 +29,18 @@
         { l: 'B2', q: "You ___ have bought milk — we've got plenty.", o: ["mustn't", "needn't", "couldn't", "wouldn't"], a: 1 },
         { l: 'C1', q: 'Not only ___ late, but he also forgot the tickets.', o: ['he was', 'was he', 'he is', 'did he be'], a: 1 },
         { l: 'C1', q: 'Had I known about the traffic, I ___ earlier.', o: ['would leave', 'would have left', 'had left', 'will leave'], a: 1 },
-        { l: 'C1', q: 'The committee recommended that the plan ___ postponed.', o: ['is', 'be', 'was', 'will be'], a: 1 }
+        { l: 'C1', q: 'The committee recommended that the plan ___ postponed.', o: ['is', 'be', 'was', 'will be'], a: 1 },
+        { l: 'B2', q: 'She suggested ___ a taxi because it was getting late.', o: ['to take', 'taking', 'take', 'that taking'], a: 1 },
+        { l: 'B2', q: 'Hardly anyone came to the meeting, ___?', o: ['didn’t they', 'did they', 'wasn’t it', 'did it'], a: 1 },
+        { l: 'C1', q: 'It’s high time the government ___ something about pollution.', o: ['does', 'did', 'will do', 'has done'], a: 1 },
+        { l: 'C1', q: '___ the bad weather, the match went ahead as planned.', o: ['Although', 'Despite', 'However', 'Even'], a: 1 },
+        { l: 'C1', q: 'Little ___ that the decision would change his life.', o: ['he knew', 'did he know', 'he did know', 'knew he'], a: 1 },
+        { l: 'C1', q: 'She is thought ___ the company before the scandal broke.', o: ['to leave', 'to have left', 'having left', 'that she left'], a: 1 },
+        { l: 'C2', q: 'Were the proposal ___ , thousands of jobs would be lost.', o: ['rejects', 'to be rejected', 'rejecting', 'being rejected'], a: 1 },
+        { l: 'C2', q: 'The results, ___ were far from conclusive, were nevertheless published.', o: ['that', 'which', 'what', 'they'], a: 1 },
+        { l: 'C2', q: 'So ___ was the storm that the ferry was cancelled.', o: ['severe', 'severely', 'much severe', 'a severe'], a: 0 },
+        { l: 'C2', q: 'Only after the audit ___ how much money had gone missing.', o: ['they realised', 'did they realise', 'they did realise', 'realised they'], a: 1 },
+        { l: 'C2', q: 'He made a point ___ every employee by name.', o: ['to greet', 'of greeting', 'for greeting', 'greeting'], a: 1 }
     ];
     const RP = [
         { t: 'The four-day week', x: 'A growing number of companies are testing a four-day working week. In one large trial in the United Kingdom, more than sixty firms let their staff work four days for the same pay. After six months, most companies said that productivity had stayed the same or even improved, and almost all of them decided to continue. Employees reported less stress and better sleep, and fewer people left their jobs. However, the idea does not suit every business. Hospitals and shops, for example, must stay open every day, so they need extra staff or careful planning. Critics also warn that squeezing five days of work into four can make each day longer and more tiring. Supporters reply that the key is not working faster, but cutting unnecessary meetings.',
@@ -68,7 +79,7 @@
         { p1: 'Do you prefer studying in the morning or in the evening? Why?', p2: { topic: 'Describe a place you would like to visit in the future.', points: ['where it is', 'how you learned about it', 'what you would do there'], explain: 'and explain why you want to go there.' }, p3: 'How has tourism changed the places people like to visit?' },
         { p1: 'What kind of music do you enjoy, and when do you usually listen to it?', p2: { topic: 'Describe a skill you learned recently.', points: ['what the skill is', 'how you learned it', 'how often you use it'], explain: 'and explain why it is useful to you.' }, p3: 'Should schools teach more practical skills instead of academic subjects? Why?' }
     ];
-    const SPMAX = [40, 90, 60], SPLAB = ['Part 1: about you', 'Part 2: a short talk', 'Part 3: discussion'];
+    const SPMAX = [60, 120, 90], SPLAB = ['Part 1: about you', 'Part 2: a short talk', 'Part 3: discussion'];
 
     /* ---------- state (kept for this visit, so a reload does not lose the answers) ---------- */
     const SK = 'lr_ob3';
@@ -86,7 +97,7 @@
         for (const model of o.models || ['gpt-4o', 'gpt-4o-mini']) {
             const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), o.ms || 30000);
             try {
-                const r = await lrAIFetch('https://api.openai.com/v1/chat/completions', { method: 'POST', signal: ctl.signal, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key() }, body: JSON.stringify({ model, temperature: o.temp == null ? .3 : o.temp, max_tokens: o.max || 900, messages: [{ role: 'system', content: sys }, { role: 'user', content: user }] }) });
+                const r = await lrAIFetch('https://api.openai.com/v1/chat/completions', { method: 'POST', signal: ctl.signal, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key() }, body: JSON.stringify(Object.assign({ model, temperature: o.temp == null ? .3 : o.temp, max_tokens: o.max || 900 }, o.json ? { response_format: { type: 'json_object' } } : {}, { messages: [{ role: 'system', content: sys }, { role: 'user', content: user }] })) });
                 if (!r.ok) continue;
                 const j = await r.json(), t = String((((j.choices || [])[0] || {}).message || {}).content || ''), m = t.match(/\{[\s\S]*\}/);
                 if (m) return JSON.parse(m[0]);
@@ -294,13 +305,13 @@
     function vIntro() {
         head(.24, 'Level test');
         paint(`<h1 class="o3-h">Let’s find your level</h1><p class="o3-p">Answer naturally. Nothing is marked while you go: at the end the AI examiner reads all your answers together and gives your result.</p>
-            <ol class="o3-plan"><li><b>Grammar</b><span>5 questions</span></li><li><b>Reading</b><span>a short text, 3 questions</span></li><li><b>Listening</b><span>a short recording, 3 questions</span></li><li><b>Writing</b><span>a short answer, 60–100 words</span></li><li><b>Speaking</b><span>3 questions from an AI examiner — answer out loud</span></li></ol>
+            <ol class="o3-plan"><li><b>Grammar</b><span>8 questions</span></li><li><b>Reading</b><span>a short text, 3 questions</span></li><li><b>Listening</b><span>a short recording, 3 questions</span></li><li><b>Writing</b><span>a short answer, 60–100 words</span></li><li><b>Speaking</b><span>3 questions from an AI examiner — answer out loud</span></li></ol>
             <p class="o3-note"><i class="fa-solid fa-headphones"></i>About 12 minutes. Headphones and a quiet place help for listening and speaking.</p>
             ${btn('start', 'Start the test', 'pri wide')}
             <button type="button" class="o3-link" data-a="skip">Skip for now</button>`, 'intro');
     }
     function prepTest() {
-        if (!S.g) { const by = (l) => shuffle(GQ.filter(q => q.l === l)); const pick = [by('A2')[0], ...by('B1').slice(0, 2), by('B2')[0], by('C1')[0]]; S.g = pick.map(q => GQ.indexOf(q)); S.gi = 0; S.ga = []; }
+        if (!S.g) { const by = (l) => shuffle(GQ.filter(q => q.l === l)); const pick = [by('A2')[0], by('B1')[0], ...by('B2').slice(0, 2), ...by('C1').slice(0, 2), ...by('C2').slice(0, 2)]; S.g = pick.map(q => GQ.indexOf(q)); S.gi = 0; S.ga = []; }
         if (S.rp == null) { S.rp = Math.floor(Math.random() * RP.length); S.ra = []; }
         if (!S.sq) S.sq = SPQ[Math.floor(Math.random() * SPQ.length)];
         if (S.lp == null || !LQ[S.lp]) { S.lp = Math.floor(Math.random() * LQ.length); S.la = []; S.lplays = 0; }
@@ -325,10 +336,10 @@
     /* ---------- 4 · grammar ---------- */
     function vGram() {
         const i = S.gi, q = GQ[S.g[i]], sel = S.ga[i];
-        head(.28 + i * .06, 'Grammar ' + (i + 1) + ' of 5');
+        head(.28 + i * .3 / S.g.length, 'Grammar ' + (i + 1) + ' of ' + S.g.length);
         paint(`<p class="o3-kick">Choose the best answer</p><h2 class="o3-q">${esc(q.q).replace('___', '<span class="o3-gap">_____</span>')}</h2>
             ${optHtml(q.o, sel, 'Answers')}
-            <div class="o3-row">${btn('gback', 'Back', 'o3-glass', i === 0 ? 'disabled' : '')}${btn('gnext', i < 4 ? 'Next' : 'Go to reading', 'pri', sel == null ? 'disabled' : '')}</div>`, 'gram');
+            <div class="o3-row">${btn('gback', 'Back', 'o3-glass', i === 0 ? 'disabled' : '')}${btn('gnext', i < S.g.length - 1 ? 'Next' : 'Go to reading', 'pri', sel == null ? 'disabled' : '')}</div>`, 'gram');
     }
     /* ---------- 5 · reading ---------- */
     function vRead() {
@@ -447,7 +458,7 @@
         const G = S.g.map((gi, k) => { const q = GQ[gi]; return { level: q.l, question: q.q, options: q.o, chosen: S.ga[k] == null ? null : q.o[S.ga[k]], correct: q.o[q.a] }; });
         const p = RP[S.rp], R = { title: p.t, text: p.x, questions: p.q.map((q, k) => ({ question: q.q, options: q.o, chosen: S.ra[k] == null ? null : q.o[S.ra[k]], correct: q.o[q.a] })) };
         const Q = [S.sq.p1, S.sq.p2.topic + ' You should say: ' + S.sq.p2.points.join('; ') + '; ' + S.sq.p2.explain, S.sq.p3];
-        const P = Q.map((q, i) => { const a = S.sp[i] || {}; const words = (a.t || '').split(/\s+/).filter(Boolean).length; return { part: i + 1, question: q, answer: a.t || '', seconds: a.dur || null, words, wpm: a.dur ? Math.round(words / a.dur * 60) : null, typed: !!a.typed }; });
+        const P = Q.map((q, i) => { const a = S.sp[i] || {}; const words = (a.t || '').split(/\s+/).filter(Boolean).length; return { part: i + 1, question: q, answer: a.t || '', seconds: a.dur || null, words, wpm: a.dur ? Math.round(words / a.dur * 60) : null, typed: !!a.typed, unheard: !words && !a.typed && a.dur > 0 }; });
         let L = null; if (!S.lskip && S.lp != null && LQ[S.lp]) { const lq = LQ[S.lp]; L = { title: lq.t, timesPlayed: S.lplays, questions: lq.q.map((q, k) => ({ question: q.q, options: q.o, chosen: S.la[k] == null ? null : q.o[S.la[k]], correct: q.o[q.a] })) }; }
         const wtxt = String(S.wt || '').trim(), W = { task: WQ[S.wp] || '', text: wtxt, words: wcount(wtxt), skipped: !wtxt };
         return { G, R, P, L, W };
@@ -455,21 +466,37 @@
     async function analyse() {
         if (!aiOk()) return null;
         const f = facts();
-        const sys = `You are a senior IELTS examiner and CEFR assessor. A new learner has just taken a short placement test: 5 grammar multiple-choice questions, a short reading text with 3 questions, a short listening recording with 3 questions ("listening" is null if the device could not play audio: then do not score it), a short written answer of 60-100 words ("writing"; if "skipped" is true do not score it), and 3 IELTS speaking questions (Part 1, a 1-minute Part 2 talk, Part 3). Judge the writing with the IELTS writing criteria (task response, coherence and cohesion, lexical resource, grammatical range and accuracy); it is a very short sample, so be moderate and quote the learner's own words in the note. Speaking answers are speech-to-text transcripts (if "typed" is true the learner wrote instead of speaking). Judge everything together, fairly and realistically, like a real examiner. Speaking matters most: use the IELTS speaking band descriptors (fluency and coherence, lexical resource, grammatical range and accuracy, pronunciation). Pronunciation can only be estimated from the transcript and speaking speed, so be moderate. A very short or empty answer must lower the speaking band. Grammar and reading are small samples: use them to confirm or adjust. The overall band is a whole or half band from 1 to 9. Map to CEFR: below 4.0 A2 or lower, 4.0-5.0 B1, 5.5-6.5 B2, 7.0-8.0 C1, 8.5-9 C2. Write all feedback in simple, warm, specific English, quoting the learner's own words where useful. Reply with JSON only:
+        const sys = `You are a senior IELTS examiner and CEFR assessor. A new learner has just taken a short placement test: 8 grammar multiple-choice questions from A2 to C2 (each has its "level"), a short reading text with 3 questions, a short listening recording with 3 questions ("listening" is null if the device could not play audio: then do not score it), a short written answer of 60-100 words ("writing"; if "skipped" is true do not score it), and 3 IELTS speaking questions (Part 1, a 1-minute Part 2 talk, Part 3). Judge the writing with the IELTS writing criteria (task response, coherence and cohesion, lexical resource, grammatical range and accuracy); it is a short sample, but mark what it shows: a short text with C1-level control still deserves 7+; quote the learner's own words in the note. Speaking answers are speech-to-text transcripts (if "typed" is true the learner wrote instead of speaking). Calibrate exactly like a trained, certificated IELTS examiner: for each skill pick the band whose descriptor fits BEST. Do not drag marks towards the middle: a strong candidate must get 7, 7.5, 8 or higher, a weak one 4-5. Never inflate and never deflate; your bands must be within 0.5 of an official examiner's. Speaking key features: band 8 = fluent with rare hesitation, wide and precise vocabulary incl. idiomatic items, majority of sentences error-free; band 7 = speaks at length without effort, some less common vocabulary and collocation, a range of complex structures with frequent error-free sentences; band 6 = willing to speak at length but loses coherence at times, adequate vocabulary, mix of simple and complex forms with errors; band 5 = relies on repetition and simple connectives, limited vocabulary, frequent errors in complex structures; band 4 = noticeable pauses, basic vocabulary, mostly simple sentences. Writing uses the same logic (8: wide range, majority error-free; 7: clear progression, less common vocabulary, frequent error-free complex sentences; 6: adequate, mix of forms, some errors; 5: limited, frequent errors). Speaking matters most: use the IELTS speaking band descriptors (fluency and coherence, lexical resource, grammatical range and accuracy, pronunciation). Pronunciation can only be estimated from the transcript (recognisable words, garbled words) and speaking speed: if the transcript is clear and fluent, pronunciation is usually close to the fluency band. If an answer has "unheard": true the recording could not be transcribed: ignore that answer completely, it is NOT a weak answer. A very short or empty answer must lower the speaking band. The reading and listening items are only B1-B2 level and the grammar items go up to C2, so full marks there show AT LEAST that level and must never cap a higher speaking or writing band; mistakes on easy items do lower the receptive bands. Give each skill its own band from its own evidence. The overall band is a whole or half band from 1 to 9. Map to CEFR: below 4.0 A2 or lower, 4.0-5.0 B1, 5.5-6.5 B2, 7.0-8.0 C1, 8.5-9 C2. Write all feedback in simple, warm, specific English, quoting the learner's own words where useful. Reply with JSON only:
 {"band": 6.5, "cefr": "B2", "grammar": {"band": 6.5, "note": "one sentence"}, "reading": {"band": 7, "note": "one sentence"}, "listening": {"band": 6.5, "note": "one sentence"}, "writing": {"band": 6, "note": "one sentence about the written answer"}, "speaking": {"band": 6, "fluency": 6, "vocabulary": 6, "grammar": 5.5, "pronunciation": 6, "note": "one sentence"}, "strengths": ["...", "..."], "improve": ["...", "...", "..."], "answers": [{"part": 1, "tip": "one concrete tip for this answer"}, {"part": 2, "tip": "..."}, {"part": 3, "tip": "..."}], "better": "one sentence from the learner's speaking, rewritten at a higher level", "plan": "one sentence: what to practise first in LunaRise", "summary": "two encouraging sentences"}`;
-        const j = await aiJson(sys, JSON.stringify({ goal: S.target, exam: S.exam, grammar: f.G, reading: f.R, listening: f.L, writing: f.W, speaking: f.P }), { max: 1500, ms: 50000 });
-        if (!j || typeof j.band !== 'number') return null;
-        const hb = (x) => { x = +x; return isFinite(x) ? Math.max(1, Math.min(9, Math.round(x * 2) / 2)) : null; };
-        j.band = hb(j.band); ['grammar', 'reading', 'speaking'].forEach(k => { j[k] = j[k] || {}; j[k].band = hb(j[k].band) || j.band; });
-        ['listening', 'writing'].forEach(k => { const has = k === 'listening' ? !!f.L : !f.W.skipped; if (has) { j[k] = j[k] || {}; j[k].band = hb(j[k].band) || j.band; } else j[k] = null; });
-        j.cefr = /^(A1|A2|B1|B2|C1|C2)$/.test(j.cefr) ? j.cefr : cefrOf(j.band); j.ai = 1; return j;
+        const user = JSON.stringify({ goal: S.target, exam: S.exam, grammar: f.G, reading: f.R, listening: f.L, writing: f.W, speaking: f.P });
+        /* two independent examiners at temperature 0; their bands are averaged, so one odd reading cannot move the result */
+        const P = (await Promise.all([aiJson(sys + ' Examiner A.', user, { max: 1500, ms: 50000, temp: 0, json: 1 }), aiJson(sys + ' Examiner B: judge speaking first, then the other skills.', user, { max: 1500, ms: 50000, temp: 0, json: 1 })])).filter(x => x && typeof x.band === 'number');
+        if (!P.length) return null;
+        const j = P[0], num = (x) => { x = +x; return isFinite(x) ? Math.max(1, Math.min(9, x)) : null; };
+        const avg = (get) => { const v = P.map(get).map(num).filter(x => x != null); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
+        const ir = (x) => { x += 1e-9; const fl = Math.floor(x), d = x - fl; return d < .25 ? fl : d < .75 ? fl + .5 : fl + 1; };   /* the official IELTS rounding */
+        const hb = (x) => x == null ? null : Math.max(1, Math.min(9, ir(x)));
+        const spk = j.speaking = j.speaking || {};
+        ['fluency', 'vocabulary', 'grammar', 'pronunciation'].forEach(k => { const v = avg(x => (x.speaking || {})[k]); spk[k] = v == null ? undefined : hb(v); });
+        const crit = ['fluency', 'vocabulary', 'grammar', 'pronunciation'].map(k => avg(x => (x.speaking || {})[k])).filter(x => x != null);
+        const unheard = f.P.every(x => x.unheard);
+        spk.band = crit.length === 4 ? hb(crit.reduce((a, b) => a + b, 0) / 4) : hb(avg(x => (x.speaking || {}).band));
+        ['grammar', 'reading'].forEach(k => { j[k] = j[k] || {}; j[k].band = hb(avg(x => (x[k] || {}).band)); });
+        ['listening', 'writing'].forEach(k => { const has = k === 'listening' ? !!f.L : !f.W.skipped; if (has) { j[k] = j[k] || {}; j[k].band = hb(avg(x => (x[k] || {}).band)); } else j[k] = null; });
+        /* the overall band is worked out here, not guessed: speaking and writing carry most weight, the short receptive sections confirm */
+        const parts = []; if (!unheard && spk.band) parts.push([spk.band, .4]); if (j.writing && j.writing.band) parts.push([j.writing.band, .25]); if (j.grammar.band) parts.push([j.grammar.band, .1]); if (j.reading.band) parts.push([j.reading.band, .125]); if (j.listening && j.listening.band) parts.push([j.listening.band, .125]);
+        const ws = parts.reduce((a, x) => a + x[1], 0);
+        j.band = ws ? hb(parts.reduce((a, x) => a + x[0] * x[1], 0) / ws) : hb(avg(x => x.band));
+        if (!j.grammar.band) j.grammar.band = j.band; if (!j.reading.band) j.reading.band = j.band; if (!spk.band) spk.band = j.band;
+        if (unheard) { spk.band = j.band; spk.note = 'Your recordings could not be checked (no connection), so speaking is not counted in this band. Try the speaking test again later.'; }
+        j.cefr = cefrOf(j.band); j.ai = 1; j.passes = P.length; return j;
     }
     const cefrOf = (b) => b >= 8.5 ? 'C2' : b >= 7 ? 'C1' : b >= 5.5 ? 'B2' : b >= 4 ? 'B1' : 'A2';
     /* without AI: an honest estimate from the right answers and how much was said */
     function localScore() {
         const f = facts(); const g = f.G.filter(x => x.chosen === x.correct).length, r = f.R.questions.filter(x => x.chosen === x.correct).length;
         const words = f.P.reduce((a, x) => a + x.words, 0), uniq = new Set(f.P.map(x => x.answer.toLowerCase()).join(' ').split(/\W+/).filter(Boolean)).size;
-        const gb = [3, 4, 5, 6, 7, 8][g], rb = [3.5, 5, 6.5, 8][r];
+        const gn = f.G.length || 5, gb = [3, 3.5, 4, 4.5, 5.5, 6, 7, 8, 8.5][Math.round(g * 8 / gn)], rb = [3.5, 5, 6.5, 8][r];
         const lc = f.L ? f.L.questions.filter(x => x.chosen === x.correct).length : 0, lis = f.L ? { band: [3.5, 5, 6.5, 8][lc], note: lc + ' of 3 listening answers were right.' } : null;
         const ww = f.W.words, wu = new Set(f.W.text.toLowerCase().split(/\W+/).filter(Boolean)).size;
         let wb = ww < 30 ? 4 : ww < 50 ? 4.5 : ww < 70 ? 5.5 : ww < 90 ? 6 : 6.5; if (ww >= 50 && wu / ww > .6) wb += .5;
@@ -478,7 +505,7 @@
         /* the learner spoke but the recordings could not be written down (no internet, server busy): speaking is not counted, rather than scored as silence */
         const unheard = !words && (S.sp || []).some(x => x && x.dur > 0 && !x.typed);
         const parts = unheard ? [[gb, .15], [rb, .15]] : [[gb, .15], [rb, .15], [sb, .35]]; if (lis) parts.push([lis.band, .15]); if (wri) parts.push([wri.band, .2]); const wsum = parts.reduce((a, x) => a + x[1], 0), band = Math.round(parts.reduce((a, x) => a + x[0] * x[1], 0) / wsum * 2) / 2;
-        return { band, cefr: cefrOf(band), listening: lis, writing: wri, grammar: { band: gb, note: g + ' of 5 grammar answers were right.' }, reading: { band: rb, note: r + ' of 3 reading answers were right.' }, speaking: { band: unheard ? band : sb, note: words ? 'You spoke about ' + words + ' words in total.' : unheard ? 'Your recordings could not be checked (no connection), so speaking is not counted in this band. Try the speaking test again later.' : 'Your speaking could not be heard, so this part is a rough guess.' }, strengths: [], improve: ['Speak for longer: aim for 3–4 sentences in every answer.', 'Use linking words: because, however, for example.'], answers: [], summary: 'This is an estimate made on your device, because the AI examiner could not be reached. Take the test again later in Profile for a full AI result.', local: 1 };
+        return { band, cefr: cefrOf(band), listening: lis, writing: wri, grammar: { band: gb, note: g + ' of ' + gn + ' grammar answers were right.' }, reading: { band: rb, note: r + ' of 3 reading answers were right.' }, speaking: { band: unheard ? band : sb, note: words ? 'You spoke about ' + words + ' words in total.' : unheard ? 'Your recordings could not be checked (no connection), so speaking is not counted in this band. Try the speaking test again later.' : 'Your speaking could not be heard, so this part is a rough guess.' }, strengths: [], improve: ['Speak for longer: aim for 3–4 sentences in every answer.', 'Use linking words: because, however, for example.'], answers: [], summary: 'This is an estimate made on your device, because the AI examiner could not be reached. Take the test again later in Profile for a full AI result.', local: 1 };
     }
 
     /* ---------- 8 · the result ---------- */
@@ -558,7 +585,7 @@
                 el.parentNode.querySelectorAll('.o3-opt').forEach(b => { const on = b === el; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); }); lensFor(el.parentNode); vib(8);
                 const n = body.querySelector('[data-a="gnext"]'); if (n) n.disabled = false; return;
             }
-            case 'gnext': if (S.ga[S.gi] == null) return; if (S.gi < 4) { S.gi++; save(); return vGram(); } return go('read');
+            case 'gnext': if (S.ga[S.gi] == null) return; if (S.gi < S.g.length - 1) { S.gi++; save(); return vGram(); } return go('read');
             case 'gback': if (S.gi > 0) { S.gi--; save(); vGram(); } return;
             case 'rpick': {
                 S.ra[+el.dataset.k] = +el.dataset.i; save();
