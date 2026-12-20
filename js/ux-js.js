@@ -120,7 +120,9 @@
 
     /* ================= My words ================= */
     const MW = { f: 'all', q: '' };
-    function status(w) { const k = known().some(x => x.toLowerCase() === w.toLowerCase()); if (k) return 'known'; return seen().some(x => x.toLowerCase() === w.toLowerCase()) ? 'learning' : 'new'; }
+    const stC = { k: null, s: null, kn: -1, sn: -1 };
+    const lowSet = (a) => new Set(a.map(x => String(x).toLowerCase()));
+    function status(w) { const ka = known(), sa = seen(); if (ka !== stC.ka || ka.length !== stC.kn) { stC.ka = ka; stC.kn = ka.length; stC.k = lowSet(ka); } if (sa !== stC.sa || sa.length !== stC.sn) { stC.sa = sa; stC.sn = sa.length; stC.s = lowSet(sa); } const l = String(w).toLowerCase(); return stC.k.has(l) ? 'known' : stC.s.has(l) ? 'learning' : 'new'; }
     function mwEl() {
         let v = $('mw'); if (v) return v;
         v = document.createElement('div'); v.id = 'mw'; v.className = 'mw'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-label', 'My words');
@@ -132,25 +134,26 @@
     }
     function mwPaint() {
         const all = saved().slice().reverse(), cnt = { all: all.length, new: 0, learning: 0, known: 0 }; all.forEach(w => cnt[status(w)]++);
-        $('mw-sub').textContent = all.length ? `${all.length} saved · ${cnt.known} known` : 'Nothing saved yet';
+        $('mw-sub').textContent = all.length ? `${all.length.toLocaleString('en')} saved · ${cnt.known.toLocaleString('en')} known` : 'Nothing saved yet';
         $('mw-filt').innerHTML = [['all', 'All'], ['new', 'New'], ['learning', 'Learning'], ['known', 'Known']].map(([k, n]) => `<button class="${MW.f === k ? 'on' : ''}" onclick="MWX.filter('${k}')">${n}<em>${cnt[k]}</em></button>`).join('');
         const q = MW.q.toLowerCase(), list = all.filter(w => (MW.f === 'all' || status(w) === MW.f) && (!q || w.toLowerCase().includes(q) || uzOf(w).toLowerCase().includes(q)));
         $('mw-list').innerHTML = !all.length ? `<div class="mw-empty"><div class="mw-emic">${I.star}</div><h3>Save your first word</h3><p>Open the Dictionary, search any word and tap <b>Save to My words</b>. It will appear here and in your flashcards.</p><button class="dx-btn pri" onclick="MWX.close();navigateTo('dictionary');setTimeout(()=>{const i=document.getElementById('dict-search-input');if(i)i.focus()},300)">Open the Dictionary</button></div>`
             : !list.length ? `<p class="mw-none">No words match.</p>`
-            : list.map(w => { const s = status(w); return `<div class="mw-row"><button class="mw-w" data-w="${esc(w)}" onclick="MWX.open(this.dataset.w)"><b>${esc(w)}</b><span>${esc(uzOf(w) || 'Tap to see the meaning')}</span></button><span class="mw-st ${s}">${s === 'known' ? 'Known' : s === 'learning' ? 'Learning' : 'New'}</span><button class="mw-ib sm" data-w="${esc(w)}" onclick="lxSay(this.dataset.w,'en-GB')" aria-label="Listen">${I.play}</button><button class="mw-ib sm rm" data-w="${esc(w)}" onclick="MWX.remove(this.dataset.w)" aria-label="Remove">${I.trash}</button></div>`; }).join('');
+            : list.slice(0, MW.lim || 300).map(w => { const s = status(w); return `<div class="mw-row"><button class="mw-w" data-w="${esc(w)}" onclick="MWX.open(this.dataset.w)"><b>${esc(w)}</b><span>${esc(uzOf(w) || 'Tap to see the meaning')}</span></button><span class="mw-st ${s}">${s === 'known' ? 'Known' : s === 'learning' ? 'Learning' : 'New'}</span><button class="mw-ib sm" data-w="${esc(w)}" onclick="lxSay(this.dataset.w,'en-GB')" aria-label="Listen">${I.play}</button><button class="mw-ib sm rm" data-w="${esc(w)}" onclick="MWX.remove(this.dataset.w)" aria-label="Remove">${I.trash}</button></div>`; }).join('') + (list.length > (MW.lim || 300) ? `<button class="dx-btn wide" onclick="MWX.more()">Show more · ${(list.length - (MW.lim || 300)).toLocaleString('en')} left</button>` : '');
         const todo = all.filter(w => status(w) !== 'known').length;
-        $('mw-bot').innerHTML = all.length ? `<button class="dx-btn pri wide" onclick="fcOpen()">${I.cards}Practise ${all.length} flashcards</button>${todo && todo < all.length ? `<button class="dx-btn wide" onclick="fcOpen('todo')">Only words I don't know yet (${todo})</button>` : ''}` : '';
+        $('mw-bot').innerHTML = all.length ? `<button class="dx-btn pri wide" onclick="fcOpen()">${I.cards}Practise ${all.length.toLocaleString('en')} flashcards</button>${todo && todo < all.length ? `<button class="dx-btn wide" onclick="fcOpen('todo')">Only words I don't know yet (${todo})</button>` : ''}` : '';
     }
     { const _mp = mwPaint; mwPaint = function () { const r = _mp.apply(this, arguments); try { LRB.mwEnrich(); } catch (e) { } return r; }; }
     window.MWX = {
         open(w) { MWX.close(); try { openSavedWord(w); } catch (e) { navigateTo('dictionary'); searchWord(w); } },
         close() { const v = $('mw'); if (v) v.classList.remove('open'); document.body.classList.remove('mw-lock'); try { if (!window.lxCurUx && !document.getElementById('view-dictionary').classList.contains('hidden')) window.lxHome(); } catch (e) { } },
-        search(q) { MW.q = q || ''; mwPaint(); },
-        filter(f) { MW.f = f; mwPaint(); },
+        search(q) { MW.q = q || ''; MW.lim = 300; mwPaint(); },
+        filter(f) { MW.f = f; MW.lim = 300; mwPaint(); },
+        more() { MW.lim = (MW.lim || 300) + 500; const l = $('mw-list'), y = l ? l.scrollTop : 0; mwPaint(); if (l) l.scrollTop = y; },
         remove(w) { try { removeSavedWord(w); } catch (e) { } toast('Removed “' + w + '”'); mwPaint(); },
         add(e) { if (e) e.preventDefault(); const i = $('mw-new'); if (!i) return; const a = addWords(i.value); if (a.length) { i.value = ''; MW.f = 'all'; MW.q = ''; const q = $('mw-q'); if (q) q.value = ''; mwPaint(); } i.focus(); }
     };
-    window.showSavedWords = function () { const v = mwEl(); MW.q = ''; const q = $('mw-q'); if (q) q.value = ''; mwPaint(); v.classList.add('open'); document.body.classList.add('mw-lock'); };
+    window.showSavedWords = function () { const v = mwEl(); MW.q = ''; MW.lim = 300; const q = $('mw-q'); if (q) q.value = ''; mwPaint(); v.classList.add('open'); document.body.classList.add('mw-lock'); };
     window.lxSavedClose = function () { MWX.close(); };
 
     /* ================= Flashcards ================= */

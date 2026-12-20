@@ -47,13 +47,42 @@
                 /* never let a page that failed to load the profile write a blank guest over a signed-up learner */
                 const old = localStorage.getItem('lunarise_user');
                 if (old && !lrRegistered(state.user)) { try { const o = JSON.parse(old); if (o && lrRegistered(o)) return; } catch (x) { } }
-                localStorage.setItem('lunarise_user', JSON.stringify(state.user)); } catch (e) { lrWarn(); } lrSnapSoon(); }
+                localStorage.setItem('lunarise_user', wbJson(state.user)); } catch (e) { lrWarn(); } lrSnapSoon(); }
+        /* Saved words have no limit. Up to WB_CAP words live inside the profile in localStorage; a bigger list is kept whole
+           in IndexedDB (no practical size limit) and the profile keeps only the newest WB_CAP plus a "_wbig" marker. */
+        const WB_CAP = 20000; let wbReady = true, wbT = 0;
+        function wbJson(u) {
+            const sw = u && u.savedWords;
+            if (Array.isArray(sw) && sw.length > WB_CAP) {
+                if (wbReady) { clearTimeout(wbT); wbT = setTimeout(() => { const a = state.user && state.user.savedWords; if (Array.isArray(a) && wbReady) lrIDB.set('words', a.slice()); }, 350); }
+                return JSON.stringify(Object.assign({}, u, { savedWords: sw.slice(-WB_CAP), _wbig: sw.length }));
+            }
+            if (u && u._wbig && wbReady) delete u._wbig;
+            return JSON.stringify(u);
+        }
+        function wbLoad() {
+            const u = state.user; if (!u || !u._wbig) return Promise.resolve(false);
+            wbReady = false;
+            return lrIDB.get('words').then(full => {
+                const cur = state.user; if (cur !== u) { wbReady = true; return false; }
+                /* IndexedDB could not be read: keep the marker and never write the shorter list over the full copy; try again later */
+                if (!Array.isArray(full) || !full.length) { if (!wbLoad.tries) { wbLoad.tries = 1; setTimeout(() => { wbReady = true; if (state.user === u && u._wbig) wbLoad(); }, 4000); } return false; }
+                {
+                    const have = new Set(full.map(x => String(x).toLowerCase())), mem = Array.isArray(u.savedWords) ? u.savedWords : [];
+                    mem.forEach(w => { const k = String(w).toLowerCase(); if (!have.has(k)) { have.add(k); full.push(w); } });
+                    u.savedWords = full;
+                }
+                wbReady = true; pfSave(); try { updateHeaderUI(); } catch (e) { } try { window.dispatchEvent(new CustomEvent('lr-words')); } catch (e) { }
+                return true;
+            }).catch(() => false);
+        }
+        window.lrWordsLoad = wbLoad;
         try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { }); } catch (e) { }
         async function lrRecover() {
             const snap = await lrIDB.get('snapshot');
             if (!snap || !snap.lunarise_user) return false;
             Object.keys(snap).forEach(k => { if (LR_KEYS.includes(k) && localStorage.getItem(k) === null) lrPut(k, snap[k]); });
-            try { state.user = JSON.parse(snap.lunarise_user); } catch (e) { return false; }
+            try { state.user = JSON.parse(snap.lunarise_user); } catch (e) { return false; } wbLoad();
             pfPrefs(); pfApplyFx(); updateHeaderUI(); closeModal('modal-onboarding'); showToast('Your saved progress was recovered ✓');
             return true;
         }
@@ -8061,7 +8090,7 @@ Respond ONLY with minified JSON: {"title":string,"topic":string (1-2 English wor
         // ===================== PROFILE =====================
         const PF_TARGETS = ['IELTS 6.0 Target', 'IELTS 6.5 Target', 'IELTS 7.0 Target', 'IELTS 7.5 Target', 'IELTS 8.0 Target', 'CEFR B1 Intermediate', 'CEFR B2 Upper-Intermediate', 'CEFR C1 Advanced', 'CEFR C2 Proficiency'];
         const PF_TITLES = ['Newcomer', 'Explorer', 'Learner', 'Scholar', 'Linguist', 'Master', 'Legend'];
-        let pfSortNew = true;
+        let pfSortNew = true; var pfWordLim = 400, pfWordKey = '';
 
         function pfPrefs() {
             const u = state.user;
@@ -8193,7 +8222,7 @@ Respond ONLY with minified JSON: {"title":string,"topic":string (1-2 English wor
                     }
                     if (!Array.isArray(d.savedWords)) throw new Error('bad');
                     const before = (u.savedWords || []).length;
-                    u.savedWords = Array.from(new Set((u.savedWords || []).concat(d.savedWords.filter(x => typeof x === 'string').slice(0, 2000))));
+                    u.savedWords = Array.from(new Set((u.savedWords || []).concat(d.savedWords.filter(x => typeof x === 'string' && x.trim() && x.length <= 120))));
                     u.known = Array.from(new Set((u.known || []).concat((d.mastered || []).filter(x => typeof x === 'string'))));
                     Object.keys(d.activity || {}).forEach(k => { if (/^\d{4}-\d\d-\d\d$/.test(k)) u.activity[k] = Math.max(u.activity[k] || 0, +d.activity[k] || 0); });
                     Object.keys(d.examLog || {}).forEach(k => { const a = d.examLog[k], b = (u.examLog = u.examLog || {})[k] || { n: 0, best: 0 }; u.examLog[k] = { n: Math.max(b.n, +a.n || 0), best: Math.max(b.best, +a.best || 0) }; });
@@ -8321,19 +8350,22 @@ Respond ONLY with minified JSON: {"title":string,"topic":string (1-2 English wor
             const u = state.user, q = (document.getElementById('pf-search').value || '').trim().toLowerCase();
             pfPrefs(); let words = (u.savedWords || []).slice();
             if (pfSortNew) words.reverse(); else words.sort();
-            words = words.filter(w => pfFilter === 'all' || (pfFilter === 'mastered') === u.known.includes(w));
+            const kn = new Set(u.known || []); u.known = u.known || [];
+            words = words.filter(w => pfFilter === 'all' || (pfFilter === 'mastered') === kn.has(w));
             const shown = q ? words.filter(w => w.toLowerCase().includes(q)) : words;
-            document.getElementById('pf-words-count').textContent = '(' + (u.savedWords || []).length + ')';
+            document.getElementById('pf-words-count').textContent = '(' + (u.savedWords || []).length.toLocaleString('en') + ')';
             document.getElementById('pf-clear').style.display = (u.savedWords || []).length ? '' : 'none';
             const col = { A1: '#34d399', A2: '#34d399', B1: '#38bdf8', B2: '#38bdf8', C1: '#fb7185', C2: '#fb7185' };
-            document.getElementById('pf-words-list').innerHTML = shown.length ? shown.map(w => { const lv = lvlSync(w); return `
-                <span class="inline-flex items-center gap-2 pl-3 pr-2 py-1.5 rounded-xl bg-slate-800 border ${u.known.includes(w) ? 'border-emerald-500/50' : 'border-slate-700'} text-sm text-slate-200">
-                    ${u.known.includes(w) ? '<i class="fa-solid fa-check text-emerald-400 text-[10px]"></i>' : ''}
+            const pk = q + '|' + pfFilter + '|' + pfSortNew; if (pk !== pfWordKey) { pfWordKey = pk; pfWordLim = 400; }
+            const lim = pfWordLim, page = shown.slice(0, lim), more = shown.length - page.length;
+            document.getElementById('pf-words-list').innerHTML = shown.length ? page.map(w => { const lv = lvlSync(w); return `
+                <span class="inline-flex items-center gap-2 pl-3 pr-2 py-1.5 rounded-xl bg-slate-800 border ${kn.has(w) ? 'border-emerald-500/50' : 'border-slate-700'} text-sm text-slate-200">
+                    ${kn.has(w) ? '<i class="fa-solid fa-check text-emerald-400 text-[10px]"></i>' : ''}
                     <button data-w="${escHtml(w)}" onclick="openSavedWord(this.dataset.w)" class="font-semibold hover:text-amber-400">${escHtml(w)}</button>
                     ${lv ? `<span class="text-[9px] font-extrabold" style="color:${col[lv]}">${lv}</span>` : ''}
                     <button data-w="${escHtml(w)}" onclick="speakText(this.dataset.w)" aria-label="Pronounce" class="text-slate-500 hover:text-indigo-300"><i class="fa-solid fa-volume-high text-[10px]"></i></button>
                     <button data-w="${escHtml(w)}" onclick="removeSavedWord(this.dataset.w)" aria-label="Remove" class="text-slate-500 hover:text-rose-400"><i class="fa-solid fa-xmark text-[11px]"></i></button>
-                </span>`; }).join('') : `
+                </span>`; }).join('') + (more > 0 ? `<button onclick="pfWordLim+=400;pfRenderWords()" class="pf-btn">Show more · ${more.toLocaleString('en')} left</button>` : '') : `
                 <div class="w-full text-center py-6 text-sm text-slate-400 space-y-3">
                     <div class="text-3xl">${q || pfFilter !== 'all' ? '🔎' : '📚'}</div>
                     <p>${q || pfFilter !== 'all' ? 'No saved words match.' : 'No saved words yet. Look up a word and tap <b class="text-amber-400">Save Flashcard</b>.'}</p>
@@ -9270,11 +9302,11 @@ Respond ONLY with minified JSON: {"title":string,"topic":string (1-2 English wor
         function showSavedWords() { const sh = document.getElementById('lx-sheet'); if (!sh) return; if (sh.parentElement !== document.body) document.body.appendChild(sh); /* fixed overlays must not sit inside a transformed parent */ lxSavedPaint(''); sh.classList.remove('hidden'); }
         function lxSavedClose() { const sh = document.getElementById('lx-sheet'); if (sh) sh.classList.add('hidden'); if (!lxCur) lxHome(); }
         function lxSavedPaint(q) {
-            const box = document.getElementById('lx-sheet-in'); if (!box) return; const all = (state.user.savedWords || []).slice().reverse(), ql = String(q || '').toLowerCase(), list = all.filter(w => !ql || w.toLowerCase().includes(ql) || lxUzOf(w).toLowerCase().includes(ql));
+            const box = document.getElementById('lx-sheet-in'); if (!box) return; if (String(q || '') !== window.lxSvQ) { window.lxSvQ = String(q || ''); window.lxSvLim = 300; } const all = (state.user.savedWords || []).slice().reverse(), ql = String(q || '').toLowerCase(), list = all.filter(w => !ql || w.toLowerCase().includes(ql) || lxUzOf(w).toLowerCase().includes(ql));
             const keepQ = document.getElementById('lx-sh-q') && document.activeElement === document.getElementById('lx-sh-q');
-            box.innerHTML = `<div class="lx-sh-h"><b>Saved words <small style="font-size:14px;color:#8a98b3">(${all.length})</small></b><button onclick="lxSavedClose()" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div>
+            box.innerHTML = `<div class="lx-sh-h"><b>Saved words <small style="font-size:14px;color:#8a98b3">(${all.length.toLocaleString('en')})</small></b><button onclick="lxSavedClose()" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div>
                 ${all.length > 6 ? `<input id="lx-sh-q" class="lx-sh-q" placeholder="Search saved words" value="${escHtml(q || '')}" oninput="lxSavedPaint(this.value)" autocomplete="off">` : ''}
-                <div class="lx-sh-list">${list.length ? list.map(w => `<div class="lx-sw"><button class="o" data-w="${escHtml(w)}" onclick="lxSavedClose();searchWord(this.dataset.w)"><b>${escHtml(w)}</b><span>${escHtml(lxUzOf(w) || 'Tap to see the meaning')}</span></button><button class="rm" data-w="${escHtml(w)}" onclick="removeSavedWord(this.dataset.w);lxSavedPaint(document.getElementById('lx-sh-q')?document.getElementById('lx-sh-q').value:'')" aria-label="Remove"><i class="fa-solid fa-trash-can"></i></button></div>`).join('') : `<p class="lx-empty" style="padding:14px 8px">${all.length ? 'No saved word matches your search.' : 'No saved words yet. Tap <b>Save</b> on a word to add it here.'}</p>`}</div>
+                <div class="lx-sh-list">${list.length ? list.slice(0, window.lxSvLim || 300).map(w => `<div class="lx-sw"><button class="o" data-w="${escHtml(w)}" onclick="lxSavedClose();searchWord(this.dataset.w)"><b>${escHtml(w)}</b><span>${escHtml(lxUzOf(w) || 'Tap to see the meaning')}</span></button><button class="rm" data-w="${escHtml(w)}" onclick="removeSavedWord(this.dataset.w);lxSavedPaint(document.getElementById('lx-sh-q')?document.getElementById('lx-sh-q').value:'')" aria-label="Remove"><i class="fa-solid fa-trash-can"></i></button></div>`).join('') + (list.length > (window.lxSvLim || 300) ? `<button class="lx-btn" style="width:100%;margin-top:8px" onclick="window.lxSvLim=(window.lxSvLim||300)+500;window.lxSvQ=document.getElementById('lx-sh-q')?document.getElementById('lx-sh-q').value:'';lxSavedPaint(document.getElementById('lx-sh-q')?document.getElementById('lx-sh-q').value:'')">Show more · ${(list.length - (window.lxSvLim || 300)).toLocaleString('en')} left</button>` : '') : `<p class="lx-empty" style="padding:14px 8px">${all.length ? 'No saved word matches your search.' : 'No saved words yet. Tap <b>Save</b> on a word to add it here.'}</p>`}</div>
                 <div class="lx-sh-f"><button class="lx-btn pri" onclick="lxSavedClose();fcOpen()" ${all.length ? '' : 'disabled style="opacity:.5"'}><i class="fa-solid fa-layer-group"></i> Review flashcards</button><button class="lx-btn" onclick="lxSavedClose()">Close</button></div>`;
             if (keepQ) { const i = document.getElementById('lx-sh-q'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }
         }
@@ -13630,7 +13662,7 @@ nextGrammarQuestion=function(){ _oldNextGrammar(); setTimeout(updateGrammarAnaly
             const saved = localStorage.getItem('lunarise_user');
             if (saved) {
                 try {
-                    state.user = JSON.parse(saved);
+                    state.user = JSON.parse(saved); try { wbLoad(); } catch (e) { }
                     try { promoCheckExpiry(); } catch (e) { }
                     pfPrefs(); pfApplyFx();
                     if (!String(state.user.avatar || '').startsWith('data:')) { state.user.avatar = makeAvatar('😎', '#6366f1', '#a855f7'); pfSave(); }

@@ -129,7 +129,7 @@
             '<div class="lrg-tr" id="lrg-tr"><button type="button" class="lrg-fl" data-lrg="langs" aria-label="Change language">' + L.f + '</button><div><small>' + esc(L.n) + '</small><b id="lrg-trm"' + (L.rtl ? ' dir="rtl"' : '') + '><span class="lrg-sk w"></span></b><em id="lrg-tra"></em></div><button type="button" class="lrg-pl sm" data-lrg="saytr" aria-label="Hear it in ' + esc(L.n) + '">' + PL + '</button></div>' +
             '<div class="lrg-sec" id="lrg-def"><span class="lrg-sk w"></span></div>' +
             '<div class="lrg-sec lrg-ex" id="lrg-ex" hidden></div>' +
-            '<div class="lrg-act"><button type="button" class="lrg-btn' + (saved ? ' done' : '') + '" data-lrg="save" id="lrg-save">' + (saved ? '✓ In My words' : '＋ Save to My words') + '</button></div></div>';
+            '<div class="lrg-act"><button type="button" class="lrg-btn' + (saved ? ' done' : '') + '" data-lrg="save" id="lrg-save">' + (saved ? '✓ In My words · tap to remove' : '＋ Save to My words') + '</button></div></div>';
         D.body.appendChild(el); requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('in')));
         const k = word;
         tr(word, L.c).then(r => { if (CUR !== k) return; const m = $('lrg-trm'), a = $('lrg-tra'); if (m) m.textContent = r && r.m ? r.m : 'needs the internet'; if (a) a.textContent = r && r.a && r.a.length ? r.a.slice(0, 3).join(' · ') : (r && r.r && L.rom ? r.r : ''); });
@@ -157,8 +157,11 @@
         else if (a === 'saytr') { const m = $('lrg-trm'); if (m && m.textContent && m.textContent !== '…') sayTr(m.textContent, lang(), b); }
         else if (a === 'save') {
             const u = U(); u.savedWords = Array.isArray(u.savedWords) ? u.savedWords : []; const w = CUR.toLowerCase();
-            if (!u.savedWords.some(x => String(x).toLowerCase() === w)) { u.savedWords.push(w); try { pfSave(); } catch (er) { } }
-            b.classList.add('done'); b.textContent = '✓ In My words';
+            const i = u.savedWords.findIndex(x => String(x).toLowerCase() === w);
+            if (i >= 0 && b.classList.contains('done')) { u.savedWords.splice(i, 1); try { pfSave(); updateHeaderUI(); } catch (er) { } b.classList.remove('done'); b.textContent = '＋ Save to My words'; toast('Removed from My words'); return true; }
+            if (i < 0) { u.savedWords.push(w); try { const d = typeof dayKey === 'function' ? dayKey() : new Date().toISOString().slice(0, 10); u.savedLog = u.savedLog || {}; u.savedLog[d] = (u.savedLog[d] || 0) + 1; pfFeed('save', 'Saved “' + w + '”'); } catch (er) { } try { pfSave(); updateHeaderUI(); } catch (er) { } }
+            b.classList.add('done'); b.textContent = '✓ In My words · tap to remove'; toast('“' + w + '” saved · ' + u.savedWords.length.toLocaleString('en') + ' words');
+            try { navigator.vibrate && navigator.vibrate(10); } catch (er) { }
         }
         return true;
     }
@@ -181,10 +184,13 @@
     }
     const isEnglishEl = (el) => { const l = el && el.closest && el.closest('[lang]'); const c = l ? (l.getAttribute('lang') || '').toLowerCase() : 'en'; return !c || c.startsWith('en'); };
     let P = null, swallow = 0;
+    /* everywhere else on the site: hold a word (or double-click it with a mouse) to open the same card and save it */
+    const GNOT = 'input, textarea, select, canvas, video, [contenteditable=""], [contenteditable="true"], button, a, [role="button"], [role="tab"], [role="option"], label, summary, [onclick], [oncontextmenu], [data-noword], #bk-app, .lrg-sheet, #lrg-ls, .modal-backdrop-x';
+    const freeEl = (el) => el && el.closest && !el.closest(GNOT) && !(el.isContentEditable);
     function down(e) {
         if (!e.isPrimary || e.target.closest('.lrg-sheet')) return;
-        const z = e.target.closest(ZONE); if (!z) return;
-        P = { x: e.clientX, y: e.clientY, t: Date.now(), el: e.target, long: 0 };
+        const z = e.target.closest(ZONE); if (!z && (e.pointerType === 'mouse' || !freeEl(e.target))) return;
+        P = { x: e.clientX, y: e.clientY, t: Date.now(), el: e.target, long: 0, z: !!z };
         clearTimeout(P.tm);
         P.tm = setTimeout(() => {
             if (!P) return; const w = isEnglishEl(P.el) ? wordAt(P.x, P.y) : '';
@@ -194,7 +200,7 @@
     function move(e) { if (P && Math.hypot(e.clientX - P.x, e.clientY - P.y) > 10) { clearTimeout(P.tm); P = null; } }
     function up(e) {
         if (!P) return; clearTimeout(P.tm); const p = P; P = null;
-        if (p.long || Date.now() - p.t > 450) return;
+        if (p.long || Date.now() - p.t > 450 || !p.z) return;
         if (p.el.closest(NOT) || !isEnglishEl(p.el)) return;
         const w = wordAt(e.clientX, e.clientY);
         if (w && w.length >= 2) { swallow = Date.now(); open(w); }
@@ -203,8 +209,13 @@
     D.addEventListener('pointermove', move, true);
     D.addEventListener('pointerup', up, true);
     D.addEventListener('pointercancel', () => { if (P) clearTimeout(P.tm); P = null; }, true);
-    D.addEventListener('click', (e) => { if (onClick(e)) return; if (Date.now() - swallow < 500 && e.target.closest(ZONE)) { e.preventDefault(); e.stopPropagation(); swallow = 0; } }, true);
-    D.addEventListener('contextmenu', (e) => { if (e.target.closest(ZONE) && Date.now() - swallow < 900) e.preventDefault(); }, true);
+    D.addEventListener('click', (e) => { if (Date.now() - swallow < 500) { e.preventDefault(); e.stopPropagation(); swallow = 0; return; } onClick(e); }, true);
+    D.addEventListener('contextmenu', (e) => { if (Date.now() - swallow < 900) e.preventDefault(); }, true);
+    D.addEventListener('dblclick', (e) => {
+        if (e.target.closest(ZONE) || !freeEl(e.target) || !isEnglishEl(e.target) || D.querySelector('#lrg-card')) return;
+        const w = wordAt(e.clientX, e.clientY); if (!w || w.length < 2) return;
+        try { const sel = window.getSelection(); sel && sel.removeAllRanges(); } catch (x) { } open(w);
+    });
     D.addEventListener('keydown', (e) => { if (e.key === 'Escape' && (D.querySelector('#lrg-card, #lrg-ls'))) { e.stopPropagation(); closeCard(); } }, true);
     new MutationObserver(() => addLangBtn()).observe(D.body || D.documentElement, { childList: true, subtree: false });
     setInterval(addLangBtn, 1500);
