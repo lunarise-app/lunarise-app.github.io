@@ -13073,6 +13073,12 @@ html.th-space[data-ds-dir=l] .view-panel:not(.hidden){animation-name:dsViewL!imp
 @keyframes dsViewU{from{opacity:0;transform:translate3d(0,14px,0)}}
 @keyframes dsViewR{from{opacity:0;transform:translate3d(34px,0,0)}}
 @keyframes dsViewL{from{opacity:0;transform:translate3d(-34px,0,0)}}
+/* full-screen apps (Speaking Club, Luna Tutor, Dictionary): the section glide moved the panel, and a fixed-position app inside a moving
+   panel sat in the middle of the page and then jumped to full screen when the glide ended. The app itself fades and rises instead. */
+html.lrc-full #view-club.view-panel,html.lt-full #view-ai-chat.view-panel,html.dz-full #view-dictionary.view-panel{animation:none!important;transform:none!important;opacity:1!important}
+html.lrc-full #club-root,html.lt-full #lt,html.dz-full #dz{animation:lrAppIn .26s cubic-bezier(.2,.8,.2,1) both;backface-visibility:hidden}
+@keyframes lrAppIn{from{opacity:0;transform:translate3d(0,18px,0) scale(.985)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){html.lrc-full #club-root,html.lt-full #lt,html.dz-full #dz{animation:none}}
 html.lite.th-space .view-panel:not(.hidden){animation-duration:.34s!important}
 @media (prefers-reduced-motion:reduce){html.th-space .view-panel:not(.hidden){animation:none!important}html.th-space body>nav.n2-bot{transition:none!important}}
 /* ===== stage 3: inner sections, premium minimal ===== */
@@ -13340,7 +13346,7 @@ html.th-space #view-movies .mv-c{transition:transform .2s var(--ds-ease)}html.th
         <div class="lb-noise"></div><div class="lb-vig"></div>
     </div>
 <script id="lr-space" src="js/lr-space.js?v=a1b9a11f84"></script>
-<script id="ds-js" src="js/ds-js.js?v=01dae5f3ed" defer></script>
+<script id="ds-js" src="js/ds-js.js?v=6e9b45646f" defer></script>
 
     <header class="sticky top-0 z-40 glass border-b border-slate-800 px-4 lg:px-8 py-3">
         <div class="max-w-7xl mx-auto flex items-center justify-between">
@@ -17059,7 +17065,7 @@ if(go&&/^(dictionary|ai-chat|club|grammar|listening|games|reading|movies|certifi
 var goNow=function(){setTimeout(function(){try{navigateTo(go)}catch(e){}},350)};
 if(D.readyState==='complete')goNow();else addEventListener('load',goNow,{once:true})}
 })();
-</script><script id="dv-js" src="js/dv-js.js?v=702fc624aa"></script><script id="gl-tex" src="js/gl-tex.js?v=94fb1f28fb"></script><script id="gl-js" src="js/gl-js.js?v=4e0e8a2428"></script><script id="hub2-js">(function(){'use strict';
+</script><script id="dv-js" src="js/dv-js.js?v=702fc624aa"></script><script id="gl-tex" src="js/gl-tex.js?v=94fb1f28fb"></script><script id="gl-js" src="js/gl-js.js?v=ddcd2f7d13"></script><script id="hub2-js">(function(){'use strict';
 var tries=0;
 function T(s){return(s&&s.textContent||'').replace(/\s+/g,' ')}
 function go(){
