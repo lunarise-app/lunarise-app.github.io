@@ -1050,6 +1050,49 @@
         return /\b(no|not|never|don'?t|doesn'?t|didn'?t|can'?t|hardly)\b/i.test(t) ? 'Why not?' : pick(['Why?', 'Why is that?']);
     }
 
+    /* ---------- adaptive questions: the next question builds on what the candidate just said ---------- */
+    function nextAdaptable(s) {
+        const n = SP.steps[SP.i + 1]; if (!n || n.k !== 'ask' || n.part !== s.part || n.adapted) return null;
+        if (s.part === 1) return (n.kind === 'p1' && n.topic && n.topic === s.topic && s.kind !== 'name' && s.kind !== 'call') ? n : null;
+        if (s.part === 2) return n.kind === 'p2r' ? n : null;
+        if (s.part === 3) return n.kind === 'p3' ? n : null;
+        return null;
+    }
+    function adaptNext(s, textP) {
+        const n = nextAdaptable(s); if (!n || !aiOk()) return;
+        n.adapted = 1;
+        const planned = n.q;
+        n.adapt = Promise.resolve(textP).catch(() => '').then(async (said) => {
+            said = String(said || '').trim(); if (words(said) < 3) return null;
+            const asked = SP.ans.filter(a => a.part === s.part).slice(-6).map(a => 'Examiner: ' + (a.card ? a.card.t : a.q) + '\nCandidate: ' + (a.a || '')).join('\n');
+            const sys = s.part === 1
+                ? 'You are a real IELTS Speaking examiner in Part 1 (topic: "' + (s.topic || '') + '"). Write the NEXT question. It must follow naturally from what the candidate has just said, like a real conversation (if they say they are a student, ask about what or where they study; if they mention a place, a person or a hobby, ask about that), and it must stay on the topic. Part 1 style: short, personal, everyday, one sentence, under 16 words. Never repeat a question already asked. Do not comment on the answer, do not praise, do not use the candidate\'s name. If the answer gives nothing to follow, use the planned question.'
+                : s.part === 2
+                    ? 'You are a real IELTS Speaking examiner. The candidate has just finished the Part 2 long turn. Write ONE short rounding-off question (under 14 words) about a detail the candidate actually mentioned, answerable in one or two sentences. Do not praise.'
+                    : 'You are a real IELTS Speaking examiner in Part 3 (theme: "' + (s.lead || '').replace(/^Discussion:\s*/, '') + '"). Write the NEXT discussion question. Build on the candidate\'s last answer: pick up an idea, claim or example they gave and push it further (ask them to compare, evaluate, speculate about the future, or consider another group of people), as a real examiner does. Abstract and general, not personal; one sentence, under 24 words. Never repeat an earlier question. Do not praise or summarise. If the answer gives nothing to build on, use the planned question.';
+            const usr = asked + '\nCandidate (last answer): ' + said.slice(0, 900) + '\nPlanned next question: ' + planned + '\nReply JSON {"q":"the next question"}';
+            const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 6000);
+            try {
+                const r = await lrAIFetch('https://api.openai.com/v1/chat/completions', { method: 'POST', hi: true, signal: ctl.signal, headers: { 'Content-Type': 'application/json', Authorization: bearer() }, body: JSON.stringify({ model: 'gpt-4o-mini', temperature: .5, max_tokens: 80, response_format: { type: 'json_object' }, messages: [{ role: 'system', content: sys }, { role: 'user', content: usr }] }) });
+                if (!r.ok) return null; const j = JSON.parse((await r.json()).choices[0].message.content || '{}');
+                let q = String(j.q || '').replace(/\s+/g, ' ').trim().replace(/^["“']+|["”']+$/g, '');
+                if (!q || q.length > 200 || !/\?$/.test(q)) return null;
+                if (SP.ans.some(a => a.q && a.q.toLowerCase() === q.toLowerCase())) return null;
+                TTS.get(q, true); return q;
+            } catch (e) { return null; } finally { clearTimeout(to); }
+        });
+    }
+    async function useAdapted(s, tok) {
+        if (!s.adapt) return true;
+        const p = s.adapt; s.adapt = null;
+        let q = null;
+        try { q = await Promise.race([p, sleep(2500).then(() => '__wait')]); } catch (e) { q = null; }
+        if (q === '__wait') { setState('think'); try { q = await Promise.race([p, sleep(4500).then(() => null)]); } catch (e) { q = null; } }
+        if (tok !== SP.tok) { if (q) s.adapt = Promise.resolve(q); else s.adapt = p; return false; }
+        if (q) { const L = s.say.slice(); L[L.length - 1] = q; s.say = L; s.q = q; showTask(s); if (!TTS.ready(q)) await Promise.race([TTS.get(q, true), sleep(3000)]); }
+        return tok === SP.tok;
+    }
+
     /* ---------- running the test ---------- */
     async function run() { try { await runStep(); } catch (e) { console.warn('speaking', e); if (SP.open && !SP.done) { SP.tok++; STT.stop(); TTS.stop(); SP.paused = true; paintMic(); hint('Something went wrong — tap the microphone to try again'); } } }
     function next() { SP.i++; paintProg(); run(); }
@@ -1065,6 +1108,7 @@
         if (s.k === 'c') return doTimed(s, tok);
     }
     async function doAsk(s, tok) {
+        if (!s.again && !await useAdapted(s, tok)) return;
         let L = s.again || linesOf(s); s.again = null; s.tries = s.tries || 0;
         for (;;) {
             if (!await sayAll(L, tok)) { s.again = L; return; }
@@ -1073,7 +1117,7 @@
             if (r.meta.later) {
                 /* recorded answers are written down in the background; only "work or study?" has to wait for the words */
                 if (s.kind === 'work' && SP.branch) { setState('think'); const tt = await Promise.race([r.meta.later, sleep(4500).then(() => '')]); if (tok !== SP.tok) return; SP.steps.splice(SP.i + 1, 0, ...(isStudent(tt) ? SP.branch.study : SP.branch.work)); SP.branch = null; }
-                record(s, r); if (!r.meta.heard) SP.nextAck = "That's all right."; return next();
+                record(s, r); adaptNext(s, r.meta.later); if (!r.meta.heard) SP.nextAck = "That's all right."; return next();
             }
             s.tries++;
             if (!w) {
@@ -1107,7 +1151,7 @@
                 const r2 = await hear(s.kind, s, tok); if (!r2) { s.again = L; return; }
                 if (r2.t) { r.meta.verb = joinVerb(r.meta.verb, t, r2.meta.verb, r2.t); r.t = (t + ' … ' + r2.t).trim(); r.meta.dur = (r.meta.dur || 0) + (r2.meta.dur || 0); }
             }
-            record(s, r, fu ? { fu } : null); return next();
+            record(s, r, fu ? { fu } : null); adaptNext(s, r.meta.verb ? Promise.race([r.meta.verb, sleep(2500).then(() => r.t)]).then(v => v || r.t) : r.t); return next();
         }
     }
     async function doP2(s, tok) {
@@ -1128,7 +1172,7 @@
             const r2 = await hear('more', s, tok, Math.max(20, 120 - el)); if (!r2) return;
             if (r2.t) { r.meta.verb = joinVerb(r.meta.verb, t, r2.meta.verb, r2.t); r.t = (t + ' … ' + r2.t).trim(); r.meta.dur = (r.meta.dur || 0) + (r2.meta.dur || 0); }
         }
-        ring(null); record(s, r); next();
+        ring(null); record(s, r); adaptNext(s, r.meta && r.meta.later ? r.meta.later : r.meta && r.meta.verb ? Promise.race([r.meta.verb, sleep(2500).then(() => r.t)]).then(v => v || r.t) : r.t); next();
     }
     async function doTimed(s, tok) {
         if (!s.said) { if (!await sayAll(s.say, tok)) return; if (s.prep) s.said = true; }
@@ -1247,7 +1291,7 @@
         const lr = r05(3.5 + Math.min(2.5, S.ttr * 1.2) + Math.min(1.5, S.longW * 9) + (S.words > 250 ? .5 : 0));
         const gra = r05(3.5 + Math.min(2.2, S.links / 3.2) + S.lenR * 1.6);
         const pr = r05(S.conf ? 3.5 + (S.conf - .5) * 8 : (fc + lr) / 2);
-        const ov = r05((fc + lr + gra + pr) / 4), s75 = Math.round(ov / 9 * 75);
+        const ov = ieltsRound((fc + lr + gra + pr) / 4), s75 = to75((fc + lr + gra + pr) / 4);
         return { overall: ov, score75: s75, cefr: SP.exam === 'cefr' ? lvl75(s75) : ov >= 8 ? 'C2' : ov >= 7 ? 'C1' : ov >= 5.5 ? 'B2' : ov >= 4 ? 'B1' : ov >= 3 ? 'A2' : 'A1', fc: { band: fc }, lr: { band: lr }, gra: { band: gra }, pron: { band: pr }, local: true,
             summary: 'AI marking was not available just now, so this is a quick estimate made on your device from answer length, speaking speed and vocabulary range.', strengths: [], fixes: [], answers: [], next: ['Give longer answers: add a reason and an example.', 'Use linking words such as because, however and for example.', 'Practise each part again and compare your score.'] };
     }
@@ -1256,23 +1300,52 @@
         const qOf = (a) => a.card ? a.card.t + ' (You should say: ' + a.card.b.join('; ') + '; and explain ' + a.card.x + ')' : a.view && a.view.arg ? 'Balanced argument on the statement: "' + a.view.arg.s + '"' : a.view && a.view.pic ? a.view.pic.t + ' ' + a.view.pic.q.join(' ') : a.q;
         const lines = SP.ans.map((a, i) => `Q${i + 1} [Part ${a.sec || a.part}] ${qOf(a)}${a.fu ? ' (follow-up: ' + a.fu + ')' : ''}\nA${i + 1} (${a.typed ? 'typed' : (a.verbatim ? 'verbatim, ' : '') + a.dur + 's speaking, ' + a.w + ' words' + (a.dur ? ', ' + Math.round(a.w / (a.dur / 60)) + ' wpm' : '')}): ${a.a || '(no answer)'}`).join('\n');
         const crit = 'Fluency and Coherence, Lexical Resource, Grammatical Range and Accuracy, Pronunciation';
+        const BANDS = `Official band descriptors (key features):
+FC 9: fluent, rare repetition or self-correction, fully coherent, topics fully developed. 8: fluent, only occasional repetition, develops topics coherently. 7: speaks at length without noticeable effort, some hesitation or repetition, uses a range of connectives flexibly. 6: willing to speak at length but loses coherence at times through repetition, self-correction or hesitation; connectives not always appropriate. 5: keeps going but relies on repetition, self-correction and slow speech; overuses some connectives. 4: cannot respond without noticeable pauses, simple linking only.
+LR 9: full flexibility and precision, idiomatic. 8: wide resource used readily and flexibly, skilful use of less common and idiomatic items, occasional inaccuracy. 7: flexible on a variety of topics, some less common and idiomatic vocabulary, awareness of style and collocation with some errors. 6: wide enough to discuss topics at length, meaning clear despite inappropriacies, paraphrases successfully. 5: manages familiar and unfamiliar topics with limited flexibility, attempts paraphrase with mixed success. 4: basic vocabulary, frequent errors in word choice on unfamiliar topics.
+GRA 9: full range of structures naturally and accurately. 8: wide range used flexibly, most sentences error-free, only occasional slips. 7: range of complex structures with some flexibility, frequent error-free sentences, a few errors persist. 6: mix of simple and complex structures with limited flexibility, frequent errors in complex structures but rarely affecting meaning. 5: basic sentence forms with reasonable accuracy, limited complex structures that usually contain errors. 4: basic forms, some correct simple sentences, subordination rare, frequent errors.
+P (estimate): 9 effortless to understand; 8 easy to understand throughout, L1 accent has minimal effect; 7 generally easy to understand with some lapses; 6 generally understood, some mispronunciation reduces clarity at times; 5 mixed control, frequent mispronunciation; 4 limited features, often unclear.`;
         const sys = (ielts
-            ? `You are a certified IELTS speaking examiner. Mark ONLY the candidate's answers with the official IELTS speaking band descriptors (${crit}).`
-            : `You are a certified examiner for the Uzbekistan national CEFR multilevel speaking test (computer-based: Part 1.1 three personal questions, 30 s each; Part 1.2 comparing two pictures, 45/30/30 s; Part 2 one picture with three questions, 2 minutes; Part 3 a balanced argument for and against a statement, 2 minutes). Mark ONLY the candidate's answers on the multilevel 0-75 scale (65-75 = C1, 51-64 = B2, 38-50 = B1, 0-37 = below B1), judging ${crit}, task achievement and answer length for the time given.`) +
-            ` The answers come from automatic speech recognition: ignore missing punctuation and capital letters; a few words may be misrecognised. Answers marked "verbatim" were written down word for word from a recording, with every um, uh, repetition and false start kept: use these as evidence for Fluency and Coherence, do not count them as grammar mistakes, and do not copy fillers into "fixes". Pronunciation can only be estimated from indirect evidence (recognition confidence and how cleanly the speech was recognised): be cautious and say it is an estimate. Very short or missing answers lower the score; answers under 10 words cannot reach band 6. Be realistic and consistent.
-Return ONLY minified JSON: {"overall":number,"score75":number,"cefr":"A1|A2|B1|B2|C1|C2","fc":{"band":number,"note":string},"lr":{"band":number,"note":string},"gra":{"band":number,"note":string},"pron":{"band":number,"note":string},"summary":string,"strengths":[string],"fixes":[{"you":string,"better":string,"why":string}],"answers":[{"i":number,"better":string}],"next":[string]}.
-"overall" and the four criterion bands are IELTS-style bands 0-9 in 0.5 steps; "score75" is the multilevel score 0-75 that matches them. Notes max 22 words. "fixes": up to 6 real mistakes copied from the answers with a corrected version and a short reason. "answers": for up to 3 of the weakest answers (i = question number), a natural model version of what the candidate wanted to say (band 8 / C1), max 70 words each. "strengths": 2-3 items. "next": 3 practical steps. Simple, clear English.`;
+            ? `You are a senior, certified IELTS Speaking examiner. Mark ONLY the candidate's answers with the official IELTS speaking band descriptors (${crit}).`
+            : `You are a senior certified examiner for the Uzbekistan national CEFR multilevel speaking test (computer-based: Part 1.1 three personal questions, 30 s each; Part 1.2 comparing two pictures, 45/30/30 s; Part 2 one picture with three questions, 2 minutes; Part 3 a balanced argument for and against a statement, 2 minutes). Mark ONLY the candidate's answers. Use IELTS-style 0-9 bands for ${crit}, plus "task": task achievement (did they answer every question fully, compare the pictures, describe the picture, give both sides and a conclusion, use the time).`) +
+            `\n${BANDS}\nAccuracy rules: mark exactly what the evidence shows, the way an experienced examiner would. Do NOT drag scores towards the middle, and do NOT be "moderate": a long, fluent, well-organised answer with a wide range of vocabulary and mostly error-free complex sentences is band 7-8 or higher; a strong candidate must get the high band they show. Equally, never inflate weak answers. Judge each criterion separately against the descriptors, choosing the band whose description fits best (use .5 only when the performance is truly between two bands). The answers come from automatic speech recognition: ignore missing punctuation and capital letters, and do not penalise a few misrecognised words. Answers marked "verbatim" were written down word for word from a recording, with every um, uh, repetition and false start kept: use these as evidence for Fluency and Coherence, do not count them as grammar mistakes, and do not copy fillers into "fixes". Pronunciation is estimated from indirect evidence (recognition confidence, how cleanly speech was recognised, speaking rate): if there is no sign of problems, keep it close to the other bands. Very short or missing answers lower the score; answers under 10 words cannot reach band 6.
+Return ONLY minified JSON: {"fc":{"band":number,"note":string},"lr":{"band":number,"note":string},"gra":{"band":number,"note":string},"pron":{"band":number,"note":string}${ielts ? '' : ',"task":{"band":number,"note":string}'},"summary":string,"strengths":[string],"fixes":[{"you":string,"better":string,"why":string}],"answers":[{"i":number,"better":string}],"next":[string]}.
+Bands 0-9 in 0.5 steps. Notes max 22 words and must name the evidence. "fixes": up to 6 real mistakes copied from the answers with a corrected version and a short reason. "answers": for up to 3 of the weakest answers (i = question number), a natural model version of what the candidate wanted to say (band 8 / C1), max 70 words each. "strengths": 2-3 items. "next": 3 practical steps. Simple, clear English.`;
         const user = `${ielts ? 'IELTS Speaking' : 'CEFR multilevel Speaking'}: ${SP.mini ? 'two Part 1 questions' : SP.part ? 'Part ' + SP.part + ' only' : 'full test'}.\nAverage speaking rate: ${S.wpm || 'unknown'} wpm. Speech-recognition confidence: ${S.conf ? S.conf.toFixed(2) : 'not available'}.\n\n${lines}`.slice(0, 14000);
-        for (const model of [typeof LR_WR_MODEL !== 'undefined' ? LR_WR_MODEL : 'gpt-4o', 'gpt-4o-mini']) {
+        const one = async (model) => {
             const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 75000);
             try {
-                const r = await lrAIFetch('https://api.openai.com/v1/chat/completions', { method: 'POST', signal: ctl.signal, headers: { 'Content-Type': 'application/json', Authorization: bearer() }, body: JSON.stringify({ model, temperature: .2, max_tokens: 2200, response_format: { type: 'json_object' }, messages: [{ role: 'system', content: sys }, { role: 'user', content: user }] }) });
-                if (r.status === 401 || r.status === 429) break; if (!r.ok) continue;
-                const j = await r.json(), o = JSON.parse(j.choices[0].message.content);
-                if (o && typeof o.overall !== 'undefined') return o;
-            } catch (e) { } finally { clearTimeout(to); }
-        }
-        return null;
+                const r = await lrAIFetch('https://api.openai.com/v1/chat/completions', { method: 'POST', signal: ctl.signal, headers: { 'Content-Type': 'application/json', Authorization: bearer() }, body: JSON.stringify({ model, temperature: 0, max_tokens: 2200, response_format: { type: 'json_object' }, messages: [{ role: 'system', content: sys }, { role: 'user', content: user }] }) });
+                if (!r.ok) return { err: r.status };
+                const o = JSON.parse((await r.json()).choices[0].message.content);
+                return o && o.fc && o.lr && o.gra ? o : null;
+            } catch (e) { return null; } finally { clearTimeout(to); }
+        };
+        const big = typeof LR_WR_MODEL !== 'undefined' ? LR_WR_MODEL : 'gpt-4o';
+        /* two independent markings; a third one settles a split of more than one band */
+        let P = (await Promise.all([one(big), one(big)])).filter(x => x && !x.err);
+        if (!P.length) P = [await one('gpt-4o-mini')].filter(x => x && !x.err);
+        if (!P.length) return null;
+        const K = ['fc', 'lr', 'gra', 'pron'].concat(ielts ? [] : ['task']);
+        const b = (o, k) => { const v = +(o[k] && o[k].band); return isFinite(v) ? Math.max(0, Math.min(9, v)) : NaN; };
+        if (P.length === 2 && K.some(k => Math.abs(b(P[0], k) - b(P[1], k)) > 1)) { const x = await one(big); if (x && !x.err) P.push(x); }
+        const med = (k) => { const v = P.map(o => b(o, k)).filter(isFinite).sort((a, c) => a - c); if (!v.length) return NaN; return v.length === 3 ? v[1] : v.reduce((a, c) => a + c, 0) / v.length; };
+        const o = P[0];
+        K.forEach(k => { const v = med(k); if (k === 'task' && !isFinite(v)) { delete o.task; return; } o[k] = Object.assign({}, o[k] || {}, { band: isFinite(v) ? r05(v) : (o[k] && o[k].band) || 0, raw: v }); });
+        if (!isFinite(o.pron.raw)) o.pron.band = r05((o.fc.raw + o.lr.raw + o.gra.raw) / 3);
+        o.passes = P.length;
+        return calc(o);
+    }
+    /* IELTS rounding of the four criteria (x.25 → x.5, x.75 → next whole band); CEFR: 0-75 from the same evidence */
+    function ieltsRound(x) { const f = Math.floor(x), d = x - f; return d < .25 ? f : d < .75 ? f + .5 : f + 1; }
+    function to75(b) { b = Math.max(0, Math.min(9, b)); const P = [[0, 0], [3, 24], [4, 38], [5.5, 51], [7, 65], [9, 75]]; for (let i = 1; i < P.length; i++) if (b <= P[i][0]) { const a = P[i - 1], c = P[i]; return Math.round(a[1] + (b - a[0]) / (c[0] - a[0]) * (c[1] - a[1])); } return 75; }
+    function calc(o) {
+        const ielts = SP.exam === 'ielts', v = (k) => +(o[k] && (o[k].raw != null && isFinite(o[k].raw) ? o[k].raw : o[k].band)) || 0;
+        const mean4 = (v('fc') + v('lr') + v('gra') + v('pron')) / 4;
+        o.overall = ieltsRound(mean4);
+        o.score75 = ielts ? to75(o.overall) : to75((v('fc') + v('lr') + v('gra') + v('pron') + (o.task ? v('task') : mean4)) / 5);
+        o.cefr = ielts ? (o.overall >= 8.5 ? 'C2' : o.overall >= 7 ? 'C1' : o.overall >= 5.5 ? 'B2' : o.overall >= 4 ? 'B1' : o.overall >= 3 ? 'A2' : 'A1') : lvl75(o.score75);
+        return o;
     }
     async function finish(early) {
         if (SP.done) return; SP.done = true; const gen = SP.gen; abortAll(); TTS.stop(); STT.stop(); clearInterval(SP.clockT); wake(false); ring(null);
@@ -1293,7 +1366,7 @@ Return ONLY minified JSON: {"overall":number,"score75":number,"cefr":"A1|A2|B1|B
         try { if (typeof certLog === 'function' && cert) { const ex = cert.exam; cert.exam = SP.exam; certLog('speaking', pct); cert.exam = ex; } } catch (e) { }
         lsSet('lr_spk_last', { exam: SP.exam, part: SP.part, mini: SP.mini, overall: ov, s75, level, t: Date.now() });
         const S = stats();
-        const crit = [['Fluency & coherence', o.fc], ['Vocabulary', o.lr], ['Grammar', o.gra], ['Pronunciation', o.pron]];
+        const crit = [['Fluency & coherence', o.fc], ['Vocabulary', o.lr], ['Grammar', o.gra], ['Pronunciation', o.pron]].concat(o.task ? [['Task achievement', o.task]] : []);
         const row = ([n, c]) => { const b = r05(+(c && c.band) || 0); return `<div class="spr-c"><div class="spr-ch"><b>${n}</b><span>${b.toFixed(1)}</span></div><div class="spr-bar"><i style="width:${Math.round(b / 9 * 100)}%"></i></div>${c && c.note ? `<p>${esc(c.note)}</p>` : ''}</div>`; };
         const better = {}; (o.answers || []).forEach(x => { if (x && x.i) better[+x.i] = x.better; });
         const big = ielts ? ov.toFixed(1) : level === 'Below B1' ? '<B1' : level;
