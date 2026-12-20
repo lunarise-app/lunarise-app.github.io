@@ -60,8 +60,13 @@
     const ic = (k, cls) => `<svg class="bk-ic${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;
 
     /* ---------- preferences ---------- */
-    const P = (() => { let p = {}; try { p = JSON.parse(localStorage.getItem('lr_bk_prefs') || '{}') || {}; } catch (e) { } return { fs: p.fs >= 15 && p.fs <= 28 ? p.fs : 19, th: ['night', 'paper', 'day'].includes(p.th) ? p.th : 'night', lv: LV[p.lv] ? p.lv : null, n: SIZES.includes(p.n) ? p.n : 12 }; })();
+    const P = (() => { let p = {}; try { p = JSON.parse(localStorage.getItem('lr_bk_prefs') || '{}') || {}; } catch (e) { } return { fs: p.fs >= 15 && p.fs <= 28 ? p.fs : 19, th: ['night', 'paper', 'day'].includes(p.th) ? p.th : 'night', lv: LV[p.lv] ? p.lv : null, n: SIZES.includes(p.n) ? p.n : 12, mw: !!p.mw }; })();
     const prefSave = () => { try { localStorage.setItem('lr_bk_prefs', JSON.stringify(P)); } catch (e) { } };
+    /* the learner's saved words (no limit on how many) */
+    const SW = () => { const a = U().savedWords; return Array.isArray(a) ? a : []; };
+    let svN = '', svS = new Set();
+    const svSet = () => { const a = SW(); const key = a.length + '|' + a[0] + '|' + a[a.length - 1]; if (key !== svN) { svN = key; svS = new Set(a.map((x) => String(x).toLowerCase())); } return svS; };
+    const usable = () => { const out = [], seen = new Set(), a = SW(); for (let i = a.length - 1; i >= 0 && out.length < 400; i--) { const w = String(a[i]).trim(); const k = w.toLowerCase(); if (/^[A-Za-z][A-Za-z' -]{1,24}$/.test(w) && !seen.has(k)) { seen.add(k); out.push(w); } } return out; };
     const curLv = () => P.lv || (() => { try { return LV[rl.gl] ? rl.gl : 'B1'; } catch (e) { return 'B1'; } })();
 
     /* ---------- storage: IndexedDB on this device (memory only if the browser blocks it) ---------- */
@@ -133,7 +138,7 @@ ${PHOTO}`;
         return `BOOK: "${b.title}"${b.subtitle ? ' — ' + b.subtitle : ''}. ${KIND(b)}, ${b.genre || 'story'}, for CEFR ${b.lv} readers. Topic asked for: ${b.topic}
 MESSAGE: ${b.message}
 STORY BIBLE (keep names, facts and details exactly consistent): ${b.bible}
-ARC: ${b.arc}${b.arc2 ? '\nNEW PART: ' + b.arc2 : ''}`;
+ARC: ${b.arc}${b.arc2 ? '\nNEW PART: ' + b.arc2 : ''}${b.words && b.words.length ? '\nLEARNER\'S SAVED WORDS: ' + b.words.join(', ') + '. These are words the learner is studying: use several of them naturally in every chapter (in any grammatical form) so that across the book each one appears at least once, in a context that makes its meaning clear.' : ''}`;
     }
     function planNextSys(b, a, z) {
         return `You are the author of this graded reader and you are planning the rest of it.
@@ -162,7 +167,7 @@ ${PHOTO}`;
         const have = b.ch.length;
         if (!have) {
             const k = Math.min(BATCH, b.n);
-            const o = await aiTry(planFirstSys(b, k), `Topic: ${b.topic}\nLevel: ${b.lv}\nChapters in the whole book: ${b.n}`, 2600, 0.9, (o) => chOk(o) && o.title);
+            const o = await aiTry(planFirstSys(b, k), `Topic: ${b.topic}\nLevel: ${b.lv}\nChapters in the whole book: ${b.n}${b.words && b.words.length ? '\nThe book must use these words the learner saved (plan the story so they fit naturally): ' + b.words.join(', ') : ''}`, 2600, 0.9, (o) => chOk(o) && o.title);
             Object.assign(b, { title: str(o.title, 80), subtitle: str(o.subtitle, 140), kind: o.kind === 'nonfiction' ? 'nonfiction' : 'novel', genre: str(o.genre, 40), emoji: str(o.emoji, 8) || '📖', blurb: str(o.blurb, 600), message: str(o.message, 300), bible: str(o.bible, 1400), arc: str(o.arc, 900) });
             b.cover = { q: str((o.cover || {}).q, 60), q2: str((o.cover || {}).q2, 40) };
             b.ch = o.chapters.slice(0, k).map(normCh);
@@ -320,6 +325,7 @@ Reply ONLY with JSON: {"paras": [${L.p} paragraph strings]}`;
               <div><h3 id="bk-mk-h">Book Maker</h3><p>Write any topic — get a whole illustrated book at your level. Tap any word to hear it and see it in ${LANGS.length} languages.</p></div></div>
             <label class="bk-mk-in"><span class="bk-sr">Topic of your book</span><textarea id="bk-topic" class="lq-raw" rows="2" maxlength="160" placeholder="Any topic, any language — e.g. Amir Temur, okean sirlari" oninput="BK._draft(this.value)" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();BK.create()}">${E(draft)}</textarea></label>
             <div class="bk-mk-ideas" aria-label="Ideas">${ideas.map((t) => `<button type="button" onclick="BK.idea(this)">${E(t)}</button>`).join('')}</div>
+            ${mwHTML()}
             <div class="bk-mk-act"><div class="bk-mk-opts"><div><span>Level</span><div class="bk-seg" role="group" aria-label="Level">${seg('lv', Object.keys(LV).map((l) => [l, l]), lv)}</div></div>
               <div><span>Size</span><div class="bk-seg" role="group" aria-label="Number of chapters">${seg('n', SIZES.map((n) => [n, n + ' ch']), P.n)}</div></div></div>
             <button type="button" class="bk-mk-go" id="bk-go" onclick="BK.create()">${ic('pen')}<span>Write my book</span></button></div>
@@ -327,6 +333,13 @@ Reply ONLY with JSON: {"paras": [${L.p} paragraph strings]}`;
             <div class="bk-shelf-h"><h4>My books</h4><small>kept on this device</small></div>
             <div class="bk-shelf" id="bk-shelf">${shelfHTML()}</div>
         </section>`;
+    }
+    function mwHTML() {
+        const all = SW(), list = usable(), n = all.length;
+        if (!n) return `<div class="bk-mw" id="bk-mw"><div class="bk-mw-h"><b>My words</b><small>0 saved</small></div><p class="bk-mw-0">Hold any English word anywhere in LunaRise (or tap it in a book) and save it. Your saved words show up here, and Book Maker can write a whole book around them.</p></div>`;
+        return `<div class="bk-mw" id="bk-mw"><div class="bk-mw-h"><b>My words</b><small>${n.toLocaleString('en')} saved</small><button type="button" class="bk-mw-all" onclick="BK.words()">See all</button></div>
+            <div class="bk-mw-chips">${list.slice(0, 12).map((w) => `<button type="button" onclick="BK.word(this.textContent)">${E(w)}</button>`).join('')}</div>
+            <label class="bk-mw-use"><input type="checkbox" id="bk-mw-on" ${P.mw ? 'checked' : ''} onchange="BK.useWords(this.checked)"><span class="bk-mw-sw" aria-hidden="true"></span><span><b>Build the book from my words</b><small>Up to 30 of your newest saved words appear in the story, so you meet them again in context.</small></span></label></div>`;
     }
     function coverHTML(b, size) {
         const im = b.cover && b.cover.im && b.cover.im.u ? b.cover.im : null, h = hue(b.title || b.topic);
@@ -346,7 +359,7 @@ Reply ONLY with JSON: {"paras": [${L.p} paragraph strings]}`;
         const list = sorted();
         return list.length ? list.map((b) => `<button type="button" class="bk-shelf-b" onclick="BK.open('${b.id}')" aria-label="${E(b.title || b.topic)}">${coverHTML(b, 'sm')}${shelfState(b)}</button>`).join('') : '<p class="bk-shelf-0">Your books will appear here — write a topic above and tap “Write my book”.</p>';
     }
-    function paintShelf() { const el = $('bk-shelf'); if (el) el.innerHTML = shelfHTML(); }
+    function paintShelf() { const el = $('bk-shelf'); if (el) el.innerHTML = shelfHTML(); const m = $('bk-mw'); if (m) m.outerHTML = mwHTML(); }
     function mountCard() { loadAll().then(paintShelf); }
 
     async function create() {
@@ -357,6 +370,7 @@ Reply ONLY with JSON: {"paras": [${L.p} paragraph strings]}`;
         if (Object.keys(JOBS).length >= 2) { say('Two books are being written right now. Wait until one is ready, then start another.'); return; }
         await loadAll();
         const b = { id: 'bk' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), v: 1, topic: t, lv: curLv(), n: P.n, created: Date.now(), st: 'plan', ch: [], cover: {}, pos: { c: 0, y: 0 }, title: '' };
+        if (P.mw) { const ws = usable().slice(0, 30); if (ws.length >= 3) b.words = ws; }
         BOOKS.set(b.id, b); save(b, true); draft = ''; if (inp) inp.value = ''; say('');
         paintShelf(); openBook(b.id); run(b);
     }
@@ -440,7 +454,7 @@ Reply ONLY with JSON: {"paras": [${L.p} paragraph strings]}`;
         if (!im || im.none || !im.u) return '';
         return `<figure class="bk-fig ${cls || ''}"><img src="${E(im.u)}" alt="${E(cap || '')}" loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('gone')">${cap || im.cr ? `<figcaption>${cap ? `<span>${E(cap)}</span>` : ''}${im.cr ? `<a href="${E(im.href)}" target="_blank" rel="noopener">${E(im.cr)}</a>` : ''}</figcaption>` : ''}</figure>`;
     }
-    function words(s) { return s.split(/([A-Za-z]+(?:['’][A-Za-z]+)*)/).map((x, i) => i % 2 ? `<span class="w">${E(x)}</span>` : E(x)).join(''); }
+    function words(s) { const sv = svSet(); return s.split(/([A-Za-z]+(?:['’][A-Za-z]+)*)/).map((x, i) => i % 2 ? `<span class="w${sv.has(x.toLowerCase()) ? ' sv' : ''}">${E(x)}</span>` : E(x)).join(''); }
     /* a chapter page is built from parts, so pictures and the "next chapter" card can arrive without moving the text */
     function heroHTML(c) {
         const img = c.img && c.img.im;
@@ -595,8 +609,10 @@ Reply ONLY with JSON: {"paras": [${L.p} paragraph strings]}`;
     }
     function saveWord() {
         const S = R.sheet; if (!S) return; const u = U(); u.savedWords = u.savedWords || [];
-        if (!u.savedWords.includes(S.w)) u.savedWords.push(S.w);
+        const lw = String(S.w).toLowerCase();
+        if (!u.savedWords.some((x) => String(x).toLowerCase() === lw)) { u.savedWords.push(S.w); try { const d = typeof dayKey === 'function' ? dayKey() : new Date().toISOString().slice(0, 10); u.savedLog = u.savedLog || {}; u.savedLog[d] = (u.savedLog[d] || 0) + 1; pfFeed('save', 'Saved “' + S.w + '” from a book'); } catch (e) { } }
         try { pfSave(); } catch (e) { } try { updateHeaderUI(); } catch (e) { }
+        document.querySelectorAll('#bk-text .w').forEach((el) => { if (el.textContent.toLowerCase() === lw) el.classList.add('sv'); });
         const b = $('bk-save'); if (b) { b.classList.add('on'); b.innerHTML = ic('marked') + 'Saved to My words'; }
         toast('Saved “' + S.w + '” 📌');
     }
@@ -678,6 +694,9 @@ Reply ONLY with JSON: {"paras": [${L.p} paragraph strings]}`;
         seg(k, v, el) { if (k === 'lv' && LV[v]) P.lv = v; if (k === 'n' && SIZES.includes(+v)) P.n = +v; prefSave(); if (el) el.parentNode.querySelectorAll('button').forEach((b) => { const on = b === el; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); },
         idea(el) { const i = $('bk-topic'); if (i) { i.value = el.textContent; draft = i.value; i.focus(); } },
         _draft(v) { draft = v; },
+        useWords(on) { P.mw = !!on; prefSave(); toast(on ? 'Your next book will use your saved words' : 'Your next book is written from the topic only'); },
+        word(w) { try { if (window.LRG && LRG.open) LRG.open(w); } catch (e) { } },
+        words() { try { if (typeof showSavedWords === 'function') { showSavedWords(); return; } if (typeof openProfileModal === 'function') { openProfileModal(); setTimeout(() => { try { if (typeof pfTab === 'function') pfTab('words'); } catch (e) { } const el = document.getElementById('pf-words-list'); if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 350); } } catch (e) { } },
         card, mount: mountCard, _books: BOOKS, _R: R, _load: loadAll, _commons: commons, _wiki: wiki
     };
 

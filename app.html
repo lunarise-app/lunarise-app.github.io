@@ -6224,6 +6224,20 @@ html.th-mono :is(.nav-btn,nav.lg\:hidden>button)>i{font-weight:400!important}
 .bk-mk textarea#bk-topic:focus{border-color:#e8c27a!important;box-shadow:0 0 0 3px rgba(232,194,122,.22)!important}
 .bk-mk-ideas{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:0 18px}
 .bk-mk-ideas::-webkit-scrollbar{display:none}
+.bk-mw{margin:14px 0 4px;padding:14px;border-radius:18px;background:linear-gradient(135deg,rgba(251,191,36,.10),rgba(139,92,246,.08));border:1px solid rgba(251,191,36,.22)}
+.bk-mw-h{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}.bk-mw-h b{font:800 15px 'Plus Jakarta Sans',sans-serif;color:#fde68a}.bk-mw-h small{color:#c9bfe0;font-size:12px}
+.bk-mw-all{margin-left:auto;font:700 12px 'Plus Jakarta Sans',sans-serif;color:#fbbf24;padding:4px 8px;border-radius:999px;background:rgba(251,191,36,.12)}
+.bk-mw-0{font-size:13px;line-height:1.5;color:#d8d0ea;margin:0}
+.bk-mw-chips{display:flex;flex-wrap:wrap;gap:6px}
+.bk-mw-chips button{padding:6px 11px;border-radius:999px;font:600 12.5px 'Plus Jakarta Sans',sans-serif;color:#fff7e0;background:rgba(255,255,255,.08);border:1px solid rgba(251,191,36,.25)}
+.bk-mw-use{display:flex;align-items:flex-start;gap:10px;margin-top:12px;cursor:pointer}.bk-mw-use input{position:absolute;opacity:0;pointer-events:none}
+.bk-mw-sw{flex:none;width:38px;height:22px;border-radius:999px;background:rgba(255,255,255,.18);position:relative;transition:background .2s;margin-top:2px}
+.bk-mw-sw::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s}
+.bk-mw-use input:checked+.bk-mw-sw{background:#f59e0b}.bk-mw-use input:checked+.bk-mw-sw::after{transform:translateX(16px)}
+.bk-mw-use input:focus-visible+.bk-mw-sw{outline:2px solid #fbbf24;outline-offset:2px}
+.bk-mw-use b{display:block;font:700 13.5px 'Plus Jakarta Sans',sans-serif;color:#fff}.bk-mw-use small{display:block;font-size:12px;line-height:1.45;color:#c9bfe0}
+.bk-text .w.sv{box-shadow:inset 0 -2px 0 rgba(245,158,11,.75)}
+
 .bk-mk-ideas button{flex:none;padding:7px 12px;border-radius:999px;font:600 12.5px 'Plus Jakarta Sans',sans-serif;color:#e7def6;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
 .bk-mk-ideas button:active{background:rgba(232,194,122,.18)}
 .bk-mk-act{display:grid;gap:12px}
@@ -14546,7 +14560,7 @@ if (typeof module !== 'undefined') module.exports = LunaChess;
 
     </script>
 
-    <script src="js/part04.js?v=5673604f3c"></script>
+    <script src="js/part04.js?v=20ac6a50da"></script>
 
 <div id="grammar-lesson-modal" class="hidden fixed inset-0 z-[100] bg-slate-950/90 backdrop-blur-md p-3 sm:p-6 overflow-y-auto">
     <div class="grammar-modal-pro max-w-5xl mx-auto my-4 glass-card rounded-3xl border border-violet-500/30 shadow-2xl overflow-hidden">
@@ -14743,7 +14757,7 @@ addEventListener('load',function(){setTimeout(function(){(window.requestIdleCall
 <!--spk:js--><script id="spk-js" src="js/spk-js.js?v=5b4401f05a"></script><!--/spk:js-->
 <!--sfl:js--><script id="sfl-js" src="js/sfl-js.js?v=aceab64571"></script><!--/sfl:js-->
 <!--club:js--><script id="club-e2ee" src="js/club-e2ee.js?v=76d26959c7"></script><script id="club-js" src="js/club-js.js?v=b45f4af2f4"></script><!--/club:js--><!--rm:js--><script id="rm-js" src="js/rm-js.js?v=b7db0d61dd"></script><script id="app-js" src="js/app-js.js?v=8e4cdd14b2" defer></script><!--/rm:js-->
-<!--ux:js--><script id="ux-js" src="js/ux-js.js?v=e6e4ab85d3"></script>
+<!--ux:js--><script id="ux-js" src="js/ux-js.js?v=9d0cece399"></script>
 <script id="lrw-js">
 /* ===== Word languages: one list of 14 (Uzbek and Russian included) in the Dictionary, the Hub's Quick lookup,
    Flashcards, Reading and Note-taking. The language picked first anywhere becomes the learner's main language. ===== */
@@ -15555,7 +15569,7 @@ addEventListener('load',function(){setTimeout(function(){(window.requestIdleCall
     window.RS = { go, menu: () => toMenu(false), get sec() { return rl.sec; } };
 })();
 </script><!--/rs:js-->
-<!--bk:js--><script id="bk-js" src="js/bk-js.js?v=de71529081"></script><!--/bk:js-->
+<!--bk:js--><script id="bk-js" src="js/bk-js.js?v=9471929e45"></script><!--/bk:js-->
 <!--gx:js--><script id="gx-js" src="js/gx-js.js?v=6b0612704c"></script><!--/gx:js--><script id="tz-js" src="js/tz-js.js?v=4e46605cc1"></script>
 <!--tu:js--><script id="tu-js" src="js/tu-js.js?v=ebde6825da"></script><!--/tu:js-->
 <!--mv:js--><script id="mv-js" src="js/mv-js.js?v=e000c530cd"></script><!--/mv:js-->
@@ -16582,7 +16596,7 @@ void main(){
 <!--cr:css-->
 <!--cr:js--><script id="cr-js" src="js/cr-js.js?v=0c9cc0dffa"></script>
 <!--gw:css-->
-<!--gw:js--><script id="gw-js" src="js/gw-js.js?v=05dfb49bb3"></script>
+<!--gw:js--><script id="gw-js" src="js/gw-js.js?v=9415db5bd4"></script>
 <!--fix:css-->
 <!--acct:js--><script id="acct-js">
 /* ===== LunaRise account record + owner control
