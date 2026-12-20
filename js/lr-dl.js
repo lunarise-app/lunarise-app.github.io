@@ -480,7 +480,7 @@ function status(d){var t=L.today(),n=stepsFor(d);if(todayDone(d))return{k:'done'
 function refresh(){var el=D.getElementById('lc-card');if(el&&el.querySelector('.dl')||el&&!el.querySelector('.lc-in'))el.innerHTML=card()}
 
 D.addEventListener('click',function(e){var x=e.target.closest&&e.target.closest('[data-dl]');if(!x)return;var k=x.dataset.dl;
- if(k==='start')start();else if(k==='skills')skills();else if(k==='bonus'||k==='dcall'){if(moreOK())try{LRDAILY.open()}catch(e){}}else if(k==='dc'){if(moreOK())try{LRDAILY.open(x.dataset.id)}catch(e){}}else if(k==='prefs')prefs(function(){});else if(k==='lang'){langPick()}else if(k==='extra'){var d1=S(),wk1=SKILLS.slice().sort(function(a,b){return d1.sk[a]-d1.sk[b]})[0];start(wk1)}else if(k==='film'){try{BON.movies.run()}catch(e){}}
+ if(k==='start')start();else if(k==='skills')skills();else if(k==='bonus'||k==='dcall'){try{LRDAILY.open()}catch(e){}}else if(k==='dc'){if(moreOK())try{LRDAILY.open(x.dataset.id)}catch(e){}}else if(k==='prefs')prefs(function(){});else if(k==='lang'){langPick()}else if(k==='extra'){var d1=S(),wk1=SKILLS.slice().sort(function(a,b){return d1.sk[a]-d1.sk[b]})[0];start(wk1)}else if(k==='film'){try{BON.movies.run()}catch(e){}}
  else if(k==='hello'){var d=S(),pk=d.pack&&d.pack.day===L.today()?d.pack:null,t=pk&&pk.hello?pk.hello:'Hello! Ready to grow your English today? Let\'s start.';try{if(window.LC&&LC.say)LC.say(t);else L.say(t,'en-US')}catch(e){L.say(t,'en-US')}}});
 window.DL={addXP:addXP,coreDone:function(){return status(S()).k==='done'},on:function(){return true},card:card,start:function(q){start(q)},open:function(){start()},skills:skills,refresh:refresh,feed:feed,state:function(){return S()},levels:function(){var d=S();return SKILLS.reduce(function(o,k){o[k]=cefr(d.sk[k]);return o},{})}};
 function wrapFeed(){var _pf=window.pfFeed;if(typeof _pf==='function'&&!_pf.__dl){var w=function(k,x){try{feed(k,x)}catch(e){}return _pf.apply(this,arguments)};w.__dl=1;window.pfFeed=w}}
@@ -745,7 +745,7 @@ function phDesc(g,d){if(g.ph==='Warm-up')return g.types.indexOf('recall')>=0?'Br
 
 function dcInfo(){var r={n:0,done:0,list:[]};try{var q=window.LRDAILY;if(q&&q.list){r.list=q.list();r.n=r.list.length;r.done=r.list.filter(function(x){return x.done}).length}}catch(e){}return r}
 function moreOK(){if(status(S()).k==='done')return true;L.toast('Finish today\'s path first. Then more tasks unlock.');return false}
-function moreHTML(d,st){var I=dcInfo();if(!I.n)return '';
+function moreHTML(d,st){return '';var I=dcInfo();if(!I.n)return '';
  if(st.k!=='done')return '<div class="dl5-more lock"><i class="dl5-ic">🔒</i><div><b>More tasks</b><small>Unlock after today\'s path · '+I.n+' optional tasks</small></div></div>';
  var nx=I.list.filter(function(x){return !x.done}).slice(0,3);
  if(!nx.length)return '<div class="dl5-more all"><i class="dl5-ic">🏆</i><div><b>Every task is done</b><small>You finished all '+I.n+' extra tasks today</small></div></div>';
@@ -774,6 +774,6 @@ function card(){var d=S(),st=status(d),u=U(),nm=String(u.name||'').split(' ')[0]
  '<div class="g"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9" class="g0"/><circle cx="18" cy="18" r="15.9" class="g1" stroke-dasharray="'+(gp*100).toFixed(1)+' 100" transform="rotate(-90 18 18)"/></svg><b>'+mn+'<em>/'+goal+'</em></b><small>min today</small></div></div>'+
  path+words+main+moreHTML(d,st)+
  '<div class="dl3-wk" aria-label="This week">'+wk+'</div>'+
- '<div class="dl-ft"><button type="button" class="dl-lk" data-dl="skills">Progress</button><button type="button" class="dl-lk" data-dl="dcall">More tasks '+dcInfo().done+'/'+dcInfo().n+'</button><button type="button" class="dl-lk" data-dl="prefs">Plan</button></div></div>'}
+ '<div class="dl-ft"><button type="button" class="dl-lk" data-dl="skills">Progress</button><button type="button" class="dl-lk" data-dl="dcall">Daily Task '+dcInfo().done+'/'+(dcInfo().n||500)+'</button><button type="button" class="dl-lk" data-dl="prefs">Plan</button></div></div>'}
 
 })();
