@@ -772,7 +772,7 @@ function card(){var d=S(),st=status(d),u=U(),nm=String(u.name||'').split(' ')[0]
  '<button type="button" class="dl4-lang" data-dl="lang" aria-label="Change translation language"><i class="dl4-lgi">'+lo.f+'</i><span>Translations in <b class="dl4-lgn">'+esc(lo.n)+'</b></span><u>Change</u></button>'+
  '<div class="dl3-kpi"><div class="k1"><b>'+ls+'</b><small>day streak'+((d.shield||0)>0?' · <u title="Moon shield: saves your streak if you miss a day">🛡 '+d.shield+'</u>':'')+'</small></div><div><b>'+cefr(overall(d))+'</b><small>level</small></div><div><b>'+d.xp+'</b><small>XP</small></div>'+
  '<div class="g"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9" class="g0"/><circle cx="18" cy="18" r="15.9" class="g1" stroke-dasharray="'+(gp*100).toFixed(1)+' 100" transform="rotate(-90 18 18)"/></svg><b>'+mn+'<em>/'+goal+'</em></b><small>min today</small></div></div>'+
- path+words+main+moreHTML(d,st)+
+ path+words+main+(window.DLM?DLM.html():"")+moreHTML(d,st)+
  '<div class="dl3-wk" aria-label="This week">'+wk+'</div>'+
  '<div class="dl-ft"><button type="button" class="dl-lk" data-dl="skills">Progress</button><button type="button" class="dl-lk" data-dl="dcall">Daily Task '+dcInfo().done+'/'+(dcInfo().n||500)+'</button><button type="button" class="dl-lk" data-dl="prefs">Plan</button></div></div>'}
 
