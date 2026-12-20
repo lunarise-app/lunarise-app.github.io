@@ -179,7 +179,7 @@
     let lr = 0;
     panel.addEventListener('pointermove', (e) => { if (lr) return; lr = requestAnimationFrame(() => { lr = 0; const r = panel.getBoundingClientRect(); panel.style.setProperty('--mx', (e.clientX - r.left).toFixed(0) + 'px'); panel.style.setProperty('--my', (e.clientY - r.top).toFixed(0) + 'px'); }); }, { passive: true });
 
-    const STEPS = ['acc', 'goal', 'intro', 'gram', 'read', 'spk', 'speak', 'anal', 'done'];
+    const STEPS = ['acc', 'sex', 'goal', 'intro', 'gram', 'read', 'spk', 'speak', 'anal', 'done'];
     function head(n, t) { $('o3-step').textContent = t || ''; const f = $('o3-progf'); if (f) f.style.transform = `scaleX(${Math.max(.04, n).toFixed(3)})`; }
     function paint(html, cls) {
         body.classList.remove('in'); void body.offsetWidth;
@@ -223,7 +223,7 @@
         const bad = (el, m) => { er.textContent = m; el.closest('.o3-field').classList.add('bad'); el.focus(); vib(30); setTimeout(() => el.closest('.o3-field').classList.remove('bad'), 600); };
         if (first.length < 2 || !/\p{L}/u.test(first)) return bad(f, 'Please write your first name');
         if (last.length < 2 || !/\p{L}/u.test(last)) return bad(l, 'Please write your last name too');
-        S.first = first.slice(0, 24); S.last = last.slice(0, 24); go('goal');
+        S.first = first.slice(0, 24); S.last = last.slice(0, 24); go('sex');
     }
     /* Google: the same Firebase project the club uses (Authentication -> Google must be on in the Firebase console) */
     const FBV = '10.14.1', FB = 'https://www.gstatic.com/firebasejs/' + FBV + '/';
@@ -254,7 +254,7 @@
             S.gUser = { uid: u.uid, email, name };
             try { state.user.google = { uid: u.uid, email, at: Date.now() }; } catch (e) { }
             const ph = await photoData(u.photoURL || pd.photoURL || pr.picture || ''); if (ph) { S.gUser.photo = ph; try { state.user.avatar = ph; state.user.avatarSet = true; } catch (e) { } }
-            vib(20); if (S.first && S.last) go('goal'); else { save(); vAcc(); }
+            vib(20); if (S.first && S.last) go('sex'); else { save(); vAcc(); }
         };
         const failG = (e) => {
             const c = (e && e.code) || ''; if (!$('o3-google')) return; b.disabled = false; b.querySelector('span').textContent = 'Continue with Google';
@@ -263,12 +263,25 @@
         fbAuth().then(run).then(fin).catch(failG);
     }
 
+    /* ---------- 1b · woman or man (asked once, before the test; the owner sees who uses LunaRise) ---------- */
+    const SEXI = { f: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5.2"/><path d="M12 14.2V21M8.8 18h6.4"/></svg>', m: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="14" r="5.2"/><path d="M13.7 10.3L20 4M15 4h5v5"/></svg>' };
+    function vSex() {
+        head(.11, 'About you');
+        paint(`<h1 class="o3-h">Nice to meet you, ${esc(S.first)}.</h1><p class="o3-p">Are you a woman or a man? It helps us build LunaRise for the people who use it.</p>
+            <div class="o3-opts o3-exams o3-sex" role="radiogroup" aria-label="Woman or man">
+                <button type="button" role="radio" class="o3-ex${S.sex === 'f' ? ' on' : ''}" aria-checked="${S.sex === 'f'}" data-a="sex" data-v="f">${SEXI.f}<b>Woman</b></button>
+                <button type="button" role="radio" class="o3-ex${S.sex === 'm' ? ' on' : ''}" aria-checked="${S.sex === 'm'}" data-a="sex" data-v="m">${SEXI.m}<b>Man</b></button></div>
+            <p class="o3-err" id="o3-err" role="alert"></p>
+            <div class="o3-row">${btn('back', 'Back', 'o3-glass')}${btn('sexok', 'Continue', 'pri', S.sex ? '' : 'disabled')}</div>`, 'sex');
+    }
+    function setSex(u) { if (S.sex === 'f' || S.sex === 'm') { u.gender = S.sex === 'f' ? 'female' : 'male'; u.genderAt = u.genderAt || Date.now(); } }
+
     /* ---------- 2 · your goal ---------- */
     const TGT = { ielts: [['IELTS 6.0 Target', '6.0'], ['IELTS 6.5 Target', '6.5'], ['IELTS 7.0 Target', '7.0'], ['IELTS 7.5 Target', '7.5'], ['IELTS 8.0 Target', '8.0+']], cefr: [['CEFR B1 Intermediate', 'B1'], ['CEFR B2 Upper-Intermediate', 'B2'], ['CEFR C1 Advanced', 'C1'], ['CEFR C2 Proficiency', 'C2']] };
     function vGoal() {
         head(.16, 'Your goal');
         const t = TGT[S.exam];
-        paint(`<h1 class="o3-h">Nice to meet you, ${esc(S.first)}.</h1><p class="o3-p">What are you preparing for?</p>
+        paint(`<h1 class="o3-h">Your goal</h1><p class="o3-p">What are you preparing for, ${esc(S.first)}?</p>
             <div class="o3-opts o3-exams" role="radiogroup" aria-label="Exam">
                 <button type="button" role="radio" class="o3-ex${S.exam === 'ielts' ? ' on' : ''}" aria-checked="${S.exam === 'ielts'}" data-a="exam" data-v="ielts"><b>IELTS</b><span>Band score from 1 to 9 — for study, work and visas</span></button>
                 <button type="button" role="radio" class="o3-ex${S.exam === 'cefr' ? ' on' : ''}" aria-checked="${S.exam === 'cefr'}" data-a="exam" data-v="cefr"><b>CEFR</b><span>Levels A1 to C2 — the European scale</span></button></div>
@@ -493,7 +506,7 @@
         const R = S.res;
         try {
             const u = state.user; u.name = (S.first + ' ' + S.last).trim().slice(0, 40); u.first = S.first; u.last = S.last; u.registered = true; u.regAt = u.regAt || Date.now();
-            u.target = S.target; u.exam = S.exam;
+            u.target = S.target; u.exam = S.exam; setSex(u);
             if (R) { const cut = (a, n, m) => (Array.isArray(a) ? a : []).slice(0, n).map(x => String(x || '').slice(0, m)).filter(Boolean), sp = R.speaking || {};
                 u.placement = { band: R.band, cefr: R.cefr, g: R.grammar.band, r: R.reading.band, l: (R.listening && R.listening.band) || 0, w: (R.writing && R.writing.band) || 0, s: R.speaking.band, ai: !!R.ai, at: Date.now(),
                     imp: cut(R.improve, 3, 160), str: cut(R.strengths, 2, 140), plan: String(R.plan || '').slice(0, 200),
@@ -507,7 +520,7 @@
         setTimeout(() => toast('Welcome, ' + S.first + '! 🎉'), 400);
     }
     function skip() {
-        try { const u = state.user; u.name = (S.first + ' ' + S.last).trim().slice(0, 40); u.first = S.first; u.last = S.last; u.registered = true; u.regAt = u.regAt || Date.now(); u.target = S.target; u.exam = S.exam; pfSave(); updateHeaderUI(); } catch (e) { }
+        try { const u = state.user; u.name = (S.first + ' ' + S.last).trim().slice(0, 40); u.first = S.first; u.last = S.last; u.registered = true; u.regAt = u.regAt || Date.now(); u.target = S.target; u.exam = S.exam; setSex(u); pfSave(); updateHeaderUI(); } catch (e) { }
         try { sessionStorage.removeItem(SK); sessionStorage.setItem('lr_reg_asked', '1'); } catch (e) { }
         close(); toast('You can take the level test any time in Profile');
     }
@@ -516,7 +529,7 @@
     function go(st) { stopVoice(); lPlaying = false; clearInterval(prepTimer); clearInterval(recTimer); S.st = st; save(); show(); try { body.scrollTop = 0; } catch (e) { } }
     function show() {
         body.removeEventListener('keydown', accKey);
-        ({ acc: vAcc, goal: vGoal, intro: vIntro, gram: vGram, read: vRead, listen: vListen, write: vWrite, spk: vSpkIntro, speak: () => { if (!mic && !S.typed) return vSpkIntro(); vSpeak(); }, anal: vAnal, done: vDone })[S.st]();
+        ({ acc: vAcc, sex: () => { if (!S.first) return vAcc(); vSex(); }, goal: vGoal, intro: vIntro, gram: vGram, read: vRead, listen: vListen, write: vWrite, spk: vSpkIntro, speak: () => { if (!mic && !S.typed) return vSpkIntro(); vSpeak(); }, anal: vAnal, done: vDone })[S.st]();
     }
     function act(a, el) {
         switch (a) {
@@ -530,7 +543,13 @@
                 return;
             }
             case 'tgt': { S.target = el.dataset.v; save(); el.parentNode.querySelectorAll('.o3-chip').forEach(b => { const on = b === el; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); }); lensFor(el.parentNode); vib(8); return; }
-            case 'back': return go(S.st === 'goal' ? 'acc' : 'goal');
+            case 'sex': {
+                S.sex = el.dataset.v === 'm' ? 'm' : 'f'; save();
+                el.parentNode.querySelectorAll('.o3-ex').forEach(b => { const on = b === el; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); }); lensFor(el.parentNode); vib(8);
+                const n = body.querySelector('[data-a="sexok"]'); if (n) n.disabled = false; return;
+            }
+            case 'sexok': if (S.sex !== 'f' && S.sex !== 'm') { const er = $('o3-err'); if (er) er.textContent = 'Please choose one'; return; } try { setSex(state.user); pfSave(); } catch (e) { } return go('goal');
+            case 'back': return go(S.st === 'sex' ? 'acc' : S.st === 'goal' ? 'sex' : 'goal');
             case 'goalok': return go('intro');
             case 'start': ac(); prepTest(); return go('gram');
             case 'skip': return skip();
