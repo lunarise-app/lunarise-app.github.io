@@ -2,7 +2,7 @@
    and the page itself kept for offline use (this also lets the browser offer "Install app").
    A call alert rings (sound + vibration) every few seconds until the call is answered, ends or times out.
    A reminder is one friendly notification; it is skipped if LunaRise is already open on screen. */
-const VERSION = 'lr-sw-256';
+const VERSION = 'lr-sw-257';
 const PAGES = 'lr-pages-1';
 const ICON = './icon-192.png?v=7';
 const BADGE = './badge-96.png?v=7';   // the small white moon in the phone's status bar
@@ -53,7 +53,7 @@ self.addEventListener('fetch', (e) => {
         e.respondWith((async () => {
             const c = await caches.open(AUD); const hit = await c.match(req); if (hit) return hit;
             const res = await fetch(req);
-            if (res && res.ok && res.status === 200) { const copy = res.clone(); e.waitUntil(c.put(req, copy).then(async () => { const k = await c.keys(); for (let i = 0; i < k.length - 900; i++) await c.delete(k[i]); }).catch(() => { })); }
+            if (res && res.ok && res.status === 200) { const copy = res.clone(); e.waitUntil(c.put(req, copy).then(async () => { const k = await c.keys(); for (let i = 0; i < k.length - 6000; i++) await c.delete(k[i]); }).catch(() => { })); }
             return res;
         })());
         return;
