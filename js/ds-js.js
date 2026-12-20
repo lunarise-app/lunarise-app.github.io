@@ -47,8 +47,11 @@ function countUp(el,ms){
 }
 
 /* ---------- staggered entrance ---------- */
+var entered=0;
 function enter(){
  var v=$('view-dashboard');if(!v||v.classList.contains('hidden')||RM)return;
+ /* the staggered entrance plays once, when the app opens; coming back to the Hub only the section glide plays */
+ if(entered++)return;
  var list=[],hero=v.querySelector('.hb-hero');
  if(hero){
   var inn=hero.querySelector('.hb-hero-in');
@@ -62,10 +65,10 @@ function enter(){
   var r=c.getBoundingClientRect();if(r.top>innerHeight*1.1)return;
   list.push(c);n++;
  });
- list.forEach(function(el,i){
-  el.style.setProperty('--i',i);
-  el.classList.remove('ds-st');void el.offsetWidth;el.classList.add('ds-st');
- });
+ /* one style pass for all: removing, reading layout once, then adding (a read per element forced a layout each time) */
+ list.forEach(function(el,i){el.style.setProperty('--i',i);el.classList.remove('ds-st')});
+ void v.offsetWidth;
+ list.forEach(function(el){el.classList.add('ds-st')});
  /* drop the class afterwards so no lingering transform fights other effects */
  setTimeout(function(){list.forEach(function(el){el.classList.remove('ds-st');el.style.removeProperty('--i')})},(list.length*65)+900);
  countUp($('hb-goal-n'),900);
