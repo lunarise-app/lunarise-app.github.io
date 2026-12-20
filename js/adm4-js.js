@@ -729,17 +729,22 @@
   }
 
   /* ================= shell ================= */
-  var TABS = [['overview', 'Overview', 'grid'], ['people', 'People', 'users'], ['gender', 'Women & men', 'gender'], ['places', 'Places', 'globe'], ['devices', 'Devices', 'devices'], ['visits', 'Visits', 'pulse'], ['growth', 'Growth', 'trend'], ['features', 'Features', 'bolt'], ['visitors', 'Visitors', 'eye'], ['inbox', 'Inbox', 'chat'], ['teachers', 'Teachers', 'cap'], ['announce', 'Announce', 'mega'], ['promo', 'Promo codes', 'ticket'], ['system', 'System', 'shield']];
-  var ALIAS = { users: 'people', audience: 'devices', activity: 'features' };
+  /* 8 sections in the menu; the bigger ones hold a few pages switched with chips at the top */
+  var GROUPS = [['overview', 'Overview', 'grid', ['overview']], ['people', 'People', 'users', ['people', 'visitors']], ['audience', 'Audience', 'globe', ['gender', 'places', 'devices']], ['activity', 'Activity', 'pulse', ['visits', 'growth', 'features']], ['inbox', 'Inbox', 'chat', ['inbox']], ['teachers', 'Teachers', 'cap', ['teachers']], ['promo', 'Promo codes', 'ticket', ['promo']], ['settings', 'Settings', 'sliders', ['announce', 'system']]];
+  var SUBN = { overview: 'Overview', people: 'Learners', visitors: 'All devices', gender: 'Women & men', places: 'Places', devices: 'Devices', visits: 'Visits', growth: 'Growth', features: 'Features', inbox: 'Inbox', teachers: 'Teachers', promo: 'Promo codes', announce: 'Announce', system: 'Server & tools' };
+  var TABS = []; GROUPS.forEach(function (g) { g[3].forEach(function (l) { TABS.push([l, g[3].length > 1 ? g[1] + ' · ' + SUBN[l] : g[1], g[2]]); }); });
+  var ALIAS = { users: 'people' }, LASTSUB = {};
+  function grpOf(l) { return GROUPS.filter(function (g) { return g[3].indexOf(l) > -1; })[0] || GROUPS[0]; }
+  function subnav() { var g = grpOf(tab); return g[3].length > 1 ? '<div class="x5-subnav">' + chips(g[3].map(function (l) { return [l, SUBN[l]]; }), tab, 'sub') + '</div>' : ''; }
   function paint(keep) {
     if (!A) return; var b = A.querySelector('#x5-body'), top = keep ? b.scrollTop : 0; CH = {}; untip();
     reloadNS();
     var fn = { overview: ovw, people: people, gender: gender, places: places, devices: devices, visits: visits, growth: growth, features: features, visitors: visitors, inbox: inbox, teachers: teachers, announce: announce, promo: promo, system: system }[tab] || ovw;
     var html; try { html = fn(); } catch (e) { html = '<div class="x5-warn"><b>This section could not be drawn.</b> ' + esc(e && e.message || e) + '</div>'; try { console.error(e); } catch (x) { } }
     var ae = document.activeElement, aid = ae && ae.id, pos = ae && ae.selectionStart;
-    b.innerHTML = '<div class="x5-wrap" data-t="' + tab + '">' + authWarn() + html + '</div>'; b.scrollTop = top;
-    A.querySelectorAll('.x5-nb').forEach(function (n) { var on = n.getAttribute('data-v') === tab; n.classList.toggle('on', on); if (on) n.setAttribute('aria-current', 'page'); else n.removeAttribute('aria-current'); });
-    var t = TABS.filter(function (x) { return x[0] === tab; })[0]; var tt = A.querySelector('.x5-top h1'); if (tt && t) tt.textContent = t[1];
+    b.innerHTML = '<div class="x5-wrap" data-t="' + tab + '">' + authWarn() + subnav() + html + '</div>'; b.scrollTop = top;
+    A.querySelectorAll('.x5-nb').forEach(function (n) { var on = n.getAttribute('data-v') === grpOf(tab)[0]; n.classList.toggle('on', on); if (on) n.setAttribute('aria-current', 'page'); else n.removeAttribute('aria-current'); });
+    var tt = A.querySelector('.x5-top h1'); if (tt) tt.textContent = grpOf(tab)[1];
     A.querySelectorAll('[data-v=people] .n').forEach(function (n) { n.textContent = D.accts ? fmt(ACC().length) : ''; });
     navBadge();
     if (aid) { var e2 = A.querySelector('#' + aid); if (e2 && e2.focus) { e2.focus(); try { e2.setSelectionRange(pos, pos); } catch (x) { } } }
@@ -759,10 +764,10 @@
   }
   function open(h, start) {
     if (A) { if (start) go(start); return; } H = h || window.LRADM_H; if (!H || !H.adm) return;
-    S.th = LSG('lr_x5_th') === 'light' ? 'light' : 'dark'; tab = ALIAS[start] || start || LSG('lr_x5_tab') || 'overview'; if (!TABS.some(function (t) { return t[0] === tab; })) tab = 'overview';
+    S.th = LSG('lr_x5_th') === 'light' ? 'light' : 'dark'; tab = ALIAS[start] || start || LSG('lr_x5_tab') || 'overview'; var sg = GROUPS.filter(function (g) { return g[0] === tab && g[3].indexOf(tab) < 0; })[0]; if (sg) tab = sg[3][0]; if (!TABS.some(function (t) { return t[0] === tab; })) tab = 'overview'; LASTSUB[grpOf(tab)[0]] = tab;
     css();
     A = document.createElement('div'); A.id = 'adm4'; A.className = 'x5'; A.setAttribute('data-th', S.th); A.setAttribute('role', 'dialog'); A.setAttribute('aria-modal', 'true'); A.setAttribute('aria-label', 'LunaRise console');
-    A.innerHTML = '<div class="x5-bg" aria-hidden="true"><i></i><i></i><i></i></div><aside class="x5-side"><div class="x5-brand"><span class="x5-logo">' + ic('moon') + '</span><div><b>LunaRise</b><small>Console</small></div></div><nav class="x5-nav" aria-label="Sections">' + TABS.map(function (t) { return '<button type="button" class="x5-nb" data-a="tab" data-v="' + t[0] + '">' + ic(t[2]) + '<span class="tx">' + t[1] + '</span><span class="n"></span></button>'; }).join('') + '</nav><div class="x5-sfoot">' + btn('theme', S.th === 'dark' ? 'Light mode' : 'Dark mode', { i: S.th === 'dark' ? 'sun' : 'moon', cls: 'ghost' }) + btn('close', 'Close console', { i: 'x', cls: 'ghost' }) + '</div></aside>' +
+    A.innerHTML = '<div class="x5-bg" aria-hidden="true"><i></i><i></i><i></i></div><aside class="x5-side"><div class="x5-brand"><span class="x5-logo">' + ic('moon') + '</span><div><b>LunaRise</b><small>Console</small></div></div><nav class="x5-nav" aria-label="Sections">' + GROUPS.map(function (t) { return '<button type="button" class="x5-nb" data-a="nav" data-v="' + t[0] + '">' + ic(t[2]) + '<span class="tx">' + t[1] + '</span><span class="n"></span></button>'; }).join('') + '</nav><div class="x5-sfoot">' + btn('close', 'Close console', { i: 'x', cls: 'ghost' }) + '</div></aside>' +
       '<div class="x5-main"><header class="x5-top"><h1>Overview</h1><span class="x5-upd"><i></i><span id="x5-upd">Loading…</span></span><span class="sp"></span>' + btn('cmd', '<span class="tx">Search</span><kbd>⌘K</kbd>', { i: 'search', cls: 'srch', lab: 'Search people and actions' }) + btn('theme', '', { i: S.th === 'dark' ? 'sun' : 'moon', cls: 'ic', lab: 'Switch theme' }) + btn('ref', '', { i: 'ref', cls: 'ic', lab: 'Refresh' }) + btn('close', '', { i: 'x', cls: 'ic', lab: 'Close' }) + '</header><div class="x5-body" id="x5-body"><div class="x5-wrap">' + skel(4) + '</div></div></div><div class="x5-dr" aria-hidden="true"></div>';
     document.body.appendChild(A); document.documentElement.classList.add('a4-open'); requestAnimationFrame(function () { A.classList.add('in'); });
     A.addEventListener('click', onClick); A.addEventListener('input', onInput); A.addEventListener('change', onInput); A.addEventListener('pointermove', onTipMove); A.addEventListener('pointerleave', untip); document.addEventListener('keydown', onKey); addEventListener('resize', onResize);
@@ -775,7 +780,7 @@
     try { history.pushState({ adm4: 1 }, ''); } catch (e) { }
   }
   function close(fromPop) { fromPop = fromPop === true; if (!A) return; clearInterval(timer); PQ.stop = 1; document.removeEventListener('keydown', onKey); removeEventListener('resize', onResize); var a = A; A = null; TIP = null; S.dr = null; S.cmd = false; armed = ''; clearTimeout(armT); a.classList.remove('in'); try { if (!fromPop && history.state && history.state.adm4) history.back(); } catch (e) { } document.documentElement.classList.remove('a4-open'); setTimeout(function () { a.remove(); }, 260); }
-  function go(t) { tab = ALIAS[t] || t; if (!TABS.some(function (x) { return x[0] === tab; })) tab = 'overview'; LSS('lr_x5_tab', tab); S.dr = null; armed = ''; paint(); var b = A && A.querySelector('#x5-body'); if (b) b.scrollTop = 0; closeNav(); }
+  function go(t) { t = ALIAS[t] || t; var g = TABS.some(function (x) { return x[0] === t; }) ? null : GROUPS.filter(function (x) { return x[0] === t; })[0]; tab = g ? (LASTSUB[g[0]] || g[3][0]) : t; if (!TABS.some(function (x) { return x[0] === tab; })) tab = 'overview'; LASTSUB[grpOf(tab)[0]] = tab; LSS('lr_x5_tab', tab); S.dr = null; armed = ''; paint(); var b = A && A.querySelector('#x5-body'); if (b) b.scrollTop = 0; closeNav(); }
   var rsT = 0; function onResize() { clearTimeout(rsT); rsT = setTimeout(drawAll, 120); }
   var glT = 0; function glint(e) { if (glT) return; glT = requestAnimationFrame(function () { glT = 0; var b = e.target.closest && e.target.closest('.x5-b,.x5-chip,.x5-nb,.x5-c'); if (!b) return; var r = b.getBoundingClientRect(); b.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%'); b.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%'); }); }
   function closeNav() { if (A) A.classList.remove('nav'); }
@@ -837,6 +842,8 @@
       switch (a) {
         case 'close': return close();
         case 'tab': return go(v);
+        case 'nav': { var gg = GROUPS.filter(function (x) { return x[0] === v; })[0]; return go(gg ? (LASTSUB[v] || gg[3][0]) : v); }
+        case 'sub': tab = v; LASTSUB[grpOf(v)[0]] = v; LSS('lr_x5_tab', tab); S.dr = null; armed = ''; return paint();
         case 'menu': return A.classList.toggle('nav');
         case 'ref': D.vis = null; S.reach = null; TC.d = null; TC.cls = {}; ibLoad(true, tab !== 'inbox'); return loadAll();
         case 'theme': S.th = S.th === 'dark' ? 'light' : 'dark'; LSS('lr_x5_th', S.th); A.setAttribute('data-th', S.th); A.querySelectorAll('[data-a=theme]').forEach(function (n) { var s = n.querySelector('svg'); if (s) s.innerHTML = S.th === 'dark' ? IC.sun : IC.moon; var tx = n.lastChild; if (tx && tx.nodeType === 3) tx.textContent = S.th === 'dark' ? 'Light mode' : 'Dark mode'; }); return;
@@ -846,8 +853,8 @@
         case 'user': return openUser(id);
         case 'dclose': S.dr = null; armed = ''; return drawer();
         case 'dtab': S.dtab = v; armed = ''; drawer(); var db2 = A.querySelector('.x5-db'); if (db2) db2.scrollTop = 0; return;
-        case 'seg': if (tab !== 'people') { tab = 'people'; LSS('lr_x5_tab', tab); S.q = ''; S.sx = ''; S.cc = ''; } S.seg = v; S.pn = 60; return paint();
-        case 'gocc': tab = 'places'; S.plc = 'acc'; S.plcC = v; S.plcR = ''; LSS('lr_x5_tab', tab); return paint();
+        case 'seg': if (tab !== 'people') { tab = 'people'; LASTSUB.people = 'people'; LSS('lr_x5_tab', tab); S.q = ''; S.sx = ''; S.cc = ''; } S.seg = v; S.pn = 60; return paint();
+        case 'gocc': tab = 'places'; LASTSUB.audience = 'places'; S.plc = 'acc'; S.plcC = v; S.plcR = ''; LSS('lr_x5_tab', tab); return paint();
         case 'plc': S.plc = v; return paint(true);
         case 'plcC': S.plcC = v || ''; S.plcR = ''; return paint(true);
         case 'plcR': S.plcR = v || ''; return paint(true);
@@ -974,6 +981,7 @@
       '#adm4 .x5-chips{display:flex;flex-wrap:wrap;gap:6px}#adm4 .x5-chip{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;color:var(--mu);font-weight:600;font-size:12.5px;background:var(--gl);border:1px solid var(--ln);transition:all .2s}',
       '#adm4 .x5-chip b{font-weight:700;color:var(--mu2)}#adm4 .x5-chip:hover{color:var(--tx)}#adm4 .x5-chip.on{color:var(--tx);background:radial-gradient(120% 160% at var(--mx,50%) 0,rgba(255,255,255,.3),rgba(143,134,255,.22) 70%);border-color:rgba(160,150,255,.55);box-shadow:inset 0 1px 0 var(--hi)}#adm4 .x5-chip.on b{color:var(--tx)}',
       /* header + grid + cards */
+      '#adm4 .x5-subnav{margin:0 0 14px}#adm4 .x5-subnav .x5-chip{padding:9px 16px;font-size:13.5px}',
       '#adm4 .x5-hd{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin:6px 2px 16px}#adm4 .x5-hd h2{margin:0;font-size:clamp(24px,3.2vw,32px);font-weight:700;letter-spacing:-.025em}#adm4 .x5-hd p{margin:4px 0 0;color:var(--mu)}#adm4 .x5-hd .r{display:flex;flex-wrap:wrap;gap:8px;align-items:center}',
       '#adm4 .x5-g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;align-items:start}#adm4 .x5-g>.x5-c{margin-top:0!important}#adm4 .x5-c{grid-column:span 12;min-width:0;padding:18px;border-radius:24px;background:linear-gradient(160deg,var(--gl2),var(--gl) 40%,rgba(255,255,255,.03));border:1px solid var(--ln);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),var(--sh)}',
       '#adm4[data-th=light] .x5-c{background:linear-gradient(160deg,#fff,rgba(255,255,255,.75))}',
