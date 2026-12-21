@@ -203,7 +203,7 @@
         var v = host(); if (!v) return null;
         var c = $('dp-card');
         if (!c) { c = D.createElement('section'); c.id = 'dp-card'; c.className = 'dp-in-menu'; c.setAttribute('aria-label', 'Daily Task'); }
-        var after = v.querySelector('.pf-duser');
+        var after = v.querySelector('#pf-dpro') || v.querySelector('.pf-duser');
         if (after) { if (after.nextSibling !== c) v.insertBefore(c, after.nextSibling); }
         else if (c.parentNode !== v) v.insertBefore(c, v.firstChild);
         return c;
