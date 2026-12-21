@@ -454,8 +454,37 @@
                 <div class="ntk-legend"><span><s>word</s><em>fix</em> wrong or misspelt</span><span><em class="m">word</em> you missed it</span><span><s class="x">word</s> not in the audio</span></div></div>
             <div class="ce-card"><div class="ntk-sec"><b><svg class="ntk-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17c0-5 2-8 6-9M14 17c0-5 2-8 6-9"/><circle cx="6.5" cy="15.5" r="2.5" fill="currentColor"/><circle cx="16.5" cy="15.5" r="2.5" fill="currentColor"/></svg> What the speaker said</b><button class="ntk-follow" id="ntk-fpp" onclick="NT.follow()"><svg class="ntk-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/></svg> Listen and follow</button></div>
                 <div class="ntk-tx">${tx}</div></div>
-            <div class="ntk-actions wrap"><button class="ntk-check" onclick="NT.retry()"><svg class="ntk-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4v6h-6"/><path d="M20.5 13.5A8.5 8.5 0 1 1 18 6.5l3 3.5"/></svg> Try again</button>${nextOf(it) ? `<button class="pf-btn" onclick="NT.item('${nextOf(it).id}')">Next recording <svg class="ntk-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>` : ''}<button class="pf-btn" onclick="NT.topic('${it.k}')"><svg class="ntk-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg> ${E(tp.n)}</button></div></div>`;
+            ${missHtml()}<div class="ntk-actions wrap"><button class="ntk-check" onclick="NT.retry()"><svg class="ntk-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4v6h-6"/><path d="M20.5 13.5A8.5 8.5 0 1 1 18 6.5l3 3.5"/></svg> Try again</button>${nextOf(it) ? `<button class="pf-btn" onclick="NT.item('${nextOf(it).id}')">Next recording <svg class="ntk-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>` : ''}<button class="pf-btn" onclick="NT.topic('${it.k}')"><svg class="ntk-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg> ${E(tp.n)}</button></div></div>`;
     }
+    /* the words the learner missed or wrote wrong, ready to keep in My words */
+    const STOPW = new Set(['a', 'an', 'the', 'to', 'of', 'in', 'on', 'at', 'is', 'it', 'and', 'or', 'but', 'i', 'you', 'he', 'she', 'we', 'they', 'be', 'am', 'are', 'was', 'were', 'do', 'did', 'so', 'as', 'by', 'for', 'my', 'me', 'us', 'our', 'his', 'her', 'its', 'if', 'up', 'no', 'not', 'oh', 'um', 'uh']);
+    function missWords() {
+        const R = S.res, it = IT[S.id]; if (!R || !it) return [];
+        const refW = words(it), seen = new Set(), out = [];
+        R.ops.forEach((o) => {
+            if (o.k !== 'miss' && o.k !== 'wrong' && o.k !== 'spell') return;
+            for (let k = o.r.i; k <= (o.r.i2 != null ? o.r.i2 : o.r.i); k++) {
+                const w = refW[k] && String(refW[k].w || '').replace(/[’]/g, "'"), lw = w && w.toLowerCase();
+                if (!lw || lw.length < 3 || /\d/.test(lw) || STOPW.has(lw) || seen.has(lw)) continue;
+                seen.add(lw); out.push(lw);
+            }
+        });
+        return out;
+    }
+    function isSavedW(w) { try { return (state.user.savedWords || []).some((x) => String(x).toLowerCase() === w); } catch (e) { return false; } }
+    function missHtml() {
+        const ws = missWords(); if (!ws.length) return '';
+        const left = ws.filter((w) => !isSavedW(w));
+        return `<div class="ce-card ntk-miss" id="ntk-miss"><div class="ntk-sec"><b>Words to learn</b><small>${ws.length} word${ws.length > 1 ? 's' : ''} you missed or wrote wrong</small></div>
+            <div class="ntk-mw">${ws.slice(0, 40).map((w) => `<button type="button" class="ntk-mwb${isSavedW(w) ? ' on' : ''}" data-w="${E(w)}" onclick="NT.saveOne(this)">${isSavedW(w) ? '★' : '☆'} ${E(w)}</button>`).join('')}${ws.length > 40 ? `<span class="ntk-mwmore">+${ws.length - 40} more</span>` : ''}</div>
+            <button type="button" class="ntk-check ntk-saveall"${left.length ? '' : ' disabled'} onclick="NT.saveMissed()">${left.length ? `★ Save ${left.length === ws.length ? 'all ' : ''}${left.length} to My words` : '✓ All saved to My words'}</button></div>`;
+    }
+    function saveW(w) { if (isSavedW(w)) return false; try { saveWord(w); return true; } catch (e) { try { const u = state.user; u.savedWords = u.savedWords || []; u.savedWords.push(w); save(); return true; } catch (e2) { return false; } } }
+    function repaintMiss() { const el = $('ntk-miss'); if (!el) return; const d = document.createElement('div'); d.innerHTML = missHtml(); if (d.firstElementChild) el.replaceWith(d.firstElementChild); }
+    function saveMissed() { const ws = missWords().filter((w) => !isSavedW(w)); let n = 0; ws.forEach((w) => { if (saveW(w)) n++; }); repaintMiss(); toast(n ? `⭐ ${n} word${n > 1 ? 's' : ''} saved to My words` : 'Already in My words'); }
+    function saveOne(b) { const w = b.dataset.w; if (!w) return; if (isSavedW(w)) { try { removeSavedWord((state.user.savedWords || []).find((x) => String(x).toLowerCase() === w)); } catch (e) { } toast('Removed from My words'); } else if (saveW(w)) toast('⭐ Saved “' + w + '” to My words'); repaintMiss(); syncSheet(); }
+    function syncSheet() { const b = document.querySelector('#ntk-sh .ntk-shsave'); if (!b || !sheetW) return; const on = isSavedW(String(sheetW.w).toLowerCase()); b.classList.toggle('on', on); b.textContent = on ? '★ Saved to My words' : '☆ Save to My words'; }
+    function sheetSave() { if (!sheetW) return; const w = String(sheetW.w).toLowerCase(); if (isSavedW(w)) { try { removeSavedWord((state.user.savedWords || []).find((x) => String(x).toLowerCase() === w)); } catch (e) { } toast('Removed from My words'); } else if (saveW(w)) toast('⭐ Saved “' + w + '” to My words'); syncSheet(); repaintMiss(); }
     function refSpan(refW, r) { if (r.i2 != null && r.i2 !== r.i) { const a = []; for (let k = r.i; k <= r.i2; k++) a.push(refW[k].w); return a.join(' '); } return refW[r.i].w; }
     function nextOf(it) { const a = itemsOf(it.k), i = a.findIndex((x) => x.id === it.id); return a[i + 1] || D.items[(D.items.indexOf(it) + 1) % D.items.length]; }
 
@@ -549,11 +578,12 @@
             <div class="ntk-sh-top"><div class="ntk-sh-w"><h3>${E(w)}</h3><p id="ntk-ipa">&nbsp;</p></div>
                 <div class="ntk-sh-b"><button onclick="NT.say()" aria-label="Pronounce"><svg class="ntk-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>${!isNaN(r) && S.id ? `<button onclick="NT.hear(${r})" aria-label="Hear it in the recording" title="Hear it in the recording"><svg class="ntk-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/></svg></button>` : ''}<button onclick="NT.closeSheet()" aria-label="Close"><svg class="ntk-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div>
             <p class="ntk-def" id="ntk-def"></p>
+            <button type="button" class="ntk-shsave" onclick="NT.sheetSave()">☆ Save to My words</button>
             ${ctx ? `<div class="ntk-ctx"><p>“${ctx}”</p><small id="ntk-ctxt"${M.rtl ? ' dir="rtl"' : ''}>${M.f} …</small></div>` : ''}
             ${(LRLP.reg('nt', { title: 'Translation language', sub: 'Meanings show first in this language.', items: () => LANGS.map(l => ({ c: l.c, f: l.f, n: l.n, nat: l.nat, rtl: l.rtl })), cur: () => main, pick: (c) => NT.setLang(c) }), '')}<div class="lp-row">${LRLP.btn('nt', 1)}</div><div class="ntk-main"><span class="f">${M.f}</span><span class="n">${M.nat}</span><b id="ntk-tm"${M.rtl ? ' dir="rtl"' : ''}><i class="ntk-dots3"></i></b><small id="ntk-ta"></small></div>
             <div class="ntk-sh-lab">In ${LANGS.length - 1} more languages <small>tap one to make it your main language</small></div>
             <div class="ntk-langs">${others.map((l) => `<button class="ntk-lang" onclick="NT.setLang('${l.c}')"><span class="f">${l.f}</span><span class="n">${l.nat}</span><b data-l="${l.c}"${l.rtl ? ' dir="rtl"' : ''}><i class="ntk-dots3"></i></b></button>`).join('')}</div></div>`;
-        requestAnimationFrame(() => ov.classList.add('in'));
+        requestAnimationFrame(() => ov.classList.add('in')); syncSheet();
         const me = sheetW;
         dict(w).then((d) => { if (sheetW !== me) return; const ip = $('ntk-ipa'), df = $('ntk-def'); if (d) { if (ip) ip.textContent = [d.ipa, d.pos].filter(Boolean).join(' · ') || ' '; if (df) df.textContent = d.def; me.audio = d.audio; } else if (ip) ip.textContent = ' '; });
         gtx(w, main, true).then((v) => { if (sheetW !== me) return; const b = $('ntk-tm'); if (b) b.textContent = v ? v.t : '—'; const a = $('ntk-ta'); if (a && v && v.a && v.a.length) a.textContent = v.a.join(' · '); });
@@ -604,5 +634,5 @@
     document.addEventListener('click', (e) => { const w = e.target.closest && e.target.closest('#cert-root .ntk-w'); if (w) wordTap(w); });
 
     function doneText() { const L = LOG(), n = D.items.filter((i) => L[i.id]).length; return n ? n + ' of ' + D.items.length + ' recordings done' : D.items.length + ' recordings · ' + D.topics.length + ' topics'; }
-    window.NT = { counts: () => D.items.length + ' recordings · ' + D.topics.length + ' topics', _zip: () => zipIndex(), _merge: merge, doneText, open, html, after, back, stop, topic, item, toggle, play, pause, seekBy, again, speed, sentMode, check, retry, follow, typed, keys, clear, coach: () => coach(), word: wordTap, setLang, say, hear, closeSheet: () => closeSheet(), waveKey, _S: S, _D: D, _canon: canon, _align: align };
+    window.NT = { counts: () => D.items.length + ' recordings · ' + D.topics.length + ' topics', _zip: () => zipIndex(), _merge: merge, doneText, open, html, after, back, stop, topic, item, toggle, play, pause, seekBy, again, speed, sentMode, check, retry, follow, typed, keys, clear, coach: () => coach(), word: wordTap, setLang, say, hear, closeSheet: () => closeSheet(), saveMissed, saveOne, sheetSave, _miss: missWords, waveKey, _S: S, _D: D, _canon: canon, _align: align };
 })();
