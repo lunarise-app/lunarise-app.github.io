@@ -15956,7 +15956,7 @@ void main(){
     class Teacher {
         constructor() {
             this.cv = document.createElement('canvas'); this.cv.className = 'dwt-cv'; this.cv.setAttribute('aria-hidden', 'true');
-            this.ok = false; this.raf = 0; this.t0 = performance.now(); this.scale = .62; this.slow = 0; this.last = 0;
+            this.ok = false; this.raf = 0; this.t0 = performance.now(); this.scale = Math.max(.62, Math.min(.85, .85 / (window.devicePixelRatio || 1))); this.slow = 0; this.last = 0;
             this.amp = () => 0;                     // voice loudness (0..1), set by the voice player
             this.mood = 'idle'; this.moodT = 0; this.look = { x: 0, y: 0 }; this.target = { x: 0, y: 0 };
             this.k = { mo: 0, sm: .25, bl: 0, br: 0, fr: 0, la: 0, sq: 0, wa: 0, yaw: 0, pit: 0, rol: 0 };
@@ -16565,7 +16565,7 @@ var t=setInterval(function(){n++;if(n>120){clearInterval(t);return}
  var i=document.getElementById('promo-input');if(typeof window.openSubscriptionModal!=='function'||!i||document.querySelector('.onb-open,#onboarding:not(.hidden)'))return;
  clearInterval(t);try{window.openSubscriptionModal()}catch(e){}i.value=code;try{window.promoSay&&promoSay('Code '+code+' is ready. Tap Redeem.')}catch(e){}
  try{history.replaceState(null,'',location.pathname+location.search.replace(/([?&])promo=[^&]*&?/,'$1').replace(/[?&]$/,'')+location.hash)}catch(e){}
-},500)}catch(e){}})();</script><script id="dp-js" src="js/dp-js.js?v=429f6e4eb9" data-dp-data="c0b3b2efe8" data-dp-app="8fc89e24d9" data-dp-eng="287eed7b80"></script><script id="lr-tg">/* Telegram Mini App: when the site is opened inside Telegram it fills the screen, matches the theme and remembers the invite code */
+},500)}catch(e){}})();</script><script id="dp-js" src="js/dp-js.js?v=429f6e4eb9" data-dp-data="c0b3b2efe8" data-dp-app="ea37232e27" data-dp-eng="287eed7b80"></script><script id="lr-tg">/* Telegram Mini App: when the site is opened inside Telegram it fills the screen, matches the theme and remembers the invite code */
 (function(){'use strict';var h=location.hash||'',q=location.search||'';
 if(!/tgWebApp/i.test(h+q)&&!(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData))return;
 document.documentElement.classList.add('tg-app');
@@ -17152,9 +17152,13 @@ html:not(.light) body .view-panel :is(h1,h2)+p{color:#cbd5e1!important;text-shad
 
 /* readability: dim space bg outside Hub */
 canvas.lr-gl,#lr-bg{transition:opacity .45s ease}
-html:not(.light) body:not([data-view="dashboard"]) canvas.lr-gl{opacity:.55!important}
+html:not(.light) body:not([data-view="dashboard"]) canvas.lr-gl{opacity:.26!important}
 #view-certificates:has(.ce-head .ce-back)>.lr-back{display:none!important}
 html body .view-panel :is(.ob-grad,.grammar-gold-text,.grx-title,.ce-score,.fm-band,.gm-h,.ml-h1,.ml-st,.ai-ttl,.pr-title h3,.gv-intro h2,.ml-sp1 h2,.hb-big,.kg-score,.ob-hello,.ai-welcome h3,#pf-name,.vy-wt,.wv-wt,.lc-think){text-shadow:none!important}
+.kc-join-art{z-index:0!important;opacity:.32!important;pointer-events:none}
+.kc-join-hero>h2,.kc-join-hero>p{position:relative;z-index:1}
+.mu-dock{background:linear-gradient(rgba(30,27,58,.96),rgba(14,12,30,.97))!important}
+html.light .mu-dock{background:rgba(255,255,255,.96)!important}
 </style>
 </body>
 </html>
