@@ -12271,7 +12271,7 @@ function renderGrammarGrid(list = grammarModules) {
                 </div>
 
                 <div class="mt-4 flex items-center justify-between text-[9px] text-slate-600">
-                    <span>${index + 1} of ${list.length} shown</span>
+                    <span></span>
                     <span>20 examples · 20-question tests</span>
                 </div>
 
@@ -13590,7 +13590,7 @@ function updateGrammarAnalytics(){
     let scores={}; try { scores=JSON.parse(localStorage.getItem('lunarise_grammar_scores')||'{}')||{}; } catch (e) { }
     const vals=Object.values(scores).map(Number).filter(Number.isFinite);
     const acc=vals.length?Math.round(vals.reduce((a,b)=>a+b,0)/vals.length):0;
-    const weak=grammarModules.filter(m=>!scores[m.id] || Number(scores[m.id])<80).length;
+    const weak=grammarModules.filter(m=>scores[m.id]!=null && Number(scores[m.id])<80).length;
     const a=document.getElementById('grammar-accuracy'); if(a)a.textContent=acc+'%';
     const w=document.getElementById('grammar-weak-count'); if(w)w.textContent=weak;
     const day=new Date(); const idx=(day.getFullYear()*372+day.getMonth()*31+day.getDate())%grammarModules.length;
@@ -13604,8 +13604,8 @@ function openDailyGrammar(){
 }
 function practiceWeakGrammar(){
     const scores=JSON.parse(localStorage.getItem('lunarise_grammar_scores')||'{}');
-    const weak=grammarModules.filter(m=>!scores[m.id] || Number(scores[m.id])<80);
-    if(!weak.length){ alert('Great! Your saved topics are all at 80% or higher.'); return; }
+    let weak=grammarModules.filter(m=>scores[m.id]!=null && Number(scores[m.id])<80);
+    if(!weak.length){ const nx=grammarModules.find(m=>scores[m.id]==null); if(nx) openGrammarLesson(nx.id); else alert('Great! All your topics are at 80% or higher.'); return; }
     const pick=weak[Math.floor(Math.random()*weak.length)]; openGrammarLesson(pick.id);
 }
 function setGrammarView(mode){
