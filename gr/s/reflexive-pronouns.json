@@ -1,0 +1,24 @@
+{
+  "id": "reflexive-pronouns",
+  "title": "Cooking with Max: hurt yourself much?",
+  "vibe": "food",
+  "beats": [
+    { "who": "luna", "say": "Welcome to Cooking with Max, live! What could possibly go wrong?", "v": { "t": "hook", "big": "Cooking with Max, LIVE!", "emoji": "🍳" } },
+    { "who": "max", "say": "Ow! I cut me! And last week my brother burned hisself on this pan!", "v": { "t": "wrong", "text": "My brother burned hisself." } },
+    { "who": "luna", "say": "Ouch, twice! You cut yourself, and he burned himself. Hisself isn't even a word!", "v": { "t": "fix", "text": "He burned [[himself]]." } },
+    { "who": "max", "say": "But why yourself? I said me!", "v": { "t": "bubble", "emoji": "🤕" } },
+    { "who": "luna", "say": "When the subject and the object are the same person, add self. You did it to you, so yourself.", "v": { "t": "formula", "parts": ["Subject", "verb", "-self / -selves"] } },
+    { "who": "luna", "say": "One person gets self. Myself, yourself, himself, herself, itself. More people get selves. Ourselves, yourselves, themselves.", "v": { "t": "list", "items": ["myself, yourself", "himself, herself, itself", "ourselves, yourselves, themselves"], "emoji": "🧂" } },
+    { "who": "max", "say": "Got it, chef! The guests really enjoyed theirselves!", "v": { "t": "wrong", "text": "The guests enjoyed theirselves." } },
+    { "who": "luna", "say": "So close! It's themselves. Them, then selves.", "v": { "t": "fix", "text": "The guests enjoyed [[themselves]]." } },
+    { "who": "luna", "say": "Chef's tip for your guests. Please help yourself to the soup!", "v": { "t": "example", "text": "Please help [[yourself]] to the soup!", "tag": "+" } },
+    { "who": "max", "say": "Did you hurt yourself? That's what my mom asks every single time I cook.", "v": { "t": "example", "text": "Did you hurt [[yourself]]?", "tag": "?" } },
+    { "who": "luna", "say": "Bonus power! It adds emphasis too. I made this cake myself. No bakery, just me!", "v": { "t": "example", "text": "I made this cake [[myself]]!", "tag": "+" } },
+    { "who": "max", "say": "Okay, so after cooking, I relaxed myself on the sofa?", "v": { "t": "bubble", "emoji": "🛋️" } },
+    { "who": "luna", "say": "Nope! Relax and feel don't need self. Just say I relaxed. Nice and chill.", "v": { "t": "example", "text": "I [[relaxed]] on the sofa.", "tag": "+" } },
+    { "who": "luna", "say": "Memory trick. Do it to you? Add self for one, selves for more!", "v": { "t": "trick", "text": "Do it to you? -self for one, -selves for more!", "emoji": "🪞" } },
+    { "who": "luna", "say": "Kitchen quiz! We taught blank to cook. Pick one!", "v": { "t": "quiz", "q": "We taught ___ to cook.", "o": ["ourself", "ourselves", "us"], "a": 1 } },
+    { "who": "luna", "say": "Max picked us, but the teachers and the learners are the same people. Ourselves, with selves for more than one!", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "Same person? Add self! Now go and try the quiz yourself!", "v": { "t": "outro", "big": "Do it yourself!", "emoji": "👨‍🍳" } }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "future-simple-will",
+  "title": "Tomorrow's forecast: 100% WILL",
+  "vibe": "nature",
+  "beats": [
+    { "who": "luna", "say": "Good evening! I'm Luna with the grammar weather, and tomorrow there's a huge chance of will!", "v": { "t": "hook", "big": "Forecast: Will storm!", "emoji": "🌦️" } },
+    { "who": "max", "say": "Max here, live outside! I think it will to rain, and the wind wills blow!", "v": { "t": "wrong", "text": "It will to rain and the wind wills blow." } },
+    { "who": "luna", "say": "Back to the studio! No to after will, and will never gets an s.", "v": { "t": "fix", "text": "It [[will rain]] and the wind [[will blow]]." } },
+    { "who": "luna", "say": "The formula is short and sweet: subject, will, then the base verb. Same for everyone.", "v": { "t": "formula", "parts": ["Subject", "will ('ll)", "base verb"] } },
+    { "who": "luna", "say": "Will points from now into the future. Predictions, promises, offers, quick decisions.", "v": { "t": "timeline", "k": "point", "lab": "Now → the future" } },
+    { "who": "luna", "say": "Prediction: I think it'll be sunny on Sunday.", "v": { "t": "example", "text": "I think it[['ll be]] sunny on Sunday.", "tag": "+" } },
+    { "who": "max", "say": "Oh no, my umbrella just flew away!", "v": { "t": "bubble", "emoji": "☂️" } },
+    { "who": "luna", "say": "Instant decision: don't worry, I'll lend you mine! Decided right now, so will.", "v": { "t": "example", "text": "Don't worry, [[I'll lend]] you mine!", "tag": "+" } },
+    { "who": "luna", "say": "Negative: will not, or won't. Don't worry, it won't hurt.", "v": { "t": "example", "text": "It [[won't]] hurt, I promise.", "tag": "-" } },
+    { "who": "max", "say": "And questions? Will you be at the party on Saturday?", "v": { "t": "example", "text": "[[Will you be]] at the party?", "tag": "?" } },
+    { "who": "luna", "say": "Today's tip: will plus base verb, short and sweet. No to, no s, the rule's complete!", "v": { "t": "trick", "text": "Will + base verb. No to, no -s!", "emoji": "🌈" } },
+    { "who": "luna", "say": "Forecast quiz! Which one is right?", "v": { "t": "quiz", "q": "She ___ later, I promise.", "o": ["wills come", "will comes", "will come"], "a": 2 } },
+    { "who": "max", "say": "Will comes? No wait, will never adds an s. She will come!", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "That's the forecast! Will, then the base verb. Now head over to the quiz!", "v": { "t": "outro", "big": "100% chance of will!", "emoji": "☀️" } }
+  ]
+}

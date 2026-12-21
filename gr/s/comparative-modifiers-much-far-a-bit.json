@@ -1,0 +1,22 @@
+{
+  "id": "comparative-modifiers-much-far-a-bit",
+  "title": "Very stronger? Not at this gym!",
+  "vibe": "sport",
+  "beats": [
+    { "who": "luna", "say": "Welcome to Grammar Gym! Today we're lifting comparatives. Max, how's your training going?", "v": { "t": "hook", "big": "Grammar Gym", "emoji": "💪" } },
+    { "who": "max", "say": "Amazing, coach! I'm very stronger than last week!", "v": { "t": "wrong", "text": "I'm very stronger than last week." } },
+    { "who": "luna", "say": "Drop that weight! Very can't go with comparatives. You're much stronger!", "v": { "t": "fix", "text": "I'm [[much]] stronger than last week." } },
+    { "who": "luna", "say": "Modifiers show how big the difference is. Big gap? Much, far, a lot. Small gap? A bit, slightly, a little.", "v": { "t": "list", "items": ["big: much · far · a lot", "small: a bit · slightly · a little"], "emoji": "🎚️" } },
+    { "who": "luna", "say": "Modifier first, then the comparative, then than.", "v": { "t": "formula", "parts": ["much / far / a bit", "comparative", "than"] } },
+    { "who": "max", "say": "Wow! This treadmill is far faster than the old one!", "v": { "t": "example", "text": "This treadmill is [[far faster]] than the old one.", "tag": "+" } },
+    { "who": "max", "say": "And this weight is bit heavier. Just bit.", "v": { "t": "wrong", "text": "This weight is bit heavier." } },
+    { "who": "luna", "say": "Careful, never just bit. It's a bit heavier. Little word, big difference!", "v": { "t": "fix", "text": "This weight is [[a bit]] heavier." } },
+    { "who": "luna", "say": "It works with more, too. This gym is much more expensive than mine!", "v": { "t": "example", "text": "This gym is [[much more expensive]].", "tag": "+" } },
+    { "who": "luna", "say": "Negative? The new protein shake isn't much better than the old one.", "v": { "t": "example", "text": "The new shake [[isn't much better]].", "tag": "-" } },
+    { "who": "max", "say": "Question! Is running much harder than cycling?", "v": { "t": "example", "text": "Is running [[much harder]] than cycling?", "tag": "?" } },
+    { "who": "luna", "say": "Only on Mondays! Trick: very hates comparatives. Swap it for much.", "v": { "t": "trick", "text": "Very bigger? NO. Much bigger? YES!", "emoji": "🏋️" } },
+    { "who": "luna", "say": "Last rep! Quiz time.", "v": { "t": "quiz", "q": "My new flat is ___ bigger than my old one.", "o": ["very", "much", "more"], "a": 1 } },
+    { "who": "max", "say": "Very! Oops, very always skips leg day. Much bigger!", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "Big gap, much. Tiny gap, a bit. Now try the quiz!", "v": { "t": "outro", "big": "Workout complete!", "emoji": "🥇" } }
+  ]
+}

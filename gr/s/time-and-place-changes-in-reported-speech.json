@@ -1,0 +1,25 @@
+{
+  "id": "time-and-place-changes-in-reported-speech",
+  "title": "Time traveller Max and tomorrow",
+  "vibe": "space",
+  "beats": [
+    { "who": "luna", "say": "Last week, Ali told Max, see you tomorrow. Max is still waiting. Tomorrow never came!", "v": { "t": "hook", "big": "Is it still tomorrow?", "emoji": "⏳" } },
+    { "who": "max", "say": "Ali said he would come tomorrow! And that was last week!", "v": { "t": "wrong", "text": "Last week Ali said he would come tomorrow." } },
+    { "who": "luna", "say": "Time-travel alert! From today, Ali's tomorrow is the next day. He said he would come the next day.", "v": { "t": "fix", "text": "Ali said he would come [[the next day]]." } },
+    { "who": "luna", "say": "Time and place words point to the speaker's moment. Report them later, and they travel too.", "v": { "t": "bubble", "emoji": "🧭" } },
+    { "who": "luna", "say": "Formula: said or told me, shift the verb back, then change the time or place word.", "v": { "t": "formula", "parts": ["said / told me", "verb moves back", "new time or place word"] } },
+    { "who": "luna", "say": "The swaps. Today becomes that day. Tomorrow, the next day. Yesterday, the day before. Here, there.", "v": { "t": "list", "items": ["today → that day", "tomorrow → the next day", "yesterday → the day before", "here → there"], "emoji": "🔄" } },
+    { "who": "max", "say": "Here becomes there? Like teleporting? Cool!", "v": { "t": "bubble", "emoji": "🌀" } },
+    { "who": "luna", "say": "Exactly. They said they were very happy living there.", "v": { "t": "example", "text": "They said they were happy living [[there]].", "tag": "+" } },
+    { "who": "max", "say": "She said she had arrived the day before.", "v": { "t": "example", "text": "She said she had arrived [[the day before]].", "tag": "+" } },
+    { "who": "luna", "say": "Negative too. He said he couldn't come that day.", "v": { "t": "example", "text": "He said he couldn't come [[that day]].", "tag": "-" } },
+    { "who": "max", "say": "Last month, my boss said she was busy now.", "v": { "t": "wrong", "text": "Last month she said she was busy now." } },
+    { "who": "luna", "say": "That now is long gone, Max! She said she was busy then.", "v": { "t": "fix", "text": "She said she was busy [[then]]." } },
+    { "who": "luna", "say": "Questions travel too. She asked if I was free that evening.", "v": { "t": "example", "text": "She asked if I was free [[that evening]].", "tag": "?" } },
+    { "who": "luna", "say": "Trick! Ask yourself, is it still tomorrow? Still here? If not, change the word.", "v": { "t": "trick", "text": "Still tomorrow? No? Then change it!", "emoji": "🚀" } },
+    { "who": "luna", "say": "Time machine quiz!", "v": { "t": "quiz", "q": "A week ago, Tom said he'd call me ___.", "o": ["tomorrow", "the next day", "yesterday"], "a": 1 } },
+    { "who": "luna", "say": "The next day! A whole week has passed, so tomorrow isn't tomorrow any more.", "v": { "t": "reveal" } },
+    { "who": "max", "say": "Ali finally texted! He said he'd got lost the day before. Classic Ali.", "v": { "t": "bubble", "emoji": "📱" } },
+    { "who": "luna", "say": "Reporting later? Send your time words through time too. Now try the quiz!", "v": { "t": "outro", "big": "Tomorrow? The next day!", "emoji": "🕰️" } }
+  ]
+}

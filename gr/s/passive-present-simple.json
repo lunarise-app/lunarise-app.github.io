@@ -1,0 +1,24 @@
+{
+  "id": "passive-present-simple",
+  "title": "How chocolate is made (not makes!)",
+  "vibe": "food",
+  "beats": [
+    { "who": "luna", "say": "Welcome to the chocolate factory tour! Our guide today is a very excited Max.", "v": { "t": "hook", "big": "How Chocolate Is Made", "emoji": "🍫" } },
+    { "who": "max", "say": "Welcome, everyone! Here, chocolate makes from cocoa beans!", "v": { "t": "wrong", "text": "Chocolate makes from cocoa beans." } },
+    { "who": "luna", "say": "Chocolate can't make anything, it just sits there! It is made. That's the passive.", "v": { "t": "fix", "text": "Chocolate [[is made]] from cocoa beans." } },
+    { "who": "luna", "say": "The recipe. Subject, then am, is or are, then the past participle.", "v": { "t": "formula", "parts": ["Subject", "am / is / are", "past participle"] } },
+    { "who": "luna", "say": "Use it when the action matters more than who does it. Facts, processes, routines.", "v": { "t": "list", "items": ["facts", "processes", "routines"], "emoji": "🏭" } },
+    { "who": "max", "say": "Okay! Every morning, the beans are roasted.", "v": { "t": "example", "text": "The beans [[are roasted]] every morning.", "tag": "+" } },
+    { "who": "luna", "say": "Want to say who? Add by. The bars are tested by our chief taster.", "v": { "t": "example", "text": "The bars [[are tested]] by our chief taster.", "tag": "+" } },
+    { "who": "max", "say": "And the boxes is packed by robots!", "v": { "t": "wrong", "text": "The boxes is packed by robots." } },
+    { "who": "luna", "say": "Boxes is plural, so are. The boxes are packed by robots.", "v": { "t": "fix", "text": "The boxes [[are packed]] by robots." } },
+    { "who": "luna", "say": "Negative? Just add not. Free samples aren't given to staff.", "v": { "t": "example", "text": "Free samples [[aren't given]] to staff.", "tag": "-" } },
+    { "who": "max", "say": "What?! Okay, question time. Is the factory cleaned every day?", "v": { "t": "example", "text": "[[Is]] the factory [[cleaned]] every day?", "tag": "?" } },
+    { "who": "luna", "say": "Active focuses on the doer. Passive focuses on the thing.", "v": { "t": "compare", "a": { "label": "Active", "text": "Robots [[pack]] the boxes." }, "b": { "label": "Passive", "text": "The boxes [[are packed]] by robots." } } },
+    { "who": "luna", "say": "Sweet trick. Be plus past participle, things are done to me!", "v": { "t": "trick", "text": "Be + past participle: it's done to me!", "emoji": "🍬" } },
+    { "who": "luna", "say": "Quiz! English blank in many countries.", "v": { "t": "quiz", "q": "English ___ in many countries.", "o": ["speaks", "is spoken", "are spoken"], "a": 1 } },
+    { "who": "max", "say": "Speaks? No! English can't talk. English is spoken!", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "Correct! Sadly, Max is now banned from the tasting room.", "v": { "t": "bubble", "emoji": "😅" } },
+    { "who": "luna", "say": "Am, is or are, plus the past participle. Now try the quiz!", "v": { "t": "outro", "big": "Freshly made: the quiz!", "emoji": "🎁" } }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "present-simple",
+  "title": "Swipe right on the tiny S",
+  "vibe": "party",
+  "beats": [
+    { "who": "luna", "say": "Max is making a dating profile! Let's see if his grammar gets any matches.", "v": { "t": "hook", "big": "Swipe right?", "emoji": "💘" } },
+    { "who": "max", "say": "Here's my bio. I lives in London and I loves pizza.", "v": { "t": "wrong", "text": "I lives in London." } },
+    { "who": "luna", "say": "Red flag! With I, there's no S. I live, I love.", "v": { "t": "fix", "text": "I [[live]] in London." } },
+    { "who": "max", "say": "Okay. And my dog Rex. He go running with me every day.", "v": { "t": "wrong", "text": "He go running every day." } },
+    { "who": "luna", "say": "Now the S comes back! He, she and it take an S. He goes running.", "v": { "t": "fix", "text": "He [[goes]] running every day." } },
+    { "who": "luna", "say": "Present Simple is for habits, routines and facts. Stuff that's always or usually true.", "v": { "t": "list", "items": ["habits", "routines", "facts"], "emoji": "⏰" } },
+    { "who": "luna", "say": "The formula: subject, then the base verb. Add S or E S with he, she or it.", "v": { "t": "formula", "parts": ["Subject", "base verb", "+ s / es with he, she, it"] } },
+    { "who": "luna", "say": "Like this. She works in a hospital. Real profile, real facts.", "v": { "t": "example", "text": "She [[works]] in a hospital.", "tag": "+" } },
+    { "who": "max", "say": "And negatives? She don't like tea?", "v": { "t": "bubble", "emoji": "🍵" } },
+    { "who": "luna", "say": "With she, use doesn't. And the verb drops its S. She doesn't like tea.", "v": { "t": "example", "text": "She [[doesn't like]] tea.", "tag": "-" } },
+    { "who": "max", "say": "Ooh, a match is typing! Do you live near here?", "v": { "t": "example", "text": "[[Do]] you [[live]] near here?", "tag": "?" } },
+    { "who": "luna", "say": "Perfect! With he, she or it, it's does. Does he speak English? One S only, on does.", "v": { "t": "compare", "a": { "label": "I, you, we, they", "text": "[[Do]] you speak English?" }, "b": { "label": "He, she, it", "text": "[[Does]] he speak English?" } } },
+    { "who": "luna", "say": "Memory trick: he, she, it, the S must sit. But only one S per sentence.", "v": { "t": "trick", "text": "He, she, it: the S must sit!", "emoji": "🐍" } },
+    { "who": "luna", "say": "Quiz! Fill the gap in this profile.", "v": { "t": "quiz", "q": "My sister ___ coffee every morning.", "o": ["drink", "drinks", "drinking"], "a": 1 } },
+    { "who": "max", "say": "Drink! No wait. Sister means she, and she gets the S. Drinks!", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "Habits, facts, routines, and the tiny S. It's a match! Now try the quiz!", "v": { "t": "outro", "big": "It's a match!", "emoji": "💖" } }
+  ]
+}

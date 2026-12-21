@@ -1,0 +1,24 @@
+{
+  "id": "non-defining-relative-clauses",
+  "title": "The Case of the Missing Cookie",
+  "vibe": "detective",
+  "beats": [
+    { "who": "luna", "say": "Detective Luna on the case! Someone stole the last cookie. Max, your statement!", "v": { "t": "hook", "big": "The Case of the Cookie", "emoji": "🕵️" } },
+    { "who": "max", "say": "Mrs Green who is a chef was in the kitchen at midnight!", "v": { "t": "wrong", "text": "Mrs Green who is a chef was in the kitchen." } },
+    { "who": "luna", "say": "Missing clue: commas! We already know who Mrs Green is. The extra info goes between commas.", "v": { "t": "fix", "text": "Mrs Green[[, who is a chef,]] was in the kitchen." } },
+    { "who": "luna", "say": "Noun, comma, who, which or whose, the extra info, comma, then the rest.", "v": { "t": "formula", "parts": ["Noun,", "who / which / whose", "extra info,", "rest of sentence"] } },
+    { "who": "luna", "say": "Cut the extra bit, and the sentence still works. Mrs Green was in the kitchen.", "v": { "t": "bubble", "emoji": "✂️" } },
+    { "who": "max", "say": "Then the cookie jar, that is blue, was empty!", "v": { "t": "wrong", "text": "The cookie jar, that is blue, was empty." } },
+    { "who": "luna", "say": "Objection! Never that with commas. The cookie jar, which is blue, was empty.", "v": { "t": "fix", "text": "The cookie jar, [[which]] is blue, was empty." } },
+    { "who": "luna", "say": "Who for people, which for things, whose for possession.", "v": { "t": "list", "items": ["who: people", "which: things", "whose: possession"], "emoji": "🔎" } },
+    { "who": "max", "say": "My dog, whose nose is amazing, found crumbs!", "v": { "t": "example", "text": "My dog, [[whose nose is amazing]], found crumbs.", "tag": "+" } },
+    { "who": "luna", "say": "Interesting. Rex, who doesn't even like cookies, was asleep.", "v": { "t": "example", "text": "Rex, [[who doesn't like cookies]], was asleep.", "tag": "-" } },
+    { "who": "max", "say": "Have you asked Leo, who lives upstairs?", "v": { "t": "example", "text": "Have you asked Leo, [[who lives upstairs]]?", "tag": "?" } },
+    { "who": "luna", "say": "Compare: defining info tells us which one. Non-defining info just adds a bonus fact.", "v": { "t": "compare", "a": { "label": "Defining", "text": "The man [[who called]] is Leo." }, "b": { "label": "Extra info", "text": "Leo, [[who called]], is my cousin." } } },
+    { "who": "luna", "say": "Memory trick: commas round the extra bit. Who or which, but that won't fit!", "v": { "t": "trick", "text": "Commas round the extra bit; that won't fit!", "emoji": "🍪" } },
+    { "who": "luna", "say": "Quiz for the detective squad!", "v": { "t": "quiz", "q": "Paris, ___ is my favourite city, is beautiful.", "o": ["that", "which", "who"], "a": 1 } },
+    { "who": "max", "say": "That? No! Commas mean which. Paris is a thing, not a person!", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "And the thief? It's Max, who has crumbs all over his shirt!", "v": { "t": "bubble", "emoji": "😱" } },
+    { "who": "luna", "say": "Extra info, two commas, no that. Now try the quiz!", "v": { "t": "outro", "big": "Case closed!", "emoji": "🔍" } }
+  ]
+}

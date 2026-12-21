@@ -1,0 +1,24 @@
+{
+  "id": "comparative-adjectives",
+  "title": "Game show: Bigger, Better, Faster!",
+  "vibe": "party",
+  "beats": [
+    { "who": "luna", "say": "It's game time! Welcome to Bigger, Better, Faster! Our contestant tonight, Max!", "v": { "t": "hook", "big": "Bigger, Better, Faster!", "emoji": "🎲" } },
+    { "who": "max", "say": "Round one! My car is more fast than your car!", "v": { "t": "wrong", "text": "My car is more fast than yours." } },
+    { "who": "luna", "say": "Buzz! Short adjectives take e r. Faster, not more fast.", "v": { "t": "fix", "text": "My car is [[faster]] than yours." } },
+    { "who": "luna", "say": "Short adjective, add e r. Long adjective, put more in front. Then than.", "v": { "t": "formula", "parts": ["short: adjective + -er", "long: more + adjective", "than"] } },
+    { "who": "luna", "say": "Istanbul is bigger than Ankara. Notice the double G!", "v": { "t": "example", "text": "Istanbul is [[bigger than]] Ankara.", "tag": "+" } },
+    { "who": "max", "say": "My new job is more interesting than my old one!", "v": { "t": "example", "text": "My job is [[more interesting than]] my old one.", "tag": "+" } },
+    { "who": "max", "say": "Okay! This round is more better than the last one!", "v": { "t": "wrong", "text": "This round is more better than the last." } },
+    { "who": "luna", "say": "Minus points! Better is already comparative. Just better.", "v": { "t": "fix", "text": "This round is [[better]] than the last." } },
+    { "who": "luna", "say": "Watch the rule breakers. Good, better. Bad, worse. Far, further.", "v": { "t": "list", "items": ["good → better", "bad → worse", "far → further"], "emoji": "🃏" } },
+    { "who": "luna", "say": "Ends in Y? Change it to I. Easy, easier. Happy, happier.", "v": { "t": "example", "text": "This year's exam was [[easier]].", "tag": "+" } },
+    { "who": "luna", "say": "Negative? My room isn't bigger than yours. Sad but true.", "v": { "t": "example", "text": "My room [[isn't bigger than]] yours.", "tag": "-" } },
+    { "who": "max", "say": "Bonus question! Is the metro cheaper than a taxi?", "v": { "t": "example", "text": "Is the metro [[cheaper than]] a taxi?", "tag": "?" } },
+    { "who": "luna", "say": "Winning trick. Short adds e r, long adds more. Never both, or you'll lose the score!", "v": { "t": "trick", "text": "Short: -er. Long: more. Never both!", "emoji": "🏅" } },
+    { "who": "luna", "say": "Final round! She is taller blank her brother.", "v": { "t": "quiz", "q": "She is taller ___ her brother.", "o": ["that", "than", "then"], "a": 1 } },
+    { "who": "max", "say": "That? Buzz! It's than. Taller than her brother!", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "Max wins! His prize? A bigger brain. Well, a smarter one.", "v": { "t": "bubble", "emoji": "🧠" } },
+    { "who": "luna", "say": "Short e r, long more, then than. Now try the quiz!", "v": { "t": "outro", "big": "Your turn! Take the quiz", "emoji": "🎉" } }
+  ]
+}

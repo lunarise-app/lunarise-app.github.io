@@ -1,0 +1,24 @@
+{
+  "id": "say-vs-tell",
+  "title": "Breaking news: the gossip grammar crash",
+  "vibe": "city",
+  "beats": [
+    { "who": "luna", "say": "Breaking news! Max has big gossip, and the grammar is in danger!", "v": { "t": "hook", "big": "BREAKING: gossip alert!", "emoji": "📰" } },
+    { "who": "max", "say": "Sara said me a secret! Tom is moving to Paris!", "v": { "t": "wrong", "text": "Sara said me a secret." } },
+    { "who": "luna", "say": "Gossip error! Tell needs a person right after it. Sara told me a secret.", "v": { "t": "fix", "text": "Sara [[told me]] a secret." } },
+    { "who": "luna", "say": "Tell a person something. Say something. And if say needs a person, add to.", "v": { "t": "formula", "parts": ["tell + person", "say + words", "say + to + person"] } },
+    { "who": "max", "say": "So she said that Tom is moving?", "v": { "t": "example", "text": "She [[said]] that Tom is moving.", "tag": "+" } },
+    { "who": "luna", "say": "Yes! Or she said to me, it's a secret. Now tell me everything!", "v": { "t": "example", "text": "[[Tell me]] everything!", "tag": "+" } },
+    { "who": "max", "say": "Oops. Don't tell anyone I told you!", "v": { "t": "example", "text": "[[Don't tell]] anyone!", "tag": "-" } },
+    { "who": "luna", "say": "And questions: what did she say? Did she tell you the date?", "v": { "t": "example", "text": "What did she [[say]]?", "tag": "?" } },
+    { "who": "max", "say": "Wait, what? She told to me? She said me?", "v": { "t": "bubble", "emoji": "😵" } },
+    { "who": "luna", "say": "Neither! Told me, or said to me. Never said me, never told to me.", "v": { "t": "compare", "a": { "label": "say", "text": "She [[said to me]], 'Hi!'" }, "b": { "label": "tell", "text": "She [[told me]] a story." } } },
+    { "who": "luna", "say": "Tell has fixed friends: tell the truth, tell a lie, tell a story, tell a joke.", "v": { "t": "list", "items": ["tell the truth", "tell a lie", "tell a story", "tell a joke"], "emoji": "🎭" } },
+    { "who": "luna", "say": "Say has its own crew: say hello, say goodbye, say sorry.", "v": { "t": "list", "items": ["say hello", "say goodbye", "say sorry"], "emoji": "👋" } },
+    { "who": "luna", "say": "Memory trick: tell a person, say a word. Need a person with say? Add to!", "v": { "t": "trick", "text": "Tell a person, say a word!", "emoji": "💡" } },
+    { "who": "luna", "say": "Quiz! She blank me a secret.", "v": { "t": "quiz", "q": "She ___ me a secret.", "o": ["said", "told", "says to"], "a": 1 } },
+    { "who": "luna", "say": "Told! Me is a person right after the verb, so it's tell.", "v": { "t": "reveal" } },
+    { "who": "max", "say": "This just in: Max told everyone the rule!", "v": { "t": "bubble", "emoji": "📢" } },
+    { "who": "luna", "say": "Tell somebody, say something. Now try the quiz!", "v": { "t": "outro", "big": "Tell a person, say a word!", "emoji": "🎙️" } }
+  ]
+}

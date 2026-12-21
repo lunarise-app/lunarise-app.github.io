@@ -1,0 +1,23 @@
+{
+  "id": "compound-nouns",
+  "title": "Max's Shopping Haul Gone Wrong",
+  "vibe": "city",
+  "beats": [
+    { "who": "luna", "say": "It's shopping haul time! Max, show everyone what you bought!", "v": { "t": "hook", "big": "Max's Shopping Haul!", "emoji": "🛍️" } },
+    { "who": "max", "say": "Okay! First, a new charger of phone. And new keys of car!", "v": { "t": "wrong", "text": "I bought a charger of phone and keys of car." } },
+    { "who": "luna", "say": "Ooh, no. English squeezes them together. A phone charger and car keys!", "v": { "t": "fix", "text": "I bought a [[phone charger]] and [[car keys]]." } },
+    { "who": "luna", "say": "The last word is the main noun, the boss. The first word just describes it.", "v": { "t": "formula", "parts": ["describing word", "main noun"] } },
+    { "who": "max", "say": "So a phone charger charges phones. Makes sense!", "v": { "t": "bubble", "emoji": "🔌" } },
+    { "who": "luna", "say": "Exactly! Look, I also got two new toothbrushes.", "v": { "t": "example", "text": "I got two new [[toothbrushes]].", "tag": "+" } },
+    { "who": "max", "say": "Cool! And I bought three buses tickets for the trip!", "v": { "t": "wrong", "text": "I bought three buses tickets." } },
+    { "who": "luna", "say": "Plural only on the last word! Three bus tickets. The first word stays singular.", "v": { "t": "fix", "text": "I bought three [[bus tickets]]." } },
+    { "who": "luna", "say": "Some are one word, some are two, some use hyphens. Toothbrush, bus stop, mother-in-law.", "v": { "t": "list", "items": ["toothbrush", "bus stop", "mother-in-law"], "emoji": "🧩" } },
+    { "who": "max", "say": "This scarf is for my future mother-in-law. Very future.", "v": { "t": "example", "text": "This scarf is for my [[mother-in-law]].", "tag": "+" } },
+    { "who": "luna", "say": "Bad news, though. The shop didn't have a shopping bag for you.", "v": { "t": "example", "text": "The shop didn't have a [[shopping bag]].", "tag": "-" } },
+    { "who": "max", "say": "Help! Where's the nearest bus stop?", "v": { "t": "example", "text": "Where's the nearest [[bus stop]]?", "tag": "?" } },
+    { "who": "luna", "say": "Memory trick! The last word's the boss. The first one just adds the sauce!", "v": { "t": "trick", "text": "The last word's the boss; the first adds sauce!", "emoji": "🍝" } },
+    { "who": "luna", "say": "Haul quiz! Which one sounds natural?", "v": { "t": "quiz", "q": "We waited at the ___ for ages.", "o": ["stop of the bus", "bus stop", "buses stop"], "a": 1 } },
+    { "who": "max", "say": "Stop of the bus? No way! Bus stop!", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "Squeeze them together, boss word last. Now try the quiz!", "v": { "t": "outro", "big": "The last word's the boss!", "emoji": "🛍️" } }
+  ]
+}

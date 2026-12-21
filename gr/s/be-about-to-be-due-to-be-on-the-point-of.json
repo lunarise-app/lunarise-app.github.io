@@ -1,0 +1,24 @@
+{
+  "id": "be-about-to-be-due-to-be-on-the-point-of",
+  "title": "3, 2, 1... We're about to launch!",
+  "vibe": "space",
+  "beats": [
+    { "who": "luna", "say": "Mission control here! The rocket is about to launch. Max, status report!", "v": { "t": "hook", "big": "T-minus 10 seconds!", "emoji": "🚀" } },
+    { "who": "max", "say": "Roger that! We're about to leaving! I'm so excited!", "v": { "t": "wrong", "text": "We're about to leaving!" } },
+    { "who": "luna", "say": "Houston, we have a grammar problem! About to takes the base verb. We're about to leave.", "v": { "t": "fix", "text": "We're about to [[leave]]!" } },
+    { "who": "luna", "say": "Be, then about to, then the base verb. It means something happens very, very soon.", "v": { "t": "formula", "parts": ["am / is / are", "about to", "base verb"] } },
+    { "who": "luna", "say": "Picture the edge of now. One tiny step, and boom, it happens.", "v": { "t": "timeline", "k": "point", "lab": "Right on the edge of now" } },
+    { "who": "max", "say": "And the official landing time on the big screen?", "v": { "t": "bubble", "emoji": "🕔" } },
+    { "who": "luna", "say": "That's be due to. It's for schedules and timetables. The rocket is due to land at five.", "v": { "t": "example", "text": "The rocket [[is due to land]] at five.", "tag": "+" } },
+    { "who": "luna", "say": "Negative? The results aren't due to be announced until Friday.", "v": { "t": "example", "text": "The results [[aren't due to be]] announced until Friday.", "tag": "-" } },
+    { "who": "luna", "say": "Then there's be on the point of. Very dramatic! After of, use the verb with i n g.", "v": { "t": "bubble", "emoji": "🎭" } },
+    { "who": "max", "say": "Like me in astronaut training! I was on the point of giving up!", "v": { "t": "example", "text": "I [[was on the point of giving]] up.", "tag": "+" } },
+    { "who": "max", "say": "Quick question, control. Is the crew about to board?", "v": { "t": "example", "text": "[[Is]] the crew [[about to board]]?", "tag": "?" } },
+    { "who": "luna", "say": "About to and on the point of mean very soon. Due to means it's on the timetable.", "v": { "t": "compare", "a": { "label": "Very soon", "text": "We're [[about to]] take off." }, "b": { "label": "Scheduled", "text": "We're [[due to]] land at five." } } },
+    { "who": "luna", "say": "Space trick! About to is the edge. On the point of is the drama. Due to is the timetable.", "v": { "t": "trick", "text": "About to: edge. On the point of: drama. Due to: timetable.", "emoji": "⏱️" } },
+    { "who": "luna", "say": "Quiz! She was on the point of blank the job.", "v": { "t": "quiz", "q": "She was on the point of ___ the job.", "o": ["quit", "quitting", "to quit"], "a": 1 } },
+    { "who": "luna", "say": "Quitting! After of, always the verb with i n g. On the point of quitting.", "v": { "t": "reveal" } },
+    { "who": "max", "say": "Three, two, one... liftoff! Grammar is out of this world!", "v": { "t": "bubble", "emoji": "🌌" } },
+    { "who": "luna", "say": "We're about to finish, so don't stop now. Try the quiz!", "v": { "t": "outro", "big": "Liftoff! Try the quiz!", "emoji": "🛰️" } }
+  ]
+}

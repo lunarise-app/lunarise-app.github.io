@@ -1,0 +1,22 @@
+{
+  "id": "modal-verbs-review",
+  "title": "The Case of the Missing Cake",
+  "vibe": "detective",
+  "beats": [
+    { "who": "luna", "say": "Case file forty-seven. Someone ate the birthday cake. Detective Luna is on the case!", "v": { "t": "hook", "big": "Who ate the cake?", "emoji": "🕵️" } },
+    { "who": "max", "say": "Detective, I can to explain! The cat musts have done it!", "v": { "t": "wrong", "text": "I can to explain! The cat musts have done it." } },
+    { "who": "luna", "say": "Suspicious grammar! Modals never take to and never take S. I can explain. The cat must have done it.", "v": { "t": "fix", "text": "I [[can explain]]! The cat [[must have]] done it." } },
+    { "who": "luna", "say": "Every modal works the same. Subject, modal, base verb. For past guesses, modal, have, past participle.", "v": { "t": "formula", "parts": ["Subject", "modal", "base verb", "past guess: have + V3"] } },
+    { "who": "luna", "say": "Each modal has a job. Ability, permission, obligation and probability.", "v": { "t": "list", "items": ["can · could → ability", "may · can → permission", "must · have to → obligation", "might · must → probability"] } },
+    { "who": "max", "say": "Hmm. The cat can't have done it. Cats can't open the fridge.", "v": { "t": "bubble", "emoji": "🐱" } },
+    { "who": "luna", "say": "Great deduction! Can't have means you're sure it's impossible.", "v": { "t": "example", "text": "The cat [[can't have]] done it.", "tag": "-" } },
+    { "who": "luna", "say": "But there's chocolate on the dog's nose. The dog must have eaten it!", "v": { "t": "example", "text": "The dog [[must have]] eaten it.", "tag": "+" } },
+    { "who": "max", "say": "Or Grandma might have eaten it. She was here at midnight.", "v": { "t": "example", "text": "Grandma [[might have]] eaten it.", "tag": "+" } },
+    { "who": "luna", "say": "Careful, suspect! Mustn't means it's forbidden. Don't have to means it's not necessary.", "v": { "t": "compare", "a": { "label": "mustn't = forbidden", "text": "You [[mustn't]] touch the evidence." }, "b": { "label": "don't have to = not needed", "text": "You [[don't have to]] stay." } } },
+    { "who": "max", "say": "So I don't have to stay? Great, I'm leaving. With the cake box.", "v": { "t": "bubble", "emoji": "📦" } },
+    { "who": "luna", "say": "Trick! Use a confidence meter. Must is ninety percent sure. Might is fifty. Can't is zero!", "v": { "t": "trick", "text": "must 90% · might 50% · can't 0%", "emoji": "🎯" } },
+    { "who": "luna", "say": "Final clue! Her car isn't here. She blank left early.", "v": { "t": "quiz", "q": "Her car isn't here. She ___ left early.", "o": ["must have", "must", "can to"], "a": 0 } },
+    { "who": "max", "say": "Must left? No! Must have left. A past guess needs have.", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "Modal, then base verb. No to, no S. Case closed! Now try the quiz!", "v": { "t": "outro", "big": "Case closed!", "emoji": "🔍" } }
+  ]
+}

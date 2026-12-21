@@ -2,7 +2,7 @@
    and the page itself kept for offline use (this also lets the browser offer "Install app").
    A call alert rings (sound + vibration) every few seconds until the call is answered, ends or times out.
    A reminder is one friendly notification; it is skipped if LunaRise is already open on screen. */
-const VERSION = 'lr-sw-285';
+const VERSION = 'lr-sw-286';
 const PAGES = 'lr-pages-1';
 const ICON = './icon-192.png?v=7';
 const BADGE = './badge-96.png?v=7';   // the small white moon in the phone's status bar
@@ -49,7 +49,7 @@ self.addEventListener('fetch', (e) => {
         return;
     }
     /* grammar lessons (gr/<topic>.json?v=…): kept on the phone after the first open, so a studied topic opens at once, even offline */
-    if (u0.origin === self.location.origin && /\/gr\/[\w-]+\.json$/.test(u0.pathname) && u0.searchParams.get('v')) {
+    if (u0.origin === self.location.origin && /\/gr\/(s\/)?[\w-]+\.json$/.test(u0.pathname) && u0.searchParams.get('v')) {
         e.respondWith((async () => {
             const c = await caches.open('lr-gram-1'); const hit = await c.match(req); if (hit) return hit;
             const res = await fetch(req);

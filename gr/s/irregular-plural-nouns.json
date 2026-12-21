@@ -1,0 +1,23 @@
+{
+  "id": "irregular-plural-nouns",
+  "title": "Two Mouses? The Farm Says NO",
+  "vibe": "nature",
+  "beats": [
+    { "who": "luna", "say": "Max is counting animals on Grandpa's farm. What could possibly go wrong?", "v": { "t": "hook", "big": "Farm Count Chaos!", "emoji": "🐑" } },
+    { "who": "max", "say": "Easy! Five sheeps, three mouses and two childs chasing the chickens!", "v": { "t": "wrong", "text": "Five sheeps, three mouses and two childs." } },
+    { "who": "luna", "say": "Oh no, even the cows are laughing! It's five sheep, three mice and two children.", "v": { "t": "fix", "text": "Five [[sheep]], three [[mice]] and two [[children]]." } },
+    { "who": "max", "say": "But you just add an S! That's the whole rule, right?", "v": { "t": "bubble", "emoji": "😤" } },
+    { "who": "luna", "say": "Usually, yes. But some nouns are rebels. They change a vowel, add e n, or don't change at all.", "v": { "t": "formula", "parts": ["man → men", "child → children", "sheep → sheep"] } },
+    { "who": "luna", "say": "Meet the rebel gang. Man, men. Woman, women. Foot, feet. Tooth, teeth.", "v": { "t": "list", "items": ["man → men", "woman → women", "foot → feet", "tooth → teeth"], "emoji": "😎" } },
+    { "who": "max", "say": "And person? Is it persons?", "v": { "t": "bubble", "emoji": "🤔" } },
+    { "who": "luna", "say": "Nope! People. A lot of people use this app every day.", "v": { "t": "example", "text": "A lot of [[people]] use this app.", "tag": "+" } },
+    { "who": "max", "say": "Ooh! Three men were fixing the fence. And I helped. Kind of.", "v": { "t": "example", "text": "Three [[men]] were fixing the fence.", "tag": "+" } },
+    { "who": "luna", "say": "Questions work the same. How many children have they got?", "v": { "t": "example", "text": "How many [[children]] have they got?", "tag": "?" } },
+    { "who": "luna", "say": "And watch the verb! One child is happy. Many children are happy.", "v": { "t": "compare", "a": { "label": "one", "text": "The child [[is]] happy." }, "b": { "label": "many", "text": "The children [[are]] happy." } } },
+    { "who": "luna", "say": "Sing it with me! Man, men. Foot, feet. Child, children. Mouse, mice. Learn the rebels, and English is nice!", "v": { "t": "trick", "text": "Learn the rebels, and English is nice!", "emoji": "🎵" } },
+    { "who": "luna", "say": "Quiz time, farmer Max! Which one is right?", "v": { "t": "quiz", "q": "My little brother lost two ___ this month.", "o": ["tooths", "teeth", "teeths"], "a": 1 } },
+    { "who": "max", "say": "Tooths? Oh wait. Teeth! One tooth, two teeth. No S, just a new vowel!", "v": { "t": "reveal" } },
+    { "who": "max", "say": "Grandpa! We have five sheep, three mice and two very loud children!", "v": { "t": "bubble", "emoji": "🐭" } },
+    { "who": "luna", "say": "Perfect count! Learn the rebels and you'll sound like a pro. Now try the quiz!", "v": { "t": "outro", "big": "Learn the rebels!", "emoji": "🐑" } }
+  ]
+}

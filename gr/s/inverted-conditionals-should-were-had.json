@@ -1,0 +1,24 @@
+{
+  "id": "inverted-conditionals-should-were-had",
+  "title": "Five-Star Butler School",
+  "vibe": "city",
+  "beats": [
+    { "who": "luna", "say": "Welcome to the Grand Royal Hotel, where even the grammar wears a tuxedo. Max is our new butler!", "v": { "t": "hook", "big": "Five-star grammar", "emoji": "🎩" } },
+    { "who": "max", "say": "Good evening, madam! Hadn't I seen your car, I would have missed you!", "v": { "t": "wrong", "text": "Hadn't I seen your car, I would have missed you." } },
+    { "who": "luna", "say": "Darling, posh inversion never uses contractions. Had I not seen your car.", "v": { "t": "fix", "text": "[[Had I not]] seen your car, I would have missed you." } },
+    { "who": "max", "say": "Fancy! But where did the if go?", "v": { "t": "bubble", "emoji": "🧐" } },
+    { "who": "luna", "say": "We drop if and flip the subject and the verb. Should, were or had comes first.", "v": { "t": "formula", "parts": ["Should · Were · Had", "subject", "verb..., main clause"] } },
+    { "who": "luna", "say": "Three magic doors. Should for a future maybe. Were for an unreal present. Had for an unreal past.", "v": { "t": "list", "items": ["Should: if by chance", "Were: unreal present", "Had: unreal past"], "emoji": "🗝️" } },
+    { "who": "luna", "say": "Should you need anything, simply ring the bell.", "v": { "t": "example", "text": "[[Should you need]] anything, simply ring the bell.", "tag": "+" } },
+    { "who": "max", "say": "Were I a millionaire, I would live in this hotel forever!", "v": { "t": "example", "text": "[[Were I]] a millionaire, I would live here!", "tag": "+" } },
+    { "who": "luna", "say": "Had the chef not burnt the soup, dinner would have been perfect.", "v": { "t": "example", "text": "[[Had the chef not]] burnt the soup, dinner would have been perfect.", "tag": "-" } },
+    { "who": "max", "say": "Should the guests complain, would you blame me?", "v": { "t": "example", "text": "[[Should the guests]] complain, would you blame me?", "tag": "?" } },
+    { "who": "luna", "say": "Same meaning, more elegance. Here's the upgrade.", "v": { "t": "compare", "a": { "label": "Standard", "text": "If I were you, I'd relax." }, "b": { "label": "Five-star", "text": "[[Were I]] you, I'd relax." } } },
+    { "who": "luna", "say": "And careful! Even with I or he, inversion uses were, never was.", "v": { "t": "bubble", "emoji": "⚠️" } },
+    { "who": "luna", "say": "Remember: drop the if, flip the pair, and look elegant everywhere!", "v": { "t": "trick", "text": "Drop IF, flip the pair, look elegant!", "emoji": "💎" } },
+    { "who": "luna", "say": "Final test, butler! Blank you require a taxi, please call reception.", "v": { "t": "quiz", "q": "___ you require a taxi, please call reception.", "o": ["Should", "Had", "Was"], "a": 0 } },
+    { "who": "max", "say": "Had? No, it's about the future... Should! Should you require a taxi!", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "Bravo! Should for a polite maybe. You may keep the tuxedo.", "v": { "t": "bubble", "emoji": "🤵" } },
+    { "who": "luna", "say": "Should, were, had. Drop the if and shine. Now try the quiz!", "v": { "t": "outro", "big": "Drop IF. Flip. Shine.", "emoji": "✨" } }
+  ]
+}

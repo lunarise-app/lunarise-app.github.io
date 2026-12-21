@@ -1,0 +1,22 @@
+{
+  "id": "noun-preposition",
+  "title": "Breaking news: preposition crisis!",
+  "vibe": "city",
+  "beats": [
+    { "who": "luna", "say": "Breaking news! A shocking increase in wrong prepositions! Over to our reporter, Max.", "v": { "t": "hook", "big": "BREAKING: preposition crisis!", "emoji": "📺" } },
+    { "who": "max", "say": "Thanks, Luna! The reason of the chaos is still unknown!", "v": { "t": "wrong", "text": "The reason of the chaos is unknown." } },
+    { "who": "luna", "say": "Max, we're live! It's reason for. The reason for the chaos.", "v": { "t": "fix", "text": "The reason [[for]] the chaos is unknown." } },
+    { "who": "luna", "say": "Many nouns come with their own preposition, like a best friend. Noun, preposition, then a noun or an i-n-g verb.", "v": { "t": "formula", "parts": ["noun", "fixed preposition", "noun / verb-ing"] } },
+    { "who": "luna", "say": "Today's headlines. Reason for. Increase in. Solution to. Advantage of. Learn them as chunks!", "v": { "t": "list", "items": ["reason for", "increase in", "solution to", "advantage of"], "emoji": "📰" } },
+    { "who": "max", "say": "Update! Experts found a solution of the problem!", "v": { "t": "wrong", "text": "Experts found a solution of the problem." } },
+    { "who": "luna", "say": "Solution to! Like a key to a door.", "v": { "t": "fix", "text": "Experts found a solution [[to]] the problem." } },
+    { "who": "luna", "say": "In other news, there was a sharp increase in coffee prices. Viewers are crying.", "v": { "t": "example", "text": "There was an [[increase in]] coffee prices.", "tag": "+" } },
+    { "who": "max", "say": "Sadly, scientists say there's still no cure for Monday mornings.", "v": { "t": "example", "text": "There's no [[cure for]] Monday mornings.", "tag": "-" } },
+    { "who": "luna", "say": "Sports desk! The rain had a huge effect on the football match.", "v": { "t": "example", "text": "The rain had an [[effect on]] the match.", "tag": "+" } },
+    { "who": "max", "say": "And our viewers ask, what's the reason for the delay?", "v": { "t": "example", "text": "What's the [[reason for]] the delay?", "tag": "?" } },
+    { "who": "luna", "say": "Memory trick. Rise in, cause of, effect on, solution to, reason for. Learn the chunk, score more!", "v": { "t": "trick", "text": "Learn the chunk: noun + preposition!", "emoji": "🧩" } },
+    { "who": "luna", "say": "Viewer quiz! Her reason blank resigning was a better offer.", "v": { "t": "quiz", "q": "Her reason ___ resigning was a better offer.", "o": ["of", "for", "to"], "a": 1 } },
+    { "who": "luna", "say": "Max guessed of, but reason always teams up with for. Her reason for resigning!", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "That's the news! Learn the chunks, then try the quiz!", "v": { "t": "outro", "big": "Stay tuned, learn chunks!", "emoji": "🗞️" } }
+  ]
+}

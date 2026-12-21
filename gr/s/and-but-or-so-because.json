@@ -1,0 +1,24 @@
+{
+  "id": "and-but-or-so-because",
+  "title": "Chef Max cooks with five tiny words",
+  "vibe": "food",
+  "beats": [
+    { "who": "luna", "say": "Welcome to Sentence Kitchen! Today Chef Max cooks with only five tiny ingredients.", "v": { "t": "hook", "big": "Sentence Kitchen is LIVE", "emoji": "👨‍🍳" } },
+    { "who": "max", "say": "I am hungry. I make soup. Soup is hot. I eat it. Help, I sound like a robot!", "v": { "t": "bubble", "emoji": "🤖" } },
+    { "who": "luna", "say": "Robot English! Let's glue those ideas together with and, but, or, so and because.", "v": { "t": "bubble", "emoji": "🥣" } },
+    { "who": "luna", "say": "And adds. But shows a contrast. Or gives a choice. So is the result. Because is the reason.", "v": { "t": "list", "items": ["and: add", "but: contrast", "or: choice", "so: result · because: reason"], "emoji": "🧂" } },
+    { "who": "luna", "say": "The recipe: first idea, a linking word, then the second idea.", "v": { "t": "formula", "parts": ["Idea 1", "and / but / or / so / because", "Idea 2"] } },
+    { "who": "max", "say": "Easy! I ate a sandwich so I was hungry!", "v": { "t": "wrong", "text": "I ate a sandwich so I was hungry." } },
+    { "who": "luna", "say": "Backwards, chef! Hunger is the reason, so use because. I ate a sandwich because I was hungry.", "v": { "t": "fix", "text": "I ate a sandwich [[because]] I was hungry." } },
+    { "who": "max", "say": "Reason, because. Result, so. Okay, plating now!", "v": { "t": "bubble", "emoji": "🍽️" } },
+    { "who": "luna", "say": "Taste this one. The soup was spicy, but I loved it.", "v": { "t": "example", "text": "The soup was spicy, [[but]] I loved it.", "tag": "+" } },
+    { "who": "max", "say": "It was late, so we ordered pizza. Chef's secret!", "v": { "t": "example", "text": "It was late, [[so]] we ordered pizza.", "tag": "+" } },
+    { "who": "luna", "say": "Choices? Do you want tea or coffee?", "v": { "t": "example", "text": "Do you want tea [[or]] coffee?", "tag": "?" } },
+    { "who": "luna", "say": "Secret spice: in negatives, use or. I don't eat meat or fish.", "v": { "t": "example", "text": "I don't eat meat [[or]] fish.", "tag": "-" } },
+    { "who": "luna", "say": "Memory trick! Because looks back to the reason. So looks forward to the result.", "v": { "t": "trick", "text": "Because looks back. So looks forward.", "emoji": "🔁" } },
+    { "who": "luna", "say": "Taste test! Which word goes in the pot?", "v": { "t": "quiz", "q": "It was raining, ___ we stayed home.", "o": ["because", "so", "or"], "a": 1 } },
+    { "who": "luna", "say": "So! Staying home is the result of the rain. Because needs a reason after it.", "v": { "t": "reveal" } },
+    { "who": "max", "say": "I was hungry, so I cooked, and it was delicious because I'm a genius!", "v": { "t": "bubble", "emoji": "😋" } },
+    { "who": "luna", "say": "Five little words, one smooth sentence. Now try the quiz, and enjoy your meal!", "v": { "t": "outro", "big": "Five words. Zero robots.", "emoji": "🍲" } }
+  ]
+}

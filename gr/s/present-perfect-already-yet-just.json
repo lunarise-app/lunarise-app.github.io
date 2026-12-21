@@ -1,0 +1,24 @@
+{
+  "id": "present-perfect-already-yet-just",
+  "title": "Rocket launch: just, already, yet",
+  "vibe": "space",
+  "beats": [
+    { "who": "luna", "say": "Sixty seconds to launch! Captain Max, is the rocket ready?", "v": { "t": "hook", "big": "Launch in 60 seconds!", "emoji": "🚀" } },
+    { "who": "max", "say": "Yes! I've fuelled yet the rocket, and I've finished just the checklist!", "v": { "t": "wrong", "text": "I've fuelled yet the rocket." } },
+    { "who": "luna", "say": "Mission control here! Yet never sits there. For sooner than expected, use already, in the middle.", "v": { "t": "fix", "text": "I've [[already]] fuelled the rocket." } },
+    { "who": "luna", "say": "And just also goes in the middle. I've just finished the checklist.", "v": { "t": "fix", "text": "I've [[just]] finished the checklist." } },
+    { "who": "luna", "say": "The formula: have or has, then just or already, then the past participle.", "v": { "t": "formula", "parts": ["have / has", "just / already", "past participle"] } },
+    { "who": "max", "say": "Okay, but where does yet go?", "v": { "t": "bubble", "emoji": "🤔" } },
+    { "who": "luna", "say": "Yet waits at the end, in questions and negatives. Have you checked the engines yet?", "v": { "t": "example", "text": "Have you checked the engines [[yet]]?", "tag": "?" } },
+    { "who": "max", "say": "Oops. I haven't checked them yet!", "v": { "t": "example", "text": "I [[haven't]] checked them [[yet]].", "tag": "-" } },
+    { "who": "luna", "say": "Just means a moment ago. Houston, we've just left Earth!", "v": { "t": "example", "text": "We've [[just]] left Earth!", "tag": "+" } },
+    { "who": "max", "say": "And already is sooner than expected. I've already eaten all the space snacks!", "v": { "t": "example", "text": "I've [[already]] eaten the snacks.", "tag": "+" } },
+    { "who": "luna", "say": "All three link the past to now. It happened, and it matters right now.", "v": { "t": "timeline", "k": "arc", "lab": "Past action, result now" } },
+    { "who": "luna", "say": "Quick recap. Just, a moment ago. Already, earlier than expected. Yet, questions and negatives.", "v": { "t": "list", "items": ["just · a moment ago", "already · earlier than expected", "yet · questions and negatives"], "emoji": "🛰️" } },
+    { "who": "luna", "say": "Rhyme time: just and already sit in the middle, yet waits at the end of the riddle!", "v": { "t": "trick", "text": "Just and already: middle. Yet: the end!", "emoji": "🌙" } },
+    { "who": "luna", "say": "Quiz! I've blank seen your message. I'll reply now.", "v": { "t": "quiz", "q": "I've ___ seen your message. I'll reply now.", "o": ["yet", "just", "still"], "a": 1 } },
+    { "who": "luna", "say": "Just! It happened a moment ago. And yet can't sit in the middle of a positive sentence.", "v": { "t": "reveal" } },
+    { "who": "max", "say": "Engines checked, snacks gone. We've just launched!", "v": { "t": "bubble", "emoji": "🌌" } },
+    { "who": "luna", "say": "Just and already in the middle, yet at the end. Now try the quiz!", "v": { "t": "outro", "big": "Mission: grammar complete!", "emoji": "🪐" } }
+  ]
+}

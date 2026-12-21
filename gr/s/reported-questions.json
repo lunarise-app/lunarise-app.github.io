@@ -1,0 +1,23 @@
+{
+  "id": "reported-questions",
+  "title": "Who stole the cookie? The interrogation",
+  "vibe": "detective",
+  "beats": [
+    { "who": "luna", "say": "Detective Luna here. A cookie went missing. Max was questioned. So, what did they ask?", "v": { "t": "hook", "big": "Who Stole the Cookie?", "emoji": "🕵️" } },
+    { "who": "max", "say": "The officer asked where was I at midnight!", "v": { "t": "wrong", "text": "She asked where was I at midnight." } },
+    { "who": "luna", "say": "Suspicious word order! Reported questions use statement order. She asked where I was.", "v": { "t": "fix", "text": "She asked where [[I was]] at midnight." } },
+    { "who": "luna", "say": "Asked, then a question word or if, then subject and verb. And step the tense back.", "v": { "t": "formula", "parts": ["asked (me)", "question word / if", "subject + verb", "tense back"] } },
+    { "who": "luna", "say": "Direct, where do you live? Reported, she asked where I lived. No do!", "v": { "t": "compare", "a": { "label": "Direct", "text": "'Where do you live?'" }, "b": { "label": "Reported", "text": "She asked where [[I lived]]." } } },
+    { "who": "max", "say": "Then he asked me do I like cookies.", "v": { "t": "wrong", "text": "He asked me do I like cookies." } },
+    { "who": "luna", "say": "Yes or no question? Use if or whether. So say, he asked if I liked cookies.", "v": { "t": "fix", "text": "He asked [[if I liked]] cookies." } },
+    { "who": "luna", "say": "Another one. He asked me what time the film started.", "v": { "t": "example", "text": "He asked me what time [[the film started]].", "tag": "+" } },
+    { "who": "max", "say": "And she wanted to know why I had crumbs on my shirt.", "v": { "t": "example", "text": "She wanted to know why [[I had]] crumbs on my shirt.", "tag": "+" } },
+    { "who": "luna", "say": "Negatives work the same way. He asked why I hadn't called.", "v": { "t": "example", "text": "He asked why [[I hadn't called]].", "tag": "-" } },
+    { "who": "luna", "say": "Detective's trick. Drop the do, use statement order, step the tense back.", "v": { "t": "trick", "text": "Drop the do, statement order, step back!", "emoji": "🔍" } },
+    { "who": "luna", "say": "Quiz! She asked me where I blank.", "v": { "t": "quiz", "q": "She asked me where I ___.", "o": ["did live", "lived", "do live"], "a": 1 } },
+    { "who": "max", "say": "Did live? No, no do! She asked where I lived.", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "Case closed. One last question though. Why is there chocolate on your face?", "v": { "t": "bubble", "emoji": "🍪" } },
+    { "who": "max", "say": "She asked why there was chocolate on my face. I want my lawyer!", "v": { "t": "bubble", "emoji": "😳" } },
+    { "who": "luna", "say": "Statement order, no do, tense back. Now try the quiz!", "v": { "t": "outro", "big": "Solve the quiz!", "emoji": "🧩" } }
+  ]
+}

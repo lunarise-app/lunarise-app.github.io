@@ -1,0 +1,25 @@
+{
+  "id": "passive-all-tenses",
+  "title": "Breaking news: the mystery bridge",
+  "vibe": "city",
+  "beats": [
+    { "who": "luna", "say": "Breaking news! A mystery bridge is being built downtown, and nobody knows who's building it!", "v": { "t": "hook", "big": "BREAKING: Who did it?!", "emoji": "📰" } },
+    { "who": "luna", "say": "When the action matters more than the person, we use the passive. Over to Max, live on the scene!", "v": { "t": "bubble", "emoji": "🎙️" } },
+    { "who": "max", "say": "Thanks, Luna! Shocking scenes here. The bridge is building right now!", "v": { "t": "wrong", "text": "The bridge is building right now." } },
+    { "who": "luna", "say": "Max, bridges can't build themselves! The bridge is being built.", "v": { "t": "fix", "text": "The bridge [[is being built]] right now." } },
+    { "who": "luna", "say": "Every tense, one trick. Put the tense into be, then add the past participle.", "v": { "t": "formula", "parts": ["Subject", "be in any tense", "past participle"] } },
+    { "who": "luna", "say": "Think chameleon and rock. Be changes colour for every tense. The participle never moves.", "v": { "t": "trick", "text": "Be changes. The participle stays.", "emoji": "🦎" } },
+    { "who": "max", "say": "Update! The old factory next door has been sold!", "v": { "t": "example", "text": "The old factory [[has been sold]].", "tag": "+" } },
+    { "who": "luna", "say": "And it will be turned into a museum. A pizza museum!", "v": { "t": "example", "text": "It [[will be turned]] into a museum.", "tag": "+" } },
+    { "who": "max", "say": "When I arrived this morning, the road was being repaired.", "v": { "t": "example", "text": "The road [[was being repaired]].", "tag": "+" } },
+    { "who": "luna", "say": "But the final decision hasn't been made yet.", "v": { "t": "example", "text": "The decision [[hasn't been made]] yet.", "tag": "-" } },
+    { "who": "max", "say": "Viewers are asking: all the tickets have been sell?", "v": { "t": "wrong", "text": "All the tickets have been sell." } },
+    { "who": "luna", "say": "Participle, Max! Sold. All the tickets have been sold.", "v": { "t": "fix", "text": "All the tickets have been [[sold]]." } },
+    { "who": "luna", "say": "Questions? The first helper jumps to the front. Will the bridge be finished by Monday?", "v": { "t": "example", "text": "[[Will]] the bridge [[be finished]] by Monday?", "tag": "?" } },
+    { "who": "luna", "say": "Speed tour: is built, was built, is being built, has been built, will be built.", "v": { "t": "list", "items": ["is built · was built", "is being built", "has been built", "will be built"], "emoji": "🏗️" } },
+    { "who": "luna", "say": "News quiz! Fill the gap.", "v": { "t": "quiz", "q": "The hotel ___ renovated at the moment.", "o": ["is being", "is", "has being"], "a": 0 } },
+    { "who": "luna", "say": "Is being! At the moment means continuous, so it's being renovated.", "v": { "t": "reveal" } },
+    { "who": "max", "say": "This just in: mystery solved! The bridge was built by Luna!", "v": { "t": "bubble", "emoji": "🌉" } },
+    { "who": "luna", "say": "Be in any tense, plus a past participle. Now try the quiz. That's the news!", "v": { "t": "outro", "big": "All tenses. One trick.", "emoji": "📺" } }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "too-vs-enough",
+  "title": "Rollercoaster check: tall enough?",
+  "vibe": "party",
+  "beats": [
+    { "who": "luna", "say": "Max wants to ride the Mega Dragon coaster. But first, the height check!", "v": { "t": "hook", "big": "Are you tall enough?!", "emoji": "🎢" } },
+    { "who": "max", "say": "Relax, I'm enough tall! Let me on!", "v": { "t": "wrong", "text": "I'm enough tall!" } },
+    { "who": "luna", "say": "Enough comes after the adjective. I'm tall enough!", "v": { "t": "fix", "text": "I'm [[tall enough]]!" } },
+    { "who": "luna", "say": "The park map. Too goes before the adjective. Enough goes after the adjective, but before a noun.", "v": { "t": "formula", "parts": ["too + adjective", "adjective + enough", "enough + noun"] } },
+    { "who": "luna", "say": "Too means more than is good. Enough means the right amount.", "v": { "t": "compare", "a": { "label": "Too: more than OK", "text": "This ride is [[too fast]] for me." }, "b": { "label": "Enough: just right", "text": "I'm [[old enough]] to ride." } } },
+    { "who": "max", "say": "And I'm brave enough to ride it. Probably.", "v": { "t": "example", "text": "I'm [[brave enough]] to ride it!", "tag": "+" } },
+    { "who": "luna", "say": "Hmm, sorry. You aren't tall enough for the Mega Dragon. One centimetre short!", "v": { "t": "example", "text": "You [[aren't tall enough]] for this ride.", "tag": "-" } },
+    { "who": "max", "say": "What?! Fine. We have time enough for another ride, then!", "v": { "t": "wrong", "text": "We have time enough for another ride." } },
+    { "who": "luna", "say": "With nouns, enough jumps to the front. Enough time!", "v": { "t": "fix", "text": "We have [[enough time]] for another ride." } },
+    { "who": "max", "say": "Do we have enough money for cotton candy?", "v": { "t": "example", "text": "Do we have [[enough money]] for candy?", "tag": "?" } },
+    { "who": "luna", "say": "Yes! And careful, this hot chocolate is too hot to drink. Wait a minute!", "v": { "t": "example", "text": "It's [[too hot]] to drink.", "tag": "+" } },
+    { "who": "luna", "say": "Memory trick. Too goes first, enough comes last. With nouns, enough jumps in fast!", "v": { "t": "trick", "text": "TOO goes first, ENOUGH comes last!", "emoji": "📏" } },
+    { "who": "luna", "say": "Ride quiz! He isn't blank to drive.", "v": { "t": "quiz", "q": "He isn't ___ to drive.", "o": ["enough old", "old enough", "old too"], "a": 1 } },
+    { "who": "luna", "say": "Max picked enough old, but enough follows the adjective. He isn't old enough to drive!", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "Too before, enough after. Now ride straight to the quiz!", "v": { "t": "outro", "big": "Just enough grammar!", "emoji": "🎡" } }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "deduction-in-the-present-must-might-cant",
+  "title": "Midnight Cabin: What's Scratching?",
+  "vibe": "nature",
+  "beats": [
+    { "who": "luna", "say": "Midnight. A cabin in the woods. Something is scratching at the door...", "v": { "t": "hook", "big": "What's that noise?!", "emoji": "👻" } },
+    { "who": "max", "say": "It mustn't be the wind! The wind doesn't have claws!", "v": { "t": "wrong", "text": "It mustn't be the wind!" } },
+    { "who": "luna", "say": "Shh! When you're sure something is false, say can't. It can't be the wind.", "v": { "t": "fix", "text": "It [[can't]] be the wind!" } },
+    { "who": "max", "say": "Okay, then what is it? A ghost? A bear?", "v": { "t": "bubble", "emoji": "😱" } },
+    { "who": "luna", "say": "Guessing grammar! Subject, then must, might or can't, then the base verb. Usually be.", "v": { "t": "formula", "parts": ["Subject", "must / might / can't", "base verb"] } },
+    { "who": "luna", "say": "Three levels. Must means I'm sure. Might means maybe. Can't means no way.", "v": { "t": "list", "items": ["must: I'm sure", "might: maybe", "can't: no way"], "emoji": "📊" } },
+    { "who": "max", "say": "I can hear growling. It must be a bear!", "v": { "t": "example", "text": "It [[must be]] a bear!", "tag": "+" } },
+    { "who": "luna", "say": "Or it might be the neighbour's dog. He's always lost.", "v": { "t": "example", "text": "It [[might be]] the neighbour's dog.", "tag": "+" } },
+    { "who": "max", "say": "It can't be a ghost. Ghosts don't scratch, right?", "v": { "t": "example", "text": "It [[can't be]] a ghost.", "tag": "-" } },
+    { "who": "luna", "say": "Could it be a person? I can smell pizza...", "v": { "t": "example", "text": "[[Could]] it [[be]] a person?", "tag": "?" } },
+    { "who": "luna", "say": "Careful! Mustn't means it's forbidden. Can't means it's impossible.", "v": { "t": "compare", "a": { "label": "Rule", "text": "You [[mustn't]] open the door!" }, "b": { "label": "Guess", "text": "It [[can't]] be a ghost." } } },
+    { "who": "luna", "say": "Must is sure, can't is no, might sits in the middle, so-so.", "v": { "t": "trick", "text": "Must: sure. Can't: no. Might: so-so.", "emoji": "🔦" } },
+    { "who": "luna", "say": "The door opens. A man is holding a pizza box. He, blank, be the delivery guy!", "v": { "t": "quiz", "q": "He's holding a pizza box. He ___ be the delivery guy!", "o": ["can't", "must", "mustn't"], "a": 1 } },
+    { "who": "max", "say": "Must! A pizza box means I'm sure. And I'm starving!", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "Mystery solved. Must, because we're sure. Not a ghost, just pepperoni!", "v": { "t": "bubble", "emoji": "🍕" } },
+    { "who": "luna", "say": "Must, might, can't. Guess like a pro! Now try the quiz!", "v": { "t": "outro", "big": "Must, might or can't?", "emoji": "🕯️" } }
+  ]
+}

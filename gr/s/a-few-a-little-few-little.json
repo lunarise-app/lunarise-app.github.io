@@ -1,0 +1,22 @@
+{
+  "id": "a-few-a-little-few-little",
+  "title": "Max's Pancake Show: a few or a little?",
+  "vibe": "food",
+  "beats": [
+    { "who": "luna", "say": "Welcome to Cooking with Luna! Tonight, Max's famous pancakes. Probably.", "v": { "t": "hook", "big": "Max's Pancake Show", "emoji": "🥞" } },
+    { "who": "max", "say": "First, add a few milk and a little eggs!", "v": { "t": "wrong", "text": "Add a few milk and a little eggs." } },
+    { "who": "luna", "say": "Stop the pan! Eggs you can count, so a few eggs. Milk you can't count, so a little milk.", "v": { "t": "fix", "text": "Add [[a little]] milk and [[a few]] eggs." } },
+    { "who": "luna", "say": "The recipe. A few with plural nouns. A little with uncountable nouns.", "v": { "t": "formula", "parts": ["a few + plural noun", "a little + uncountable noun"] } },
+    { "who": "luna", "say": "Add a few strawberries on top. Count them. One, two, three.", "v": { "t": "example", "text": "Add [[a few]] strawberries on top.", "tag": "+" } },
+    { "who": "max", "say": "And a little sugar. Okay, a little more. Okay, a lot.", "v": { "t": "example", "text": "Add [[a little]] sugar.", "tag": "+" } },
+    { "who": "luna", "say": "Now the secret ingredient. Take away the a, and the meaning turns negative. Not enough!", "v": { "t": "compare", "a": { "label": "a few = some 😊", "text": "[[A few]] people came. Nice party!" }, "b": { "label": "few = not enough 😟", "text": "[[Few]] people came. So sad." } } },
+    { "who": "max", "say": "Oh no. Few people are watching our show?", "v": { "t": "bubble", "emoji": "😱" } },
+    { "who": "luna", "say": "Relax, quite a few people are watching! Quite a few means a good number.", "v": { "t": "bubble", "emoji": "📈" } },
+    { "who": "luna", "say": "And little time means almost none. We have little time, the pancake is burning!", "v": { "t": "example", "text": "We have [[little]] time. It's burning!", "tag": "-" } },
+    { "who": "luna", "say": "Quick check. Eggs and minutes, you count. Milk and money, you don't.", "v": { "t": "list", "items": ["🥚 a few eggs", "⏱️ a few minutes", "🥛 a little milk", "💰 a little money"] } },
+    { "who": "luna", "say": "Trick! The little a is a smile. With a, happy. Without a, sad.", "v": { "t": "trick", "text": "With 'a' = 😊  Without 'a' = 😟", "emoji": "🙂" } },
+    { "who": "luna", "say": "Taste test quiz! She speaks blank Chinese. Enough to order food.", "v": { "t": "quiz", "q": "She speaks ___ Chinese, enough to order food.", "o": ["a few", "a little", "few"], "a": 1 } },
+    { "who": "max", "say": "A few? No wait, a little! You can't count a language.", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "A few for things you count, a little for things you can't. Now try the quiz!", "v": { "t": "outro", "big": "Chef's kiss!", "emoji": "👩‍🍳" } }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "yes-no-questions-and-short-answers",
+  "title": "The 3-word answer that gets you hired",
+  "vibe": "city",
+  "beats": [
+    { "who": "luna", "say": "Job interview! Ten seconds on the clock. Can you answer in just three words?", "v": { "t": "hook", "big": "Three words. Hired.", "emoji": "💼" } },
+    { "who": "max", "say": "Easy. Suit on, hair perfect. But first, my question. You are the boss?", "v": { "t": "wrong", "text": "You are the boss?" } },
+    { "who": "luna", "say": "Flip it! In questions, be jumps in front of the subject. Are you the boss?", "v": { "t": "fix", "text": "[[Are you]] the boss?" } },
+    { "who": "max", "say": "Got it. Next one. You like pizza? Free pizza on Fridays?", "v": { "t": "wrong", "text": "You like pizza?" } },
+    { "who": "luna", "say": "No helper verb in the sentence? Call do! Do you like pizza?", "v": { "t": "fix", "text": "[[Do you]] like pizza?" } },
+    { "who": "luna", "say": "The rule: a helper verb first, like is, do or can. Then the subject, then the rest.", "v": { "t": "formula", "parts": ["Am / Is / Are / Do / Can", "subject", "rest?"] } },
+    { "who": "luna", "say": "And the answer? Don't repeat everything. Just yes or no, a pronoun, and the helper.", "v": { "t": "list", "items": ["Yes, I am.", "No, I'm not.", "Yes, I do.", "No, I don't."], "emoji": "✅" } },
+    { "who": "luna", "say": "Is your flat near the station? Yes, it is. Short and sweet!", "v": { "t": "example", "text": "[[Is]] your flat near the station?", "tag": "?" } },
+    { "who": "max", "say": "Can you start on Monday? Yes, I can! Look at me, so professional.", "v": { "t": "example", "text": "Can you start Monday? [[Yes, I can.]]", "tag": "+" } },
+    { "who": "luna", "say": "Does she work here? No, she doesn't. Negative answers love short forms.", "v": { "t": "example", "text": "Does she work here? [[No, she doesn't.]]", "tag": "-" } },
+    { "who": "max", "say": "Wait, so can I say yes, I'm? It's shorter!", "v": { "t": "bubble", "emoji": "🤨" } },
+    { "who": "luna", "say": "Nope! Yes answers never shrink. Yes, I am. Full and proud.", "v": { "t": "bubble", "emoji": "💪" } },
+    { "who": "luna", "say": "Trick: it's ping-pong. The helper verb in the question bounces back in the answer.", "v": { "t": "trick", "text": "The same helper verb bounces back!", "emoji": "🏓" } },
+    { "who": "luna", "say": "Final interview question! Pick the right answer.", "v": { "t": "quiz", "q": "Does she like music? Yes, she ___.", "o": ["likes", "does", "is"], "a": 1 } },
+    { "who": "max", "say": "Likes! Oh wait, ping-pong. Does comes back. Yes, she does!", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "Helper first, helper back. You're hired! Now try the quiz!", "v": { "t": "outro", "big": "You're hired!", "emoji": "🎉" } }
+  ]
+}

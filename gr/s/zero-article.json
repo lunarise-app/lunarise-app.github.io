@@ -1,0 +1,23 @@
+{
+  "id": "zero-article",
+  "title": "BREAKING: Too Many THEs in Town!",
+  "vibe": "city",
+  "beats": [
+    { "who": "luna", "say": "Breaking news! One tiny word is causing chaos all over town. Max is live on the scene!", "v": { "t": "hook", "big": "Breaking News: THE Overload", "emoji": "📺" } },
+    { "who": "max", "say": "Thanks, Luna! Here, the life is hard. The people love the football and the coffee!", "v": { "t": "wrong", "text": "The life is hard. The people love the football." } },
+    { "who": "luna", "say": "Back to the studio! General ideas need no article. Life is hard. People love football!", "v": { "t": "fix", "text": "[[Life]] is hard. [[People]] love [[football]]." } },
+    { "who": "max", "say": "No the at all? My sentences feel naked!", "v": { "t": "bubble", "emoji": "😳" } },
+    { "who": "luna", "say": "Talking about things in general? Plural or uncountable noun, and no article. Simple!", "v": { "t": "formula", "parts": ["general idea", "plural / uncountable noun", "no article"] } },
+    { "who": "luna", "say": "Also no article for names, languages, meals, sports and lots of fixed phrases like by bus.", "v": { "t": "list", "items": ["names and languages", "meals: breakfast, lunch", "sports: football", "by bus, at work"], "emoji": "📰" } },
+    { "who": "max", "say": "Health report! Bananas are full of energy!", "v": { "t": "example", "text": "[[Bananas]] are full of energy.", "tag": "+" } },
+    { "who": "luna", "say": "Pet report. Cats don't like cold water. Shocking, I know.", "v": { "t": "example", "text": "[[Cats]] don't like cold water.", "tag": "-" } },
+    { "who": "max", "say": "Viewer question! Do you play football at weekends?", "v": { "t": "example", "text": "Do you play [[football]] at weekends?", "tag": "?" } },
+    { "who": "luna", "say": "And meals! We usually have breakfast at seven. No the!", "v": { "t": "example", "text": "We usually have [[breakfast]] at seven.", "tag": "+" } },
+    { "who": "luna", "say": "But something specific? The comes back. I like animals. I like the animals in this zoo.", "v": { "t": "compare", "a": { "label": "general", "text": "I like [[animals]]." }, "b": { "label": "specific", "text": "I like [[the]] animals in this zoo." } } },
+    { "who": "luna", "say": "Memory trick! General and wide? Leave the outside!", "v": { "t": "trick", "text": "General and wide? Leave 'the' outside!", "emoji": "🚪" } },
+    { "who": "luna", "say": "Pop quiz for our viewers at home!", "v": { "t": "quiz", "q": "She speaks ___ fluently.", "o": ["the French", "French", "a French"], "a": 1 } },
+    { "who": "max", "say": "The French? No, languages go solo. Just French!", "v": { "t": "reveal" } },
+    { "who": "max", "say": "This is Max, reporting live. Life is good, and coffee is better!", "v": { "t": "bubble", "emoji": "🎤" } },
+    { "who": "luna", "say": "That's the news! General ideas, no article. Now try the quiz!", "v": { "t": "outro", "big": "General? No article!", "emoji": "📺" } }
+  ]
+}

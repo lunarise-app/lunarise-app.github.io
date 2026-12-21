@@ -1,0 +1,24 @@
+{
+  "id": "much-many-a-lot-of",
+  "title": "Shopping haul: much, many, a lot of",
+  "vibe": "city",
+  "beats": [
+    { "who": "luna", "say": "Shopping haul time! Max went to the supermarket. Let's see!", "v": { "t": "hook", "big": "Massive shopping haul!", "emoji": "🛒" } },
+    { "who": "max", "say": "Look! I bought much apples and many milk!", "v": { "t": "wrong", "text": "I bought much apples and many milk." } },
+    { "who": "luna", "say": "Whoa, mixed up! In positive sentences, just use a lot of. It works with everything!", "v": { "t": "fix", "text": "I bought [[a lot of]] apples and milk." } },
+    { "who": "max", "say": "Then when do I use much and many?", "v": { "t": "bubble", "emoji": "🤔" } },
+    { "who": "luna", "say": "In questions and negatives! Count it? Many, with a plural noun. Can't count it? Much.", "v": { "t": "formula", "parts": ["many + plural noun", "much + uncountable noun", "a lot of + both"] } },
+    { "who": "luna", "say": "So, how many bananas did you buy?", "v": { "t": "example", "text": "How [[many]] bananas did you buy?", "tag": "?" } },
+    { "who": "max", "say": "Six! But I didn't buy much sugar.", "v": { "t": "example", "text": "I didn't buy [[much]] sugar.", "tag": "-" } },
+    { "who": "luna", "say": "Good. And how much money did you spend?", "v": { "t": "example", "text": "How [[much]] money did you spend?", "tag": "?" } },
+    { "who": "max", "say": "Um. A lot of money.", "v": { "t": "example", "text": "I spent [[a lot of]] money.", "tag": "+" } },
+    { "who": "luna", "say": "Countable: apples, eggs, bananas. Uncountable: milk, rice, money, water.", "v": { "t": "list", "items": ["apples · eggs · bananas", "milk · rice", "money · water"], "emoji": "🧺" } },
+    { "who": "luna", "say": "Look. How many eggs? You can count them. How much rice? You can't.", "v": { "t": "compare", "a": { "label": "Countable", "text": "How [[many]] eggs?" }, "b": { "label": "Uncountable", "text": "How [[much]] rice?" } } },
+    { "who": "max", "say": "Ohhh! One egg, two eggs. But one rice, two rice? No way!", "v": { "t": "bubble", "emoji": "🍚" } },
+    { "who": "luna", "say": "Memory trick: count it? Many. Can't count it? Much. A lot of? Works for such and such!", "v": { "t": "trick", "text": "Count it? Many. Can't count it? Much!", "emoji": "🧮" } },
+    { "who": "luna", "say": "Quiz! How blank sisters do you have?", "v": { "t": "quiz", "q": "How ___ sisters do you have?", "o": ["much", "many", "a lot"], "a": 1 } },
+    { "who": "luna", "say": "Many! You can count sisters: one, two, three.", "v": { "t": "reveal" } },
+    { "who": "max", "say": "Haul complete! A lot of snacks, not much money.", "v": { "t": "bubble", "emoji": "🍫" } },
+    { "who": "luna", "say": "Many to count, much for stuff, a lot of for both. Now try the quiz!", "v": { "t": "outro", "big": "Many, much, a lot of!", "emoji": "🛍️" } }
+  ]
+}

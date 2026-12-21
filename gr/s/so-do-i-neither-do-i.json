@@ -1,0 +1,23 @@
+{
+  "id": "so-do-i-neither-do-i",
+  "title": "New school: a best friend in 3 words",
+  "vibe": "school",
+  "beats": [
+    { "who": "luna", "say": "First day at a new school! Max needs a best friend, in three words.", "v": { "t": "hook", "big": "Friend in 3 words?", "emoji": "🎒" } },
+    { "who": "luna", "say": "Let's practise. I'll be the new kid. I love pizza!", "v": { "t": "bubble", "emoji": "🍕" } },
+    { "who": "max", "say": "Me too! So I do!", "v": { "t": "wrong", "text": "'I love pizza.' 'So I do.'" } },
+    { "who": "luna", "say": "Close! Flip it. Helper verb first, then you. So do I!", "v": { "t": "fix", "text": "'I love pizza.' '[[So do I]].'" } },
+    { "who": "luna", "say": "To agree with a positive, say so, then the helper verb, then the subject.", "v": { "t": "formula", "parts": ["So", "auxiliary", "subject"] } },
+    { "who": "luna", "say": "Now a negative one. I don't like homework on Fridays.", "v": { "t": "bubble", "emoji": "📚" } },
+    { "who": "max", "say": "Neither don't I!", "v": { "t": "wrong", "text": "'I don't like homework.' 'Neither don't I.'" } },
+    { "who": "luna", "say": "Neither is already negative, so the verb stays positive. Neither do I.", "v": { "t": "fix", "text": "'I don't like homework.' '[[Neither do I]].'" } },
+    { "who": "luna", "say": "Copy the helper from the first sentence. Am, so am I. Can, so can I. Went, so did I.", "v": { "t": "list", "items": ["I'm tired. → So am I.", "I can swim. → So can I.", "I went out. → So did I.", "I've been there. → So have I."] } },
+    { "who": "max", "say": "Ooh, let me try. I'm really hungry! And you say, so am I!", "v": { "t": "example", "text": "'I'm really hungry.' '[[So am I]]!'", "tag": "+" } },
+    { "who": "luna", "say": "Yes! And, I didn't understand the question. Nor did I. Nor works just like neither.", "v": { "t": "example", "text": "'I didn't understand.' '[[Nor did I]].'", "tag": "-" } },
+    { "who": "luna", "say": "Trick! So for yes and yes. Neither for no and no. And the helper jumps before the subject.", "v": { "t": "trick", "text": "Yes + yes = SO. No + no = NEITHER.", "emoji": "🤝" } },
+    { "who": "luna", "say": "Quiz! Your new friend says, I can't swim. What do you reply?", "v": { "t": "quiz", "q": "'I can't swim.' '___'", "o": ["So can I.", "Neither can I.", "Neither can't I."], "a": 1 } },
+    { "who": "max", "say": "So can I? No wait! Neither can I. A no needs neither.", "v": { "t": "reveal" } },
+    { "who": "max", "say": "New friend unlocked! We both hate Mondays.", "v": { "t": "bubble", "emoji": "🎉" } },
+    { "who": "luna", "say": "So do I, neither do I. Instant friendship! Now try the quiz!", "v": { "t": "outro", "big": "Friends unlocked!", "emoji": "🫶" } }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "had-better",
+  "title": "Pirate storm: you'd better listen!",
+  "vibe": "ocean",
+  "beats": [
+    { "who": "luna", "say": "Captain Max! A storm is coming and your ship has a hole! What's the plan?", "v": { "t": "hook", "big": "Storm ahead, Captain!", "emoji": "🏴‍☠️" } },
+    { "who": "max", "say": "Arr! You'd better to fix the hole, matey!", "v": { "t": "wrong", "text": "You'd better to fix the hole." } },
+    { "who": "luna", "say": "No to, Captain! Had better takes the base verb. You'd better fix the hole!", "v": { "t": "fix", "text": "You'd better [[fix]] the hole!" } },
+    { "who": "max", "say": "But why had? The storm is now, not in the past!", "v": { "t": "bubble", "emoji": "🤔" } },
+    { "who": "luna", "say": "Sneaky, right? It looks past, but it's about now or soon. Strong advice, or something bad happens!", "v": { "t": "bubble", "emoji": "⚡" } },
+    { "who": "luna", "say": "So: subject, had better, then the base verb. We usually shorten it: you'd better.", "v": { "t": "formula", "parts": ["Subject", "had better ('d better)", "base verb"] } },
+    { "who": "luna", "say": "We'd better grab the treasure, or the sharks will get it!", "v": { "t": "example", "text": "We'd better [[grab]] the treasure!", "tag": "+" } },
+    { "who": "max", "say": "And the negative? You'd better not touch my parrot!", "v": { "t": "example", "text": "You'd better [[not touch]] my parrot!", "tag": "-" } },
+    { "who": "luna", "say": "Yes! Not goes right after better.", "v": { "t": "bubble", "emoji": "🦜" } },
+    { "who": "max", "say": "So, I have better leave before the waves hit?", "v": { "t": "wrong", "text": "I have better leave now." } },
+    { "who": "luna", "say": "Always had, never have. I'd better leave now. Run, Captain!", "v": { "t": "fix", "text": "[[I'd better]] leave now." } },
+    { "who": "luna", "say": "Compare it with should. Should is friendly advice. Had better is a warning with a shark behind it.", "v": { "t": "compare", "a": { "label": "Friendly", "text": "You [[should]] try the fish." }, "b": { "label": "Warning!", "text": "You'd [[better]] swim faster!" } } },
+    { "who": "luna", "say": "Questions are rare. Pirates might say: hadn't we better tell the captain?", "v": { "t": "example", "text": "[[Hadn't we better]] tell the captain?", "tag": "?" } },
+    { "who": "luna", "say": "Memory trick: you'd better do it, or else! No to, no past, just the base!", "v": { "t": "trick", "text": "No 'to', no past, just the base!", "emoji": "⚠️" } },
+    { "who": "luna", "say": "Quiz, crew! Fill the gap.", "v": { "t": "quiz", "q": "It's freezing. You'd better ___ a jacket.", "o": ["to take", "take", "taking"], "a": 1 } },
+    { "who": "max", "say": "To take! Arr, no! Just take! No to on my ship!", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "Had better and the base verb, or the sharks win! Now try the quiz!", "v": { "t": "outro", "big": "No to. Just the base!", "emoji": "🦈" } }
+  ]
+}

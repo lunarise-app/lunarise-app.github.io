@@ -1,0 +1,23 @@
+{
+  "id": "just-recently-lately",
+  "title": "Weather Report: Just, Recently, Lately",
+  "vibe": "nature",
+  "beats": [
+    { "who": "luna", "say": "Good evening! Here's tonight's weather, with Max live on location. Max?", "v": { "t": "hook", "big": "Grammar Weather Report", "emoji": "🌦️" } },
+    { "who": "max", "say": "Thanks, Luna! It has started just to rain. I'm soaking wet!", "v": { "t": "wrong", "text": "It has started just to rain." } },
+    { "who": "luna", "say": "Just goes between has and the past participle. It has just started to rain.", "v": { "t": "fix", "text": "It has [[just started]] to rain." } },
+    { "who": "luna", "say": "Just means a tiny moment ago. Like, five seconds ago.", "v": { "t": "timeline", "k": "point", "lab": "Just: a moment ago" } },
+    { "who": "luna", "say": "Have, then just or recently, then the past participle. Lately usually goes at the end.", "v": { "t": "formula", "parts": ["have", "just / recently", "past participle", "... lately"] } },
+    { "who": "luna", "say": "Just is seconds ago. Recently is not long ago. Lately is the last few weeks, again and again.", "v": { "t": "list", "items": ["just: moments ago", "recently: not long ago", "lately: last few weeks"], "emoji": "⏳" } },
+    { "who": "max", "say": "It's been really windy lately. My umbrella has run away three times!", "v": { "t": "example", "text": "It's been really windy [[lately]].", "tag": "+" } },
+    { "who": "luna", "say": "And temperatures have recently dropped. Bring a jacket!", "v": { "t": "example", "text": "Temperatures have [[recently]] dropped.", "tag": "+" } },
+    { "who": "max", "say": "No problem! I lately bought a new raincoat.", "v": { "t": "wrong", "text": "I lately bought a new raincoat." } },
+    { "who": "luna", "say": "One single event? Use recently, not lately. I recently bought a new raincoat.", "v": { "t": "fix", "text": "I [[recently]] bought a new raincoat." } },
+    { "who": "luna", "say": "Sadly, we haven't seen the sun lately.", "v": { "t": "example", "text": "We haven't seen the sun [[lately]].", "tag": "-" } },
+    { "who": "max", "say": "Viewers, have you seen any rainbows lately?", "v": { "t": "example", "text": "Have you seen any rainbows [[lately]]?", "tag": "?" } },
+    { "who": "luna", "say": "Memory trick! Just is steam, recently is new, lately is a habit you've been through!", "v": { "t": "trick", "text": "Just is steam, recently is new, lately's a habit!", "emoji": "☁️" } },
+    { "who": "luna", "say": "Forecast quiz! Which word fits?", "v": { "t": "quiz", "q": "The plane has ___ landed. It's still moving!", "o": ["just", "lately", "ago"], "a": 0 } },
+    { "who": "max", "say": "Lately? No, it happened seconds ago. Just!", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "That's the forecast! Just, recently, lately. Now try the quiz!", "v": { "t": "outro", "big": "Sunny with a chance of grammar!", "emoji": "☀️" } }
+  ]
+}

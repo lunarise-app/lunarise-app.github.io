@@ -1,0 +1,22 @@
+{
+  "id": "verbs-that-change-meaning-remember-stop-try",
+  "title": "Time machine: look back or look ahead?",
+  "vibe": "space",
+  "beats": [
+    { "who": "luna", "say": "Max built a time machine! But he forgot one tiny thing.", "v": { "t": "hook", "big": "Time machine malfunction!", "emoji": "⏳" } },
+    { "who": "max", "say": "We landed in 2005! Luna, I remember to visit this museum as a kid!", "v": { "t": "wrong", "text": "I remember to visit this museum as a kid." } },
+    { "who": "luna", "say": "That's a memory, so use i-n-g. I remember visiting this museum.", "v": { "t": "fix", "text": "I remember [[visiting]] this museum as a kid." } },
+    { "who": "luna", "say": "Same verb, different meaning. With i-n-g, you look back at a memory. With to, it's a task still ahead.", "v": { "t": "compare", "a": { "label": "-ing: looks back", "text": "I remember [[locking]] the door." }, "b": { "label": "to: looks ahead", "text": "Remember [[to lock]] the door!" } } },
+    { "who": "luna", "say": "This works with remember, forget, stop, try and regret. Pick the form, change the meaning.", "v": { "t": "formula", "parts": ["remember / stop / try", "-ing or to + verb", "new meaning"] } },
+    { "who": "max", "say": "Uh oh. Did I remember to turn off the time machine?", "v": { "t": "example", "text": "Did I [[remember to turn]] it off?", "tag": "?" } },
+    { "who": "max", "say": "Look, it's my grandpa! He stopped to smoke in 2005, and now he's super healthy.", "v": { "t": "wrong", "text": "He stopped to smoke and feels great." } },
+    { "who": "luna", "say": "Uh oh, that means he paused to have a cigarette! You mean he stopped smoking. He quit.", "v": { "t": "fix", "text": "He [[stopped smoking]] and feels great." } },
+    { "who": "luna", "say": "Stop with to means stop in order to do something. We stopped to buy snacks.", "v": { "t": "example", "text": "We [[stopped to buy]] snacks.", "tag": "+" } },
+    { "who": "max", "say": "The machine won't start! I tried restarting it. Nothing!", "v": { "t": "example", "text": "I tried [[restarting]] the machine.", "tag": "+" } },
+    { "who": "luna", "say": "Try with i-n-g is an experiment. Try with to is a big effort. Like, I'm trying to stay calm!", "v": { "t": "example", "text": "I'm [[trying to stay]] calm!", "tag": "+" } },
+    { "who": "luna", "say": "Memory trick. I-n-g looks back, to looks ahead. Past behind you, future in your head!", "v": { "t": "trick", "text": "-ing looks back, TO looks ahead!", "emoji": "🧠" } },
+    { "who": "luna", "say": "Quiz! Don't forget blank the cat before we go!", "v": { "t": "quiz", "q": "Don't forget ___ the cat before we go!", "o": ["feeding", "to feed", "feed"], "a": 1 } },
+    { "who": "luna", "say": "Max picked feeding, but feeding the cat is a task in the future. Don't forget to feed the cat!", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "I-n-g for memories, to for the future. Remember to try the quiz!", "v": { "t": "outro", "big": "Look back or ahead?", "emoji": "🕰️" } }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "each-other-one-another",
+  "title": "Penguins love EACH OTHER",
+  "vibe": "nature",
+  "beats": [
+    { "who": "luna", "say": "Here, in the frozen Antarctic, two penguins meet. And Max is narrating. What could go wrong?", "v": { "t": "hook", "big": "A penguin love story", "emoji": "🐧" } },
+    { "who": "max", "say": "Look! The penguins are hugging themselves. So romantic!", "v": { "t": "wrong", "text": "The penguins are hugging themselves." } },
+    { "who": "luna", "say": "Ha! Themselves means each one hugs its own body. Weird! They're hugging each other!", "v": { "t": "fix", "text": "The penguins are hugging [[each other]]." } },
+    { "who": "luna", "say": "Mirror or bridge? Themselves is a mirror. Each other is a bridge. A to B, and B to A.", "v": { "t": "compare", "a": { "label": "Mirror 🪞", "text": "They looked at [[themselves]]." }, "b": { "label": "Bridge 🌉", "text": "They looked at [[each other]]." } } },
+    { "who": "luna", "say": "Plural subject, then the verb, then each other or one another.", "v": { "t": "formula", "parts": ["plural subject", "verb", "each other / one another"] } },
+    { "who": "max", "say": "Oh! So penguin parents help each other with the egg!", "v": { "t": "example", "text": "The parents help [[each other]] with the egg.", "tag": "+" } },
+    { "who": "luna", "say": "Beautiful. And in the storm, the whole colony keeps one another warm.", "v": { "t": "example", "text": "The colony keeps [[one another]] warm.", "tag": "+" } },
+    { "who": "max", "say": "Wait, one another? Is that different?", "v": { "t": "bubble", "emoji": "🤔" } },
+    { "who": "luna", "say": "Almost the same! One another sounds a bit more formal, and some people prefer it for bigger groups.", "v": { "t": "bubble", "emoji": "💡" } },
+    { "who": "luna", "say": "Meanwhile, these two seals don't like each other at all. Drama on the ice!", "v": { "t": "example", "text": "These two seals [[don't like each other]].", "tag": "-" } },
+    { "who": "max", "say": "Did the penguins meet each other at school? Penguin school?", "v": { "t": "example", "text": "Did they meet [[each other]] at school?", "tag": "?" } },
+    { "who": "luna", "say": "Memory trick! Mirror? Themselves. Bridge? Each other.", "v": { "t": "trick", "text": "Mirror? Themselves. Bridge? Each other!", "emoji": "🌉" } },
+    { "who": "luna", "say": "Quiz! The two friends call blank every day. Pick one!", "v": { "t": "quiz", "q": "The two friends call ___ every day.", "o": ["themselves", "each other", "itself"], "a": 1 } },
+    { "who": "luna", "say": "Each other! Friend A calls B, and B calls A. Max said themselves? That's a very lonely phone call!", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "Two-way action? Each other or one another. Now waddle over to the quiz!", "v": { "t": "outro", "big": "Two-way love: each other", "emoji": "💙" } }
+  ]
+}

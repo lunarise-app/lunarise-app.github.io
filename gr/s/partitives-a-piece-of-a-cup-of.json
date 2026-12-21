@@ -1,0 +1,23 @@
+{
+  "id": "partitives-a-piece-of-a-cup-of",
+  "title": "Shopping haul: a bread? A WHAT?",
+  "vibe": "city",
+  "beats": [
+    { "who": "luna", "say": "Shopping haul time! Max went to the shop all alone. So, what did you buy?", "v": { "t": "hook", "big": "Max's Shopping Haul", "emoji": "🛒" } },
+    { "who": "max", "say": "Okay! I got a bread, and the cashier gave me an advice!", "v": { "t": "wrong", "text": "I got a bread and an advice." } },
+    { "who": "luna", "say": "Uh oh. Bread and advice are uncountable. A loaf of bread, a piece of advice!", "v": { "t": "fix", "text": "I got [[a loaf of]] bread and [[a piece of]] advice." } },
+    { "who": "luna", "say": "The formula: a or a number, then the container or piece, then of, then the noun.", "v": { "t": "formula", "parts": ["a / two", "piece / cup / bottle", "of", "uncountable noun"] } },
+    { "who": "luna", "say": "Haul words! A bottle of water, a slice of pizza, a bar of chocolate, a carton of milk.", "v": { "t": "list", "items": ["a bottle of water", "a slice of pizza", "a bar of chocolate", "a carton of milk"], "emoji": "🧺" } },
+    { "who": "max", "say": "Nice. Oh, and I drank two cup of coffee on the way!", "v": { "t": "wrong", "text": "I drank two cup of coffee." } },
+    { "who": "luna", "say": "The plural goes on the cup, never on the coffee. Two cups of coffee.", "v": { "t": "fix", "text": "I drank two [[cups of]] coffee." } },
+    { "who": "luna", "say": "My grandma always gives me a piece of good advice. Free, too!", "v": { "t": "example", "text": "She gave me [[a piece of]] good advice.", "tag": "+" } },
+    { "who": "max", "say": "Oh no! There isn't a single piece of cake left!", "v": { "t": "example", "text": "There isn't [[a single piece of]] cake left.", "tag": "-" } },
+    { "who": "luna", "say": "Want toast? How many slices of bread do you want?", "v": { "t": "example", "text": "How many [[slices of]] bread do you want?", "tag": "?" } },
+    { "who": "max", "say": "Wait, why can't I just count the bread?", "v": { "t": "bubble", "emoji": "🍞" } },
+    { "who": "luna", "say": "Because bread is stuff, not a thing. You count the loaves or slices instead.", "v": { "t": "bubble", "emoji": "💡" } },
+    { "who": "luna", "say": "Trick: you can't count the tea, but you can count the cup!", "v": { "t": "trick", "text": "Can't count the tea? Count the cup!", "emoji": "☕" } },
+    { "who": "luna", "say": "Haul quiz! Fill the gap.", "v": { "t": "quiz", "q": "Can I have a ___ of chocolate, please?", "o": ["bar", "bread", "cups"], "a": 0 } },
+    { "who": "max", "say": "Cups! No wait, just one. A bar of chocolate! Yum.", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "Count the container, not the stuff. Now try the quiz!", "v": { "t": "outro", "big": "Haul complete!", "emoji": "🛍️" } }
+  ]
+}

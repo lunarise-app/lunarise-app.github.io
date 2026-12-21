@@ -1,0 +1,22 @@
+{
+  "id": "leaving-out-relative-pronouns",
+  "title": "Declutter your sentences!",
+  "vibe": "city",
+  "beats": [
+    { "who": "luna", "say": "Welcome to Declutter Your Sentences! If a word doesn't spark joy, we throw it out!", "v": { "t": "hook", "big": "Does this word spark joy?", "emoji": "✨" } },
+    { "who": "luna", "say": "The film that we watched was amazing. Does that spark joy? Nope! Bye bye.", "v": { "t": "example", "text": "The film ([[that]]) we watched was amazing.", "tag": "+" } },
+    { "who": "max", "say": "Ooh, my turn! The woman lives next door is a vet.", "v": { "t": "wrong", "text": "The woman lives next door is a vet." } },
+    { "who": "luna", "say": "Stop! You threw out an important one. Who is the subject there, so it stays.", "v": { "t": "fix", "text": "The woman [[who]] lives next door is a vet." } },
+    { "who": "max", "say": "So how do I know which ones I can throw away?", "v": { "t": "bubble", "emoji": "🗑️" } },
+    { "who": "luna", "say": "Look after the pronoun. If a new subject comes next, like I or we, the pronoun is an object. Throw it out!", "v": { "t": "formula", "parts": ["noun", "(who / which / that)", "subject", "verb"] } },
+    { "who": "luna", "say": "The cake I made, fine. But the cake that fell on the floor? No new subject. Keep that!", "v": { "t": "compare", "a": { "label": "Object: delete it", "text": "The cake ([[that]]) I made." }, "b": { "label": "Subject: keep it", "text": "The cake [[that]] fell on the floor." } } },
+    { "who": "max", "say": "Got it! The people I met at the conference were inspiring!", "v": { "t": "example", "text": "The people [[I met]] were inspiring.", "tag": "+" } },
+    { "who": "luna", "say": "Nice! And a question. Is this the charger you were looking for?", "v": { "t": "example", "text": "Is this the charger [[you were looking for]]?", "tag": "?" } },
+    { "who": "max", "say": "Great! The flat I live is tiny, but cosy.", "v": { "t": "wrong", "text": "The flat I live is tiny." } },
+    { "who": "luna", "say": "Keep the preposition! The flat I live in. That little in sparks joy.", "v": { "t": "fix", "text": "The flat I live [[in]] is tiny." } },
+    { "who": "luna", "say": "Memory trick. If a subject comes next, the pronoun can rest.", "v": { "t": "trick", "text": "Subject next? The pronoun can rest.", "emoji": "😴" } },
+    { "who": "luna", "say": "Quiz! The man blank called you is my uncle.", "v": { "t": "quiz", "q": "The man ___ called you is my uncle.", "o": ["no pronoun", "who", "which"], "a": 1 } },
+    { "who": "luna", "say": "Max wanted no pronoun, but called comes right after, so who is the subject. Keep it! The man who called you.", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "Subject next? The pronoun can rest. Now try the quiz!", "v": { "t": "outro", "big": "Fewer words, more joy!", "emoji": "🧹" } }
+  ]
+}

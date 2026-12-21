@@ -1,0 +1,22 @@
+{
+  "id": "imperatives",
+  "title": "Chef Luna's bossy kitchen",
+  "vibe": "food",
+  "beats": [
+    { "who": "luna", "say": "Welcome to Bossy Kitchen! Today the recipe is pancakes, and the secret ingredient is bossy verbs!", "v": { "t": "hook", "big": "Bossy Kitchen!", "emoji": "🥞" } },
+    { "who": "max", "say": "I'm your sous-chef! Okay, viewers, you crack two eggs, please.", "v": { "t": "wrong", "text": "You crack two eggs, please." } },
+    { "who": "luna", "say": "Chef's note! No you. Instructions start with the verb. Crack two eggs!", "v": { "t": "fix", "text": "[[Crack]] two eggs, please." } },
+    { "who": "max", "say": "No subject at all? That feels so rude!", "v": { "t": "bubble", "emoji": "😳" } },
+    { "who": "luna", "say": "It's totally normal. Add please and it's super polite. Here's the recipe.", "v": { "t": "formula", "parts": ["Base verb", "rest of the sentence"] } },
+    { "who": "luna", "say": "Mix the flour and the milk. Short, clear, delicious.", "v": { "t": "example", "text": "[[Mix]] the flour and the milk.", "tag": "+" } },
+    { "who": "max", "say": "Got it! Not touch the hot pan!", "v": { "t": "wrong", "text": "Not touch the hot pan!" } },
+    { "who": "luna", "say": "Careful, chef! For negatives, say don't plus the verb. Don't touch the hot pan!", "v": { "t": "example", "text": "[[Don't touch]] the hot pan!", "tag": "-" } },
+    { "who": "luna", "say": "Negative recipe: don't, then the base verb. No to, no ing, nothing extra.", "v": { "t": "formula", "parts": ["Don't", "base verb", "rest"] } },
+    { "who": "max", "say": "And if I want to sound friendly? Pass me the syrup, will you?", "v": { "t": "example", "text": "Pass me the syrup, [[will you]]?", "tag": "?" } },
+    { "who": "luna", "say": "Perfect! A little tag at the end makes it softer. Very chef-like.", "v": { "t": "list", "items": ["Orders", "Instructions", "Advice", "Invitations"], "emoji": "👩‍🍳" } },
+    { "who": "luna", "say": "Remember this: verb at the front, don't for no. That's how imperatives go!", "v": { "t": "trick", "text": "Verb at the front, don't for no!", "emoji": "🍳" } },
+    { "who": "luna", "say": "Taste test! Which one is correct?", "v": { "t": "quiz", "q": "___ your hands before cooking.", "o": ["You wash", "Wash", "To wash"], "a": 1 } },
+    { "who": "max", "say": "I almost said you wash! But it's just wash. Verb first, no subject.", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "Exactly! Verb first for orders, don't for no. Now flip to the quiz!", "v": { "t": "outro", "big": "Verb first. Cook it!", "emoji": "🔥" } }
+  ]
+}

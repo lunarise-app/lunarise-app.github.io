@@ -1,0 +1,24 @@
+{
+  "id": "stative-verbs",
+  "title": "Talent show: can you mime 'knowing'?",
+  "vibe": "music",
+  "beats": [
+    { "who": "luna", "say": "Welcome to the talent show! Max is doing a mime act. Let's see it!", "v": { "t": "hook", "big": "Can you mime knowing?", "emoji": "🎭" } },
+    { "who": "max", "say": "Ladies and gentlemen, right now I'm knowing the answer!", "v": { "t": "wrong", "text": "I'm knowing the answer." } },
+    { "who": "luna", "say": "Buzz! Know isn't an action, it's a state. Just say: I know the answer.", "v": { "t": "fix", "text": "I [[know]] the answer." } },
+    { "who": "max", "say": "But I'm doing it right now! In my brain!", "v": { "t": "bubble", "emoji": "🧠" } },
+    { "who": "luna", "say": "Here's the test. Can a camera film it? Running, yes. Knowing? Nope!", "v": { "t": "bubble", "emoji": "🎥" } },
+    { "who": "luna", "say": "Stative verbs are states: thoughts, feelings, owning and senses. They usually skip the i-n-g.", "v": { "t": "list", "items": ["mind: know, believe", "feelings: love, want", "owning: have, belong", "senses: seem, taste"] } },
+    { "who": "luna", "say": "So it's subject, then the stative verb in a simple form.", "v": { "t": "formula", "parts": ["Subject", "stative verb", "simple form, no -ing"] } },
+    { "who": "max", "say": "Okay! My partner is wanting a trophy.", "v": { "t": "wrong", "text": "She is wanting a trophy." } },
+    { "who": "luna", "say": "Close! She wants a trophy. Want is a feeling.", "v": { "t": "fix", "text": "She [[wants]] a trophy." } },
+    { "who": "luna", "say": "Listen: the judges love your hat. That's a feeling, so present simple.", "v": { "t": "example", "text": "The judges [[love]] your hat.", "tag": "+" } },
+    { "who": "max", "say": "So I ask: do you understand my act? Not, are you understanding?", "v": { "t": "example", "text": "[[Do]] you [[understand]] my act?", "tag": "?" } },
+    { "who": "luna", "say": "Exactly! And the judges say: we don't believe it!", "v": { "t": "example", "text": "We [[don't believe]] it!", "tag": "-" } },
+    { "who": "luna", "say": "Twist! Taste can be an action too. I'm tasting the sauce, but it tastes amazing.", "v": { "t": "compare", "a": { "label": "Action", "text": "I'm [[tasting]] the sauce." }, "b": { "label": "State", "text": "It [[tastes]] amazing." } } },
+    { "who": "luna", "say": "Memory trick: can't film it? Don't i-n-g it!", "v": { "t": "trick", "text": "Can't film it? Don't -ing it!", "emoji": "🎬" } },
+    { "who": "luna", "say": "Quiz for the finalists! Pick the right one.", "v": { "t": "quiz", "q": "This trophy ___ to me now!", "o": ["is belonging", "belongs", "belonging"], "a": 1 } },
+    { "who": "max", "say": "Is belonging? Nooo! Belongs! Owning is a state!", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "States stay simple, actions can take i-n-g. Now try the quiz!", "v": { "t": "outro", "big": "States stay simple!", "emoji": "🏆" } }
+  ]
+}

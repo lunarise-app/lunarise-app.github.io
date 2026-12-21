@@ -1,0 +1,22 @@
+{
+  "id": "common-phrasal-verbs",
+  "title": "Phrasal Fitness: never give up!",
+  "vibe": "sport",
+  "beats": [
+    { "who": "luna", "say": "Welcome to Phrasal Fitness! Today we lift verbs. Warm up, Max!", "v": { "t": "hook", "big": "Phrasal Fitness!", "emoji": "🏋️" } },
+    { "who": "max", "say": "I can't! Yesterday I run out of energy and nearly quit.", "v": { "t": "wrong", "text": "Yesterday I run out of energy." } },
+    { "who": "luna", "say": "Wrong rep! For the past, change the verb part. I ran out of energy. The particle stays.", "v": { "t": "fix", "text": "Yesterday I [[ran out]] of energy." } },
+    { "who": "luna", "say": "A phrasal verb is a verb plus a little particle. Together they mean something new.", "v": { "t": "formula", "parts": ["verb", "up · out · on · off", "new meaning!"] } },
+    { "who": "max", "say": "So give is give, up is up, but give up means quit?", "v": { "t": "bubble", "emoji": "🤯" } },
+    { "who": "luna", "say": "Exactly! Like a protein shake. Mix the ingredients and boom, a brand new meaning.", "v": { "t": "list", "items": ["give up = quit", "work out = exercise, solve", "carry on = continue", "put off = delay"] } },
+    { "who": "luna", "say": "Don't give up! You're almost there. Three more squats.", "v": { "t": "example", "text": "Don't [[give up]], you're almost there!", "tag": "-" } },
+    { "who": "max", "say": "I worked out the answer! Fifty squats is too many.", "v": { "t": "example", "text": "I [[worked out]] the answer!", "tag": "+" } },
+    { "who": "luna", "say": "Ha! She grew up in a small town. No object here, so keep the parts together.", "v": { "t": "example", "text": "She [[grew up]] in a small town.", "tag": "+" } },
+    { "who": "luna", "say": "Some can split! Turn up the music, or turn the music up. But with it, always turn it up.", "v": { "t": "compare", "a": { "label": "Noun: both ways", "text": "Turn [[up]] the music. Turn the music [[up]]." }, "b": { "label": "Pronoun: middle", "text": "Turn [[it up]]!" } } },
+    { "who": "max", "say": "Did you come up with this workout yourself? It's evil.", "v": { "t": "example", "text": "Did you [[come up with]] this workout?", "tag": "?" } },
+    { "who": "luna", "say": "Trick! Learn phrasal verbs in full sentences. Train the whole move, not one muscle.", "v": { "t": "trick", "text": "Learn the whole move, not one muscle!", "emoji": "🧠" } },
+    { "who": "luna", "say": "Final set! Don't put blank your homework until Sunday.", "v": { "t": "quiz", "q": "Don't put ___ your homework until Sunday!", "o": ["up", "off", "on"], "a": 1 } },
+    { "who": "max", "say": "Put up? No wait, put off! Put off means delay.", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "Verb plus particle equals a brand new meaning. Cool down, then try the quiz!", "v": { "t": "outro", "big": "Never give up!", "emoji": "🔥" } }
+  ]
+}

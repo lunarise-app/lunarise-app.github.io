@@ -1,0 +1,22 @@
+{
+  "id": "passive-past-simple",
+  "title": "Who stole the cake? Case passive",
+  "vibe": "detective",
+  "beats": [
+    { "who": "luna", "say": "Breaking case! Last night, the birthday cake disappeared. Detective Max, report!", "v": { "t": "hook", "big": "The case of the cake", "emoji": "🕵️" } },
+    { "who": "max", "say": "Chief, the cake stolen at midnight, and the window was broke!", "v": { "t": "wrong", "text": "The cake stolen. The window was broke." } },
+    { "who": "luna", "say": "Detective, your report needs was or were, and the third form of the verb.", "v": { "t": "fix", "text": "The cake [[was stolen]]. The window [[was broken]]." } },
+    { "who": "max", "say": "But why not just say who did it?", "v": { "t": "bubble", "emoji": "🔍" } },
+    { "who": "luna", "say": "Because we don't know who did it! The passive puts the victim first, not the thief.", "v": { "t": "formula", "parts": ["Subject", "was or were", "past participle", "(by ...)"] } },
+    { "who": "luna", "say": "One thing, was. Many things, were. The candles were taken too!", "v": { "t": "example", "text": "The candles [[were taken]] too!", "tag": "+" } },
+    { "who": "max", "say": "Clue! The crumbs was found in the kitchen.", "v": { "t": "wrong", "text": "The crumbs was found in the kitchen." } },
+    { "who": "luna", "say": "Crumbs are plural, so were. The crumbs were found in the kitchen.", "v": { "t": "fix", "text": "The crumbs [[were found]] in the kitchen." } },
+    { "who": "luna", "say": "Want to name the doer? Add by. The cake was eaten by the dog!", "v": { "t": "compare", "a": { "label": "Active", "text": "The dog [[ate]] the cake." }, "b": { "label": "Passive", "text": "The cake [[was eaten]] by the dog." } } },
+    { "who": "luna", "say": "Negative: wasn't or weren't. We weren't told about the party.", "v": { "t": "example", "text": "We [[weren't told]] about the party.", "tag": "-" } },
+    { "who": "max", "say": "Question for the suspect: was the fridge opened yesterday?", "v": { "t": "example", "text": "[[Was the fridge opened]] yesterday?", "tag": "?" } },
+    { "who": "luna", "say": "Detective's note: was or were plus V3, the past happened to me.", "v": { "t": "trick", "text": "Was or were + V3: the past happened to me.", "emoji": "📝" } },
+    { "who": "luna", "say": "Close the case! Pick the right form.", "v": { "t": "quiz", "q": "The Eiffel Tower ___ in 1889.", "o": ["built", "was built", "was build"], "a": 1 } },
+    { "who": "max", "say": "Built alone? No, the tower didn't build itself. Was built!", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "Case closed! Was or were, then the past participle. Now crack the quiz!", "v": { "t": "outro", "big": "Case closed!", "emoji": "🎂" } }
+  ]
+}

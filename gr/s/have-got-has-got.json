@@ -1,0 +1,24 @@
+{
+  "id": "have-got-has-got",
+  "title": "Max's dating profile has got problems",
+  "vibe": "party",
+  "beats": [
+    { "who": "luna", "say": "Max is making a dating profile. What could possibly go wrong?", "v": { "t": "hook", "big": "Max's Dating Profile", "emoji": "💘" } },
+    { "who": "max", "say": "Okay, bio time! I has got a cat, a guitar and amazing hair.", "v": { "t": "wrong", "text": "I has got a cat and a guitar." } },
+    { "who": "luna", "say": "Amazing hair, sure. But it's I have got. I takes have, never has!", "v": { "t": "fix", "text": "I [[have got]] a cat and a guitar." } },
+    { "who": "max", "say": "Fine. And my cat have got her own Instagram.", "v": { "t": "wrong", "text": "My cat have got her own Instagram." } },
+    { "who": "luna", "say": "Your cat is famous? Then she has got it. He, she and it take has!", "v": { "t": "fix", "text": "My cat [[has got]] her own Instagram." } },
+    { "who": "luna", "say": "Here's the rule. I, you, we and they, then have got. He, she and it, then has got.", "v": { "t": "formula", "parts": ["I / you / we / they + have got", "he / she / it + has got"] } },
+    { "who": "luna", "say": "In real life we squeeze it. I've got. She's got. Way cooler.", "v": { "t": "example", "text": "[[I've got]] two tickets for the concert.", "tag": "+" } },
+    { "who": "max", "say": "Ooh, negative! I haven't got a car, so I cycle to every date.", "v": { "t": "example", "text": "I [[haven't got]] a car, so I cycle.", "tag": "-" } },
+    { "who": "luna", "say": "Romantic and eco-friendly! For questions, flip it. Have you got? Has she got?", "v": { "t": "example", "text": "[[Have]] you [[got]] a charger?", "tag": "?" } },
+    { "who": "max", "say": "So on my profile I write, do you have got a pet?", "v": { "t": "wrong", "text": "Do you have got a pet?" } },
+    { "who": "luna", "say": "Nope! No do with have got. Just ask, have you got a pet?", "v": { "t": "fix", "text": "[[Have you got]] a pet?" } },
+    { "who": "luna", "say": "Short answers? Leave got out. Yes, I have. No, she hasn't.", "v": { "t": "compare", "a": { "label": "Yes", "text": "Yes, I [[have]]." }, "b": { "label": "No", "text": "No, she [[hasn't]]." } } },
+    { "who": "luna", "say": "Memory trick. Has with he, she and it. Have with everyone else!", "v": { "t": "trick", "text": "Has: he, she, it. Have: everyone else!", "emoji": "🧠" } },
+    { "who": "luna", "say": "Quick quiz! My sister blank long dark hair.", "v": { "t": "quiz", "q": "My sister ___ long dark hair.", "o": ["have got", "has got", "have"], "a": 1 } },
+    { "who": "max", "say": "Have got? No wait, my sister is she. So has got!", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "Exactly! And your profile has finally got correct grammar. Swipe right!", "v": { "t": "bubble", "emoji": "😍" } },
+    { "who": "luna", "say": "Has for he, she and it. Have for the rest. Now try the quiz!", "v": { "t": "outro", "big": "Got it? Try the quiz!", "emoji": "🎉" } }
+  ]
+}

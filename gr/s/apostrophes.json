@@ -1,0 +1,25 @@
+{
+  "id": "apostrophes",
+  "title": "Sign Police: fixing market signs",
+  "vibe": "food",
+  "beats": [
+    { "who": "luna", "say": "Apple's, fifty pence? Open Sunday's? Today we're fixing the market's worst signs!", "v": { "t": "hook", "big": "Sign Police!", "emoji": "🍎" } },
+    { "who": "max", "say": "I made my own sign! Fresh banana's, three for a pound!", "v": { "t": "wrong", "text": "Fresh banana's, three for £1!" } },
+    { "who": "luna", "say": "Max! It's just a plural. No apostrophe. Fresh bananas!", "v": { "t": "fix", "text": "Fresh [[bananas]], three for £1!" } },
+    { "who": "luna", "say": "The apostrophe has only two jobs. Owners and missing letters. That's it.", "v": { "t": "bubble", "emoji": "🦸" } },
+    { "who": "luna", "say": "Job one: owner, apostrophe s, then the thing. Plural owners with s? The apostrophe goes after the s.", "v": { "t": "formula", "parts": ["owner + 's", "plural owners + '", "it's · don't · I'm"] } },
+    { "who": "luna", "say": "Max's bananas are the best in town.", "v": { "t": "example", "text": "[[Max's]] bananas are the best.", "tag": "+" } },
+    { "who": "max", "say": "And the farmers' market opens at eight!", "v": { "t": "example", "text": "The [[farmers']] market opens at eight.", "tag": "+" } },
+    { "who": "luna", "say": "Job two: missing letters. Don't, isn't, I'm. The apostrophe sits where letters ran away.", "v": { "t": "bubble", "emoji": "🏃" } },
+    { "who": "luna", "say": "We don't sell plastic bags here.", "v": { "t": "example", "text": "We [[don't]] sell plastic bags.", "tag": "-" } },
+    { "who": "max", "say": "New sign! My stall's great, and it's prices are low!", "v": { "t": "wrong", "text": "My stall's great, and it's prices are low!" } },
+    { "who": "luna", "say": "Trap! It's means it is. For belonging, its has no apostrophe. Its prices are low.", "v": { "t": "fix", "text": "My stall's great, and [[its]] prices are low!" } },
+    { "who": "luna", "say": "Remember: it's is it is. Its means belonging, just like his and her. No apostrophe.", "v": { "t": "compare", "a": { "label": "it's = it is", "text": "[[It's]] raining." }, "b": { "label": "its = belongs to it", "text": "The dog wagged [[its]] tail." } } },
+    { "who": "luna", "say": "Trick! Say it is out loud. If it works, write it's. If not, write its.", "v": { "t": "trick", "text": "Can you say it is? Then write it's.", "emoji": "💡" } },
+    { "who": "max", "say": "Whose umbrella is this? Is it Sara's?", "v": { "t": "example", "text": "Is this umbrella [[Sara's]]?", "tag": "?" } },
+    { "who": "luna", "say": "Sign Police quiz!", "v": { "t": "quiz", "q": "The ___ toys are all over the floor.", "o": ["children's", "childrens'", "childrens"], "a": 0 } },
+    { "who": "luna", "say": "Children's! Children is already plural without an s, so just add apostrophe s.", "v": { "t": "reveal" } },
+    { "who": "max", "say": "Final sign: Max's bananas. It's banana time!", "v": { "t": "bubble", "emoji": "🍌" } },
+    { "who": "luna", "say": "Owners and missing letters, never plurals. Now try the quiz!", "v": { "t": "outro", "big": "Two jobs. That's it!", "emoji": "✅" } }
+  ]
+}

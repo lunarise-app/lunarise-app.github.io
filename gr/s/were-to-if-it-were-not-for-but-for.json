@@ -1,0 +1,24 @@
+{
+  "id": "were-to-if-it-were-not-for-but-for",
+  "title": "But for the hero, the city is zero",
+  "vibe": "cinema",
+  "beats": [
+    { "who": "luna", "say": "Every superhero has an origin story. Today, Captain Grammar! Max, introduce our hero!", "v": { "t": "hook", "big": "Captain Grammar Begins", "emoji": "🦸" } },
+    { "who": "max", "say": "If it isn't for Captain Grammar, the city would be lost!", "v": { "t": "wrong", "text": "If it isn't for him, the city would be lost." } },
+    { "who": "luna", "say": "Close, sidekick! It's an unreal situation, so weren't. If it weren't for him, the city would be lost.", "v": { "t": "fix", "text": "If it [[weren't]] for him, the city would be lost." } },
+    { "who": "luna", "say": "The pattern: if it weren't for, then a noun, then would and the verb.", "v": { "t": "formula", "parts": ["If it weren't for", "+ noun", "would + verb"] } },
+    { "who": "luna", "say": "It means one thing alone stops a different situation. Without him, total chaos!", "v": { "t": "bubble", "emoji": "⚡" } },
+    { "who": "luna", "say": "Real life version: if it weren't for online banking, I'd waste hours in queues.", "v": { "t": "example", "text": "If it [[weren't for]] online banking, I'd waste hours in queues.", "tag": "+" } },
+    { "who": "max", "say": "Is there a shorter version? For busy heroes?", "v": { "t": "bubble", "emoji": "⏩" } },
+    { "who": "luna", "say": "Yes! But for, then a noun. But for the volunteers, the festival wouldn't happen.", "v": { "t": "example", "text": "[[But for]] the volunteers, the festival wouldn't happen.", "tag": "-" } },
+    { "who": "luna", "say": "For the past, add would have. But for his cape, he would have fallen!", "v": { "t": "example", "text": "[[But for]] his cape, he [[would have fallen]].", "tag": "+" } },
+    { "who": "max", "say": "Plot twist! What if the villain was to return?", "v": { "t": "wrong", "text": "What if the villain was to return?" } },
+    { "who": "luna", "say": "Formal English uses were to for everyone. If the villain were to return, we'd be in trouble.", "v": { "t": "fix", "text": "If the villain [[were to]] return, we'd be in trouble." } },
+    { "who": "luna", "say": "Were to imagines an unlikely future. So, if you were to win a million, what would you do?", "v": { "t": "example", "text": "If you [[were to]] win a million, what would you do?", "tag": "?" } },
+    { "who": "max", "say": "If I were to win a million, I'd buy a cape. Obviously.", "v": { "t": "bubble", "emoji": "💸" } },
+    { "who": "luna", "say": "Hero trick! But for the hero, the story would be zero!", "v": { "t": "trick", "text": "But for the hero, the story would be zero!", "emoji": "🦸‍♀️" } },
+    { "who": "luna", "say": "Quiz! If it blank for my coffee, I'd fall asleep.", "v": { "t": "quiz", "q": "If it ___ for my coffee, I'd fall asleep.", "o": ["isn't", "weren't", "won't"], "a": 1 } },
+    { "who": "luna", "say": "Weren't! It's an unreal situation, so if it weren't for. Coffee is my real superhero.", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "Were to for unlikely futures, but for to name the hero. Now try the quiz!", "v": { "t": "outro", "big": "Hero mode: ON", "emoji": "💥" } }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "preposition-ing",
+  "title": "The job interview from grammar hell",
+  "vibe": "city",
+  "beats": [
+    { "who": "luna", "say": "Welcome to Dream Job Inc. Mr Max, tell me why you're here.", "v": { "t": "hook", "big": "Job interview in 3, 2, 1", "emoji": "💼" } },
+    { "who": "max", "say": "I'm interested in work here, and I'm good at solve problems!", "v": { "t": "wrong", "text": "I'm interested in work here." } },
+    { "who": "luna", "say": "Hmm, small problem. After a preposition, the verb takes i-n-g. Interested in working!", "v": { "t": "fix", "text": "I'm interested in [[working]] here." } },
+    { "who": "luna", "say": "And good at solving problems. Prepositions like in, at, of, about, before, after, without.", "v": { "t": "list", "items": ["in", "at", "about", "without"], "emoji": "📎" } },
+    { "who": "luna", "say": "So the rule: preposition, then verb with i-n-g. Every single time.", "v": { "t": "formula", "parts": ["preposition", "verb-ing"] } },
+    { "who": "max", "say": "Okay. I'm excited about joining the team. Better?", "v": { "t": "example", "text": "I'm excited [[about joining]] the team.", "tag": "+" } },
+    { "who": "luna", "say": "Much better! What do you do before starting work?", "v": { "t": "example", "text": "What do you do [[before starting]] work?", "tag": "?" } },
+    { "who": "max", "say": "I drink coffee. Then I answer emails without complaining. Mostly.", "v": { "t": "example", "text": "I answer emails [[without complaining]].", "tag": "-" } },
+    { "who": "luna", "say": "Last question. Do you have any questions for me?", "v": { "t": "bubble", "emoji": "🤝" } },
+    { "who": "max", "say": "No, but thanks for interview me. I look forward to hear from you!", "v": { "t": "wrong", "text": "I look forward to hear from you." } },
+    { "who": "luna", "say": "Trap! In look forward to, to is a preposition. So, hearing!", "v": { "t": "fix", "text": "I look forward to [[hearing]] from you." } },
+    { "who": "luna", "say": "And thanks for interviewing me. Here's the rhyme: after a preposition, i-n-g is the only addition!", "v": { "t": "trick", "text": "After a preposition, -ing is the only addition!", "emoji": "🎯" } },
+    { "who": "luna", "say": "Final round of the interview! Pick one.", "v": { "t": "quiz", "q": "Are you worried about ___ your job?", "o": ["lose", "to lose", "losing"], "a": 2 } },
+    { "who": "max", "say": "About is a preposition, so losing. But I'm not losing this job!", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "You're hired! Preposition, then i-n-g. Now go ace the quiz!", "v": { "t": "outro", "big": "You're hired!", "emoji": "🎉" } }
+  ]
+}

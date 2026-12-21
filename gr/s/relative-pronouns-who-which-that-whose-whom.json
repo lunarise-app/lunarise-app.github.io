@@ -1,0 +1,23 @@
+{
+  "id": "relative-pronouns-who-which-that-whose-whom",
+  "title": "Who, which, whose? GAME ON!",
+  "vibe": "party",
+  "beats": [
+    { "who": "luna", "say": "Welcome to Guess the Thing! One player describes, the other guesses. Max, you start!", "v": { "t": "hook", "big": "Guess the Thing!", "emoji": "🎤" } },
+    { "who": "max", "say": "Okay! It's a man which plays football for Argentina. Ten seconds!", "v": { "t": "wrong", "text": "It's a man which plays football." } },
+    { "who": "luna", "say": "Buzz! People take who, not which. A man who plays football. Messi! My point!", "v": { "t": "fix", "text": "It's a man [[who]] plays football." } },
+    { "who": "luna", "say": "The rule: a noun, then the relative pronoun, then a clause that describes it.", "v": { "t": "formula", "parts": ["noun", "who / which / that / whose", "clause"] } },
+    { "who": "luna", "say": "Each one has a job. Who for people, which for things, that for both, whose for owners.", "v": { "t": "list", "items": ["who 👤 people", "which 📦 things", "that 👤📦 both", "whose 🔑 owner"] } },
+    { "who": "luna", "say": "My clue! It's a machine which makes coffee.", "v": { "t": "example", "text": "It's a machine [[which]] makes coffee.", "tag": "+" } },
+    { "who": "max", "say": "Coffee machine! My turn. It's a singer whose songs are everywhere!", "v": { "t": "example", "text": "It's a singer [[whose]] songs are everywhere.", "tag": "+" } },
+    { "who": "luna", "say": "Taylor Swift! See? Whose shows the owner. Her songs become whose songs.", "v": { "t": "bubble", "emoji": "🎶" } },
+    { "who": "luna", "say": "Next! It's a food that doesn't need cooking.", "v": { "t": "example", "text": "It's a food [[that]] doesn't need cooking.", "tag": "-" } },
+    { "who": "max", "say": "Fruit! But wait, what about whom? Who even uses whom?", "v": { "t": "bubble", "emoji": "🧐" } },
+    { "who": "luna", "say": "Very formal people! Whom is the object. The man who called me. The man whom I called.", "v": { "t": "compare", "a": { "label": "Subject", "text": "the man [[who]] called me" }, "b": { "label": "Object, formal", "text": "the man [[whom]] I called" } } },
+    { "who": "luna", "say": "Memory trick! Who for humans, which for stuff, whose for owners, whom when posh enough!", "v": { "t": "trick", "text": "Who: humans. Which: stuff. Whose: owners. Whom: posh!", "emoji": "🎩" } },
+    { "who": "luna", "say": "Final round! That's the girl blank dog bit me.", "v": { "t": "quiz", "q": "That's the girl ___ dog bit me.", "o": ["who", "whose", "which"], "a": 1 } },
+    { "who": "luna", "say": "Whose! The dog belongs to the girl. Max said who? So close, no prize!", "v": { "t": "reveal" } },
+    { "who": "max", "say": "Okay, last one. Is it the teacher who made this game?", "v": { "t": "example", "text": "Is it the teacher [[who]] made this game?", "tag": "?" } },
+    { "who": "luna", "say": "Who, which, that, whose, whom. Everybody wins! Now try the quiz!", "v": { "t": "outro", "big": "Winner: you!", "emoji": "🏆" } }
+  ]
+}

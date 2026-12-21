@@ -1,0 +1,24 @@
+{
+  "id": "ed-and-ing-adjectives",
+  "title": "In a World... Max Was Boring",
+  "vibe": "cinema",
+  "beats": [
+    { "who": "luna", "say": "In a world where one tiny ending changes everything, one man made a huge mistake.", "v": { "t": "hook", "big": "In a World...", "emoji": "🎬" } },
+    { "who": "max", "say": "Yesterday, at the cinema, I was so boring. Three hours. Nothing happened!", "v": { "t": "wrong", "text": "I was so boring at the cinema." } },
+    { "who": "luna", "say": "Plot twist! You weren't boring. You were bored. The film was boring!", "v": { "t": "fix", "text": "I was so [[bored]]. The film was [[boring]]." } },
+    { "who": "max", "say": "Wait, what? Bored and boring aren't the same?", "v": { "t": "bubble", "emoji": "🍿" } },
+    { "who": "luna", "say": "A person with e d tells how they feel. A thing with i n g causes the feeling.", "v": { "t": "formula", "parts": ["person → -ed (feels)", "thing → -ing (causes)"] } },
+    { "who": "luna", "say": "Look. I'm excited, because the trailer is exciting!", "v": { "t": "compare", "a": { "label": "feeling", "text": "I'm [[excited]]." }, "b": { "label": "cause", "text": "The trailer is [[exciting]]." } } },
+    { "who": "max", "say": "Ooh! That documentary was fascinating!", "v": { "t": "example", "text": "That documentary was [[fascinating]].", "tag": "+" } },
+    { "who": "luna", "say": "Yes! And we were shocked by the ending.", "v": { "t": "example", "text": "We were [[shocked]] by the ending.", "tag": "+" } },
+    { "who": "max", "say": "Got it. I'm very interesting in action films!", "v": { "t": "wrong", "text": "I'm very interesting in action films." } },
+    { "who": "luna", "say": "Careful! That means people find you interesting. You're interested in action films.", "v": { "t": "fix", "text": "I'm very [[interested]] in action films." } },
+    { "who": "max", "say": "Hey! I am interesting!", "v": { "t": "bubble", "emoji": "😎" } },
+    { "who": "luna", "say": "Of course you are. And the sequel wasn't disappointing at all.", "v": { "t": "example", "text": "The sequel [[wasn't disappointing]] at all.", "tag": "-" } },
+    { "who": "max", "say": "So I ask, are you bored? Is the film boring?", "v": { "t": "example", "text": "Are you [[bored]]? Is the film [[boring]]?", "tag": "?" } },
+    { "who": "luna", "say": "Memory trick! Ed feels it inside. Ing gives the ride!", "v": { "t": "trick", "text": "Ed feels it inside, ing gives the ride!", "emoji": "🎢" } },
+    { "who": "luna", "say": "Final scene! Pick the right word.", "v": { "t": "quiz", "q": "The test results were very ___.", "o": ["disappointed", "disappointing", "disappoint"], "a": 1 } },
+    { "who": "max", "say": "Disappointed? No, the results cause the feeling. Disappointing!", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "Coming soon to your brain! Now try the quiz!", "v": { "t": "outro", "big": "Ed feels, ing causes!", "emoji": "🎬" } }
+  ]
+}

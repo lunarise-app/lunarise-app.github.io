@@ -1,0 +1,23 @@
+{
+  "id": "getting-better-and-better",
+  "title": "Weather report: hotter and hotter!",
+  "vibe": "nature",
+  "beats": [
+    { "who": "luna", "say": "Good evening, this is the Luna Weather Report. And it's getting hotter and hotter!", "v": { "t": "hook", "big": "Heat wave alert!", "emoji": "☀️" } },
+    { "who": "max", "say": "Thanks, Luna! Out here the sun is getting more hot and more hot!", "v": { "t": "wrong", "text": "The sun is getting more hot and more hot." } },
+    { "who": "luna", "say": "Max, hot is short! Just repeat the e-r form. It's getting hotter and hotter.", "v": { "t": "fix", "text": "It's getting [[hotter and hotter]]." } },
+    { "who": "luna", "say": "Formula. Get or become, then a comparative, then and, then the same comparative again.", "v": { "t": "formula", "parts": ["get / become", "comparative", "and", "comparative"] } },
+    { "who": "luna", "say": "It shows a change that keeps going over time. Up, up and up.", "v": { "t": "timeline", "k": "wave", "lab": "change keeps growing" } },
+    { "who": "max", "say": "And long adjectives? Expensiver and expensiver?", "v": { "t": "bubble", "emoji": "🤔" } },
+    { "who": "luna", "say": "No way! Long adjectives use more and more. More and more expensive.", "v": { "t": "compare", "a": { "label": "Short adjective", "text": "The days are [[longer and longer]]." }, "b": { "label": "Long adjective", "text": "It's [[more and more]] expensive." } } },
+    { "who": "luna", "say": "Ice cream is becoming more and more expensive. Typical.", "v": { "t": "example", "text": "Ice cream is becoming [[more and more]] expensive.", "tag": "+" } },
+    { "who": "max", "say": "But the days are getting longer and longer as summer comes.", "v": { "t": "example", "text": "The days are getting [[longer and longer]].", "tag": "+" } },
+    { "who": "luna", "say": "It works with nouns too! More and more people are going to the beach.", "v": { "t": "example", "text": "[[More and more]] people are going to the beach.", "tag": "+" } },
+    { "who": "max", "say": "Bad news from the roads. The traffic isn't getting better and better. It's getting worse!", "v": { "t": "example", "text": "Traffic isn't getting [[better and better]].", "tag": "-" } },
+    { "who": "luna", "say": "Irregular alert! Better and better. Worse and worse. Further and further.", "v": { "t": "list", "items": ["good → better and better", "bad → worse and worse", "far → further and further"] } },
+    { "who": "luna", "say": "Trick! Say the comparative twice, like an echo. Bigger and bigger!", "v": { "t": "trick", "text": "Echo it: bigger… and bigger!", "emoji": "📢" } },
+    { "who": "luna", "say": "Forecast quiz! As the storm came closer, the wind got blank.", "v": { "t": "quiz", "q": "As the storm came closer, the wind got ___.", "o": ["strong and strong", "stronger and stronger", "more strong and strong"], "a": 1 } },
+    { "who": "max", "say": "More strong? No wait, stronger and stronger! Strong is short.", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "And your English? It's getting better and better! Now try the quiz!", "v": { "t": "outro", "big": "Better and better!", "emoji": "🌈" } }
+  ]
+}

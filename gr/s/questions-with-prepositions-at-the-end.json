@@ -1,0 +1,24 @@
+{
+  "id": "questions-with-prepositions-at-the-end",
+  "title": "Attic ghost: who are you talking to?",
+  "vibe": "city",
+  "beats": [
+    { "who": "luna", "say": "Midnight. Max hears a voice in the old house. Brrr. Ghost story time!", "v": { "t": "hook", "big": "Who's there?!", "emoji": "👻" } },
+    { "who": "max", "say": "Who are you waiting? Show yourself!", "v": { "t": "wrong", "text": "Who are you waiting?" } },
+    { "who": "luna", "say": "The ghost is laughing! Wait needs for, and it goes at the end. Who are you waiting for?", "v": { "t": "fix", "text": "Who are you waiting [[for]]?" } },
+    { "who": "luna", "say": "Question word, helper, subject, verb, then the preposition at the very end.", "v": { "t": "formula", "parts": ["Who / What", "are / do", "you", "verb", "preposition?"] } },
+    { "who": "luna", "say": "The question word runs to the front. The preposition stays with its verb.", "v": { "t": "bubble", "emoji": "🏃" } },
+    { "who": "max", "say": "Okay, ghost. What are you looking for in my attic?", "v": { "t": "example", "text": "What are you looking [[for]]?", "tag": "?" } },
+    { "who": "luna", "say": "Spooky! Now the ghost whispers: who were you talking to?", "v": { "t": "example", "text": "Who were you talking [[to]]?", "tag": "?" } },
+    { "who": "max", "say": "Me? Nobody! What are you afraid?", "v": { "t": "wrong", "text": "What are you afraid?" } },
+    { "who": "luna", "say": "Afraid of! What are you afraid of? Ha, this ghost is afraid of spiders.", "v": { "t": "fix", "text": "What are you afraid [[of]]?" } },
+    { "who": "luna", "say": "Super formal English puts it first, but in real life, keep it at the end.", "v": { "t": "compare", "a": { "label": "Very formal", "text": "[[To whom]] are you talking?" }, "b": { "label": "Natural", "text": "Who are you talking [[to]]?" } } },
+    { "who": "max", "say": "Where do you come from, Mr Ghost?", "v": { "t": "example", "text": "Where do you come [[from]]?", "tag": "?" } },
+    { "who": "luna", "say": "From 1890, apparently. And he hasn't paid rent since!", "v": { "t": "bubble", "emoji": "😂" } },
+    { "who": "max", "say": "Last question: who didn't you say goodbye to?", "v": { "t": "example", "text": "Who didn't you say goodbye [[to]]?", "tag": "-" } },
+    { "who": "luna", "say": "Memory trick: the question word runs to the front, the preposition stays with its verb.", "v": { "t": "trick", "text": "Question word: front. Preposition: stays with its verb.", "emoji": "🕯️" } },
+    { "who": "luna", "say": "Quiz! Ask the ghost properly.", "v": { "t": "quiz", "q": "Which city do you come ___?", "o": ["from", "to", "at"], "a": 0 } },
+    { "who": "max", "say": "To? No! Come from. Which city do you come from?", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "Question word in front, preposition at the end. Now try the quiz!", "v": { "t": "outro", "big": "Boo! Quiz time!", "emoji": "👻" } }
+  ]
+}

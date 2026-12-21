@@ -1,0 +1,22 @@
+{
+  "id": "present-perfect-for-since",
+  "title": "Late Night Luna: how long?!",
+  "vibe": "city",
+  "beats": [
+    { "who": "luna", "say": "Tonight on Late Night Luna, my guest is a pizza superfan. Max, how long have you loved pizza?", "v": { "t": "hook", "big": "How long?!", "emoji": "🎤" } },
+    { "who": "max", "say": "Oh, I love pizza since three years!", "v": { "t": "wrong", "text": "I love pizza since three years." } },
+    { "who": "luna", "say": "The audience gasps! Two mistakes. It's I've loved pizza for three years.", "v": { "t": "fix", "text": "I[['ve loved]] pizza [[for]] three years." } },
+    { "who": "max", "say": "Why have loved? I still love it!", "v": { "t": "bubble", "emoji": "🍕" } },
+    { "who": "luna", "say": "Exactly! It started in the past and it's still true now. That's the present perfect.", "v": { "t": "timeline", "k": "span", "lab": "started then, still true now" } },
+    { "who": "luna", "say": "The recipe. Subject, have or has, past participle, then for or since.", "v": { "t": "formula", "parts": ["Subject", "have / has", "past participle", "for / since"] } },
+    { "who": "luna", "say": "For is a length of time. Since is the starting point.", "v": { "t": "compare", "a": { "label": "FOR = how long", "text": "[[for]] three years, [[for]] ages" }, "b": { "label": "SINCE = start point", "text": "[[since]] 2019, [[since]] Monday" } } },
+    { "who": "max", "say": "So, for ten minutes, for a week. Since breakfast, since I was six!", "v": { "t": "list", "items": ["for ten minutes", "for a week", "since breakfast", "since I was six"] } },
+    { "who": "luna", "say": "My grandparents have lived in the same house for fifty years. Legends!", "v": { "t": "example", "text": "They've [[lived]] here [[for]] fifty years.", "tag": "+" } },
+    { "who": "max", "say": "And I haven't eaten anything since breakfast. Is there pizza backstage?", "v": { "t": "example", "text": "I [[haven't eaten]] anything [[since]] breakfast.", "tag": "-" } },
+    { "who": "luna", "say": "The big talk show question. How long have you known your best friend?", "v": { "t": "example", "text": "How long [[have]] you [[known]] your best friend?", "tag": "?" } },
+    { "who": "luna", "say": "Trick! For holds a stopwatch. Since holds a calendar.", "v": { "t": "trick", "text": "FOR = stopwatch. SINCE = calendar.", "emoji": "⏱️" } },
+    { "who": "luna", "say": "Audience quiz! She's played the violin blank she was six.", "v": { "t": "quiz", "q": "She's played the violin ___ she was six.", "o": ["for", "since", "from"], "a": 1 } },
+    { "who": "max", "say": "For? No wait, since! She was six is a starting point.", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "Stopwatch, for. Calendar, since. Now try the quiz! Good night, everybody!", "v": { "t": "outro", "big": "For or since? Nailed it!", "emoji": "🌙" } }
+  ]
+}

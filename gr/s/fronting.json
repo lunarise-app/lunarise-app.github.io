@@ -1,0 +1,22 @@
+{
+  "id": "fronting",
+  "title": "In a world... where words go FIRST",
+  "vibe": "cinema",
+  "beats": [
+    { "who": "luna", "say": "In a world where sentences are boring, one technique dares to put the drama first.", "v": { "t": "hook", "big": "In a world...", "emoji": "🎬" } },
+    { "who": "max", "say": "I'm the trailer voice! That film did I never forget!", "v": { "t": "wrong", "text": "That film did I never forget." } },
+    { "who": "luna", "say": "Dramatic, but no! A fronted object keeps normal order. No extra did. That film I never forgot.", "v": { "t": "fix", "text": "That film [[I never forgot]]." } },
+    { "who": "luna", "say": "This is fronting. Move an object, complement or adverbial to the start for emphasis or contrast.", "v": { "t": "formula", "parts": ["Fronted object", "subject", "verb"] } },
+    { "who": "luna", "say": "Contrast trailer: the music I loved. The ending I hated.", "v": { "t": "example", "text": "[[The music]] I loved. [[The ending]] I hated.", "tag": "+" } },
+    { "who": "max", "say": "Ooh, the villain: that kind of behaviour I will not accept!", "v": { "t": "example", "text": "[[That kind of behaviour]] I will not accept.", "tag": "-" } },
+    { "who": "luna", "say": "Now the action scene. Front a place, and the verb jumps before the noun subject.", "v": { "t": "formula", "parts": ["Place adverbial", "verb", "noun subject"] } },
+    { "who": "luna", "say": "Out of the cave flew hundreds of bats!", "v": { "t": "example", "text": "[[Out of the cave flew]] hundreds of bats!", "tag": "+" } },
+    { "who": "max", "say": "Cool! Here the hero comes!", "v": { "t": "wrong", "text": "Here the hero comes!" } },
+    { "who": "luna", "say": "With a noun after here, invert. Here comes the hero! But with a pronoun: here he comes.", "v": { "t": "compare", "a": { "label": "Noun", "text": "Here [[comes the hero]]!" }, "b": { "label": "Pronoun", "text": "Here [[he comes]]!" } } },
+    { "who": "luna", "say": "And for a twist: strange as it sounds, the villain was right.", "v": { "t": "example", "text": "[[Strange as it sounds]], the villain was right.", "tag": "+" } },
+    { "who": "luna", "say": "Director's trick: front it to stress it. What goes first gets the spotlight.", "v": { "t": "trick", "text": "Front it to stress it!", "emoji": "🍿" } },
+    { "who": "luna", "say": "Final scene! Which line is correct?", "v": { "t": "quiz", "q": "Into the room ___.", "o": ["did the detective walk", "walked the detective", "the detective did walk"], "a": 1 } },
+    { "who": "max", "say": "Place first, then verb, then the noun. Into the room walked the detective!", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "Coming soon to your grammar: fronting! Now roll the quiz!", "v": { "t": "outro", "big": "Front it to stress it!", "emoji": "🎞️" } }
+  ]
+}

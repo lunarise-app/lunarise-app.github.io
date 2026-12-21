@@ -1,0 +1,23 @@
+{
+  "id": "it-as-an-empty-subject",
+  "title": "Live weather: who is raining?!",
+  "vibe": "nature",
+  "beats": [
+    { "who": "luna", "say": "Live weather report! Our brand-new weatherman Max is nervous. And... action!", "v": { "t": "hook", "big": "Weather LIVE!", "emoji": "⛅" } },
+    { "who": "max", "say": "Good evening! Is very hot today. And there is raining in the north!", "v": { "t": "wrong", "text": "Is very hot today. There is raining." } },
+    { "who": "luna", "say": "Cut! English needs a subject. It's very hot today. It's raining in the north.", "v": { "t": "fix", "text": "[[It's]] very hot. [[It's]] raining." } },
+    { "who": "max", "say": "But what is it? Who is raining?", "v": { "t": "bubble", "emoji": "🤔" } },
+    { "who": "luna", "say": "Nobody! It's an empty subject. It just fills the seat, because English hates an empty seat.", "v": { "t": "bubble", "emoji": "💺" } },
+    { "who": "luna", "say": "Use empty it for weather, time, distance and opinions.", "v": { "t": "list", "items": ["weather", "time", "distance", "opinions"] } },
+    { "who": "luna", "say": "It, then is, takes or seems, then the rest.", "v": { "t": "formula", "parts": ["It", "is / takes / seems", "the rest"] } },
+    { "who": "max", "say": "It's ten o'clock, and it's freezing in the mountains!", "v": { "t": "example", "text": "[[It's]] ten o'clock.", "tag": "+" } },
+    { "who": "luna", "say": "And distance! It's about two hundred kilometres to the coast.", "v": { "t": "example", "text": "[[It's]] 200 km to the coast.", "tag": "+" } },
+    { "who": "max", "say": "Is it far to the beach? I want sunshine!", "v": { "t": "example", "text": "[[Is it]] far to the beach?", "tag": "?" } },
+    { "who": "luna", "say": "Sorry, it isn't sunny there. And it's hard to say when the rain will stop.", "v": { "t": "example", "text": "[[It isn't]] sunny there.", "tag": "-" } },
+    { "who": "luna", "say": "Careful: it for weather, there for things that exist.", "v": { "t": "compare", "a": { "label": "Weather", "text": "[[It's]] windy." }, "b": { "label": "Exists", "text": "[[There's]] a storm coming." } } },
+    { "who": "luna", "say": "Memory trick: weather, time, how far, how hard. It sits in the subject card!", "v": { "t": "trick", "text": "Weather, time, how far, how hard: IT!", "emoji": "☔" } },
+    { "who": "luna", "say": "Quiz! Fill the empty seat.", "v": { "t": "quiz", "q": "___ takes two hours to get there.", "o": ["It", "There", "Is"], "a": 0 } },
+    { "who": "max", "say": "There? Nope! It takes two hours. It fills the seat!", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "No real subject? Use it. Back to the studio! Now try the quiz!", "v": { "t": "outro", "big": "It's quiz time!", "emoji": "🌈" } }
+  ]
+}

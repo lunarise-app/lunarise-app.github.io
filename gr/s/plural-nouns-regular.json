@@ -1,0 +1,24 @@
+{
+  "id": "plural-nouns-regular",
+  "title": "Shopping haul: boxes, berries, knives!",
+  "vibe": "city",
+  "beats": [
+    { "who": "luna", "say": "It's shopping haul time! Max, show us everything you bought today!", "v": { "t": "hook", "big": "Massive Shopping Haul!", "emoji": "🛍️" } },
+    { "who": "max", "say": "I bought two box, three dress and five tomato!", "v": { "t": "wrong", "text": "I bought two box and three dress." } },
+    { "who": "luna", "say": "Ha! Two box? Box ends in x, so add e s. Boxes! And dresses!", "v": { "t": "fix", "text": "I bought two [[boxes]] and three [[dresses]]." } },
+    { "who": "max", "say": "Why e s? Why not just s?", "v": { "t": "bubble", "emoji": "🤨" } },
+    { "who": "luna", "say": "Try saying boxs. Impossible! After s, x, z, sh or ch, add e s. Here's the full map.", "v": { "t": "formula", "parts": ["most nouns + s", "s, x, sh, ch + es", "consonant + y → ies", "f / fe → ves"] } },
+    { "who": "luna", "say": "Most words just take s. One bag, two bags. Super easy!", "v": { "t": "example", "text": "I've got two [[bags]] of [[books]].", "tag": "+" } },
+    { "who": "max", "say": "I also got berry smoothies. Berrys?", "v": { "t": "bubble", "emoji": "🍓" } },
+    { "who": "luna", "say": "Berry ends in a consonant and y, so y becomes i e s. Berries! But boy has a vowel, so boys.", "v": { "t": "example", "text": "three [[berries]] for two hungry [[boys]]", "tag": "+" } },
+    { "who": "max", "say": "And a knife set! Two knifes, right?", "v": { "t": "wrong", "text": "I bought two knifes." } },
+    { "who": "luna", "say": "Close! F or f e usually turns into v e s. Two knives, two shelves, two leaves.", "v": { "t": "fix", "text": "I bought two [[knives]] and two [[shelves]]." } },
+    { "who": "luna", "say": "Some o words take e s too, like tomatoes and potatoes. But photos and pianos just take s.", "v": { "t": "example", "text": "five [[tomatoes]] and two [[photos]]", "tag": "+" } },
+    { "who": "max", "say": "We don't have any potatoes at home, so I bought those too!", "v": { "t": "example", "text": "We don't have any [[potatoes]].", "tag": "-" } },
+    { "who": "luna", "say": "Song trick! Add s, hiss gets e s, consonant y gets i e s, and f gives you v e s!", "v": { "t": "trick", "text": "Add s. Hiss gets es. Y gets ies. F gets ves!", "emoji": "🎵" } },
+    { "who": "luna", "say": "Quiz! I visited three blank last summer. Which spelling?", "v": { "t": "quiz", "q": "I visited three ___ last summer.", "o": ["citys", "cities", "city"], "a": 1 } },
+    { "who": "luna", "say": "Cities! City ends in a consonant and y, so it changes to i e s.", "v": { "t": "reveal" } },
+    { "who": "max", "say": "My haul is perfect now! Two boxes, three dresses, five tomatoes!", "v": { "t": "bubble", "emoji": "🛒" } },
+    { "who": "luna", "say": "More than one? Make it plural! Now try the quiz!", "v": { "t": "outro", "big": "Two or more? Plural!", "emoji": "🎉" } }
+  ]
+}

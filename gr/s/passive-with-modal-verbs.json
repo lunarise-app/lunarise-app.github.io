@@ -1,0 +1,23 @@
+{
+  "id": "passive-with-modal-verbs",
+  "title": "The library ghost writes passive notes",
+  "vibe": "school",
+  "beats": [
+    { "who": "luna", "say": "Midnight. The old library. A ghost is leaving notes, and every single one is a modal passive!", "v": { "t": "hook", "big": "Spooky Signs", "emoji": "👻" } },
+    { "who": "max", "say": "Note one says: the books must to be returned. Ooh, creepy!", "v": { "t": "wrong", "text": "The books must to be returned." } },
+    { "who": "luna", "say": "Creepy grammar! No to after must. The books must be returned.", "v": { "t": "fix", "text": "The books [[must be returned]]." } },
+    { "who": "luna", "say": "A modal passive is a modal, then be, then the past participle.", "v": { "t": "formula", "parts": ["modal", "be", "past participle"] } },
+    { "who": "luna", "say": "We use it when the action matters more than who does it. Very official, very ghostly.", "v": { "t": "bubble", "emoji": "📜" } },
+    { "who": "max", "say": "Note two: the tickets can buy online.", "v": { "t": "wrong", "text": "The tickets can buy online." } },
+    { "who": "luna", "say": "Tickets can't buy anything! Somebody buys them. The tickets can be bought online.", "v": { "t": "fix", "text": "The tickets [[can be bought]] online." } },
+    { "who": "luna", "say": "Eek, another one! The report must be submitted by Friday.", "v": { "t": "example", "text": "The report [[must be submitted]] by Friday.", "tag": "+" } },
+    { "who": "max", "say": "And this one's glowing. These files shouldn't be shared!", "v": { "t": "example", "text": "These files [[shouldn't be shared]].", "tag": "-" } },
+    { "who": "luna", "say": "Question time. Can the ghost be seen at midnight?", "v": { "t": "example", "text": "[[Can]] the ghost [[be seen]] at midnight?", "tag": "?" } },
+    { "who": "max", "say": "Wait, and the past? Nobody warned me about this ghost!", "v": { "t": "bubble", "emoji": "😱" } },
+    { "who": "luna", "say": "For the past, use have been. We should have been told about the ghost!", "v": { "t": "compare", "a": { "label": "Now or future", "text": "The door [[must be locked]]." }, "b": { "label": "Past", "text": "We [[should have been told]]!" } } },
+    { "who": "luna", "say": "Trick: the ghost hides the doer. Modal, be, participle, and the doer is invisible!", "v": { "t": "trick", "text": "Modal, be, participle. The doer? Invisible!", "emoji": "🫥" } },
+    { "who": "luna", "say": "Final note from the ghost. Fill the gap!", "v": { "t": "quiz", "q": "This form ___ by a parent.", "o": ["must sign", "must be signed", "must to be signed"], "a": 1 } },
+    { "who": "max", "say": "Must sign! Oh wait, forms can't sign anything. Must be signed!", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "Modal, be, past participle. Spooky simple! Now try the quiz!", "v": { "t": "outro", "big": "Ghost case closed!", "emoji": "🕯️" } }
+  ]
+}

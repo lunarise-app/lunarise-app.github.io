@@ -1,0 +1,23 @@
+{
+  "id": "should-have-could-have-would-have",
+  "title": "The Great Cake Disaster",
+  "vibe": "food",
+  "beats": [
+    { "who": "luna", "say": "Welcome to Bake Off Fails! Max, why is your cake black and smoking?", "v": { "t": "hook", "big": "Bake Off Fails!", "emoji": "🎂" } },
+    { "who": "max", "say": "I should have went to the shop for more flour. And I should of set a timer!", "v": { "t": "wrong", "text": "I should have went to the shop." } },
+    { "who": "luna", "say": "Chef, careful! It's should have gone. Have, then the past participle. And never write of!", "v": { "t": "fix", "text": "I should have [[gone]] to the shop." } },
+    { "who": "luna", "say": "Should, could or would. Then have. Then the past participle. Every single time.", "v": { "t": "formula", "parts": ["should / could / would", "have", "past participle"] } },
+    { "who": "luna", "say": "Three flavours of the past. Should have for regrets. Could have for missed chances. Would have for a different situation.", "v": { "t": "list", "items": ["should have: regret", "could have: missed chance", "would have: different past"], "emoji": "🍰" } },
+    { "who": "max", "say": "I should have read the recipe. Huge regret.", "v": { "t": "example", "text": "I [[should have read]] the recipe.", "tag": "+" } },
+    { "who": "luna", "say": "You could have asked me for help! I was right here.", "v": { "t": "example", "text": "You [[could have asked]] me for help.", "tag": "+" } },
+    { "who": "max", "say": "I would have called you, but my phone was in the cake.", "v": { "t": "example", "text": "I [[would have called]] you, but my phone was in the cake.", "tag": "+" } },
+    { "who": "luna", "say": "Your phone was in the cake? Wow.", "v": { "t": "bubble", "emoji": "😱" } },
+    { "who": "luna", "say": "Thank goodness for the alarm. We wouldn't have noticed the smoke without it.", "v": { "t": "example", "text": "We [[wouldn't have noticed]] the smoke.", "tag": "-" } },
+    { "who": "max", "say": "Okay, Chef Luna. What would you have done in my situation?", "v": { "t": "example", "text": "What [[would you have done]]?", "tag": "?" } },
+    { "who": "luna", "say": "Ordered pizza, obviously.", "v": { "t": "bubble", "emoji": "🍕" } },
+    { "who": "luna", "say": "Memory trick! Should have, I regret. Could have, chance unmet. Would have, dream not yet.", "v": { "t": "trick", "text": "Should: regret. Could: chance. Would: dream.", "emoji": "💭" } },
+    { "who": "luna", "say": "Taste test question! Choose wisely.", "v": { "t": "quiz", "q": "We should have ___ a table. It's full!", "o": ["booked", "book", "booking"], "a": 0 } },
+    { "who": "max", "say": "Book? No, after have we need the past participle. Booked!", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "No more grammar regrets! You should have tried the quiz already. Go now!", "v": { "t": "outro", "big": "No more grammar regrets!", "emoji": "🧁" } }
+  ]
+}

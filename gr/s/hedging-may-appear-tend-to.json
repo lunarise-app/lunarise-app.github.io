@@ -1,0 +1,24 @@
+{
+  "id": "hedging-may-appear-tend-to",
+  "title": "Movie trailer: in a world of hedging",
+  "vibe": "cinema",
+  "beats": [
+    { "who": "luna", "say": "In a world where scientists shout too much, one little word changes everything.", "v": { "t": "hook", "big": "In a world... of hedging", "emoji": "🎬" } },
+    { "who": "max", "say": "In deep trailer voice: this new diet cures everyone. Forever. Guaranteed!", "v": { "t": "wrong", "text": "This diet cures everyone. Guaranteed!" } },
+    { "who": "luna", "say": "Cut! Academic writing doesn't shout. Soften it: this diet may help some people.", "v": { "t": "fix", "text": "This diet [[may help]] some people." } },
+    { "who": "luna", "say": "That's hedging. Careful words that soften a claim, so you sound balanced and smart.", "v": { "t": "bubble", "emoji": "🧐" } },
+    { "who": "luna", "say": "A modal and a base verb, or appear, seem and tend, then to and a base verb.", "v": { "t": "formula", "parts": ["may / might / could + verb", "appear / seem / tend + to + verb"] } },
+    { "who": "max", "say": "Take two! Young people tend to change jobs more often.", "v": { "t": "example", "text": "Young people [[tend to change]] jobs more often.", "tag": "+" } },
+    { "who": "luna", "say": "Ooh, academic! And: the new timetable appears to have reduced delays.", "v": { "t": "example", "text": "The timetable [[appears to have reduced]] delays.", "tag": "+" } },
+    { "who": "max", "say": "Coming soon: this film may causes tears!", "v": { "t": "wrong", "text": "This film may causes tears." } },
+    { "who": "luna", "say": "After may, base verb only. This film may cause tears.", "v": { "t": "fix", "text": "This film may [[cause]] tears." } },
+    { "who": "luna", "say": "Negative? The policy does not appear to have reduced traffic.", "v": { "t": "example", "text": "The policy [[does not appear]] to have reduced traffic.", "tag": "-" } },
+    { "who": "luna", "say": "Your hedging toolkit: may, might, could, appear, seem, tend to, likely to.", "v": { "t": "list", "items": ["may · might · could", "appear · seem", "tend to", "likely to"], "emoji": "🧰" } },
+    { "who": "max", "say": "Could it be argued that popcorn is healthy?", "v": { "t": "example", "text": "[[Could it be argued]] that popcorn is healthy?", "tag": "?" } },
+    { "who": "luna", "say": "It could be argued. But it probably shouldn't be!", "v": { "t": "bubble", "emoji": "🍿" } },
+    { "who": "luna", "say": "Memory trick: may, seem, tend, appear. Keep your claims safe and clear!", "v": { "t": "trick", "text": "May, seem, tend, appear: safe and clear!", "emoji": "🛡️" } },
+    { "who": "luna", "say": "Quiz! Hedge this claim correctly.", "v": { "t": "quiz", "q": "Prices ___ rise in winter.", "o": ["tend", "tend to", "tends to"], "a": 1 } },
+    { "who": "max", "say": "Tend? Nope, tend needs to. And prices is plural, so tend to!", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "Soften the claim, keep the grammar sharp. Now try the quiz!", "v": { "t": "outro", "big": "Hedge like a pro!", "emoji": "🎞️" } }
+  ]
+}

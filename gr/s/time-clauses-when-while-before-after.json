@@ -1,0 +1,23 @@
+{
+  "id": "time-clauses-when-while-before-after",
+  "title": "Pirate map: dig WHEN the moon rises",
+  "vibe": "ocean",
+  "beats": [
+    { "who": "luna", "say": "Ahoy! Captain Luna found a treasure map. But the instructions are in English!", "v": { "t": "hook", "big": "Treasure map!", "emoji": "🏴‍☠️" } },
+    { "who": "max", "say": "Arr! I'll dig when the moon will rise!", "v": { "t": "wrong", "text": "I'll dig when the moon will rise." } },
+    { "who": "luna", "say": "Walk the plank! No will after when. I'll dig when the moon rises.", "v": { "t": "fix", "text": "I'll dig when the moon [[rises]]." } },
+    { "who": "luna", "say": "The time clause is about the future, but it uses the present. Will lives in the main clause.", "v": { "t": "timeline", "k": "two", "lab": "moon rises, then I dig" } },
+    { "who": "luna", "say": "Formula. When, after or until with a present verb. Then the main clause with will.", "v": { "t": "formula", "parts": ["when / after / until", "present verb", "main clause with will"] } },
+    { "who": "max", "say": "After we find the island, we'll look for the big X.", "v": { "t": "example", "text": "[[After we find]] the island, we'll look for the X.", "tag": "+" } },
+    { "who": "luna", "say": "And don't open the chest until the captain arrives!", "v": { "t": "example", "text": "Don't open the chest [[until]] the captain [[arrives]].", "tag": "-" } },
+    { "who": "max", "say": "Too late! While I dug, the parrot was stealing my lunch!", "v": { "t": "wrong", "text": "While I dug, the parrot was stealing my lunch." } },
+    { "who": "luna", "say": "Swap them! While goes with the long background action. While I was digging, the parrot stole my lunch.", "v": { "t": "fix", "text": "While I [[was digging]], the parrot [[stole]] my lunch." } },
+    { "who": "luna", "say": "Treasure words. When, while, before, after, as soon as, until.", "v": { "t": "list", "items": ["when · while", "before · after", "as soon as", "until"] } },
+    { "who": "luna", "say": "As soon as I get the gold, I'll buy a bigger ship.", "v": { "t": "example", "text": "I'll buy a ship [[as soon as]] I [[get]] the gold.", "tag": "+" } },
+    { "who": "max", "say": "What will you do when you find the treasure, Captain?", "v": { "t": "example", "text": "What will you do [[when you find]] the treasure?", "tag": "?" } },
+    { "who": "luna", "say": "Trick! Will never sails in the time clause. It stays on the main ship.", "v": { "t": "trick", "text": "No 'will' after when, before or after!", "emoji": "⚓" } },
+    { "who": "luna", "say": "Quiz, matey! I'll call you as soon as I blank the gold.", "v": { "t": "quiz", "q": "I'll call you as soon as I ___ the gold.", "o": ["will find", "find", "found"], "a": 1 } },
+    { "who": "max", "say": "Will find? Arr, no! Find. Present after as soon as.", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "Time word with a present verb, main clause with will. Now try the quiz, pirates!", "v": { "t": "outro", "big": "Treasure found!", "emoji": "💰" } }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "prepositions-in-relative-clauses",
+  "title": "Royal ball: pyjamas or suit?",
+  "vibe": "party",
+  "beats": [
+    { "who": "luna", "say": "Tonight we're at the Royal Grammar Ball! Max, please greet the queen nicely.", "v": { "t": "hook", "big": "The Royal Grammar Ball", "emoji": "👑" } },
+    { "who": "max", "say": "Your Majesty! This is the man with who I work.", "v": { "t": "wrong", "text": "This is the man with who I work." } },
+    { "who": "luna", "say": "Royal gasp! After a preposition, people take whom. The man with whom I work.", "v": { "t": "fix", "text": "This is the man with [[whom]] I work." } },
+    { "who": "luna", "say": "Two styles. Casual: the preposition goes at the end. Formal: the preposition goes before whom or which.", "v": { "t": "formula", "parts": ["Casual: clause + preposition", "Formal: preposition + whom / which"] } },
+    { "who": "luna", "say": "Casual style: this is the man I work with. Like wearing pyjamas!", "v": { "t": "example", "text": "This is the man I work [[with]].", "tag": "+" } },
+    { "who": "luna", "say": "Formal style: the flat in which they live overlooks the river. Very suit and tie.", "v": { "t": "example", "text": "The flat [[in which]] they live overlooks the river.", "tag": "+" } },
+    { "who": "max", "say": "Fancy! So, the palace in that I live is very old.", "v": { "t": "wrong", "text": "The palace in that I live is old." } },
+    { "who": "luna", "say": "No! That can't follow a preposition. Say in which I live, or which I live in.", "v": { "t": "fix", "text": "The palace [[in which]] I live is old." } },
+    { "who": "luna", "say": "It works with negatives too. That's a topic about which I don't know much.", "v": { "t": "example", "text": "That's a topic [[about which]] I don't know much.", "tag": "-" } },
+    { "who": "max", "say": "Your Majesty, is this the crown you were looking for?", "v": { "t": "example", "text": "Is this the crown you were looking [[for]]?", "tag": "?" } },
+    { "who": "luna", "say": "Same meaning, different outfit. Casual at a party, formal in an essay.", "v": { "t": "compare", "a": { "label": "Casual", "text": "the person I spoke [[to]]" }, "b": { "label": "Formal", "text": "the person [[to whom]] I spoke" } } },
+    { "who": "luna", "say": "Royal trick: pyjamas at the end, a suit up front with whom or which, my friend!", "v": { "t": "trick", "text": "Pyjamas at the end. Suit up front: whom or which!", "emoji": "🤵" } },
+    { "who": "luna", "say": "Quiz! She's the colleague blank I share an office.", "v": { "t": "quiz", "q": "She's the colleague ___ I share an office.", "o": ["with who", "with whom", "with that"], "a": 1 } },
+    { "who": "luna", "say": "With whom! A person after a preposition, so whom. Very royal!", "v": { "t": "reveal" } },
+    { "who": "max", "say": "The queen is the lady with whom I just danced!", "v": { "t": "bubble", "emoji": "💃" } },
+    { "who": "luna", "say": "Pyjamas or suit, now you choose! Try the quiz!", "v": { "t": "outro", "big": "Dance like royalty!", "emoji": "✨" } }
+  ]
+}

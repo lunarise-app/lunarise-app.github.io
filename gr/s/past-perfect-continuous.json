@@ -1,0 +1,24 @@
+{
+  "id": "past-perfect-continuous",
+  "title": "Detective Luna: the sweaty suspect",
+  "vibe": "detective",
+  "beats": [
+    { "who": "luna", "say": "Case file seven. Max arrived at nine, red-faced and totally out of breath. Why?", "v": { "t": "hook", "big": "Why Was Max Sweaty?", "emoji": "🔍" } },
+    { "who": "max", "say": "I'm innocent! I had been run for an hour!", "v": { "t": "wrong", "text": "I had been run for an hour." } },
+    { "who": "luna", "say": "Suspicious grammar! It's had been running. Had been, then the verb with i n g.", "v": { "t": "fix", "text": "I had been [[running]] for an hour." } },
+    { "who": "luna", "say": "The past perfect continuous: subject, had, been, then the verb with i n g.", "v": { "t": "formula", "parts": ["Subject", "had ('d)", "been", "verb + -ing"] } },
+    { "who": "luna", "say": "It's a long activity that continued up to a moment in the past. Running, running, then you arrived.", "v": { "t": "timeline", "k": "span", "lab": "Running... until 9 pm" } },
+    { "who": "max", "say": "So it's the long story behind a past clue?", "v": { "t": "bubble", "emoji": "🧐" } },
+    { "who": "luna", "say": "Exactly! Clue two: the ground was wet. It had been raining all night.", "v": { "t": "example", "text": "The ground was wet. It [[had been raining]].", "tag": "+" } },
+    { "who": "luna", "say": "Clue three: she hadn't been paying attention, so she missed the exit.", "v": { "t": "example", "text": "She [[hadn't been paying]] attention.", "tag": "-" } },
+    { "who": "max", "say": "My turn to interrogate! How long had you been waiting when the bus came?", "v": { "t": "example", "text": "How long [[had]] you [[been waiting]]?", "tag": "?" } },
+    { "who": "luna", "say": "Careful, detective! Past perfect simple shows a finished result. The continuous shows the long activity.", "v": { "t": "compare", "a": { "label": "Result", "text": "I [[had written]] three reports." }, "b": { "label": "Activity", "text": "I [[had been writing]] all day." } } },
+    { "who": "max", "say": "Got it! I had been knowing her for years!", "v": { "t": "wrong", "text": "I had been knowing her for years." } },
+    { "who": "luna", "say": "Busted! Know is a state verb, so no i n g. I had known her for years.", "v": { "t": "fix", "text": "I [[had known]] her for years." } },
+    { "who": "luna", "say": "Detective trick: had been plus i n g is the long story behind a past thing.", "v": { "t": "trick", "text": "Had been + -ing: the long story behind the past.", "emoji": "🕵️" } },
+    { "who": "luna", "say": "Quiz! His eyes were red. He blank for hours.", "v": { "t": "quiz", "q": "His eyes were red. He ___ for hours.", "o": ["had been crying", "has cried", "had been cry"], "a": 0 } },
+    { "who": "luna", "say": "Had been crying! A long activity before a past moment explains the red eyes.", "v": { "t": "reveal" } },
+    { "who": "max", "say": "Case closed! And I really had been running. Honest!", "v": { "t": "bubble", "emoji": "🏃" } },
+    { "who": "luna", "say": "Had been, verb with i n g, the story behind the clue. Now try the quiz!", "v": { "t": "outro", "big": "Case Closed!", "emoji": "🗂️" } }
+  ]
+}

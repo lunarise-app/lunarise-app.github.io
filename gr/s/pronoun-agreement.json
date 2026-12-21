@@ -1,0 +1,23 @@
+{
+  "id": "pronoun-agreement",
+  "title": "Half-time talk: pass to the right noun",
+  "vibe": "sport",
+  "beats": [
+    { "who": "luna", "say": "Half-time team talk! We're losing two nil, and it's all because of pronouns.", "v": { "t": "hook", "big": "Half-time talk!", "emoji": "📋" } },
+    { "who": "max", "say": "Coach, the club has changed their kit and it confused me!", "v": { "t": "wrong", "text": "The club has changed their kit." } },
+    { "who": "luna", "say": "Foul! Has treats the club as one thing, so use its. The club has changed its kit.", "v": { "t": "fix", "text": "The club has changed [[its]] kit." } },
+    { "who": "luna", "say": "Rule one. The pronoun matches its noun. Singular, its, his or her. Plural, their.", "v": { "t": "formula", "parts": ["singular noun → its / his / her", "plural noun → their / them"] } },
+    { "who": "max", "say": "What about everyone? Everyone is singular, right? So his?", "v": { "t": "bubble", "emoji": "🤔" } },
+    { "who": "luna", "say": "Smart question! For everyone, nobody or each player, use singular they. Their.", "v": { "t": "example", "text": "Everyone brought [[their]] boots.", "tag": "+" } },
+    { "who": "max", "say": "So each player has their own water bottle. Even me!", "v": { "t": "example", "text": "Each player has [[their]] own bottle.", "tag": "+" } },
+    { "who": "max", "say": "Easy. The children lost its ball in the river.", "v": { "t": "wrong", "text": "The children lost its ball." } },
+    { "who": "luna", "say": "Red card! Children is plural. The children lost their ball.", "v": { "t": "fix", "text": "The children lost [[their]] ball." } },
+    { "who": "luna", "say": "Last tactic. Keep it clear! Ana told Mia she was wrong. Who was wrong?", "v": { "t": "compare", "a": { "label": "Unclear 🤔", "text": "Ana told Mia she was wrong." }, "b": { "label": "Clear ✅", "text": "Ana told Mia, '[[You're]] wrong.'" } } },
+    { "who": "luna", "say": "Before kickoff, ask, has everyone brought their ID card? Good.", "v": { "t": "example", "text": "Has everyone brought [[their]] ID card?", "tag": "?" } },
+    { "who": "luna", "say": "And negatives too. Nobody wants to lose their place in the team.", "v": { "t": "example", "text": "Nobody wants to lose [[their]] place.", "tag": "-" } },
+    { "who": "luna", "say": "Trick! Every pronoun is a teammate. Pass it only to the right noun!", "v": { "t": "trick", "text": "Pass the pronoun to the RIGHT noun!", "emoji": "🎯" } },
+    { "who": "luna", "say": "Quiz before kickoff! The city is famous for blank old bridges.", "v": { "t": "quiz", "q": "The city is famous for ___ old bridges.", "o": ["their", "its", "it's"], "a": 1 } },
+    { "who": "max", "say": "It's? Offside! Its, with no apostrophe. One city, its bridges.", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "Match the noun, keep it clear, win the game. Now try the quiz!", "v": { "t": "outro", "big": "Goal!", "emoji": "⚽" } }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "present-perfect-vs-past-simple",
+  "title": "Job interview: one tense, one dream job",
+  "vibe": "city",
+  "beats": [
+    { "who": "luna", "say": "Job interview! One tiny tense mistake, and Max's dream job is gone!", "v": { "t": "hook", "big": "Dream job on the line", "emoji": "💼" } },
+    { "who": "luna", "say": "So, Max. Have you ever worked in a team?", "v": { "t": "bubble", "emoji": "🧐" } },
+    { "who": "max", "say": "Yes! I have worked at a pizza shop last year!", "v": { "t": "wrong", "text": "I have worked at a pizza shop last year." } },
+    { "who": "luna", "say": "Eek! Last year is finished time. So it's past simple: I worked there last year.", "v": { "t": "fix", "text": "I [[worked]] at a pizza shop last year." } },
+    { "who": "luna", "say": "Past simple lives at one finished point back there. Got a date? Past simple!", "v": { "t": "timeline", "k": "point", "lab": "last year: finished" } },
+    { "who": "luna", "say": "Present perfect is a bridge from the past to now. No date, just your experience.", "v": { "t": "timeline", "k": "arc", "lab": "past up to now" } },
+    { "who": "luna", "say": "Past simple: just the past form. Present perfect: have or has, then the past participle.", "v": { "t": "formula", "parts": ["Past Simple: I worked", "Present Perfect: I have worked", "have / has + V3"] } },
+    { "who": "max", "say": "Ohhh! So, I've led three big projects. No date needed!", "v": { "t": "example", "text": "I've [[led]] three big projects.", "tag": "+" } },
+    { "who": "luna", "say": "Nice! And when always wants a time. When did you start?", "v": { "t": "example", "text": "When [[did]] you [[start]]?", "tag": "?" } },
+    { "who": "max", "say": "I started in 2022. But the test task? I haven't finished it yet.", "v": { "t": "example", "text": "I [[haven't finished]] it yet.", "tag": "-" } },
+    { "who": "luna", "say": "Side by side: yesterday is finished, but never means up to now.", "v": { "t": "compare", "a": { "label": "Finished time", "text": "I [[met]] the boss yesterday." }, "b": { "label": "Up to now", "text": "I've [[never seen]] such a nice office." } } },
+    { "who": "luna", "say": "Signal words help! Yesterday, ago, last week: past simple. Ever, never, yet, already: present perfect.", "v": { "t": "list", "items": ["Past: yesterday, ago", "Past: last week, in 2020", "Perfect: ever, never", "Perfect: yet, already"] } },
+    { "who": "luna", "say": "Memory trick: got a date? Past simple's great. Linked to now? Have or has shows how!", "v": { "t": "trick", "text": "Got a date? Past Simple! Linked to now? Have/has!", "emoji": "📅" } },
+    { "who": "luna", "say": "Final interview question! Fill the gap.", "v": { "t": "quiz", "q": "I ___ my degree two years ago.", "o": ["have finished", "finished", "have finish"], "a": 1 } },
+    { "who": "max", "say": "Have finished? No! Two years ago is a date. Finished!", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "A date means past simple, linked to now means present perfect. You're hired! Now try the quiz!", "v": { "t": "outro", "big": "You're hired!", "emoji": "🎉" } }
+  ]
+}

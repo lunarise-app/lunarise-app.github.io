@@ -1,0 +1,22 @@
+{
+  "id": "prepositions-of-place-in-on-at",
+  "title": "Captain Max and the lost treasure",
+  "vibe": "ocean",
+  "beats": [
+    { "who": "luna", "say": "Ahoy! Captain Max found a treasure map. One tiny word decides where the gold is!", "v": { "t": "hook", "big": "Where's the gold?!", "emoji": "🏴‍☠️" } },
+    { "who": "max", "say": "Arr! The map says the chest is in the beach! Start digging, crew!", "v": { "t": "wrong", "text": "The chest is in the beach." } },
+    { "who": "luna", "say": "Captain, a beach is a surface. You lie on it! So the chest is on the beach.", "v": { "t": "fix", "text": "The chest is [[on]] the beach." } },
+    { "who": "luna", "say": "Three little words. In means inside a space. On means on a surface. At means a point, a spot.", "v": { "t": "formula", "parts": ["in: inside", "on: surface", "at: a point"] } },
+    { "who": "luna", "say": "So the gold is in the chest. Inside, closed and cosy.", "v": { "t": "example", "text": "The gold is [[in]] the chest.", "tag": "+" } },
+    { "who": "max", "say": "And my map is on the wall of my cabin!", "v": { "t": "example", "text": "The map is [[on]] the wall.", "tag": "+" } },
+    { "who": "luna", "say": "And we meet at the old palm tree. That's one spot on the map.", "v": { "t": "example", "text": "Meet me [[at]] the old palm tree.", "tag": "+" } },
+    { "who": "max", "say": "Easy peasy! I live at London, and right now I'm in home!", "v": { "t": "wrong", "text": "I live at London. I'm in home." } },
+    { "who": "luna", "say": "Two holes in the boat! Cities take in, so in London. And at home is a fixed phrase.", "v": { "t": "fix", "text": "I live [[in]] London. I'm [[at]] home." } },
+    { "who": "luna", "say": "Cheat sheet! Rooms and cities, in. Tables and walls, on. Home, school, work and the bus stop, at.", "v": { "t": "list", "items": ["in the kitchen, in Paris", "on the table, on the wall", "at home, at school, at work"], "emoji": "🧭" } },
+    { "who": "max", "say": "Wait, is the parrot on my shoulder? It's very quiet.", "v": { "t": "example", "text": "Is the parrot [[on]] my shoulder?", "tag": "?" } },
+    { "who": "luna", "say": "Yes, and it's eating your sandwich. Now remember this. In the box, on the top, at the spot!", "v": { "t": "trick", "text": "IN the box, ON the top, AT the spot!", "emoji": "📦" } },
+    { "who": "luna", "say": "Pirate quiz! We're waiting blank the bus stop. In, on or at?", "v": { "t": "quiz", "q": "We're waiting ___ the bus stop.", "o": ["in", "on", "at"], "a": 2 } },
+    { "who": "luna", "say": "Max shouted on, but a bus stop is a point, a meeting spot. So, at the bus stop!", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "In the box, on the top, at the spot! Now sail to the quiz, matey!", "v": { "t": "outro", "big": "X marks the spot!", "emoji": "🗺️" } }
+  ]
+}

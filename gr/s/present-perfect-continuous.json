@@ -1,0 +1,23 @@
+{
+  "id": "present-perfect-continuous",
+  "title": "Why are you SO sweaty?!",
+  "vibe": "sport",
+  "beats": [
+    { "who": "luna", "say": "Max just walked in. Red face, wet shirt, breathing like a dragon. What's going on?", "v": { "t": "hook", "big": "Why so sweaty?!", "emoji": "💦" } },
+    { "who": "max", "say": "I run since eight o'clock! I'm on that treadmill all morning!", "v": { "t": "wrong", "text": "I run since eight o'clock." } },
+    { "who": "luna", "say": "Your running started in the past and it's still going. So, I've been running since eight!", "v": { "t": "fix", "text": "I [[have been running]] since eight." } },
+    { "who": "luna", "say": "Picture it. It started at eight, and it's still happening right now. That's the Present Perfect Continuous.", "v": { "t": "timeline", "k": "span", "lab": "8 am until now" } },
+    { "who": "luna", "say": "The recipe: subject, then have or has, then been, then the verb with i-n-g.", "v": { "t": "formula", "parts": ["Subject", "have / has", "been", "verb-ing"] } },
+    { "who": "max", "say": "Ooh! Look at her. She has been lifting weights for an hour!", "v": { "t": "example", "text": "She [[has been lifting]] weights for an hour.", "tag": "+" } },
+    { "who": "luna", "say": "Yes! It also explains results you can see. Why are your legs shaking? You've been doing squats!", "v": { "t": "example", "text": "Your legs are shaking. You [[have been doing]] squats!", "tag": "+" } },
+    { "who": "max", "say": "Hey coach! How long have you been training here?", "v": { "t": "example", "text": "How long [[have you been training]] here?", "tag": "?" } },
+    { "who": "luna", "say": "Honestly? Not long. And I haven't been sleeping well, so no jokes today!", "v": { "t": "example", "text": "I [[haven't been sleeping]] well.", "tag": "-" } },
+    { "who": "luna", "say": "Careful! Been running is the activity. Have run is the result, like five kilometres done.", "v": { "t": "compare", "a": { "label": "Activity", "text": "I've [[been running]] all morning." }, "b": { "label": "Result", "text": "I've [[run]] five kilometres." } } },
+    { "who": "luna", "say": "Its gym buddies: for an hour, since eight, how long, and lately.", "v": { "t": "list", "items": ["for an hour", "since eight", "How long...?", "lately"], "emoji": "⏱️" } },
+    { "who": "luna", "say": "Memory trick! Have been plus i-n-g. The activity is still the thing!", "v": { "t": "trick", "text": "Have been + -ing: the activity is the thing!", "emoji": "🏋️" } },
+    { "who": "luna", "say": "Your turn! She blank yoga for two hours. Pick one!", "v": { "t": "quiz", "q": "She ___ yoga for two hours.", "o": ["has been doing", "is doing since", "have been doing"], "a": 0 } },
+    { "who": "luna", "say": "Has been doing! She is singular, so has, then been, then doing. Max picked have? Nice try!", "v": { "t": "reveal" } },
+    { "who": "max", "say": "I've been working out so hard. Can I have a pizza now?", "v": { "t": "bubble", "emoji": "🍕" } },
+    { "who": "luna", "say": "Started in the past, still going: have been plus i-n-g. Now try the quiz!", "v": { "t": "outro", "big": "Been doing it all day!", "emoji": "💪" } }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "passive-reporting-it-is-said-that",
+  "title": "Breaking news: the baker is rich?!",
+  "vibe": "city",
+  "beats": [
+    { "who": "luna", "say": "Breaking news from Gossip Village! The baker is rich. But who says so?", "v": { "t": "hook", "big": "BREAKING: Baker rich?!", "emoji": "📰" } },
+    { "who": "max", "say": "Reporting live from the bakery! It is said him to be a millionaire!", "v": { "t": "wrong", "text": "It is said him to be a millionaire." } },
+    { "who": "luna", "say": "Cut! Pick one pattern. It is said that he is a millionaire. Or, he is said to be a millionaire.", "v": { "t": "fix", "text": "He [[is said to be]] a millionaire." } },
+    { "who": "luna", "say": "Pattern one. It, then is said or believed, then that, then a full clause.", "v": { "t": "formula", "parts": ["It", "is said / believed", "that + clause"] } },
+    { "who": "luna", "say": "Pattern two. The person first, then is said, then to and a verb.", "v": { "t": "formula", "parts": ["Subject", "is said / thought", "to + verb"] } },
+    { "who": "max", "say": "Why so mysterious? Who actually said it?", "v": { "t": "bubble", "emoji": "🤨" } },
+    { "who": "luna", "say": "That's the point! Journalists use it when the source is unknown, or when they want to sound neutral.", "v": { "t": "bubble", "emoji": "🎙️" } },
+    { "who": "luna", "say": "It is said that this café serves the best plov in the city.", "v": { "t": "example", "text": "It [[is said that]] this café serves the best plov.", "tag": "+" } },
+    { "who": "max", "say": "The president is expected to announce new measures tomorrow.", "v": { "t": "example", "text": "The president [[is expected to announce]] new measures.", "tag": "+" } },
+    { "who": "luna", "say": "Pro move! For an earlier action, use to have and a past participle.", "v": { "t": "compare", "a": { "label": "Now", "text": "He [[is believed to be]] abroad." }, "b": { "label": "Earlier", "text": "He [[is believed to have won]] the lottery." } } },
+    { "who": "max", "say": "And a negative. He is said not to have paid any tax. Scandal!", "v": { "t": "example", "text": "He [[is said not to have paid]] any tax.", "tag": "-" } },
+    { "who": "luna", "say": "Other reporting verbs work too. Believed, thought, reported, expected, rumoured, known.", "v": { "t": "list", "items": ["believed · thought", "reported · expected", "rumoured · known"] } },
+    { "who": "luna", "say": "Trick! It goes with that. A person goes with to.", "v": { "t": "trick", "text": "IT + that · PERSON + to", "emoji": "🔑" } },
+    { "who": "luna", "say": "Newsroom quiz! The temple is believed blank built around five hundred BC.", "v": { "t": "quiz", "q": "The temple is believed ___ built around 500 BC.", "o": ["to be", "to have been", "that was"], "a": 1 } },
+    { "who": "max", "say": "To be? No, to have been! The building happened long before now.", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "It is said that you'll ace this. Now try the quiz! Back to the studio.", "v": { "t": "outro", "big": "That's the news!", "emoji": "📺" } }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "possessive-adjectives",
+  "title": "Lost Property: whose is it?!",
+  "vibe": "travel",
+  "beats": [
+    { "who": "luna", "say": "Welcome to the Lost Property Office! Today we have a suitcase, a cat and one very confused Max.", "v": { "t": "hook", "big": "Whose is it?!", "emoji": "🧳" } },
+    { "who": "max", "say": "Hi! I lost me suitcase. And my sister lost his phone!", "v": { "t": "wrong", "text": "I lost me suitcase. My sister lost his phone." } },
+    { "who": "luna", "say": "Oh no, two mistakes! It's my suitcase. And your sister is a girl, so it's her phone.", "v": { "t": "fix", "text": "I lost [[my]] suitcase. My sister lost [[her]] phone." } },
+    { "who": "max", "say": "Wait, what? How do I know which little word to use?", "v": { "t": "bubble", "emoji": "🤔" } },
+    { "who": "luna", "say": "Easy! Look at the owner. Then put the owner word right before the thing.", "v": { "t": "formula", "parts": ["my · your · his · her", "its · our · their", "+ noun"] } },
+    { "who": "luna", "say": "I, my. You, your. He, his. She, her. It, its. We, our. They, their.", "v": { "t": "list", "items": ["I → my", "you → your", "he → his · she → her", "it → its · we → our · they → their"], "emoji": "🔑" } },
+    { "who": "max", "say": "Oh! So Sardor is washing his car. Sardor is a guy!", "v": { "t": "example", "text": "Sardor is washing [[his]] car.", "tag": "+" } },
+    { "who": "luna", "say": "Yes! And the dog is wagging its tail. No apostrophe in its!", "v": { "t": "example", "text": "The dog is wagging [[its]] tail.", "tag": "+" } },
+    { "who": "luna", "say": "Questions work too. What's her name? Is this your bag?", "v": { "t": "example", "text": "What's [[her]] name?", "tag": "?" } },
+    { "who": "luna", "say": "Careful! Its means belonging to it. It's with an apostrophe means it is.", "v": { "t": "compare", "a": { "label": "its = belongs to it", "text": "The cat loves [[its]] toy." }, "b": { "label": "it's = it is", "text": "[[It's]] a cute cat." } } },
+    { "who": "luna", "say": "Memory trick: look at the owner, not the thing. A boy owner, his. A girl owner, her.", "v": { "t": "trick", "text": "Look at the OWNER, not the thing!", "emoji": "👀" } },
+    { "who": "max", "say": "So Anna loves her father, and Tom calls his mum. I'm a genius!", "v": { "t": "bubble", "emoji": "😎" } },
+    { "who": "luna", "say": "Quiz time! The students handed in blank essays. Which word fits?", "v": { "t": "quiz", "q": "The students handed in ___ essays.", "o": ["his", "their", "its"], "a": 1 } },
+    { "who": "luna", "say": "Did you say its? Nope, it's their! Lots of students, so their essays.", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "My, your, his, her, its, our, their. Own your words! Now try the quiz!", "v": { "t": "outro", "big": "Own your words!", "emoji": "🏆" } }
+  ]
+}

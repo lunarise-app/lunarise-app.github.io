@@ -1,0 +1,148 @@
+{
+  "id": "of-phrase-vs-possessive-s",
+  "title": "The ghost who owned things wrong",
+  "vibe": "cinema",
+  "beats": [
+    {
+      "who": "luna",
+      "say": "It's midnight in the old mansion. A door creaks. And a ghost whispers bad grammar.",
+      "v": {
+        "t": "hook",
+        "big": "The grammar ghost",
+        "emoji": "👻"
+      }
+    },
+    {
+      "who": "max",
+      "say": "Wooo! I am the ghost of the car of my brother! And the table's leg is broken!",
+      "v": {
+        "t": "wrong",
+        "text": "The car of my brother. The table's leg."
+      }
+    },
+    {
+      "who": "luna",
+      "say": "Spooky, but backwards! People own things with apostrophe s. Things have parts with of.",
+      "v": {
+        "t": "fix",
+        "text": "[[My brother's car]]. [[The leg of the table]]."
+      }
+    },
+    {
+      "who": "max",
+      "say": "Wait, how do I know which one to haunt with?",
+      "v": {
+        "t": "bubble",
+        "emoji": "🕯️"
+      }
+    },
+    {
+      "who": "luna",
+      "say": "Two spells. Owner, apostrophe s, thing. Or, the thing, of, the owner.",
+      "v": {
+        "t": "formula",
+        "parts": [
+          "owner + 's + thing",
+          "the thing + of + the owner"
+        ]
+      }
+    },
+    {
+      "who": "luna",
+      "say": "People, animals and organisations love apostrophe s. My sister's room, the dog's bed.",
+      "v": {
+        "t": "example",
+        "text": "The ghost hid in [[my sister's]] room.",
+        "tag": "+"
+      }
+    },
+    {
+      "who": "luna",
+      "say": "Things, ideas and long phrases prefer of. I didn't understand the end of the film.",
+      "v": {
+        "t": "example",
+        "text": "I didn't understand [[the end of the film]].",
+        "tag": "-"
+      }
+    },
+    {
+      "who": "max",
+      "say": "So, what's the name of your street? So I can haunt it.",
+      "v": {
+        "t": "example",
+        "text": "What's [[the name of your street]]?",
+        "tag": "?"
+      }
+    },
+    {
+      "who": "luna",
+      "say": "Side by side: the cat's tail, but the top of the stairs.",
+      "v": {
+        "t": "compare",
+        "a": {
+          "label": "Breathing owner",
+          "text": "[[the cat's]] tail"
+        },
+        "b": {
+          "label": "Thing",
+          "text": "the top [[of the stairs]]"
+        }
+      }
+    },
+    {
+      "who": "max",
+      "say": "Plural ghosts! The students's results were scary!",
+      "v": {
+        "t": "wrong",
+        "text": "The students's results were scary."
+      }
+    },
+    {
+      "who": "luna",
+      "say": "Plural ending in s? Just add the apostrophe. The students' results.",
+      "v": {
+        "t": "fix",
+        "text": "[[The students']] results were excellent."
+      }
+    },
+    {
+      "who": "luna",
+      "say": "Ghost rule: breathing owner, apostrophe s. Things and ideas, of does it best.",
+      "v": {
+        "t": "trick",
+        "text": "Breathing owner? 's. Things and ideas? Of!",
+        "emoji": "🦇"
+      }
+    },
+    {
+      "who": "luna",
+      "say": "Last spell! Which sounds natural?",
+      "v": {
+        "t": "quiz",
+        "q": "___ is red.",
+        "o": [
+          "The car of my brother",
+          "My brother's car",
+          "My brothers car"
+        ],
+        "a": 1
+      }
+    },
+    {
+      "who": "max",
+      "say": "The car of my brother? Too spooky! My brother breathes, so my brother's car.",
+      "v": {
+        "t": "reveal"
+      }
+    },
+    {
+      "who": "luna",
+      "say": "People get apostrophe s, things get of. Now float over to the quiz!",
+      "v": {
+        "t": "outro",
+        "big": "No more spooky errors!",
+        "emoji": "🏚️"
+      }
+    }
+  ]
+}

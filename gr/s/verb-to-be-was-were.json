@@ -1,0 +1,23 @@
+{
+  "id": "verb-to-be-was-were",
+  "title": "The Case of the Missing Cookie",
+  "vibe": "detective",
+  "beats": [
+    { "who": "luna", "say": "Detective Luna here! Someone ate the last cookie. Max, where were you last night?", "v": { "t": "hook", "big": "Where WERE you last night?", "emoji": "🕵️" } },
+    { "who": "max", "say": "Me? I were at home! My friends was with me. Totally innocent!", "v": { "t": "wrong", "text": "I were at home. My friends was with me." } },
+    { "who": "luna", "say": "Suspicious grammar! It's I was at home, and my friends were with me.", "v": { "t": "fix", "text": "I [[was]] at home. My friends [[were]] with me." } },
+    { "who": "max", "say": "Wait, what? Was, were... how do I choose?", "v": { "t": "bubble", "emoji": "🤔" } },
+    { "who": "luna", "say": "Easy! I, he, she and it take was. You, we and they take were.", "v": { "t": "formula", "parts": ["I · he · she · it → was", "you · we · they → were"] } },
+    { "who": "luna", "say": "Negative? Just add not. Was not becomes wasn't, and were not becomes weren't.", "v": { "t": "list", "items": ["was not → wasn't", "were not → weren't"], "emoji": "🚫" } },
+    { "who": "luna", "say": "Clue number one. The cookie jar was full at nine o'clock.", "v": { "t": "example", "text": "The cookie jar [[was]] full at nine.", "tag": "+" } },
+    { "who": "max", "say": "Clue number two! The crumbs were on your sofa, Luna!", "v": { "t": "example", "text": "The crumbs [[were]] on your sofa!", "tag": "+" } },
+    { "who": "luna", "say": "Hey! I wasn't at home. I was at the gym!", "v": { "t": "example", "text": "I [[wasn't]] at home. I [[was]] at the gym.", "tag": "-" } },
+    { "who": "max", "say": "Okay, okay. Were you alone at the gym?", "v": { "t": "example", "text": "[[Were]] you alone at the gym?", "tag": "?" } },
+    { "who": "luna", "say": "And here's the sneaky one. You always takes were, even for just one person. You were hungry!", "v": { "t": "compare", "a": { "label": "One person", "text": "She [[was]] hungry." }, "b": { "label": "You or many", "text": "You [[were]] hungry." } } },
+    { "who": "luna", "say": "Remember it like this: one was, many were, and you? Always were!", "v": { "t": "trick", "text": "One was, many were, and YOU? Always were!", "emoji": "🔑" } },
+    { "who": "luna", "say": "Case quiz! The cookies, blank, delicious. Was or were?", "v": { "t": "quiz", "q": "The cookies ___ delicious.", "o": ["was", "were", "is"], "a": 1 } },
+    { "who": "max", "say": "Was? No, wait, cookies are many... were! Case closed!", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "Correct! And the cookie thief? It was Max. The crumbs were all over his shirt!", "v": { "t": "bubble", "emoji": "🍪" } },
+    { "who": "luna", "say": "Was for one, were for many and for you. Now try the quiz!", "v": { "t": "outro", "big": "Was or were? Case closed!", "emoji": "🔍" } }
+  ]
+}

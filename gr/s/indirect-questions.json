@@ -1,0 +1,22 @@
+{
+  "id": "indirect-questions",
+  "title": "Time travel tip: be polite in 1890",
+  "vibe": "travel",
+  "beats": [
+    { "who": "luna", "say": "We've time travelled to London, eighteen ninety! Max, ask that gentleman for directions. Politely!", "v": { "t": "hook", "big": "London, 1890", "emoji": "🎩" } },
+    { "who": "max", "say": "Excuse me, good sir! Can you tell me where is the station?", "v": { "t": "wrong", "text": "Can you tell me where is the station?" } },
+    { "who": "luna", "say": "He's shocked! After the polite start, use statement order. Where the station is.", "v": { "t": "fix", "text": "Can you tell me where [[the station is]]?" } },
+    { "who": "luna", "say": "The recipe: a polite phrase, a question word or if, then subject and verb. Normal order!", "v": { "t": "formula", "parts": ["Could you tell me", "wh-word / if", "subject + verb"] } },
+    { "who": "max", "say": "Okay, again. Do you know what time does the train leave?", "v": { "t": "wrong", "text": "Do you know what time does the train leave?" } },
+    { "who": "luna", "say": "Drop the does and give the verb its S. What time the train leaves.", "v": { "t": "fix", "text": "Do you know what time [[the train leaves]]?" } },
+    { "who": "luna", "say": "Very elegant. Could you tell me how much the ticket costs?", "v": { "t": "example", "text": "Could you tell me [[how much the ticket costs]]?", "tag": "?" } },
+    { "who": "max", "say": "What about yes or no questions? Like, is the queen at home?", "v": { "t": "bubble", "emoji": "👑" } },
+    { "who": "luna", "say": "Use if or whether. Do you know if the queen is at home?", "v": { "t": "example", "text": "Do you know [[if the queen is]] at home?", "tag": "?" } },
+    { "who": "max", "say": "And I'm not sure what time the museum opens. It's eighteen ninety!", "v": { "t": "example", "text": "I'm not sure [[what time the museum opens]].", "tag": "-" } },
+    { "who": "luna", "say": "See it? Direct, is jumps forward. Indirect, is goes back to the end.", "v": { "t": "compare", "a": { "label": "Direct", "text": "Where [[is]] the museum?" }, "b": { "label": "Indirect", "text": "Could you tell me where the museum [[is]]?" } } },
+    { "who": "luna", "say": "Trick: the polite phrase already asks the question. So the rest relaxes into normal order.", "v": { "t": "trick", "text": "Polite start, then normal order!", "emoji": "🫖" } },
+    { "who": "luna", "say": "Quiz before the time machine leaves!", "v": { "t": "quiz", "q": "Do you know where ___?", "o": ["is the bank", "the bank is", "does the bank"], "a": 1 } },
+    { "who": "max", "say": "Is the bank! Oops, that's direct. The bank is!", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "Polite words first, then normal order. Now try the quiz!", "v": { "t": "outro", "big": "Back to the future!", "emoji": "⏰" } }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "generic-you-and-one",
+  "title": "Royal School of Manners: you or one?",
+  "vibe": "school",
+  "beats": [
+    { "who": "luna", "say": "Welcome to the Royal School of Manners. Today, Max learns to speak like a king.", "v": { "t": "hook", "big": "Speak like royalty!", "emoji": "👑" } },
+    { "who": "max", "say": "Ahem. One should always do your best!", "v": { "t": "wrong", "text": "One should always do your best." } },
+    { "who": "luna", "say": "So close, your majesty! Keep it consistent. One, then one's. One should do one's best.", "v": { "t": "fix", "text": "One should always do [[one's]] best." } },
+    { "who": "max", "say": "Wait, who is one? I'm Max!", "v": { "t": "bubble", "emoji": "🤔" } },
+    { "who": "luna", "say": "One means people in general, not a specific person. Everyday English uses you for the same idea.", "v": { "t": "compare", "a": { "label": "Hoodie: informal", "text": "[[You]] never know." }, "b": { "label": "Top hat: formal", "text": "[[One]] never knows." } } },
+    { "who": "luna", "say": "One works like he or she. Add s to the verb, and use one's and oneself.", "v": { "t": "formula", "parts": ["One", "verb + s", "one's / oneself"] } },
+    { "who": "max", "say": "Very well. One need patience to learn a language.", "v": { "t": "wrong", "text": "One need patience to learn a language." } },
+    { "who": "luna", "say": "Add the s, darling! One needs patience.", "v": { "t": "fix", "text": "One [[needs]] patience to learn a language." } },
+    { "who": "max", "say": "Formal mode on! One must take responsibility for one's actions.", "v": { "t": "example", "text": "[[One]] must take responsibility for [[one's]] actions.", "tag": "+" } },
+    { "who": "luna", "say": "And in real life? You don't need a car if you live in the centre.", "v": { "t": "example", "text": "[[You]] don't need a car in the centre.", "tag": "-" } },
+    { "who": "luna", "say": "Or a question for everyone. Can you really trust online reviews?", "v": { "t": "example", "text": "Can [[you]] really trust online reviews?", "tag": "?" } },
+    { "who": "max", "say": "Ohhh, so you here isn't me. It's everybody!", "v": { "t": "bubble", "emoji": "🫖" } },
+    { "who": "luna", "say": "Memory trick. Hoodie says you, top hat says one. Mix them up and the sentence is done!", "v": { "t": "trick", "text": "Hoodie says YOU, top hat says ONE.", "emoji": "🎩" } },
+    { "who": "luna", "say": "Royal quiz! One must look after blank.", "v": { "t": "quiz", "q": "One must look after ___.", "o": ["himself", "yourself", "oneself"], "a": 2 } },
+    { "who": "luna", "say": "Max bowed and said himself, but the reflexive of one is oneself. One must look after oneself!", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "You for friends, one for royalty. Now one must try the quiz!", "v": { "t": "outro", "big": "Hoodie or top hat?", "emoji": "🏰" } }
+  ]
+}

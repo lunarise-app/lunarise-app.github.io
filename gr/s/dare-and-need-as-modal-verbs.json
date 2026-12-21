@@ -1,0 +1,23 @@
+{
+  "id": "dare-and-need-as-modal-verbs",
+  "title": "Agents Need and Dare: undercover",
+  "vibe": "cinema",
+  "beats": [
+    { "who": "luna", "say": "In a world where verbs go undercover, two words lead a double life.", "v": { "t": "hook", "big": "Agents Need and Dare", "emoji": "🕶️" } },
+    { "who": "max", "say": "Agent Max reporting! The boss needn't to worry. He needs not panic!", "v": { "t": "wrong", "text": "The boss needn't to worry." } },
+    { "who": "luna", "say": "Cover blown! In spy mode, need drops do, drops the S, drops to. He needn't worry.", "v": { "t": "fix", "text": "The boss [[needn't worry]]." } },
+    { "who": "luna", "say": "Spy formula: subject, needn't or daren't, then the bare verb. No to, no S.", "v": { "t": "formula", "parts": ["Subject", "needn't / daren't", "bare verb"] } },
+    { "who": "max", "say": "So they act like must or can? Real modals?", "v": { "t": "bubble", "emoji": "🤨" } },
+    { "who": "luna", "say": "Exactly, but mostly undercover, in negatives and questions. Need I say more?", "v": { "t": "example", "text": "[[Need I say]] more?", "tag": "?" } },
+    { "who": "max", "say": "Okay. I daren't open that red box. It's ticking!", "v": { "t": "example", "text": "I [[daren't open]] that red box.", "tag": "-" } },
+    { "who": "luna", "say": "And the villain's favourite line: how dare you touch my files!", "v": { "t": "example", "text": "[[How dare you]] touch my files!", "tag": "+" } },
+    { "who": "luna", "say": "Normal life versus spy mode. He doesn't need to worry, or he needn't worry. Same meaning, new disguise.", "v": { "t": "compare", "a": { "label": "Ordinary verb", "text": "He [[doesn't need to]] worry." }, "b": { "label": "Modal disguise", "text": "He [[needn't]] worry." } } },
+    { "who": "max", "say": "What about the past? I brought ten gadgets, and we used none.", "v": { "t": "bubble", "emoji": "🎒" } },
+    { "who": "luna", "say": "Then you needn't have brought them. You did it, but it wasn't necessary.", "v": { "t": "example", "text": "You [[needn't have brought]] all those gadgets.", "tag": "-" } },
+    { "who": "luna", "say": "Spy rule: no do, no S, no to. Just needn't or daren't, then the verb goes through.", "v": { "t": "trick", "text": "Spy mode: no do, no S, no to!", "emoji": "🕵️" } },
+    { "who": "luna", "say": "Mission test! You needn't blank me. I can find the way.", "v": { "t": "quiz", "q": "You needn't ___ me; I can find the way.", "o": ["to meet", "meet", "meeting"], "a": 1 } },
+    { "who": "luna", "say": "Meet! Needn't is a modal here, so the bare verb follows. Needn't to blows your cover.", "v": { "t": "reveal" } },
+    { "who": "max", "say": "Mission complete. And you needn't thank me.", "v": { "t": "bubble", "emoji": "😎" } },
+    { "who": "luna", "say": "Needn't, daren't, how dare you, then a bare verb. Now try the quiz!", "v": { "t": "outro", "big": "Modals undercover. Mission done.", "emoji": "🎬" } }
+  ]
+}

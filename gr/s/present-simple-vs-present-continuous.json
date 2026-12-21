@@ -1,0 +1,23 @@
+{
+  "id": "present-simple-vs-present-continuous",
+  "title": "Wild Max: a nature documentary",
+  "vibe": "nature",
+  "beats": [
+    { "who": "luna", "say": "Shh! We're in the wild. Today we're watching a very rare animal. The Max.", "v": { "t": "hook", "big": "Wild Max spotted!", "emoji": "🔭" } },
+    { "who": "luna", "say": "The Max usually sleeps until noon. He eats pizza every single day.", "v": { "t": "example", "text": "The Max usually [[sleeps]] until noon.", "tag": "+" } },
+    { "who": "max", "say": "Hey! Not today. Right now I study English!", "v": { "t": "wrong", "text": "Right now I study English!" } },
+    { "who": "luna", "say": "Not quite, wild Max. Right now means action in progress. You're studying English!", "v": { "t": "fix", "text": "Right now I[['m studying]] English!" } },
+    { "who": "luna", "say": "Two tenses. Habits and facts, present simple. Things happening now, present continuous.", "v": { "t": "compare", "a": { "label": "Habit or fact", "text": "He [[eats]] pizza every day." }, "b": { "label": "Right now", "text": "He[['s eating]] salad today!" } } },
+    { "who": "max", "say": "Salad?! It's only temporary, I promise.", "v": { "t": "bubble", "emoji": "🥗" } },
+    { "who": "luna", "say": "The continuous recipe. Subject, then am, is or are, then the verb with i-n-g.", "v": { "t": "formula", "parts": ["Subject", "am / is / are", "verb + ing"] } },
+    { "who": "luna", "say": "Picture it. The simple one repeats again and again. The continuous one is happening right now.", "v": { "t": "timeline", "k": "dots", "lab": "habits vs. right now" } },
+    { "who": "luna", "say": "Signal words! Usually and every day for habits. Now, look and today for the continuous.", "v": { "t": "list", "items": ["usually · every day", "always · never", "now · look! · today", "at the moment"] } },
+    { "who": "luna", "say": "Look! The Max is trying to run. Fascinating.", "v": { "t": "example", "text": "Look! The Max [[is trying]] to run.", "tag": "+" } },
+    { "who": "max", "say": "Ha! And now I'm knowing all the answers!", "v": { "t": "wrong", "text": "I'm knowing all the answers." } },
+    { "who": "luna", "say": "Careful! Know is a state verb, so no i-n-g. You know the answers. Same with want and like.", "v": { "t": "fix", "text": "I [[know]] all the answers." } },
+    { "who": "luna", "say": "Trick! Present simple is a photo album. Present continuous is a live video.", "v": { "t": "trick", "text": "Simple = photo album. Continuous = LIVE video.", "emoji": "📸" } },
+    { "who": "luna", "say": "Quiz! Shh, don't call now. The baby blank right now.", "v": { "t": "quiz", "q": "Shh! The baby ___ right now.", "o": ["sleeps", "is sleeping", "sleep"], "a": 1 } },
+    { "who": "max", "say": "Sleeps? No wait, is sleeping! Right now means live video.", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "Habits, simple. Right now, continuous. Now try the quiz!", "v": { "t": "outro", "big": "Photo or live video?", "emoji": "📹" } }
+  ]
+}
