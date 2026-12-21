@@ -1,0 +1,22 @@
+{
+  "id": "be-used-to-get-used-to",
+  "title": "Week one in London: help!",
+  "vibe": "travel",
+  "beats": [
+    { "who": "max", "say": "Hey guys, travel vlog, day one in London! It's raining, cars are on the left, and I'm confused!", "v": { "t": "hook", "big": "London vlog: day one", "emoji": "☔" } },
+    { "who": "max", "say": "Honestly, I'm not used to drive on the left.", "v": { "t": "wrong", "text": "I'm not used to drive on the left." } },
+    { "who": "luna", "say": "Cut! Here, to is a preposition, so the verb takes i-n-g. I'm not used to driving on the left.", "v": { "t": "fix", "text": "I'm not used to [[driving]] on the left." } },
+    { "who": "max", "say": "Wait, but I say I want to drive. Why not here?", "v": { "t": "bubble", "emoji": "🤔" } },
+    { "who": "luna", "say": "Because used to here works like a preposition. After it comes a noun or a verb with i-n-g.", "v": { "t": "formula", "parts": ["be or get", "used to", "noun or verb-ing"] } },
+    { "who": "luna", "say": "Be used to means it's already normal for you. My kids are used to sharing a room.", "v": { "t": "example", "text": "My kids [[are used to sharing]] a room.", "tag": "+" } },
+    { "who": "luna", "say": "Get used to is the journey. It's strange now, but it's slowly becoming normal.", "v": { "t": "compare", "a": { "label": "Already normal", "text": "I'm [[used to]] the rain." }, "b": { "label": "Becoming normal", "text": "I'm [[getting used to]] the rain." } } },
+    { "who": "max", "say": "Day five vlog! I'm getting used to the rain. And the tea!", "v": { "t": "example", "text": "I'm [[getting used to]] the rain.", "tag": "+" } },
+    { "who": "luna", "say": "And it works in any tense. Have you got used to the new timetable yet?", "v": { "t": "example", "text": "Have you [[got used to]] the timetable yet?", "tag": "?" } },
+    { "who": "max", "say": "Hold on, isn't I used to play football totally different?", "v": { "t": "bubble", "emoji": "⚽" } },
+    { "who": "luna", "say": "Yes! Used to plus base verb is a past habit. Be or get used to means familiar.", "v": { "t": "list", "items": ["I used to play: past habit", "I'm used to playing: familiar"], "emoji": "🧠" } },
+    { "who": "luna", "say": "Remember: be or get before used to? Then i-n-g comes through!", "v": { "t": "trick", "text": "Be or get before used to? Then -ing comes through!", "emoji": "🎒" } },
+    { "who": "luna", "say": "Vlog quiz time! Choose the right form.", "v": { "t": "quiz", "q": "You'll soon get used to ___ here.", "o": ["work", "working", "worked"], "a": 1 } },
+    { "who": "max", "say": "I wanted to say work. But get used to needs i-n-g, so working!", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "Nailed it! Be used to is normal, get used to is becoming normal. Now take the quiz!", "v": { "t": "outro", "big": "You'll get used to it!", "emoji": "💂" } }
+  ]
+}

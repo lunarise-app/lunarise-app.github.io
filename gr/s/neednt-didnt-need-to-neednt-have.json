@@ -1,0 +1,23 @@
+{
+  "id": "neednt-didnt-need-to-neednt-have",
+  "title": "40 sandwiches for a 1-hour space trip",
+  "vibe": "space",
+  "beats": [
+    { "who": "luna", "say": "Mission control, we have a problem. Max packed forty sandwiches for a one hour flight.", "v": { "t": "hook", "big": "Over-Packed for Space", "emoji": "🚀" } },
+    { "who": "max", "say": "Relax, Captain! You needn't to worry. I've got everything!", "v": { "t": "wrong", "text": "You needn't to worry." } },
+    { "who": "luna", "say": "Houston, grammar problem! No to after needn't. You needn't worry.", "v": { "t": "fix", "text": "You [[needn't worry]]." } },
+    { "who": "luna", "say": "Three tools. Needn't or don't need to, for now. Didn't need to and needn't have, for the past.", "v": { "t": "formula", "parts": ["needn't / don't need to + verb", "didn't need to + verb", "needn't have + past participle"] } },
+    { "who": "luna", "say": "Not necessary now? We needn't bring towels. The station has them.", "v": { "t": "example", "text": "We [[needn't bring]] towels.", "tag": "-" } },
+    { "who": "luna", "say": "The past? We didn't need to buy tickets. Entry was free, so we didn't.", "v": { "t": "example", "text": "We [[didn't need to buy]] tickets. It was free.", "tag": "-" } },
+    { "who": "max", "say": "Okay, and needn't have? Sounds like rocket science.", "v": { "t": "bubble", "emoji": "🤔" } },
+    { "who": "luna", "say": "You did something, but it was useless. Like your forty sandwiches!", "v": { "t": "example", "text": "You [[needn't have packed]] forty sandwiches!", "tag": "-" } },
+    { "who": "max", "say": "Fair. I needn't have buy so much food.", "v": { "t": "wrong", "text": "I needn't have buy so much food." } },
+    { "who": "luna", "say": "Past participle after needn't have. I needn't have bought so much food.", "v": { "t": "fix", "text": "I needn't have [[bought]] so much food." } },
+    { "who": "luna", "say": "See the difference. Didn't need to, you usually skipped it. Needn't have, you did it for nothing.", "v": { "t": "compare", "a": { "label": "Skipped it", "text": "I [[didn't need to]] cook." }, "b": { "label": "Did it for nothing", "text": "I [[needn't have]] cooked." } } },
+    { "who": "luna", "say": "Astronaut trick. Needn't have done, you did it for none. Didn't need to, you skipped it, well done!", "v": { "t": "trick", "text": "Needn't have done: you did it for none!", "emoji": "🛰️" } },
+    { "who": "luna", "say": "Quiz! The restaurant was empty. We blank a table.", "v": { "t": "quiz", "q": "The restaurant was empty. We ___ a table.", "o": ["needn't have booked", "needn't book", "needn't to book"], "a": 0 } },
+    { "who": "max", "say": "Needn't book? No, it's the past and we booked anyway. Needn't have booked!", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "Correct! Now, who's hungry? We've got thirty-nine sandwiches left.", "v": { "t": "bubble", "emoji": "🥪" } },
+    { "who": "luna", "say": "Not necessary now, skipped, or wasted. Now try the quiz!", "v": { "t": "outro", "big": "Mission: take the quiz!", "emoji": "🌙" } }
+  ]
+}

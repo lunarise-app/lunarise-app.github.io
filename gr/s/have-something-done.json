@@ -1,0 +1,22 @@
+{
+  "id": "have-something-done",
+  "title": "Max did NOT cut his own hair",
+  "vibe": "city",
+  "beats": [
+    { "who": "luna", "say": "Whoa, Max! New haircut? Who cut it? Please tell me you didn't do it yourself!", "v": { "t": "hook", "big": "Who cut your hair?!", "emoji": "💇" } },
+    { "who": "max", "say": "Haha, no! I cut my hair at the salon yesterday. Very fancy!", "v": { "t": "wrong", "text": "I cut my hair at the salon." } },
+    { "who": "luna", "say": "If you cut your hair, you held the scissors! A hairdresser did it, so you had your hair cut.", "v": { "t": "fix", "text": "I [[had my hair cut]] at the salon." } },
+    { "who": "luna", "say": "The formula: have, then the object, then the past participle. Someone else does the job for you!", "v": { "t": "formula", "parts": ["have", "object", "past participle"] } },
+    { "who": "max", "say": "Ooh, I love this. I'm having my nails painted tomorrow!", "v": { "t": "example", "text": "I'm [[having my nails painted]] tomorrow.", "tag": "+" } },
+    { "who": "luna", "say": "Fancy! And we get our car washed every week. Get works too, it's just more casual.", "v": { "t": "example", "text": "We [[get our car washed]] every week.", "tag": "+" } },
+    { "who": "max", "say": "Hmm. I didn't have my teeth checked last year. Oops.", "v": { "t": "example", "text": "I [[didn't have my teeth checked]] last year.", "tag": "-" } },
+    { "who": "luna", "say": "Max! Did you have your eyes tested at least?", "v": { "t": "example", "text": "[[Did]] you [[have your eyes tested]]?", "tag": "?" } },
+    { "who": "luna", "say": "Watch the word order! Had my car fixed means a mechanic did it. Have fixed my car means you did!", "v": { "t": "compare", "a": { "label": "Someone else", "text": "I [[had my car fixed]]." }, "b": { "label": "Me, myself", "text": "I [[have fixed]] my car." } } },
+    { "who": "max", "say": "Oh, and yesterday I had my phone stolen on the bus!", "v": { "t": "bubble", "emoji": "😱" } },
+    { "who": "luna", "say": "Poor Max! Yes, it works for bad experiences too. Nobody arranged that one!", "v": { "t": "example", "text": "He [[had his phone stolen]] on the bus.", "tag": "+" } },
+    { "who": "luna", "say": "Memory trick! Remember HOP. Have, object, participle. Someone else does the job!", "v": { "t": "trick", "text": "HOP: Have, Object, Participle!", "emoji": "✂️" } },
+    { "who": "luna", "say": "Quiz! She blank her house painted last month. Choose!", "v": { "t": "quiz", "q": "She ___ her house painted last month.", "o": ["had", "has", "painted"], "a": 0 } },
+    { "who": "luna", "say": "Had! Last month is past, so had, then her house, then painted. Max chose painted? Then she did it herself!", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "Have, object, participle. Now go and get your quiz done!", "v": { "t": "outro", "big": "Get your quiz done!", "emoji": "💅" } }
+  ]
+}

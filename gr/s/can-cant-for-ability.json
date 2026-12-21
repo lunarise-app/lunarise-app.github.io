@@ -1,0 +1,23 @@
+{
+  "id": "can-cant-for-ability",
+  "title": "Max auditions for Talent Night",
+  "vibe": "music",
+  "beats": [
+    { "who": "luna", "say": "Welcome to Talent Night! Our first act is... Max!", "v": { "t": "hook", "big": "Talent Night: Max edition", "emoji": "🎤" } },
+    { "who": "max", "say": "Hello judges! I cans sing, I can to dance, and I can juggling!", "v": { "t": "wrong", "text": "I cans sing and I can to dance." } },
+    { "who": "luna", "say": "Stop the music! Can never takes an S and never takes to. I can sing. I can dance.", "v": { "t": "fix", "text": "I [[can sing]] and I [[can dance]]." } },
+    { "who": "max", "say": "And the juggling?", "v": { "t": "bubble", "emoji": "🤹" } },
+    { "who": "luna", "say": "Can, then the plain verb. No i-n-g. Max can juggle three oranges!", "v": { "t": "example", "text": "Max [[can juggle]] three oranges.", "tag": "+" } },
+    { "who": "luna", "say": "The recipe is subject, then can, then the base verb. Same for everyone: I, you, he, she, they.", "v": { "t": "formula", "parts": ["Subject", "can", "base verb"] } },
+    { "who": "max", "say": "So my sister can speak Italian?", "v": { "t": "example", "text": "My sister [[can speak]] Italian.", "tag": "+" } },
+    { "who": "luna", "say": "Perfect! For no, say can't. Fish can't climb trees.", "v": { "t": "example", "text": "Fish [[can't climb]] trees.", "tag": "-" } },
+    { "who": "max", "say": "Ha! And I can't whistle. Watch this... nothing!", "v": { "t": "bubble", "emoji": "😅" } },
+    { "who": "luna", "say": "Questions? Just flip it! Can you swim? Yes, I can. No, I can't.", "v": { "t": "example", "text": "[[Can you]] swim? Yes, I can.", "tag": "?" } },
+    { "who": "max", "say": "Wait, so he cans? No... he can? He can!", "v": { "t": "bubble", "emoji": "💡" } },
+    { "who": "luna", "say": "Judge's tip: can never changes. No S, no to, just the verb!", "v": { "t": "trick", "text": "Can stays the same: no S, no to, just the verb!", "emoji": "🎯" } },
+    { "who": "luna", "say": "Judges' question! My sister blank speak Italian.", "v": { "t": "quiz", "q": "My sister ___ speak Italian.", "o": ["cans", "can", "can to"], "a": 1 } },
+    { "who": "luna", "say": "It's can! Max pressed cans. Buzzer! There's no S with can, ever.", "v": { "t": "reveal" } },
+    { "who": "max", "say": "Okay judges, final act. I can't sing, but I can dance!", "v": { "t": "bubble", "emoji": "💃" } },
+    { "who": "luna", "say": "Can and the base verb for yes, can't for no. Now try the quiz!", "v": { "t": "outro", "big": "I can do this!", "emoji": "🌟" } }
+  ]
+}

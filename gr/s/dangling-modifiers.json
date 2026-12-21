@@ -1,0 +1,24 @@
+{
+  "id": "dangling-modifiers",
+  "title": "Captain Comma saves the sentence",
+  "vibe": "space",
+  "beats": [
+    { "who": "luna", "say": "Superhero origin story! Captain Comma flies in to rescue broken sentences.", "v": { "t": "hook", "big": "Captain Comma to the rescue!", "emoji": "🦸" } },
+    { "who": "max", "say": "Flying over the city, the pizza was delivered!", "v": { "t": "wrong", "text": "Flying over the city, the pizza was delivered." } },
+    { "who": "luna", "say": "Wait, the pizza was flying?! The doer must come right after the comma.", "v": { "t": "fix", "text": "Flying over the city, [[Max delivered]] the pizza." } },
+    { "who": "luna", "say": "That's a dangling modifier. The opening phrase hangs there with the wrong doer.", "v": { "t": "bubble", "emoji": "🪝" } },
+    { "who": "luna", "say": "The rule: opening phrase, comma, then the person who does that action.", "v": { "t": "formula", "parts": ["Opening phrase,", "the doer", "verb + rest"] } },
+    { "who": "luna", "say": "Watch out for these openers: i-n-g phrases, having with a past participle, e-d phrases, and to with a verb.", "v": { "t": "list", "items": ["-ing phrase", "Having + V3", "-ed phrase", "To + verb"] } },
+    { "who": "max", "say": "Having eaten breakfast, the taxi took us to the airport!", "v": { "t": "wrong", "text": "Having eaten breakfast, the taxi took us away." } },
+    { "who": "luna", "say": "A taxi eating pancakes? No! Having eaten breakfast, we took a taxi.", "v": { "t": "fix", "text": "Having eaten breakfast, [[we]] took a taxi." } },
+    { "who": "luna", "say": "A good one: looking out of the window, I noticed a rainbow. I look, I notice.", "v": { "t": "example", "text": "Looking out of the window, [[I]] noticed a rainbow.", "tag": "+" } },
+    { "who": "max", "say": "Founded in 1890, the hero academy is super old!", "v": { "t": "example", "text": "Founded in 1890, [[the academy]] is super old.", "tag": "+" } },
+    { "who": "luna", "say": "Yes! The academy was founded. Perfect match.", "v": { "t": "bubble", "emoji": "✅" } },
+    { "who": "max", "say": "Not knowing the city, the villain got lost!", "v": { "t": "example", "text": "Not knowing the city, [[the villain]] got lost.", "tag": "-" } },
+    { "who": "luna", "say": "And questions: having seen the plan, did you call the hero?", "v": { "t": "example", "text": "Having seen the plan, [[did you]] call the hero?", "tag": "?" } },
+    { "who": "luna", "say": "Memory trick: before the comma, an action. After the comma, the one in action!", "v": { "t": "trick", "text": "Before the comma: action. After: the one in action!", "emoji": "⚡" } },
+    { "who": "luna", "say": "Quiz! Save this sentence, hero.", "v": { "t": "quiz", "q": "Walking home, ___.", "o": ["the rain started", "I got caught in the rain", "the rain caught me"], "a": 1 } },
+    { "who": "max", "say": "The rain started? Nope, rain can't walk! I got caught in the rain.", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "Check who does the action after the comma. Now try the quiz!", "v": { "t": "outro", "big": "Sentence saved!", "emoji": "🦸" } }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "adjective-or-adverb-good-well-hard-hardly",
+  "title": "The job interview that went hardly",
+  "vibe": "city",
+  "beats": [
+    { "who": "luna", "say": "Max has a job interview, and I'm the boss. So, Max, tell me about yourself.", "v": { "t": "hook", "big": "The job interview", "emoji": "💼" } },
+    { "who": "max", "say": "I speak English very good. And I hardly work every day!", "v": { "t": "wrong", "text": "I speak English very good." } },
+    { "who": "luna", "say": "Hmm. Speak is an action, so you need the adverb. You speak English very well.", "v": { "t": "fix", "text": "I speak English very [[well]]." } },
+    { "who": "max", "say": "And what's wrong with I hardly work?", "v": { "t": "bubble", "emoji": "😳" } },
+    { "who": "luna", "say": "Hardly means almost not! You just told your boss you're lazy. Say I work hard.", "v": { "t": "compare", "a": { "label": "Lots of effort", "text": "I work [[hard]]." }, "b": { "label": "Almost not", "text": "I [[hardly]] work." } } },
+    { "who": "luna", "say": "Adjectives describe nouns: a good worker. Adverbs describe verbs: subject, verb, then well, hard or quickly.", "v": { "t": "formula", "parts": ["good + noun", "verb + well", "verb + hard"] } },
+    { "who": "max", "say": "Okay! I'm a good cook, and I cook well!", "v": { "t": "example", "text": "I'm a good cook. I cook [[well]].", "tag": "+" } },
+    { "who": "luna", "say": "Nice. But you didn't sleep well last night, did you?", "v": { "t": "example", "text": "You [[didn't sleep well]] last night.", "tag": "-" } },
+    { "who": "max", "say": "True. I could hardly keep my eyes open!", "v": { "t": "example", "text": "I could [[hardly]] keep my eyes open.", "tag": "-" } },
+    { "who": "luna", "say": "Last question: how well do you work in a team?", "v": { "t": "example", "text": "How [[well]] do you work in a team?", "tag": "?" } },
+    { "who": "luna", "say": "Watch out! Good becomes well, but hard stays hard, and fast stays fast. Hardly is a different word.", "v": { "t": "list", "items": ["good → well", "hard → hard", "fast → fast", "hardly = almost not"], "emoji": "⚠️" } },
+    { "who": "luna", "say": "Memory trick: good for things, well for doing. Hard is effort, hardly's snoozing!", "v": { "t": "trick", "text": "Good for things, well for doing. Hardly's snoozing!", "emoji": "😴" } },
+    { "who": "luna", "say": "Quiz! She speaks Spanish very blank.", "v": { "t": "quiz", "q": "She speaks Spanish very ___.", "o": ["good", "well", "goodly"], "a": 1 } },
+    { "who": "luna", "say": "Well! Speaks is a verb, so we need the adverb. Goodly isn't even a word here!", "v": { "t": "reveal" } },
+    { "who": "max", "say": "So, boss... did I get the job?", "v": { "t": "bubble", "emoji": "🙏" } },
+    { "who": "luna", "say": "You're hired! Good for things, well for actions. Now try the quiz!", "v": { "t": "outro", "big": "You're hired!", "emoji": "🎉" } }
+  ]
+}

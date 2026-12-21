@@ -1,0 +1,24 @@
+{
+  "id": "the-more-the-more",
+  "title": "Grammar Gym: the more, the stronger",
+  "vibe": "sport",
+  "beats": [
+    { "who": "luna", "say": "Welcome to Grammar Gym! Coach Luna here. Max, ready to sweat?", "v": { "t": "hook", "big": "Grammar Gym: let's go!", "emoji": "🏋️" } },
+    { "who": "max", "say": "Coach! More I train, more strong I get!", "v": { "t": "wrong", "text": "More I train, more strong I get." } },
+    { "who": "luna", "say": "Form check! Two thes, and use the comparative. The more I train, the stronger I get!", "v": { "t": "fix", "text": "[[The more]] I train, [[the stronger]] I get!" } },
+    { "who": "luna", "say": "The, comparative, subject, verb. Comma. Then the, comparative, subject, verb again.", "v": { "t": "formula", "parts": ["The + comparative", "subject + verb,", "the + comparative", "subject + verb"] } },
+    { "who": "max", "say": "So it's a seesaw? One side moves, the other moves too?", "v": { "t": "bubble", "emoji": "⚖️" } },
+    { "who": "luna", "say": "Exactly! Two things change together. The more you practise, the better you get.", "v": { "t": "example", "text": "[[The more]] you practise, [[the better]] you get.", "tag": "+" } },
+    { "who": "max", "say": "The heavier the weights, the louder I scream!", "v": { "t": "example", "text": "[[The heavier]] the weights, [[the louder]] I scream!", "tag": "+" } },
+    { "who": "luna", "say": "It works going down too. The less you sleep, the worse you feel.", "v": { "t": "example", "text": "[[The less]] you sleep, [[the worse]] you feel.", "tag": "+" } },
+    { "who": "max", "say": "Is it true that the more I eat, the stronger I get?", "v": { "t": "example", "text": "Is it true that [[the more]] I eat, [[the stronger]] I get?", "tag": "?" } },
+    { "who": "luna", "say": "Ha! The more you eat, the more snacks you need, Max.", "v": { "t": "bubble", "emoji": "🍌" } },
+    { "who": "luna", "say": "Short words take e-r, like faster and stronger. Long words take more: the more careful, the more relaxed.", "v": { "t": "list", "items": ["faster · stronger", "better · worse", "more careful · more relaxed"], "emoji": "📈" } },
+    { "who": "luna", "say": "And the coach's favourite short version: the sooner, the better!", "v": { "t": "example", "text": "[[The sooner]], [[the better]]!", "tag": "+" } },
+    { "who": "luna", "say": "Remember the seesaw: two seats, two thes. Never drop one!", "v": { "t": "trick", "text": "Two seats, two thes, one seesaw!", "emoji": "🎢" } },
+    { "who": "luna", "say": "Quiz! The more you read, blank you learn.", "v": { "t": "quiz", "q": "The more you read, ___ you learn.", "o": ["more", "the more", "the most"], "a": 1 } },
+    { "who": "luna", "say": "The more! The second seat needs its own the.", "v": { "t": "reveal" } },
+    { "who": "max", "say": "The more I learn, the happier I feel. And the hungrier!", "v": { "t": "bubble", "emoji": "💪" } },
+    { "who": "luna", "say": "The more you practise, the better you get. Now try the quiz!", "v": { "t": "outro", "big": "The more, the better!", "emoji": "🔥" } }
+  ]
+}

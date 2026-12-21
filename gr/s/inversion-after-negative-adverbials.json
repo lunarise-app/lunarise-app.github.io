@@ -1,0 +1,24 @@
+{
+  "id": "inversion-after-negative-adverbials",
+  "title": "In a world... Never have I seen this!",
+  "vibe": "cinema",
+  "beats": [
+    { "who": "luna", "say": "In a world where grammar rules everything, one man dares to start his sentence with never.", "v": { "t": "hook", "big": "IN A WORLD...", "emoji": "🎬" } },
+    { "who": "max", "say": "Never I have seen such an epic trailer!", "v": { "t": "wrong", "text": "Never I have seen such an epic trailer." } },
+    { "who": "luna", "say": "Plot twist! Negative word first, then flip it like a question. Never have I seen such an epic trailer!", "v": { "t": "fix", "text": "Never [[have I]] seen such an epic trailer!" } },
+    { "who": "luna", "say": "The pattern: the negative adverbial, then the auxiliary, then the subject, then the main verb.", "v": { "t": "formula", "parts": ["Negative adverbial", "auxiliary", "subject", "main verb"] } },
+    { "who": "max", "say": "But why would anyone talk like that?", "v": { "t": "bubble", "emoji": "🤨" } },
+    { "who": "luna", "say": "For drama and emphasis! It's formal. Perfect for speeches, essays and, yes, movie trailers.", "v": { "t": "bubble", "emoji": "🎭" } },
+    { "who": "luna", "say": "Seldom have I met a hero so brave.", "v": { "t": "example", "text": "[[Seldom have I]] met a hero so brave.", "tag": "+" } },
+    { "who": "max", "say": "Okay, my trailer! Rarely we go to the cinema!", "v": { "t": "wrong", "text": "Rarely we go to the cinema." } },
+    { "who": "luna", "say": "No auxiliary in the sentence? Add do! Rarely do we go to the cinema.", "v": { "t": "fix", "text": "Rarely [[do we]] go to the cinema." } },
+    { "who": "luna", "say": "Past tense? Use did. Little did he know, the villain was his brother!", "v": { "t": "example", "text": "[[Little did he]] know the truth.", "tag": "+" } },
+    { "who": "max", "say": "Under no circumstances should you open that door!", "v": { "t": "example", "text": "[[Under no circumstances should]] you open that door!", "tag": "-" } },
+    { "who": "luna", "say": "Watch out for these trigger words at the start of a sentence.", "v": { "t": "list", "items": ["Never", "Rarely, Seldom", "Little", "Under no circumstances"], "emoji": "🎞️" } },
+    { "who": "luna", "say": "Trailer trick: negative first? Make it a question! Never have I. Rarely do we.", "v": { "t": "trick", "text": "Negative first? Flip it: Never HAVE I!", "emoji": "🔄" } },
+    { "who": "luna", "say": "Quiz! Rarely blank such talent.", "v": { "t": "quiz", "q": "Rarely ___ such talent.", "o": ["we have seen", "have we seen", "we seen"], "a": 1 } },
+    { "who": "luna", "say": "Have we seen! Negative word first, then the auxiliary before the subject. Oscar-worthy!", "v": { "t": "reveal" } },
+    { "who": "max", "say": "Never have I felt so dramatic!", "v": { "t": "bubble", "emoji": "🌟" } },
+    { "who": "luna", "say": "Coming soon to your essays: inversion! Now try the quiz!", "v": { "t": "outro", "big": "Coming Soon: YOU!", "emoji": "🍿" } }
+  ]
+}

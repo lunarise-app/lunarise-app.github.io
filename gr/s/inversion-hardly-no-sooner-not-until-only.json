@@ -1,0 +1,23 @@
+{
+  "id": "inversion-hardly-no-sooner-not-until-only",
+  "title": "No Sooner Had He Shot Than... GOAL!",
+  "vibe": "sport",
+  "beats": [
+    { "who": "luna", "say": "Welcome to the final! Ninety minutes, one ball, and the most dramatic grammar ever!", "v": { "t": "hook", "big": "The Most Dramatic Commentary Ever", "emoji": "⚽" } },
+    { "who": "max", "say": "And there he goes! No sooner had he touched the ball when he scored!", "v": { "t": "wrong", "text": "No sooner had he touched the ball when he scored!" } },
+    { "who": "luna", "say": "Foul! No sooner pairs with than. No sooner had he touched the ball than he scored!", "v": { "t": "fix", "text": "No sooner had he touched the ball [[than]] he scored!" } },
+    { "who": "luna", "say": "No sooner, then had, then the subject and past participle. Then than, and the past simple.", "v": { "t": "formula", "parts": ["No sooner", "had + subject + V3", "than + past simple"] } },
+    { "who": "luna", "say": "It shows one thing happening right after another. Super fast, super dramatic.", "v": { "t": "timeline", "k": "two", "lab": "Touch, then instantly goal" } },
+    { "who": "max", "say": "Hardly had the fans sat down when the keeper fell over!", "v": { "t": "example", "text": "[[Hardly had]] the fans sat down [[when]] the keeper fell.", "tag": "+" } },
+    { "who": "luna", "say": "Yes! Hardly pairs with when. No sooner pairs with than. Don't swap them!", "v": { "t": "compare", "a": { "label": "No sooner", "text": "No sooner had I sat down [[than]] it rang." }, "b": { "label": "Hardly", "text": "Hardly had I sat down [[when]] it rang." } } },
+    { "who": "luna", "say": "With not until and only, the flip happens in the main clause. Watch for did!", "v": { "t": "bubble", "emoji": "🔄" } },
+    { "who": "max", "say": "Not until the ninetieth minute did they score again!", "v": { "t": "example", "text": "[[Not until]] the ninetieth minute [[did they score]] again.", "tag": "-" } },
+    { "who": "luna", "say": "Only after three attempts did the striker score a penalty. Unbelievable!", "v": { "t": "example", "text": "[[Only after]] three attempts [[did he score]].", "tag": "+" } },
+    { "who": "max", "say": "And only then I understood the offside rule!", "v": { "t": "wrong", "text": "Only then I understood the offside rule." } },
+    { "who": "luna", "say": "Flip it! Only then did I understand the offside rule. Finally!", "v": { "t": "fix", "text": "Only then [[did I understand]] the offside rule." } },
+    { "who": "luna", "say": "Memory trick! No sooner than, hardly when. Not until, only after, flip the main clause then!", "v": { "t": "trick", "text": "No sooner THAN, hardly WHEN, then flip!", "emoji": "⚡" } },
+    { "who": "luna", "say": "Penalty shootout question! Pick fast.", "v": { "t": "quiz", "q": "Hardly had we sat down ___ the bell rang.", "o": ["than", "when", "then"], "a": 1 } },
+    { "who": "max", "say": "Than? Red card for me! Hardly takes when!", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "What a match! Flip it for drama. Now try the quiz!", "v": { "t": "outro", "big": "Flip it for drama!", "emoji": "🏆" } }
+  ]
+}

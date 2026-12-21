@@ -1,0 +1,23 @@
+{
+  "id": "zero-conditional",
+  "title": "Crazy lab: facts with zero surprises",
+  "vibe": "school",
+  "beats": [
+    { "who": "luna", "say": "Lab coats on! Today Max tests facts that are true every single time.", "v": { "t": "hook", "big": "Science! Zero surprises!", "emoji": "🧪" } },
+    { "who": "max", "say": "Watch this! If you heat ice, it will melts! Boom!", "v": { "t": "wrong", "text": "If you heat ice, it will melts." } },
+    { "who": "luna", "say": "Goggles on, Max! It's a fact, so present simple on both sides. If you heat ice, it melts.", "v": { "t": "fix", "text": "If you heat ice, it [[melts]]." } },
+    { "who": "luna", "say": "The recipe: if and the present simple, comma, then present simple again. Present in, present out.", "v": { "t": "formula", "parts": ["If + present simple,", "present simple"] } },
+    { "who": "max", "say": "Experiment two! If you mix yellow and blue, you get green!", "v": { "t": "example", "text": "If you [[mix]] yellow and blue, you [[get]] green.", "tag": "+" } },
+    { "who": "luna", "say": "Beautiful! Use it for science facts, habits and things that always happen.", "v": { "t": "list", "items": ["science facts", "daily habits", "always true"], "emoji": "🔬" } },
+    { "who": "max", "say": "If I eat too much chocolate, I feel sick. That's a habit fact!", "v": { "t": "example", "text": "If I [[eat]] too much chocolate, I [[feel]] sick.", "tag": "+" } },
+    { "who": "max", "say": "Next one. If it will rain, the ground gets wet!", "v": { "t": "wrong", "text": "If it will rain, the ground gets wet." } },
+    { "who": "luna", "say": "Stop! No will in the if part. If it rains, the ground gets wet.", "v": { "t": "fix", "text": "If it [[rains]], the ground [[gets]] wet." } },
+    { "who": "luna", "say": "Sad but true: if plants don't get water, they die.", "v": { "t": "example", "text": "If plants [[don't get]] water, they [[die]].", "tag": "-" } },
+    { "who": "max", "say": "Question! What happens if you press this big red button?", "v": { "t": "example", "text": "What [[happens]] if you [[press]] this button?", "tag": "?" } },
+    { "who": "luna", "say": "If you press it, the alarm goes off. Every time. Don't!", "v": { "t": "bubble", "emoji": "🚨" } },
+    { "who": "luna", "say": "Memory trick: zero surprise. Present in, present out!", "v": { "t": "trick", "text": "Zero surprise: present in, present out!", "emoji": "🎯" } },
+    { "who": "luna", "say": "Quiz! Careful with the eggs.", "v": { "t": "quiz", "q": "If you drop an egg, it ___.", "o": ["will breaks", "breaks", "break"], "a": 1 } },
+    { "who": "max", "say": "Will breaks? Nope! It breaks. Present in, present out!", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "Facts and habits: present simple twice. Now try the quiz!", "v": { "t": "outro", "big": "Present in, present out!", "emoji": "⚗️" } }
+  ]
+}

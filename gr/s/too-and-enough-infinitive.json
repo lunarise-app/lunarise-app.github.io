@@ -1,0 +1,23 @@
+{
+  "id": "too-and-enough-infinitive",
+  "title": "Strong Enough to Be a Hero?",
+  "vibe": "city",
+  "beats": [
+    { "who": "luna", "say": "Superhero academy, day one! Can Max lift the training car?", "v": { "t": "hook", "big": "Hero Academy: Day One", "emoji": "🦸" } },
+    { "who": "max", "say": "Easy! I'm enough strong to lift it! Watch this!", "v": { "t": "wrong", "text": "I'm enough strong to lift it." } },
+    { "who": "luna", "say": "Hero, enough goes after the adjective. You're strong enough to lift it. Maybe.", "v": { "t": "fix", "text": "I'm [[strong enough]] to lift it." } },
+    { "who": "max", "say": "Hnnngh! Okay, the car is too much heavy to lift.", "v": { "t": "wrong", "text": "The car is too much heavy to lift." } },
+    { "who": "luna", "say": "Not too much heavy. Just too heavy. The car is too heavy to lift!", "v": { "t": "fix", "text": "The car is [[too heavy]] to lift." } },
+    { "who": "luna", "say": "Too, then adjective, then to and a verb. Or adjective, then enough, then to and a verb.", "v": { "t": "formula", "parts": ["too + adjective", "adjective + enough", "to + verb"] } },
+    { "who": "luna", "say": "Too means more than is possible. Enough means as much as you need.", "v": { "t": "compare", "a": { "label": "too", "text": "The tea is [[too hot]] to drink." }, "b": { "label": "enough", "text": "It's [[warm enough]] to eat outside." } } },
+    { "who": "max", "say": "But I'm fast enough to win the race. Watch me go!", "v": { "t": "example", "text": "I'm [[fast enough]] to win the race.", "tag": "+" } },
+    { "who": "luna", "say": "Sure. But you're not tall enough to reach the top shelf.", "v": { "t": "example", "text": "You're [[not tall enough]] to reach the shelf.", "tag": "-" } },
+    { "who": "max", "say": "Is it too late to change my superhero name?", "v": { "t": "example", "text": "Is it [[too late]] to change my name?", "tag": "?" } },
+    { "who": "luna", "say": "With nouns, enough goes first. We don't have enough money to buy you a cape.", "v": { "t": "example", "text": "We don't have [[enough money]] to buy a cape.", "tag": "-" } },
+    { "who": "luna", "say": "Memory trick! Too comes first and spoils the fun. Enough comes after and gets it done!", "v": { "t": "trick", "text": "Too spoils the fun, enough gets it done!", "emoji": "💥" } },
+    { "who": "luna", "say": "Hero test! Pick the right one.", "v": { "t": "quiz", "q": "My brother is ___ to drive.", "o": ["enough old", "old enough", "too much old"], "a": 1 } },
+    { "who": "max", "say": "Enough old? No! Adjective first. Old enough!", "v": { "t": "reveal" } },
+    { "who": "max", "say": "I'm brave enough to try that car again tomorrow!", "v": { "t": "bubble", "emoji": "🚗" } },
+    { "who": "luna", "say": "That's a real hero! Too before, enough after. Now try the quiz!", "v": { "t": "outro", "big": "Too before, enough after!", "emoji": "🦸" } }
+  ]
+}

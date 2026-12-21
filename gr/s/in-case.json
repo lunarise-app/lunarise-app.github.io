@@ -1,0 +1,22 @@
+{
+  "id": "in-case",
+  "title": "Packing for Mars, just in case",
+  "vibe": "space",
+  "beats": [
+    { "who": "luna", "say": "T minus ten minutes to launch! Captain Max, why is your suitcase so huge?", "v": { "t": "hook", "big": "Launch in 10 minutes!", "emoji": "🚀" } },
+    { "who": "max", "say": "I packed snacks in case I will get hungry on Mars!", "v": { "t": "wrong", "text": "I packed snacks in case I will get hungry." } },
+    { "who": "luna", "say": "Mission control here! No will after in case. Use the present simple.", "v": { "t": "fix", "text": "I'll pack snacks in case I [[get]] hungry." } },
+    { "who": "luna", "say": "In case means you do something now, as a precaution, because something might happen later.", "v": { "t": "formula", "parts": ["Action now", "in case", "present simple"] } },
+    { "who": "luna", "say": "Take a spare helmet in case the first one breaks.", "v": { "t": "example", "text": "Take a spare helmet [[in case it breaks]].", "tag": "+" } },
+    { "who": "max", "say": "So in case is just a fancy if, right?", "v": { "t": "bubble", "emoji": "👨‍🚀" } },
+    { "who": "luna", "say": "Nope! If means you wait and react. In case means you prepare in advance.", "v": { "t": "compare", "a": { "label": "Prepare now", "text": "Take a coat [[in case]] it gets cold." }, "b": { "label": "Only then", "text": "Wear a coat [[if]] it gets cold." } } },
+    { "who": "luna", "say": "With in case, you take the coat now, cold or not. With if, you only wear it when it's cold.", "v": { "t": "bubble", "emoji": "🧥" } },
+    { "who": "luna", "say": "Negative: write down my number in case you don't find me.", "v": { "t": "example", "text": "Write down my number [[in case you don't]] find me.", "tag": "-" } },
+    { "who": "max", "say": "Should we take extra oxygen in case the trip takes longer?", "v": { "t": "example", "text": "Should we take extra oxygen [[in case]] the trip takes longer?", "tag": "?" } },
+    { "who": "luna", "say": "Talking about the past? Use past simple. He took a torch in case it got dark.", "v": { "t": "example", "text": "He took a torch [[in case it got]] dark.", "tag": "+" } },
+    { "who": "luna", "say": "Astronaut rule: in case, prepare in advance. If, wait for the chance.", "v": { "t": "trick", "text": "In case: prepare in advance. If: wait for the chance.", "emoji": "🛰️" } },
+    { "who": "luna", "say": "Final check before launch! Choose wisely.", "v": { "t": "quiz", "q": "Take an umbrella in case it ___.", "o": ["will rain", "rains", "rain"], "a": 1 } },
+    { "who": "max", "say": "Will rain? No! Present simple after in case. In case it rains!", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "Prepare now, present simple after in case. Three, two, one, quiz time!", "v": { "t": "outro", "big": "Ready for anything!", "emoji": "🌌" } }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "whether-vs-if",
+  "title": "If can't get into the VIP room!",
+  "vibe": "party",
+  "beats": [
+    { "who": "luna", "say": "If and whether look like twins. But tonight, only one gets into the VIP room!", "v": { "t": "hook", "big": "Twins at the door", "emoji": "🕺" } },
+    { "who": "luna", "say": "I'm the bouncer. Max is playing If. Let's see which doors open for him.", "v": { "t": "bubble", "emoji": "🚪" } },
+    { "who": "max", "say": "Door one, simple yes or no question! I wonder if she got my message.", "v": { "t": "example", "text": "I wonder [[if]] she got my message.", "tag": "+" } },
+    { "who": "luna", "say": "Welcome in! For simple yes or no questions, if and whether both work.", "v": { "t": "bubble", "emoji": "✅" } },
+    { "who": "luna", "say": "Formula: a verb like ask, know or wonder, then whether or if, then the subject and verb in normal order.", "v": { "t": "formula", "parts": ["ask / know / wonder", "whether / if", "subject + verb"] } },
+    { "who": "max", "say": "Door two! I'm thinking about if I should move.", "v": { "t": "wrong", "text": "I'm thinking about if I should move." } },
+    { "who": "luna", "say": "Stop! After a preposition, only whether. I'm thinking about whether I should move.", "v": { "t": "fix", "text": "I'm thinking about [[whether]] I should move." } },
+    { "who": "max", "say": "Door three! I can't decide if to go or stay.", "v": { "t": "wrong", "text": "I can't decide if to go or stay." } },
+    { "who": "luna", "say": "Before to and a verb, whether again! I can't decide whether to go or stay.", "v": { "t": "fix", "text": "I can't decide [[whether to go]] or stay." } },
+    { "who": "luna", "say": "Whether-only zones: after prepositions, before to, at the start of a sentence, and right before or not.", "v": { "t": "list", "items": ["after a preposition", "before to + verb", "at the start", "right before or not"], "emoji": "🎟️" } },
+    { "who": "luna", "say": "Whether we win or lose, we'll celebrate tonight!", "v": { "t": "example", "text": "[[Whether]] we win or lose, we'll celebrate.", "tag": "+" } },
+    { "who": "luna", "say": "Do you know whether the flight is delayed?", "v": { "t": "example", "text": "Do you know [[whether]] the flight is delayed?", "tag": "?" } },
+    { "who": "max", "say": "And I don't know if he's joking. Is that allowed?", "v": { "t": "example", "text": "I don't know [[if]] he's joking.", "tag": "-" } },
+    { "who": "luna", "say": "Totally fine. Simple yes or no, so if works. Whether works too.", "v": { "t": "bubble", "emoji": "👍" } },
+    { "who": "luna", "say": "Trick! Whether has the VIP pass. If you're unsure, whether gets in everywhere.", "v": { "t": "trick", "text": "Whether has the VIP pass. Use it when unsure!", "emoji": "💎" } },
+    { "who": "luna", "say": "Last door! Who gets in?", "v": { "t": "quiz", "q": "The plan depends on ___ the budget is approved.", "o": ["if", "whether", "that"], "a": 1 } },
+    { "who": "luna", "say": "Whether! On is a preposition, so if can't get past the bouncer.", "v": { "t": "reveal" } },
+    { "who": "max", "say": "Fine. I'll dance at door one. If is still cool!", "v": { "t": "bubble", "emoji": "😎" } },
+    { "who": "luna", "say": "Both for simple questions, whether for the VIP spots. Now try the quiz!", "v": { "t": "outro", "big": "Whether wins the VIP!", "emoji": "🎉" } }
+  ]
+}

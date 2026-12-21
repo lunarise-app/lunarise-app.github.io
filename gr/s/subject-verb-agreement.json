@@ -1,0 +1,23 @@
+{
+  "id": "subject-verb-agreement",
+  "title": "Half-time talk: one is, many are",
+  "vibe": "sport",
+  "beats": [
+    { "who": "luna", "say": "Half time! We're losing two nil, and Coach Luna is not happy.", "v": { "t": "hook", "big": "Half-time team talk!", "emoji": "📣" } },
+    { "who": "max", "say": "Coach, the players is tired, and the ball have a hole!", "v": { "t": "wrong", "text": "The players is tired. The ball have a hole." } },
+    { "who": "luna", "say": "Foul! Players is plural, so are. Ball is singular, so has.", "v": { "t": "fix", "text": "The players [[are]] tired. The ball [[has]] a hole." } },
+    { "who": "luna", "say": "One subject takes a singular verb: is, has, works. Many take a plural verb: are, have, work.", "v": { "t": "formula", "parts": ["One → is / has / works", "Many → are / have / work"] } },
+    { "who": "max", "say": "Easy! So the captain of the players are angry?", "v": { "t": "wrong", "text": "The captain of the players are angry." } },
+    { "who": "luna", "say": "Trap! Find the real subject and skip the crowd. The captain is angry.", "v": { "t": "fix", "text": "The captain of the players [[is]] angry." } },
+    { "who": "luna", "say": "Everybody, everyone and each are always singular. Everybody wants a goal!", "v": { "t": "example", "text": "[[Everybody wants]] a goal!", "tag": "+" } },
+    { "who": "max", "say": "And our striker doesn't run fast!", "v": { "t": "example", "text": "Our striker [[doesn't]] run fast.", "tag": "-" } },
+    { "who": "luna", "say": "Questions follow the same rule. Does the striker know the plan? Do the players know?", "v": { "t": "example", "text": "[[Does]] the striker know the plan?", "tag": "?" } },
+    { "who": "luna", "say": "Two subjects joined by and? Plural. Max and Tom are on fire!", "v": { "t": "example", "text": "Max and Tom [[are]] on fire!", "tag": "+" } },
+    { "who": "luna", "say": "Watch out for these. Everybody is. The news is. One of the players is.", "v": { "t": "list", "items": ["everybody / each → is", "the news → is", "one of the players → is"], "emoji": "🚩" } },
+    { "who": "luna", "say": "Coach's trick: find the subject, skip the crowd. One takes is, many take are, out loud!", "v": { "t": "trick", "text": "Find the subject, skip the crowd!", "emoji": "🎯" } },
+    { "who": "luna", "say": "Quiz! Everybody blank the answer.", "v": { "t": "quiz", "q": "Everybody ___ the answer.", "o": ["know", "knows", "are knowing"], "a": 1 } },
+    { "who": "luna", "say": "Knows! Everybody is singular, even though it means lots of people.", "v": { "t": "reveal" } },
+    { "who": "max", "say": "Team, the plan is clear! Everybody runs! Let's go!", "v": { "t": "bubble", "emoji": "⚽" } },
+    { "who": "luna", "say": "Singular subject, singular verb. Plural subject, plural verb. Now try the quiz!", "v": { "t": "outro", "big": "One is, many are!", "emoji": "🏆" } }
+  ]
+}

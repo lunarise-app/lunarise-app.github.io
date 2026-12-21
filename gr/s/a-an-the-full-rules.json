@@ -1,0 +1,24 @@
+{
+  "id": "a-an-the-full-rules",
+  "title": "Breaking news: a kitten, the kitten!",
+  "vibe": "city",
+  "beats": [
+    { "who": "luna", "say": "Breaking news! A kitten has taken over the city news studio! Max, report!", "v": { "t": "hook", "big": "Breaking News: Kitten!", "emoji": "📺" } },
+    { "who": "max", "say": "Reporting live! I'm reporter, and I saw kitten on bus!", "v": { "t": "wrong", "text": "I'm reporter, and I saw kitten on bus." } },
+    { "who": "luna", "say": "Articles missing! Jobs need a. A first mention needs a too. I'm a reporter. I saw a kitten.", "v": { "t": "fix", "text": "I'm [[a]] reporter, and I saw [[a]] kitten." } },
+    { "who": "luna", "say": "Three choices. A or an for one new thing. The for a known thing. Nothing for things in general.", "v": { "t": "formula", "parts": ["a / an: new, one", "the: known", "no article: general"] } },
+    { "who": "luna", "say": "First mention, a kitten. Second mention, the kitten. Now we know which one!", "v": { "t": "example", "text": "I adopted [[a]] kitten. [[The]] kitten loves milk.", "tag": "+" } },
+    { "who": "max", "say": "And an? When do I use an?", "v": { "t": "bubble", "emoji": "🤔" } },
+    { "who": "luna", "say": "Before a vowel sound. An hour, an architect. It's the sound, not the letter!", "v": { "t": "example", "text": "It takes [[an]] hour to get there.", "tag": "+" } },
+    { "who": "max", "say": "Update! A woman waited for a bus, but a bus never came.", "v": { "t": "wrong", "text": "She waited for a bus, but a bus never came." } },
+    { "who": "luna", "say": "Second mention! It's the bus now. We know which bus.", "v": { "t": "fix", "text": "She waited for a bus, but [[the]] bus never came." } },
+    { "who": "luna", "say": "Things in general? No article at all. Smartphones have changed the way people travel.", "v": { "t": "example", "text": "[[Smartphones]] have changed the way people travel.", "tag": "+" } },
+    { "who": "luna", "say": "And use the for one of a kind. The Great Wall, the longest wall.", "v": { "t": "example", "text": "[[The]] Great Wall is [[the]] longest wall in the world.", "tag": "+" } },
+    { "who": "max", "say": "And it's raining! I don't have an umbrella!", "v": { "t": "example", "text": "I don't have [[an]] umbrella.", "tag": "-" } },
+    { "who": "luna", "say": "Newsroom trick. New one, a. Known one, the. All of them, free!", "v": { "t": "trick", "text": "New: a. Known: the. All of them: free!", "emoji": "🗞️" } },
+    { "who": "luna", "say": "Quiz! She works as blank architect.", "v": { "t": "quiz", "q": "She works as ___ architect.", "o": ["a", "an", "the"], "a": 1 } },
+    { "who": "max", "say": "A? No, architect starts with a vowel sound. An architect!", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "Correct! And that's the news. The kitten is now the boss of the studio.", "v": { "t": "bubble", "emoji": "🐱" } },
+    { "who": "luna", "say": "New, known or general. Now try the quiz!", "v": { "t": "outro", "big": "That's the news! Quiz time", "emoji": "📰" } }
+  ]
+}

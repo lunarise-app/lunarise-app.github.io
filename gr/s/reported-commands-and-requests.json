@@ -1,0 +1,22 @@
+{
+  "id": "reported-commands-and-requests",
+  "title": "The captain's parrot tells all",
+  "vibe": "ocean",
+  "beats": [
+    { "who": "luna", "say": "Ahoy! The captain shouted orders all day, and now Max the parrot must report them.", "v": { "t": "hook", "big": "Polly, report the orders!", "emoji": "🦜" } },
+    { "who": "max", "say": "Squawk! The captain told me clean the deck!", "v": { "t": "wrong", "text": "The captain told me clean the deck." } },
+    { "who": "luna", "say": "Close, birdie! You need to before the verb. He told me to clean the deck.", "v": { "t": "fix", "text": "The captain told me [[to clean]] the deck." } },
+    { "who": "luna", "say": "Here's the treasure map: tell or ask, then the person, then to, then the verb.", "v": { "t": "formula", "parts": ["told or asked", "person", "(not) to", "base verb"] } },
+    { "who": "luna", "say": "The order: Sit down! The report: he told us to sit down.", "v": { "t": "compare", "a": { "label": "He said", "text": "\"Sit down!\"" }, "b": { "label": "Reported", "text": "He told us [[to sit]] down." } } },
+    { "who": "luna", "say": "A polite request uses ask. Please wait, becomes, she asked me to wait.", "v": { "t": "example", "text": "She [[asked me to wait]].", "tag": "+" } },
+    { "who": "max", "say": "Squawk! The captain said me to wait!", "v": { "t": "wrong", "text": "The captain said me to wait." } },
+    { "who": "luna", "say": "Say can't do that trick! Use tell. The captain told me to wait.", "v": { "t": "fix", "text": "The captain [[told me]] to wait." } },
+    { "who": "max", "say": "What about don't worry? The captain told us don't worry?", "v": { "t": "bubble", "emoji": "🏴‍☠️" } },
+    { "who": "luna", "say": "Put not right before to. He told us not to worry.", "v": { "t": "example", "text": "He told us [[not to worry]].", "tag": "-" } },
+    { "who": "luna", "say": "And questions: what did the captain tell you to do?", "v": { "t": "example", "text": "What did he [[tell you to do]]?", "tag": "?" } },
+    { "who": "luna", "say": "Parrot's formula: tell or ask, person, not, to. Squawk it with me!", "v": { "t": "trick", "text": "Tell or ask, person, NOT, TO!", "emoji": "🗺️" } },
+    { "who": "luna", "say": "Treasure quiz! Don't open the chest, the captain said.", "v": { "t": "quiz", "q": "The captain told me ___ the chest.", "o": ["don't open", "not to open", "to not opening"], "a": 1 } },
+    { "who": "max", "say": "Don't open? Squawk, no! It's not to open. Not before to!", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "Tell or ask, person, not, to, verb. Now sail over to the quiz!", "v": { "t": "outro", "big": "Report like a pirate!", "emoji": "⚓" } }
+  ]
+}

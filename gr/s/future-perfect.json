@@ -1,0 +1,22 @@
+{
+  "id": "future-perfect",
+  "title": "By June, we'll have landed!",
+  "vibe": "space",
+  "beats": [
+    { "who": "luna", "say": "Mission control, this is Captain Luna. Launch in ten seconds. Astronaut Max, status report!", "v": { "t": "hook", "big": "T-minus 10: grammar launch!", "emoji": "🚀" } },
+    { "who": "max", "say": "Captain! By June, we will land on Mars already!", "v": { "t": "wrong", "text": "By June, we will land on Mars already." } },
+    { "who": "luna", "say": "Close! The landing is complete before June. So, by June, we'll have landed on Mars!", "v": { "t": "fix", "text": "By June, we [[will have landed]] on Mars." } },
+    { "who": "luna", "say": "Stand in June and look back. The landing's already done. That's the Future Perfect.", "v": { "t": "timeline", "k": "done", "lab": "Landed before June" } },
+    { "who": "luna", "say": "Subject, then will have, then the past participle. Landed, built, eaten, finished.", "v": { "t": "formula", "parts": ["Subject", "will have", "past participle"] } },
+    { "who": "max", "say": "Ooh! By Friday, the robots will have built our base!", "v": { "t": "example", "text": "By Friday, the robots [[will have built]] the base.", "tag": "+" } },
+    { "who": "luna", "say": "Bad news, crew. We won't have repaired the engine by tonight.", "v": { "t": "example", "text": "We [[won't have repaired]] the engine by tonight.", "tag": "-" } },
+    { "who": "max", "say": "Important question. Will we have eaten all the space tacos by Tuesday?", "v": { "t": "example", "text": "[[Will]] we [[have eaten]] all the tacos by Tuesday?", "tag": "?" } },
+    { "who": "luna", "say": "Watch the difference! At nine, we'll be landing, still in progress. By nine, we'll have landed. Done!", "v": { "t": "compare", "a": { "label": "In progress", "text": "At 9, we'll [[be landing]]." }, "b": { "label": "Completed", "text": "By 9, we'll [[have landed]]." } } },
+    { "who": "luna", "say": "Its best friends: by June, by then, by the time we arrive, in two years.", "v": { "t": "list", "items": ["by June", "by then", "by the time...", "in two years"], "emoji": "⏳" } },
+    { "who": "luna", "say": "Memory trick! By the deadline, look behind. Will have done is on your mind!", "v": { "t": "trick", "text": "By the deadline, look behind: will have done!", "emoji": "🛰️" } },
+    { "who": "luna", "say": "Final check! By 2030, scientists blank a base on the Moon.", "v": { "t": "quiz", "q": "By 2030, scientists ___ a base on the Moon.", "o": ["will build", "will have built", "have built"], "a": 1 } },
+    { "who": "luna", "say": "Will have built! By 2030 is a deadline, and the building is finished before it. Max chose will build? Nope!", "v": { "t": "reveal" } },
+    { "who": "max", "say": "Mission accomplished! By lunchtime, I'll have learned the Future Perfect!", "v": { "t": "bubble", "emoji": "🌕" } },
+    { "who": "luna", "say": "Deadline plus a finished action means will have done. Now launch the quiz!", "v": { "t": "outro", "big": "Will have done. Lift-off!", "emoji": "🚀" } }
+  ]
+}

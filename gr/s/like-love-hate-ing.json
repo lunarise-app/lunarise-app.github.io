@@ -1,0 +1,23 @@
+{
+  "id": "like-love-hate-ing",
+  "title": "Max's dating profile needs -ing",
+  "vibe": "party",
+  "beats": [
+    { "who": "luna", "say": "Max is making a dating profile! What could possibly go wrong?", "v": { "t": "hook", "big": "Swipe right on -ing?", "emoji": "💘" } },
+    { "who": "max", "say": "Okay, my bio. I like play football and I enjoy to swim.", "v": { "t": "wrong", "text": "I like play football. I enjoy to swim." } },
+    { "who": "luna", "say": "Swipe left! After like, love, enjoy and hate, the next verb gets i-n-g.", "v": { "t": "fix", "text": "I like [[playing]] football. I enjoy [[swimming]]." } },
+    { "who": "max", "say": "Swimming with two M's? Wow, fancy.", "v": { "t": "bubble", "emoji": "🏊" } },
+    { "who": "luna", "say": "Here's the recipe. Subject, then like, love, enjoy or hate, then the verb with i-n-g.", "v": { "t": "formula", "parts": ["Subject", "like · love · enjoy · hate", "verb + ing"] } },
+    { "who": "luna", "say": "Your feelings, from best to worst. Love, like, don't mind, hate.", "v": { "t": "list", "items": ["😍 love", "🙂 like", "😐 don't mind", "😖 hate"] } },
+    { "who": "max", "say": "Got it! I love cooking pasta at midnight!", "v": { "t": "example", "text": "I [[love cooking]] pasta at midnight.", "tag": "+" } },
+    { "who": "luna", "say": "Cute! Now the honest part. I hate getting up early. Everyone relates.", "v": { "t": "example", "text": "I [[hate getting]] up early.", "tag": "-" } },
+    { "who": "luna", "say": "And a match asks, do you enjoy dancing? Do, you, enjoy, dancing.", "v": { "t": "example", "text": "Do you [[enjoy dancing]]?", "tag": "?" } },
+    { "who": "max", "say": "My cat loves sleeping. Should I put that in?", "v": { "t": "bubble", "emoji": "🐱" } },
+    { "who": "luna", "say": "Sure! But with he, she or it, the feeling verb gets an S. She loves. He hates.", "v": { "t": "compare", "a": { "label": "I · you · we · they", "text": "They [[love]] cooking." }, "b": { "label": "he · she · it", "text": "She [[loves]] cooking." } } },
+    { "who": "luna", "say": "Trick! These feeling verbs are hungry monsters. They only eat verbs with an i-n-g tail!", "v": { "t": "trick", "text": "Feeling verbs only eat -ing tails!", "emoji": "😋" } },
+    { "who": "luna", "say": "Quiz time! My brother enjoys blank video games.", "v": { "t": "quiz", "q": "My brother enjoys ___ video games.", "o": ["play", "to play", "playing"], "a": 2 } },
+    { "who": "max", "say": "To play? No wait, playing! Enjoy always wants i-n-g.", "v": { "t": "reveal" } },
+    { "who": "max", "say": "Profile done. I love learning English. Swipe right, please!", "v": { "t": "bubble", "emoji": "📱" } },
+    { "who": "luna", "say": "Like, love, enjoy, hate, then i-n-g. It's a match! Now try the quiz!", "v": { "t": "outro", "big": "Love + -ing = match!", "emoji": "❤️" } }
+  ]
+}

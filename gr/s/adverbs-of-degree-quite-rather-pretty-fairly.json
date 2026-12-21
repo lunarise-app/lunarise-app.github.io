@@ -1,0 +1,24 @@
+{
+  "id": "adverbs-of-degree-quite-rather-pretty-fairly",
+  "title": "Max reviews a hotel: pretty good?",
+  "vibe": "travel",
+  "beats": [
+    { "who": "luna", "say": "Travel vlog time! Max reviews his beach hotel. How good was it, exactly?", "v": { "t": "hook", "big": "Max Rates a Hotel", "emoji": "🏨" } },
+    { "who": "max", "say": "Hi guys! So, we stayed in fairly a nice hotel by the beach.", "v": { "t": "wrong", "text": "We stayed in fairly a nice hotel." } },
+    { "who": "luna", "say": "Fairly goes after a, right before the adjective. A fairly nice hotel.", "v": { "t": "fix", "text": "We stayed in [[a fairly nice]] hotel." } },
+    { "who": "luna", "say": "Put quite, rather, pretty or fairly right before the adjective or adverb.", "v": { "t": "formula", "parts": ["quite / rather / pretty / fairly", "adjective or adverb"] } },
+    { "who": "luna", "say": "Strength check. Fairly is a bit. Quite and pretty are more. Rather is strong, often for bad things.", "v": { "t": "list", "items": ["fairly: a bit", "quite / pretty: more", "rather: strong, often negative"], "emoji": "📊" } },
+    { "who": "max", "say": "The room was pretty big!", "v": { "t": "example", "text": "The room was [[pretty big]]!", "tag": "+" } },
+    { "who": "luna", "say": "And the beach? Rather busy, so we left early.", "v": { "t": "example", "text": "The beach was [[rather busy]], so we left early.", "tag": "+" } },
+    { "who": "max", "say": "Getting there was tough. It was a quite long flight.", "v": { "t": "wrong", "text": "It was a quite long flight." } },
+    { "who": "luna", "say": "Quite is the rebel. It goes before a. Quite a long flight.", "v": { "t": "fix", "text": "It was [[quite a long]] flight." } },
+    { "who": "luna", "say": "Negatives love quite. The pool isn't quite ready yet.", "v": { "t": "example", "text": "The pool [[isn't quite]] ready yet.", "tag": "-" } },
+    { "who": "max", "say": "Comment question! Is the hotel fairly close to the beach?", "v": { "t": "example", "text": "Is the hotel [[fairly close]] to the beach?", "tag": "?" } },
+    { "who": "luna", "say": "So, a fairly nice hotel, but quite a nice hotel. Watch the a!", "v": { "t": "compare", "a": { "label": "fairly / pretty", "text": "[[a fairly]] nice hotel" }, "b": { "label": "quite", "text": "[[quite a]] nice hotel" } } },
+    { "who": "luna", "say": "Volume trick. Fairly whispers, quite and pretty speak, rather shouts!", "v": { "t": "trick", "text": "Fairly whispers, quite speaks, rather shouts!", "emoji": "📢" } },
+    { "who": "luna", "say": "Quiz! She has blank flat.", "v": { "t": "quiz", "q": "She has ___ flat.", "o": ["pretty a big", "a pretty big", "big a pretty"], "a": 1 } },
+    { "who": "max", "say": "Pretty a big? No, pretty goes after a. A pretty big flat!", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "Five stars for that answer! Well, fairly close to five.", "v": { "t": "bubble", "emoji": "⭐" } },
+    { "who": "luna", "say": "Quite before a, the others after. Now try the quiz!", "v": { "t": "outro", "big": "Rate yourself: quiz time!", "emoji": "🧳" } }
+  ]
+}

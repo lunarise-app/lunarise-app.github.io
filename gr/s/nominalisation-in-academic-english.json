@@ -1,0 +1,23 @@
+{
+  "id": "nominalisation-in-academic-english",
+  "title": "Professor Noun: the origin story",
+  "vibe": "cinema",
+  "beats": [
+    { "who": "luna", "say": "In a world where essays sound like text messages, one hero rises. Professor Noun!", "v": { "t": "hook", "big": "PROFESSOR NOUN", "emoji": "🦸" } },
+    { "who": "max", "say": "My essay starts like this. The analyse of the data was difficult.", "v": { "t": "wrong", "text": "The analyse of the data was difficult." } },
+    { "who": "luna", "say": "Plot twist! Analyse is the verb. The noun is analysis. The analysis of the data.", "v": { "t": "fix", "text": "The [[analysis]] of the data was difficult." } },
+    { "who": "luna", "say": "Nominalisation turns verbs and adjectives into nouns. Your writing gets shorter, more formal and more objective.", "v": { "t": "list", "items": ["analyse → analysis", "decide → decision", "grow → growth", "important → importance"] } },
+    { "who": "luna", "say": "The power formula. The, a noun, of or in, a noun phrase, then the main verb.", "v": { "t": "formula", "parts": ["The + noun", "of / in + noun phrase", "main verb"] } },
+    { "who": "max", "say": "Okay. Cities grew fast, and that put pressure on transport?", "v": { "t": "bubble", "emoji": "🏙️" } },
+    { "who": "luna", "say": "Transform! The rapid growth of cities has put pressure on public transport.", "v": { "t": "example", "text": "The rapid [[growth of]] cities has put pressure on transport.", "tag": "+" } },
+    { "who": "luna", "say": "Notice the adverb becomes an adjective. Rose sharply becomes a sharp rise.", "v": { "t": "compare", "a": { "label": "Everyday", "text": "Prices [[rose sharply]]." }, "b": { "label": "Academic", "text": "There was a [[sharp rise]] in prices." } } },
+    { "who": "max", "say": "Got it! There was a sharply rise in unemployment!", "v": { "t": "wrong", "text": "There was a sharply rise in unemployment." } },
+    { "who": "luna", "say": "Villain move! A noun needs an adjective, not an adverb. A sharp rise.", "v": { "t": "fix", "text": "There was a [[sharp rise]] in unemployment." } },
+    { "who": "luna", "say": "Prepositions matter too. An increase in prices. A decline in tourism.", "v": { "t": "example", "text": "The [[increase in]] prices worried consumers.", "tag": "+" } },
+    { "who": "max", "say": "The introduction of the ban did not reduce plastic waste. I sound so smart!", "v": { "t": "example", "text": "The [[introduction of]] the ban did not reduce waste.", "tag": "-" } },
+    { "who": "luna", "say": "Trick! Verbs wear hoodies. Nouns wear suits to the conference.", "v": { "t": "trick", "text": "Verbs in hoodies, nouns in suits!", "emoji": "👔" } },
+    { "who": "luna", "say": "Final scene quiz! The blank of the bridge took three years.", "v": { "t": "quiz", "q": "The ___ of the bridge took three years.", "o": ["construct", "construction", "constructed"], "a": 1 } },
+    { "who": "max", "say": "Construct? No wait, construction! After the, we need a noun.", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "Verb in, noun out. Professor Noun approves. Now try the quiz!", "v": { "t": "outro", "big": "Coming soon: your A+", "emoji": "🎬" } }
+  ]
+}

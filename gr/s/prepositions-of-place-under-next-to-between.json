@@ -1,0 +1,23 @@
+{
+  "id": "prepositions-of-place-under-next-to-between",
+  "title": "Captain Max and the Lost Treasure",
+  "vibe": "ocean",
+  "beats": [
+    { "who": "luna", "say": "Ahoy! Captain Max lost the treasure map. Can grammar find the gold?", "v": { "t": "hook", "big": "Where's the treasure?!", "emoji": "🏴‍☠️" } },
+    { "who": "max", "say": "I remember! The chest is next the palm tree, between the rock with the boat!", "v": { "t": "wrong", "text": "It's next the tree, between the rock with the boat." } },
+    { "who": "luna", "say": "Two mistakes, Captain! It's next to the tree, between the rock and the boat.", "v": { "t": "fix", "text": "It's [[next to]] the tree, between the rock [[and]] the boat." } },
+    { "who": "max", "say": "Next to? Not just next? Arr, that's sneaky!", "v": { "t": "bubble", "emoji": "🦜" } },
+    { "who": "luna", "say": "The pattern is simple. The thing, then is or are, then the place word, then the place.", "v": { "t": "formula", "parts": ["The chest", "is", "next to", "the tree"] } },
+    { "who": "luna", "say": "Your pirate toolkit: under, next to, between, behind and in front of.", "v": { "t": "list", "items": ["under", "next to", "between", "behind · in front of"], "emoji": "🧭" } },
+    { "who": "luna", "say": "Look! The parrot is sleeping under the palm tree.", "v": { "t": "example", "text": "The parrot is sleeping [[under]] the palm tree.", "tag": "+" } },
+    { "who": "max", "say": "And there's a shark behind the boat! Swim faster!", "v": { "t": "example", "text": "There's a shark [[behind]] the boat!", "tag": "+" } },
+    { "who": "luna", "say": "Relax. The chest isn't in front of the rock. Let's dig over here.", "v": { "t": "example", "text": "The chest isn't [[in front of]] the rock.", "tag": "-" } },
+    { "who": "max", "say": "Is the treasure under the sand? Please say yes!", "v": { "t": "example", "text": "Is the treasure [[under]] the sand?", "tag": "?" } },
+    { "who": "luna", "say": "Watch the little helpers! Next always takes to, and in front always takes of.", "v": { "t": "compare", "a": { "label": "next", "text": "next [[to]] the door" }, "b": { "label": "in front", "text": "in front [[of]] me" } } },
+    { "who": "luna", "say": "Pirate trick: next to, in front of, between this and that. Never lose the little words!", "v": { "t": "trick", "text": "Next TO. In front OF. Between A AND B.", "emoji": "🗝️" } },
+    { "who": "luna", "say": "Final clue! The gold is, blank, two big rocks.", "v": { "t": "quiz", "q": "The gold is ___ two big rocks.", "o": ["next", "between", "in front"], "a": 1 } },
+    { "who": "max", "say": "Next? No! Two rocks, so between. Yo ho ho, we're rich!", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "Golden answer! Between sits with two things, and it joins them with and.", "v": { "t": "bubble", "emoji": "💰" } },
+    { "who": "luna", "say": "Under, next to, between, behind. Now try the quiz, Captain!", "v": { "t": "outro", "big": "Treasure found!", "emoji": "🗺️" } }
+  ]
+}

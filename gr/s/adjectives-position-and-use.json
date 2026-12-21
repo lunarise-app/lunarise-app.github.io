@@ -1,0 +1,23 @@
+{
+  "id": "adjectives-position-and-use",
+  "title": "Car Red? Swipe Left!",
+  "vibe": "party",
+  "beats": [
+    { "who": "luna", "say": "Max is writing his dating profile. Let's check it before everyone swipes left!", "v": { "t": "hook", "big": "Swipe Left on Bad Grammar", "emoji": "💘" } },
+    { "who": "max", "say": "Hi! I'm a guy funny with eyes browns and a car red. Call me!", "v": { "t": "wrong", "text": "I'm a guy funny with a car red." } },
+    { "who": "luna", "say": "Yikes! In English the adjective comes first. A funny guy. A red car.", "v": { "t": "fix", "text": "I'm a [[funny guy]] with a [[red car]]." } },
+    { "who": "max", "say": "But in my language it goes after the noun!", "v": { "t": "bubble", "emoji": "😳" } },
+    { "who": "luna", "say": "Not in English! A or an, then the adjective, then the noun.", "v": { "t": "formula", "parts": ["a / an", "adjective", "noun"] } },
+    { "who": "luna", "say": "Like this. I have beautiful grey eyes. Not beautifuls! Adjectives never take an S.", "v": { "t": "example", "text": "I have [[beautiful grey]] eyes.", "tag": "+" } },
+    { "who": "max", "say": "Oh! So my eyes are brown, not browns?", "v": { "t": "bubble", "emoji": "👀" } },
+    { "who": "luna", "say": "Yes! After be, the adjective goes at the end. My eyes are brown.", "v": { "t": "example", "text": "My eyes [[are brown]].", "tag": "+" } },
+    { "who": "max", "say": "Same with look and feel? Luna, you look really tired today.", "v": { "t": "example", "text": "You [[look]] really [[tired]] today.", "tag": "+" } },
+    { "who": "luna", "say": "Rude, but correct! Negatives work too. This coffee isn't hot any more.", "v": { "t": "example", "text": "This coffee [[isn't hot]] any more.", "tag": "-" } },
+    { "who": "luna", "say": "And questions? Is the water cold? Is it a long film?", "v": { "t": "example", "text": "Is it a [[long]] film?", "tag": "?" } },
+    { "who": "luna", "say": "Memory trick! Adjective first, noun behind. Never add S, that's the kind!", "v": { "t": "trick", "text": "Adjective first, noun behind. Never add S!", "emoji": "✨" } },
+    { "who": "luna", "say": "Help Max finish his profile. Which line wins hearts?", "v": { "t": "quiz", "q": "I live in ___ near the sea.", "o": ["a house lovely old", "a lovely old house", "a lovelys old house"], "a": 1 } },
+    { "who": "luna", "say": "A lovely old house! Adjectives before the noun, and no S. Ever.", "v": { "t": "reveal" } },
+    { "who": "max", "say": "New profile! I'm a funny guy with brown eyes and a red car. Swipe right!", "v": { "t": "bubble", "emoji": "😎" } },
+    { "who": "luna", "say": "It's a match! Adjective first, never an S. Now try the quiz!", "v": { "t": "outro", "big": "Adjective first, noun behind!", "emoji": "💘" } }
+  ]
+}

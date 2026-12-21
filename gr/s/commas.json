@@ -1,0 +1,24 @@
+{
+  "id": "commas",
+  "title": "Let's eat, Grandma! A comma drama",
+  "vibe": "school",
+  "beats": [
+    { "who": "luna", "say": "One tiny comma. One huge family drama. Let's read Max's texts.", "v": { "t": "hook", "big": "Let's eat, Grandma!", "emoji": "📱" } },
+    { "who": "max", "say": "I texted my grandma, let's eat Grandma. She still hasn't replied.", "v": { "t": "wrong", "text": "Let's eat Grandma!" } },
+    { "who": "luna", "say": "Max, you invited her to be dinner! Put a comma before a name. Let's eat, Grandma!", "v": { "t": "fix", "text": "Let's eat[[,]] Grandma!" } },
+    { "who": "luna", "say": "Commas have five jobs. Lists, intros, linkers, extra info and names.", "v": { "t": "list", "items": ["lists", "intros", "and, but, so", "extras and names"], "emoji": "✏️" } },
+    { "who": "luna", "say": "Here's one pattern. Intro phrase, then a comma, then the main clause.", "v": { "t": "formula", "parts": ["Intro phrase", "comma", "main clause"] } },
+    { "who": "luna", "say": "Lists! We visited Rome, Florence and Venice.", "v": { "t": "example", "text": "We visited Rome[[,]] Florence and Venice.", "tag": "+" } },
+    { "who": "max", "say": "Intros! Luckily, nobody else saw that text.", "v": { "t": "example", "text": "Luckily[[,]] nobody else saw that text.", "tag": "+" } },
+    { "who": "max", "say": "Wait. My best friend from school, saw it.", "v": { "t": "wrong", "text": "My best friend from school, saw it." } },
+    { "who": "luna", "say": "Never put a comma between the subject and its verb. My best friend from school saw it.", "v": { "t": "fix", "text": "My best friend from school [[saw]] it." } },
+    { "who": "luna", "say": "Extra info sits between two commas. Mr Hassan, our neighbour, is a nurse.", "v": { "t": "example", "text": "Mr Hassan[[,]] our neighbour[[,]] is a nurse.", "tag": "+" } },
+    { "who": "luna", "say": "Joining two sentences? Comma and a linker. I didn't have time, so I bought a sandwich.", "v": { "t": "example", "text": "I didn't have time[[,]] so I bought a sandwich.", "tag": "-" } },
+    { "who": "max", "say": "And names in questions? Sara, could you call Grandma for me?", "v": { "t": "example", "text": "Sara[[,]] could you call Grandma?", "tag": "?" } },
+    { "who": "luna", "say": "Comma trick. Lists, starts, linkers, extras, names. Five comma jobs to win the game!", "v": { "t": "trick", "text": "Lists, starts, linkers, extras, names!", "emoji": "🏆" } },
+    { "who": "luna", "say": "Quiz! Which sentence is correct?", "v": { "t": "quiz", "q": "Which sentence is correct?", "o": ["However, the price is too high.", "However the price is too high.", "However the, price is too high."], "a": 0 } },
+    { "who": "max", "say": "The second one? No wait, however is an intro word. Comma! The first one!", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "Yes! And Grandma finally replied. She says, please stop trying to eat me.", "v": { "t": "bubble", "emoji": "👵" } },
+    { "who": "luna", "say": "Five jobs, one tiny comma. Now try the quiz!", "v": { "t": "outro", "big": "Save Grandma: take the quiz!", "emoji": "🍝" } }
+  ]
+}

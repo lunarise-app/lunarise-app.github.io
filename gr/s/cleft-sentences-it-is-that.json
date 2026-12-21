@@ -1,0 +1,23 @@
+{
+  "id": "cleft-sentences-it-is-that",
+  "title": "The case of the missing donut",
+  "vibe": "detective",
+  "beats": [
+    { "who": "luna", "say": "Someone ate the last donut. Detective Max is on the case!", "v": { "t": "hook", "big": "Who ate the donut?!", "emoji": "🍩" } },
+    { "who": "max", "say": "Aha! It was Sara which ate the donut!", "v": { "t": "wrong", "text": "It was Sara which ate the donut." } },
+    { "who": "luna", "say": "Careful, detective! Sara is a person, so use who or that. It was Sara who ate it.", "v": { "t": "fix", "text": "It was Sara [[who]] ate the donut." } },
+    { "who": "luna", "say": "A cleft splits a sentence to shine a spotlight. It was, then the star, then that or who, then the rest.", "v": { "t": "formula", "parts": ["It is / It was", "the focus", "that / who", "the rest"] } },
+    { "who": "luna", "say": "Normal is Sara ate the donut. Cleft is it was Sara who ate the donut. Spotlight on Sara!", "v": { "t": "example", "text": "[[It was Sara who]] ate the donut.", "tag": "+" } },
+    { "who": "max", "say": "So why not just say Sara ate it?", "v": { "t": "bubble", "emoji": "🔍" } },
+    { "who": "luna", "say": "Because clefts correct and contrast. It wasn't Daniel who broke the printer. It was the intern!", "v": { "t": "example", "text": "[[It wasn't Daniel who]] broke the printer.", "tag": "-" } },
+    { "who": "max", "say": "Plot twist! It was the donut box that gave her away. Crumbs everywhere!", "v": { "t": "example", "text": "[[It was]] the box [[that]] gave her away.", "tag": "+" } },
+    { "who": "max", "say": "And they were the interns who helped her!", "v": { "t": "wrong", "text": "They were the interns who helped her." } },
+    { "who": "luna", "say": "A cleft always starts with it, even with plurals. It was the interns who helped her.", "v": { "t": "fix", "text": "[[It was]] the interns who helped her." } },
+    { "who": "luna", "say": "Final question. Was it you who left the window open, Max?", "v": { "t": "example", "text": "[[Was it]] you [[who]] left the window open?", "tag": "?" } },
+    { "who": "max", "say": "Um, it was the wind that opened it. Case closed!", "v": { "t": "bubble", "emoji": "😅" } },
+    { "who": "luna", "say": "Memory trick. It was, then the star, then that, then the rest of the story.", "v": { "t": "trick", "text": "It was + STAR + that + the rest.", "emoji": "🌟" } },
+    { "who": "luna", "say": "Detective quiz! It was my parents blank helped me.", "v": { "t": "quiz", "q": "It was my parents ___ helped me.", "o": ["which", "who", "whose"], "a": 1 } },
+    { "who": "luna", "say": "Max almost said which, but parents are people. It was my parents who helped me.", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "Spotlight on, case closed! Now try the quiz, detective!", "v": { "t": "outro", "big": "Case closed!", "emoji": "🕵️" } }
+  ]
+}

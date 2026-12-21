@@ -1,0 +1,24 @@
+{
+  "id": "parallel-structure",
+  "title": "The Job Interview Remix",
+  "vibe": "school",
+  "beats": [
+    { "who": "luna", "say": "Job interview time! Max wants to work at Rocket Startup. Let's see how he sells himself.", "v": { "t": "hook", "big": "Hire me! Please?", "emoji": "💼" } },
+    { "who": "max", "say": "I'm creative, hardworking, and I also have a lot of punctuality!", "v": { "t": "wrong", "text": "I'm creative, hardworking and have a lot of punctuality." } },
+    { "who": "luna", "say": "Keep the same form! Three adjectives: creative, hardworking and punctual.", "v": { "t": "fix", "text": "I'm creative, hardworking and [[punctual]]." } },
+    { "who": "max", "say": "Oh, like a band. Everyone plays the same song!", "v": { "t": "bubble", "emoji": "🎸" } },
+    { "who": "luna", "say": "Exactly. In a list or a pair, every item matches. Adjective, adjective, adjective. Or i-n-g, i-n-g, i-n-g.", "v": { "t": "formula", "parts": ["A", "B", "and C", "same form!"] } },
+    { "who": "max", "say": "In my free time, I enjoy coding, cooking and playing the violin.", "v": { "t": "example", "text": "I enjoy [[coding]], [[cooking]] and [[playing]] the violin.", "tag": "+" } },
+    { "who": "luna", "say": "In this job, you'll write reports, meet clients and lead the team.", "v": { "t": "example", "text": "You'll [[write]] reports, [[meet]] clients and [[lead]] the team.", "tag": "+" } },
+    { "who": "luna", "say": "Pairs too! Not only and but also, either and or, neither and nor. Both sides must match.", "v": { "t": "list", "items": ["both ... and", "either ... or", "not only ... but also", "neither ... nor"], "emoji": "⚖️" } },
+    { "who": "max", "say": "I'm not only fast but also accurate!", "v": { "t": "example", "text": "I'm not only [[fast]] but also [[accurate]]!", "tag": "+" } },
+    { "who": "luna", "say": "Our coffee machine is neither cheap nor easy to use.", "v": { "t": "example", "text": "The coffee machine is neither [[cheap]] nor [[easy]] to use.", "tag": "-" } },
+    { "who": "luna", "say": "Do you prefer working alone or working in a team?", "v": { "t": "example", "text": "Do you prefer [[working alone]] or [[working in a team]]?", "tag": "?" } },
+    { "who": "luna", "say": "Any form works, as long as it matches. All to-verbs, or all l-y adverbs.", "v": { "t": "compare", "a": { "label": "to-infinitives", "text": "Our goals are [[to save]] energy and [[to cut]] costs." }, "b": { "label": "-ly adverbs", "text": "He spoke [[clearly]] and [[confidently]]." } } },
+    { "who": "luna", "say": "Match the first, march in line. Same form makes the sentence shine!", "v": { "t": "trick", "text": "Match the first, march in line!", "emoji": "🎵" } },
+    { "who": "luna", "say": "Final interview question! She likes reading, running and, blank.", "v": { "t": "quiz", "q": "She likes reading, running and ___.", "o": ["to swim", "swimming", "swim"], "a": 1 } },
+    { "who": "max", "say": "To swim? Nope, remember the band! Reading, running, swimming!", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "You're hired! Same form, every time.", "v": { "t": "bubble", "emoji": "🤝" } },
+    { "who": "luna", "say": "Match every item in the list. Now try the quiz!", "v": { "t": "outro", "big": "Same form, every time!", "emoji": "📝" } }
+  ]
+}

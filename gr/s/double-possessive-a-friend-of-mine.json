@@ -1,0 +1,25 @@
+{
+  "id": "double-possessive-a-friend-of-mine",
+  "title": "Max's dating profile has one friend?!",
+  "vibe": "party",
+  "beats": [
+    { "who": "luna", "say": "Max is writing his dating profile. Problem? He sounds like he has exactly one friend.", "v": { "t": "hook", "big": "Swipe right on grammar", "emoji": "💘" } },
+    { "who": "max", "say": "Bio: My friend says I'm the funniest guy in town.", "v": { "t": "bubble", "emoji": "📱" } },
+    { "who": "luna", "say": "My friend? Only one? That's a lonely profile, Max.", "v": { "t": "bubble", "emoji": "🥲" } },
+    { "who": "max", "say": "Fine! A friend of me says I'm funny!", "v": { "t": "wrong", "text": "A friend of me says I'm funny." } },
+    { "who": "luna", "say": "Close! After of, use mine, not me. A friend of mine says you're funny.", "v": { "t": "fix", "text": "A friend [[of mine]] says I'm funny." } },
+    { "who": "luna", "say": "Formula: a, the noun, of, then mine, yours, his, hers, ours, theirs, or a name with apostrophe s.", "v": { "t": "formula", "parts": ["a / an / some", "noun", "of", "mine / hers / Sam's"] } },
+    { "who": "luna", "say": "It means one of several. You have lots of friends, and this is one of them.", "v": { "t": "bubble", "emoji": "👥" } },
+    { "who": "max", "say": "Ooh! A colleague of mine says I cook really well!", "v": { "t": "example", "text": "A colleague [[of mine]] says I cook well.", "tag": "+" } },
+    { "who": "luna", "say": "With names, add apostrophe s. She's a cousin of Sarah's.", "v": { "t": "example", "text": "She's a cousin [[of Sarah's]].", "tag": "+" } },
+    { "who": "max", "say": "And a friend of her set me up on a date!", "v": { "t": "wrong", "text": "A friend of her set me up." } },
+    { "who": "luna", "say": "Hers, not her! A friend of hers set you up.", "v": { "t": "fix", "text": "A friend [[of hers]] set me up." } },
+    { "who": "luna", "say": "Negative: he isn't a friend of ours. We've never met him.", "v": { "t": "example", "text": "He isn't a friend [[of ours]].", "tag": "-" } },
+    { "who": "max", "say": "Is that tall man a relative of yours? He keeps winking.", "v": { "t": "example", "text": "Is that man a relative [[of yours]]?", "tag": "?" } },
+    { "who": "luna", "say": "Trick! After of, use the word that answers whose. Whose friend? Mine!", "v": { "t": "trick", "text": "Whose? Mine! Use that word after of.", "emoji": "🔑" } },
+    { "who": "luna", "say": "Swipe the right answer!", "v": { "t": "quiz", "q": "Some friends ___ are coming for dinner.", "o": ["of us", "of ours", "of our"], "a": 1 } },
+    { "who": "luna", "say": "Of ours! After of, use the possessive pronoun. Some friends of ours.", "v": { "t": "reveal" } },
+    { "who": "max", "say": "Profile updated: Some friends of mine say I'm a total catch!", "v": { "t": "bubble", "emoji": "😎" } },
+    { "who": "luna", "say": "A noun, of, then mine or a name's. Swipe right on that! Now try the quiz.", "v": { "t": "outro", "big": "A friend of yours? Yes!", "emoji": "💌" } }
+  ]
+}

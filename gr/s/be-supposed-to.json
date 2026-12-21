@@ -1,0 +1,25 @@
+{
+  "id": "be-supposed-to",
+  "title": "Astronaut Max breaks every rule",
+  "vibe": "space",
+  "beats": [
+    { "who": "luna", "say": "Day one on the space station, and Max has already broken three rules.", "v": { "t": "hook", "big": "Houston, we have a Max", "emoji": "🚀" } },
+    { "who": "max", "say": "Relax, Luna. I supposed to fix the antenna. Helmets are optional!", "v": { "t": "wrong", "text": "I supposed to fix the antenna." } },
+    { "who": "luna", "say": "You forgot am! I'm supposed to fix the antenna. And no, helmets are not optional.", "v": { "t": "fix", "text": "[[I'm supposed to]] fix the antenna." } },
+    { "who": "luna", "say": "Formula: subject, a form of be, supposed to, then the base verb.", "v": { "t": "formula", "parts": ["Subject", "am / is / are / was / were", "supposed to", "base verb"] } },
+    { "who": "luna", "say": "It means a rule, a plan, or what people expect. Somebody else decided it.", "v": { "t": "bubble", "emoji": "📋" } },
+    { "who": "luna", "say": "Station rule: we're supposed to check the oxygen every hour.", "v": { "t": "example", "text": "We're [[supposed to check]] the oxygen every hour.", "tag": "+" } },
+    { "who": "max", "say": "And we aren't supposed to eat in the control room? Oops.", "v": { "t": "example", "text": "We [[aren't supposed to]] eat in here.", "tag": "-" } },
+    { "who": "luna", "say": "And past tense for excuses. You were supposed to call Earth yesterday!", "v": { "t": "example", "text": "You [[were supposed to]] call Earth yesterday!", "tag": "+" } },
+    { "who": "max", "say": "I was supposed to call, but the space pizza was ready!", "v": { "t": "bubble", "emoji": "🍕" } },
+    { "who": "luna", "say": "Notice that? Was supposed to often means it didn't happen. Classic Max.", "v": { "t": "bubble", "emoji": "🙄" } },
+    { "who": "max", "say": "Fine. So what am I supposed to doing now?", "v": { "t": "wrong", "text": "What am I supposed to doing now?" } },
+    { "who": "luna", "say": "Base verb, astronaut! What am I supposed to do now?", "v": { "t": "fix", "text": "What am I supposed [[to do]] now?" } },
+    { "who": "luna", "say": "Questions flip be to the front. Are we supposed to land tonight?", "v": { "t": "example", "text": "[[Are]] we [[supposed to land]] tonight?", "tag": "?" } },
+    { "who": "luna", "say": "Trick! The d in supposed is silent, but always write it. It's a secret astronaut.", "v": { "t": "trick", "text": "Silent D, but always write it: supposed", "emoji": "🤫" } },
+    { "who": "luna", "say": "Mission quiz! Which one is correct?", "v": { "t": "quiz", "q": "She ___ arrive at six, but she's late.", "o": ["supposed to", "is supposed to", "is suppose to"], "a": 1 } },
+    { "who": "luna", "say": "Is supposed to! You need is, and supposed always has its d.", "v": { "t": "reveal" } },
+    { "who": "max", "say": "Mission control says I'm supposed to clean the whole station now. Bye!", "v": { "t": "bubble", "emoji": "🧹" } },
+    { "who": "luna", "say": "Be, supposed to, base verb: rules, plans and broken promises. Now try the quiz!", "v": { "t": "outro", "big": "Rules? Plans? Supposed to!", "emoji": "🛰️" } }
+  ]
+}

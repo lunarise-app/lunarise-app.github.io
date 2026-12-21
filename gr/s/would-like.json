@@ -1,0 +1,23 @@
+{
+  "id": "would-like",
+  "title": "Fancy café, zero manners",
+  "vibe": "food",
+  "beats": [
+    { "who": "luna", "say": "Max is ordering in the fanciest café in town. What could possibly go wrong?", "v": { "t": "hook", "big": "Fancy café. Zero manners.", "emoji": "☕" } },
+    { "who": "max", "say": "Hey! I want coffee. And I would like eat a croissant too!", "v": { "t": "wrong", "text": "I would like eat a croissant." } },
+    { "who": "luna", "say": "Whoa, the waiter just dropped his tray! Would like needs to before a verb.", "v": { "t": "fix", "text": "I would like [[to eat]] a croissant." } },
+    { "who": "max", "say": "Ohhh. And what about the I want part?", "v": { "t": "bubble", "emoji": "😬" } },
+    { "who": "luna", "say": "Want is a shout. I'd like is a smile. Same meaning, way more polite!", "v": { "t": "compare", "a": { "label": "Shout", "text": "I want a coffee." }, "b": { "label": "Smile", "text": "[[I'd like]] a coffee, please." } } },
+    { "who": "luna", "say": "The recipe: subject, then would like, then a noun, or to and a verb.", "v": { "t": "formula", "parts": ["Subject", "would like ('d like)", "noun / to + verb"] } },
+    { "who": "luna", "say": "Try it! I'd like a table for two, please. Smooth, right?", "v": { "t": "example", "text": "[[I'd like]] a table for two, please.", "tag": "+" } },
+    { "who": "max", "say": "My turn! My friend would likes a cappuccino!", "v": { "t": "wrong", "text": "She would likes a cappuccino." } },
+    { "who": "luna", "say": "Never an s after would! She would like a cappuccino.", "v": { "t": "fix", "text": "She would [[like]] a cappuccino." } },
+    { "who": "luna", "say": "Offering something? Flip it into a question. Would you like some cake?", "v": { "t": "example", "text": "[[Would you like]] some cake?", "tag": "?" } },
+    { "who": "max", "say": "And if they bring me that weird green smoothie?", "v": { "t": "bubble", "emoji": "🥤" } },
+    { "who": "luna", "say": "Easy. I wouldn't like to try that, thanks. Polite, but firm!", "v": { "t": "example", "text": "I [[wouldn't like]] to try that, thanks.", "tag": "-" } },
+    { "who": "luna", "say": "Memory trick: want is a shout, I'd like is a smile!", "v": { "t": "trick", "text": "Want is a shout. I'd like is a smile.", "emoji": "😊" } },
+    { "who": "luna", "say": "Quiz! The waiter is waiting. Pick the polite, correct order.", "v": { "t": "quiz", "q": "I'd like ___ the menu, please.", "o": ["see", "to see", "seeing"], "a": 1 } },
+    { "who": "max", "say": "To see! Would like, then to, then the verb. I'm a gentleman now!", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "Would like, then to and a verb, no s, big smile. Now try the quiz!", "v": { "t": "outro", "big": "I'd like to win!", "emoji": "🥐" } }
+  ]
+}

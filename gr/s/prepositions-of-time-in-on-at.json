@@ -1,0 +1,22 @@
+{
+  "id": "prepositions-of-time-in-on-at",
+  "title": "Party IN Friday? Nope!",
+  "vibe": "party",
+  "beats": [
+    { "who": "luna", "say": "Max is texting his crush about a party. One tiny word is about to ruin everything!", "v": { "t": "hook", "big": "One word. Total chaos.", "emoji": "📱" } },
+    { "who": "max", "say": "Okay, typing. Hey! My party is in Friday. Don't be late! Aaand send!", "v": { "t": "wrong", "text": "My party is in Friday." } },
+    { "who": "luna", "say": "Nooo! Days take on. My party is on Friday. Quick, fix it before she reads it!", "v": { "t": "fix", "text": "My party is [[on]] Friday." } },
+    { "who": "max", "say": "On? Friday isn't a table!", "v": { "t": "bubble", "emoji": "😂" } },
+    { "who": "luna", "say": "Here's the secret. At for exact times. On for days and dates. In for months, years and seasons.", "v": { "t": "formula", "parts": ["AT clock time", "ON day or date", "IN month, year, season"] } },
+    { "who": "luna", "say": "Think small to big. At seven. On Monday. On the fifth of June. In July.", "v": { "t": "list", "items": ["at 7 o'clock", "on Monday", "on 5 June", "in July"], "emoji": "🗓️" } },
+    { "who": "max", "say": "Ooh! So the party starts at seven o'clock!", "v": { "t": "example", "text": "The party starts [[at]] seven o'clock.", "tag": "+" } },
+    { "who": "luna", "say": "Yes! And she just replied. I'm busy in the morning, but I'm free in the evening!", "v": { "t": "example", "text": "I'm free [[in]] the evening.", "tag": "+" } },
+    { "who": "max", "say": "And she doesn't work on Saturdays. So, do we party on Saturday too?", "v": { "t": "example", "text": "She doesn't work [[on]] Saturdays.", "tag": "-" } },
+    { "who": "luna", "say": "Careful with evenings! In the evening, but on Friday evening, because Friday is a day.", "v": { "t": "compare", "a": { "label": "Part of a day", "text": "[[in]] the evening" }, "b": { "label": "Day plus part", "text": "[[on]] Friday evening" } } },
+    { "who": "luna", "say": "Memory trick! At a point, on a day, in a big stretch of time.", "v": { "t": "trick", "text": "AT a point, ON a day, IN a big stretch.", "emoji": "🎯" } },
+    { "who": "luna", "say": "Quiz time! Her birthday is blank March. At, on or in?", "v": { "t": "quiz", "q": "Her birthday is ___ March.", "o": ["at", "on", "in"], "a": 2 } },
+    { "who": "luna", "say": "In! March is a month, a big stretch of time. Max said on? No date, no on!", "v": { "t": "reveal" } },
+    { "who": "max", "say": "She replied again! See you on Friday at seven! Grammar just saved my love life!", "v": { "t": "bubble", "emoji": "🎉" } },
+    { "who": "luna", "say": "At for times, on for days, in for big chunks. Now try the quiz!", "v": { "t": "outro", "big": "At. On. In. Done!", "emoji": "🥳" } }
+  ]
+}

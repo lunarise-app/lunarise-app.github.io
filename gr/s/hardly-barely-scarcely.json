@@ -1,0 +1,25 @@
+{
+  "id": "hardly-barely-scarcely",
+  "title": "Survival Max: hardly any food left",
+  "vibe": "nature",
+  "beats": [
+    { "who": "luna", "say": "Day three in the wild. Max's survival show is going, well, hardly well.", "v": { "t": "hook", "big": "Survival Max: Day 3", "emoji": "🏕️" } },
+    { "who": "max", "say": "Viewers, bad news. There's hardly no food left!", "v": { "t": "wrong", "text": "There's hardly no food left!" } },
+    { "who": "luna", "say": "Double negative! Hardly already means almost not. There's hardly any food left.", "v": { "t": "fix", "text": "There's [[hardly any]] food left!" } },
+    { "who": "luna", "say": "Hardly, barely and scarcely each hide a secret not inside. Never add another one.", "v": { "t": "bubble", "emoji": "🥷" } },
+    { "who": "luna", "say": "Formula: subject, a helper like can if you need it, then hardly, barely or scarcely, then the verb.", "v": { "t": "formula", "parts": ["Subject", "can / could", "hardly / barely / scarcely", "verb"] } },
+    { "who": "max", "say": "And I can't hardly see in this fog!", "v": { "t": "wrong", "text": "I can't hardly see in this fog!" } },
+    { "who": "luna", "say": "Drop the not! I can hardly see in this fog.", "v": { "t": "fix", "text": "I [[can hardly]] see in this fog!" } },
+    { "who": "luna", "say": "Last night I could barely keep my eyes open.", "v": { "t": "example", "text": "I could [[barely]] keep my eyes open.", "tag": "+" } },
+    { "who": "max", "say": "We'd scarcely set up camp when the rain started!", "v": { "t": "example", "text": "We'd [[scarcely]] set up camp when it rained.", "tag": "+" } },
+    { "who": "luna", "say": "Their best friends: hardly any, hardly ever, hardly anyone.", "v": { "t": "list", "items": ["hardly any", "hardly ever", "hardly anyone"], "emoji": "🌲" } },
+    { "who": "luna", "say": "I hardly ever eat bugs. Today, maybe I will.", "v": { "t": "example", "text": "I [[hardly ever]] eat bugs.", "tag": "-" } },
+    { "who": "max", "say": "Wait, is hardly the same as hard?", "v": { "t": "bubble", "emoji": "🤔" } },
+    { "who": "luna", "say": "Nope! Hard means with lots of effort. Hardly means almost not. Totally different.", "v": { "t": "compare", "a": { "label": "hard", "text": "I work [[hard]]. Lots of effort!" }, "b": { "label": "hardly", "text": "I [[hardly]] work. Almost zero!" } } },
+    { "who": "luna", "say": "Trick! Hardly is a ninja with a hidden not. Add another not, and the ninjas fight!", "v": { "t": "trick", "text": "Hardly hides a not. Never add another!", "emoji": "🥷" } },
+    { "who": "luna", "say": "Survival quiz!", "v": { "t": "quiz", "q": "There's ___ anyone at the campsite.", "o": ["hardly", "not hardly", "hardly not"], "a": 0 } },
+    { "who": "luna", "say": "Hardly! Hardly anyone means almost nobody. No extra not.", "v": { "t": "reveal" } },
+    { "who": "max", "say": "I can barely believe it! A pizza delivery in the forest!", "v": { "t": "bubble", "emoji": "🍕" } },
+    { "who": "luna", "say": "Hardly, barely, scarcely: almost not, and never with not. Now try the quiz!", "v": { "t": "outro", "big": "One not is enough!", "emoji": "🌲" } }
+  ]
+}

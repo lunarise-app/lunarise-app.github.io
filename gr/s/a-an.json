@@ -1,0 +1,23 @@
+{
+  "id": "a-an",
+  "title": "Cooking with Max: A Egg Disaster",
+  "vibe": "food",
+  "beats": [
+    { "who": "luna", "say": "Welcome to Cooking with Max! Today, a super easy omelette. What could go wrong?", "v": { "t": "hook", "big": "Cooking with Max!", "emoji": "🍳" } },
+    { "who": "max", "say": "First, I take a egg, a onion and an tomato!", "v": { "t": "wrong", "text": "I take a egg, a onion and an tomato." } },
+    { "who": "luna", "say": "Stop the stove! It's an egg, an onion and a tomato.", "v": { "t": "fix", "text": "I take [[an]] egg, [[an]] onion and [[a]] tomato." } },
+    { "who": "max", "say": "Why an egg, but a tomato?", "v": { "t": "bubble", "emoji": "🍅" } },
+    { "who": "luna", "say": "Listen to the first sound of the next word. Consonant sound, say a. Vowel sound, say an.", "v": { "t": "formula", "parts": ["a + consonant sound", "an + vowel sound"] } },
+    { "who": "luna", "say": "Add a pinch of salt and a spoon of butter.", "v": { "t": "example", "text": "Add [[a]] pinch of salt.", "tag": "+" } },
+    { "who": "max", "say": "And an orange for dessert! Wait, is that allowed?", "v": { "t": "example", "text": "And [[an]] orange for dessert!", "tag": "+" } },
+    { "who": "luna", "say": "Sure, but we don't need an umbrella in the kitchen, Max.", "v": { "t": "example", "text": "We don't need [[an]] umbrella in here.", "tag": "-" } },
+    { "who": "max", "say": "Is there an oven in this studio?", "v": { "t": "example", "text": "Is there [[an]] oven?", "tag": "?" } },
+    { "who": "luna", "say": "Chef's secret! It's the sound, not the letter. An hour, because the h is silent. A university, because it sounds like you.", "v": { "t": "compare", "a": { "label": "Silent h", "text": "[[an]] hour" }, "b": { "label": "Sounds like you", "text": "[[a]] university" } } },
+    { "who": "max", "say": "So I cooked for an hour at a university? Mind blown!", "v": { "t": "bubble", "emoji": "🤯" } },
+    { "who": "luna", "say": "Consonant sound? A is found. Vowel sound? An comes round!", "v": { "t": "trick", "text": "Consonant sound? A. Vowel sound? AN!", "emoji": "🥚" } },
+    { "who": "luna", "say": "Taste test! I'm, blank, honest chef.", "v": { "t": "quiz", "q": "I'm ___ honest chef.", "o": ["a", "an", "no word"], "a": 1 } },
+    { "who": "max", "say": "A honest? No, the h is silent. An honest chef!", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "Delicious! Honest starts with an o sound, so an.", "v": { "t": "bubble", "emoji": "👨‍🍳" } },
+    { "who": "luna", "say": "Listen to the sound, then choose a or an. Now try the quiz!", "v": { "t": "outro", "big": "A or an? Listen!", "emoji": "👂" } }
+  ]
+}

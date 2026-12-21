@@ -1,0 +1,23 @@
+{
+  "id": "reported-statements",
+  "title": "She Said WHAT?! Group Chat Drama",
+  "vibe": "city",
+  "beats": [
+    { "who": "luna", "say": "Max! Drama alert! What did Lola say in the group chat?", "v": { "t": "hook", "big": "Group Chat Drama!", "emoji": "📱" } },
+    { "who": "max", "say": "Okay, okay! Lola said me she is moving to Paris!", "v": { "t": "wrong", "text": "Lola said me she is moving to Paris." } },
+    { "who": "luna", "say": "Two problems! Say doesn't take a person, and the tense steps back. Lola told me she was moving to Paris.", "v": { "t": "fix", "text": "Lola [[told]] me she [[was moving]] to Paris." } },
+    { "who": "max", "say": "Wait, why was? She's still moving!", "v": { "t": "bubble", "emoji": "🤔" } },
+    { "who": "luna", "say": "When you report, the tense usually takes one step back. Said that, or told someone that, then the clause.", "v": { "t": "formula", "parts": ["said (that)", "told + person", "tense one step back"] } },
+    { "who": "luna", "say": "Am becomes was. Will becomes would. Can becomes could. Have done becomes had done.", "v": { "t": "list", "items": ["am / is → was", "will → would", "can → could", "have done → had done"], "emoji": "🔙" } },
+    { "who": "max", "say": "Ooh! And her brother told me he had bought a new car!", "v": { "t": "example", "text": "He [[told me]] he [[had bought]] a new car.", "tag": "+" } },
+    { "who": "luna", "say": "The tea is hot! And she said she didn't like her boss.", "v": { "t": "example", "text": "She [[said]] she [[didn't like]] her boss.", "tag": "-" } },
+    { "who": "max", "say": "And her boss told that he was busy.", "v": { "t": "wrong", "text": "He told that he was busy." } },
+    { "who": "luna", "say": "Tell needs a person! He told me he was busy. Or simply, he said he was busy.", "v": { "t": "fix", "text": "He [[told me]] he was busy." } },
+    { "who": "luna", "say": "Want more gossip? Ask it like this. What did she tell you?", "v": { "t": "example", "text": "What did she [[tell]] you?", "tag": "?" } },
+    { "who": "luna", "say": "Memory trick! One step back when you report it. Am to was, will to would!", "v": { "t": "trick", "text": "One step back: am to was, will to would.", "emoji": "📢" } },
+    { "who": "luna", "say": "Gossip test! Which word fits?", "v": { "t": "quiz", "q": "Dad ___ me he would be late.", "o": ["said", "told", "say"], "a": 1 } },
+    { "who": "max", "say": "Said? No! There's a person, me, so it's told!", "v": { "t": "reveal" } },
+    { "who": "max", "say": "Lola just texted again. She said she was joking. Classic Lola.", "v": { "t": "bubble", "emoji": "😂" } },
+    { "who": "luna", "say": "Tell a person, step the tense back. Now try the quiz!", "v": { "t": "outro", "big": "Step back and report!", "emoji": "📱" } }
+  ]
+}

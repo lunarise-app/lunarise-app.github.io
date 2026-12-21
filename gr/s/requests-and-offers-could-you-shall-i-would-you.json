@@ -1,0 +1,23 @@
+{
+  "id": "requests-and-offers-could-you-shall-i-would-you",
+  "title": "Barista Max and the polite café",
+  "vibe": "city",
+  "beats": [
+    { "who": "luna", "say": "Welcome to Café Luna! Today's barista is Max. Please be patient.", "v": { "t": "hook", "big": "Barista Max is on duty!", "emoji": "☕" } },
+    { "who": "max", "say": "Hello! Could you to give me your order?", "v": { "t": "wrong", "text": "Could you to give me your order?" } },
+    { "who": "luna", "say": "Max! No to after could. Could you give me your order? Smooth and polite.", "v": { "t": "fix", "text": "Could you [[give]] me your order?" } },
+    { "who": "luna", "say": "Asking someone to do something? Could you, can you or would you, then the base verb. Could is extra polite.", "v": { "t": "formula", "parts": ["Could / Can / Would you", "base verb", "?"] } },
+    { "who": "luna", "say": "So, as a customer, could you make me a cappuccino, please?", "v": { "t": "example", "text": "[[Could you]] make me a cappuccino?", "tag": "?" } },
+    { "who": "max", "say": "Sure! Oh, your bags look heavy. Shall I carry them to your table?", "v": { "t": "example", "text": "[[Shall I]] carry your bags?", "tag": "?" } },
+    { "who": "luna", "say": "Look, an offer! Could you means you do it. Shall I means I do it for you.", "v": { "t": "compare", "a": { "label": "Request: you do it", "text": "[[Could you]] open the door?" }, "b": { "label": "Offer: I do it", "text": "[[Shall I]] open the door?" } } },
+    { "who": "max", "say": "And would you like a cookie with that? On the house!", "v": { "t": "example", "text": "[[Would you like]] a cookie?", "tag": "?" } },
+    { "who": "max", "say": "Now to the man by the window. Would you mind to close it, sir?", "v": { "t": "wrong", "text": "Would you mind to close the window?" } },
+    { "who": "luna", "say": "Would you mind takes i-n-g. Would you mind closing the window?", "v": { "t": "fix", "text": "Would you mind [[closing]] the window?" } },
+    { "who": "max", "say": "He said yes, of course. So he minds? I'm so confused!", "v": { "t": "bubble", "emoji": "😵" } },
+    { "who": "luna", "say": "Ha! To agree, say no, not at all. It means I don't mind, happy to help!", "v": { "t": "example", "text": "[[No, not at all.]] I'll close it.", "tag": "+" } },
+    { "who": "luna", "say": "Memory trick. Could you? You do it. Shall I? I do it. Would you like? Here's something nice!", "v": { "t": "trick", "text": "Could you? YOU do it. Shall I? I do it!", "emoji": "🤝" } },
+    { "who": "luna", "say": "Quiz time! Your hands are full. Blank open the door for you?", "v": { "t": "quiz", "q": "Your hands are full. ___ open the door for you?", "o": ["Could you", "Shall I", "Would you like"], "a": 1 } },
+    { "who": "luna", "say": "Max said could you, but I'm offering help. So, shall I open the door for you?", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "Ask with could you, offer with shall I. Could you try the quiz now?", "v": { "t": "outro", "big": "Polite and powerful!", "emoji": "🥐" } }
+  ]
+}

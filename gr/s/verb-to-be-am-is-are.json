@@ -1,0 +1,23 @@
+{
+  "id": "verb-to-be-am-is-are",
+  "title": "Am, is, are: the dating-app glow-up",
+  "vibe": "party",
+  "beats": [
+    { "who": "luna", "say": "Max is making a dating profile. And trust me, it's a disaster. Let's save him!", "v": { "t": "hook", "big": "Save Max's dating profile!", "emoji": "💘" } },
+    { "who": "max", "say": "Okay, listen. Hi, I Max. I is very funny and very handsome.", "v": { "t": "wrong", "text": "I is very funny." } },
+    { "who": "luna", "say": "Oh no, nobody swipes right on that! It's I am very funny. I always goes with am.", "v": { "t": "fix", "text": "I [[am]] very funny." } },
+    { "who": "max", "say": "Wait, what? Why does English even need am there?", "v": { "t": "bubble", "emoji": "🤔" } },
+    { "who": "luna", "say": "Because English hates gaps! Subject, then am, is or are, then who you are, how you feel, or where you are.", "v": { "t": "formula", "parts": ["Subject", "am / is / are", "name, feeling, place"] } },
+    { "who": "luna", "say": "Meet the squad. I takes am. He, she and it take is. You, we and they take are.", "v": { "t": "list", "items": ["I am", "he, she, it is", "you, we, they are"], "emoji": "👯" } },
+    { "who": "max", "say": "Cool. Next line. I have twenty-five years.", "v": { "t": "wrong", "text": "I have twenty-five years." } },
+    { "who": "luna", "say": "Nope! In English you are your age. I'm twenty-five. No have needed!", "v": { "t": "fix", "text": "I [[am]] twenty-five." } },
+    { "who": "luna", "say": "Let's rebuild this. I'm from Samarkand and I'm a great cook. Instant match!", "v": { "t": "example", "text": "[[I'm]] from Samarkand and [[I'm]] a chef.", "tag": "+" } },
+    { "who": "max", "say": "Honest part. I'm not a morning person, and my cats aren't very friendly.", "v": { "t": "example", "text": "My cats [[aren't]] very friendly.", "tag": "-" } },
+    { "who": "luna", "say": "And for questions, flip it! Are you free on Friday?", "v": { "t": "example", "text": "[[Are]] you free on Friday?", "tag": "?" } },
+    { "who": "max", "say": "Ohhh, so am, is or are just jumps to the front. That's easy!", "v": { "t": "bubble", "emoji": "😎" } },
+    { "who": "luna", "say": "Here's the rhyme. I am, he-she-it is, you-we-they are. Say it once and you'll go far!", "v": { "t": "trick", "text": "I am, he-she-it is, you-we-they are!", "emoji": "🎵" } },
+    { "who": "luna", "say": "Quick test! My best friends blank from Spain. Am, is or are?", "v": { "t": "quiz", "q": "My best friends ___ from Spain.", "o": ["am", "is", "are"], "a": 2 } },
+    { "who": "luna", "say": "Max said is, but friends means they, and they take are. My best friends are from Spain!", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "Am, is, are, and your profile shines! Now try the quiz and swipe right on grammar!", "v": { "t": "outro", "big": "Swipe right on be!", "emoji": "🔥" } }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "used-to",
+  "title": "Max Used To Be a Pop Star?!",
+  "vibe": "music",
+  "beats": [
+    { "who": "luna", "say": "Wait. Is this you in an old photo, with bright blue hair, in a boy band?", "v": { "t": "hook", "big": "Max's Secret Past", "emoji": "🎤" } },
+    { "who": "max", "say": "Yep! I use to sing every weekend. I was famous on my street!", "v": { "t": "wrong", "text": "I use to sing every weekend." } },
+    { "who": "luna", "say": "Ha! In positive sentences it's always used to, with a D. I used to sing.", "v": { "t": "fix", "text": "I [[used to]] sing every weekend." } },
+    { "who": "luna", "say": "Used to is a past habit or state that isn't true any more. Then, yes. Now, no!", "v": { "t": "timeline", "k": "span", "lab": "Then yes, now no" } },
+    { "who": "luna", "say": "The pattern is super simple. Subject, then used to, then the base verb.", "v": { "t": "formula", "parts": ["Subject", "used to", "base verb"] } },
+    { "who": "max", "say": "I used to have blue hair. Now it's just, you know, normal.", "v": { "t": "example", "text": "I [[used to have]] blue hair.", "tag": "+" } },
+    { "who": "luna", "say": "And there used to be a cinema on this street. Now it's a phone shop.", "v": { "t": "example", "text": "There [[used to be]] a cinema on this street.", "tag": "+" } },
+    { "who": "max", "say": "Cool! So, Luna, did you used to sing too?", "v": { "t": "wrong", "text": "Did you used to sing?" } },
+    { "who": "luna", "say": "Careful! After did, the D runs away. Did you use to sing?", "v": { "t": "fix", "text": "Did you [[use to]] sing?" } },
+    { "who": "luna", "say": "Same in negatives. I didn't use to like spicy food. Now I love it!", "v": { "t": "example", "text": "I [[didn't use to]] like spicy food.", "tag": "-" } },
+    { "who": "luna", "say": "One time only? Use past simple. I used to sing every week, but I sang on TV once.", "v": { "t": "compare", "a": { "label": "habit", "text": "I [[used to]] sing every week." }, "b": { "label": "one time", "text": "I [[sang]] on TV once." } } },
+    { "who": "luna", "say": "Memory trick! Then, not now? Used to shows how! And did steals the D.", "v": { "t": "trick", "text": "Did steals the D: didn't use to!", "emoji": "🎶" } },
+    { "who": "luna", "say": "Your turn, superstar! Pick the right one.", "v": { "t": "quiz", "q": "We ___ write letters instead of texting.", "o": ["use to", "used to", "using to"], "a": 1 } },
+    { "who": "max", "say": "Use to? No, it's a positive sentence. Used to, with the D!", "v": { "t": "reveal" } },
+    { "who": "max", "say": "I used to be a pop star. Now I'm a grammar star!", "v": { "t": "bubble", "emoji": "⭐" } },
+    { "who": "luna", "say": "Encore! Then, not now? Used to! Now try the quiz!", "v": { "t": "outro", "big": "Then, not now? Used to!", "emoji": "🎤" } }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "participle-clauses",
+  "title": "Movie trailer: Having Finished",
+  "vibe": "cinema",
+  "beats": [
+    { "who": "luna", "say": "In a world where sentences are way too long, one hero makes them shorter.", "v": { "t": "hook", "big": "In a world...", "emoji": "🎬" } },
+    { "who": "max", "say": "This summer. Walking down the street, a dog bit me. Coming soon!", "v": { "t": "wrong", "text": "Walking down the street, a dog bit me." } },
+    { "who": "luna", "say": "Plot hole! Was the dog walking? Both parts need the same subject. Walking down the street, I was bitten.", "v": { "t": "fix", "text": "Walking down the street, [[I was bitten]] by a dog." } },
+    { "who": "luna", "say": "Three types. Ing for doing. Past participle for done. Having plus past participle for first this, then that.", "v": { "t": "formula", "parts": ["-ing: doing", "past participle: done", "having + past participle: first"] } },
+    { "who": "luna", "say": "Opening the fridge, I realised we had no milk. So dramatic.", "v": { "t": "example", "text": "[[Opening]] the fridge, I realised we had no milk.", "tag": "+" } },
+    { "who": "max", "say": "Built in the twelfth century, the castle hides a secret.", "v": { "t": "example", "text": "[[Built]] in the 12th century, the castle hides a secret.", "tag": "+" } },
+    { "who": "luna", "say": "Having read the reviews, we booked a table. Reading came first.", "v": { "t": "example", "text": "[[Having read]] the reviews, we booked a table.", "tag": "+" } },
+    { "who": "max", "say": "Having finish the script, I called the director!", "v": { "t": "wrong", "text": "Having finish the script, I called the director." } },
+    { "who": "luna", "say": "Cut! Having needs a past participle. Having finished.", "v": { "t": "fix", "text": "[[Having finished]] the script, I called the director." } },
+    { "who": "luna", "say": "Negative? Put not first. Not knowing what to say, I just smiled.", "v": { "t": "example", "text": "[[Not knowing]] what to say, I just smiled.", "tag": "-" } },
+    { "who": "max", "say": "So, having seen the trailer, what do you think?", "v": { "t": "example", "text": "[[Having seen]] the trailer, what do you think?", "tag": "?" } },
+    { "who": "luna", "say": "Shorter and more stylish. Because I felt nervous, I practised, becomes feeling nervous, I practised.", "v": { "t": "compare", "a": { "label": "Long", "text": "Because I felt nervous, I practised." }, "b": { "label": "Stylish", "text": "[[Feeling nervous]], I practised." } } },
+    { "who": "luna", "say": "Ing is doing, e d is done, having plus e d means the first job's won. Same subject for everyone!", "v": { "t": "trick", "text": "-ing doing, -ed done, having + -ed first!", "emoji": "🎞️" } },
+    { "who": "luna", "say": "Quiz! Blank in 1949, the novel is still popular.", "v": { "t": "quiz", "q": "___ in 1949, the novel is still popular.", "o": ["Writing", "Written", "Having write"], "a": 1 } },
+    { "who": "max", "say": "Writing? The novel didn't write itself! Written!", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "Two thumbs up! Coming soon to a grammar near you.", "v": { "t": "bubble", "emoji": "👍" } },
+    { "who": "luna", "say": "Same subject, shorter sentences. Now try the quiz!", "v": { "t": "outro", "big": "Now showing: the quiz!", "emoji": "🍿" } }
+  ]
+}

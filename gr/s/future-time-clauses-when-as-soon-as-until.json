@@ -1,0 +1,22 @@
+{
+  "id": "future-time-clauses-when-as-soon-as-until",
+  "title": "Will Must Wait Outside!",
+  "vibe": "space",
+  "beats": [
+    { "who": "luna", "say": "Mission control to Max! The rocket launches in sixty seconds. Are you ready?", "v": { "t": "hook", "big": "Countdown to the Moon!", "emoji": "🚀" } },
+    { "who": "max", "say": "Ready! I'll call you when I will land on the Moon!", "v": { "t": "wrong", "text": "I'll call you when I will land on the Moon." } },
+    { "who": "luna", "say": "Abort the extra will! After when, use the present simple. I'll call you when I land.", "v": { "t": "fix", "text": "I'll call you when I [[land]] on the Moon." } },
+    { "who": "luna", "say": "It's still the future, but the time part stays in the present. English already knows it's later.", "v": { "t": "timeline", "k": "point", "lab": "Future, but present after when" } },
+    { "who": "luna", "say": "Main clause with will. Then when, as soon as or until. Then the present simple.", "v": { "t": "formula", "parts": ["will + verb", "when / as soon as / until", "present simple"] } },
+    { "who": "luna", "say": "Meet the time-word crew. When, as soon as, until, before, after and once.", "v": { "t": "list", "items": ["when", "as soon as", "until", "before / after / once"], "emoji": "⏱️" } },
+    { "who": "max", "say": "As soon as the engines start, I'll scream. Is that allowed?", "v": { "t": "example", "text": "As soon as the engines [[start]], I'll scream.", "tag": "+" } },
+    { "who": "luna", "say": "Totally allowed. And we won't open the door until the ship stops.", "v": { "t": "example", "text": "We won't open the door until the ship [[stops]].", "tag": "-" } },
+    { "who": "max", "say": "Big question. What will I eat when I get hungry up there?", "v": { "t": "example", "text": "What will I eat when I [[get]] hungry?", "tag": "?" } },
+    { "who": "luna", "say": "Space tacos, obviously!", "v": { "t": "bubble", "emoji": "🌮" } },
+    { "who": "luna", "say": "Memory trick! After when, until or as soon as, will must wait outside the class!", "v": { "t": "trick", "text": "Will must wait outside the class!", "emoji": "🚪" } },
+    { "who": "luna", "say": "Final systems check before launch!", "v": { "t": "quiz", "q": "We'll wait here until the rain ___.", "o": ["will stop", "stops", "stopped"], "a": 1 } },
+    { "who": "max", "say": "Will stop? No! Will waits outside. Until the rain stops!", "v": { "t": "reveal" } },
+    { "who": "max", "say": "Okay, mission control. I'll send a selfie as soon as I see a Moon cat!", "v": { "t": "bubble", "emoji": "🐱" } },
+    { "who": "luna", "say": "Launch approved! Time word, then present simple. Now try the quiz!", "v": { "t": "outro", "big": "Will waits outside!", "emoji": "🚀" } }
+  ]
+}

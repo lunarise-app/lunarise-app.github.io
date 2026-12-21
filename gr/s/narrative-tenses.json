@@ -1,0 +1,23 @@
+{
+  "id": "narrative-tenses",
+  "title": "A ghost story with scary tenses",
+  "vibe": "nature",
+  "beats": [
+    { "who": "luna", "say": "Campfire. Midnight. Max tells a ghost story. But his tenses are scarier than the ghost.", "v": { "t": "hook", "big": "Campfire Ghost Story", "emoji": "👻" } },
+    { "who": "max", "say": "I walked home when I saw a white shape in the trees!", "v": { "t": "wrong", "text": "I walked home when I saw a white shape." } },
+    { "who": "luna", "say": "Spooky! But walking was the long background action. I was walking home when I saw it.", "v": { "t": "fix", "text": "I [[was walking]] home when I saw a shape." } },
+    { "who": "luna", "say": "Stories have layers. Past continuous sets the scene. Past simple is the action. Past perfect rewinds.", "v": { "t": "formula", "parts": ["Scene: was / were + -ing", "Action: past simple", "Rewind: had + past participle"] } },
+    { "who": "luna", "say": "A long action runs in the background, then boom, a short event cuts in.", "v": { "t": "timeline", "k": "span", "lab": "Long scene, short event" } },
+    { "who": "luna", "say": "So set the mood. It was a cold night, and the wind was howling.", "v": { "t": "example", "text": "The wind [[was howling]] through the trees.", "tag": "+" } },
+    { "who": "max", "say": "Then suddenly the lights went out and somebody screamed!", "v": { "t": "example", "text": "Suddenly the lights [[went]] out and somebody [[screamed]].", "tag": "+" } },
+    { "who": "max", "say": "And when I got home, my family already left!", "v": { "t": "wrong", "text": "When I got home, my family already left." } },
+    { "who": "luna", "say": "They left before you arrived, so rewind with past perfect. They had already left.", "v": { "t": "fix", "text": "When I got home, my family [[had already left]]." } },
+    { "who": "luna", "say": "Past perfect continuous shows a long action before that. I was tired because I'd been running.", "v": { "t": "example", "text": "I was tired because I [[had been running]].", "tag": "+" } },
+    { "who": "max", "say": "And I wasn't looking, so I didn't see the ghost behind me.", "v": { "t": "example", "text": "I [[wasn't looking]], so I [[didn't see]] it.", "tag": "-" } },
+    { "who": "luna", "say": "Storyteller's trick. Scene, action, rewind. Continuous, simple, perfect.", "v": { "t": "trick", "text": "Scene, action, rewind!", "emoji": "🔦" } },
+    { "who": "luna", "say": "Quiz, if you dare! While I blank, the phone rang.", "v": { "t": "quiz", "q": "While I ___, the phone rang.", "o": ["cooked", "was cooking", "had cooked"], "a": 1 } },
+    { "who": "max", "say": "Cooked? No! Cooking was the background. While I was cooking!", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "Right! And the ghost? It was Max's cat wearing a towel.", "v": { "t": "bubble", "emoji": "🐈" } },
+    { "who": "luna", "say": "Scene, action, rewind. Now try the quiz, if you dare!", "v": { "t": "outro", "big": "Dare to try the quiz?", "emoji": "🕯️" } }
+  ]
+}

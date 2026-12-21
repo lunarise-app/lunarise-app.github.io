@@ -1,0 +1,23 @@
+{
+  "id": "i-wish-if-only-past",
+  "title": "The 2 a.m. text: a regret story",
+  "vibe": "party",
+  "beats": [
+    { "who": "luna", "say": "It's two a.m. Max is holding his phone. This is a horror story.", "v": { "t": "hook", "big": "The 2 a.m. text", "emoji": "📱" } },
+    { "who": "max", "say": "Eight a.m. Oh no! I texted my ex. I wish I didn't send that!", "v": { "t": "wrong", "text": "I wish I didn't send that text!" } },
+    { "who": "luna", "say": "Ouch! For past regrets, go one step further back. I wish I hadn't sent that!", "v": { "t": "fix", "text": "I wish I [[hadn't sent]] that text!" } },
+    { "who": "luna", "say": "The text happened in the past. Your regret is now. So we use the past perfect.", "v": { "t": "timeline", "k": "arc", "lab": "past action, regret now" } },
+    { "who": "luna", "say": "Formula. I wish or if only, then the subject, then had, then the past participle.", "v": { "t": "formula", "parts": ["I wish / If only", "subject", "had (not)", "past participle"] } },
+    { "who": "max", "say": "If only I'd turned off my phone!", "v": { "t": "example", "text": "If only I[['d turned off]] my phone!", "tag": "+" } },
+    { "who": "luna", "say": "Classic. Or the positive regret. I wish I had gone to bed at ten.", "v": { "t": "example", "text": "I wish I [[had gone]] to bed at ten.", "tag": "+" } },
+    { "who": "max", "say": "Ugh, I wish I would have known my ex was awake.", "v": { "t": "wrong", "text": "I wish I would have known." } },
+    { "who": "luna", "say": "No would have after wish! Just had known. I wish I had known.", "v": { "t": "fix", "text": "I wish I [[had known]]." } },
+    { "who": "luna", "say": "Question for you, viewer. Do you ever wish you had studied something different?", "v": { "t": "example", "text": "Do you ever wish you [[had studied]] something else?", "tag": "?" } },
+    { "who": "luna", "say": "Don't mix them up! Wish with past simple is about now. Wish with past perfect is about the past.", "v": { "t": "compare", "a": { "label": "Now", "text": "I wish I [[had]] a new phone." }, "b": { "label": "Past", "text": "I wish I [[had bought]] a new phone." } } },
+    { "who": "luna", "say": "Trick! Regret travels back in time, so the verb goes back too. Had and the past participle.", "v": { "t": "trick", "text": "Past regret? Go back: had + past participle!", "emoji": "⏪" } },
+    { "who": "max", "say": "Hold on, my ex replied. She says, if only you'd texted sooner!", "v": { "t": "bubble", "emoji": "💌" } },
+    { "who": "luna", "say": "Ha! Quiz time. I missed the bus. If only I blank earlier!", "v": { "t": "quiz", "q": "I missed the bus. If only I ___ earlier!", "o": ["left", "had left", "would leave"], "a": 1 } },
+    { "who": "max", "say": "Left? No wait, had left! It's a past regret.", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "Past regret? Wish or if only, then had and the past participle. Now try the quiz!", "v": { "t": "outro", "big": "No more regrets!", "emoji": "💫" } }
+  ]
+}

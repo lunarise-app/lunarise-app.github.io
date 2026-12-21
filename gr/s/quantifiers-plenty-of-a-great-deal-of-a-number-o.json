@@ -1,0 +1,23 @@
+{
+  "id": "quantifiers-plenty-of-a-great-deal-of-a-number-o",
+  "title": "Mission Control: Supply Check!",
+  "vibe": "space",
+  "beats": [
+    { "who": "luna", "say": "Mission Control to Max! Before launch, we check supplies. Talk to me, astronaut!", "v": { "t": "hook", "big": "T-minus 10 seconds!", "emoji": "🚀" } },
+    { "who": "max", "say": "We have a great deal of astronauts and a number of fuel!", "v": { "t": "wrong", "text": "We have a great deal of astronauts and a number of fuel." } },
+    { "who": "luna", "say": "Abort! Astronauts you can count, so a large number of astronauts. Fuel you can't, so a great deal of fuel.", "v": { "t": "fix", "text": "[[A large number of]] astronauts, [[a great deal of]] fuel." } },
+    { "who": "max", "say": "So I have to check if I can count it? In space?", "v": { "t": "bubble", "emoji": "👨‍🚀" } },
+    { "who": "luna", "say": "Count it? Number, with a plural noun. Pour it? Deal or amount. And plenty of works for both.", "v": { "t": "formula", "parts": ["a number of + plural", "a great deal of + uncountable", "plenty of + both"] } },
+    { "who": "luna", "say": "Good news. We have plenty of oxygen and plenty of snacks.", "v": { "t": "example", "text": "We have [[plenty of]] oxygen and snacks.", "tag": "+" } },
+    { "who": "max", "say": "A number of aliens are waving at us! Hi, aliens!", "v": { "t": "example", "text": "[[A number of]] aliens are waving at us!", "tag": "+" } },
+    { "who": "luna", "say": "Notice! A number of takes a plural verb. The number of takes a singular one.", "v": { "t": "compare", "a": { "label": "a number of", "text": "A number of aliens [[are]] waving." }, "b": { "label": "the number of", "text": "The number of aliens [[is]] growing." } } },
+    { "who": "luna", "say": "There isn't a great deal of space in here, so move your elbow.", "v": { "t": "example", "text": "There isn't [[a great deal of]] space in here.", "tag": "-" } },
+    { "who": "max", "say": "Is there plenty of coffee for a three-year trip?", "v": { "t": "example", "text": "Is there [[plenty of]] coffee for three years?", "tag": "?" } },
+    { "who": "luna", "say": "And a large amount of plastic comes back with us. No space trash!", "v": { "t": "example", "text": "[[A large amount of]] plastic comes back with us.", "tag": "+" } },
+    { "who": "luna", "say": "Count it? Number. Pour it? Amount or deal. Plenty? Plenty works for every meal!", "v": { "t": "trick", "text": "Count it? NUMBER. Pour it? AMOUNT or DEAL.", "emoji": "🧪" } },
+    { "who": "luna", "say": "Launch quiz! The mission caused, blank, excitement.", "v": { "t": "quiz", "q": "The mission caused ___ excitement.", "o": ["a large number of", "a great deal of", "a number of"], "a": 1 } },
+    { "who": "max", "say": "A number of? No, you can't count excitement. A great deal of!", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "Perfect landing! Excitement is uncountable, so a great deal of.", "v": { "t": "bubble", "emoji": "🌍" } },
+    { "who": "luna", "say": "Count it or pour it, then choose. Now try the quiz, astronaut!", "v": { "t": "outro", "big": "Mission: quantifiers!", "emoji": "🛰️" } }
+  ]
+}

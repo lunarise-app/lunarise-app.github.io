@@ -1,0 +1,24 @@
+{
+  "id": "countable-and-uncountable-nouns",
+  "title": "Chef Max and the two waters",
+  "vibe": "food",
+  "beats": [
+    { "who": "luna", "say": "Welcome to Chef Max's Kitchen! He's cooking pasta, live. What could go wrong?", "v": { "t": "hook", "big": "Chef Max Goes Live", "emoji": "👨‍🍳" } },
+    { "who": "max", "say": "First, I need two waters and some informations about the recipe!", "v": { "t": "wrong", "text": "I need two waters and some informations." } },
+    { "who": "luna", "say": "Chef, no! Water and information are uncountable. No plural, no S.", "v": { "t": "fix", "text": "I need [[some water]] and [[some information]]." } },
+    { "who": "max", "say": "But I can see the water. Why can't I count it?", "v": { "t": "bubble", "emoji": "🤔" } },
+    { "who": "luna", "say": "You count the bottles, not the water. Two bottles of water. Easy!", "v": { "t": "example", "text": "I need [[two bottles of]] water.", "tag": "+" } },
+    { "who": "luna", "say": "Countable, one tomato, two tomatoes. Uncountable, water, rice, advice and even news.", "v": { "t": "list", "items": ["🍅 tomato, tomatoes", "🥚 egg, eggs", "💧 water, rice", "💡 advice, news"], "emoji": "🛒" } },
+    { "who": "luna", "say": "Quantity words change too. Can count it? Many and a few. Can't count it? Much and a little.", "v": { "t": "formula", "parts": ["Countable: many / a few", "Uncountable: much / a little"] } },
+    { "who": "max", "say": "Add a little salt and a few tomatoes. Like that?", "v": { "t": "example", "text": "Add [[a little]] salt and [[a few]] tomatoes.", "tag": "+" } },
+    { "who": "luna", "say": "Perfect, chef! And some and a lot of work with both. Super handy.", "v": { "t": "bubble", "emoji": "🧂" } },
+    { "who": "max", "say": "Oh no! We don't have many cheese!", "v": { "t": "wrong", "text": "We don't have many cheese." } },
+    { "who": "luna", "say": "Cheese is uncountable, so much. We don't have much cheese.", "v": { "t": "fix", "text": "We don't have [[much]] cheese." } },
+    { "who": "luna", "say": "Questions? How many eggs? How much milk? Count it or pour it!", "v": { "t": "example", "text": "[[How much]] milk do you need?", "tag": "?" } },
+    { "who": "luna", "say": "Kitchen trick. If you can count it, many. If you pour it, much.", "v": { "t": "trick", "text": "Count it? Many. Pour it? Much.", "emoji": "🥄" } },
+    { "who": "luna", "say": "Quiz time! Can you give me blank advice?", "v": { "t": "quiz", "q": "Can you give me ___ advice?", "o": ["an", "some", "many"], "a": 1 } },
+    { "who": "max", "say": "An advice? No no! Advice is uncountable. Some advice!", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "Yes, chef! And here's my advice. Order a pizza.", "v": { "t": "bubble", "emoji": "🍕" } },
+    { "who": "luna", "say": "Count it, many. Can't count it, much. Now try the quiz!", "v": { "t": "outro", "big": "Many or much? Quiz time!", "emoji": "🍝" } }
+  ]
+}

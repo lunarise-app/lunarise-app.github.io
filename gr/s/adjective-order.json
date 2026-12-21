@@ -1,0 +1,24 @@
+{
+  "id": "adjective-order",
+  "title": "Dating app: put your adjectives in order",
+  "vibe": "party",
+  "beats": [
+    { "who": "luna", "say": "Max is making a dating app profile, and I'm fixing it. Let's read it!", "v": { "t": "hook", "big": "Swipe Right on Grammar", "emoji": "💘" } },
+    { "who": "max", "say": "I'm looking for someone who loves my red big car and my wooden beautiful guitar.", "v": { "t": "wrong", "text": "my red big car and my wooden beautiful guitar" } },
+    { "who": "luna", "say": "Swipe left! It's a big red car and a beautiful wooden guitar. Order matters!", "v": { "t": "fix", "text": "my [[big red]] car and my [[beautiful wooden]] guitar" } },
+    { "who": "luna", "say": "The order: opinion, size, age, shape, colour, origin, material, purpose, and then the noun.", "v": { "t": "formula", "parts": ["opinion", "size, age, shape", "colour, origin", "material, purpose", "noun"] } },
+    { "who": "max", "say": "Wait, what?! That's eight things! Who remembers that?", "v": { "t": "bubble", "emoji": "😵" } },
+    { "who": "luna", "say": "Easy! Just say Osascomp. It sounds like a robot's name.", "v": { "t": "trick", "text": "OSASCOMP: Opinion Size Age Shape Colour Origin Material Purpose", "emoji": "🤖" } },
+    { "who": "luna", "say": "So, the dream date lives in a lovely little old wooden house.", "v": { "t": "example", "text": "a [[lovely little old wooden]] house", "tag": "+" } },
+    { "who": "max", "say": "Ooh! And I drive an Italian old car!", "v": { "t": "wrong", "text": "an Italian old car" } },
+    { "who": "luna", "say": "Age comes before origin. An old Italian car. Fancy!", "v": { "t": "fix", "text": "an [[old Italian]] car" } },
+    { "who": "luna", "say": "Purpose sits right before the noun. Comfy old running shoes. Running tells us what they're for.", "v": { "t": "example", "text": "my comfy old [[running]] shoes", "tag": "+" } },
+    { "who": "max", "say": "Dislikes: I don't want a boring grey plastic chair at dinner.", "v": { "t": "example", "text": "I don't want a [[boring grey plastic]] chair.", "tag": "-" } },
+    { "who": "max", "say": "And my opening line: do you like my cute small black cat?", "v": { "t": "example", "text": "Do you like my [[cute small black]] cat?", "tag": "?" } },
+    { "who": "luna", "say": "Pro tip: real people rarely use more than three adjectives. Keep it natural!", "v": { "t": "bubble", "emoji": "💡" } },
+    { "who": "luna", "say": "Quiz! She bought a blank bag. Which order sounds right?", "v": { "t": "quiz", "q": "She bought a ___ bag.", "o": ["leather black small", "small black leather", "black small leather"], "a": 1 } },
+    { "who": "luna", "say": "Small black leather! Size, then colour, then material. Osascomp wins again!", "v": { "t": "reveal" } },
+    { "who": "max", "say": "I just got a match! A lovely tall Spanish girl!", "v": { "t": "bubble", "emoji": "📲" } },
+    { "who": "luna", "say": "Opinion first, purpose last. Now try the quiz and swipe right!", "v": { "t": "outro", "big": "It's a match!", "emoji": "💞" } }
+  ]
+}

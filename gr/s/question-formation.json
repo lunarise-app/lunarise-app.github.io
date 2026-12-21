@@ -1,0 +1,22 @@
+{
+  "id": "question-formation",
+  "title": "Interviewing an alien. Politely.",
+  "vibe": "space",
+  "beats": [
+    { "who": "luna", "say": "A spaceship just landed in the park! Max, you're our reporter. Ask the alien something!", "v": { "t": "hook", "big": "An alien landed!", "emoji": "👽" } },
+    { "who": "max", "say": "Hello, alien! Where you live? You like pizza?", "v": { "t": "wrong", "text": "Where you live? You like pizza?" } },
+    { "who": "luna", "say": "The alien looks confused! Questions need a helper before the subject. Where do you live?", "v": { "t": "fix", "text": "Where [[do you]] live? [[Do you]] like pizza?" } },
+    { "who": "max", "say": "A helper? Like a tiny robot assistant?", "v": { "t": "bubble", "emoji": "🤖" } },
+    { "who": "luna", "say": "Ha! Helpers are be, do, does, did, can and will. The order: question word, helper, subject, verb.", "v": { "t": "formula", "parts": ["Question word", "Helper", "Subject", "Verb"] } },
+    { "who": "luna", "say": "What time do you finish work on your planet?", "v": { "t": "example", "text": "What time [[do you]] finish work?", "tag": "?" } },
+    { "who": "max", "say": "Ooh! Does your boss likes Earth music?", "v": { "t": "wrong", "text": "Does your boss likes Earth music?" } },
+    { "who": "luna", "say": "Does already has the s. So the main verb stays plain. Does your boss like Earth music?", "v": { "t": "fix", "text": "Does your boss [[like]] Earth music?" } },
+    { "who": "luna", "say": "With be or can, just swap them. You can fly becomes can you fly?", "v": { "t": "compare", "a": { "label": "Statement", "text": "You [[can]] fly." }, "b": { "label": "Question", "text": "[[Can you]] fly?" } } },
+    { "who": "max", "say": "When did you arrive? Past tense, so did!", "v": { "t": "example", "text": "When [[did you]] arrive?", "tag": "?" } },
+    { "who": "luna", "say": "And a negative question for surprise: don't you like ice cream?", "v": { "t": "example", "text": "[[Don't you]] like ice cream?", "tag": "-" } },
+    { "who": "luna", "say": "Galaxy code: Q, H, S, V. Question, helper, subject, verb. The key to every question!", "v": { "t": "trick", "text": "Q-H-S-V: the key to every question!", "emoji": "🛸" } },
+    { "who": "luna", "say": "Before it flies away, one last question!", "v": { "t": "quiz", "q": "Where ___ from?", "o": ["you are", "are you", "you come"], "a": 1 } },
+    { "who": "max", "say": "Helper before subject. Where are you from? It says Mars!", "v": { "t": "reveal" } },
+    { "who": "luna", "say": "Question word, helper, subject, verb. Now beam up to the quiz!", "v": { "t": "outro", "big": "Ask like a pro!", "emoji": "🌍" } }
+  ]
+}
