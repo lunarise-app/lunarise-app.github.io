@@ -169,7 +169,7 @@ window.__MLD = {
     const prog = () => JG('ml_prog', {});
     const favs = () => JG('ml_fav', []);
     const bad = () => JG('ml_bad', []);
-    const SET0 = { th: 'paper', font: 'serif', fs: (typeof innerWidth !== 'undefined' && innerWidth < 500) ? 18 : 19, lh: 1.62, anim: 'flip', lay: 'auto', just: 1, rate: 1, voice: '' };
+    const SET0 = { th: 'paper', font: 'serif', fs: (typeof innerWidth !== 'undefined' && innerWidth < 500) ? 18 : 19, lh: 1.62, anim: 'flip', lay: 'auto', just: 1, rate: 1, voice: '', hl: 1 };
     const settings = () => Object.assign({}, SET0, JG('ml_set', {}));
     const saveSet = (o) => JS('ml_set', Object.assign(settings(), o));
 
@@ -408,7 +408,7 @@ window.__MLD = {
     /* ======================= THE READER ======================= */
     async function readBook(id) {
         const b = byId(id); if (!b) return; if (b.pro && !window.lrProGate('The new books')) return; closeSheet(); ttsStop();
-        R.b = b; R.doc = null; R.tok++; const tok = R.tok; R.seen = new Set(); R.looked = new Map(); R.t0 = Date.now(); R.pgs0 = 0;
+        R.b = b; R.doc = null; R.svs = null; R.tok++; const tok = R.tok; R.seen = new Set(); R.looked = new Map(); R.t0 = Date.now(); R.pgs0 = 0;
         $('#ml-cat').hidden = true; const rd = $('#ml-rd'); rd.hidden = false; rd.className = 'ml-scr ml-rdr'; rd.dataset.th = settings().th;
         const p = palOf(b);
         rd.innerHTML = '<div class="ml-load"><button class="ml-x" data-a="back" aria-label="Back to library"><i class="fa-solid fa-chevron-left"></i></button><div class="ml-load-c">' + coverHTML(b, 'big') + '<b>' + esc(b.title) + '</b><span id="ml-lm">Opening…</span><i class="ml-spin"></i></div></div>';
@@ -438,17 +438,17 @@ window.__MLD = {
         rd.innerHTML = '<div class="ml-rbar top" id="ml-top"><button class="ml-x" data-a="back" aria-label="Back to library"><i class="fa-solid fa-chevron-left"></i></button><div class="ml-ttl"><b>' + esc(b.title) + '</b><small>' + esc(b.author) + '</small></div>' +
             '<button class="ml-lvp" id="ml-lvp" data-a="lvpanel" aria-label="Reading level" title="Reading level"></button>' +
             '<button class="ml-ib" data-a="lsp-open" aria-label="Luna Speaking" title="Luna Speaking"><i class="fa-solid fa-microphone-lines"></i></button>' +
-            '<button class="ml-ib" data-a="words" aria-label="Words I looked up" title="Words I looked up"><i class="fa-solid fa-language"></i><em id="ml-wn" hidden>0</em></button>' +
+            '<button class="ml-ib" data-a="words" aria-label="Words I looked up" title="Words I looked up"><i class="fa-solid fa-spell-check"></i><em id="ml-wn" hidden>0</em></button>' +
             '<button class="ml-ib" data-a="toc" aria-label="Contents, bookmarks and search" title="Contents"><i class="fa-solid fa-list-ul"></i></button>' +
             '<button class="ml-ib" data-a="mark" id="ml-mk" aria-label="Bookmark this page" title="Bookmark"><i class="fa-regular fa-bookmark"></i></button>' +
             '<button class="ml-ib" data-a="aa" aria-label="Reading settings" title="Settings"><i class="fa-solid fa-font"></i></button></div>' +
-            '<div class="ml-stage" id="ml-stage"><div class="ml-book" id="ml-book"><div class="ml-cvr"></div><i class="ml-stk l"></i><i class="ml-stk r"></i><i class="ml-stk b"></i><div class="ml-pg ml-L" id="ml-L"></div><div class="ml-pg ml-R" id="ml-R"></div><div class="ml-spine"></div><i class="ml-cast l"></i><i class="ml-cast r"></i><div class="ml-leaf" id="ml-leaf"></div><div class="ml-pg ml-meas" id="ml-meas"></div></div></div>' +
-            '<div class="ml-rbar bot" id="ml-bot"><div class="ml-tts" id="ml-tts" hidden></div><div class="ml-prow"><button class="ml-ib" data-a="prev" aria-label="Previous page"><i class="fa-solid fa-chevron-left"></i></button><div class="ml-pmid"><input type="range" id="ml-seek" min="0" max="1000" value="0" aria-label="Position in the book"><div class="ml-pinfo"><span id="ml-pn">Page 1</span><span id="ml-left"></span></div></div><button class="ml-ib" data-a="next" aria-label="Next page"><i class="fa-solid fa-chevron-right"></i></button><button class="ml-ib big" data-a="listen" id="ml-lb" aria-label="Read aloud" title="Read aloud"><i class="fa-solid fa-headphones"></i></button></div></div>' +
+            '<div class="ml-stage" id="ml-stage"><div class="ml-book" id="ml-book"><div class="ml-cvr"></div><i class="ml-stk l"></i><i class="ml-stk r"></i><i class="ml-stk b"></i><div class="ml-pg ml-L" id="ml-L"></div><div class="ml-pg ml-R" id="ml-R"></div><div class="ml-spine"></div><div class="ml-leaf" id="ml-leaf"></div><div class="ml-pg ml-meas" id="ml-meas"></div></div></div>' +
+            '<div class="ml-rbar bot" id="ml-bot"><div class="ml-tts" id="ml-tts" hidden></div><div class="ml-prow"><button class="ml-ib" data-a="prev" aria-label="Previous page"><i class="fa-solid fa-chevron-left"></i></button><div class="ml-pmid"><input type="range" id="ml-seek" min="0" max="1000" value="0" aria-label="Position in the book"><div class="ml-pinfo"><span id="ml-pn">Page 1</span><span id="ml-left"></span></div></div><button class="ml-ib" data-a="next" aria-label="Next page"><i class="fa-solid fa-chevron-right"></i></button><button class="ml-ib ml-trp" data-a="ptr" aria-label="Translate this page" title="Translate this page"><i class="fa-solid fa-language"></i></button><button class="ml-ib big" data-a="listen" id="ml-lb" aria-label="Read aloud" title="Read aloud"><i class="fa-solid fa-headphones"></i></button></div></div>' +
             '<div class="ml-panel" id="ml-panel" hidden></div>';
         stage = $('#ml-stage'); book = $('#ml-book'); leaf = $('#ml-leaf'); meas = $('#ml-meas');
         { const pal = palOf(b); book.style.setProperty('--cv1', pal[0]); book.style.setProperty('--cv2', pal[1]); }
         stage.addEventListener('pointerdown', pDown); stage.addEventListener('pointermove', pMove); stage.addEventListener('pointerup', pUp); stage.addEventListener('pointercancel', pUp);
-        const seek = $('#ml-seek'); seek.addEventListener('change', () => seekTo(+seek.value / 1000)); seek.addEventListener('input', () => { const t = R.doc.T; $('#ml-pn').textContent = Math.round(+seek.value / 10) + '% · drag to move'; });
+        const seek = $('#ml-seek'); seek.addEventListener('change', () => seekTo(+seek.value / 1000)); seek.addEventListener('input', () => { const t = R.doc.T; $('#ml-pn').textContent = Math.round(+seek.value / 10) + '% · drag to move'; seek.style.setProperty('--sp', (+seek.value / 10) + '%'); });
         applyStyle(); paintLv();
     }
     function applyStyle() {
@@ -619,7 +619,8 @@ window.__MLD = {
         const d = R.doc, end = a + k; let pi = pIndex(a), out = '';
         while (pi < d.P.length && d.pStart[pi] < end) {
             const p = d.P[pi], s = Math.max(a, d.pStart[pi]) - d.pStart[pi], e = Math.min(end, d.pStart[pi] + p.w.length) - d.pStart[pi], ws = p.w.slice(s, e);
-            const body = spans ? ws.map((x, j) => '<span class="w" data-i="' + (d.pStart[pi] + s + j) + '">' + esc(x) + '</span>').join(' ') : esc(ws.join(' '));
+            const sv = spans && settings().hl ? svSet() : null;
+            const body = spans ? ws.map((x, j) => '<span class="w' + (sv && sv.has(cleanW(x).toLowerCase()) ? ' sv' : '') + '" data-i="' + (d.pStart[pi] + s + j) + '">' + esc(x) + '</span>').join(' ') : esc(ws.join(' '));
             const tag = p.t === 'h' ? 'h3' : p.t === 's' ? 'h4' : 'p';
             out += '<' + tag + (s > 0 ? ' class="ct"' : '') + '>' + body + '</' + tag + '>'; pi++;
         }
@@ -682,7 +683,7 @@ window.__MLD = {
     }
     function fill(el, n) { el.innerHTML = pageHTML(n); el.classList.toggle('blank', !el.querySelector('.ml-txt,.ml-title')); el.classList.toggle('end', isEnd(n)); el.dataset.n = n; }
     function render(v) {
-        const L = $('#ml-L'), Rr = $('#ml-R'); R.v = v; leaf.classList.remove('on'); leaf.innerHTML = ''; R.strips = null; R.ovs = null; $$('.ml-cast', book).forEach(c => { c.style.opacity = 0; });
+        const L = $('#ml-L'), Rr = $('#ml-R'); R.v = v; leaf.classList.remove('on'); leaf.innerHTML = ''; R.cu = null;
         if (R.spread) fill(L, leftOf(v)); else L.innerHTML = '';
         fill(Rr, rightOf(v)); book.classList.remove('turning'); R.busy = false;
         afterShow();
@@ -693,7 +694,7 @@ window.__MLD = {
         const total = R.done ? R.starts.length - 1 : nPages();
         $('#ml-pn').textContent = (R.spread && leftOf(R.v) >= 1 && rightOf(R.v) < R.starts.length ? 'Pages ' + leftOf(R.v) + '–' + rightOf(R.v) : 'Page ' + Math.max(n, 1)) + ' of ' + (R.done ? total : '~' + total);
         const wl = Math.max(0, (d.TX || d.T) - off); $('#ml-left').textContent = wl < 120 ? 'The end' : dur(Math.round(wl / 230)) + ' left · ' + Math.round(pct) + '%';
-        $('#ml-seek').value = Math.round(pct * 10);
+        { const sk = $('#ml-seek'); sk.value = Math.round(pct * 10); sk.style.setProperty('--sp', pct.toFixed(1) + '%'); }
         const bm = bmOffs().map(x => x.c), vis = visiblePages().map(p => R.starts[p]).filter(x => x != null);
         const on = bm.some(o => vis.some(s => o >= s && o < (R.ends[R.starts.indexOf(s)] || s + 1)));
         const mk = $('#ml-mk'); if (mk) { mk.classList.toggle('on', on); mk.innerHTML = '<i class="fa-' + (on ? 'solid' : 'regular') + ' fa-bookmark"></i>'; }
@@ -728,56 +729,69 @@ window.__MLD = {
         R.tok++; R.b = null; R.doc = null; ttsStop(); try { lspClose(); } catch (e) { }
     }
 
-    /* ----- turning pages ----- */
-    function canTurn(dir) { if (!R.doc || R.busy) return false; const t = R.v + dir; if (t < 0) return false; if (dir > 0) { ensure(rightOf(t) ); return t <= maxV(); } return true; }
-    /* the turning page is a chain of narrow slices, each hinged on the one before it, so it bends like paper */
-    const BEND = 1;
-    function prepare(dir) {
-        const L = $('#ml-L'), Rr = $('#ml-R'), v = R.v; book.classList.add('turning'); R.busy = true; R.q = dir > 0 ? 0 : 1;
-        let fh, kh, fn, kn;
-        if (R.spread) {
-            if (dir > 0) { fill(Rr, rightOf(v + 1)); fn = rightOf(v); kn = leftOf(v + 1); }
-            else { fill(L, leftOf(v - 1)); fn = rightOf(v - 1); kn = leftOf(v); }
-        } else {
-            if (dir > 0) { fill(Rr, rightOf(v + 1)); fn = rightOf(v); } else { fill(Rr, rightOf(v)); fn = rightOf(v - 1); }
-            kn = null;
-        }
-        const low = LSg('ml_fx', '') === 'low', N = R.spread ? (low ? 6 : 12) : (low ? 5 : 9), pw = R.pw || 320, sw = pw / N; let inner = '';
-        fh = pageHTML(fn, true); kh = kn == null ? '' : pageHTML(kn, true);
-        const fc = (fh.indexOf('ml-txt') < 0 && fh.indexOf('ml-title') < 0 ? ' blank' : '') + (isEnd(fn) ? ' end' : ''), kc = (kh.indexOf('ml-txt') < 0 && kh.indexOf('ml-title') < 0 ? ' blank' : '') + (kn != null && isEnd(kn) ? ' end' : '');
-        for (let i = N - 1; i >= 0; i--) {
-            inner = '<div class="ml-sl" style="width:' + (sw + 1.4).toFixed(3) + 'px;left:' + (i ? sw.toFixed(3) : '0') + 'px"><div class="sf"><div class="ml-sp f' + fc + '" style="left:' + (-i * sw).toFixed(3) + 'px">' + fh + '</div><i class="o a"></i><i class="o b"></i></div>' +
-                (kn == null ? '' : '<div class="sb"><div class="ml-sp k' + kc + '" style="left:' + (1 - (pw - (i + 1) * sw)).toFixed(3) + 'px">' + kh + '</div><i class="o a"></i><i class="o b"></i></div>') + inner + '</div>';
-        }
-        leaf.innerHTML = inner; R.strips = Array.from(leaf.querySelectorAll('.ml-sl')); R.ovs = R.strips.map(s => Array.from(s.querySelectorAll('.o'))); R.cast = [$('.ml-cast.l', book), $('.ml-cast.r', book)]; R.sw = sw;
-        leaf.classList.add('on'); paint(dir, R.q);
+    /* ----- turning pages: a real paper curl that follows your finger -----
+       The turning leaf is always "spread v0 turning to v0+1". Going back is the same leaf played in reverse.
+       Geometry is in the frame of the right-hand page: spine at x=0, outer edge at x=W. The corner C=(W,cy)
+       is folded onto the point P; the fold is the perpendicular bisector of C and P. */
+    function canTurn(dir) { if (!R.doc || R.busy) return false; const t = R.v + dir; if (t < 0) return false; if (dir > 0) { ensure(rightOf(t)); return t <= maxV(); } return true; }
+    function curlSetup(v0) {
+        const L = $('#ml-L'), Rr = $('#ml-R'); book.classList.add('turning'); R.busy = true; let fn, kn;
+        if (R.spread) { fill(L, leftOf(v0)); fill(Rr, rightOf(v0 + 1)); fn = rightOf(v0); kn = leftOf(v0 + 1); }
+        else { fill(Rr, rightOf(v0 + 1)); fn = rightOf(v0); kn = null; }
+        const fh = pageHTML(fn, true), kh = kn == null ? '<div class="ml-blank"></div>' : pageHTML(kn, true);
+        const cls = (h, n) => (h.indexOf('ml-txt') < 0 && h.indexOf('ml-title') < 0 ? ' blank' : '') + (n != null && isEnd(n) ? ' end' : '');
+        const low = LSg('ml_fx', '') === 'low';
+        leaf.innerHTML = '<div class="cu-u"><i class="cu-cast"></i></div><div class="ml-sp f cu-f' + cls(fh, fn) + '">' + fh + '</div>' +
+            '<div class="cu-bw' + (low ? ' low' : '') + '"><div class="ml-sp k cu-b' + (kn == null ? ' bk' : '') + cls(kh, kn) + '">' + kh + '<i class="cu-bs"></i></div></div>';
+        leaf.classList.add('on');
+        R.cu = { v0, f: leaf.querySelector('.cu-f'), b: leaf.querySelector('.cu-b'), u: leaf.querySelector('.cu-u'), cast: leaf.querySelector('.cu-cast'), bs: leaf.querySelector('.cu-bs'), W: R.pw || book.offsetWidth, H: book.offsetHeight, cy: book.offsetHeight, P: null };
+        return R.cu;
     }
-    const maxAng = () => R.spread ? 180 : 100;
-    function paint(dir, q) {
-        const S = R.strips; if (!S || !S.length) return; q = clamp(q, 0, 1); R.q = q;
-        const A = maxAng(), th = A * q, N = S.length, sgn = dir > 0 ? 1 : -1, K = (R.spread ? 3.1 : 2.4) * ((R.spread ? 12 : 9) / N);
-        const c = -BEND * sgn * K * Math.sin(2 * Math.PI * q);
-        let phi = th, x = 0, z = 0, xmax = 0, xmin = 0, zmax = 0; const sw = R.sw;
-        const shade = (ph) => { const a = ph <= 90 ? ph : 180 - ph, ar = Math.max(0, a) * Math.PI / 180; return .34 * Math.pow(1 - Math.cos(ar), 1.15); };
-        let cur = shade(phi);
-        for (let i = 0; i < N; i++) {
-            if (i > 0) phi -= c;
-            const rot = i === 0 ? -th : c, el = S[i]; el.style.transform = 'rotateY(' + rot.toFixed(2) + 'deg)';
-            const r = phi * Math.PI / 180, nx = shade(phi - c), o = R.ovs[i], v1 = cur.toFixed(3), v2 = nx.toFixed(3);
-            for (let j = 0; j < o.length; j += 2) { o[j].style.opacity = v1; o[j + 1].style.opacity = v2; } cur = nx;
-            x += sw * Math.cos(r); z += sw * Math.sin(r); if (x > xmax) xmax = x; if (x < xmin) xmin = x; if (z > zmax) zmax = z;
+    function halfPlane(poly, nx, ny, k, s) {
+        const out = [], n = poly.length;
+        for (let i = 0; i < n; i++) {
+            const a = poly[i], b = poly[(i + 1) % n], fa = s * (a[0] * nx + a[1] * ny - k), fb = s * (b[0] * nx + b[1] * ny - k);
+            if (fa <= 0) out.push(a);
+            if ((fa < 0 && fb > 0) || (fa > 0 && fb < 0)) { const t = fa / (fa - fb); out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]); }
         }
-        const pw = R.pw || 320, lift = clamp(zmax / (pw * .5), 0, 1), cs = R.cast;
-        cs[1].style.transform = 'scaleX(' + (Math.max(0, xmax) / pw + .06).toFixed(3) + ')'; cs[1].style.opacity = (xmax > 3 ? lift * .95 : 0).toFixed(3);
-        cs[0].style.transform = 'scaleX(' + (Math.max(0, -xmin) / pw + .06).toFixed(3) + ')'; cs[0].style.opacity = (xmin < -3 && R.spread ? lift * .95 : 0).toFixed(3);
+        return out;
     }
-    const setAng = paint;
-    function finish(dir, go, ms, drag) {
-        const to = go ? (dir > 0 ? 1 : 0) : (dir > 0 ? 0 : 1), from = R.q, t0 = performance.now(); ms = ms || 640; let done = false;
-        const end = () => { if (done) return; done = true; cancelAnimationFrame(R.raf); if (go) render(R.v + dir); else render(R.v); if (go) onTurned(); };
-        const ease = go && ms > 500 && !drag ? (t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2) : (t => 1 - Math.pow(1 - t, 3));
-        let fr = 0; const step = (now) => { if (done) return; fr++; const t = Math.min(1, (now - t0) / ms); paint(dir, from + (to - from) * ease(t)); if (t >= 1) { if (go && ms > 500 && fr < ms / 1000 * 22) { try { LSs('ml_fx', 'low'); } catch (e) { } } end(); } else R.raf = requestAnimationFrame(step); };
-        R.raf = requestAnimationFrame(step); setTimeout(end, ms + 150);
+    const polyCss = (p) => p.length < 3 ? 'polygon(0 0,0 0,0 0)' : 'polygon(' + p.map(q => q[0].toFixed(1) + 'px ' + q[1].toFixed(1) + 'px').join(',') + ')';
+    const bandCss = (x, y, ax, ay, len) => 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) rotate(' + Math.atan2(ay, ax).toFixed(4) + 'rad) translate(0,-1500px) scaleX(' + Math.max(.01, len).toFixed(1) + ')';
+    function curlAt(px, py) {
+        const C = R.cu; if (!C) return; const W = C.W, H = C.H, cy = C.cy, D = Math.hypot(W, H);
+        // the leaf is bound at the spine: the folded corner can never reach farther than the paper allows
+        let x = px, y = py, dx = x, dy = y - cy, d = Math.hypot(dx, dy);
+        if (d > W) { x = dx * W / d; y = cy + dy * W / d; }
+        dx = x; dy = y - (H - cy); d = Math.hypot(dx, dy); if (d > D) { x = dx * D / d; y = (H - cy) + dy * D / d; }
+        C.P = [x, y];
+        const ex = W - x, ey = cy - y, Lc = Math.hypot(ex, ey);
+        if (Lc < .6) { C.f.style.clipPath = ''; C.b.style.clipPath = polyCss([]); C.u.style.clipPath = polyCss([]); C.cast.style.opacity = 0; return; }
+        const nx = ex / Lc, ny = ey / Lc, mx = (W + x) / 2, my = (cy + y) / 2, k = mx * nx + my * ny;
+        const rect = [[0, 0], [W, 0], [W, H], [0, H]], front = halfPlane(rect, nx, ny, k, 1), lift = halfPlane(rect, nx, ny, k, -1);
+        C.f.style.clipPath = polyCss(front); C.u.style.clipPath = polyCss(lift);
+        // the back of the leaf: content point u sits at X=(W-u.x,u.y) on the leaf, then is mirrored over the fold
+        const T = (u0, u1) => { const X0 = W - u0, X1 = u1, f = X0 * nx + X1 * ny - k; return [X0 - 2 * f * nx, X1 - 2 * f * ny]; };
+        const o = T(0, 0), a = T(1, 0), c = T(0, 1);
+        C.b.style.transform = 'matrix(' + (a[0] - o[0]).toFixed(5) + ',' + (a[1] - o[1]).toFixed(5) + ',' + (c[0] - o[0]).toFixed(5) + ',' + (c[1] - o[1]).toFixed(5) + ',' + o[0].toFixed(2) + ',' + o[1].toFixed(2) + ')';
+        C.b.style.clipPath = polyCss(lift.map(q => [W - q[0], q[1]]));
+        // light: a soft shadow cast by the lifted paper on the page below, and the curve of the paper near the fold
+        let fm = 0; lift.forEach(q => { fm = Math.max(fm, q[0] * nx + q[1] * ny - k); });
+        const prog = clamp(Lc / (2 * W), 0, 1);
+        C.cast.style.transform = bandCss(mx, my, nx, ny, Math.min(W * .42, 18 + fm * .55)); C.cast.style.opacity = (.95 * Math.sin(Math.PI * Math.min(1, prog * 1.05))).toFixed(3);
+        C.bs.style.transform = bandCss(W - mx, my, -nx, ny, Math.max(fm, 1));
+    }
+    const cornerAt = (p, cy, H, W, arc) => [W - 2 * W * p, cy + (cy ? -1 : 1) * Math.sin(Math.PI * p) * H * arc];
+    function curlAnim(P0, P1, ms, arc, end) {
+        const C = R.cu, t0 = performance.now(); let fr = 0, done = false;
+        const fin = () => { if (done) return; done = true; cancelAnimationFrame(R.raf); end(); };
+        const ease = arc ? (t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2) : (t => 1 - Math.pow(1 - t, 3));
+        const step = (now) => {
+            if (done || R.cu !== C) return; fr++; const t = Math.min(1, (now - t0) / ms), e = ease(t), s = arc ? Math.sin(Math.PI * e) * arc * C.H : 0;
+            curlAt(P0[0] + (P1[0] - P0[0]) * e, P0[1] + (P1[1] - P0[1]) * e + (C.cy ? -s : s));
+            if (t >= 1) { if (arc && fr < ms / 1000 * 22) { try { LSs('ml_fx', 'low'); } catch (x) { } } fin(); } else R.raf = requestAnimationFrame(step);
+        };
+        R.raf = requestAnimationFrame(step); setTimeout(fin, ms + 220);
     }
     function turn(dir) {
         if (dir > 0 && R.doc && !R.busy && !R.wg && R.lvl !== 'O') { ensure(rightOf(R.v + 1)); if (R.gated) { R.wg = 1; showBusy('Adapting to ' + R.lvl + '…'); adWaitGate(R.tok).then(() => { R.wg = 0; hideBusy(); R.gated = false; turn(dir); }); return; } }
@@ -786,23 +800,41 @@ window.__MLD = {
         const calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (S.anim === 'none') { render(R.v + dir); onTurned(); return; }
         if (S.anim === 'fade' || calm) { book.classList.add('fadeout'); setTimeout(() => { render(R.v + dir); book.classList.remove('fadeout'); onTurned(); }, 170); return; }
-        prepare(dir); void leaf.offsetWidth; finish(dir, true, R.spread ? 720 : 560);
+        const v0 = dir > 0 ? R.v : R.v - 1, C = curlSetup(v0), W = C.W, H = C.H, end = cornerAt(1, H, H, W, 0);
+        const A = dir > 0 ? [W, H] : end, B = dir > 0 ? end : [W, H];
+        curlAt(A[0], A[1]); void leaf.offsetWidth;
+        curlAnim(A, B, R.spread ? 820 : 640, .14, () => { render(dir > 0 ? v0 + 1 : v0); onTurned(); });
     }
     function onTurned() { if (TT.on && !TT.paused && !TT.advancing) { } }
-    function pDown(e) { if (!R.doc || R.busy || e.target.closest('.ml-wp,.ml-panel')) return; drag = { x: e.clientX, y: e.clientY, id: e.pointerId, go: false, dir: 0, t: Date.now(), p: 0, moved: false }; }
+    function frameOf(e) { const r = book.getBoundingClientRect(); return [e.clientX - r.left - (R.spread ? r.width / 2 : 0), e.clientY - r.top]; }
+    function pDown(e) { if (!R.doc || R.busy || e.target.closest('.ml-wp,.ml-panel')) return; drag = { x: e.clientX, y: e.clientY, id: e.pointerId, go: false, dir: 0, t: Date.now(), moved: false, f0: frameOf(e), hs: [] }; }
     function pMove(e) {
         if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
         if (!drag.go) {
-            if (Math.abs(dx) > 14 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-                const dir = dx < 0 ? 1 : -1; if (!canTurn(dir) || settings().anim !== 'flip') { drag.moved = true; if (settings().anim !== 'flip' && canTurn(dir)) { drag = null; turn(dir); suppress(); } else drag = null; return; }
-                drag.go = true; drag.dir = dir; drag.moved = true; closeWp(); try { stage.setPointerCapture(e.pointerId); } catch (x) { } prepare(dir); drag.W = (R.spread ? book.getBoundingClientRect().width / 2 : book.getBoundingClientRect().width) * .9;
-            } return;
+            if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.1) {
+                const dir = dx < 0 ? 1 : -1;
+                if (!canTurn(dir) || settings().anim !== 'flip') { drag.moved = true; if (settings().anim !== 'flip' && canTurn(dir)) { drag = null; turn(dir); suppress(); } else drag = null; return; }
+                drag.go = true; drag.dir = dir; drag.moved = true; closeWp(); try { stage.setPointerCapture(e.pointerId); } catch (x) { }
+                const C = curlSetup(dir > 0 ? R.v : R.v - 1), W = C.W, H = C.H, f0 = drag.f0;
+                C.cy = f0[1] < H * .3 ? 0 : H;
+                drag.sx = dir > 0 ? clamp(1.7 * W / Math.max(1, f0[0] - (R.spread ? -W : 0)), 1, 2.3) : clamp(1.7 * W / Math.max(1, W - f0[0]), 1, 2.3);
+                drag.P0 = dir > 0 ? [W, C.cy] : [-W, C.cy];
+            } else return;
         }
-        const t = drag.dir > 0 ? -dx : dx; drag.p = clamp(t / drag.W, 0, 1); setAng(drag.dir, drag.dir > 0 ? drag.p : 1 - drag.p);
+        const C = R.cu; if (!C) return;
+        const px = drag.P0[0] + dx * drag.sx, py = drag.P0[1] + dy * .75;
+        drag.hs.push([performance.now(), px]); if (drag.hs.length > 6) drag.hs.shift();
+        curlAt(px, py);
     }
     function pUp(e) {
         if (!drag) return; const d = drag; drag = null;
-        if (d.go) { const v = d.p / Math.max(1, Date.now() - d.t) * 1000, go = d.p > .28 || v > 1.4, rem = go ? 1 - d.p : d.p; suppress(); finish(d.dir, go, clamp(rem / Math.max(v, .9) * 1000, 190, 520), true); }
+        if (d.go && R.cu) {
+            const C = R.cu, W = C.W, P = C.P || [W, C.cy], h = d.hs, n = h.length; suppress();
+            const vx = n > 1 ? (h[n - 1][1] - h[0][1]) / Math.max(8, h[n - 1][0] - h[0][0]) : 0, p = (W - P[0]) / (2 * W);
+            const toEnd = d.dir > 0 ? (p > .3 || vx < -.35) && !(vx > .35) : !((p < .72 || vx > .35) && !(vx < -.35));
+            const tgt = toEnd ? [-W, C.cy] : [W, C.cy], dist = Math.hypot(tgt[0] - P[0], tgt[1] - P[1]);
+            curlAnim(P, tgt, clamp(dist / Math.max(Math.abs(vx), 1.1), 170, 460), 0, () => { const v0 = C.v0; render(toEnd ? v0 + 1 : v0); onTurned(); });
+        }
         else if (d.moved) suppress();
     }
     let sup = 0; const suppress = () => { sup = Date.now() + 350; };
@@ -837,8 +869,10 @@ window.__MLD = {
                 '<div class="ml-lab">Line spacing</div><div class="ml-seg2">' + [[1.4, 'Tight'], [1.62, 'Normal'], [1.85, 'Airy']].map(o => '<button class="' + (Math.abs(S.lh - o[0]) < .02 ? 'on' : '') + '" data-a="lh" data-v="' + o[0] + '">' + o[1] + '</button>').join('') + '</div>' +
                 '<div class="ml-lab">Page turn</div><div class="ml-seg2">' + [['flip', 'Flip'], ['fade', 'Fade'], ['none', 'Instant']].map(o => '<button class="' + (S.anim === o[0] ? 'on' : '') + '" data-a="anim" data-k="' + o[0] + '">' + o[1] + '</button>').join('') + '</div>' +
                 '<div class="ml-lab">Layout</div><div class="ml-seg2">' + [['auto', 'Auto'], ['single', 'One page'], ['spread', 'Two pages']].map(o => '<button class="' + (S.lay === o[0] ? 'on' : '') + '" data-a="lay" data-k="' + o[0] + '">' + o[1] + '</button>').join('') + '</div>' +
+                '<div class="ml-lab">Mark my saved words</div><div class="ml-seg2">' + [[1, 'Show'], [0, 'Hide']].map(o => '<button class="' + (!!S.hl === !!o[0] ? 'on' : '') + '" data-a="hl" data-v="' + o[0] + '">' + o[1] + '</button>').join('') + '</div>' +
                 '<div class="ml-lab">Alignment</div><div class="ml-seg2">' + [[1, 'Justified'], [0, 'Left']].map(o => '<button class="' + (!!S.just === !!o[0] ? 'on' : '') + '" data-a="just" data-v="' + o[0] + '">' + o[1] + '</button>').join('') + '</div></div>';
         }
+        if (kind === 'ptr') { setTimeout(fillPtr, 0); return head('This page in your language') + '<div class="ml-pb"><div class="ml-wp-lp lp-row">' + (LRLP.reg('mlp', { title: 'Translate into', sub: 'The page shows in this language.', pick: (c) => { LSs('ml_lang', c); fillPtr(); } }), LRLP.btn('mlp', 1)) + '</div><div id="ml-ptl" class="ml-ptl"></div></div>'; }
         if (kind === 'lv') return head('Reading level') + '<div class="ml-pb">' + lvPanel() + '</div>';
         if (kind === 'toc') {
             const bm = JG('ml_bm', {})[R.b.id] || [];
@@ -849,6 +883,16 @@ window.__MLD = {
             return head('Words I looked up') + '<div class="ml-pb">' + (L.length ? '<div class="ml-wl">' + L.map(([w, o]) => '<div class="ml-wr"><b>' + esc(w) + '</b><span>' + esc(o.m || '') + '</span><button class="ml-ib" data-a="wsay" data-w="' + esc(w) + '" aria-label="Hear ' + esc(w) + '"><i class="fa-solid fa-volume-high"></i></button></div>').join('') + '</div><button class="ml-btn pri" data-a="wsaveall"><i class="fa-solid fa-floppy-disk"></i>Save all to My Words</button>' : '<div class="ml-empty sm"><i class="fa-solid fa-language"></i><b>No words yet</b><span>Tap any word in the book. The words you look up appear here.</span></div>') + '</div>';
         }
         return '';
+    }
+    function pageParas() {
+        const d = R.doc, out = []; visiblePages().forEach(n => { const a = R.starts[n], end = R.ends[n] != null ? R.ends[n] : a + pageSize(a); let pi = pIndex(a); while (pi < d.P.length && d.pStart[pi] < end) { const p = d.P[pi], s = Math.max(a, d.pStart[pi]) - d.pStart[pi], e = Math.min(end, d.pStart[pi] + p.w.length) - d.pStart[pi]; out.push({ t: p.t, x: p.w.slice(s, e).join(' ') }); pi++; } });
+        return out.filter(p => p.x.trim());
+    }
+    async function fillPtr() {
+        const box = $('#ml-ptl'); if (!box || !R.doc) return; const L = curLang(), tok = R.ptok = (R.ptok || 0) + 1, P = pageParas();
+        if (!P.length) { box.innerHTML = '<div class="ml-empty sm"><i class="fa-solid fa-language"></i><b>No text on this page</b></div>'; return; }
+        box.innerHTML = P.map((p, i) => '<div class="ml-tp' + (p.t !== 'p' ? ' h' : '') + '"><p class="en">' + esc(p.x) + '</p><p class="tr" id="ml-tp' + i + '"' + (L.rtl ? ' dir="rtl"' : '') + '><i class="ml-dots"></i></p><button class="ml-ib" data-a="ptsay" data-t="' + esc(p.x) + '" aria-label="Hear this part"><i class="fa-solid fa-volume-high"></i></button></div>').join('');
+        P.forEach(async (p, i) => { const t = await gtx(p.x, L.c); if (tok !== R.ptok) return; const e = $('#ml-tp' + i); if (e) e.innerHTML = t ? '<span class="ml-fl">' + L.f + '</span>' + esc(t) : '<small class="ml-mu">The translation needs the internet.</small>'; });
     }
     function tabHTML(k) {
         const d = R.doc;
@@ -893,7 +937,9 @@ window.__MLD = {
             const d = await fjson('https://api.dictionaryapi.dev/api/v2/entries/en/' + encodeURIComponent(w), 6500), e = d && d[0]; if (!e) return null;
             const ph = (e.phonetics || []).find(p => p.text && p.audio) || (e.phonetics || []).find(p => p.text) || {}, au = (e.phonetics || []).find(p => p.audio) || {};
             const ms = (e.meanings || []).slice(0, 3).map(m => { const df = (m.definitions || [])[0] || {}; return { pos: m.partOfSpeech || '', def: df.definition || '', ex: df.example || '' }; });
-            return { ipa: e.phonetic || ph.text || '', audio: au.audio || '', ms };
+            const P = e.phonetics || [], us = P.find(p => /-us\.mp3/.test(p.audio || '')) || {}, uk = P.find(p => /-(uk|gb)\.mp3/.test(p.audio || '')) || {};
+            const syn = []; (e.meanings || []).forEach(m => { (m.synonyms || []).concat(...(m.definitions || []).map(x => x.synonyms || [])).forEach(x => { if (syn.length < 8 && syn.indexOf(x) < 0 && x.toLowerCase() !== w) syn.push(x); }); });
+            return { ipa: e.phonetic || ph.text || '', ipaUS: us.text || '', ipaUK: uk.text || '', audio: us.audio || au.audio || '', audioUK: uk.audio || '', ms, syn };
         } catch (e) { return null; }
     }
     function sentenceAround(i) {
@@ -902,16 +948,33 @@ window.__MLD = {
         return ws.slice(a, b + 1).join(' ');
     }
     function openWord(span) {
-        const raw = span.textContent, w = cleanW(raw).toLowerCase(); if (!w || w.length > 40) return;
+        const raw = span.textContent, i0 = +span.dataset.i, d0 = R.doc, pp = pIndex(i0), prevW = i0 > d0.pStart[pp] ? d0.P[pp].w[i0 - d0.pStart[pp] - 1] : '';
+        const num = /\d/.test(raw) || (cleanW(raw) !== 'I' && !!span.closest('h3,h4') || /^(chapter|book|part|volume|act|scene|canto|letter|stave)$/i.test(cleanW(prevW))) ? numInfo(raw, true) : null;
+        if (num) return openNum(span, num);
+        const w = cleanW(raw).toLowerCase(); if (!w || w.length > 40) return;
         stopSpeech(); $$('.w.sel').forEach(x => x.classList.remove('sel')); span.classList.add('sel');
         const i = +span.dataset.i, sent = sentenceAround(i), L = curLang(), tok = ++wpTok, wp = $('#ml-wp');
-        wp.hidden = false; wp.className = 'ml-wp on'; wp.innerHTML = wpShell(w, L); wp._w = w; wp._sent = sent;
+        wp.hidden = false; wp.className = 'ml-wp on'; wp.innerHTML = wpShell(w, L); wp._w = w; wp._sent = sent; wp._num = null; wp._info = null;
         // keep the word visible above the sheet
-        try { const r = span.getBoundingClientRect(), h = wp.getBoundingClientRect().height; if (r.bottom > innerHeight - h - 10) { const sh = r.bottom - (innerHeight - h - 24); stage.style.transform = 'translateY(' + (-Math.min(sh, 220)) + 'px)'; wp._shift = 1; } } catch (e) { }
+        liftForWp(span, wp);
         wpFill(w, L, tok);
     }
+    function openNum(span, ni) {
+        stopSpeech(); $$('.w.sel').forEach(x => x.classList.remove('sel')); span.classList.add('sel');
+        const L = curLang(), tok = ++wpTok, wp = $('#ml-wp'), sent = sentenceAround(+span.dataset.i);
+        wp.hidden = false; wp.className = 'ml-wp on num'; wp._w = ni.words; wp._info = null; wp._sent = sent; wp._num = ni;
+        wp.innerHTML = '<div class="ml-wp-grab"></div><div class="ml-wp-h"><div class="ml-wp-w"><b>' + esc(ni.val) + '</b><em>' + esc(ni.kind) + '</em></div><div class="ml-wp-b"><button class="ml-ib acc" data-a="say" aria-label="Hear it" title="Hear it"><i class="fa-solid fa-volume-high"></i></button><button class="ml-ib" data-a="slow" aria-label="Hear it slowly" title="Slowly"><i class="fa-solid fa-hippo"></i></button><button class="ml-ib" data-a="wpclose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div></div>' +
+            '<div class="ml-num"><small>In English words</small><b>' + esc(ni.words) + '</b>' + (ni.year ? '<small>As a year, say</small><b class="yr">' + esc(ni.year) + '</b><button class="ml-btn sm" data-a="sayyr" data-t="' + esc(ni.year) + '"><i class="fa-solid fa-volume-high"></i>Hear the year</button>' : '') + '</div>' +
+            '<div class="ml-wp-lp lp-row">' + (LRLP.reg('mlw', { title: 'Translate into', sub: 'The word and its sentence show in this language.', pick: (c) => wpLang(c) }), LRLP.btn('mlw', 1)) + '</div>' +
+            '<div class="ml-wp-t" id="ml-trb"><i class="ml-dots"></i></div><div class="ml-wp-d" id="ml-def"></div>' +
+            '<div class="ml-wp-s"><small>In the book</small><p id="ml-sent">“' + esc(sent) + '”</p><div class="ml-wp-sb"><button class="ml-btn sm" data-a="sentsay"><i class="fa-solid fa-volume-high"></i>Hear it</button><button class="ml-btn sm" data-a="senttr"><i class="fa-solid fa-language"></i>Translate</button></div><div class="ml-wp-st" id="ml-sentt"></div></div>' +
+            '<div class="ml-wp-a"><button class="ml-btn ghost" data-a="wall"><i class="fa-solid fa-globe"></i>All 14 languages</button></div><div class="ml-wp-all" id="ml-all" hidden></div>';
+        liftForWp(span, wp);
+        transWord(ni.words, L.c).then(tr => { if (tok !== wpTok) return; paintTr(tr, L); });
+    }
+    function liftForWp(span, wp) { try { const r = span.getBoundingClientRect(), h = wp.getBoundingClientRect().height; if (r.bottom > innerHeight - h - 10) { const sh = r.bottom - (innerHeight - h - 24); stage.style.transform = 'translateY(' + (-Math.min(sh, 220)) + 'px)'; wp._shift = 1; } } catch (e) { } }
     function wpShell(w, L) {
-        return '<div class="ml-wp-grab"></div><div class="ml-wp-h"><div class="ml-wp-w"><b>' + esc(w) + '</b><span class="ml-ipa" id="ml-ipa"><i class="ml-dots"></i></span><em id="ml-pos"></em></div><div class="ml-wp-b"><button class="ml-ib acc" data-a="say" aria-label="Hear the word" title="Hear it"><i class="fa-solid fa-volume-high"></i></button><button class="ml-ib" data-a="slow" aria-label="Hear it slowly" title="Slowly"><i class="fa-solid fa-hippo"></i></button><button class="ml-ib" data-a="practice" id="ml-pr-b" aria-label="Say it yourself" title="Say it"><i class="fa-solid fa-microphone"></i></button><button class="ml-ib" data-a="wpclose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div></div><div class="ml-wp-fb" id="ml-pfb" hidden></div>' +
+        return '<div class="ml-wp-grab"></div><div class="ml-wp-h"><div class="ml-wp-w"><b>' + esc(w) + '</b><span class="ml-ipa" id="ml-ipa"><i class="ml-dots"></i></span><em id="ml-pos"></em></div><div class="ml-wp-b"><button class="ml-ib acc ml-acc" data-a="say" aria-label="American pronunciation" title="American"><i class="fa-solid fa-volume-high"></i><small>US</small></button><button class="ml-ib ml-acc" data-a="sayuk" aria-label="British pronunciation" title="British"><i class="fa-solid fa-volume-high"></i><small>UK</small></button><button class="ml-ib" data-a="slow" aria-label="Hear it slowly" title="Slowly"><i class="fa-solid fa-hippo"></i></button><button class="ml-ib" data-a="practice" id="ml-pr-b" aria-label="Say it yourself" title="Say it"><i class="fa-solid fa-microphone"></i></button><button class="ml-ib" data-a="wpclose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div></div><div class="ml-wp-fb" id="ml-pfb" hidden></div>' +
             '<div class="ml-wp-lp lp-row">' + (LRLP.reg('mlw', { title: 'Translate into', sub: 'The word and its sentence show in this language.', pick: (c) => wpLang(c) }), LRLP.btn('mlw', 1)) + '</div>' +
             '<div class="ml-wp-t" id="ml-trb"><i class="ml-dots"></i></div><div class="ml-wp-d" id="ml-def"></div>' +
             '<div class="ml-wp-s"><small>In the book</small><p id="ml-sent">“' + esc(wp0Sent()) + '”</p><div class="ml-wp-sb"><button class="ml-btn sm" data-a="sentsay"><i class="fa-solid fa-volume-high"></i>Hear it</button><button class="ml-btn sm" data-a="senttr"><i class="fa-solid fa-language"></i>Translate</button></div><div class="ml-wp-st" id="ml-sentt"></div></div>' +
@@ -924,7 +987,9 @@ window.__MLD = {
         wp._info = info; $('#ml-ipa').textContent = info && info.ipa ? info.ipa : ''; if (!info || !info.ipa) $('#ml-ipa').innerHTML = '<small class="ml-mu">no phonetics found</small>';
         $('#ml-pos').textContent = info && info.ms[0] ? info.ms[0].pos : '';
         paintTr(tr, L);
-        $('#ml-def').innerHTML = info && info.ms.length ? info.ms.map(m => '<div class="ml-df">' + (m.pos ? '<em>' + esc(m.pos) + '</em>' : '') + '<span>' + esc(m.def) + '</span>' + (m.ex ? '<i>“' + esc(m.ex) + '”</i>' : '') + '</div>').join('') : '';
+        if (info && info.ipaUK && info.ipaUS && info.ipaUK !== info.ipaUS) $('#ml-ipa').innerHTML = '<span><small>US</small>' + esc(info.ipaUS) + '</span><span><small>UK</small>' + esc(info.ipaUK) + '</span>';
+        $('#ml-def').innerHTML = (info && info.ms.length ? info.ms.map(m => '<div class="ml-df">' + (m.pos ? '<em>' + esc(m.pos) + '</em>' : '') + '<span>' + esc(m.def) + '</span>' + (m.ex ? '<i>“' + esc(m.ex) + '”</i>' : '') + '</div>').join('') : '') +
+            (info && info.syn && info.syn.length ? '<div class="ml-syn"><small>Similar words</small><div>' + info.syn.map(x => '<button data-a="synw" data-w="' + esc(x) + '">' + esc(x) + '</button>').join('') + '</div></div>' : '');
         if (tr && tr.m) R.looked.set(w, { m: tr.m, c: L.c }); const n = R.looked.size, wn = $('#ml-wn'); if (wn) { wn.hidden = !n; wn.textContent = n; }
         const sv = $('#ml-sv'); if (sv && savedWords().includes(w)) { sv.innerHTML = '<i class="fa-solid fa-star"></i>Saved'; sv.classList.add('done'); }
     }
@@ -933,7 +998,32 @@ window.__MLD = {
         b.innerHTML = tr && tr.m ? '<span class="ml-fl">' + L.f + '</span><div><b' + (L.rtl ? ' dir="rtl"' : '') + '>' + esc(tr.m) + '</b>' + (tr.r ? '<small>' + esc(tr.r) + '</small>' : '') + ((tr.a && tr.a.length) ? '<div class="ml-alt">' + tr.a.slice(0, 4).map(x => '<span>' + esc(x) + '</span>').join('') + '</div>' : '') + '</div><button class="ml-ib" data-a="trsay" data-t="' + esc(tr.m) + '" aria-label="Hear the translation"><i class="fa-solid fa-volume-high"></i></button>' : '<div class="ml-off"><i class="fa-solid fa-wifi"></i>The ' + esc(L.n) + ' translation needs the internet.<button class="ml-btn sm" data-a="retry">Try again</button></div>';
     }
     function closeWp() { const wp = $('#ml-wp'); if (!wp || wp.hidden) return; wpTok++; wp.hidden = true; wp.className = 'ml-wp'; wp.innerHTML = ''; stopSpeech(); if (stage) stage.style.transform = ''; $$('.w.sel').forEach(x => x.classList.remove('sel')); }
-    const savedWords = () => { try { return (U().words || []).map(x => String(x.w || x.word || x).toLowerCase()); } catch (e) { return []; } };
+    const savedWords = () => { try { const u = U(); return (u.savedWords || []).concat(u.words || []).map(x => String((x && (x.w || x.word)) || x).toLowerCase()); } catch (e) { return []; } };
+    const svSet = () => { if (!R.svs) R.svs = new Set(savedWords()); return R.svs; };
+    function markSaved(w) { svSet().add(w); if (!settings().hl) return; $$('#ml-book .ml-pg .w').forEach(x => { if (cleanW(x.textContent).toLowerCase() === w) x.classList.add('sv'); }); }
+    /* ----- numbers: read them out in English words, so they can be heard and translated ----- */
+    const ONES = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'], TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+    function n2w(n) {
+        if (n < 20) return ONES[n]; if (n < 100) return TENS[Math.floor(n / 10)] + (n % 10 ? '-' + ONES[n % 10] : '');
+        if (n < 1000) return ONES[Math.floor(n / 100)] + ' hundred' + (n % 100 ? ' and ' + n2w(n % 100) : '');
+        for (const [v, nm] of [[1e12, 'trillion'], [1e9, 'billion'], [1e6, 'million'], [1e3, 'thousand']]) if (n >= v) { const r = n % v; return n2w(Math.floor(n / v)) + ' ' + nm + (r ? (r < 100 ? ' and ' : ' ') + n2w(r) : ''); }
+        return String(n);
+    }
+    function ordW(w) { const m = w.match(/^(.*?)([a-z]+)$/); if (!m) return w; const l = m[2], O = { one: 'first', two: 'second', three: 'third', five: 'fifth', eight: 'eighth', nine: 'ninth', twelve: 'twelfth' }; return m[1] + (O[l] || (/y$/.test(l) ? l.slice(0, -1) + 'ieth' : l + 'th')); }
+    function toRoman(n) { let o = ''; for (const [v, r] of [[1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'], [100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']]) while (n >= v) { o += r; n -= v; } return o; }
+    function roman(s) { if (!/^[IVXLCDM]{1,9}$/.test(s)) return 0; const V = { I: 1, V: 5, X: 10, L: 50, C: 100, D: 500, M: 1000 }; let t = 0; for (let i = 0; i < s.length; i++) { const a = V[s[i]], b = V[s[i + 1]] || 0; t += a < b ? -a : a; } return t > 0 && t < 4000 && toRoman(t) === s ? t : 0; }
+    function numInfo(raw, rom) {
+        const s = String(raw || '').replace(/^[^\p{L}\p{N}£$€]+|[^\p{L}\p{N}%]+$/gu, '').replace(/[.]$/, ''); let m, r;
+        if (rom && (r = roman(s))) return { kind: 'Roman numeral', words: n2w(r), val: s + ' = ' + r, year: '' };
+        m = s.match(/^([£$€])?(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?(st|nd|rd|th|%)?$/i); if (!m) return null;
+        const n = +m[2].replace(/,/g, ''); if (!isFinite(n) || n >= 1e15) return null;
+        let words = n2w(n), kind = 'Number', year = ''; const suf = (m[4] || '').toLowerCase();
+        if (m[3]) words += ' point ' + m[3].split('').map(x => ONES[+x]).join(' ');
+        if (/^(st|nd|rd|th)$/.test(suf)) { words = ordW(words); kind = 'Ordinal number'; } else if (suf === '%') { words += ' percent'; kind = 'Percentage'; }
+        if (m[1]) { const cu = { '£': 'pounds', '$': 'dollars', '€': 'euros' }[m[1]]; words += ' ' + (n === 1 && !m[3] ? cu.slice(0, -1) : cu); kind = 'Money'; }
+        if (!m[1] && !suf && !m[3] && /^\d{4}$/.test(m[2]) && n >= 1100 && n <= 2099) { const a = Math.floor(n / 100), b = n % 100; year = n >= 2000 && n < 2010 ? n2w(n) : b === 0 ? n2w(a) + ' hundred' : b < 10 ? n2w(a) + ' oh ' + ONES[b] : n2w(a) + ' ' + n2w(b); }
+        return { kind, words, val: m[0], year };
+    }
 
     /* ----- speech (English voice for the book, native voice for translations) ----- */
     function voices() { try { return speechSynthesis.getVoices() || []; } catch (e) { return []; } }
@@ -951,7 +1041,7 @@ window.__MLD = {
             const my = ++spTok; let done = false; const fin = () => { if (!done) { done = true; res(my === spTok); } };
             try {
                 if (window.speechSynthesis && (voices().length || !o.lang)) {
-                    const u = new SpeechSynthesisUtterance(text); u.lang = o.lang || 'en-US'; u.rate = o.rate || 1; const v = o.lang ? voices().find(x => x.lang && x.lang.toLowerCase().indexOf(o.lang.slice(0, 2).toLowerCase()) === 0) : enVoice(); try { if (v) u.voice = v; } catch (e) { }
+                    const u = new SpeechSynthesisUtterance(text); u.lang = o.lang || 'en-US'; u.rate = o.rate || 1; const v = o.lang ? (voices().find(x => x.lang && x.lang.toLowerCase().replace('_', '-') === o.lang.toLowerCase()) || voices().find(x => x.lang && x.lang.toLowerCase().indexOf(o.lang.slice(0, 2).toLowerCase()) === 0)) : enVoice(); try { if (v) u.voice = v; } catch (e) { }
                     u.onend = fin; u.onerror = fin; if (o.onb) u.onboundary = o.onb; if (o.onstart) u.onstart = o.onstart; speechSynthesis.cancel(); speechSynthesis.speak(u);
                     setTimeout(fin, 2500 + text.length * 160 / Math.max(.4, (o.rate || 1))); return;
                 }
@@ -960,8 +1050,9 @@ window.__MLD = {
             fin();
         });
     }
-    function playWord(slow) {
+    function playWord(slow, uk) {
         const wp = $('#ml-wp'); if (!wp || !wp._w) return; const w = wp._w, info = wp._info;
+        if (uk) { if (!slow && info && info.audioUK) { try { stopSpeech(); const a = window.__mlAud = new Audio(info.audioUK.indexOf('//') === 0 ? 'https:' + info.audioUK : info.audioUK); a.onerror = () => speak(w, { lang: 'en-GB', rate: .9 }); a.play().catch(() => speak(w, { lang: 'en-GB', rate: .9 })); return; } catch (e) { } } speak(w, { lang: 'en-GB', rate: slow ? .45 : .9 }); return; }
         if (!slow && info && info.audio) { try { stopSpeech(); const a = window.__mlAud = new Audio(info.audio.indexOf('//') === 0 ? 'https:' + info.audio : info.audio); a.onerror = () => speak(w, { rate: .9 }); a.play().catch(() => speak(w, { rate: .9 })); return; } catch (e) { } }
         speak(w, { rate: slow ? .45 : .9 });
     }
@@ -1335,16 +1426,22 @@ window.__MLD = {
         if (a === 'tstop') return ttsStop();
         if (a === 'wpclose') return closeWp();
         if (a === 'say') return playWord(false);
+        if (a === 'sayuk') return playWord(false, true);
+        if (a === 'sayyr') return speak(b.dataset.t, { rate: .9 });
+        if (a === 'synw') return speak(b.dataset.w, { rate: .9 });
+        if (a === 'ptr') return R.panel === 'ptr' ? closePanel() : openPanel('ptr');
+        if (a === 'ptsay') return speak(b.dataset.t, { rate: .95 });
+        if (a === 'hl') { saveSet({ hl: +b.dataset.v }); R.svs = null; openPanel('aa'); render(R.v); return; }
         if (a === 'slow') return playWord(true);
         if (a === 'practice') return practice();
         if (a === 'sentsay') { const wp = $('#ml-wp'); return speak(wp._sent || '', { rate: .95 }); }
         if (a === 'trsay') { const L = curLang(); return speak(b.dataset.t, { lang: L.sp || L.c, rate: .9 }); }
         if (a === 'retry') { const wp = $('#ml-wp'), L = curLang(); $('#ml-trb').innerHTML = '<i class="ml-dots"></i>'; paintTr(await transWord(wp._w, L.c), L); return; }
         if (a === 'senttr') return senttr();
-        if (a === 'wsave') { const wp = $('#ml-wp'); try { saveWord(wp._w); b.innerHTML = '<i class="fa-solid fa-star"></i>Saved'; b.classList.add('done'); toast('Saved “' + wp._w + '”'); } catch (x) { toast('Could not save this word.'); } return; }
+        if (a === 'wsave') { const wp = $('#ml-wp'); try { saveWord(wp._w); markSaved(wp._w); b.innerHTML = '<i class="fa-solid fa-star"></i>Saved'; b.classList.add('done'); toast('Saved “' + wp._w + '”'); } catch (x) { toast('Could not save this word.'); } return; }
         if (a === 'wall') return allLangs(b);
         if (a === 'wsay') return speak(b.dataset.w, { rate: .9 });
-        if (a === 'wsaveall') { let n = 0; R.looked.forEach((o, w) => { try { saveWord(w); n++; } catch (x) { } }); b.innerHTML = '<i class="fa-solid fa-check"></i>Saved ' + n + ' words'; toast('Saved ' + n + ' words to My Words'); return; }
+        if (a === 'wsaveall') { let n = 0; R.looked.forEach((o, w) => { try { saveWord(w); markSaved(w); n++; } catch (x) { } }); b.innerHTML = '<i class="fa-solid fa-check"></i>Saved ' + n + ' words'; toast('Saved ' + n + ' words to My Words'); return; }
     }
     async function senttr() {
         const wp = $('#ml-wp'), L = curLang(), out = $('#ml-sentt'); if (!wp || !out) return; out.dataset.on = 1; out.innerHTML = '<i class="ml-dots"></i>';
