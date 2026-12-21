@@ -2,7 +2,7 @@
    and the page itself kept for offline use (this also lets the browser offer "Install app").
    A call alert rings (sound + vibration) every few seconds until the call is answered, ends or times out.
    A reminder is one friendly notification; it is skipped if LunaRise is already open on screen. */
-const VERSION = 'lr-sw-272';
+const VERSION = 'lr-sw-273';
 const PAGES = 'lr-pages-1';
 const ICON = './icon-192.png?v=7';
 const BADGE = './badge-96.png?v=7';   // the small white moon in the phone's status bar
@@ -31,7 +31,7 @@ const CODE = 'lr-code-1';
 const KEEP = 'lr-keep-1';
 const AUD = 'lr-audio-1';
 const EXT = /^https:\/\/(fonts\.googleapis\.com\/css2|fonts\.gstatic\.com\/s\/|cdnjs\.cloudflare\.com\/ajax\/libs\/font-awesome\/|cdn\.jsdelivr\.net\/npm\/canvas-confetti@)/;
-async function trimKeep() { const c = await caches.open(KEEP); const k = await c.keys(); for (let i = 0; i < k.length - 60; i++) await c.delete(k[i]); }
+async function trimKeep() { const c = await caches.open(KEEP); const k = await c.keys(); for (let i = 0; i < k.length - 120; i++) await c.delete(k[i]); }
 self.addEventListener('fetch', (e) => {
     const req = e.request;
     if (req.method !== 'GET') return;
@@ -60,7 +60,7 @@ self.addEventListener('fetch', (e) => {
     }
     /* fonts, the icon font and small libraries from CDNs, and the site's own icons: kept, so the app looks right with no internet.
        The saved copy answers at once and is refreshed in the background. */
-    if (EXT.test(req.url) || (u0.origin === self.location.origin && /\/(icon|badge|favicon|apple-touch)[\w-]*\.png$/.test(u0.pathname))) {
+    if (EXT.test(req.url) || (u0.origin === self.location.origin && (/\/(icon|badge|favicon|apple-touch)[\w-]*\.png$/.test(u0.pathname) || /\/img\/spk\/[\w-]+\.webp$/.test(u0.pathname)))) {
         e.respondWith((async () => {
             const c = await caches.open(KEEP); const hit = await c.match(req);
             /* asked with CORS (these CDNs allow it), so only real, good answers are kept and they take little room */

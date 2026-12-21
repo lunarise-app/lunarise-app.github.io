@@ -1,0 +1,3 @@
+CEFR speaking pictures (img/spk/*.webp)
+AI-generated images made for LunaRise with vidIQ image generation (2026).
+No real people are shown. Not stock photos.
