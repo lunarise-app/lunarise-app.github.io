@@ -458,7 +458,7 @@
         var first = !d.done[t.id] && d.path.indexOf(t.id) >= 0;
         if (first) {
             d.done[t.id] = { s: st, x: xp, c: coins, sc: Math.round(sc * 100) }; markSeen(t.i); s.xp += xp; s.coins += coins; s.lastTask = t.id;
-            try { if (W.DL && DL.addXP) DL.addXP(xp); } catch (e) { }
+            /* Daily Task keeps its own XP: it is not mixed into Daily Luna */
             try { if (typeof pfFeed === 'function') pfFeed('game', 'Daily Task: ' + t.t); } catch (e) { }
             C.save();
         }
