@@ -16640,7 +16640,7 @@ setInterval(refresh,2500);setTimeout(refresh,1500);
 })();
 
 </script>
-<script id="dn-js" src="js/dz-js.js?v=3f185545e0"></script><script id="n2-js">(function(){'use strict';
+<script id="dn-js" src="js/dz-js.js?v=d2f4f00f95"></script><script id="n2-js">(function(){'use strict';
 var GROUPS=[
 {h:'Learn',l:[
  {v:'certificates',t:'Exams',s:'IELTS & CEFR full practice',i:'fa-award',g:'#f59e0b,#ef4444'},
@@ -16662,7 +16662,7 @@ var GROUPS=[
  {v:'games',t:'Game Zone',s:'Quizzes, chess, word games',i:'fa-gamepad',g:'#8b5cf6,#d946ef'},
  {v:'movies',t:'Movies',s:'Trailers with subtitles',i:'fa-film',g:'#ec4899,#f43f5e'},
  {f:'muOpen()',t:'Music',s:'Lo-fi and your favourites',i:'fa-headphones',g:'#14b8a6,#6366f1'},
- {f:"var e=document.getElementById('lr-tools');navigateTo('dashboard');setTimeout(function(){if(e){e.open=true;e.scrollIntoView({behavior:'smooth',block:'center'})}},200)",t:'Study timer',s:'Focus sessions and countdown',i:'fa-stopwatch',g:'#6366f1,#3b82f6'}]},
+ {f:"var e=document.getElementById('lr-tools');navigateTo('dashboard');setTimeout(function(){if(e){e.open=true;e.style.scrollMarginTop='96px';e.scrollIntoView({behavior:'smooth',block:'start'})}},200)",t:'Study timer',s:'Focus sessions and countdown',i:'fa-stopwatch',g:'#6366f1,#3b82f6'}]},
 {h:'More',l:[
  {v:'mentors',t:'Top Mentors',s:'Teachers on YouTube & Telegram',i:'fa-user-graduate',g:'#a855f7,#6366f1'},
  {v:'profile',t:'My Profile',s:'XP, badges, settings',i:'fa-user',g:'#6366f1,#8b5cf6'}]}];
@@ -17147,6 +17147,9 @@ html.light body #pf-dmenu>.pf-mi:not(#pf-dpro):not(#lu3-pf):not([onclick*="pfSig
 html.light body #pf-dmenu>.pf-mi .pf-mi-go,body.light #pf-dmenu>.pf-mi .pf-mi-go{color:var(--t)}
 html.light body #pf-dmenu>#pf-dpro,body.light #pf-dmenu>#pf-dpro{background:linear-gradient(110deg,rgba(251,191,36,.32),rgba(244,114,182,.2) 55%,rgba(167,139,250,.25))!important}
 html body #pf-dmenu>.pf-mi[onclick*="pfSignOut"]{padding:7px!important}html body #pf-dmenu>.pf-mi[onclick*="pfSignOut"] .pf-mi-ic{width:26px!important;height:26px!important;font-size:12px!important}
+/* text that sits on the 3D space scene stays readable over bright planets */
+html:not(.light) body .view-panel :is(h1,h2,h3,.text-3xl,.text-4xl,.text-2xl),html:not(.light) body .view-panel>p,html:not(.light) body .view-panel>div>p{text-shadow:0 1px 2px rgba(0,0,0,.6),0 0 16px rgba(2,4,16,.65)}
+html:not(.light) body .view-panel :is(h1,h2)+p{color:#cbd5e1!important;text-shadow:0 1px 2px rgba(0,0,0,.85),0 0 10px rgba(2,4,16,.9),0 0 22px rgba(2,4,16,.7)}
 </style>
 </body>
 </html>
