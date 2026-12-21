@@ -3670,7 +3670,7 @@ body.lite .sh-wave.on i{animation-duration:1.4s}
 body.lite .gm-blob,body.lite .gm-wave,body.lite .gm-orb,body.lite .gm-ship,body.lite .gm-met,body.lite .gm-board,body.lite .gm-knight,body.lite .gm-h{animation:none!important}
 @media (prefers-reduced-motion:reduce){.gm-blob,.gm-wave,.gm-orb,.gm-ship,.gm-met,.gm-board,.gm-knight,.gm-pawn,.gm-h,.gm-card{animation:none!important}}
 /* ===== Galaxy Rush ===== */
-.gr-ovl{overscroll-behavior:contain;touch-action:manipulation}
+.gr-ovl{overscroll-behavior:contain;touch-action:pan-x pan-y}
 .gr-ovl canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .grx-ui{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;color:#e2e8f0;font-family:inherit}
 .grx-x{position:absolute;top:max(12px,env(safe-area-inset-top));right:12px;z-index:5;width:40px;height:40px;border-radius:14px;background:rgba(10,14,40,.7);border:1px solid rgba(148,163,184,.25);color:#cbd5e1;font-size:15px;backdrop-filter:blur(6px)}
@@ -5648,7 +5648,7 @@ body.mw-lock{overflow:hidden}
 <style id="glfix-css">
 /* grammar category chips: one scrollable row on phones, the chosen one lights up */
 #grammar-category-filters.gc-row{display:flex;flex-wrap:wrap;gap:8px}
-.gc-chip{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;font-size:12px;font-weight:800;color:#cbd5e1;background:rgba(15,23,42,.72);border:1.5px solid rgba(148,163,184,.22);transition:background .2s,border-color .2s,transform .15s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.gc-chip{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;font-size:12px;font-weight:800;color:#cbd5e1;background:rgba(15,23,42,.72);border:1.5px solid rgba(148,163,184,.22);transition:background .2s,border-color .2s,transform .15s;-webkit-tap-highlight-color:transparent;touch-action:pan-x pan-y}
 .gc-chip em{font-style:normal;font-size:10px;font-weight:900;padding:1px 6px;border-radius:999px;background:rgba(148,163,184,.16);color:#94a3b8}
 .gc-chip:active{transform:scale(.95)}
 .gc-chip.on{color:#fff;background:linear-gradient(135deg,#7c3aed,#4f46e5);border-color:transparent;box-shadow:0 8px 22px -6px rgba(124,58,237,.7)}
@@ -8829,14 +8829,21 @@ html.p3 #view-profile .pf-mini small{text-transform:none;letter-spacing:0;font-s
 .a4-pic{display:block;max-width:100%;width:260px;border-radius:12px;margin:0 0 6px;cursor:zoom-in}.a4-pic.big{width:100%;max-width:640px;cursor:zoom-out}
 @media (max-width:640px){.hp-card{width:100%;border-radius:0!important}.hp-top h2{font-size:19px}.hp-pic{width:200px}}
 @media (prefers-reduced-motion:reduce){.hp-card,.hp-bd,.hp-hint{transition:none}#lr-brand.hp-unread::after{animation:none}}
-</style><style id="lr-lock-css">html,body{overscroll-behavior-y:none}html,body{touch-action:manipulation;overscroll-behavior-x:none;overflow-x:clip;max-width:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+</style><style id="lr-lock-css">html,body{overscroll-behavior-y:none}html,body{touch-action:pan-x pan-y;overscroll-behavior-x:none;overflow-x:clip;max-width:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 *{-webkit-tap-highlight-color:transparent}
-button,a,[role=button],label,select,summary,input[type=checkbox],input[type=radio],input[type=range]{touch-action:manipulation}
-img{-webkit-user-drag:none}</style>
+button,a,[role=button],label,select,summary,input[type=checkbox],input[type=radio],input[type=range]{touch-action:pan-x pan-y}
+img{-webkit-user-drag:none}
+/* no scrollbars anywhere: every list still scrolls by touch, wheel and keys */
+*{scrollbar-width:none!important}*::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}</style>
 <script id="lr-lock-js">(function(){try{
 /* iOS/Android pinch and double-tap zoom off, so the page never jumps or zooms by accident */
 var nz=function(e){e.preventDefault()};
 ['gesturestart','gesturechange','gestureend'].forEach(function(n){document.addEventListener(n,nz,{passive:false})});
+/* two- or three-finger pinch and ctrl+wheel zoom are blocked too, even where the browser ignores user-scalable=no */
+document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
+document.addEventListener('touchstart',function(e){if(e.touches&&e.touches.length>2)e.preventDefault()},{passive:false});
+document.addEventListener('wheel',function(e){if(e.ctrlKey)e.preventDefault()},{passive:false});
+document.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&/^(=|\+|-|0)$/.test(e.key))e.preventDefault()});
 document.addEventListener('dblclick',function(e){if(!e.target.closest('input,textarea,[contenteditable]'))e.preventDefault()},{passive:false});
 /* the page itself never scrolls sideways: if anything pushes it, snap back */
 
@@ -11265,14 +11272,14 @@ html.lite .lyt-card{-webkit-backdrop-filter:none;backdrop-filter:none}
 .cn2.cn-yt .mv-frame{overflow:hidden}
 .cn2.cn-yt .mv-frame iframe{top:-64px;height:calc(100% + 128px)}
 .cn2.cn-native .mv-frame iframe{top:0;height:100%}
-.cn2 .cn-veil{position:absolute;inset:0;z-index:2;cursor:pointer;touch-action:manipulation}
+.cn2 .cn-veil{position:absolute;inset:0;z-index:2;cursor:pointer;touch-action:pan-x pan-y}
 .cn2.cn-native .cn-veil,.cn2.cn-native .cn-bar,.cn2.cn-native .cn-cap{display:none}
 /* top bar */
 .cn2 .cn-top{position:absolute;left:0;right:0;top:0;z-index:4;display:flex;align-items:center;gap:10px;padding:max(10px,env(safe-area-inset-top)) 62px 24px 16px;background:linear-gradient(180deg,rgba(0,0,0,.72),rgba(0,0,0,0));opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .25s;pointer-events:none}
 .cn2.cn-ui .cn-top,.cn2.cn-paused .cn-top{opacity:1;transform:none}
 .cn2 .cn-ti{flex:1;min-width:0;font:700 15px/1.2 'Plus Jakarta Sans',system-ui,sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 2px 12px rgba(0,0,0,.6)}
 .cn2 .cn-tr{display:flex;gap:8px;pointer-events:auto}
-.cn2 .cn-b{appearance:none;border:0;background:none;color:#fff;cursor:pointer;font:inherit;display:inline-grid;place-items:center;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.cn2 .cn-b{appearance:none;border:0;background:none;color:#fff;cursor:pointer;font:inherit;display:inline-grid;place-items:center;-webkit-tap-highlight-color:transparent;touch-action:pan-x pan-y}
 .cn2 .cn-b svg{width:22px;height:22px;fill:currentColor}
 .cn2 .cn-bt{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.18);transition:background .2s,transform .15s}
 .cn2 .cn-bt:active{transform:scale(.92)}
@@ -11422,8 +11429,8 @@ html.cn-on #lu3-fab{display:none!important}
 .mv2-sub.on .mv2-en,.mv2-sub.on .mv2-tr{opacity:1}
 .mv2-en{display:inline-block;max-width:100%;padding:.34em .8em .4em;border-radius:14px;background:rgba(6,8,20,.7);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font:700 calc(clamp(16px,2vw,25px)*var(--mv2-s))/1.42 'Plus Jakarta Sans',system-ui,sans-serif;text-shadow:0 1px 6px #000;pointer-events:none}
 .mv2-en:empty{display:none}
-.mv2-sub{touch-action:manipulation}
-.mv2-w{touch-action:manipulation;display:inline;pointer-events:auto;cursor:pointer;border-radius:6px;padding:.04em .08em;margin:0 -.04em;-webkit-tap-highlight-color:transparent;transition:background .15s}
+.mv2-sub{touch-action:pan-x pan-y}
+.mv2-w{touch-action:pan-x pan-y;display:inline;pointer-events:auto;cursor:pointer;border-radius:6px;padding:.04em .08em;margin:0 -.04em;-webkit-tap-highlight-color:transparent;transition:background .15s}
 .mv2-w:hover,.mv2-w:active{background:rgba(251,191,36,.34)}
 .mv2-w.sv{text-decoration:underline dotted rgba(251,191,36,.9);text-underline-offset:.2em;text-decoration-thickness:2px}
 .mv2-tr{max-width:100%;color:#fde68a;font:600 calc(clamp(13px,1.45vw,18px)*var(--mv2-s))/1.35 'Plus Jakarta Sans',system-ui,sans-serif;text-shadow:0 1px 6px #000;padding:0 .6em}
@@ -16589,7 +16596,7 @@ function refresh(){var n=SRS.list().length;if(!chip){chip=D.createElement('butto
 var css=D.createElement('style');css.textContent='#srs-chip{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:3300;transform:translate(-50%,24px);opacity:0;pointer-events:none;display:flex;align-items:center;gap:10px;height:48px;padding:0 8px 0 16px;border-radius:999px;border:1px solid rgba(165,180,252,.35);background:linear-gradient(135deg,rgba(30,27,75,.94),rgba(49,26,94,.94));color:#eef0ff;font:700 14px/1 "Plus Jakarta Sans",system-ui,sans-serif;box-shadow:0 18px 40px -12px rgba(124,58,237,.6);cursor:pointer;transition:opacity .3s,transform .35s cubic-bezier(.2,1.2,.4,1)}#srs-chip.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}#srs-chip i{width:9px;height:9px;border-radius:50%;background:#fbbf24;box-shadow:0 0 0 0 rgba(251,191,36,.7);animation:srsP 1.8s infinite}#srs-chip span{height:34px;padding:0 16px;border-radius:999px;display:grid;place-items:center;background:linear-gradient(135deg,#fbbf24,#fb7185);color:#1a1030;font-weight:800}@keyframes srsP{70%{box-shadow:0 0 0 9px rgba(251,191,36,0)}100%{box-shadow:0 0 0 0 rgba(251,191,36,0)}}@media (prefers-reduced-motion:reduce){#srs-chip{transition:none}#srs-chip i{animation:none}}';D.head.appendChild(css);
 setInterval(refresh,2500);setTimeout(refresh,1500);
 })();
-</script><script id="lr-lab" src="js/lr-lab.js?v=fa41e11306"></script><script id="lr-dl" src="js/lr-dl.js?v=55a48be49f"></script><script id="dlm-js" src="js/dlm-js.js?v=ab221423bd"></script><script id="lrb-js" src="js/lrb-js.js?v=fbed5e93ee"></script><script id="nav-js">
+</script><script id="lr-lab" src="js/lr-lab.js?v=fa41e11306"></script><script id="lr-dl" src="js/lr-dl.js?v=55a48be49f"></script><script id="dlm-js" src="js/dlm-js.js?v=fc5c53c865"></script><script id="lrb-js" src="js/lrb-js.js?v=fbed5e93ee"></script><script id="nav-js">
 /* ============ LunaRise navigation: Back button, Android back key, history for every page ============ */
 (function () {
     'use strict';
@@ -17009,5 +17016,39 @@ html #view-ai-chat .ax-tw{margin:.5em 0 1em;overflow-x:auto;border:1px solid var
 /* the chat menu (both docked and as a drawer) */
 .ax-dp .ax-new{border-radius:14px}
 
-</style></body>
+</style><style id="lr-pf-v2">
+/* Profile v2: one clean column of cards in a fixed order; duplicates of the side menu (skills radar, 7-day chart,
+   daily goal, extra mini stats) are hidden here because the menu already has Skills, Activity and Progress. */
+html body #view-profile{display:flex!important;flex-direction:column;gap:16px;max-width:1080px;margin-inline:auto;width:100%}
+html body #view-profile>*{margin:0!important;order:5}
+html body #view-profile>.lr-back{order:0}
+html body #view-profile>.pf-hero{order:1}
+html body #view-profile>.grid.grid-cols-2{order:2}
+html body #view-profile>#adm-entry{order:3}
+html body #view-profile>#p3-row{order:4}
+html body #view-profile>#xpw-prof{order:6}
+html body #view-profile>.pf-panel{order:7}
+html body #view-profile>#pf-mini,html body #view-profile>#p3-skills,html body #view-profile .pf-panel[data-panel=overview]>.grid:first-child{display:none!important}
+/* hero: calmer, centred, no stray header row */
+html body #view-profile .pf-hero>div>.flex.items-center.justify-between>span{visibility:hidden}
+html body #view-profile .pf-hero>div>.flex.items-center.justify-between{margin-bottom:0!important;height:0;overflow:visible;position:relative;z-index:2}
+html body #view-profile .pf-hero .pf-menu-btn{position:absolute;right:0;top:4px}
+html body #view-profile .pf-hero>div{padding-top:22px!important;padding-bottom:22px!important}
+html body #view-profile #pf-name{font-size:clamp(22px,3.2vw,30px);letter-spacing:-.02em}
+html body #view-profile .pf-hero .flex-wrap.justify-center>span:empty{display:none}
+/* stat strip: four equal tiles, number first */
+html body #view-profile>.grid.grid-cols-2{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important}
+html body #view-profile .pf-stat{display:flex!important;flex-direction:column;align-items:flex-start;gap:4px;padding:14px 16px!important;min-height:0!important;border-radius:20px!important}
+html body #view-profile .pf-stat .ic{font-size:18px;line-height:1;position:static!important;opacity:1!important;transform:none!important}
+html body #view-profile .pf-stat b{order:-1;font-size:26px!important;line-height:1.05;font-weight:800}
+html body #view-profile .pf-stat .ic{order:-2}
+@media (max-width:560px){html body #view-profile>.grid.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}html body #view-profile .pf-stat b{font-size:22px!important}}
+/* saved words card */
+html body #view-profile .pf-panel[data-panel=overview]{display:block!important}
+html body #view-profile .pf-panel .pf-card{border-radius:24px!important}
+/* the side menu is solid, so nothing on the page shows through it */
+html body .pf-drawer{background:linear-gradient(180deg,rgba(24,28,62,.98),rgba(8,10,26,.99))!important}
+html.light body .pf-drawer,body.light .pf-drawer{background:linear-gradient(180deg,#ffffff,#f4f6fc)!important}
+</style>
+</body>
 </html>
