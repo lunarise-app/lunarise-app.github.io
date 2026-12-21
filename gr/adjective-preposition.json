@@ -1,0 +1,130 @@
+{
+  "id": "adjective-preposition",
+  "title": "Adjective + preposition",
+  "level": "B1",
+  "cat": "Verb patterns",
+  "summary": "Many adjectives are followed by a fixed preposition, such as interested in, afraid of, good at and proud of, and a following verb takes the -ing form.",
+  "teacher": [
+    "When you talk about your feelings, skills and attitudes, you'll constantly use adjectives with prepositions. 'I'm interested in history.' 'She's good at maths.' 'We're proud of you.' 'He's worried about his exam.' These combinations are everywhere in conversation, job interviews and IELTS speaking, and getting the preposition right makes a big difference to how fluent you sound.",
+    "The main idea is that certain adjectives 'choose' a particular preposition, and you can't swap it for another. You are interested in something, never interested for or on it. You are afraid of spiders, not afraid from them. There is sometimes a little logic: at is often used for skills (good at, bad at, brilliant at), and of for feelings towards something (afraid of, proud of, tired of, jealous of). But mostly you have to learn them as fixed pairs.",
+    "The structure is be + adjective + preposition + noun, pronoun or -ing. 'I'm fond of my little cousin.' 'He's famous for his films.' 'She's excited about moving to Seoul.' Notice the -ing: whenever a verb follows the preposition, it must be in the -ing form. In questions, the preposition goes to the end: 'What are you scared of?' 'Who is she married to?'",
+    "Watch out for adjectives that change meaning with different prepositions. Good at means skilled: 'good at tennis'. Good for means beneficial: 'Vegetables are good for you.' Good to or kind to describes how you treat people: 'She was very kind to me.' Angry with a person but angry about a situation. Sorry for or about something you did, but sorry for a person you pity. Also, it's married to someone, not married with.",
+    "Here's a practical idea: describe yourself using ten adjective + preposition pairs. 'I'm interested in technology, keen on football, afraid of heights, tired of rainy weather...' It's a fun way to practise, and it gives you ready-made answers for the most common speaking-test questions."
+  ],
+  "uses": [
+    {"t": "Skills with at", "d": "Good at, bad at, brilliant at, terrible at.", "e": "My dad is brilliant at fixing things."},
+    {"t": "Feelings with of", "d": "Afraid of, proud of, tired of, jealous of, fond of.", "e": "We're so proud of our daughter."},
+    {"t": "Interest and attitude", "d": "Interested in, keen on, excited about, worried about.", "e": "She's keen on photography."},
+    {"t": "Relationships", "d": "Married to, kind to, polite to, angry with, friendly with.", "e": "He's always polite to customers."},
+    {"t": "Reputation and responsibility", "d": "Famous for, responsible for, known for, similar to, different from.", "e": "Samarkand is famous for its beautiful architecture."},
+    {"t": "Adjective + preposition + -ing", "d": "A verb after the preposition takes -ing.", "e": "I'm tired of waiting for replies."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Subject + be + adjective + preposition + noun / pronoun / verb-ing", "e": "She's interested in studying abroad."},
+    {"k": "-", "f": "Subject + be + not + adjective + preposition + noun / verb-ing", "e": "I'm not very good at remembering names."},
+    {"k": "?", "f": "Be + subject + adjective + preposition ...? / Wh- + be + subject + adjective + preposition?", "e": "What are you afraid of?"}
+  ],
+  "table": {
+    "head": ["", "Preposition", "Adjectives"],
+    "rows": [
+      ["at", "at", "good, bad, brilliant, terrible, surprised"],
+      ["of", "of", "afraid, scared, proud, tired, jealous, fond, aware"],
+      ["in", "in", "interested, involved"],
+      ["about", "about", "worried, excited, nervous, angry, upset"],
+      ["for", "for", "famous, responsible, known, sorry, ready"],
+      ["with", "with", "bored, satisfied, angry, pleased, familiar"],
+      ["to / from / on", "to, from, on", "married to, similar to, different from, keen on"]
+    ]
+  },
+  "signals": ["at", "of", "in", "about", "for", "with", "to", "on", "from"],
+  "examples": {
+    "pos": [
+      "I'm really interested in learning about space.",
+      "My grandmother is afraid of flying.",
+      "Our city is famous for its delicious bread.",
+      "The manager is responsible for training new staff.",
+      "I'm so excited about the summer holidays.",
+      "She's married to a well-known musician.",
+      "This phone is similar to the one I had before."
+    ],
+    "neg": [
+      "I'm not very good at drawing.",
+      "He isn't satisfied with his test results.",
+      "We aren't familiar with this software.",
+      "She's not interested in politics at all.",
+      "Don't be angry with me; it wasn't my fault.",
+      "They weren't aware of the new rules.",
+      "My brother isn't keen on spicy food."
+    ],
+    "q": [
+      "What are you good at?",
+      "Are you worried about the interview?",
+      "Who is responsible for this project?",
+      "Is she still angry with you?",
+      "What is your hometown famous for?",
+      "Are you tired of working from home?"
+    ]
+  },
+  "mistakes": [
+    {"w": "I'm interested on history.", "r": "I'm interested in history.", "why": "Interested in."},
+    {"w": "She's afraid from dogs.", "r": "She's afraid of dogs.", "why": "Afraid of."},
+    {"w": "He's good in football.", "r": "He's good at football.", "why": "Good at for skills."},
+    {"w": "We're proud for you.", "r": "We're proud of you.", "why": "Proud of."},
+    {"w": "I'm tired to wait.", "r": "I'm tired of waiting.", "why": "Tired of + -ing."},
+    {"w": "She's married with an engineer.", "r": "She's married to an engineer.", "why": "Married to."},
+    {"w": "He's worried for his exam.", "r": "He's worried about his exam.", "why": "Worried about."},
+    {"w": "This city is famous with its markets.", "r": "This city is famous for its markets.", "why": "Famous for."},
+    {"w": "I'm keen in tennis.", "r": "I'm keen on tennis.", "why": "Keen on."},
+    {"w": "Your bag is similar with mine.", "r": "Your bag is similar to mine.", "why": "Similar to."},
+    {"w": "He's different than his brother.", "r": "He's different from his brother.", "why": "In British English, use different from."},
+    {"w": "She's responsible of the budget.", "r": "She's responsible for the budget.", "why": "Responsible for."},
+    {"w": "I'm angry on my brother.", "r": "I'm angry with my brother.", "why": "Angry with a person."},
+    {"w": "He's interested in learn Chinese.", "r": "He's interested in learning Chinese.", "why": "After a preposition, use -ing."},
+    {"w": "Are you excited for to travel?", "r": "Are you excited about travelling?", "why": "Excited about + -ing; never for to."},
+    {"w": "Fruit is good at your health.", "r": "Fruit is good for your health.", "why": "Good for = beneficial."},
+    {"w": "She's jealous on her sister.", "r": "She's jealous of her sister.", "why": "Jealous of."},
+    {"w": "I'm bored of with this film.", "r": "I'm bored with this film.", "why": "Use one preposition: bored with (or bored of)."},
+    {"w": "What are you scared?", "r": "What are you scared of?", "why": "Keep the preposition at the end of the question."},
+    {"w": "They were very kind with me.", "r": "They were very kind to me.", "why": "Kind to someone."}
+  ],
+  "tips": [
+    "Skills love at: good at, bad at, brilliant at.",
+    "Many feelings love of: afraid of, proud of, tired of, jealous of.",
+    "After the preposition, verbs take -ing: interested in learning.",
+    "In questions, the preposition goes last: What are you afraid of?",
+    "Make a personal profile with ten pairs; it's perfect for speaking exams."
+  ],
+  "compare": [
+    {"a": "She's good at cooking.", "b": "Cooking is good for you.", "n": "Good at = skilled; good for = beneficial."},
+    {"a": "I'm angry with Tom.", "b": "I'm angry about the delay.", "n": "Angry with a person; angry about a situation."},
+    {"a": "I'm sorry about the noise.", "b": "I feel sorry for him.", "n": "Sorry about something; feel sorry for a person you pity."}
+  ],
+  "quiz": [
+    {"q": "I'm very interested ___ modern art.", "o": ["on", "in", "at", "for"], "a": 1, "why": "Interested in."},
+    {"q": "My sister is afraid ___ the dark.", "o": ["of", "from", "about", "at"], "a": 0, "why": "Afraid of."},
+    {"q": "He's really good ___ languages.", "o": ["in", "for", "on", "at"], "a": 3, "why": "Good at for skills."},
+    {"q": "Which sentence is correct?", "o": ["She's married with a doctor.", "She's married to a doctor.", "She's married for a doctor.", "She's married at a doctor."], "a": 1, "why": "Married to."},
+    {"q": "Italy is famous ___ its food.", "o": ["of", "with", "for", "about"], "a": 2, "why": "Famous for."},
+    {"q": "We're so proud ___ you!", "o": ["for", "of", "about", "with"], "a": 1, "why": "Proud of."},
+    {"q": "I'm tired ___ the same thing every day.", "o": ["of doing", "to do", "for doing", "of do"], "a": 0, "why": "Tired of + -ing."},
+    {"q": "Are you worried ___ the test?", "o": ["for", "of", "on", "about"], "a": 3, "why": "Worried about."},
+    {"q": "Who is responsible ___ the marketing team?", "o": ["of", "for", "to", "about"], "a": 1, "why": "Responsible for."},
+    {"q": "Your idea is similar ___ mine.", "o": ["with", "as", "to", "from"], "a": 2, "why": "Similar to."},
+    {"q": "She's very keen ___ yoga.", "o": ["on", "in", "at", "of"], "a": 0, "why": "Keen on."},
+    {"q": "Which sentence is correct?", "o": ["Exercise is good at your heart.", "Exercise is good with your heart.", "Exercise is good in your heart.", "Exercise is good for your heart."], "a": 3, "why": "Good for = beneficial."},
+    {"q": "Don't be angry ___ me!", "o": ["on", "with", "for", "of"], "a": 1, "why": "Angry with a person."},
+    {"q": "I'm excited ___ my new job.", "o": ["about", "with", "on", "at"], "a": 0, "why": "Excited about."},
+    {"q": "He was jealous ___ his friend's success.", "o": ["on", "at", "of", "to"], "a": 2, "why": "Jealous of."},
+    {"q": "Are you familiar ___ this area?", "o": ["of", "to", "in", "with"], "a": 3, "why": "Familiar with."},
+    {"q": "Which sentence is correct?", "o": ["I'm interested in to learn.", "I'm interested in learning.", "I'm interested to learning.", "I'm interested on learning."], "a": 1, "why": "Interested in + -ing."},
+    {"q": "The teacher was very kind ___ the new students.", "o": ["with", "for", "to", "at"], "a": 2, "why": "Kind to someone."},
+    {"q": "This version is different ___ the original.", "o": ["from", "of", "by", "with"], "a": 0, "why": "Different from."},
+    {"q": "What are you scared ___?", "o": ["from", "in", "at", "of"], "a": 3, "why": "Scared of; preposition at the end."}
+  ],
+  "video": {
+    "hook": "Are you interested in, on or at English grammar? Only one answer is right.",
+    "story": "Adjectives live in a big apartment block, and each one has a favourite door. Good, bad and brilliant always use door AT, because that's where the skills gym is. Afraid, proud and tired use door OF, the feelings room. Interested uses door IN, the library. Try the wrong door and it's locked. Learn each adjective's door, and the whole building opens up.",
+    "mnemonic": "Good AT skills, proud OF people, interested IN ideas, worried ABOUT tests.",
+    "outro": "Learn the adjective with its preposition, and put -ing after it."
+  }
+}

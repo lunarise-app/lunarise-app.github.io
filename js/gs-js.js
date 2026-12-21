@@ -1,0 +1,889 @@
+/* ===== LunaRise Grammar: its own full-screen app inside LunaRise =====
+   Every topic of English grammar, A1 to C2: a teacher's lesson, when to use it, formulas for + / - / ?,
+   20 examples, 20 common mistakes, tips, a 20-question quiz and an animated video lesson with a voice.
+   Content is English; the learner can add a translation in one of 14 languages (machine translated, kept on the device).
+   Data: gr/index.json (the list) and gr/<id>.json (one file per topic, loaded only when opened). */
+(function () {
+    'use strict';
+    if (window.GS) return;
+    const D = document, W = window;
+    const $ = (s, r) => (r || D).querySelector(s), $$ = (s, r) => Array.from((r || D).querySelectorAll(s));
+    const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const LSg = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
+    const LSs = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } };
+    const toast = (m) => { try { showToast(m); } catch (e) { } };
+    const buzz = (n) => { try { navigator.vibrate && navigator.vibrate(n || 8); } catch (e) { } };
+    const REDUCED = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } })();
+    const DV = (D.currentScript && D.currentScript.getAttribute('data-dv')) || '1';
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+    const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+    const LANGS = [
+        { c: 'uz', n: 'Uzbek', nn: "O'zbekcha", f: '🇺🇿' }, { c: 'ru', n: 'Russian', nn: 'Русский', f: '🇷🇺' },
+        { c: 'tr', n: 'Turkish', nn: 'Türkçe', f: '🇹🇷' }, { c: 'ar', n: 'Arabic', nn: 'العربية', f: '🇸🇦', rtl: 1 },
+        { c: 'es', n: 'Spanish', nn: 'Español', f: '🇪🇸' }, { c: 'fr', n: 'French', nn: 'Français', f: '🇫🇷' },
+        { c: 'de', n: 'German', nn: 'Deutsch', f: '🇩🇪' }, { c: 'zh-CN', n: 'Chinese', nn: '中文', f: '🇨🇳' },
+        { c: 'ja', n: 'Japanese', nn: '日本語', f: '🇯🇵' }, { c: 'ko', n: 'Korean', nn: '한국어', f: '🇰🇷' },
+        { c: 'hi', n: 'Hindi', nn: 'हिन्दी', f: '🇮🇳' }, { c: 'pt', n: 'Portuguese', nn: 'Português', f: '🇧🇷' },
+        { c: 'it', n: 'Italian', nn: 'Italiano', f: '🇮🇹' }, { c: 'kk', n: 'Kazakh', nn: 'Қазақша', f: '🇰🇿' }];
+    const LG = (c) => LANGS.find((x) => x.c === c) || null;
+    const CATS = [['Basics', 'fa-cubes', '#22d3ee'], ['Tenses', 'fa-clock', '#8b5cf6'], ['Future', 'fa-rocket', '#6366f1'], ['Modals', 'fa-key', '#f59e0b'],
+        ['Conditionals', 'fa-code-branch', '#ec4899'], ['Passive', 'fa-arrows-rotate', '#14b8a6'], ['Reported speech', 'fa-comment-dots', '#0ea5e9'], ['Verb patterns', 'fa-link', '#a855f7'],
+        ['Articles & determiners', 'fa-font', '#f97316'], ['Nouns & pronouns', 'fa-user-group', '#84cc16'], ['Adjectives & adverbs', 'fa-wand-magic-sparkles', '#e879f9'], ['Clauses', 'fa-diagram-project', '#38bdf8'],
+        ['Questions', 'fa-circle-question', '#facc15'], ['Advanced & emphasis', 'fa-gem', '#f43f5e'], ['Writing grammar', 'fa-pen-nib', '#10b981']];
+    const CM = {}; CATS.forEach((c) => { CM[c[0]] = { i: c[1], c: c[2] }; });
+    const cm = (c) => CM[c] || { i: 'fa-layer-group', c: '#8b5cf6' };
+    const LVS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+    const LVC = { A1: '#34d399', A2: '#4ade80', B1: '#60a5fa', B2: '#818cf8', C1: '#f472b6', C2: '#fb7185' };
+    const LVN = { A1: 'Beginner', A2: 'Elementary', B1: 'Intermediate', B2: 'Upper-intermediate', C1: 'Advanced', C2: 'Proficient' };
+    const lvTag = (l) => '<span class="gs-lv" style="--c:' + (LVC[l] || '#94a3b8') + '">' + esc(l) + '</span>';
+
+    /* ---------- state kept on the device ---------- */
+    const S = { lang: LSg('gs_lang', ''), lv: LSg('gs_lv', 'all'), q: '' };
+    if (S.lang && !LG(S.lang)) S.lang = '';
+    const P = LSg('gs_p', {});            /* id -> { s: last opened, b: best quiz %, n: quizzes done } */
+    const FAV = new Set(LSg('gs_fav', []));
+    const saveP = () => LSs('gs_p', P);
+    const pOf = (id) => P[id] || {};
+    const mastered = (id) => (pOf(id).b || 0) >= 80;
+
+    /* ---------- data ---------- */
+    let IDX = null, IDXP = null;
+    function idx() {
+        if (IDX) return Promise.resolve(IDX);
+        if (!IDXP) IDXP = fetch('gr/index.json?v=' + DV).then((r) => { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+            .then((j) => { IDX = j.t.map((a) => ({ id: a[0], title: a[1], level: a[2], cat: a[3], sum: a[4], k: (a[1] + ' ' + a[3] + ' ' + a[5]).toLowerCase(), old: a[6] || [] })); return IDX; })
+            .catch((e) => { IDXP = null; throw e; });
+        return IDXP;
+    }
+    const TC = {};
+    function topic(id) {
+        if (TC[id]) return TC[id];
+        const p = fetch('gr/' + encodeURIComponent(id) + '.json?v=' + DV).then((r) => { if (!r.ok) throw new Error('http ' + r.status); return r.json(); });
+        TC[id] = p; p.catch(() => { delete TC[id]; }); return p;
+    }
+    const meta = (id) => (IDX || []).find((t) => t.id === id) || null;
+
+    /* ---------- translation (machine translation into the learner's language, kept on the device) ---------- */
+    let TRS = LSg('gs_tr', {}); let trT = 0;
+    const hk = (l, t) => { let h = 5381; for (let i = 0; i < t.length; i++) h = (h * 33 ^ t.charCodeAt(i)) >>> 0; return l + '|' + h.toString(36) + t.length; };
+    const trGet = (l, t) => TRS[hk(l, t)];
+    function trPut(l, t, v) {
+        TRS[hk(l, t)] = v; clearTimeout(trT);
+        trT = setTimeout(() => { let ks = Object.keys(TRS); while (ks.length > 40 && JSON.stringify(TRS).length > 1500000) { ks.slice(0, Math.ceil(ks.length / 4)).forEach((k) => delete TRS[k]); ks = Object.keys(TRS); } try { localStorage.setItem('gs_tr', JSON.stringify(TRS)); } catch (e) { TRS = {}; try { localStorage.removeItem('gs_tr'); } catch (x) { } } }, 700);
+    }
+    function fetchT(u, ms) {
+        const c = W.AbortController ? new AbortController() : null; const t = setTimeout(() => { try { c && c.abort(); } catch (e) { } }, ms || 9000);
+        return fetch(u, c ? { signal: c.signal } : {}).then((r) => { clearTimeout(t); if (!r.ok) throw new Error('http ' + r.status); return r.json(); }, (e) => { clearTimeout(t); throw e; });
+    }
+    const gUrl = (q, tl) => 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=' + encodeURIComponent(tl) + '&dt=t&q=' + encodeURIComponent(q);
+    const gText = (d) => ((d && d[0]) || []).map((x) => (x && x[0]) || '').join('');
+    let trDown = 0;
+    async function trBatch(list, tl) {
+        const out = list.map((t) => trGet(tl, t));
+        if (Date.now() < trDown) return out;
+        const need = []; list.forEach((t, i) => { if (out[i] == null && t && t.trim()) need.push(i); });
+        const chunks = []; let ch = [], len = 0;
+        need.forEach((i) => { const n = list[i].length + 1; if (ch.length && len + n > 1300) { chunks.push(ch); ch = []; len = 0; } ch.push(i); len += n; });
+        if (ch.length) chunks.push(ch);
+        let fails = 0;
+        async function one(c) {
+            const q = c.map((i) => list[i].replace(/\s*\n\s*/g, ' ')).join('\n');
+            try {
+                const parts = gText(await fetchT(gUrl(q, tl))).split('\n');
+                if (parts.length === c.length) { c.forEach((i, k) => { const v = parts[k].trim(); if (v) { out[i] = v; trPut(tl, list[i], v); } }); return; }
+            } catch (e) { fails++; if (fails > 2) { trDown = Date.now() + 60000; return; } }
+            for (const i of c) { try { const v = gText(await fetchT(gUrl(list[i], tl))).trim(); if (v) { out[i] = v; trPut(tl, list[i], v); } } catch (e) { fails++; break; } }
+        }
+        for (let k = 0; k < chunks.length; k += 3) await Promise.all(chunks.slice(k, k + 3).map(one));
+        return out;
+    }
+    /* every translatable bit of the current screen is registered here: X(text) */
+    let TS = [], TTok = 0;
+    function X(text, cls, tag) { tag = tag || 'p'; return '<' + tag + ' class="gs-x ' + (cls || '') + '" data-tx="' + esc(text) + '">' + esc(text) + '</' + tag + '>'; }
+    async function applyTr() {
+        const l = LG(S.lang); if (!l || !EL) return;
+        const tok = ++TTok, els = $$('.gs-x[data-tx]', EL).filter((e) => !e.querySelector('.gs-tl'));
+        if (!els.length) return;
+        els.forEach((e) => e.classList.add('gs-trw'));
+        const list = els.map((e) => e.dataset.tx || '');
+        const res = await trBatch(list, l.c);
+        if (tok !== TTok || !EL) return;
+        let miss = 0;
+        els.forEach((e, k) => {
+            e.classList.remove('gs-trw'); if (!e.isConnected) return;
+            const v = res[k]; if (!v) { miss++; return; }
+            const s = D.createElement('span'); s.className = 'gs-tl'; s.lang = l.c; if (l.rtl) s.dir = 'rtl'; s.textContent = v; e.appendChild(s);
+        });
+        if (miss && miss === els.length && Date.now() - (applyTr.t || 0) > 60000 && (applyTr.t = Date.now())) toast('Translation is not available right now. Try again later.');
+    }
+
+    /* ---------- the voice (device speech, best English voice it has) ---------- */
+    const SP = { ok: 'speechSynthesis' in W, v: null, rate: LSg('gs_rate', 1) };
+    function pickVoice() {
+        if (!SP.ok) return null;
+        const vs = speechSynthesis.getVoices().filter((v) => /^en[-_]/i.test(v.lang)); if (!vs.length) return null;
+        const pref = [/(sonia|libby|maisie|ryan).*natural/i, /natural/i, /google uk english female/i, /(serena|kate|stephanie|martha|daniel)/i, /en[-_]gb/i, /google us english/i, /(samantha|ava|allison|aria|jenny)/i];
+        for (const re of pref) { const v = vs.find((x) => re.test(x.name) || re.test(x.lang)); if (v) return v; }
+        return vs[0];
+    }
+    if (SP.ok) { try { speechSynthesis.onvoiceschanged = () => { SP.v = pickVoice(); }; SP.v = pickVoice(); } catch (e) { SP.ok = false; } }
+    const words = (t) => String(t).split(/\s+/).filter(Boolean).length;
+    /* speak one short text; resolves when done (with a watchdog, because some browsers never fire onend) */
+    function say(text, rate, mute) {
+        return new Promise((res) => {
+            const est = Math.max(1200, words(text) / (2.6 * (rate || 1)) * 1000 + 600);
+            if (!SP.ok || mute || !text) { setTimeout(res, est); return; }
+            let done = false; const fin = () => { if (done) return; done = true; clearTimeout(wd); res(); };
+            const wd = setTimeout(fin, est * 1.8 + 1500);
+            try {
+                const u = new SpeechSynthesisUtterance(text); if (!SP.v) SP.v = pickVoice(); if (SP.v) { u.voice = SP.v; u.lang = SP.v.lang; } else u.lang = 'en-GB';
+                u.rate = rate || 1; u.pitch = 1; u.onend = fin; u.onerror = fin; speechSynthesis.speak(u);
+            } catch (e) { fin(); }
+        });
+    }
+    function hush() { try { SP.ok && speechSynthesis.cancel(); } catch (e) { } }
+    const sentences = (t) => (String(t).match(/[^.!?]+[.!?]+["')\]]*|[^.!?]+$/g) || [String(t)]).map((x) => x.trim()).filter(Boolean);
+    let SAYTOK = 0;
+    async function sayAll(parts, onPart) { const tok = ++SAYTOK; hush(); for (let i = 0; i < parts.length; i++) { if (tok !== SAYTOK) return false; onPart && onPart(i); for (const s of sentences(parts[i])) { if (tok !== SAYTOK) return false; await say(s, SP.rate); } } if (tok === SAYTOK) onPart && onPart(-1); return true; }
+    function stopSay() { SAYTOK++; hush(); }
+
+    /* ---------- screen ---------- */
+    let EL = null, NAV = [], VIEW = null, RET = null, closedAt = 0, PTOK = 0;
+    function open(id, tab) {
+        css();
+        if (!EL) {
+            RET = D.activeElement;
+            EL = D.createElement('div'); EL.id = 'gs'; EL.setAttribute('role', 'dialog'); EL.setAttribute('aria-modal', 'true'); EL.setAttribute('aria-label', 'LunaRise Grammar');
+            EL.innerHTML = '<div class="gs-bg" aria-hidden="true"><i></i><i></i><i></i></div>' +
+                '<header class="gs-top"><button type="button" class="gs-ib" data-a="back" aria-label="Back"><i class="fa-solid fa-chevron-left"></i></button>' +
+                '<div class="gs-tt"><b id="gs-title">Grammar</b><span id="gs-sub"></span></div>' +
+                '<button type="button" class="gs-lang" data-a="lang" aria-label="Translation language"><span id="gs-flag"></span><i class="fa-solid fa-chevron-down"></i></button></header>' +
+                '<main id="gs-main" class="gs-main" tabindex="-1"></main><div id="gs-sheet" class="gs-sheet" hidden></div>';
+            D.body.appendChild(EL); D.documentElement.classList.add('gs-lock');
+            EL.addEventListener('click', onClick); EL.addEventListener('input', onInput); EL.addEventListener('keydown', onKeyIn);
+            D.addEventListener('keydown', onKey); addEventListener('popstate', onPop);
+            try { history.pushState({ gs: 1 }, ''); } catch (e) { }
+            requestAnimationFrame(() => requestAnimationFrame(() => EL && EL.classList.add('on')));
+            flag();
+        }
+        NAV = [];
+        if (id) { VIEW = { v: 'home', a: {} }; go('topic', { id, tab: tab || 'lesson' }); } else go('home', {}, true);
+    }
+    function close() {
+        if (!EL) return;
+        stopSay(); vStop();
+        EL.classList.remove('on'); D.documentElement.classList.remove('gs-lock');
+        D.removeEventListener('keydown', onKey); removeEventListener('popstate', onPop);
+        const el = EL; EL = null; VIEW = null;
+        setTimeout(() => el.remove(), REDUCED ? 0 : 320);
+        try { if (history.state && history.state.gs) { closedAt = Date.now(); history.back(); } } catch (e) { }
+        if (RET && RET.focus) try { RET.focus({ preventScroll: true }); } catch (e) { }
+    }
+    function onPop() { if (!EL || Date.now() - closedAt < 1500) return; try { history.pushState({ gs: 1 }, ''); } catch (e) { } back(); }
+    function onKey(e) { if (!EL) return; if (e.key === 'Escape') { if (!$('#gs-sheet', EL).hidden) { sheet(''); return; } if (D.fullscreenElement) return; back(); } }
+    function go(v, a, root) { stopSay(); vStop(); if (VIEW && !root) NAV.push(VIEW); VIEW = { v, a: a || {} }; paint(true); }
+    function back() { stopSay(); vStop(); if (NAV.length) { VIEW = NAV.pop(); paint(true); } else close(); }
+    function head(t, s) { const a = $('#gs-title', EL), b = $('#gs-sub', EL); if (a) a.textContent = t; if (b) b.textContent = s || ''; }
+    function flag() { const f = $('#gs-flag', EL); if (!f) return; const l = LG(S.lang); f.innerHTML = l ? '<b>' + l.f + '</b><span>' + esc(l.nn) + '</span>' : '<b>🇬🇧</b><span>English</span>'; }
+    async function paint(top) {
+        if (!EL || !VIEW) return;
+        const tok = ++PTOK, m = $('#gs-main', EL), f = V[VIEW.v];
+        TS = []; TTok++;
+        let html;
+        try {
+            html = f ? f(VIEW.a) : '';
+            if (html && typeof html.then === 'function') { m.innerHTML = '<div class="gs-wrap"><div class="gs-load"><i></i><i></i><i></i></div></div>'; html = await html; }
+        } catch (e) {
+            html = '<div class="gs-wrap"><div class="gs-empty"><i class="fa-solid fa-wifi"></i><b>Could not load this page</b><p>Check your internet connection and try again.</p><button type="button" class="gs-btn" data-a="retry">Try again</button></div></div>';
+        }
+        if (tok !== PTOK || !EL) return;
+        m.innerHTML = html; if (top) m.scrollTop = 0;
+        const af = A[VIEW.v]; if (af) af(VIEW.a);
+        applyTr();
+    }
+
+    /* ---------- views ---------- */
+    const V = {}, A = {};
+    const ring = (pct, sz, col) => { const r = 15.5, c = 2 * Math.PI * r; return '<svg class="gs-ring" width="' + sz + '" height="' + sz + '" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="' + r + '" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="3.2"/><circle cx="18" cy="18" r="' + r + '" fill="none" stroke="' + (col || '#a78bfa') + '" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="' + (c * pct / 100).toFixed(1) + ' ' + c.toFixed(1) + '" transform="rotate(-90 18 18)"/></svg>'; };
+    function row(t) {
+        const p = pOf(t.id), st = mastered(t.id) ? '<span class="gs-st ok"><i class="fa-solid fa-circle-check"></i>' + p.b + '%</span>' : p.b != null ? '<span class="gs-st mid">' + p.b + '%</span>' : p.s ? '<span class="gs-st seen">Opened</span>' : '';
+        return '<button type="button" class="gs-row" data-a="topic" data-id="' + esc(t.id) + '" style="--c:' + cm(t.cat).c + '"><span class="gs-ri"><i class="fa-solid ' + cm(t.cat).i + '"></i></span><span class="gs-rt"><b>' + esc(t.title) + '</b><small>' + esc(t.sum) + '</small></span><span class="gs-rr">' + lvTag(t.level) + st + '</span></button>';
+    }
+    V.home = () => idx().then((I) => {
+        head('Grammar', I.length + ' topics · A1 to C2');
+        const done = I.filter((t) => mastered(t.id)).length, pct = Math.round(done / I.length * 100);
+        const last = meta(LSg('gs_last', '')), lv = S.lv;
+        const inLv = (t) => lv === 'all' || t.level === lv;
+        const weak = I.filter((t) => pOf(t.id).b != null && pOf(t.id).b < 80);
+        const favs = I.filter((t) => FAV.has(t.id));
+        let h = '<div class="gs-wrap">';
+        h += '<section class="gs-hero"><div class="gs-hl"><span class="gs-eyb"><i class="fa-solid fa-graduation-cap"></i> LunaRise Grammar</span><h1>Every English grammar rule, explained like a great teacher</h1>' +
+            '<p>Lessons, formulas, 20 examples, 20 common mistakes, a quiz and a video lesson for every topic.</p>' +
+            (last ? '<button type="button" class="gs-btn gs-pri" data-a="topic" data-id="' + esc(last.id) + '"><i class="fa-solid fa-play"></i> Continue: ' + esc(last.title) + '</button>' : '<button type="button" class="gs-btn gs-pri" data-a="topic" data-id="' + esc(I[0].id) + '"><i class="fa-solid fa-play"></i> Start with ' + esc(I[0].title) + '</button>') +
+            '</div><div class="gs-hr">' + ring(pct, 92) + '<div class="gs-hrn"><b>' + done + '</b><small>of ' + I.length + '<br>mastered</small></div></div></section>';
+        h += '<div class="gs-search"><i class="fa-solid fa-magnifying-glass"></i><input id="gs-q" type="search" inputmode="search" autocomplete="off" spellcheck="false" placeholder="Find any grammar: present perfect, if, who or whom…" aria-label="Search grammar" value="' + esc(S.q) + '"><button type="button" class="gs-x0" data-a="qclear" aria-label="Clear search"' + (S.q ? '' : ' hidden') + '><i class="fa-solid fa-xmark"></i></button></div>';
+        h += '<div id="gs-res"></div><div id="gs-home"' + (S.q ? ' hidden' : '') + '>';
+        h += '<div class="gs-chips" role="tablist" aria-label="Level">' + ['all'].concat(LVS).map((l) => '<button type="button" role="tab" class="gs-chip' + (lv === l ? ' on' : '') + '" aria-selected="' + (lv === l) + '" data-a="lv" data-v="' + l + '"' + (l !== 'all' ? ' style="--c:' + LVC[l] + '"' : '') + '>' + (l === 'all' ? 'All levels' : l + ' <small>' + LVN[l] + '</small>') + '</button>').join('') + '</div>';
+        h += '<div class="gs-tools"><button type="button" class="gs-tool" data-a="test"><span style="--c:#f59e0b"><i class="fa-solid fa-bolt"></i></span><b>Mixed test</b><small>Questions from many topics</small></button>' +
+            '<button type="button" class="gs-tool" data-a="list" data-k="weak"><span style="--c:#f43f5e"><i class="fa-solid fa-bullseye"></i></span><b>Needs practice</b><small>' + weak.length + ' topic' + (weak.length === 1 ? '' : 's') + ' under 80%</small></button>' +
+            '<button type="button" class="gs-tool" data-a="list" data-k="fav"><span style="--c:#facc15"><i class="fa-solid fa-star"></i></span><b>Saved</b><small>' + favs.length + ' topic' + (favs.length === 1 ? '' : 's') + '</small></button></div>';
+        h += '<h2 class="gs-h2">Topics by area</h2><div class="gs-cats">';
+        CATS.forEach((c) => {
+            const ts = I.filter((t) => t.cat === c[0] && inLv(t)); if (!ts.length) return;
+            const d = ts.filter((t) => mastered(t.id)).length;
+            h += '<button type="button" class="gs-cat" data-a="cat" data-c="' + esc(c[0]) + '" style="--c:' + c[2] + '"><span class="gs-ci"><i class="fa-solid ' + c[1] + '"></i></span><b>' + esc(c[0]) + '</b><small>' + ts.length + ' topics' + (d ? ' · ' + d + ' mastered' : '') + '</small><span class="gs-cb"><i style="width:' + Math.round(d / ts.length * 100) + '%"></i></span></button>';
+        });
+        h += '</div></div></div>';
+        return h;
+    });
+    A.home = () => { if (S.q) search(S.q); };
+    function scoreT(t, q, toks) {
+        const ti = t.title.toLowerCase(); let s = 0;
+        if (ti === q) s += 100; if (ti.startsWith(q)) s += 40; if (ti.includes(q)) s += 25;
+        toks.forEach((w) => { if (new RegExp('\\b' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).test(ti)) s += 12; else if (t.k.includes(w)) s += 4; else s -= 6; });
+        return s;
+    }
+    const SYN = { 'if': 'conditional', 'will': 'future simple will', 'passive voice': 'passive', 'tense': 'tenses', 'articles': 'a an the article', 'modal': 'modals', 'reported': 'reported speech', 'indirect speech': 'reported speech', 'gerund': '-ing verb', 'infinitive': 'to-infinitive', 'tag': 'question tags', 'perfect': 'perfect' };
+    function search(q) {
+        const box = $('#gs-res', EL), home = $('#gs-home', EL), x = $('[data-a="qclear"]', EL); if (!box) return;
+        q = String(q || '').toLowerCase().trim(); S.q = q; if (x) x.hidden = !q;
+        if (!q) { box.innerHTML = ''; if (home) home.hidden = false; return; }
+        if (home) home.hidden = true;
+        const qq = (SYN[q] ? q + ' ' + SYN[q] : q), toks = qq.split(/[^a-z0-9'-]+/).filter((w) => w.length > 1 || /^[a-z]$/.test(w) && q.length === 1);
+        const r = IDX.map((t) => ({ t, s: scoreT(t, q, toks) })).filter((o) => o.s > 0).sort((a, b) => b.s - a.s).slice(0, 30);
+        box.innerHTML = r.length ? '<h2 class="gs-h2">' + r.length + ' result' + (r.length === 1 ? '' : 's') + '</h2><div class="gs-list">' + r.map((o) => row(o.t)).join('') + '</div>'
+            : '<div class="gs-empty"><i class="fa-solid fa-magnifying-glass"></i><b>Nothing found for “' + esc(q) + '”</b><p>Try a shorter word: “perfect”, “passive”, “if”, “article”.</p></div>';
+    }
+    V.cat = (a) => idx().then((I) => {
+        const c = cm(a.c), ts = I.filter((t) => t.cat === a.c && (S.lv === 'all' || t.level === S.lv));
+        head(a.c, ts.length + ' topics' + (S.lv !== 'all' ? ' · ' + S.lv : ''));
+        return '<div class="gs-wrap"><section class="gs-band" style="--c:' + c.c + '"><span class="gs-ci big"><i class="fa-solid ' + c.i + '"></i></span><div><h1>' + esc(a.c) + '</h1><p>' + ts.filter((t) => mastered(t.id)).length + ' of ' + ts.length + ' mastered</p></div></section><div class="gs-list">' + ts.map(row).join('') + '</div></div>';
+    });
+    V.list = (a) => idx().then((I) => {
+        const fav = a.k === 'fav', ts = fav ? I.filter((t) => FAV.has(t.id)) : I.filter((t) => pOf(t.id).b != null && pOf(t.id).b < 80).sort((x, y) => pOf(x.id).b - pOf(y.id).b);
+        head(fav ? 'Saved topics' : 'Needs practice', ts.length + ' topics');
+        if (!ts.length) return '<div class="gs-wrap"><div class="gs-empty"><i class="fa-solid ' + (fav ? 'fa-star' : 'fa-bullseye') + '"></i><b>' + (fav ? 'No saved topics yet' : 'Nothing to fix yet') + '</b><p>' + (fav ? 'Tap the star on any topic to keep it here.' : 'Topics where your quiz score is under 80% will appear here.') + '</p></div></div>';
+        return '<div class="gs-wrap"><div class="gs-list">' + ts.map(row).join('') + '</div></div>';
+    });
+
+    /* ----- a topic ----- */
+    const TABS = [['lesson', 'Lesson', 'fa-chalkboard-user'], ['formula', 'Formula', 'fa-square-root-variable'], ['examples', 'Examples', 'fa-list'], ['mistakes', 'Mistakes', 'fa-triangle-exclamation'], ['quiz', 'Quiz', 'fa-circle-check'], ['video', 'Video', 'fa-circle-play']];
+    V.topic = (a) => Promise.all([idx(), topic(a.id)]).then(([, t]) => {
+        const mt = meta(a.id) || t, c = cm(t.cat), tab = a.tab || 'lesson';
+        P[t.id] = Object.assign({}, P[t.id], { s: Date.now() }); saveP(); LSs('gs_last', t.id);
+        head(t.title, t.level + ' · ' + t.cat);
+        let h = '<div class="gs-wrap gs-tp" style="--c:' + c.c + '">';
+        h += '<section class="gs-thero"><div class="gs-tm">' + lvTag(t.level) + '<span class="gs-tc"><i class="fa-solid ' + c.i + '"></i>' + esc(t.cat) + '</span><button type="button" class="gs-fav' + (FAV.has(t.id) ? ' on' : '') + '" data-a="fav" aria-pressed="' + FAV.has(t.id) + '" aria-label="Save topic"><i class="fa-' + (FAV.has(t.id) ? 'solid' : 'regular') + ' fa-star"></i></button></div>' +
+            '<h1>' + esc(t.title) + '</h1>' + X(t.summary, 'gs-sum') +
+            '<button type="button" class="gs-vcta" data-a="tab" data-t="video"><span><i class="fa-solid fa-play"></i></span><b>Watch the video lesson</b><small>' + Math.max(2, Math.round(vEstimate(t) / 60)) + ' min · voice & captions</small></button></section>';
+        h += '<nav class="gs-tabs" role="tablist" aria-label="Lesson parts">' + TABS.map((x) => '<button type="button" role="tab" class="gs-tab' + (tab === x[0] ? ' on' : '') + '" aria-selected="' + (tab === x[0]) + '" data-a="tab" data-t="' + x[0] + '"><i class="fa-solid ' + x[2] + '"></i><span>' + x[1] + '</span></button>').join('') + '</nav>';
+        h += '<div class="gs-pane" id="gs-pane">' + (T[tab] || T.lesson)(t, a) + '</div>';
+        h += nextPrev(mt) + '</div>';
+        return h;
+    });
+    A.topic = (a) => { const tb = $('.gs-tab.on', EL); if (tb && tb.scrollIntoView) tb.scrollIntoView({ block: 'nearest', inline: 'center' }); if (a.tab === 'quiz') TA.quiz(); if (a.tab === 'video') TA.video(); };
+    function nextPrev(t) {
+        if (!IDX) return ''; const i = IDX.findIndex((x) => x.id === t.id); const p = IDX[i - 1], n = IDX[i + 1];
+        return '<div class="gs-np">' + (p ? '<button type="button" class="gs-npb" data-a="topic" data-id="' + esc(p.id) + '" data-r="1"><i class="fa-solid fa-arrow-left"></i><span><small>Previous</small>' + esc(p.title) + '</span></button>' : '<span></span>') +
+            (n ? '<button type="button" class="gs-npb nx" data-a="topic" data-id="' + esc(n.id) + '" data-r="1"><span><small>Next topic</small>' + esc(n.title) + '</span><i class="fa-solid fa-arrow-right"></i></button>' : '') + '</div>';
+    }
+    const T = {}, TA = {};
+    T.lesson = (t) => {
+        let h = '<div class="gs-card gs-teach"><div class="gs-teacher"><span class="gs-av"><i class="fa-solid fa-chalkboard-user"></i></span><div><b>Luna</b><small>Your grammar teacher</small></div><button type="button" class="gs-btn gs-sm" data-a="read" aria-label="Listen to the lesson"><i class="fa-solid fa-volume-high"></i> Listen</button></div>';
+        h += t.teacher.map((p, i) => X(p, 'gs-par', 'p').replace('<p ', '<p data-pi="' + i + '" ')).join('') + '</div>';
+        h += '<h2 class="gs-h2">When do we use it?</h2><div class="gs-uses">' + t.uses.map((u, i) => '<div class="gs-use"><span class="gs-n">' + (i + 1) + '</span><div>' + X(u.t, 'gs-ut', 'b') + X(u.d, 'gs-ud') + sayLine(u.e) + '</div></div>').join('') + '</div>';
+        if (t.compare && t.compare.length) h += '<h2 class="gs-h2">Compare</h2><div class="gs-cmp">' + t.compare.map((c) => '<div class="gs-cmpi"><div class="gs-cmpab"><div>' + sayLine(c.a) + '</div><div>' + sayLine(c.b) + '</div></div>' + X(c.n, 'gs-cmpn') + '</div>').join('') + '</div>';
+        h += '<h2 class="gs-h2">Teacher’s tips</h2><div class="gs-card">' + t.tips.map((x) => '<div class="gs-tip"><i class="fa-solid fa-lightbulb"></i>' + X(x, '', 'div') + '</div>').join('') + '</div>';
+        h += '<button type="button" class="gs-vcta wide" data-a="tab" data-t="video"><span><i class="fa-solid fa-play"></i></span><b>Now watch the video lesson</b><small>The story, the formula and the trick to remember it</small></button>';
+        return h;
+    };
+    const sayBtn = (text) => '<button type="button" class="gs-say" data-a="say" data-s="' + esc(text) + '" aria-label="Listen"><i class="fa-solid fa-volume-high"></i></button>';
+    const sayLine = (text, cls) => '<div class="gs-ex ' + (cls || '') + '">' + sayBtn(text) + X(text, 'gs-ext', 'span') + '</div>';
+    const fchips = (f) => String(f).split(/\s\+\s/).map((p) => '<span class="gs-fc">' + esc(p) + '</span>').join('<i class="gs-plus">+</i>');
+    const FK = { '+': ['Positive', '#22c55e', 'fa-plus'], '-': ['Negative', '#f43f5e', 'fa-minus'], '?': ['Question', '#38bdf8', 'fa-question'] };
+    T.formula = (t) => {
+        let h = '<div class="gs-forms">' + t.forms.map((f) => { const k = FK[f.k] || FK['+']; return '<div class="gs-form" style="--k:' + k[1] + '"><div class="gs-fk"><span><i class="fa-solid ' + k[2] + '"></i></span><b>' + k[0] + '</b></div><div class="gs-fx">' + fchips(f.f) + '</div>' + sayLine(f.e, 'gs-fe') + '</div>'; }).join('') + '</div>';
+        if (t.table && t.table.rows && t.table.rows.length) h += '<h2 class="gs-h2">At a glance</h2><div class="gs-tw"><table class="gs-tbl"><thead><tr>' + t.table.head.map((x) => '<th>' + esc(x) + '</th>').join('') + '</tr></thead><tbody>' + t.table.rows.map((r) => '<tr>' + r.map((x, i) => i ? '<td>' + esc(x) + '</td>' : '<th scope="row">' + esc(x) + '</th>').join('') + '</tr>').join('') + '</tbody></table></div>';
+        if (t.signals && t.signals.length) h += '<h2 class="gs-h2">Signal words</h2><div class="gs-sig">' + t.signals.map((s) => '<span>' + esc(s) + '</span>').join('') + '</div>';
+        return h;
+    };
+    T.examples = (t, a) => {
+        const f = a.ex || 'all', E = t.examples, list = [];
+        if (f === 'all' || f === 'pos') E.pos.forEach((x) => list.push(['+', x])); if (f === 'all' || f === 'neg') E.neg.forEach((x) => list.push(['-', x])); if (f === 'all' || f === 'q') E.q.forEach((x) => list.push(['?', x]));
+        const seg = [['all', 'All 20'], ['pos', '+ ' + E.pos.length], ['neg', '− ' + E.neg.length], ['q', '? ' + E.q.length]];
+        return '<div class="gs-seg" role="tablist" aria-label="Sentence type">' + seg.map((s) => '<button type="button" role="tab" class="' + (f === s[0] ? 'on' : '') + '" aria-selected="' + (f === s[0]) + '" data-a="exf" data-f="' + s[0] + '">' + s[1] + '</button>').join('') + '</div>' +
+            '<div class="gs-exs">' + list.map((x, i) => '<div class="gs-exr" style="--k:' + FK[x[0]][1] + '"><span class="gs-exn">' + (i + 1) + '</span><span class="gs-exk">' + (x[0] === '-' ? '−' : x[0]) + '</span>' + sayLine(x[1]) + '</div>').join('') + '</div>' +
+            '<button type="button" class="gs-btn gs-wide" data-a="readex"><i class="fa-solid fa-headphones"></i> Listen to all examples</button>';
+    };
+    T.mistakes = (t) => '<p class="gs-lead">The 20 mistakes learners make most often — and how to fix them.</p><div class="gs-mks">' + t.mistakes.map((m, i) => '<div class="gs-mk"><span class="gs-mkn">' + (i + 1) + '</span><div class="gs-mkw"><i class="fa-solid fa-xmark"></i><s>' + esc(m.w) + '</s></div><div class="gs-mkr"><i class="fa-solid fa-check"></i>' + X(m.r, '', 'span') + sayBtn(m.r) + '</div>' + X(m.why, 'gs-mky') + '</div>').join('') + '</div>';
+
+    /* ----- quiz (one topic) and mixed tests ----- */
+    let QZ = null;
+    function makeQ(items) { return items.map((q) => { const o = q.o.map((t, i) => ({ t, ok: i === q.a })); return { q: q.q, o: shuffle(o), why: q.why, tid: q.tid, tt: q.tt }; }); }
+    T.quiz = (t) => { if (!QZ || QZ.id !== t.id) QZ = { id: t.id, mode: 'topic', list: makeQ(shuffle(t.quiz)), i: 0, ok: 0, wrong: [], ans: null }; return '<div id="gs-qz"></div>'; };
+    TA.quiz = () => qPaint();
+    function qPaint() {
+        const box = $('#gs-qz', EL) || $('#gs-qx', EL); if (!box || !QZ) return;
+        if (QZ.i >= QZ.list.length) { box.innerHTML = qEnd(); applyTr(); return; }
+        const q = QZ.list[QZ.i], n = QZ.list.length, ans = QZ.ans;
+        let h = '<div class="gs-qhd"><span>Question ' + (QZ.i + 1) + ' of ' + n + '</span><span class="gs-qsc"><i class="fa-solid fa-circle-check"></i> ' + QZ.ok + '</span></div><div class="gs-qbar"><i style="width:' + (QZ.i / n * 100) + '%"></i></div>';
+        h += '<div class="gs-card gs-qc">' + (q.tt ? '<span class="gs-qt">' + esc(q.tt) + '</span>' : '') + X(q.q.replace(/_{2,}/g, '_____'), 'gs-qq') + '<div class="gs-opts">' + q.o.map((o, i) => {
+            let c = ''; if (ans != null) { if (o.ok) c = ' ok'; else if (i === ans) c = ' no'; else c = ' dim'; }
+            return '<button type="button" class="gs-opt' + c + '" data-a="qopt" data-o="' + i + '"' + (ans != null ? ' disabled' : '') + '><span>' + 'ABCD'[i] + '</span>' + esc(o.t) + '</button>';
+        }).join('') + '</div>';
+        if (ans != null) { const good = q.o[ans].ok; h += '<div class="gs-why ' + (good ? 'ok' : 'no') + '"><b>' + (good ? '<i class="fa-solid fa-circle-check"></i> Correct!' : '<i class="fa-solid fa-circle-xmark"></i> Not quite. The answer is: ' + esc(q.o.find((o) => o.ok).t)) + '</b>' + X(q.why, '') + '</div><button type="button" class="gs-btn gs-pri gs-wide" data-a="qnext">' + (QZ.i + 1 < n ? 'Next question <i class="fa-solid fa-arrow-right"></i>' : 'See my result <i class="fa-solid fa-flag-checkered"></i>') + '</button>'; }
+        h += '</div>';
+        box.innerHTML = h; applyTr();
+    }
+    function qEnd() {
+        const n = QZ.list.length, pct = Math.round(QZ.ok / n * 100), col = pct >= 80 ? '#22c55e' : pct >= 50 ? '#f59e0b' : '#f43f5e';
+        const msg = pct === 100 ? 'Perfect score! You have mastered this.' : pct >= 80 ? 'Excellent work — this topic is mastered.' : pct >= 50 ? 'Good effort. Review the mistakes and try again.' : 'Let’s go back to the lesson and try again.';
+        let h = '<div class="gs-card gs-res"><div class="gs-rring">' + ring(pct, 120, col) + '<div><b>' + pct + '%</b><small>' + QZ.ok + ' / ' + n + '</small></div></div><h2>' + msg + '</h2>';
+        if (QZ.mode === 'topic' && P[QZ.id] && P[QZ.id].b != null) h += '<p class="gs-muted">Your best: ' + P[QZ.id].b + '%</p>';
+        h += '<div class="gs-resb">' + (QZ.wrong.length ? '<button type="button" class="gs-btn" data-a="qretrywrong"><i class="fa-solid fa-rotate-left"></i> Retry my ' + QZ.wrong.length + ' mistakes</button>' : '') + '<button type="button" class="gs-btn gs-pri" data-a="qretry"><i class="fa-solid fa-shuffle"></i> New attempt</button></div></div>';
+        if (QZ.wrong.length) h += '<h2 class="gs-h2">Review</h2><div class="gs-mks">' + QZ.wrong.map((q) => '<div class="gs-mk">' + (q.tt ? '<span class="gs-qt">' + esc(q.tt) + '</span>' : '') + X(q.q, 'gs-qq sm') + '<div class="gs-mkr"><i class="fa-solid fa-check"></i><span>' + esc(q.o.find((o) => o.ok).t) + '</span></div>' + X(q.why, 'gs-mky') + (q.tid && QZ.mode !== 'topic' ? '<button type="button" class="gs-link" data-a="topic" data-id="' + esc(q.tid) + '">Study this topic <i class="fa-solid fa-arrow-right"></i></button>' : '') + '</div>').join('') + '</div>';
+        return h;
+    }
+    function qDone() {
+        const n = QZ.list.length, pct = Math.round(QZ.ok / n * 100);
+        if (QZ.mode === 'topic' && !QZ.retry) {
+            const p = P[QZ.id] = Object.assign({}, P[QZ.id]); p.n = (p.n || 0) + 1; p.b = Math.max(p.b || 0, pct); saveP();
+            try { const m = meta(QZ.id); if (m && m.old && m.old.length) { const sc = LSg('lunarise_grammar_scores', {}); m.old.forEach((o) => { sc[o] = Math.max(Number(sc[o]) || 0, pct); }); LSs('lunarise_grammar_scores', sc); } } catch (e) { }
+        }
+        if (n >= 10 && pct >= 40) try { W.LRXP && W.LRXP.earn('grammar'); } catch (e) { }
+        if (pct >= 80) burst();
+    }
+    function burst() {
+        if (REDUCED || !EL) return; const b = D.createElement('div'); b.className = 'gs-burst'; b.setAttribute('aria-hidden', 'true');
+        b.innerHTML = Array.from({ length: 26 }, (_, i) => '<i style="--x:' + (Math.random() * 2 - 1).toFixed(2) + ';--y:' + (Math.random() * -1 - .2).toFixed(2) + ';--d:' + (i * 18) + 'ms;--h:' + Math.floor(Math.random() * 360) + '"></i>').join('');
+        EL.appendChild(b); setTimeout(() => b.remove(), 1600);
+    }
+    V.test = () => idx().then((I) => {
+        head('Mixed test', 'Questions from many topics');
+        const a = VIEW.a; a.lv = a.lv || (S.lv === 'all' ? 'all' : S.lv); a.n = a.n || 20; a.cat = a.cat || 'all';
+        const pool = I.filter((t) => (a.lv === 'all' || t.level === a.lv) && (a.cat === 'all' || t.cat === a.cat));
+        return '<div class="gs-wrap"><section class="gs-band" style="--c:#f59e0b"><span class="gs-ci big"><i class="fa-solid fa-bolt"></i></span><div><h1>Mixed grammar test</h1><p>Every question comes from a different topic. At the end you see which topics to study.</p></div></section>' +
+            '<h2 class="gs-h2">Level</h2><div class="gs-chips wrap">' + ['all'].concat(LVS).map((l) => '<button type="button" class="gs-chip' + (a.lv === l ? ' on' : '') + '" data-a="tset" data-k="lv" data-v="' + l + '"' + (l !== 'all' ? ' style="--c:' + LVC[l] + '"' : '') + '>' + (l === 'all' ? 'All levels' : l) + '</button>').join('') + '</div>' +
+            '<h2 class="gs-h2">Area</h2><div class="gs-chips wrap"><button type="button" class="gs-chip' + (a.cat === 'all' ? ' on' : '') + '" data-a="tset" data-k="cat" data-v="all">All areas</button>' + CATS.map((c) => '<button type="button" class="gs-chip' + (a.cat === c[0] ? ' on' : '') + '" data-a="tset" data-k="cat" data-v="' + esc(c[0]) + '" style="--c:' + c[2] + '">' + esc(c[0]) + '</button>').join('') + '</div>' +
+            '<h2 class="gs-h2">Questions</h2><div class="gs-chips wrap">' + [10, 20, 30].map((n) => '<button type="button" class="gs-chip' + (a.n === n ? ' on' : '') + '" data-a="tset" data-k="n" data-v="' + n + '">' + n + ' questions</button>').join('') + '</div>' +
+            '<button type="button" class="gs-btn gs-pri gs-wide" data-a="tstart"' + (pool.length ? '' : ' disabled') + '><i class="fa-solid fa-play"></i> Start · ' + pool.length + ' topics in the mix</button></div>';
+    });
+    V.run = () => { head(QZ && QZ.title || 'Test', QZ ? QZ.list.length + ' questions' : ''); return '<div class="gs-wrap"><div id="gs-qx"></div></div>'; };
+    A.run = () => qPaint();
+    async function startMix() {
+        const a = VIEW.a, I = await idx();
+        const pool = shuffle(I.filter((t) => (a.lv === 'all' || t.level === a.lv) && (a.cat === 'all' || t.cat === a.cat)));
+        if (!pool.length) return;
+        const btn = $('[data-a="tstart"]', EL); if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Preparing questions…'; }
+        const pick = []; let k = 0;
+        while (pick.length < a.n && k < pool.length * 3) { pick.push(pool[k % pool.length]); k++; }
+        const ts = await Promise.all(pick.map((t) => topic(t.id).catch(() => null)));
+        const used = {}, items = [];
+        ts.forEach((t, i) => { if (!t) return; const qs = t.quiz.filter((q, j) => !used[t.id + j]); if (!qs.length) return; const j = t.quiz.indexOf(qs[Math.floor(Math.random() * qs.length)]); used[t.id + j] = 1; items.push(Object.assign({}, t.quiz[j], { tid: t.id, tt: t.title })); });
+        if (!items.length) { toast('Could not load the questions. Check your connection.'); if (btn) { btn.disabled = false; btn.textContent = 'Try again'; } return; }
+        QZ = { id: 'mix', mode: 'mix', title: 'Mixed test' + (a.lv !== 'all' ? ' · ' + a.lv : ''), list: makeQ(shuffle(items)), i: 0, ok: 0, wrong: [], ans: null };
+        if (!EL || !VIEW || VIEW.v !== 'test') return;
+        go('run', {});
+    }
+
+    /* ----- the video lesson: animated scenes + the voice + captions, built from the topic ----- */
+    const sForm = (f) => String(f).replace(/\s\+\s/g, ', then ').replace(/\s*\/\s*/g, ' or ').replace(/\(|\)/g, '').replace(/\bS\b/g, 'subject').replace(/\bV1\b/g, 'the base verb').replace(/\bV2\b/g, 'the past form').replace(/\bV3\b/g, 'the past participle');
+    function vScenes(t) {
+        const E = t.examples, v = t.video || {}, sc = [];
+        sc.push({ k: 'intro', ttl: 'Intro', html: '<div class="gsv-intro"><span class="gsv-s gsv-badge" data-st="0">' + esc(t.level) + ' · ' + esc(t.cat) + '</span><h2 class="gsv-s gsv-big" data-st="0">' + esc(t.title) + '</h2><p class="gsv-s gsv-hook" data-st="1">' + esc(v.hook) + '</p></div>', lines: [{ t: t.title + '.', s: 0 }, { t: v.hook, s: 1 }] });
+        const st = sentences(v.story);
+        sc.push({ k: 'story', ttl: 'Story', html: '<div class="gsv-story"><span class="gsv-s gsv-tag" data-st="0"><i class="fa-solid fa-book-open"></i> A little story</span>' + st.map((s, i) => '<p class="gsv-s" data-st="' + (i + 1) + '">' + esc(s) + '</p>').join('') + '</div>', lines: [{ t: 'Let me tell you a little story.', s: 0 }].concat(st.map((s, i) => ({ t: s, s: i + 1 }))) });
+        const us = t.uses.slice(0, 4);
+        sc.push({ k: 'uses', ttl: 'When', html: '<div class="gsv-uses"><span class="gsv-s gsv-tag" data-st="0"><i class="fa-solid fa-compass"></i> When do we use it?</span>' + us.map((u, i) => '<div class="gsv-s gsv-use" data-st="' + (i + 1) + '"><b>' + (i + 1) + '</b><div><strong>' + esc(u.t) + '</strong><em>' + esc(u.e) + '</em></div></div>').join('') + '</div>', lines: [{ t: 'So, when do we use it?', s: 0 }].concat(us.map((u, i) => ({ t: u.t + '. For example: ' + u.e, s: i + 1 }))) });
+        sc.push({ k: 'form', ttl: 'Formula', html: '<div class="gsv-form"><span class="gsv-s gsv-tag" data-st="0"><i class="fa-solid fa-square-root-variable"></i> The formula</span>' + t.forms.map((f, i) => { const k = FK[f.k] || FK['+']; return '<div class="gsv-s gsv-frow" data-st="' + (i + 1) + '" style="--k:' + k[1] + '"><span class="gsv-fk"><i class="fa-solid ' + k[2] + '"></i></span><div><div class="gsv-chips">' + String(f.f).split(/\s\+\s/).map((p, j) => '<span style="--j:' + j + '">' + esc(p) + '</span>').join('<i>+</i>') + '</div><em>' + esc(f.e) + '</em></div></div>'; }).join('') + '</div>', lines: [{ t: 'Now, the formula.', s: 0 }].concat(t.forms.map((f, i) => ({ t: (FK[f.k] || FK['+'])[0] + ': ' + sForm(f.f) + '. For example: ' + f.e, s: i + 1 }))) });
+        const ex = [E.pos[0], E.pos[1], E.neg[0], E.q[0]];
+        sc.push({ k: 'ex', ttl: 'Examples', html: '<div class="gsv-ex"><span class="gsv-s gsv-tag" data-st="0"><i class="fa-solid fa-list"></i> Real examples</span>' + ex.map((x, i) => '<div class="gsv-s gsv-exr" data-st="' + (i + 1) + '" style="--k:' + (i < 2 ? '#22c55e' : i < 3 ? '#f43f5e' : '#38bdf8') + '"><b>' + (i < 2 ? '+' : i < 3 ? '−' : '?') + '</b>' + esc(x) + '</div>').join('') + '</div>', lines: [{ t: 'Listen to some real examples.', s: 0 }].concat(ex.map((x, i) => ({ t: x, s: i + 1 }))) });
+        const mk = t.mistakes.slice(0, 3);
+        sc.push({ k: 'mk', ttl: 'Mistakes', html: '<div class="gsv-mk"><span class="gsv-s gsv-tag" data-st="0"><i class="fa-solid fa-triangle-exclamation"></i> Don’t make these mistakes</span>' + mk.map((m, i) => '<div class="gsv-mkr"><div class="gsv-s gsv-w" data-st="' + (2 * i + 1) + '"><i class="fa-solid fa-xmark"></i><s>' + esc(m.w) + '</s></div><div class="gsv-s gsv-r" data-st="' + (2 * i + 2) + '"><i class="fa-solid fa-check"></i>' + esc(m.r) + '</div></div>').join('') + '</div>', lines: [{ t: 'Careful! These are the mistakes learners make most often.', s: 0 }].concat([].concat.apply([], mk.map((m, i) => [{ t: 'Not: ' + m.w, s: 2 * i + 1 }, { t: 'But: ' + m.r + ' ' + m.why, s: 2 * i + 2 }]))) });
+        sc.push({ k: 'mn', ttl: 'Trick', html: '<div class="gsv-mn"><span class="gsv-s gsv-tag" data-st="0"><i class="fa-solid fa-brain"></i> The trick to remember it</span><div class="gsv-s gsv-mnb" data-st="1">' + esc(v.mnemonic) + '</div></div>', lines: [{ t: 'Here is a trick to remember it forever.', s: 0 }, { t: v.mnemonic, s: 1 }] });
+        const q = t.quiz[0];
+        sc.push({ k: 'qz', ttl: 'Check', html: '<div class="gsv-qz"><span class="gsv-s gsv-tag" data-st="0"><i class="fa-solid fa-circle-question"></i> Quick check</span><p class="gsv-s gsv-q" data-st="0">' + esc(q.q.replace(/_{2,}/g, '_____')) + '</p><div class="gsv-s gsv-opts" data-st="1">' + q.o.map((o, i) => '<span class="' + (i === q.a ? 'ok' : '') + '"><b>' + 'ABCD'[i] + '</b>' + esc(o) + '</span>').join('') + '</div><div class="gsv-s gsv-cd" data-st="2"><i>3</i></div><p class="gsv-s gsv-why" data-st="3">' + esc(q.why) + '</p></div>', lines: [{ t: 'Quick check! ' + q.q.replace(/_{2,}/g, 'blank'), s: 0 }, { t: 'Is it ' + q.o.map((o, i) => 'ABCD'[i] + ', ' + o).join('; ') + '?', s: 1 }, { t: '', s: 2, cd: 1 }, { t: 'The answer is ' + 'ABCD'[q.a] + ': ' + q.o[q.a] + '. ' + q.why, s: 3, rev: 1 }] });
+        sc.push({ k: 'out', ttl: 'Recap', html: '<div class="gsv-out"><span class="gsv-s gsv-star" data-st="0"><i class="fa-solid fa-star"></i></span><p class="gsv-s gsv-big2" data-st="0">' + esc(v.outro) + '</p><div class="gsv-s gsv-endb" data-st="1"><button type="button" class="gs-btn gs-pri" data-a="tab" data-t="quiz"><i class="fa-solid fa-circle-check"></i> Take the quiz</button><button type="button" class="gs-btn" data-a="vreplay"><i class="fa-solid fa-rotate-left"></i> Watch again</button></div></div>', lines: [{ t: v.outro, s: 0 }, { t: 'Now take the quiz. You can do it!', s: 1 }] });
+        return sc;
+    }
+    function vEstimate(t) { try { let w = 0; vScenes(t).forEach((s) => s.lines.forEach((l) => { w += words(l.t) + 2; })); return w / 2.5 + 9 * 1.2; } catch (e) { return 150; } }
+    let VP = null, VTOK = 0;
+    T.video = (t) => {
+        VP = { t, sc: vScenes(t), i: 0, l: 0, on: false, tok: ++VTOK, cc: LSg('gs_cc', true), mute: false, tr: {} };
+        return '<div class="gsv" id="gsv" style="--c:' + cm(t.cat).c + '"><div class="gsv-stage" id="gsv-stage"><div class="gsv-bgx" aria-hidden="true"><i></i><i></i><i></i><b></b></div><div class="gsv-scene" id="gsv-scene" aria-live="off"></div>' +
+            '<div class="gsv-cap" id="gsv-cap" aria-live="polite"><span></span><small></small></div>' +
+            '<button type="button" class="gsv-big-play" data-a="vplay" aria-label="Play the video lesson"><i class="fa-solid fa-play"></i></button>' +
+            '<div class="gsv-bar"><button type="button" class="gsv-b" data-a="vplay" aria-label="Play or pause" id="gsv-pp"><i class="fa-solid fa-play"></i></button><button type="button" class="gsv-b" data-a="vprev" aria-label="Previous scene"><i class="fa-solid fa-backward-step"></i></button><button type="button" class="gsv-b" data-a="vnext" aria-label="Next scene"><i class="fa-solid fa-forward-step"></i></button>' +
+            '<div class="gsv-prog" id="gsv-prog">' + VP.sc.map((s, i) => '<button type="button" data-a="vgo" data-i="' + i + '" aria-label="Scene ' + (i + 1) + ': ' + s.ttl + '"><i></i></button>').join('') + '</div>' +
+            '<button type="button" class="gsv-b gsv-t" data-a="vspeed" aria-label="Speed" id="gsv-sp">' + SP.rate + '×</button><button type="button" class="gsv-b' + (VP.cc ? ' on' : '') + '" data-a="vcc" aria-label="Captions" id="gsv-cc"><i class="fa-solid fa-closed-captioning"></i></button><button type="button" class="gsv-b" data-a="vfs" aria-label="Full screen"><i class="fa-solid fa-expand"></i></button></div></div>' +
+            '<div class="gsv-scn" id="gsv-scn">' + VP.sc.map((s, i) => '<button type="button" data-a="vgo" data-i="' + i + '"><b>' + (i + 1) + '</b>' + s.ttl + '</button>').join('') + '</div>' +
+            (SP.ok ? '' : '<p class="gs-muted">Your device has no voice for reading aloud, so the video plays with captions only.</p>') + '</div>';
+    };
+    TA.video = () => { if (!VP) return; vShow(0, true); vTrPrefetch(); };
+    function vTrPrefetch() {
+        const l = LG(S.lang); if (!l || !VP) return; const all = [];
+        VP.sc.forEach((s) => s.lines.forEach((x) => { if (x.t) all.push(x.t); }));
+        trBatch(all, l.c).then((r) => { if (!VP) return; all.forEach((t, i) => { if (r[i]) VP.tr[t] = r[i]; }); });
+    }
+    function vShow(i, still) {
+        if (!VP || !EL) return; VP.i = Math.max(0, Math.min(VP.sc.length - 1, i));
+        const s = VP.sc[VP.i], box = $('#gsv-scene', EL); if (!box) return;
+        box.className = 'gsv-scene gsv-k-' + s.k; box.innerHTML = s.html;
+        if (still) $$('.gsv-s', box).forEach((e) => e.classList.add('on'));
+        fitScene();
+        $$('#gsv-prog button', EL).forEach((b, k) => { b.classList.toggle('done', k < VP.i); b.classList.toggle('cur', k === VP.i); const f = b.querySelector('i'); if (f) f.style.width = k < VP.i ? '100%' : '0%'; });
+        $$('#gsv-scn button', EL).forEach((b, k) => b.classList.toggle('on', k === VP.i));
+        cap('', '');
+    }
+    /* a long scene is shrunk to fit the frame, never cut off */
+    function fitScene() {
+        const box = $('#gsv-scene', EL), inner = box && box.firstElementChild; if (!inner) return;
+        inner.style.transform = ''; inner.style.width = '';
+        const cs = getComputedStyle(box), avail = box.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+        const h = inner.scrollHeight; if (h <= avail || avail <= 0) return;
+        const k = Math.max(.55, avail / h); inner.style.transformOrigin = '50% 50%'; inner.style.transform = 'scale(' + k.toFixed(3) + ')';
+    }
+    addEventListener('resize', () => { if (VP && EL) fitScene(); });
+    function cap(t, tr) { const c = $('#gsv-cap', EL); if (!c) return; c.hidden = !VP || !VP.cc || !t; c.querySelector('span').textContent = t || ''; c.querySelector('small').textContent = tr || ''; }
+    function stepOn(n) { $$('#gsv-scene .gsv-s', EL).forEach((e) => { if (+e.dataset.st <= n) e.classList.add('on'); }); }
+    async function vRun() {
+        if (!VP) return; const tok = VP.tok = ++VTOK; VP.on = true; ppIcon();
+        const stg = $('#gsv-stage', EL); if (stg) stg.classList.add('playing');
+        while (VP && tok === VP.tok && VP.i < VP.sc.length) {
+            const s = VP.sc[VP.i]; if (VP.l === 0) vShow(VP.i);
+            const bar = $$('#gsv-prog button', EL)[VP.i];
+            while (VP && tok === VP.tok && VP.l < s.lines.length) {
+                const ln = s.lines[VP.l]; stepOn(ln.s);
+                if (bar) { const f = bar.querySelector('i'); if (f) f.style.width = Math.round((VP.l + 1) / s.lines.length * 100) + '%'; }
+                if (ln.cd) { const cd = $('#gsv-scene .gsv-cd i', EL); for (let k = 3; k > 0 && VP && tok === VP.tok; k--) { if (cd) cd.textContent = k; buzz(4); await sleep(900); } if (!VP || tok !== VP.tok) return; VP.l++; continue; }
+                if (ln.rev) { const o = $('#gsv-scene .gsv-opts', EL); if (o) o.classList.add('rev'); const c = $('#gsv-scene .gsv-cd', EL); if (c) c.classList.remove('on'); }
+                cap(ln.t, VP.tr[ln.t] || '');
+                for (const x of sentences(ln.t)) { if (!VP || tok !== VP.tok) break; await say(x, SP.rate, VP.mute); }
+                if (VP && tok === VP.tok) await sleep(320);
+                if (!VP || tok !== VP.tok) return;
+                VP.l++;
+            }
+            if (!VP || tok !== VP.tok) return;
+            await sleep(700);
+            if (!VP || tok !== VP.tok) return;
+            if (VP.i >= VP.sc.length - 1) { VP.on = false; ppIcon(); cap('', ''); const b = $$('#gsv-prog button', EL)[VP.i]; if (b) b.classList.add('done'); if (stg) stg.classList.remove('playing'); return; }
+            VP.i++; VP.l = 0;
+        }
+    }
+    function ppIcon() { const p = $('#gsv-pp i', EL); if (p) p.className = 'fa-solid ' + (VP && VP.on ? 'fa-pause' : 'fa-play'); const s = $('#gsv-stage', EL); if (s) s.classList.toggle('on', !!(VP && VP.on)); }
+    function vPause() { if (!VP) return; VP.tok = ++VTOK; VP.on = false; hush(); ppIcon(); }
+    function vStop() { if (VP) { VP.tok = ++VTOK; VP.on = false; } hush(); if (D.fullscreenElement && EL && EL.contains(D.fullscreenElement)) try { D.exitFullscreen(); } catch (e) { } }
+    function vGo(i) { if (!VP) return; const was = VP.on; vPause(); VP.i = Math.max(0, Math.min(VP.sc.length - 1, i)); VP.l = 0; vShow(VP.i); if (was) vRun(); else { vShow(VP.i, true); } }
+
+    /* ---------- events ---------- */
+    function onInput(e) { if (e.target.id === 'gs-q') search(e.target.value); }
+    function onKeyIn(e) { if (e.target.id === 'gs-q' && e.key === 'Enter') { const f = $('#gs-res .gs-row', EL); if (f) f.click(); } }
+    function sheet(html) { const s = $('#gs-sheet', EL); if (!s) return; s.innerHTML = html; s.hidden = !html; if (html) { const b = s.querySelector('.on') || s.querySelector('button'); if (b) b.focus(); } }
+    function langSheet() {
+        sheet('<div class="gs-shbg" data-a="shx"></div><div class="gs-shp" role="dialog" aria-label="Translation language"><div class="gs-shh"><b>Translation language</b><small>Lessons stay in English. A translation appears under each part.</small></div><div class="gs-langs">' +
+            '<button type="button" class="' + (!S.lang ? 'on' : '') + '" data-a="setlang" data-l=""><b>🇬🇧</b><span>English only<small>No translation</small></span></button>' +
+            LANGS.map((l) => '<button type="button" class="' + (S.lang === l.c ? 'on' : '') + '" data-a="setlang" data-l="' + l.c + '"><b>' + l.f + '</b><span>' + esc(l.nn) + '<small>' + l.n + '</small></span></button>').join('') + '</div></div>');
+    }
+    async function readLesson() {
+        const t = VIEW && VIEW.a && await topic(VIEW.a.id); if (!t) return;
+        const b = $('[data-a="read"]', EL);
+        if (b && b.classList.contains('on')) { stopSay(); b.classList.remove('on'); b.innerHTML = '<i class="fa-solid fa-volume-high"></i> Listen'; $$('.gs-par', EL).forEach((p) => p.classList.remove('cur')); return; }
+        if (b) { b.classList.add('on'); b.innerHTML = '<i class="fa-solid fa-stop"></i> Stop'; }
+        await sayAll(t.teacher, (i) => { $$('.gs-par', EL).forEach((p) => p.classList.toggle('cur', +p.dataset.pi === i)); const p = $('.gs-par[data-pi="' + i + '"]', EL); if (p && p.scrollIntoView) p.scrollIntoView({ block: 'center', behavior: REDUCED ? 'auto' : 'smooth' }); });
+        if (b && b.isConnected) { b.classList.remove('on'); b.innerHTML = '<i class="fa-solid fa-volume-high"></i> Listen'; }
+    }
+    function onClick(e) {
+        const b = e.target.closest('[data-a]'); if (!b || !EL.contains(b)) return;
+        const a = b.dataset.a;
+        switch (a) {
+            case 'back': back(); break;
+            case 'retry': paint(); break;
+            case 'lang': langSheet(); break;
+            case 'shx': sheet(''); break;
+            case 'setlang': S.lang = b.dataset.l; LSs('gs_lang', S.lang); flag(); sheet(''); if (VIEW && VIEW.v === 'topic' && VIEW.a.tab === 'video') { vPause(); paint(); } else paint(); if (S.lang) toast('Translation: ' + LG(S.lang).n); break;
+            case 'lv': S.lv = b.dataset.v; LSs('gs_lv', S.lv); paint(); break;
+            case 'qclear': { const i = $('#gs-q', EL); if (i) { i.value = ''; i.focus(); } search(''); break; }
+            case 'cat': go('cat', { c: b.dataset.c }); break;
+            case 'list': go('list', { k: b.dataset.k }); break;
+            case 'topic': if (b.dataset.r && VIEW && VIEW.v === 'topic') { stopSay(); vStop(); VIEW = { v: 'topic', a: { id: b.dataset.id, tab: 'lesson' } }; paint(true); } else go('topic', { id: b.dataset.id, tab: 'lesson' }); break;
+            case 'tab': if (VIEW && VIEW.v === 'topic') { stopSay(); vStop(); VIEW.a = { id: VIEW.a.id, tab: b.dataset.t }; if (b.dataset.t === 'quiz' && QZ && (QZ.mode !== 'topic' || QZ.i >= QZ.list.length)) QZ = null; paint(false); const tb = $('.gs-tabs', EL); if (tb) { const m = $('#gs-main', EL); const y = tb.offsetTop - 8; if (m.scrollTop > y) m.scrollTop = y; } } break;
+            case 'fav': { const id = VIEW.a.id; if (FAV.has(id)) FAV.delete(id); else FAV.add(id); LSs('gs_fav', Array.from(FAV)); b.classList.toggle('on', FAV.has(id)); b.setAttribute('aria-pressed', FAV.has(id)); b.innerHTML = '<i class="fa-' + (FAV.has(id) ? 'solid' : 'regular') + ' fa-star"></i>'; toast(FAV.has(id) ? 'Saved to your topics' : 'Removed from saved'); buzz(); break; }
+            case 'say': stopSay(); say(b.dataset.s, SP.rate); buzz(4); break;
+            case 'read': readLesson(); break;
+            case 'readex': topic(VIEW.a.id).then((t) => { const f = VIEW.a.ex || 'all', E = t.examples; const l = f === 'all' ? E.pos.concat(E.neg, E.q) : E[f]; sayAll(l, (i) => { $$('.gs-exr', EL).forEach((r, k) => r.classList.toggle('cur', k === i)); }); }); break;
+            case 'exf': VIEW.a.ex = b.dataset.f; topic(VIEW.a.id).then((t) => { const p = EL && $('#gs-pane', EL); if (!p || !VIEW || VIEW.v !== 'topic') return; p.innerHTML = T.examples(t, VIEW.a); applyTr(); }); break;
+            case 'qopt': {
+                if (!QZ || QZ.ans != null) break; const q = QZ.list[QZ.i], i = +b.dataset.o; QZ.ans = i;
+                if (q.o[i].ok) { QZ.ok++; q.res = 1; buzz(10); } else { QZ.wrong.push(q); q.res = 0; buzz([30, 40, 30]); }
+                qPaint(); break;
+            }
+            case 'qnext': if (!QZ) break; QZ.i++; QZ.ans = null; if (QZ.i >= QZ.list.length) qDone(); qPaint(); { const m = $('#gs-main', EL), c = $('#gs-qz,#gs-qx', EL); if (m && c) { const y = c.getBoundingClientRect().top - m.getBoundingClientRect().top + m.scrollTop - 70; if (m.scrollTop > y) m.scrollTop = Math.max(0, y); } } break;
+            case 'qretry': if (!QZ) break; if (QZ.mode === 'topic') { QZ = null; paint(false); } else { QZ = Object.assign({}, QZ, { list: makeQ(shuffle(QZ.list.map((q) => ({ q: q.q, o: q.o.map((o) => o.t), a: q.o.findIndex((o) => o.ok), why: q.why, tid: q.tid, tt: q.tt })))), i: 0, ok: 0, wrong: [], ans: null }); qPaint(); } break;
+            case 'qretrywrong': if (!QZ) break; QZ = Object.assign({}, QZ, { retry: 1, list: makeQ(QZ.wrong.map((q) => ({ q: q.q, o: q.o.map((o) => o.t), a: q.o.findIndex((o) => o.ok), why: q.why, tid: q.tid, tt: q.tt }))), i: 0, ok: 0, wrong: [], ans: null }); qPaint(); break;
+            case 'test': go('test', {}); break;
+            case 'tset': { const k = b.dataset.k; VIEW.a[k] = k === 'n' ? +b.dataset.v : b.dataset.v; paint(false); break; }
+            case 'tstart': startMix(); break;
+            case 'vplay': if (!VP) break; if (VP.on) vPause(); else { if (VP.i >= VP.sc.length - 1 && VP.l >= VP.sc[VP.i].lines.length) { VP.i = 0; VP.l = 0; } vRun(); } break;
+            case 'vreplay': if (!VP) break; vPause(); VP.i = 0; VP.l = 0; vRun(); break;
+            case 'vprev': vGo(VP ? VP.i - 1 : 0); break;
+            case 'vnext': vGo(VP ? VP.i + 1 : 0); break;
+            case 'vgo': vGo(+b.dataset.i); break;
+            case 'vcc': if (!VP) break; VP.cc = !VP.cc; LSs('gs_cc', VP.cc); b.classList.toggle('on', VP.cc); if (!VP.cc) cap('', ''); break;
+            case 'vspeed': { const r = [0.8, 1, 1.15, 1.3], k = (r.indexOf(SP.rate) + 1) % r.length; SP.rate = r[k]; LSs('gs_rate', SP.rate); b.textContent = SP.rate + '×'; break; }
+            case 'vfs': { const s = $('#gsv-stage', EL); try { if (D.fullscreenElement) D.exitFullscreen(); else if (s.requestFullscreen) s.requestFullscreen(); else if (s.webkitRequestFullscreen) s.webkitRequestFullscreen(); } catch (x) { } break; }
+        }
+    }
+
+    /* ---------- links from the rest of LunaRise ---------- */
+    async function openOld(oldId) {
+        let I = null; try { I = await idx(); } catch (e) { }
+        const t = I && I.find((x) => x.old.indexOf(+oldId) >= 0);
+        if (t) { open(t.id); return; }
+        try { const m = (typeof grammarModules !== 'undefined' ? grammarModules : []).find((x) => String(x.id) === String(oldId)); if (m) S.q = String(m.title).toLowerCase().replace(/\(.*?\)/g, '').trim(); } catch (e) { }
+        open();
+    }
+    /* the rest of LunaRise opens Grammar through these */
+    function hook() {
+        const nv = W.navigateTo;
+        if (typeof nv === 'function' && !nv.__gs) {
+            const w = function (v) { if (v === 'grammar') { open(); return; } return nv.apply(this, arguments); };
+            w.__gs = 1; W.navigateTo = w;
+        }
+        if (typeof W.openGrammarLesson === 'function' && !W.openGrammarLesson.__gs) { const f = function (id) { openOld(id); }; f.__gs = 1; W.openGrammarLesson = f; }
+        if (typeof W.practiceWeakGrammar === 'function' && !W.practiceWeakGrammar.__gs) { const f = function () { open(); idx().then(() => { if (EL && Object.keys(P).some((k) => P[k].b != null && P[k].b < 80)) go('list', { k: 'weak' }); }).catch(() => { }); }; f.__gs = 1; W.practiceWeakGrammar = f; }
+    }
+    hook();
+    if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', hook); else setTimeout(hook, 0);
+    addEventListener('load', () => setTimeout(hook, 50));
+
+    /* ---------- styles ---------- */
+    let CSSD = false;
+    function css() {
+        if (CSSD) return; CSSD = true;
+        const s = D.createElement('style'); s.id = 'gs-css'; s.setAttribute('data-th-skip', '');
+        s.textContent = `
+html.gs-lock,html.gs-lock body{overflow:hidden!important}
+#gs{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;color:#eef0ff;background:#070814;font-family:inherit;opacity:0;transform:translateY(14px) scale(.99);transition:opacity .28s ease,transform .32s cubic-bezier(.2,.8,.2,1);-webkit-tap-highlight-color:transparent}
+#gs.on{opacity:1;transform:none}
+#gs *{box-sizing:border-box}
+#gs button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+#gs button:focus-visible,#gs input:focus-visible{outline:2px solid #a78bfa;outline-offset:2px}
+.gs-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none;background:radial-gradient(120% 80% at 10% -10%,#1d1450 0,transparent 55%),radial-gradient(90% 70% at 110% 10%,#0c2a4a 0,transparent 55%),linear-gradient(#090a1c,#06070f)}
+.gs-bg i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.35}
+.gs-bg i:nth-child(1){width:46vmax;height:46vmax;left:-14vmax;top:-18vmax;background:#6d28d9}
+.gs-bg i:nth-child(2){width:36vmax;height:36vmax;right:-12vmax;top:20vh;background:#0e7490;opacity:.22}
+.gs-bg i:nth-child(3){width:40vmax;height:40vmax;left:20vw;bottom:-26vmax;background:#be185d;opacity:.16}
+.gs-top{position:relative;z-index:2;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 10px;background:linear-gradient(rgba(7,8,20,.92),rgba(7,8,20,.7));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.06)}
+.gs-ib{width:42px;height:42px;border-radius:14px!important;display:grid;place-items:center;background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.08)!important;flex:none;transition:transform .15s}
+.gs-ib:active{transform:scale(.92)}
+.gs-tt{min-width:0;flex:1;display:flex;flex-direction:column}
+.gs-tt b{font-size:17px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gs-tt span{font-size:12px;color:#a5a9c9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gs-lang{display:flex;align-items:center;gap:7px;height:40px;padding:0 12px!important;border-radius:999px!important;background:linear-gradient(135deg,rgba(139,92,246,.22),rgba(99,102,241,.14))!important;border:1px solid rgba(167,139,250,.35)!important;font-size:13px;font-weight:700;flex:none;max-width:46%}
+.gs-lang #gs-flag{display:flex;align-items:center;gap:6px;min-width:0}
+.gs-lang #gs-flag span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gs-lang>i{font-size:10px;opacity:.7}
+.gs-main{position:relative;z-index:1;flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none}
+.gs-main::-webkit-scrollbar{display:none}
+.gs-wrap{max-width:860px;margin:0 auto;padding:16px 14px calc(env(safe-area-inset-bottom,0px) + 40px);animation:gsIn .35s ease both}
+@keyframes gsIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.gs-hero{display:flex;gap:16px;align-items:center;padding:20px;border-radius:26px;background:linear-gradient(135deg,rgba(124,58,237,.38),rgba(37,99,235,.2) 60%,rgba(236,72,153,.18));border:1px solid rgba(255,255,255,.12);box-shadow:0 20px 50px -20px rgba(124,58,237,.55),inset 0 1px 0 rgba(255,255,255,.12);overflow:hidden;position:relative}
+.gs-hero::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.18),transparent 70%);pointer-events:none}
+.gs-hl{flex:1;min-width:0}
+.gs-eyb{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#d8ccff}
+.gs-hero h1{margin:8px 0 6px;font-size:clamp(21px,5.4vw,30px);line-height:1.15;font-weight:900;letter-spacing:-.02em}
+.gs-hero p{margin:0 0 14px;color:#d6d8f0;font-size:14px;line-height:1.5}
+.gs-hr{position:relative;flex:none;display:grid;place-items:center}
+.gs-hrn{position:absolute;text-align:center}
+.gs-hrn b{display:block;font-size:22px;font-weight:900}
+.gs-hrn small{font-size:9.5px;color:#cfd2ee;line-height:1.15;display:block}
+.gs-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px!important;border-radius:14px!important;background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.12)!important;font-weight:750;font-size:14px;transition:transform .15s,background .2s}
+.gs-btn:active{transform:scale(.97)}
+.gs-btn:disabled{opacity:.55;cursor:default}
+.gs-pri{background:linear-gradient(135deg,#8b5cf6,#6366f1)!important;border-color:rgba(255,255,255,.2)!important;box-shadow:0 10px 24px -10px rgba(124,58,237,.9)}
+.gs-sm{min-height:36px;padding:6px 12px!important;font-size:13px}
+.gs-sm.on{background:#f43f5e!important}
+.gs-wide{width:100%;margin-top:14px}
+.gs-search{position:relative;margin:16px 0 12px}
+.gs-search>i{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:#9fa3c7}
+.gs-search input{width:100%;height:52px;border-radius:18px;padding:0 46px 0 44px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:#fff;font:inherit;font-size:15px;outline:none;-webkit-appearance:none;appearance:none}
+.gs-search input::placeholder{color:#8f93b8}
+.gs-search input:focus{border-color:rgba(167,139,250,.7);background:rgba(255,255,255,.1)}
+.gs-search input::-webkit-search-cancel-button{display:none}
+.gs-x0{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:12px!important;display:grid;place-items:center;color:#c7c9e6}
+.gs-chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none;margin-bottom:12px}
+.gs-chips::-webkit-scrollbar{display:none}
+.gs-chips.wrap{flex-wrap:wrap;overflow:visible}
+.gs-chip{flex:none;display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px!important;border-radius:999px!important;background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.1)!important;font-size:13px;font-weight:700;color:#d9dbf2!important;white-space:nowrap}
+.gs-chip small{font-weight:600;opacity:.7;font-size:11px}
+.gs-chip.on{background:var(--c,#8b5cf6)!important;border-color:transparent!important;color:#0b0b18!important}
+.gs-chip:not([style]).on{color:#fff!important}
+.gs-tools{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:8px}
+.gs-tool{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:12px!important;border-radius:18px!important;background:rgba(255,255,255,.05)!important;border:1px solid rgba(255,255,255,.09)!important;text-align:left;min-width:0}
+.gs-tool span{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--c);margin-bottom:4px}
+.gs-tool b{font-size:13.5px}
+.gs-tool small{font-size:11px;color:#9fa3c7;line-height:1.3}
+.gs-h2{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#a9acd0;margin:22px 2px 10px}
+.gs-cats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:640px){.gs-cats{grid-template-columns:repeat(3,1fr)}}
+.gs-cat{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:14px!important;border-radius:20px!important;text-align:left;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 20%,rgba(255,255,255,.04)),rgba(255,255,255,.03))!important;border:1px solid color-mix(in srgb,var(--c) 30%,rgba(255,255,255,.06))!important;min-height:118px;overflow:hidden;transition:transform .15s}
+.gs-cat:active{transform:scale(.97)}
+.gs-ci{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 26%,transparent);color:var(--c);font-size:17px;margin-bottom:6px;flex:none}
+.gs-ci.big{width:56px;height:56px;border-radius:18px;font-size:24px;margin:0}
+.gs-cat b{font-size:15px;line-height:1.2}
+.gs-cat small{font-size:11.5px;color:#a9acd0}
+.gs-cb{position:absolute;left:14px;right:14px;bottom:10px;height:4px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden}
+.gs-cb i{display:block;height:100%;background:var(--c);border-radius:4px}
+.gs-band{display:flex;align-items:center;gap:14px;padding:18px;border-radius:22px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 28%,transparent),rgba(255,255,255,.03));border:1px solid color-mix(in srgb,var(--c) 30%,transparent);margin-bottom:14px}
+.gs-band h1{margin:0;font-size:22px;font-weight:900}
+.gs-band p{margin:4px 0 0;color:#c9cbe6;font-size:13.5px;line-height:1.45}
+.gs-list{display:flex;flex-direction:column;gap:8px}
+.gs-row{display:flex;align-items:center;gap:12px;width:100%;padding:12px!important;border-radius:18px!important;background:rgba(255,255,255,.045)!important;border:1px solid rgba(255,255,255,.08)!important;text-align:left;transition:transform .15s,background .2s}
+.gs-row:active{transform:scale(.985);background:rgba(255,255,255,.08)!important}
+.gs-ri{width:40px;height:40px;flex:none;border-radius:13px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 20%,transparent);color:var(--c)}
+.gs-rt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.gs-rt b{font-size:15px;line-height:1.25}
+.gs-rt small{font-size:12px;color:#9fa3c7;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gs-rr{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex:none}
+.gs-lv{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:7px;font-size:11px;font-weight:900;color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent);border:1px solid color-mix(in srgb,var(--c) 40%,transparent)}
+.gs-st{font-size:11px;font-weight:800;display:inline-flex;gap:4px;align-items:center}
+.gs-st.ok{color:#4ade80}.gs-st.mid{color:#fbbf24}.gs-st.seen{color:#8f93b8;font-weight:600}
+.gs-empty{text-align:center;padding:40px 18px;color:#b9bcdb}
+.gs-empty>i{font-size:30px;color:#a78bfa;margin-bottom:12px}
+.gs-empty b{display:block;font-size:17px;color:#fff;margin-bottom:6px}
+.gs-empty p{margin:0 0 14px;font-size:14px}
+.gs-load{display:flex;gap:8px;justify-content:center;padding:70px 0}
+.gs-load i{width:10px;height:10px;border-radius:50%;background:#a78bfa;animation:gsDot 1s ease-in-out infinite}
+.gs-load i:nth-child(2){animation-delay:.15s}.gs-load i:nth-child(3){animation-delay:.3s}
+@keyframes gsDot{0%,100%{opacity:.3;transform:scale(.7)}50%{opacity:1;transform:scale(1)}}
+.gs-thero{position:relative;padding:18px 18px 16px;border-radius:24px;background:linear-gradient(150deg,color-mix(in srgb,var(--c) 30%,rgba(20,18,50,.9)),rgba(255,255,255,.03));border:1px solid color-mix(in srgb,var(--c) 30%,rgba(255,255,255,.08));overflow:hidden}
+.gs-tm{display:flex;align-items:center;gap:8px}
+.gs-tc{font-size:12px;font-weight:700;color:#d3d5ef;display:inline-flex;gap:6px;align-items:center}
+.gs-tc i{color:var(--c)}
+.gs-fav{margin-left:auto;width:40px;height:40px;border-radius:13px!important;display:grid;place-items:center;background:rgba(255,255,255,.08)!important;color:#cfd2ee;font-size:17px}
+.gs-fav.on{color:#facc15}
+.gs-thero h1{margin:10px 0 6px;font-size:clamp(24px,6.4vw,34px);line-height:1.1;font-weight:900;letter-spacing:-.02em}
+.gs-sum{margin:0;color:#dfe1f6;font-size:15px;line-height:1.55}
+.gs-vcta{display:flex;align-items:center;gap:12px;width:100%;margin-top:14px;padding:10px 12px!important;border-radius:16px!important;background:rgba(0,0,0,.28)!important;border:1px solid rgba(255,255,255,.12)!important;text-align:left;flex-wrap:wrap}
+.gs-vcta span{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#f43f5e,#8b5cf6);box-shadow:0 0 0 6px rgba(244,63,94,.14);flex:none}
+.gs-vcta b{flex:1;font-size:14.5px}
+.gs-vcta small{width:100%;padding-left:54px;margin-top:-10px;color:#b9bcdb;font-size:12px}
+.gs-vcta.wide{margin-top:22px;background:linear-gradient(135deg,rgba(244,63,94,.2),rgba(139,92,246,.2))!important}
+.gs-tabs{position:sticky;top:0;z-index:3;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:12px -14px 0;padding:10px 14px;background:linear-gradient(rgba(7,8,20,.96),rgba(7,8,20,.86));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.gs-tabs::-webkit-scrollbar{display:none}
+.gs-tab{flex:none;display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 14px!important;border-radius:13px!important;background:rgba(255,255,255,.05)!important;border:1px solid rgba(255,255,255,.08)!important;font-size:13.5px;font-weight:750;color:#c4c7e4!important}
+.gs-tab.on{background:#fff!important;color:#151432!important;border-color:#fff!important}
+.gs-tab.on i{color:var(--c)}
+.gs-pane{padding-top:8px;animation:gsIn .3s ease both}
+.gs-card{padding:16px;border-radius:20px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08)}
+.gs-teach{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.03))}
+.gs-teacher{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.gs-teacher>div{flex:1}
+.gs-teacher b{display:block;font-size:15px}
+.gs-teacher small{color:#a9acd0;font-size:12px}
+.gs-av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#a78bfa,#ec4899);font-size:19px;box-shadow:0 0 0 3px rgba(167,139,250,.25)}
+.gs-par{margin:0 0 14px;font-size:15.5px;line-height:1.72;color:#e4e6f8;padding:2px 0 2px 12px;border-left:3px solid transparent;transition:border-color .3s,background .3s;border-radius:2px}
+.gs-par:first-of-type{font-size:16.5px;color:#fff}
+.gs-par.cur{border-left-color:#a78bfa;background:rgba(167,139,250,.08)}
+.gs-tl{display:block;margin-top:6px;font-size:.88em;line-height:1.55;color:#b6f0d8;opacity:.95;font-weight:500}
+.gs-trw::after{content:"";display:block;width:60%;height:8px;margin-top:6px;border-radius:4px;background:linear-gradient(90deg,rgba(255,255,255,.04),rgba(255,255,255,.12),rgba(255,255,255,.04));background-size:200% 100%;animation:gsSh 1.2s linear infinite}
+@keyframes gsSh{from{background-position:100% 0}to{background-position:-100% 0}}
+.gs-uses{display:flex;flex-direction:column;gap:10px}
+.gs-use{display:flex;gap:12px;padding:14px;border-radius:18px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08)}
+.gs-n{width:30px;height:30px;flex:none;border-radius:10px;display:grid;place-items:center;font-weight:900;font-size:14px;background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--c)}
+.gs-use>div{flex:1;min-width:0}
+.gs-ut{display:block;font-size:15px;margin-bottom:2px}
+.gs-ud{margin:0 0 8px;font-size:13.5px;color:#b9bcdb;line-height:1.5}
+.gs-ex{display:flex;align-items:flex-start;gap:8px}
+.gs-ext{flex:1;font-size:15px;line-height:1.5;color:#fff;font-weight:600}
+.gs-say{flex:none;width:32px;height:32px;border-radius:10px!important;display:grid;place-items:center;background:rgba(167,139,250,.16)!important;color:#c4b5fd;font-size:13px;margin-top:-3px}
+.gs-say:active{transform:scale(.9)}
+.gs-cmp{display:flex;flex-direction:column;gap:10px}
+.gs-cmpi{padding:14px;border-radius:18px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08)}
+.gs-cmpab{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:8px}
+@media(min-width:600px){.gs-cmpab{grid-template-columns:1fr 1fr}}
+.gs-cmpab>div{padding:10px;border-radius:12px;background:rgba(0,0,0,.22)}
+.gs-cmpn{margin:0;font-size:13.5px;color:#fcd34d;line-height:1.5}
+.gs-tip{display:flex;gap:10px;align-items:flex-start;padding:8px 0;font-size:14.5px;line-height:1.55;color:#e4e6f8}
+.gs-tip+.gs-tip{border-top:1px solid rgba(255,255,255,.06)}
+.gs-tip>i{color:#facc15;margin-top:4px}
+.gs-forms{display:flex;flex-direction:column;gap:12px}
+.gs-form{padding:14px;border-radius:20px;background:linear-gradient(150deg,color-mix(in srgb,var(--k) 14%,transparent),rgba(255,255,255,.03));border:1px solid color-mix(in srgb,var(--k) 35%,transparent)}
+.gs-fk{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.gs-fk span{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--k);color:#06101a;font-size:13px}
+.gs-fk b{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--k)}
+.gs-fx{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:12px}
+.gs-fc{padding:7px 11px;border-radius:11px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.12);font-weight:800;font-size:14px}
+.gs-plus{font-style:normal;font-weight:900;color:var(--k)}
+.gs-fe{padding:10px;border-radius:12px;background:rgba(0,0,0,.22)}
+.gs-tw{overflow-x:auto;border-radius:16px;border:1px solid rgba(255,255,255,.1)}
+.gs-tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:420px}
+.gs-tbl th,.gs-tbl td{padding:11px 12px;text-align:left;border-bottom:1px solid rgba(255,255,255,.07);vertical-align:top}
+.gs-tbl thead th{background:rgba(255,255,255,.07);font-size:12px;letter-spacing:.04em;color:#c8cbe8}
+.gs-tbl tbody th{color:var(--c);font-weight:900}
+.gs-tbl tr:last-child td,.gs-tbl tr:last-child th{border-bottom:0}
+.gs-sig{display:flex;flex-wrap:wrap;gap:8px}
+.gs-sig span{padding:7px 12px;border-radius:999px;background:rgba(250,204,21,.12);border:1px solid rgba(250,204,21,.3);color:#fde68a;font-weight:700;font-size:13px}
+.gs-seg{display:flex;gap:4px;padding:4px;border-radius:15px;background:rgba(255,255,255,.06);margin-bottom:12px}
+.gs-seg button{flex:1;height:38px;border-radius:11px!important;font-size:13.5px;font-weight:800;color:#c4c7e4}
+.gs-seg button.on{background:#fff;color:#151432}
+.gs-exs{display:flex;flex-direction:column;gap:8px}
+.gs-exr{display:flex;align-items:flex-start;gap:10px;padding:12px;border-radius:16px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.07);border-left:3px solid var(--k);transition:background .3s}
+.gs-exr.cur{background:rgba(167,139,250,.14)}
+.gs-exn{font-size:11px;color:#8f93b8;font-weight:800;width:16px;padding-top:7px;flex:none}
+.gs-exk{width:24px;height:24px;flex:none;border-radius:8px;display:grid;place-items:center;font-weight:900;background:color-mix(in srgb,var(--k) 22%,transparent);color:var(--k);margin-top:4px}
+.gs-exr .gs-ex{flex:1;min-width:0}
+.gs-lead{margin:4px 2px 12px;color:#b9bcdb;font-size:14px}
+.gs-mks{display:flex;flex-direction:column;gap:10px}
+.gs-mk{position:relative;padding:14px 14px 12px 44px;border-radius:18px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08)}
+.gs-mkn{position:absolute;left:12px;top:14px;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:11px;font-weight:900;background:rgba(255,255,255,.08);color:#a9acd0}
+.gs-mkw,.gs-mkr{display:flex;align-items:flex-start;gap:8px;font-size:15px;line-height:1.45}
+.gs-mkw{color:#fda4af;margin-bottom:6px}
+.gs-mkw s{text-decoration-thickness:2px;text-decoration-color:rgba(244,63,94,.8)}
+.gs-mkw>i{color:#f43f5e;margin-top:4px}
+.gs-mkr{color:#bbf7d0;font-weight:700}
+.gs-mkr>i{color:#22c55e;margin-top:4px}
+.gs-mkr>span{flex:1}
+.gs-mky{margin:8px 0 0;font-size:13px;color:#b9bcdb;line-height:1.5}
+.gs-qhd{display:flex;justify-content:space-between;font-size:13px;font-weight:800;color:#c4c7e4;margin:4px 2px 8px}
+.gs-qsc{color:#4ade80}
+.gs-qbar{height:6px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden;margin-bottom:12px}
+.gs-qbar i{display:block;height:100%;background:linear-gradient(90deg,#8b5cf6,#22d3ee);border-radius:6px;transition:width .4s}
+.gs-qt{display:inline-block;font-size:11px;font-weight:800;color:#c4b5fd;background:rgba(167,139,250,.14);padding:4px 9px;border-radius:8px;margin-bottom:10px}
+.gs-qq{margin:0 0 14px;font-size:18px;font-weight:800;line-height:1.45}
+.gs-qq.sm{font-size:15px;margin-bottom:8px}
+.gs-opts{display:flex;flex-direction:column;gap:9px}
+.gs-opt{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:10px 12px!important;border-radius:15px!important;background:rgba(255,255,255,.06)!important;border:1.5px solid rgba(255,255,255,.1)!important;text-align:left;font-size:15.5px;font-weight:650;transition:transform .15s,background .2s,border-color .2s}
+.gs-opt span{width:30px;height:30px;flex:none;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.08);font-weight:900;font-size:13px}
+.gs-opt:not(:disabled):active{transform:scale(.98)}
+.gs-opt.ok{background:rgba(34,197,94,.18)!important;border-color:#22c55e!important}
+.gs-opt.ok span{background:#22c55e;color:#04120a}
+.gs-opt.no{background:rgba(244,63,94,.16)!important;border-color:#f43f5e!important;animation:gsShake .35s}
+.gs-opt.no span{background:#f43f5e}
+.gs-opt.dim{opacity:.5}
+.gs-opt:disabled{cursor:default}
+@keyframes gsShake{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.gs-why{margin-top:12px;padding:12px;border-radius:14px;font-size:14px;line-height:1.5}
+.gs-why b{display:flex;gap:7px;align-items:center;margin-bottom:4px}
+.gs-why p{margin:0;color:#dfe1f6}
+.gs-why.ok{background:rgba(34,197,94,.12);color:#86efac}
+.gs-why.no{background:rgba(244,63,94,.12);color:#fda4af}
+.gs-res{text-align:center}
+.gs-rring{position:relative;display:inline-grid;place-items:center;margin:6px 0 8px}
+.gs-rring>div{position:absolute}
+.gs-rring b{display:block;font-size:30px;font-weight:900}
+.gs-rring small{color:#b9bcdb;font-weight:700}
+.gs-res h2{font-size:18px;margin:6px 0 4px}
+.gs-muted{color:#a9acd0;font-size:13px;margin:6px 0}
+.gs-resb{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.gs-link{margin-top:8px;color:#c4b5fd;font-weight:800;font-size:13px;display:inline-flex;gap:6px;align-items:center}
+.gs-np{display:flex;justify-content:space-between;gap:10px;margin-top:26px}
+.gs-npb{display:flex;align-items:center;gap:10px;max-width:49%;padding:12px!important;border-radius:16px!important;background:rgba(255,255,255,.05)!important;border:1px solid rgba(255,255,255,.08)!important;text-align:left;font-size:13.5px;font-weight:750}
+.gs-npb.nx{margin-left:auto;text-align:right}
+.gs-npb small{display:block;font-size:11px;color:#8f93b8;font-weight:700}
+.gs-sheet{position:absolute;inset:0;z-index:10}
+.gs-shbg{position:absolute;inset:0;background:rgba(0,0,0,.55);animation:gsFade .2s both}
+@keyframes gsFade{from{opacity:0}}
+.gs-shp{position:absolute;left:0;right:0;bottom:0;max-height:82%;overflow:auto;padding:18px 14px calc(env(safe-area-inset-bottom,0px) + 18px);border-radius:26px 26px 0 0;background:#12132a;border-top:1px solid rgba(255,255,255,.12);animation:gsUp .3s cubic-bezier(.2,.8,.2,1) both;max-width:620px;margin:0 auto}
+@keyframes gsUp{from{transform:translateY(40px);opacity:0}}
+.gs-shh b{display:block;font-size:18px}
+.gs-shh small{color:#a9acd0;font-size:13px}
+.gs-langs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.gs-langs button{display:flex;align-items:center;gap:10px;padding:10px 12px!important;border-radius:14px!important;background:rgba(255,255,255,.05)!important;border:1px solid rgba(255,255,255,.08)!important;text-align:left}
+.gs-langs button b{font-size:22px}
+.gs-langs button span{display:flex;flex-direction:column;font-weight:750;font-size:14px}
+.gs-langs button small{font-weight:600;color:#9fa3c7;font-size:11.5px}
+.gs-langs button.on{border-color:#a78bfa!important;background:rgba(167,139,250,.16)!important}
+.gs-burst{position:absolute;left:50%;top:40%;z-index:20;pointer-events:none}
+.gs-burst i{position:absolute;width:9px;height:14px;border-radius:3px;background:hsl(var(--h),90%,62%);animation:gsB 1.4s cubic-bezier(.2,.7,.3,1) var(--d) both}
+@keyframes gsB{from{transform:translate(0,0) rotate(0)}to{transform:translate(calc(var(--x)*46vw),calc(var(--y)*-1*50vh + 30vh)) rotate(720deg);opacity:0}}
+/* video */
+.gsv{margin-top:6px}
+.gsv-stage{position:relative;aspect-ratio:16/10;border-radius:22px;overflow:hidden;background:#0b0820;border:1px solid rgba(255,255,255,.12);box-shadow:0 24px 60px -24px rgba(0,0,0,.9);isolation:isolate}
+@media(max-width:520px){.gsv-stage{aspect-ratio:4/5}}
+.gsv-stage:fullscreen{aspect-ratio:auto;border-radius:0;width:100vw;height:100vh}
+.gsv-bgx{position:absolute;inset:0;z-index:0;background:radial-gradient(90% 70% at 20% 10%,color-mix(in srgb,var(--c) 55%,transparent),transparent 60%),radial-gradient(80% 60% at 90% 90%,rgba(236,72,153,.35),transparent 60%),linear-gradient(160deg,#130f35,#07061a)}
+.gsv-bgx i{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.5;animation:gvTw 4s ease-in-out infinite}
+.gsv-bgx i:nth-child(1){left:12%;top:20%}.gsv-bgx i:nth-child(2){left:78%;top:14%;animation-delay:1.2s}.gsv-bgx i:nth-child(3){left:64%;top:70%;animation-delay:2.1s}
+.gsv-bgx b{position:absolute;width:70%;aspect-ratio:1;right:-25%;bottom:-35%;border-radius:50%;border:1px solid rgba(255,255,255,.12);animation:gvSpin 40s linear infinite}
+.gsv-bgx b::after{content:"";position:absolute;width:14px;height:14px;border-radius:50%;background:var(--c);top:12%;left:12%;box-shadow:0 0 20px var(--c)}
+@keyframes gvTw{50%{opacity:.1;transform:scale(.5)}}
+@keyframes gvSpin{to{transform:rotate(360deg)}}
+.gsv-scene{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:center;padding:6% 7% 70px}
+.gsv-s{opacity:0;transform:translateY(14px) scale(.98);transition:opacity .55s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.gsv-s.on{opacity:1;transform:none}
+.gsv-tag{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.12);font-weight:800;font-size:clamp(11px,2.4vw,14px);margin-bottom:14px;letter-spacing:.02em}
+.gsv-intro{text-align:center;display:flex;flex-direction:column;align-items:center}
+.gsv-badge{padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.14);font-weight:800;font-size:clamp(11px,2.4vw,14px);letter-spacing:.06em;text-transform:uppercase}
+.gsv-big{margin:14px 0 10px;font-size:clamp(28px,7.5vw,58px);font-weight:900;line-height:1.05;letter-spacing:-.03em;background:linear-gradient(120deg,#fff,color-mix(in srgb,var(--c) 60%,#fff));-webkit-background-clip:text;background-clip:text;color:transparent}
+.gsv-hook{font-size:clamp(15px,3.6vw,22px);line-height:1.45;color:#e9e6ff;max-width:30em;margin:0}
+.gsv-story p{font-size:clamp(15px,3.7vw,23px);line-height:1.5;margin:0 0 10px;color:#fff;font-weight:600}
+.gsv-use{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.08);margin-bottom:8px}
+.gsv-use>b{width:30px;height:30px;flex:none;border-radius:10px;display:grid;place-items:center;background:var(--c);color:#0b0820}
+.gsv-use strong{display:block;font-size:clamp(14px,3.2vw,19px)}
+.gsv-use em{font-style:normal;color:#d4d0f5;font-size:clamp(13px,2.9vw,17px)}
+.gsv-frow{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.gsv-fk{width:34px;height:34px;flex:none;border-radius:11px;display:grid;place-items:center;background:var(--k);color:#06101a}
+.gsv-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gsv-chips span{padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.12);font-weight:800;font-size:clamp(12px,2.9vw,17px)}
+.gsv-frow.on .gsv-chips span{animation:gvPop .5s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--j)*120ms)}
+@keyframes gvPop{from{transform:scale(.4);opacity:0}}
+.gsv-chips i{font-style:normal;color:var(--k);font-weight:900}
+.gsv-frow em{display:block;font-style:normal;margin-top:6px;color:#d4d0f5;font-size:clamp(13px,2.9vw,17px)}
+.gsv-exr{display:flex;gap:12px;align-items:center;padding:11px 14px;border-radius:15px;background:rgba(255,255,255,.08);border-left:4px solid var(--k);margin-bottom:9px;font-size:clamp(15px,3.4vw,21px);font-weight:700}
+.gsv-exr b{color:var(--k);font-size:1.2em}
+.gsv-mkr{margin-bottom:12px}
+.gsv-w,.gsv-r{display:flex;gap:10px;align-items:center;font-size:clamp(14px,3.3vw,20px);padding:6px 0}
+.gsv-w{color:#fda4af}.gsv-w i{color:#f43f5e}
+.gsv-w.on s{animation:gvStrike .6s ease both}
+@keyframes gvStrike{from{text-decoration-color:transparent}to{text-decoration-color:#f43f5e}}
+.gsv-w s{text-decoration-thickness:3px}
+.gsv-r{color:#bbf7d0;font-weight:800}.gsv-r i{color:#22c55e}
+.gsv-mn{text-align:center;display:flex;flex-direction:column;align-items:center}
+.gsv-mnb{font-size:clamp(20px,5vw,36px);font-weight:900;line-height:1.3;padding:18px 22px;border-radius:22px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 45%,transparent),rgba(236,72,153,.3));border:1px solid rgba(255,255,255,.2);box-shadow:0 0 50px -10px var(--c)}
+.gsv-q{font-size:clamp(17px,4vw,26px);font-weight:800;margin:0 0 14px}
+.gsv-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gsv-opts span{display:flex;gap:8px;align-items:center;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.09);font-weight:700;font-size:clamp(13px,3vw,18px);transition:background .4s,opacity .4s,transform .4s}
+.gsv-opts span b{width:26px;height:26px;flex:none;border-radius:8px;display:grid;place-items:center;background:rgba(255,255,255,.14);font-size:12px}
+.gsv-opts.rev span{opacity:.4}
+.gsv-opts.rev span.ok{opacity:1;background:rgba(34,197,94,.3);transform:scale(1.04);box-shadow:0 0 0 2px #22c55e}
+.gsv-cd{position:absolute;right:7%;top:8%;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);font-size:28px;font-weight:900}
+.gsv-cd i{font-style:normal}
+.gsv-why{margin:14px 0 0;color:#d4d0f5;font-size:clamp(13px,3vw,18px)}
+.gsv-out{text-align:center;display:flex;flex-direction:column;align-items:center}
+.gsv-star{width:70px;height:70px;border-radius:50%;display:grid;place-items:center;font-size:30px;color:#facc15;background:rgba(250,204,21,.14);margin-bottom:14px}
+.gsv-big2{font-size:clamp(18px,4.6vw,30px);font-weight:900;line-height:1.35;margin:0 0 18px;max-width:22em}
+.gsv-endb{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.gsv-cap{position:absolute;left:5%;right:5%;bottom:64px;z-index:3;text-align:center;pointer-events:none}
+.gsv-cap span{display:inline;padding:4px 10px;border-radius:9px;background:rgba(0,0,0,.66);font-size:clamp(13px,3vw,17px);line-height:1.7;-webkit-box-decoration-break:clone;box-decoration-break:clone;font-weight:600}
+.gsv-cap small{display:block;margin-top:4px;color:#a7f3d0;font-size:clamp(12px,2.7vw,15px);text-shadow:0 1px 4px #000}
+.gsv-cap small:empty{display:none}
+.gsv-big-play{position:absolute;z-index:4;left:50%;top:44%;transform:translate(-50%,-50%);width:78px;height:78px;border-radius:50%!important;background:linear-gradient(135deg,#f43f5e,#8b5cf6)!important;font-size:28px;display:grid;place-items:center;box-shadow:0 0 0 12px rgba(255,255,255,.1),0 14px 40px rgba(0,0,0,.6);transition:opacity .3s,transform .3s}
+.gsv-big-play i{margin-left:4px}
+.gsv-stage.on .gsv-big-play,.gsv-stage.playing .gsv-big-play{opacity:0;pointer-events:none;transform:translate(-50%,-50%) scale(.8)}
+.gsv-stage:not(.playing) .gsv-scene{filter:saturate(.9)}
+.gsv-bar{position:absolute;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;gap:4px;padding:8px 10px;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.gsv-b{width:38px;height:38px;flex:none;border-radius:11px!important;display:grid;place-items:center;color:#fff;font-size:14px}
+.gsv-b.gsv-t{width:auto;padding:0 8px!important;font-weight:800;font-size:12.5px}
+.gsv-b.on{color:#a7f3d0}
+.gsv-prog{flex:1;display:flex;gap:3px;align-items:center;min-width:0}
+.gsv-prog button{flex:1;height:22px;display:flex;align-items:center;padding:0!important}
+.gsv-prog button::before{content:"";position:absolute}
+.gsv-prog button{position:relative}
+.gsv-prog button::after{content:"";position:absolute;left:0;right:0;top:9px;height:4px;border-radius:3px;background:rgba(255,255,255,.22)}
+.gsv-prog button i{position:absolute;left:0;top:9px;height:4px;border-radius:3px;background:#fff;z-index:1;width:0;transition:width .5s}
+.gsv-prog button.done i{width:100%!important}
+.gsv-scn{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:10px;padding-bottom:4px}
+.gsv-scn::-webkit-scrollbar{display:none}
+.gsv-scn button{flex:none;display:flex;gap:6px;align-items:center;height:34px;padding:0 11px!important;border-radius:11px!important;background:rgba(255,255,255,.05)!important;border:1px solid rgba(255,255,255,.08)!important;font-size:12.5px;font-weight:750;color:#c4c7e4}
+.gsv-scn button b{font-size:11px;color:#8f93b8}
+.gsv-scn button.on{background:rgba(167,139,250,.2)!important;border-color:#a78bfa!important;color:#fff}
+@media(prefers-reduced-motion:reduce){#gs *{animation:none!important;transition:none!important}.gsv-s{opacity:1;transform:none}}
+@media(min-width:900px){.gs-wrap{padding-top:22px}.gs-tools{gap:12px}}
+`;
+        D.head.appendChild(s);
+    }
+
+    W.GS = { open, close, openOld, _idx: idx, _topic: topic };
+})();

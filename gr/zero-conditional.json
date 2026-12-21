@@ -1,0 +1,473 @@
+{
+  "id": "zero-conditional",
+  "title": "Zero conditional",
+  "level": "A2",
+  "cat": "Conditionals",
+  "summary": "The zero conditional (if + present simple, present simple) describes facts, general truths and things that always happen in a certain situation.",
+  "teacher": [
+    "Some things in life always happen in the same way. If you heat ice, it melts. If you don't water plants, they die. If I drink coffee at night, I can't sleep. For these 'always true' situations, English uses the zero conditional. It is the easiest conditional to learn, and you use it all the time to explain how things work, give instructions and talk about your habits.",
+    "What does it mean? The zero conditional shows a cause and its result that is always or usually the same. It is not about one special moment in the future; it is about a rule. Science facts, nature, machines and personal routines are perfect examples: 'If you press this button, the light turns on.' 'If my son is tired, he gets angry.'",
+    "Building it is very easy: use the Present Simple in both parts. If + present simple, present simple. 'If it rains, the streets get wet.' You can also put the result first and the 'if' part second, but then you don't need a comma: 'The streets get wet if it rains.' When the 'if' part comes first, we usually add a comma in the middle.",
+    "Here is a useful secret: in the zero conditional, 'if' means almost the same as 'when' or 'whenever'. 'If I'm late, my boss gets angry' and 'When I'm late, my boss gets angry' are nearly the same. You can also use an imperative in the result part for instructions: 'If you feel sick, call the nurse.' Be careful not to use will here. 'If you heat water, it will boil' is possible, but for general facts the present simple sounds more natural and scientific.",
+    "Try this: think of five facts about your body, your city or your phone, and say them as zero conditionals. 'If I don't eat breakfast, I get a headache.' 'If my phone gets cold, the battery dies quickly.' Real sentences about your own life are the best way to remember any grammar. Well done for starting your journey into conditionals!"
+  ],
+  "uses": [
+    {
+      "t": "Scientific facts",
+      "d": "Things that are always true in nature or science.",
+      "e": "If you mix red and blue, you get purple."
+    },
+    {
+      "t": "General truths",
+      "d": "Situations that always have the same result.",
+      "e": "If people don't sleep enough, they feel tired."
+    },
+    {
+      "t": "Habits and routines",
+      "d": "Personal results that always happen.",
+      "e": "If I drink coffee after six, I can't sleep."
+    },
+    {
+      "t": "Instructions",
+      "d": "If + present simple, then an imperative.",
+      "e": "If the alarm rings, leave the building."
+    },
+    {
+      "t": "How things work",
+      "d": "Explaining machines and technology.",
+      "e": "If you press this button, the screen turns off."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "If + subject + present simple, subject + present simple",
+      "e": "If you heat ice, it melts."
+    },
+    {
+      "k": "-",
+      "f": "If + subject + don't/doesn't + verb, subject + present simple (or the negative in the result)",
+      "e": "If plants don't get water, they die."
+    },
+    {
+      "k": "?",
+      "f": "What happens / Do + subject + base verb + if + present simple?",
+      "e": "What happens if you press this button?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "If-clause",
+      "Main clause"
+    ],
+    "rows": [
+      [
+        "Tense",
+        "present simple",
+        "present simple (or imperative)"
+      ],
+      [
+        "Example",
+        "If water reaches 0°C,",
+        "it freezes."
+      ],
+      [
+        "Instruction",
+        "If you feel ill,",
+        "stay at home."
+      ],
+      [
+        "Order swapped",
+        "Water freezes",
+        "if it reaches 0°C. (no comma)"
+      ]
+    ]
+  },
+  "signals": [
+    "if",
+    "when",
+    "whenever",
+    "always",
+    "every time",
+    "usually",
+    "in general"
+  ],
+  "examples": {
+    "pos": [
+      "If you heat water to 100 degrees, it boils.",
+      "If I eat too much chocolate, I feel sick.",
+      "If it rains in spring, the flowers grow quickly.",
+      "My dog barks if someone knocks on the door.",
+      "If you mix yellow and blue, you get green.",
+      "If my sister is stressed, she goes for a run.",
+      "If the traffic is bad, I take the metro."
+    ],
+    "neg": [
+      "If you don't water plants, they die.",
+      "If I don't drink coffee in the morning, I can't concentrate.",
+      "If babies don't sleep, they cry a lot.",
+      "My laptop doesn't start if the battery is empty.",
+      "If you don't use a password, anyone can open your files.",
+      "If it doesn't rain for months, the river dries up.",
+      "If my brother doesn't eat breakfast, he gets angry."
+    ],
+    "q": [
+      "What happens if you put metal in a microwave?",
+      "Do you get a headache if you don't drink enough water?",
+      "What do you do if you can't sleep?",
+      "Does your phone get hot if you play games for a long time?",
+      "Where do you go if you need some quiet time?",
+      "What happens if you forget your password?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "If you heat ice, it will melts.",
+      "r": "If you heat ice, it melts.",
+      "why": "For general facts, use the present simple in both parts."
+    },
+    {
+      "w": "If you will heat water, it boils.",
+      "r": "If you heat water, it boils.",
+      "why": "Don't use will in the if-clause."
+    },
+    {
+      "w": "If it rain, the ground gets wet.",
+      "r": "If it rains, the ground gets wet.",
+      "why": "It needs the -s form: rains."
+    },
+    {
+      "w": "If I don't sleep, I am get tired.",
+      "r": "If I don't sleep, I get tired.",
+      "why": "Don't add am before a present simple verb."
+    },
+    {
+      "w": "If you mixed red and white, you get pink.",
+      "r": "If you mix red and white, you get pink.",
+      "why": "Both parts are present simple for facts."
+    },
+    {
+      "w": "If people doesn't eat, they get weak.",
+      "r": "If people don't eat, they get weak.",
+      "why": "People is plural, so use don't."
+    },
+    {
+      "w": "Water boils, if you heat it.",
+      "r": "Water boils if you heat it.",
+      "why": "No comma when the if-clause comes second."
+    },
+    {
+      "w": "If you will feel sick, call the nurse.",
+      "r": "If you feel sick, call the nurse.",
+      "why": "Use the present simple, not will, after if."
+    },
+    {
+      "w": "What happen if you press this?",
+      "r": "What happens if you press this?",
+      "why": "What is singular here, so add -s."
+    },
+    {
+      "w": "If the baby is hungry, she cry.",
+      "r": "If the baby is hungry, she cries.",
+      "why": "She needs the -s form."
+    },
+    {
+      "w": "If you don't eats, you get hungry.",
+      "r": "If you don't eat, you get hungry.",
+      "why": "After don't, use the base verb."
+    },
+    {
+      "w": "If you touch fire, you burned.",
+      "r": "If you touch fire, you get burned.",
+      "why": "The result needs a present simple verb."
+    },
+    {
+      "w": "What does happen if you drop it?",
+      "r": "What happens if you drop it?",
+      "why": "Subject questions with what don't use does."
+    },
+    {
+      "w": "If I am drink milk, I feel ill.",
+      "r": "If I drink milk, I feel ill.",
+      "why": "Present simple has no am before the verb."
+    },
+    {
+      "w": "If metal gets hot, it expand.",
+      "r": "If metal gets hot, it expands.",
+      "why": "It needs -s: expands."
+    },
+    {
+      "w": "Plants die if they not get light.",
+      "r": "Plants die if they don't get light.",
+      "why": "Make the negative with don't."
+    },
+    {
+      "w": "If you will press here, the door opens.",
+      "r": "If you press here, the door opens.",
+      "why": "No will after if in the zero conditional."
+    },
+    {
+      "w": "If my cat see a bird, she runs.",
+      "r": "If my cat sees a bird, she runs.",
+      "why": "My cat = it/she, so add -s."
+    },
+    {
+      "w": "Do you feel sad if it rain?",
+      "r": "Do you feel sad if it rains?",
+      "why": "It rains: third-person -s."
+    },
+    {
+      "w": "If you freeze water, it became ice.",
+      "r": "If you freeze water, it becomes ice.",
+      "why": "Use the present simple, not the past."
+    }
+  ],
+  "tips": [
+    "Zero conditional = zero surprise: the result always happens.",
+    "Present + present: no will, no would.",
+    "If you can replace if with when or whenever, it's probably a zero conditional.",
+    "Comma rule: If-clause first, use a comma. If-clause second, no comma.",
+    "For instructions, use an imperative in the result: If it's broken, call us."
+  ],
+  "compare": [
+    {
+      "a": "If you heat ice, it melts.",
+      "b": "If it's sunny tomorrow, we'll go to the beach.",
+      "n": "Zero = always true; first conditional = one possible future situation."
+    },
+    {
+      "a": "If I'm tired, I go to bed early.",
+      "b": "When I'm tired, I go to bed early.",
+      "n": "In the zero conditional, if and when mean almost the same."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "If you heat ice, it ___.",
+      "o": [
+        "melts",
+        "will melting",
+        "melted",
+        "melt"
+      ],
+      "a": 0,
+      "why": "Present simple with it: melts."
+    },
+    {
+      "q": "If you ___ water at 0°C, it freezes.",
+      "o": [
+        "will keep",
+        "keep",
+        "kept",
+        "keeping"
+      ],
+      "a": 1,
+      "why": "Present simple in the if-clause."
+    },
+    {
+      "q": "Plants die if they ___ get water.",
+      "o": [
+        "doesn't",
+        "aren't",
+        "don't",
+        "not"
+      ],
+      "a": 2,
+      "why": "They + don't."
+    },
+    {
+      "q": "Which sentence is a zero conditional?",
+      "o": [
+        "If it rains, I'll stay home.",
+        "If I were rich, I'd travel.",
+        "If I had known, I'd have come.",
+        "If you mix blue and yellow, you get green."
+      ],
+      "a": 3,
+      "why": "Present + present for a fact."
+    },
+    {
+      "q": "What ___ if you press this button?",
+      "o": [
+        "happens",
+        "happen",
+        "does happen",
+        "happening"
+      ],
+      "a": 0,
+      "why": "Subject question with what: happens."
+    },
+    {
+      "q": "If my brother ___ breakfast, he gets a headache.",
+      "o": [
+        "don't eat",
+        "doesn't eat",
+        "not eat",
+        "isn't eat"
+      ],
+      "a": 1,
+      "why": "He + doesn't + base verb."
+    },
+    {
+      "q": "If you feel dizzy, ___ down.",
+      "o": [
+        "you will sit",
+        "sat",
+        "sit",
+        "sitting"
+      ],
+      "a": 2,
+      "why": "Instruction: imperative sit."
+    },
+    {
+      "q": "Which sentence has the correct punctuation?",
+      "o": [
+        "If you heat water it boils.",
+        "Water boils, if you heat it.",
+        "Water boils if, you heat it.",
+        "If you heat water, it boils."
+      ],
+      "a": 3,
+      "why": "Comma after the if-clause when it comes first."
+    },
+    {
+      "q": "If people don't sleep, they ___ tired.",
+      "o": [
+        "get",
+        "gets",
+        "got",
+        "will getting"
+      ],
+      "a": 0,
+      "why": "They + get (present simple)."
+    },
+    {
+      "q": "Which word can replace 'if' in 'If I'm late, my boss gets angry'?",
+      "o": [
+        "Unless",
+        "When",
+        "Because",
+        "Although"
+      ],
+      "a": 1,
+      "why": "In zero conditionals, if ≈ when."
+    },
+    {
+      "q": "If it ___ a lot, the river floods.",
+      "o": [
+        "rain",
+        "will rain",
+        "rains",
+        "rained"
+      ],
+      "a": 2,
+      "why": "It + rains."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "If you will drop glass, it breaks.",
+        "If you drop glass, it will breaks.",
+        "If you dropped glass, it breaks.",
+        "If you drop glass, it breaks."
+      ],
+      "a": 3,
+      "why": "Present + present."
+    },
+    {
+      "q": "My cat ___ if I open the fridge.",
+      "o": [
+        "runs",
+        "run",
+        "running",
+        "ran to"
+      ],
+      "a": 0,
+      "why": "My cat = it: runs."
+    },
+    {
+      "q": "___ you get nervous if you speak in public?",
+      "o": [
+        "Are",
+        "Do",
+        "Does",
+        "Will"
+      ],
+      "a": 1,
+      "why": "Present simple question with you: Do."
+    },
+    {
+      "q": "If you mix oil and water, they ___ mix.",
+      "o": [
+        "doesn't",
+        "aren't",
+        "don't",
+        "won't to"
+      ],
+      "a": 2,
+      "why": "They + don't."
+    },
+    {
+      "q": "Which sentence talks about a habit?",
+      "o": [
+        "If I'm stressed, I listen to music.",
+        "If I win, I'll buy a car.",
+        "If I had time, I'd paint.",
+        "If I'd known, I'd have called."
+      ],
+      "a": 0,
+      "why": "Zero conditional for a repeated habit."
+    },
+    {
+      "q": "If the battery ___ empty, the laptop doesn't start.",
+      "o": [
+        "are",
+        "be",
+        "were",
+        "is"
+      ],
+      "a": 3,
+      "why": "The battery is: present simple."
+    },
+    {
+      "q": "If you touch a hot pan, you ___ burned.",
+      "o": [
+        "got",
+        "get",
+        "will got",
+        "gets"
+      ],
+      "a": 1,
+      "why": "You + get."
+    },
+    {
+      "q": "Which tense is in BOTH parts of a zero conditional?",
+      "o": [
+        "Past simple",
+        "Future simple",
+        "Present simple",
+        "Present perfect"
+      ],
+      "a": 2,
+      "why": "If + present simple, present simple."
+    },
+    {
+      "q": "If you don't save your work, you ___ it.",
+      "o": [
+        "lost",
+        "loses",
+        "losing",
+        "lose"
+      ],
+      "a": 3,
+      "why": "You + lose (present simple)."
+    }
+  ],
+  "video": {
+    "hook": "What happens if you drop a cat? It lands on its feet. Every time. That's the zero conditional!",
+    "story": "Professor Zero is a scientist who never gets surprised. If she heats ice, it melts. If she drops an apple, it falls. If her cat sees the fridge open, it runs to the kitchen. Her lab assistant asks, 'Will it happen again tomorrow?' She smiles: 'If it's true, it's always true. Zero surprises.'",
+    "mnemonic": "Zero surprise: present in, present out!",
+    "outro": "If + present, present: facts and habits that always happen. Zero surprises!"
+  }
+}

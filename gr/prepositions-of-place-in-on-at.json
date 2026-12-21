@@ -1,0 +1,493 @@
+{
+  "id": "prepositions-of-place-in-on-at",
+  "title": "Prepositions of place: in, on, at",
+  "level": "A1",
+  "cat": "Basics",
+  "summary": "In, on and at show where something is: in for inside a space, on for a surface or line, at for a point or a place where an activity happens.",
+  "teacher": [
+    "'Where are you?' It is one of the first questions on every phone call. 'I'm at the station.' 'My keys are on the table.' 'She lives in Manchester.' These three small words help you describe the world around you, give directions and find lost things. You will hear them in every conversation, so it is worth getting them right from the start.",
+    "Here is the big idea. In means inside something with borders or walls: in a box, in the kitchen, in a car, in London, in Japan. On means touching a surface or a line: on the wall, on the floor, on the sofa, on the bus, on a street. At means a specific point or a place where we do something: at the door, at the bus stop, at work, at school, at a party.",
+    "To use them, put the preposition before the place, usually with an article: 'The milk is in the fridge.' 'There's a picture on the wall.' 'I'll wait for you at the entrance.' Cities and countries always take in: 'He works in Dubai.' Exact addresses take at: 'She lives at 25 Park Road.' A street name alone usually takes on in British English: 'Our office is on Oxford Street.'",
+    "Now the tricky ones. We say in a car or in a taxi, but on a bus, on a train, on a plane and on a bike, because you can stand and walk around on big transport. We say at home, at work, at school and at university, usually without the. We say on the first floor, on the left, on the internet and on TV. And in a photo or in a picture, not on. Learn these as fixed chunks.",
+    "Try this tonight: look around your room and describe ten things using in, on or at. 'My phone is on the desk. My clothes are in the wardrobe. My brother is at the gym.' Speaking about real objects makes the rules stick. Little by little, these words will become automatic. Great work!"
+  ],
+  "uses": [
+    {
+      "t": "In + enclosed space",
+      "d": "Inside a room, container, building or area with borders.",
+      "e": "The children are playing in the garden."
+    },
+    {
+      "t": "In + cities and countries",
+      "d": "Towns, cities, regions and countries.",
+      "e": "My cousin lives in Toronto."
+    },
+    {
+      "t": "On + surface",
+      "d": "Touching the top or side of something.",
+      "e": "Your glasses are on the bookshelf."
+    },
+    {
+      "t": "On + public transport and lines",
+      "d": "Buses, trains, planes, streets, floors and sides.",
+      "e": "I read on the train every morning."
+    },
+    {
+      "t": "At + point or activity place",
+      "d": "A precise point or a place where something happens.",
+      "e": "Let's meet at the café on the corner."
+    },
+    {
+      "t": "At + addresses and institutions",
+      "d": "Full addresses and places like home, work and school.",
+      "e": "She's still at work."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Subject + be / verb + in / on / at + place",
+      "e": "The keys are on the kitchen table."
+    },
+    {
+      "k": "-",
+      "f": "Subject + be / auxiliary + not + in / on / at + place",
+      "e": "He isn't at home right now."
+    },
+    {
+      "k": "?",
+      "f": "Be / auxiliary + subject + in / on / at + place?",
+      "e": "Is the remote control on the sofa?"
+    }
+  ],
+  "table": {
+    "head": [
+      "in",
+      "on",
+      "at"
+    ],
+    "rows": [
+      [
+        "in the kitchen",
+        "on the table",
+        "at the door"
+      ],
+      [
+        "in a box",
+        "on the wall",
+        "at the bus stop"
+      ],
+      [
+        "in London",
+        "on Baker Street",
+        "at 10 Baker Street"
+      ],
+      [
+        "in a car / taxi",
+        "on a bus / train / plane",
+        "at the airport"
+      ],
+      [
+        "in bed",
+        "on the first floor",
+        "at home / work / school"
+      ],
+      [
+        "in a photo",
+        "on the internet",
+        "at a party / concert"
+      ]
+    ]
+  },
+  "signals": [
+    "inside",
+    "on top of",
+    "at home",
+    "at work",
+    "in the city",
+    "on the left",
+    "on the right",
+    "in the corner"
+  ],
+  "examples": {
+    "pos": [
+      "There's some fresh bread in the cupboard.",
+      "I left my umbrella on the bus this morning.",
+      "We're waiting for you at the main entrance.",
+      "My grandparents live in a small village in Wales.",
+      "Your coat is on the hook behind the door.",
+      "She met her husband at a friend's wedding.",
+      "The pharmacy is on the left, next to the bank."
+    ],
+    "neg": [
+      "The children aren't at school today; it's a holiday.",
+      "There isn't any milk in the fridge.",
+      "My phone isn't on the desk; where is it?",
+      "We don't live in the city centre any more.",
+      "He wasn't at the meeting yesterday.",
+      "Please don't put your feet on the chair.",
+      "I can't find the information on the website."
+    ],
+    "q": [
+      "Is your sister at home this evening?",
+      "Are my keys in your bag?",
+      "Which floor is your office on?",
+      "Do you live in a flat or a house?",
+      "Is there a cash machine at the station?",
+      "Was your photo on the front page?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "I live at London.",
+      "r": "I live in London.",
+      "why": "Use in with cities."
+    },
+    {
+      "w": "The picture is in the wall.",
+      "r": "The picture is on the wall.",
+      "why": "A wall is a surface: use on."
+    },
+    {
+      "w": "I'm in home.",
+      "r": "I'm at home.",
+      "why": "The fixed phrase is at home."
+    },
+    {
+      "w": "She is on the kitchen.",
+      "r": "She is in the kitchen.",
+      "why": "A room is an enclosed space: use in."
+    },
+    {
+      "w": "I'm in the bus.",
+      "r": "I'm on the bus.",
+      "why": "Use on with buses, trains and planes."
+    },
+    {
+      "w": "He's on the car.",
+      "r": "He's in the car.",
+      "why": "Use in with cars and taxis."
+    },
+    {
+      "w": "My office is in the second floor.",
+      "r": "My office is on the second floor.",
+      "why": "Use on with floors."
+    },
+    {
+      "w": "Let's meet in the bus stop.",
+      "r": "Let's meet at the bus stop.",
+      "why": "A meeting point takes at."
+    },
+    {
+      "w": "She works in 15 King Street.",
+      "r": "She works at 15 King Street.",
+      "why": "Full addresses take at."
+    },
+    {
+      "w": "I found it in the internet.",
+      "r": "I found it on the internet.",
+      "why": "We say on the internet."
+    },
+    {
+      "w": "Who is that on the photo?",
+      "r": "Who is that in the photo?",
+      "why": "People and things are in a photo."
+    },
+    {
+      "w": "My son is in school now.",
+      "r": "My son is at school now.",
+      "why": "British English says at school."
+    },
+    {
+      "w": "The cat is sleeping at the sofa.",
+      "r": "The cat is sleeping on the sofa.",
+      "why": "A sofa is a surface: use on."
+    },
+    {
+      "w": "We live on Spain.",
+      "r": "We live in Spain.",
+      "why": "Countries take in."
+    },
+    {
+      "w": "Turn on the left at the lights.",
+      "r": "Turn left at the lights.",
+      "why": "With turn, use left without a preposition."
+    },
+    {
+      "w": "He's still on work.",
+      "r": "He's still at work.",
+      "why": "The fixed phrase is at work."
+    },
+    {
+      "w": "The milk is on the fridge.",
+      "r": "The milk is in the fridge.",
+      "why": "Inside the fridge: use in."
+    },
+    {
+      "w": "I saw her in the party.",
+      "r": "I saw her at the party.",
+      "why": "Events take at."
+    },
+    {
+      "w": "There is a spider at the ceiling.",
+      "r": "There is a spider on the ceiling.",
+      "why": "A ceiling is a surface: use on."
+    },
+    {
+      "w": "I stayed at bed all morning.",
+      "r": "I stayed in bed all morning.",
+      "why": "The fixed phrase is in bed."
+    }
+  ],
+  "tips": [
+    "IN = inside a box with walls. ON = touching a surface. AT = a dot on the map.",
+    "Can you stand up and walk? On a bus, train or plane. Can't you? In a car or taxi.",
+    "Learn fixed chunks: at home, at work, at school, in bed, on the left, on the internet.",
+    "Country or city? Always in. Full address with a number? At."
+  ],
+  "compare": [
+    {
+      "a": "She's in the school.",
+      "b": "She's at school.",
+      "n": "In the school = inside the building; at school = there as a student."
+    },
+    {
+      "a": "on Oxford Street",
+      "b": "at 25 Oxford Street",
+      "n": "A street takes on; an exact address takes at."
+    },
+    {
+      "a": "in the corner of the room",
+      "b": "at the corner of the street",
+      "n": "Inside corner = in; outside point where streets meet = at."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "My parents live ___ Istanbul.",
+      "o": [
+        "at",
+        "in",
+        "on",
+        "to"
+      ],
+      "a": 1,
+      "why": "Cities take in."
+    },
+    {
+      "q": "There's a clock ___ the wall.",
+      "o": [
+        "on",
+        "in",
+        "at",
+        "to"
+      ],
+      "a": 0,
+      "why": "A wall is a surface."
+    },
+    {
+      "q": "I'll wait for you ___ the bus stop.",
+      "o": [
+        "in",
+        "on",
+        "to",
+        "at"
+      ],
+      "a": 3,
+      "why": "A meeting point takes at."
+    },
+    {
+      "q": "Sorry, I can't talk. I'm ___ a train.",
+      "o": [
+        "into",
+        "at",
+        "on",
+        "by"
+      ],
+      "a": 2,
+      "why": "On with trains, buses and planes."
+    },
+    {
+      "q": "Is Dad ___ home?",
+      "o": [
+        "at",
+        "on",
+        "to",
+        "into"
+      ],
+      "a": 0,
+      "why": "Fixed phrase: at home."
+    },
+    {
+      "q": "Put the ice cream ___ the freezer.",
+      "o": [
+        "on",
+        "at",
+        "in",
+        "to"
+      ],
+      "a": 2,
+      "why": "Inside the freezer: in."
+    },
+    {
+      "q": "Our flat is ___ the third floor.",
+      "o": [
+        "in",
+        "on",
+        "at",
+        "to"
+      ],
+      "a": 1,
+      "why": "Floors take on."
+    },
+    {
+      "q": "Which is correct?",
+      "o": [
+        "in a taxi",
+        "on a taxi",
+        "at a taxi",
+        "by the taxi in"
+      ],
+      "a": 0,
+      "why": "Small vehicles like taxis take in."
+    },
+    {
+      "q": "We met ___ a concert in Berlin.",
+      "o": [
+        "on",
+        "in",
+        "to",
+        "at"
+      ],
+      "a": 3,
+      "why": "Events take at."
+    },
+    {
+      "q": "She lives ___ 42 Green Lane.",
+      "o": [
+        "in",
+        "on",
+        "at",
+        "to"
+      ],
+      "a": 2,
+      "why": "Full addresses take at."
+    },
+    {
+      "q": "I read about it ___ the internet.",
+      "o": [
+        "in",
+        "at",
+        "by",
+        "on"
+      ],
+      "a": 3,
+      "why": "Fixed phrase: on the internet."
+    },
+    {
+      "q": "Who is the man ___ this photo?",
+      "o": [
+        "in",
+        "on",
+        "at",
+        "to"
+      ],
+      "a": 0,
+      "why": "People are in a photo."
+    },
+    {
+      "q": "The kids are ___ school until three.",
+      "o": [
+        "into",
+        "on",
+        "at",
+        "to"
+      ],
+      "a": 2,
+      "why": "Fixed phrase: at school."
+    },
+    {
+      "q": "Your book is ___ the table.",
+      "o": [
+        "in",
+        "on",
+        "at",
+        "into"
+      ],
+      "a": 1,
+      "why": "A table is a surface."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "I'm in work.",
+        "I'm on work.",
+        "I'm to work.",
+        "I'm at work."
+      ],
+      "a": 3,
+      "why": "Fixed phrase: at work."
+    },
+    {
+      "q": "The café is ___ the corner of the street.",
+      "o": [
+        "at",
+        "in",
+        "into",
+        "to"
+      ],
+      "a": 0,
+      "why": "The point where streets meet: at the corner."
+    },
+    {
+      "q": "He's still ___ bed. He's tired.",
+      "o": [
+        "on",
+        "in",
+        "at",
+        "to"
+      ],
+      "a": 1,
+      "why": "Fixed phrase: in bed."
+    },
+    {
+      "q": "Go straight ahead and the station is ___ your left.",
+      "o": [
+        "at",
+        "in",
+        "on",
+        "to"
+      ],
+      "a": 2,
+      "why": "Fixed phrase: on the left / on your left."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "We live on Italy.",
+        "We live at Italy.",
+        "We live in Italy.",
+        "We live to Italy."
+      ],
+      "a": 2,
+      "why": "Countries take in."
+    },
+    {
+      "q": "I left my bag ___ the plane!",
+      "o": [
+        "by",
+        "at",
+        "to",
+        "on"
+      ],
+      "a": 3,
+      "why": "On with planes."
+    }
+  ],
+  "video": {
+    "hook": "Where are your keys right now? In, on or at? Let's find them together!",
+    "story": "Meet Pip the mouse. When Pip hides inside a teacup, he's IN the cup. When he climbs up and sits on the saucer, he's ON it. When he waits by the kitchen door for cheese, he's AT the door. Box, surface, point: Pip never gets lost.",
+    "mnemonic": "IN the box, ON the top, AT the spot.",
+    "outro": "Inside? in. Touching a surface? on. A point or event? at. Now go and find those keys!"
+  }
+}

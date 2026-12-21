@@ -1,0 +1,496 @@
+{
+  "id": "passive-with-modal-verbs",
+  "title": "Passive with modal verbs",
+  "level": "B2",
+  "cat": "Passive",
+  "summary": "Modal passives combine a modal with be + past participle (must be done, can be seen) or have been + past participle for the past (should have been told).",
+  "teacher": [
+    "Think about the rules and instructions around you: 'Seat belts must be worn.' 'This medicine should be taken with food.' 'Tickets can be bought online.' And when things go wrong: 'The problem should have been fixed weeks ago!' Modal passives are the language of rules, advice, possibility and criticism, and you'll find them in every workplace, airport, classroom and official document.",
+    "The modal keeps its usual meaning. Must and have to show obligation, should and ought to give advice, can and could show possibility or ability, may and might show uncertainty, and will shows future. The passive simply shifts the focus from the person to the thing: instead of 'You must switch off your phone', we say 'Phones must be switched off.' It sounds more formal, more impersonal and often more polite.",
+    "For the present and future, the pattern is: modal + be + past participle. 'The form can be downloaded here.' 'The room should be booked in advance.' 'The flight might be delayed.' For the past, use modal + have been + past participle: 'The email must have been deleted by mistake.' 'You should have been warned.' 'The accident could have been avoided.' Negatives put not after the modal: 'This door mustn't be left open.' Questions put the modal first: 'Can this bag be taken on the plane?'",
+    "Let's look at the common errors. After a modal, always use 'be', never 'is' or 'to be': 'It must be done', not 'It must is done' or 'It must to be done'. The exceptions are 'have to', 'ought to' and 'need to', which already contain 'to': 'It has to be done.' Remember that 'must have been done' is about deduction (I'm sure it happened), while 'should have been done' is criticism (it didn't happen, but it was necessary). Those two are easy to confuse.",
+    "Here's your practice task: write five rules for your home, office or classroom in the passive. 'Shoes must be taken off at the door. Dishes should be washed immediately. Music can't be played after ten.' Then add two complaints using 'should have been'. You'll be practising grammar and sorting out your flatmates at the same time!"
+  ],
+  "uses": [
+    {
+      "t": "Rules and obligations",
+      "d": "Must / have to + be + participle in notices and policies.",
+      "e": "All visitors must be registered at reception."
+    },
+    {
+      "t": "Advice and recommendations",
+      "d": "Should / ought to + be + participle.",
+      "e": "Fresh fish should be eaten within two days."
+    },
+    {
+      "t": "Possibility and ability",
+      "d": "Can / could / may / might + be + participle.",
+      "e": "The museum can be reached easily by tram."
+    },
+    {
+      "t": "Past deduction",
+      "d": "Must / might / can't + have been + participle.",
+      "e": "The window must have been left open overnight."
+    },
+    {
+      "t": "Past criticism or regret",
+      "d": "Should / could + have been + participle.",
+      "e": "The patients should have been informed earlier."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Subject + modal + be + past participle / modal + have been + past participle",
+      "e": "The report must be submitted by Friday."
+    },
+    {
+      "k": "-",
+      "f": "Subject + modal + not + be + past participle",
+      "e": "These files shouldn't be shared outside the company."
+    },
+    {
+      "k": "?",
+      "f": "Modal + subject + be + past participle?",
+      "e": "Can the tickets be refunded?"
+    }
+  ],
+  "table": {
+    "head": [
+      "Modal",
+      "Present / future passive",
+      "Past passive"
+    ],
+    "rows": [
+      [
+        "must",
+        "It must be done.",
+        "It must have been done."
+      ],
+      [
+        "should",
+        "It should be done.",
+        "It should have been done."
+      ],
+      [
+        "can / can't",
+        "It can be done.",
+        "It can't have been done."
+      ],
+      [
+        "could",
+        "It could be done.",
+        "It could have been done."
+      ],
+      [
+        "might / may",
+        "It might be done.",
+        "It might have been done."
+      ],
+      [
+        "will",
+        "It will be done.",
+        "It will have been done."
+      ],
+      [
+        "have to",
+        "It has to be done.",
+        "It had to be done."
+      ]
+    ]
+  },
+  "signals": [
+    "must",
+    "should",
+    "can",
+    "could",
+    "may",
+    "might",
+    "have to",
+    "ought to",
+    "in advance",
+    "by law"
+  ],
+  "examples": {
+    "pos": [
+      "Applications can be submitted online until midnight.",
+      "This medicine should be stored in a cool, dry place.",
+      "The building might be sold to a hotel chain.",
+      "Passports must be shown at the gate.",
+      "The accident could have been avoided with better lighting.",
+      "The parcel must have been delivered to the wrong flat.",
+      "All staff have to be trained in first aid."
+    ],
+    "neg": [
+      "Mobile phones mustn't be used during take-off.",
+      "This jacket shouldn't be washed in hot water.",
+      "The mistake can't have been made by our team.",
+      "The decision won't be announced before Monday.",
+      "Children under twelve may not be left alone in the pool area.",
+      "The problem couldn't be solved without extra funding.",
+      "The data shouldn't have been deleted without a backup."
+    ],
+    "q": [
+      "Can this suitcase be taken on board?",
+      "Should the meeting be postponed?",
+      "Must these forms be signed by a manager?",
+      "Could the delay have been prevented?",
+      "When will the new rules be introduced?",
+      "Does the rent have to be paid in advance?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "The form must to be signed.",
+      "r": "The form must be signed.",
+      "why": "Must is followed by be without to."
+    },
+    {
+      "w": "The tickets can buy online.",
+      "r": "The tickets can be bought online.",
+      "why": "Tickets don't buy; use can be + participle."
+    },
+    {
+      "w": "The report should is finished today.",
+      "r": "The report should be finished today.",
+      "why": "After a modal, use be, not is."
+    },
+    {
+      "w": "The room must be clean every day.",
+      "r": "The room must be cleaned every day.",
+      "why": "Use the past participle cleaned."
+    },
+    {
+      "w": "It should have be done yesterday.",
+      "r": "It should have been done yesterday.",
+      "why": "Past modal passive: have been."
+    },
+    {
+      "w": "The door must have being locked.",
+      "r": "The door must have been locked.",
+      "why": "Use been, not being, after have."
+    },
+    {
+      "w": "Can be the tickets refunded?",
+      "r": "Can the tickets be refunded?",
+      "why": "Question order: modal + subject + be + participle."
+    },
+    {
+      "w": "The work has to been finished.",
+      "r": "The work has to be finished.",
+      "why": "Have to + be + participle."
+    },
+    {
+      "w": "This mistake shouldn't have happen.",
+      "r": "This mistake shouldn't have happened.",
+      "why": "After have, use the past participle."
+    },
+    {
+      "w": "The project will be finish next week.",
+      "r": "The project will be finished next week.",
+      "why": "Will be + past participle."
+    },
+    {
+      "w": "The money must be steal.",
+      "r": "The money must have been stolen.",
+      "why": "A past deduction needs must have been + participle."
+    },
+    {
+      "w": "Smoking must not allowed here.",
+      "r": "Smoking must not be allowed here.",
+      "why": "Don't forget be after the modal."
+    },
+    {
+      "w": "The windows ought be cleaned.",
+      "r": "The windows ought to be cleaned.",
+      "why": "Ought needs to: ought to be."
+    },
+    {
+      "w": "The book might be wrote by a student.",
+      "r": "The book might have been written by a student.",
+      "why": "Use the correct participle and have been for the past."
+    },
+    {
+      "w": "The accident could be avoided last night.",
+      "r": "The accident could have been avoided last night.",
+      "why": "Past possibility needs could have been."
+    },
+    {
+      "w": "Do the rules must be followed?",
+      "r": "Must the rules be followed?",
+      "why": "Modals don't use do in questions."
+    },
+    {
+      "w": "The food can be eat cold.",
+      "r": "The food can be eaten cold.",
+      "why": "Eaten is the past participle."
+    },
+    {
+      "w": "The keys must have been forget at home.",
+      "r": "The keys must have been forgotten at home.",
+      "why": "The past participle of forget is forgotten."
+    },
+    {
+      "w": "He should be told yesterday.",
+      "r": "He should have been told yesterday.",
+      "why": "For past criticism, use should have been."
+    },
+    {
+      "w": "The documents may be send by post.",
+      "r": "The documents may be sent by post.",
+      "why": "Sent is the past participle of send."
+    }
+  ],
+  "tips": [
+    "Present/future: MODAL + BE + V3. Past: MODAL + HAVE BEEN + V3.",
+    "No 'to' after must, can, should, may, might or will; 'to' only with have to, ought to and need to.",
+    "Must have been = I'm sure it happened. Should have been = it didn't happen, but it was needed.",
+    "Write your house rules in the passive for quick, real practice.",
+    "In questions, the modal jumps to the front: Can it be done?"
+  ],
+  "compare": [
+    {
+      "a": "You must wear a helmet.",
+      "b": "Helmets must be worn.",
+      "n": "Active rule addressed to a person versus impersonal passive rule on a sign."
+    },
+    {
+      "a": "The file must have been deleted.",
+      "b": "The file should have been deleted.",
+      "n": "Deduction (I'm sure it was) versus criticism (it wasn't, but it was necessary)."
+    },
+    {
+      "a": "It can be done.",
+      "b": "It could have been done.",
+      "n": "A present possibility versus an unrealised past possibility."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "All bags ___ before boarding.",
+      "o": [
+        "must check",
+        "must be checked",
+        "must to be checked",
+        "must checked"
+      ],
+      "a": 1,
+      "why": "Modal + be + past participle."
+    },
+    {
+      "q": "This dish ___ hot or cold.",
+      "o": [
+        "can be served",
+        "can serve",
+        "can be serve",
+        "can is served"
+      ],
+      "a": 0,
+      "why": "Can + be + served."
+    },
+    {
+      "q": "The window ___ by the wind; nobody was here.",
+      "o": [
+        "must be opened",
+        "should have been opened",
+        "must have been opened",
+        "must open"
+      ],
+      "a": 2,
+      "why": "Past deduction: must have been + participle."
+    },
+    {
+      "q": "The patients ___ earlier. Why didn't anyone tell them?",
+      "o": [
+        "must have been informed",
+        "should have been informed",
+        "should be informing",
+        "can be informed"
+      ],
+      "a": 1,
+      "why": "Criticism of the past: should have been."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "It ought be done.",
+        "It ought to done.",
+        "It ought to be done.",
+        "It ought being done."
+      ],
+      "a": 2,
+      "why": "Ought to + be + participle."
+    },
+    {
+      "q": "___ these documents be signed today?",
+      "o": [
+        "Do",
+        "Are",
+        "Have",
+        "Must"
+      ],
+      "a": 3,
+      "why": "Modal questions start with the modal."
+    },
+    {
+      "q": "The meeting ___ be cancelled. It isn't certain yet.",
+      "o": [
+        "might",
+        "must",
+        "has to",
+        "will"
+      ],
+      "a": 0,
+      "why": "Might shows uncertainty."
+    },
+    {
+      "q": "This plant ___ every day. Once a week is enough.",
+      "o": [
+        "mustn't water",
+        "doesn't have to be watered",
+        "can't water",
+        "hasn't to be watered"
+      ],
+      "a": 1,
+      "why": "No obligation: doesn't have to be + participle."
+    },
+    {
+      "q": "The accident ___ if the driver had been more careful.",
+      "o": [
+        "could avoid",
+        "could be avoided",
+        "could have avoided",
+        "could have been avoided"
+      ],
+      "a": 3,
+      "why": "Unrealised past possibility in the passive."
+    },
+    {
+      "q": "The work has to ___ by Friday.",
+      "o": [
+        "be finished",
+        "been finished",
+        "finish by",
+        "finished"
+      ],
+      "a": 0,
+      "why": "Have to + be + participle."
+    },
+    {
+      "q": "The keys can't ___ stolen. The door was locked.",
+      "o": [
+        "be",
+        "have been",
+        "being",
+        "had been"
+      ],
+      "a": 1,
+      "why": "Past negative deduction: can't have been."
+    },
+    {
+      "q": "Which sentence is NOT correct?",
+      "o": [
+        "It should be done.",
+        "It must be done.",
+        "It can to be done.",
+        "It will be done."
+      ],
+      "a": 2,
+      "why": "Can is not followed by to."
+    },
+    {
+      "q": "Fruit ___ properly before you eat it.",
+      "o": [
+        "should washed",
+        "should wash",
+        "should be wash",
+        "should be washed"
+      ],
+      "a": 3,
+      "why": "Should + be + washed."
+    },
+    {
+      "q": "The new law ___ next year.",
+      "o": [
+        "will be introduced",
+        "will introduce",
+        "will been introduced",
+        "will be introduce"
+      ],
+      "a": 0,
+      "why": "Will + be + participle."
+    },
+    {
+      "q": "Could the problem ___ earlier?",
+      "o": [
+        "be fixing",
+        "have been fixed",
+        "have fixed",
+        "been fixed"
+      ],
+      "a": 1,
+      "why": "Past possibility question: could + have been + participle."
+    },
+    {
+      "q": "Sensitive data ___ by email.",
+      "o": [
+        "shouldn't send",
+        "shouldn't sent",
+        "shouldn't be sent",
+        "not should be sent"
+      ],
+      "a": 2,
+      "why": "Shouldn't + be + participle."
+    },
+    {
+      "q": "Which meaning does 'The bill must have been paid' have?",
+      "o": [
+        "It is necessary to pay it.",
+        "I'm sure it was paid.",
+        "It wasn't paid but should be.",
+        "It might be paid later."
+      ],
+      "a": 1,
+      "why": "Must have been = a confident deduction about the past."
+    },
+    {
+      "q": "These pills ___ with water.",
+      "o": [
+        "have to be taken",
+        "have to be take",
+        "have to taken",
+        "have be taken"
+      ],
+      "a": 0,
+      "why": "Have to + be + taken."
+    },
+    {
+      "q": "The concert ___ because of the storm. We don't know yet.",
+      "o": [
+        "must be cancelled",
+        "should have cancelled",
+        "can't cancel",
+        "may be cancelled"
+      ],
+      "a": 3,
+      "why": "Uncertain future possibility: may be + participle."
+    },
+    {
+      "q": "This form ___ in pen, not pencil.",
+      "o": [
+        "must completed",
+        "must be completed",
+        "must be complete",
+        "must to complete"
+      ],
+      "a": 1,
+      "why": "Must + be + participle."
+    }
+  ],
+  "video": {
+    "hook": "Why do signs never say 'You must...'? Because modal passives sound more official!",
+    "story": "Professor Grey runs the strictest library in town. Her signs say: 'Books must be returned. Phones must be silenced. Food cannot be eaten.' One day a book comes back covered in jam. She frowns: 'This must have been read at breakfast. It should have been protected!' The students laugh, but they never forget: modal, be, V3, or modal, have been, V3.",
+    "mnemonic": "Now: modal, BE, V3. Past: modal, HAVE BEEN, V3.",
+    "outro": "Rules, advice, guesses: just add a modal before 'be' plus V3."
+  }
+}

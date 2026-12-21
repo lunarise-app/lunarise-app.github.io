@@ -1,0 +1,479 @@
+{
+  "id": "mixed-conditionals",
+  "title": "Mixed conditionals",
+  "level": "B2",
+  "cat": "Conditionals",
+  "summary": "Mixed conditionals combine different times: an imaginary past condition with a present result, or an imaginary present situation with a past result.",
+  "teacher": [
+    "Real life doesn't always fit neatly into one time frame. Sometimes a decision you made years ago shapes your life today: 'If I had studied medicine, I would be a doctor now.' Sometimes who you are now explains something in the past: 'If I weren't so shy, I would have spoken to her at the party.' Mixed conditionals let you connect past and present in one elegant sentence, and they are a favourite of examiners at B2 and above.",
+    "There are two main types. Type one: a past condition with a present result. We imagine a different past and see its effect now. 'If I hadn't missed the flight, I would be in Rome now.' The facts: I missed the flight, and I'm not in Rome. Type two: a present or general condition with a past result. A permanent truth about now explains a past event. 'If she spoke French, she would have understood the instructions.' The facts: she doesn't speak French, so she didn't understand.",
+    "Building them is about borrowing halves. For past-to-present, take the if-clause from the third conditional and the result from the second: if + past perfect, would + base verb. 'If you had taken the job, you would live in Dubai now.' For present-to-past, take the if-clause from the second conditional and the result from the third: if + past simple, would have + past participle. 'If I were more organised, I wouldn't have lost the tickets.'",
+    "The key to choosing correctly is to ask two questions: when is the condition, and when is the result? Time words are your friends: now, today, at the moment point to a present result; yesterday, last week, at the party point to a past result. Notice also that characteristics such as being tall, rich, shy or bilingual are usually present conditions, because they are permanent truths. Contractions are common: 'If I'd listened, I'd be happier now.'",
+    "To master mixed conditionals, think about your own life choices. Where would you be now if you had chosen a different school, city or job? And what past events would have gone differently if you were a different kind of person? Write three sentences of each type. These reflections are deeply personal, and that makes the grammar stick."
+  ],
+  "uses": [
+    {
+      "t": "Past condition, present result",
+      "d": "An unreal past event and its effect now.",
+      "e": "If I had saved more money, I wouldn't be in debt now."
+    },
+    {
+      "t": "Present condition, past result",
+      "d": "An unreal present truth and its effect in the past.",
+      "e": "If he weren't so stubborn, he would have accepted our help."
+    },
+    {
+      "t": "Regret about life choices",
+      "d": "Connecting old decisions to your current life.",
+      "e": "If I had moved abroad, I would speak English fluently by now."
+    },
+    {
+      "t": "Explaining personality and events",
+      "d": "Using permanent traits to explain what happened.",
+      "e": "If I weren't afraid of heights, I would have gone on the cable car."
+    },
+    {
+      "t": "Alternative history",
+      "d": "Big past changes and their effect on today.",
+      "e": "If smartphones hadn't been invented, we would talk to each other more."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Past → present: If + past perfect, would + base verb / Present → past: If + past simple, would have + past participle",
+      "e": "If I had gone to bed earlier, I would feel better now."
+    },
+    {
+      "k": "-",
+      "f": "If + hadn't + past participle, wouldn't + base verb / If + didn't + verb (or weren't), wouldn't have + past participle",
+      "e": "If she didn't love animals, she wouldn't have become a vet."
+    },
+    {
+      "k": "?",
+      "f": "Would + subject + base verb + if + past perfect? / Would + subject + have + past participle + if + past simple?",
+      "e": "Would you be happier now if you had stayed in your hometown?"
+    }
+  ],
+  "table": {
+    "head": [
+      "Type",
+      "If-clause",
+      "Main clause"
+    ],
+    "rows": [
+      [
+        "Past → present",
+        "If + past perfect",
+        "would + base verb (now)"
+      ],
+      [
+        "Example",
+        "If I had taken the job,",
+        "I would live in Paris now."
+      ],
+      [
+        "Present → past",
+        "If + past simple / were",
+        "would have + past participle"
+      ],
+      [
+        "Example",
+        "If I were braver,",
+        "I would have asked her out."
+      ]
+    ]
+  },
+  "signals": [
+    "now",
+    "today",
+    "by now",
+    "at the moment",
+    "still",
+    "yesterday",
+    "last year",
+    "at the time"
+  ],
+  "examples": {
+    "pos": [
+      "If I had learnt to drive at eighteen, I would have more freedom now.",
+      "If she had accepted the offer, she would be a manager today.",
+      "If I were taller, I would have joined the basketball team at school.",
+      "If he spoke Arabic, he would have understood the guide in Cairo.",
+      "If we had bought that house, we would be neighbours now.",
+      "If you were more patient, you would have finished the puzzle.",
+      "If I had followed my dream, I would be a professional musician now."
+    ],
+    "neg": [
+      "If I hadn't eaten so much, I wouldn't feel sick now.",
+      "If she weren't so busy, she wouldn't have missed your birthday.",
+      "If they hadn't sold their flat, they wouldn't be looking for one now.",
+      "If he didn't hate flying, he wouldn't have taken the train to Spain.",
+      "If I hadn't broken my leg, I wouldn't be at home today.",
+      "If you weren't allergic to cats, we would have adopted that kitten.",
+      "If we hadn't invested in solar panels, our bills wouldn't be so low."
+    ],
+    "q": [
+      "Would you be a different person if you had grown up abroad?",
+      "If you had studied law, would you be happier now?",
+      "Would he have called you if he weren't so shy?",
+      "Where would you live now if you hadn't met your partner?",
+      "If you spoke Chinese, would you have taken the job in Shanghai?",
+      "Would we be late now if we hadn't left early?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "If you would listen to me last year, you wouldn't be in trouble now.",
+      "r": "If you had listened to me last year, you wouldn't be in trouble now.",
+      "why": "A past condition needs the past perfect, not would."
+    },
+    {
+      "w": "If I had taken the job, I would have lived in London now.",
+      "r": "If I had taken the job, I would live in London now.",
+      "why": "With now, the result is present: would + base verb."
+    },
+    {
+      "w": "If I was more confident, I would speak at yesterday's meeting.",
+      "r": "If I were more confident, I would have spoken at yesterday's meeting.",
+      "why": "A past result needs would have + past participle."
+    },
+    {
+      "w": "If I would have gone to bed early, I wouldn't be tired now.",
+      "r": "If I had gone to bed early, I wouldn't be tired now.",
+      "why": "Use the past perfect in the if-clause, not would have."
+    },
+    {
+      "w": "If I had chose a different university, I would live in London now.",
+      "r": "If I had chosen a different university, I would live in London now.",
+      "why": "Past perfect uses the past participle chosen."
+    },
+    {
+      "w": "If I hadn't missed the train, I am at work now.",
+      "r": "If I hadn't missed the train, I would be at work now.",
+      "why": "The imaginary result needs would."
+    },
+    {
+      "w": "If he wasn't so lazy, he would pass the exam last week.",
+      "r": "If he weren't so lazy, he would have passed the exam last week.",
+      "why": "Last week = past result: would have passed."
+    },
+    {
+      "w": "If I had a car, I would drove you to the airport yesterday.",
+      "r": "If I had a car, I would have driven you to the airport yesterday.",
+      "why": "Past result: would have + past participle driven."
+    },
+    {
+      "w": "If you hadn't eaten all the cake, there will be some left now.",
+      "r": "If you hadn't eaten all the cake, there would be some left now.",
+      "why": "Use would, not will, in unreal results."
+    },
+    {
+      "w": "If I had learned Spanish, I would can talk to my in-laws now.",
+      "r": "If I had learned Spanish, I could talk to my in-laws now.",
+      "why": "Use could instead of would can."
+    },
+    {
+      "w": "If she spoke German, she would understood the film.",
+      "r": "If she spoke German, she would have understood the film.",
+      "why": "Would have + past participle for the past result."
+    },
+    {
+      "w": "If I hadn't lost my keys, I wouldn't waiting outside now.",
+      "r": "If I hadn't lost my keys, I wouldn't be waiting outside now.",
+      "why": "Present continuous result: would be + -ing."
+    },
+    {
+      "w": "If I am rich, I would have bought that house.",
+      "r": "If I were rich, I would have bought that house.",
+      "why": "An unreal present condition uses the past simple."
+    },
+    {
+      "w": "If we had booked a table, we would sit by the window now.",
+      "r": "If we had booked a table, we would be sitting by the window now.",
+      "why": "For an action in progress now, use would be + -ing."
+    },
+    {
+      "w": "If he had took the medicine, he would feel better now.",
+      "r": "If he had taken the medicine, he would feel better now.",
+      "why": "Past perfect uses the past participle taken."
+    },
+    {
+      "w": "If I didn't miss the bus, I would be at home now.",
+      "r": "If I hadn't missed the bus, I would be at home now.",
+      "why": "A specific past event needs the past perfect."
+    },
+    {
+      "w": "If she weren't afraid of dogs, she would has stroked it.",
+      "r": "If she weren't afraid of dogs, she would have stroked it.",
+      "why": "Would is followed by have, never has."
+    },
+    {
+      "w": "Would you be happier if you had stay in Rome?",
+      "r": "Would you be happier if you had stayed in Rome?",
+      "why": "Past participle: stayed."
+    },
+    {
+      "w": "If he weren't so impatient, he wouldn't have shout at the waiter.",
+      "r": "If he weren't so impatient, he wouldn't have shouted at the waiter.",
+      "why": "Would have + past participle: shouted."
+    },
+    {
+      "w": "If I weren't so forgetful, I wouldn't forget your birthday last week.",
+      "r": "If I weren't so forgetful, I wouldn't have forgotten your birthday last week.",
+      "why": "Last week = past: wouldn't have forgotten."
+    }
+  ],
+  "tips": [
+    "Ask two questions: when is the condition? When is the result? Then pick the halves.",
+    "Past mistake, present pain: If + had done, would do (now).",
+    "Present personality, past event: If + did/were, would have done.",
+    "Time words decide: now/today = would + verb; yesterday/last year = would have + V3.",
+    "Permanent traits (shy, tall, rich, bilingual) are usually present conditions."
+  ],
+  "compare": [
+    {
+      "a": "If I had taken the job, I would have moved to Paris.",
+      "b": "If I had taken the job, I would live in Paris now.",
+      "n": "Third conditional = past result; mixed = present result."
+    },
+    {
+      "a": "If I were braver, I would ask her out.",
+      "b": "If I were braver, I would have asked her out last night.",
+      "n": "Second conditional = present result; mixed = past result."
+    },
+    {
+      "a": "If I hadn't eaten so much, I wouldn't feel sick.",
+      "b": "If I didn't eat so much, I wouldn't feel sick.",
+      "n": "One specific past meal vs a general present habit."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "If I had gone to bed earlier, I ___ so tired now.",
+      "o": [
+        "wouldn't have been",
+        "wouldn't be",
+        "won't be",
+        "hadn't been"
+      ],
+      "a": 1,
+      "why": "Past condition, present result: wouldn't be."
+    },
+    {
+      "q": "If she ___ so shy, she would have spoken at the meeting.",
+      "o": [
+        "weren't",
+        "hadn't",
+        "isn't",
+        "wouldn't be"
+      ],
+      "a": 0,
+      "why": "Present trait: past simple were(n't)."
+    },
+    {
+      "q": "Which sentence is a mixed conditional?",
+      "o": [
+        "If I had money, I'd buy it.",
+        "If I had known, I'd have come.",
+        "If I'd taken the job, I'd be rich now.",
+        "If it rains, I'll stay in."
+      ],
+      "a": 2,
+      "why": "Past perfect + would + base verb (now)."
+    },
+    {
+      "q": "If he spoke English, he ___ the interview last week.",
+      "o": [
+        "would pass",
+        "will pass",
+        "passed",
+        "would have passed"
+      ],
+      "a": 3,
+      "why": "Present condition, past result: would have + V3."
+    },
+    {
+      "q": "If we ___ the map, we wouldn't be lost now.",
+      "o": [
+        "had taken",
+        "took",
+        "would take",
+        "take"
+      ],
+      "a": 0,
+      "why": "Past condition: past perfect."
+    },
+    {
+      "q": "'If I had studied medicine, I'd be a doctor now.' Is the speaker a doctor?",
+      "o": [
+        "Yes",
+        "No",
+        "Maybe soon",
+        "We can't know"
+      ],
+      "a": 1,
+      "why": "The sentence describes an unreal present."
+    },
+    {
+      "q": "If I weren't afraid of water, I ___ swimming with you yesterday.",
+      "o": [
+        "would go",
+        "will go",
+        "would have gone",
+        "went"
+      ],
+      "a": 2,
+      "why": "Past result: would have gone."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "If I'd saved money, I would have a car now.",
+        "If I'd saved money, I would had a car now.",
+        "If I saved money, I would have had a car now.",
+        "If I'd save money, I have a car now."
+      ],
+      "a": 0,
+      "why": "If + had + V3, would + base verb now."
+    },
+    {
+      "q": "If you hadn't broken the vase, we ___ it on the table now.",
+      "o": [
+        "will have",
+        "had",
+        "would have had",
+        "would have"
+      ],
+      "a": 3,
+      "why": "Present result: would have (possession) now."
+    },
+    {
+      "q": "If she ___ a vegetarian, she would have eaten the steak.",
+      "o": [
+        "isn't",
+        "weren't",
+        "hadn't",
+        "wouldn't be"
+      ],
+      "a": 1,
+      "why": "Present characteristic: weren't."
+    },
+    {
+      "q": "Which time word fits a present result? 'If I'd taken that flight, I would be in Bali ___.'",
+      "o": [
+        "now",
+        "yesterday",
+        "last year",
+        "at the time"
+      ],
+      "a": 0,
+      "why": "A present result goes with now."
+    },
+    {
+      "q": "If I hadn't spent all my money, I ___ afford a holiday now.",
+      "o": [
+        "can",
+        "could have",
+        "could",
+        "can't"
+      ],
+      "a": 2,
+      "why": "Present ability in an unreal result: could."
+    },
+    {
+      "q": "If he were more careful, he ___ the accident.",
+      "o": [
+        "wouldn't have had",
+        "wouldn't have",
+        "won't have",
+        "didn't have"
+      ],
+      "a": 0,
+      "why": "Present trait, past event: wouldn't have had."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "If I am taller, I would have joined the team.",
+        "If I were taller, I would have joined the team.",
+        "If I were taller, I would joined the team.",
+        "If I would be taller, I would have joined the team."
+      ],
+      "a": 1,
+      "why": "If + past simple, would have + V3."
+    },
+    {
+      "q": "If they ___ the house, they would live by the sea now.",
+      "o": [
+        "bought",
+        "would buy",
+        "have bought",
+        "had bought"
+      ],
+      "a": 3,
+      "why": "Past condition: had bought."
+    },
+    {
+      "q": "If I hadn't met you, my life ___ very different today.",
+      "o": [
+        "will be",
+        "would have",
+        "would be",
+        "had been"
+      ],
+      "a": 2,
+      "why": "Present result: would be."
+    },
+    {
+      "q": "Would you have come to the party if you ___ so busy?",
+      "o": [
+        "weren't",
+        "hadn't",
+        "aren't",
+        "wouldn't be"
+      ],
+      "a": 0,
+      "why": "Present general condition: weren't."
+    },
+    {
+      "q": "If I had learnt Italian, I ___ my grandmother's letters now.",
+      "o": [
+        "could have read",
+        "can read",
+        "could read",
+        "had read"
+      ],
+      "a": 2,
+      "why": "Present ability: could read."
+    },
+    {
+      "q": "Which sentence shows a present trait causing a past result?",
+      "o": [
+        "If I had trained, I'd be fit now.",
+        "If I were fit, I'd have finished the marathon.",
+        "If I train, I'll be fit.",
+        "If I trained, I'd be fit."
+      ],
+      "a": 1,
+      "why": "If + past simple (trait), would have + V3."
+    },
+    {
+      "q": "If I hadn't lost my phone, I ___ you right now.",
+      "o": [
+        "would call",
+        "would have called",
+        "will call",
+        "would be calling"
+      ],
+      "a": 3,
+      "why": "Action in progress now: would be + -ing."
+    }
+  ],
+  "video": {
+    "hook": "Can one decision from ten years ago explain your life today? Grammar says yes, with mixed conditionals!",
+    "story": "Emma has a time machine with two buttons. The red button changes the past and shows today: 'If I had bought Bitcoin in 2010, I'd be on a yacht now.' The blue button changes who she is and replays the past: 'If I were braver, I'd have sung at the wedding.' She presses both buttons at once and becomes a brave, rich singer on a yacht.",
+    "mnemonic": "Red button: had done, would do. Blue button: did, would have done.",
+    "outro": "Mix the halves to mix the times: past decisions, present life; present you, past events."
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "id": "make-let-have-object-verb",
+  "title": "Make, let, have + object + verb",
+  "level": "B2",
+  "cat": "Passive",
+  "summary": "Make, let and have are followed by an object and a bare infinitive: make someone do (force), let someone do (allow), have someone do (ask or arrange).",
+  "teacher": [
+    "Think back to your childhood. Your parents probably made you eat vegetables, let you stay up late on special occasions, and maybe had you tidy your room every Saturday. These three little verbs, make, let and have, describe power, permission and arrangements in every relationship: parents and children, bosses and employees, teachers and students. They're everywhere, and they follow a special pattern that many learners get wrong.",
+    "Let's understand the meanings. 'Make someone do something' means force or cause them to do it: 'My boss made me work late.' It can also mean cause a reaction: 'That film made me cry.' 'Let someone do something' means allow or give permission: 'My parents let me borrow the car.' 'Have someone do something' means ask, instruct or arrange for someone to do a task, usually as part of their job: 'I'll have my assistant call you.'",
+    "The pattern is: make / let / have + object + bare infinitive, with no 'to'. 'She made me laugh', not 'She made me to laugh'. 'They let us leave early', not 'They let us to leave'. 'I had the waiter bring more bread.' The tense goes on make, let or have: 'My teacher makes us read every day', 'He made us wait', 'They're letting us go home.' Remember that 'let' is irregular and stays 'let' in the past and as a past participle.",
+    "Now an important twist. In the passive, 'make' changes and needs 'to': 'We were made to wait for two hours.' This is a classic exam point. 'Let' has no normal passive form, so we use 'be allowed to' instead: 'We weren't allowed to use phones', not 'We weren't let use phones.' Also notice the difference between 'have someone do' (a person does a task) and 'have something done' (a service, with a past participle). Finally, 'get someone to do' means persuade, and it does need 'to': 'I got my brother to help me.'",
+    "Try this reflection exercise: write three sentences about your school days. What did your teachers make you do? What did they let you do? What did they have you do? Then compare with your workplace or university now. Personal memories make grammar unforgettable, and you might discover some fun stories to share in your next speaking class."
+  ],
+  "uses": [
+    {"t": "Make = force or oblige", "d": "Someone with power forces another person.", "e": "The coach made us run ten laps."},
+    {"t": "Make = cause a reaction", "d": "Something causes a feeling or action.", "e": "That advert always makes me hungry. Sad songs make me cry."},
+    {"t": "Let = allow", "d": "Give permission.", "e": "My landlord lets us keep a cat in the flat."},
+    {"t": "Have = ask or arrange", "d": "Ask someone, often a professional or employee, to do a task.", "e": "I'll have the receptionist book you a taxi."},
+    {"t": "Passive of make", "d": "Be made + to-infinitive.", "e": "The students were made to rewrite their essays."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Subject + make / let / have + object + base verb", "e": "My parents let me choose my own university."},
+    {"k": "-", "f": "Subject + don't / doesn't / didn't + make / let / have + object + base verb", "e": "Our teacher didn't let us use dictionaries."},
+    {"k": "?", "f": "Do / Does / Did + subject + make / let / have + object + base verb?", "e": "Did your boss make you work at the weekend?"}
+  ],
+  "table": {
+    "head": ["Verb", "Meaning", "Active", "Passive"],
+    "rows": [
+      ["make", "force", "They made me wait.", "I was made to wait."],
+      ["let", "allow", "They let me go.", "I was allowed to go."],
+      ["have", "arrange / ask", "I had him fix it.", "(have something done: I had it fixed.)"],
+      ["get (compare)", "persuade", "I got him to fix it.", "(not used)"]
+    ]
+  },
+  "signals": ["made me", "let me", "had him", "forced", "allowed", "permission", "were made to", "weren't allowed to"],
+  "examples": {
+    "pos": [
+      "My grandmother made me finish my soup before dessert.",
+      "The manager let us leave early on Friday.",
+      "I'll have the technician check your laptop this afternoon.",
+      "That comedy show made the whole audience laugh.",
+      "Our teacher makes us speak only English in class.",
+      "They let their teenage son travel alone to Istanbul.",
+      "We were made to wait in a long queue at passport control."
+    ],
+    "neg": [
+      "My parents never let me watch TV after nine.",
+      "Don't make me say it again!",
+      "The guard didn't let us take photos inside the palace.",
+      "The airline didn't make us pay for the extra bag.",
+      "We weren't allowed to use calculators in the exam.",
+      "She doesn't let anyone touch her guitar.",
+      "Nothing will make me change my mind."
+    ],
+    "q": [
+      "Did your parents let you go to parties when you were sixteen?",
+      "What makes you feel stressed at work?",
+      "Will you let me know when you arrive?",
+      "Did the teacher make you rewrite the essay?",
+      "Could you have someone call me back, please?",
+      "Were you made to wear a uniform at school?"
+    ]
+  },
+  "mistakes": [
+    {"w": "My boss made me to stay late.", "r": "My boss made me stay late.", "why": "Active make takes a bare infinitive, without to."},
+    {"w": "My parents let me to go out.", "r": "My parents let me go out.", "why": "Let takes a bare infinitive, without to."},
+    {"w": "We were made wait for hours.", "r": "We were made to wait for hours.", "why": "Passive make needs to."},
+    {"w": "We weren't let to use our phones.", "r": "We weren't allowed to use our phones.", "why": "Use be allowed to as the passive of let."},
+    {"w": "The film made me crying.", "r": "The film made me cry.", "why": "Make + object + base verb, not -ing."},
+    {"w": "She letted me borrow her car.", "r": "She let me borrow her car.", "why": "Let is irregular: let, let, let."},
+    {"w": "I'll have my assistant to call you.", "r": "I'll have my assistant call you.", "why": "Have + person + bare infinitive."},
+    {"w": "Let me knowing your answer.", "r": "Let me know your answer.", "why": "Let + object + base verb."},
+    {"w": "Did he made you pay?", "r": "Did he make you pay?", "why": "After did, use the base form make."},
+    {"w": "They made that I clean the kitchen.", "r": "They made me clean the kitchen.", "why": "Use object + base verb, not a that-clause."},
+    {"w": "My teacher doesn't let us to eat in class.", "r": "My teacher doesn't let us eat in class.", "why": "No to after let."},
+    {"w": "He makes me to feel nervous.", "r": "He makes me feel nervous.", "why": "No to after active make."},
+    {"w": "I got my brother help me move.", "r": "I got my brother to help me move.", "why": "Get + person + to-infinitive."},
+    {"w": "The teacher made we stay after class.", "r": "The teacher made us stay after class.", "why": "Use an object pronoun after make."},
+    {"w": "She let him to drive.", "r": "She let him drive.", "why": "Let + object + base verb."},
+    {"w": "The kids were let stay up late.", "r": "The kids were allowed to stay up late.", "why": "Let has no normal passive; use be allowed to."},
+    {"w": "I had the mechanic to check the brakes.", "r": "I had the mechanic check the brakes.", "why": "Have + person + bare infinitive."},
+    {"w": "Onions always make me to cry.", "r": "Onions always make me cry.", "why": "Make + object + base verb."},
+    {"w": "They don't let us went outside.", "r": "They don't let us go outside.", "why": "Use the base verb, not the past form."},
+    {"w": "We were made apologising to the neighbours.", "r": "We were made to apologise to the neighbours.", "why": "Passive make + to-infinitive."}
+  ],
+  "tips": [
+    "Make, let, have: no TO in the active. Think 'MLH = No To'.",
+    "Passive make gets its TO back: I was made to wait.",
+    "Let has no normal passive: use be allowed to.",
+    "Get is the odd one out: get someone TO do something.",
+    "'Let me know' is one of the most useful phrases in English; use it daily!"
+  ],
+  "compare": [
+    {"a": "My mum made me tidy my room.", "b": "My mum let me tidy my room later.", "n": "Make = force; let = allow."},
+    {"a": "I had the mechanic fix my car.", "b": "I had my car fixed.", "n": "Have + person + base verb versus have + thing + past participle."},
+    {"a": "They made us wait.", "b": "We were made to wait.", "n": "Active make has no to; passive make needs to."},
+    {"a": "I had my sister check my CV.", "b": "I got my sister to check my CV.", "n": "Have = ask or instruct; get = persuade, and get needs to."}
+  ],
+  "quiz": [
+    {"q": "The teacher made us ___ the whole chapter.", "o": ["to read", "read", "reading", "reads"], "a": 1, "why": "Make + object + bare infinitive."},
+    {"q": "My parents never let me ___ my hair pink.", "o": ["dye", "to dye", "dyeing", "dyed"], "a": 0, "why": "Let + object + bare infinitive."},
+    {"q": "We were made ___ for three hours.", "o": ["wait", "waiting", "to wait", "waited"], "a": 2, "why": "Passive make needs to."},
+    {"q": "Which sentence is correct?", "o": ["We weren't let to go.", "We weren't let go.", "We didn't allowed to go.", "We weren't allowed to go."], "a": 3, "why": "The passive of let is be allowed to."},
+    {"q": "I'll have my secretary ___ the documents to you.", "o": ["sends", "send", "to send", "sent"], "a": 1, "why": "Have + person + bare infinitive."},
+    {"q": "That joke always makes me ___.", "o": ["laugh", "to laugh", "laughing", "laughed"], "a": 0, "why": "Make (cause) + object + bare infinitive."},
+    {"q": "I finally got my brother ___ me with the move.", "o": ["help", "helping", "to help", "helped"], "a": 2, "why": "Get + person + to-infinitive."},
+    {"q": "Which verb means 'allow'?", "o": ["make", "have", "get", "let"], "a": 3, "why": "Let = allow."},
+    {"q": "Did your boss ___ you work on Sunday?", "o": ["made", "make", "makes", "to make"], "a": 1, "why": "After did, use the base form."},
+    {"q": "Please let me ___ if you need anything.", "o": ["know", "to know", "knowing", "known"], "a": 0, "why": "Let + object + bare infinitive."},
+    {"q": "Which sentence means the boss forced him?", "o": ["The boss let him leave.", "The boss had him leave.", "The boss made him leave.", "The boss allowed him to leave."], "a": 2, "why": "Make = force."},
+    {"q": "The children ___ to stay up late on New Year's Eve.", "o": ["were let", "let", "were made", "were allowed"], "a": 3, "why": "Permission in the passive: were allowed to."},
+    {"q": "She ___ me use her laptop yesterday.", "o": ["letted", "let", "lets", "has let to"], "a": 1, "why": "Past of let is let."},
+    {"q": "The hotel manager had the porter ___ our bags.", "o": ["carry", "to carry", "carried", "carrying"], "a": 0, "why": "Have + person + bare infinitive."},
+    {"q": "Which sentence is NOT correct?", "o": ["They made me apologise.", "I was made to apologise.", "They made me to apologise.", "They let me apologise."], "a": 2, "why": "Active make doesn't take to."},
+    {"q": "What ___ you decide to study medicine?", "o": ["let", "had", "got", "made"], "a": 3, "why": "Make = cause: What made you decide?"},
+    {"q": "I had the plumber ___ the leak.", "o": ["fixed", "fix", "to fix", "fixing"], "a": 1, "why": "Have + person + bare infinitive."},
+    {"q": "My dad doesn't let anyone ___ his car.", "o": ["drive", "to drive", "driving", "drove"], "a": 0, "why": "Let + object + bare infinitive."},
+    {"q": "Which sentence uses 'have' to mean a service with a past participle?", "o": ["I had him paint the wall.", "I had the wall painted.", "I made him paint the wall.", "I let him paint the wall."], "a": 1, "why": "Have + thing + past participle = have something done."},
+    {"q": "The prisoners were made ___ the floors.", "o": ["clean", "cleaning", "cleaned", "to clean"], "a": 3, "why": "Passive make + to-infinitive."}
+  ],
+  "video": {
+    "hook": "Three tiny verbs decide who's the boss in every relationship: make, let and have. Which one is your mum?",
+    "story": "Professor Make is strict: 'I made them study all night!' Auntie Let is relaxed: 'I let them sleep till noon.' Mr Have is the busy CEO: 'I had my assistant order pizza.' They all hate one word: TO. But when Professor Make is turned into the passive, he grumbles and takes TO back: 'They were made to study.'",
+    "mnemonic": "Make, let, have: no TO in sight; passive make takes TO alright.",
+    "outro": "Make forces, let allows, have arranges. And no TO after them, please!"
+  }
+}

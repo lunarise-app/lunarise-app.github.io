@@ -1,0 +1,495 @@
+{
+  "id": "participle-clauses",
+  "title": "Participle clauses",
+  "level": "B2",
+  "cat": "Clauses",
+  "summary": "Participle clauses use -ing, past participles or having + past participle to give information about time, reason, condition or result in a shorter, more stylish way.",
+  "teacher": [
+    "Compare these two sentences: 'Because I didn't know the way, I asked a police officer' and 'Not knowing the way, I asked a police officer.' The second is shorter, smoother and sounds like a skilled writer. That's a participle clause. You'll find them in novels, news reports and high-scoring IELTS essays, and they're a fantastic way to show your examiner that you can handle advanced grammar with confidence.",
+    "A participle clause replaces a full clause with a conjunction such as because, when, after or if. It can express time: 'Arriving at the hotel, we checked in.' It can express reason: 'Feeling tired, she went to bed early.' It can express result: 'The storm hit the coast, destroying hundreds of homes.' And with a past participle it can express condition or passive meaning: 'Used correctly, this cream protects your skin.'",
+    "There are three main forms. The present participle (-ing) has an active meaning and often shows actions happening at the same time or a reason: 'Walking home, I saw an accident.' The perfect participle (having + past participle) shows that one action finished before another: 'Having finished my essay, I went out.' The past participle has a passive meaning: 'Written in 1960, the novel is still popular.' Negatives simply put not in front: 'Not having a car, I take the bus.'",
+    "The golden rule is that the subject of the participle clause must be the same as the subject of the main clause. 'Walking down the street, a dog bit me' is a famous mistake: it says the dog was walking down the street! Correct it: 'Walking down the street, I was bitten by a dog.' You can also keep a conjunction for clarity: 'After leaving school, she trained as a nurse' or 'While waiting for the bus, I read the news.'",
+    "Here is a great exercise: take three sentences from your own writing that start with because, when or after, and transform them. 'When I opened the door, I saw...' becomes 'Opening the door, I saw...' Check the subject each time. With a little practice, your writing will flow more elegantly and you'll sound like a confident, mature English user."
+  ],
+  "uses": [
+    {
+      "t": "Time: at the same time",
+      "d": "Two actions happening together, with -ing.",
+      "e": "Smiling nervously, she walked onto the stage."
+    },
+    {
+      "t": "Time: one action before another",
+      "d": "Having + past participle shows the earlier action.",
+      "e": "Having saved enough money, they bought a flat."
+    },
+    {
+      "t": "Reason",
+      "d": "Explains why something happened.",
+      "e": "Feeling unwell, Mark left the meeting early."
+    },
+    {
+      "t": "Result",
+      "d": "An -ing clause after the main clause shows the result.",
+      "e": "The bus broke down, causing long delays."
+    },
+    {
+      "t": "Condition or passive meaning",
+      "d": "A past participle means 'if it is' or 'because it was'.",
+      "e": "Stored in a cool place, the cheese will last for weeks."
+    },
+    {
+      "t": "With a conjunction",
+      "d": "After, before, while, when, since + -ing make the time clear.",
+      "e": "Before leaving the house, check that the windows are closed."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Verb-ing / Having + past participle / Past participle ..., + main clause (same subject)",
+      "e": "Having read the reviews, we booked the restaurant."
+    },
+    {
+      "k": "-",
+      "f": "Not + verb-ing / Not having + past participle ..., + main clause",
+      "e": "Not wanting to wake the baby, he whispered."
+    },
+    {
+      "k": "?",
+      "f": "Question with a participle clause: Having + past participle ..., + question?",
+      "e": "Having seen the results, what do you think we should do?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "Form",
+      "Meaning",
+      "Example"
+    ],
+    "rows": [
+      [
+        "Present participle",
+        "verb-ing",
+        "active, same time / reason",
+        "Feeling hungry, I made a sandwich."
+      ],
+      [
+        "Perfect participle",
+        "having + past participle",
+        "active, earlier action",
+        "Having eaten, I washed up."
+      ],
+      [
+        "Past participle",
+        "past participle",
+        "passive",
+        "Built in 1890, the house needs repairs."
+      ],
+      [
+        "Negative",
+        "not + participle",
+        "negative",
+        "Not knowing her number, I emailed her."
+      ],
+      [
+        "With conjunction",
+        "after / while / before + -ing",
+        "clearer time",
+        "While cooking, I listen to podcasts."
+      ]
+    ]
+  },
+  "signals": [
+    "having + past participle",
+    "not knowing",
+    "after leaving",
+    "while waiting",
+    "before going",
+    "when using",
+    "being",
+    "-ing at the start of a sentence"
+  ],
+  "examples": {
+    "pos": [
+      "Opening the fridge, I realised we had no milk.",
+      "Having lived in Japan for five years, she speaks Japanese fluently.",
+      "Built in the 12th century, the castle attracts thousands of tourists.",
+      "Feeling nervous, he practised his speech one more time.",
+      "The earthquake struck at night, leaving thousands without electricity.",
+      "After finishing the report, I sent it to my manager.",
+      "Seen from the plane, the city looked like a toy model."
+    ],
+    "neg": [
+      "Not knowing what to say, I just smiled.",
+      "Not having a passport, he couldn't travel abroad.",
+      "Not wanting to be late, we took a taxi.",
+      "Having not received a reply, I sent another email.",
+      "Not being a morning person, I never book early flights.",
+      "Not understanding the question, she asked the teacher for help.",
+      "Not having studied enough, Tom failed the test."
+    ],
+    "q": [
+      "Having read the contract, are you ready to sign it?",
+      "Before booking the flight, did you check the baggage rules?",
+      "Having lived abroad, would you recommend it to others?",
+      "After hearing the news, how did your parents react?",
+      "Knowing what you know now, would you choose the same university?",
+      "While travelling in Asia, did you ever feel homesick?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "Walking down the street, a dog bit me.",
+      "r": "Walking down the street, I was bitten by a dog.",
+      "why": "The subjects must match: I was walking, not the dog."
+    },
+    {
+      "w": "Having finish my homework, I watched TV.",
+      "r": "Having finished my homework, I watched TV.",
+      "why": "Having + past participle: finished."
+    },
+    {
+      "w": "Writing in 1949, the novel is still popular.",
+      "r": "Written in 1949, the novel is still popular.",
+      "why": "The novel was written: use the past participle."
+    },
+    {
+      "w": "Don't knowing the answer, I stayed silent.",
+      "r": "Not knowing the answer, I stayed silent.",
+      "why": "Make participles negative with not, not don't."
+    },
+    {
+      "w": "Arriving at the airport, the flight was delayed.",
+      "r": "Arriving at the airport, we found the flight was delayed.",
+      "why": "The subject must be the person who arrived."
+    },
+    {
+      "w": "Being tired, so I went to bed.",
+      "r": "Being tired, I went to bed.",
+      "why": "Don't add so; the participle already shows the reason."
+    },
+    {
+      "w": "Having ate dinner, we went for a walk.",
+      "r": "Having eaten dinner, we went for a walk.",
+      "why": "Use the past participle eaten."
+    },
+    {
+      "w": "Feeling hungry, the sandwich looked delicious.",
+      "r": "Feeling hungry, I thought the sandwich looked delicious.",
+      "why": "The sandwich wasn't hungry; match the subjects."
+    },
+    {
+      "w": "After to leave school, she became a nurse.",
+      "r": "After leaving school, she became a nurse.",
+      "why": "After a preposition, use -ing."
+    },
+    {
+      "w": "Used it correctly, this app saves time.",
+      "r": "Used correctly, this app saves time.",
+      "why": "Don't add an object to a passive participle."
+    },
+    {
+      "w": "Looking out of the window, the mountains were beautiful.",
+      "r": "Looking out of the window, I saw the beautiful mountains.",
+      "why": "The mountains weren't looking; the subject must be I."
+    },
+    {
+      "w": "Having been finished the project, we celebrated.",
+      "r": "Having finished the project, we celebrated.",
+      "why": "Active meaning: having finished, not having been finished."
+    },
+    {
+      "w": "While I waiting for the bus, I read a book.",
+      "r": "While waiting for the bus, I read a book.",
+      "why": "Use while + -ing, or a full clause: while I was waiting."
+    },
+    {
+      "w": "Knew the city well, she showed us around.",
+      "r": "Knowing the city well, she showed us around.",
+      "why": "Use the -ing form for a reason clause."
+    },
+    {
+      "w": "The tree fell, it blocked the road.",
+      "r": "The tree fell, blocking the road.",
+      "why": "A result clause uses -ing, not a second full clause after a comma."
+    },
+    {
+      "w": "Not have a car, I cycle to work.",
+      "r": "Not having a car, I cycle to work.",
+      "why": "Use not + -ing."
+    },
+    {
+      "w": "Being built in 1900, the bridge is very old.",
+      "r": "Built in 1900, the bridge is very old.",
+      "why": "Use the simple past participle for a completed passive."
+    },
+    {
+      "w": "Before go to bed, brush your teeth.",
+      "r": "Before going to bed, brush your teeth.",
+      "why": "Before as a preposition takes -ing."
+    },
+    {
+      "w": "Having being a teacher, she understands students.",
+      "r": "Having been a teacher, she understands students.",
+      "why": "Having + been (past participle), not being."
+    },
+    {
+      "w": "Reading the book, the film was disappointing.",
+      "r": "Having read the book, I found the film disappointing.",
+      "why": "The subject must be the reader, and reading came first."
+    }
+  ],
+  "tips": [
+    "Subject check: ask 'Who is doing the -ing?' The answer must be the subject of the main clause.",
+    "-ing = active; past participle = passive; having + past participle = the action finished first.",
+    "Negative? Just put not at the front: Not knowing..., Not having...",
+    "Add after, before, while or when if the time relationship needs to be clearer.",
+    "Use them in writing to replace because, when and after, but don't overuse them in speech."
+  ],
+  "compare": [
+    {
+      "a": "Eating breakfast, I read the news.",
+      "b": "Having eaten breakfast, I read the news.",
+      "n": "At the same time versus one action after the other."
+    },
+    {
+      "a": "Having been told the news, she started to cry.",
+      "b": "Having told everyone the news, she started to cry.",
+      "n": "Passive (someone told her) versus active (she told other people)."
+    },
+    {
+      "a": "Driving home, I heard the news.",
+      "b": "Driven home by a friend, I heard the news.",
+      "n": "Active (I drove) versus passive (someone drove me)."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "___ the door, she found a parcel on the step.",
+      "o": [
+        "Opening",
+        "Opened",
+        "Open",
+        "To opened"
+      ],
+      "a": 0,
+      "why": "Active, same time: -ing."
+    },
+    {
+      "q": "___ in 1889, the Eiffel Tower is a symbol of Paris.",
+      "o": [
+        "Built",
+        "Having built",
+        "Building",
+        "Build"
+      ],
+      "a": 0,
+      "why": "The tower was built: passive participle."
+    },
+    {
+      "q": "___ his homework, he went out with his friends.",
+      "o": [
+        "Finishing",
+        "Having finished",
+        "Finished",
+        "Having finish"
+      ],
+      "a": 1,
+      "why": "Having + past participle shows the earlier action."
+    },
+    {
+      "q": "___ what to do, I called my mum.",
+      "o": [
+        "No knowing",
+        "Don't knowing",
+        "Not knew",
+        "Not knowing"
+      ],
+      "a": 3,
+      "why": "Negative participle: not + -ing."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Walking to school, it started to rain.",
+        "Walking to school, I got caught in the rain.",
+        "Walking to school, the rain started.",
+        "Walking to school, rain fell on me."
+      ],
+      "a": 1,
+      "why": "The subject I is the person walking."
+    },
+    {
+      "q": "The river flooded, ___ hundreds of homes.",
+      "o": [
+        "damaging",
+        "damaged",
+        "to damage",
+        "having damaged it"
+      ],
+      "a": 0,
+      "why": "A result clause uses -ing."
+    },
+    {
+      "q": "___ correctly, this medicine is very safe.",
+      "o": [
+        "Taking",
+        "Took",
+        "Taken",
+        "Having taking"
+      ],
+      "a": 2,
+      "why": "Passive condition: if it is taken correctly."
+    },
+    {
+      "q": "After ___ university, she moved to London.",
+      "o": [
+        "leave",
+        "to leave",
+        "left",
+        "leaving"
+      ],
+      "a": 3,
+      "why": "After + -ing."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Having being ill, he missed the exam.",
+        "Having been ill, he missed the exam.",
+        "Having ill, he missed the exam.",
+        "Been ill, he missed the exam."
+      ],
+      "a": 1,
+      "why": "Having + been."
+    },
+    {
+      "q": "___ tired, I decided to stay at home.",
+      "o": [
+        "Having feel",
+        "Felt",
+        "Feeling",
+        "To feeling"
+      ],
+      "a": 2,
+      "why": "-ing clause showing reason."
+    },
+    {
+      "q": "Which sentence has a dangling (wrong) participle?",
+      "o": [
+        "Looking up, I saw a rainbow.",
+        "Having eaten, we left.",
+        "Feeling cold, she closed the window.",
+        "Opening the box, a spider jumped out."
+      ],
+      "a": 3,
+      "why": "The spider didn't open the box."
+    },
+    {
+      "q": "While ___ for the train, I called my sister.",
+      "o": [
+        "I waiting",
+        "waited",
+        "waiting",
+        "to wait"
+      ],
+      "a": 2,
+      "why": "While + -ing."
+    },
+    {
+      "q": "___ the film before, I knew the ending.",
+      "o": [
+        "Seeing",
+        "Seen",
+        "Having seen",
+        "Having saw"
+      ],
+      "a": 2,
+      "why": "Earlier action: having seen."
+    },
+    {
+      "q": "___ by the noise, the baby started crying.",
+      "o": [
+        "Frightening",
+        "Frighten",
+        "Having frightened",
+        "Frightened"
+      ],
+      "a": 3,
+      "why": "The baby was frightened: passive."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Not having a car, I take the bus.",
+        "Not have a car, I take the bus.",
+        "Don't having a car, I take the bus.",
+        "Having not car, I take the bus."
+      ],
+      "a": 0,
+      "why": "Not + having."
+    },
+    {
+      "q": "Which conjunction can go before 'checking the weather' in '___ checking the weather, we left'?",
+      "o": [
+        "Despite of",
+        "Because",
+        "After",
+        "So"
+      ],
+      "a": 2,
+      "why": "After + -ing is correct."
+    },
+    {
+      "q": "Which form shows passive meaning?",
+      "o": [
+        "having + past participle",
+        "verb-ing",
+        "not + verb-ing",
+        "past participle"
+      ],
+      "a": 3,
+      "why": "The past participle alone is passive."
+    },
+    {
+      "q": "___ the language, she found it easy to make friends.",
+      "o": [
+        "Speak",
+        "Speaking",
+        "Spoken",
+        "Having spoke"
+      ],
+      "a": 1,
+      "why": "Active reason clause with -ing."
+    },
+    {
+      "q": "The company lost money, ___ to job cuts.",
+      "o": [
+        "led",
+        "leading",
+        "having been led",
+        "leads"
+      ],
+      "a": 1,
+      "why": "Result clause with -ing."
+    },
+    {
+      "q": "Which is the participle version of 'Because I didn't want to disturb him, I left'?",
+      "o": [
+        "Not wanting to disturb him, I left.",
+        "Don't wanting to disturb him, I left.",
+        "Not wanted to disturb him, I left.",
+        "Wanting not disturb him, I left."
+      ],
+      "a": 0,
+      "why": "Not + -ing."
+    }
+  ],
+  "video": {
+    "hook": "'Walking down the street, a dog bit me.' Wait... was the dog walking down the street?",
+    "story": "Picture the scene: a dog in a suit, strolling down the high street, then turning to bite a surprised man. That's what the sentence literally says! In a participle clause, the hidden subject is always the subject of the main clause. So fix it: 'Walking down the street, I was bitten by a dog.' Now you're walking, and the dog is just being a dog.",
+    "mnemonic": "-ing is doing, -ed is done, having + -ed means first job's won. Same subject for everyone!",
+    "outro": "Participle clauses: shorter, smarter sentences. Just check who's doing the action!"
+  }
+}

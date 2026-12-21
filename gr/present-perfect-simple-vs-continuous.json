@@ -1,0 +1,130 @@
+{
+  "id": "present-perfect-simple-vs-continuous",
+  "title": "Present Perfect Simple vs Continuous",
+  "level": "B2",
+  "cat": "Tenses",
+  "summary": "The Present Perfect Simple focuses on completed results and quantities; the Present Perfect Continuous focuses on the activity, its duration and its side effects.",
+  "teacher": [
+    "Picture two colleagues at the end of a long day. One says, 'I've written the report.' The other says, 'I've been writing the report all day.' Both are true, both are correct, but they tell very different stories. The first is proud of a finished product; the second is exhausted by a process that may not even be over. At B2 level, choosing between these two forms is how you show precision and nuance, especially in IELTS speaking and professional emails.",
+    "Here is the core contrast. The simple form, have/has + past participle, puts the spotlight on the result: something is complete, and often we can count it — 'I've read three chapters', 'She's visited twelve countries.' The continuous form, have/has been + -ing, puts the spotlight on the activity: how long it has lasted, the fact that it may still be going on, or the visible side effects — 'I've been reading for hours, so my eyes hurt.'",
+    "So, a practical rule set. Use the simple form with numbers and quantities (how many, how much), with completed achievements, and with state verbs like know, believe, own and understand. Use the continuous form with how long, for repeated or ongoing actions, for temporary situations, and to explain present evidence: 'Why are you so sunburnt?' 'I've been lying on the beach.' Often, with for and since, both are possible with little difference: 'I've lived here for years' and 'I've been living here for years' are both natural.",
+    "Now the subtleties natives feel. The continuous can suggest something temporary, while the simple can sound more permanent: 'I've been staying with my aunt' (for now) versus 'I've lived here all my life'. The continuous can also imply that the action is unfinished: 'I've been painting the bedroom' — there may be one wall left — whereas 'I've painted the bedroom' means it's done. And the continuous can carry emotion such as irritation: 'You've been using my shampoo again!'",
+    "My suggestion: take one activity — reading, cooking, studying, running — and write a mini-dialogue that uses both forms. 'I've been running since six. I've run fifteen kilometres!' Notice the rhythm: process first, then the counted achievement. Once you feel that rhythm, you'll choose the right form instinctively, and your English will sound noticeably more sophisticated."
+  ],
+  "uses": [
+    {"t": "Simple: completed result", "d": "The action is finished and the result matters.", "e": "I've fixed the washing machine, so you can use it now."},
+    {"t": "Simple: quantities", "d": "How many or how much has been completed.", "e": "She's sent forty job applications."},
+    {"t": "Continuous: duration of the activity", "d": "How long something has been happening.", "e": "They've been negotiating for six hours."},
+    {"t": "Continuous: side effects and evidence", "d": "Explaining what we can see, hear or feel now.", "e": "I'm out of breath because I've been climbing the stairs."},
+    {"t": "Continuous: temporary or unfinished", "d": "The activity may not be complete or permanent.", "e": "I've been reading your novel — I'm halfway through."},
+    {"t": "Simple: state verbs", "d": "Verbs like know, have (possess), believe do not take -ing.", "e": "We've known each other since university."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Simple: have/has + V3 | Continuous: have/has been + verb-ing", "e": "I've cleaned two rooms. / I've been cleaning all morning."},
+    {"k": "-", "f": "haven't/hasn't + V3 | haven't/hasn't been + verb-ing", "e": "He hasn't finished the essay. / He hasn't been sleeping well."},
+    {"k": "?", "f": "How many / much + have + subject + V3? | How long + have + subject + been + verb-ing?", "e": "How many pages have you written? / How long have you been writing?"}
+  ],
+  "table": {
+    "head": ["", "Present Perfect Simple", "Present Perfect Continuous"],
+    "rows": [
+      ["Focus", "result, completion", "activity, process"],
+      ["Typical question", "How many? How much?", "How long?"],
+      ["Finished?", "Yes, usually complete", "Maybe not finished"],
+      ["Evidence", "the result is visible", "side effects are visible"],
+      ["State verbs", "Yes: I've known her for years.", "No: I've been knowing"],
+      ["Example", "I've drunk three coffees.", "I've been drinking coffee all day."]
+    ]
+  },
+  "signals": ["how many", "how much", "how long", "all day", "for hours", "lately", "so far", "three times", "since", "recently"],
+  "examples": {
+    "pos": [
+      "I've been revising since breakfast, and I've covered four topics.",
+      "She's written three novels, and she's been working on a fourth this year.",
+      "We've been saving for a house, and we've saved almost half the deposit.",
+      "He's broken his phone screen twice this month.",
+      "They've been arguing about money a lot lately.",
+      "I've finally finished the jigsaw puzzle!",
+      "My legs ache because I've been standing all day."
+    ],
+    "neg": [
+      "I haven't been feeling very motivated this week.",
+      "She hasn't read any of the books on the list.",
+      "We haven't been using the car much since the prices went up.",
+      "He hasn't made a single mistake so far.",
+      "They haven't been training properly for the match.",
+      "I haven't understood a word of this contract.",
+      "You haven't been listening to me at all, have you?"
+    ],
+    "q": [
+      "How many cups of coffee have you had today?",
+      "How long have you been waiting for the results?",
+      "Have you been working out?",
+      "How much money have we spent this month?",
+      "What have you been doing since I last saw you?",
+      "Have you decided which job to accept?"
+    ]
+  },
+  "mistakes": [
+    {"w": "I've been reading three books this month.", "r": "I've read three books this month.", "why": "A counted number of completed things needs the simple form."},
+    {"w": "I've been knowing her for years.", "r": "I've known her for years.", "why": "Know is a state verb; use the simple form."},
+    {"w": "How many emails have you been writing?", "r": "How many emails have you written?", "why": "How many focuses on result: simple form."},
+    {"w": "How long have you learned to drive? (still learning)", "r": "How long have you been learning to drive?", "why": "An ongoing activity: continuous form."},
+    {"w": "I'm exhausted because I've cleaned all day.", "r": "I'm exhausted because I've been cleaning all day.", "why": "Explaining a side effect: continuous focuses on the activity."},
+    {"w": "She's been visiting Paris five times.", "r": "She's visited Paris five times.", "why": "A number of times takes the simple form."},
+    {"w": "I've been finishing my thesis! It's done!", "r": "I've finished my thesis! It's done!", "why": "Completion is expressed with the simple form."},
+    {"w": "He's been owning this shop since 2005.", "r": "He's owned this shop since 2005.", "why": "Own is a state verb."},
+    {"w": "We've been drinking four bottles of water today.", "r": "We've drunk four bottles of water today.", "why": "A specific quantity: simple form."},
+    {"w": "I've been believing in him from the start.", "r": "I've believed in him from the start.", "why": "Believe is a state verb."},
+    {"w": "Your face is red. Have you run? (asking about the activity)", "r": "Your face is red. Have you been running?", "why": "Evidence of a recent activity: continuous form."},
+    {"w": "I have been lose my keys again.", "r": "I have lost my keys again.", "why": "A single completed event: have + V3."},
+    {"w": "They've been building ten houses this year.", "r": "They've built ten houses this year.", "why": "A counted result needs the simple form."},
+    {"w": "How long have you been knowing about this?", "r": "How long have you known about this?", "why": "Know is a state verb."},
+    {"w": "I've painted the room, but I haven't finished yet.", "r": "I've been painting the room, but I haven't finished yet.", "why": "An unfinished activity uses the continuous form."},
+    {"w": "She's been having that car for ten years.", "r": "She's had that car for ten years.", "why": "Have meaning possess is a state verb."},
+    {"w": "I've been understanding the instructions now.", "r": "I've understood the instructions now.", "why": "Understand is a state verb."},
+    {"w": "We've been reaching a decision.", "r": "We've reached a decision.", "why": "Reach a decision is a completed moment, not a process."},
+    {"w": "He's been scoring two goals in this match.", "r": "He's scored two goals in this match.", "why": "Counted achievements take the simple form."},
+    {"w": "I've been seeing that film three times.", "r": "I've seen that film three times.", "why": "Number of times: simple form."}
+  ],
+  "tips": [
+    "Product or process? Product (result, number) = simple. Process (time, effort, mess) = continuous.",
+    "How many / how much → simple. How long → usually continuous.",
+    "State verbs (know, own, believe, understand, have = possess) always stay simple.",
+    "Side effects you can see (tired, dirty, wet) are usually explained with the continuous.",
+    "With live, work, study + for/since, both forms are usually fine; the continuous can sound more temporary."
+  ],
+  "compare": [
+    {"a": "I've read your report.", "b": "I've been reading your report.", "n": "Finished it versus still in the middle of it."},
+    {"a": "She's cried.", "b": "She's been crying.", "n": "A simple fact versus a longer activity that explains her red eyes now."},
+    {"a": "I've lived here all my life.", "b": "I've been living with my cousins since May.", "n": "Permanent situation versus a temporary arrangement."},
+    {"a": "He's played three matches.", "b": "He's been playing really well lately.", "n": "Counted result versus ongoing performance over a period."}
+  ],
+  "quiz": [
+    {"q": "I ___ five kilometres so far today.", "o": ["have been running", "have run", "run", "am running"], "a": 1, "why": "A counted distance: simple form."},
+    {"q": "Why are you so wet? ___ in the rain?", "o": ["Have you walked", "Did you walk", "Have you been walking", "Are you walking"], "a": 2, "why": "Present evidence of a recent activity: continuous."},
+    {"q": "She ___ her brother since they were children.", "o": ["has known", "has been knowing", "knows", "is knowing"], "a": 0, "why": "Know is a state verb."},
+    {"q": "How many cakes ___ today?", "o": ["have you been baking", "are you baking", "you have baked", "have you baked"], "a": 3, "why": "How many = result: simple form."},
+    {"q": "I ___ this book for weeks, but I'm only on chapter four.", "o": ["have been reading", "have read", "read", "am reading since"], "a": 0, "why": "Unfinished activity over a period: continuous."},
+    {"q": "Which sentence is correct?", "o": ["I've been seeing her twice this week.", "I've seen her twice this week.", "I see her twice this week.", "I've been see her twice."], "a": 1, "why": "Number of times: simple form."},
+    {"q": "We ___ the whole house. It looks brand new!", "o": ["have been painting", "paint", "have painted", "are painting"], "a": 2, "why": "Completed result: simple form."},
+    {"q": "My back hurts because I ___ in the garden all afternoon.", "o": ["have dug", "dig", "have been digging", "dug since"], "a": 2, "why": "Side effect of a long activity."},
+    {"q": "Which sentence is NOT correct?", "o": ["I've been owning this flat for a year.", "I've owned this flat for a year.", "I've been renting this flat for a year.", "I've lived in this flat for a year."], "a": 0, "why": "Own is a state verb; no continuous form."},
+    {"q": "How long ___ for this company?", "o": ["have you been working", "are you working", "did you work since", "you have worked"], "a": 0, "why": "How long + ongoing activity."},
+    {"q": "'I've been painting the kitchen' suggests that:", "o": ["the job is certainly finished", "the job may not be finished", "it happened years ago", "it's a future plan"], "a": 1, "why": "The continuous can suggest the activity is unfinished."},
+    {"q": "She ___ three interviews this week and has one more tomorrow.", "o": ["has been having", "is having", "has had", "had been"], "a": 2, "why": "A counted number of completed events."},
+    {"q": "Which pair is BOTH natural?", "o": ["I've known / I've been knowing", "I've lived here for years / I've been living here for years", "I've written 3 letters / I've been writing 3 letters", "I've understood / I've been understanding"], "a": 1, "why": "With live + for, both forms are natural."},
+    {"q": "Sorry I'm late. ___ long?", "o": ["Have you waited", "Did you wait", "Do you wait", "Have you been waiting"], "a": 3, "why": "An activity continuing up to now, focus on duration."},
+    {"q": "He ___ his keys. He can't find them anywhere.", "o": ["has been losing", "has lost", "is losing", "loses"], "a": 1, "why": "A single completed action with a present result."},
+    {"q": "You ___ my clothes again, haven't you? This jumper is stretched!", "o": ["have been wearing", "have worn", "wear", "are wearing"], "a": 0, "why": "Repeated activity with irritation and visible evidence."},
+    {"q": "Which question asks about the RESULT?", "o": ["How long have you been studying?", "What have you been doing?", "How much have you studied today?", "Have you been studying?"], "a": 2, "why": "How much focuses on quantity: result."},
+    {"q": "I ___ about your offer, and I've decided to accept it.", "o": ["think", "am thinking", "have been thinking", "thinking"], "a": 2, "why": "A process of thinking over time, leading to a decision."},
+    {"q": "They ___ married for fifteen years.", "o": ["have been being", "are", "were being", "have been"], "a": 3, "why": "Be (married) is a state: simple form."},
+    {"q": "Which sentence best explains sore eyes?", "o": ["I've been staring at screens all day.", "I've stared at a screen once.", "I stare at screens.", "I've stared at three screens."], "a": 0, "why": "A long activity explains the side effect."}
+  ],
+  "video": {
+    "hook": "Is it the cake or the messy kitchen? That one question solves this whole grammar puzzle.",
+    "story": "Mum walks in. Kitchen: flour everywhere, eggshells on the floor, Leo covered in chocolate. 'What have you been doing?!' Leo grins: 'I've been baking! And look — I've made twelve cupcakes!' The mess is the process: been + -ing. The cupcakes you can count are the product: have + past participle.",
+    "mnemonic": "Count the cupcakes: simple. Explain the mess: continuous.",
+    "outro": "Simple = result and numbers. Continuous = activity, time and side effects."
+  }
+}

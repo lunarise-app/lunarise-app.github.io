@@ -1,0 +1,124 @@
+{
+  "id": "future-perfect-continuous",
+  "title": "Future Perfect Continuous",
+  "level": "C1",
+  "cat": "Future",
+  "summary": "The Future Perfect Continuous (will have been + verb-ing) emphasises how long an activity will have been going on by a particular point in the future.",
+  "teacher": [
+    "Picture a long-haul flight from London to Sydney. Somewhere over the Indian Ocean you groan, 'By the time we land, we'll have been travelling for twenty-two hours.' That sentence carries a very specific feeling: duration, effort, perhaps exhaustion, measured up to a moment that hasn't arrived yet. The Future Perfect Continuous exists precisely to express that feeling, and using it accurately is one of the clear markers of advanced, nuanced English.",
+    "Conceptually, you project yourself to a future reference point and look back along a timeline at an activity that started earlier and is still running, or has only just stopped, at that point. The focus is never on the result but on the length and continuity of the process. 'Next March, I'll have been teaching for fifteen years' celebrates the journey, whereas 'I'll have taught over three thousand students' counts the outcome.",
+    "The form is long but completely regular: will + have + been + present participle, identical for every person. 'She will have been working.' In speech it compresses to 'she'll've been working', which you will hear but rarely see written. The negative is won't have been + -ing, and the question inverts will and the subject: 'How long will you have been studying by the exam?' Duration phrases with for, together with a by or in time marker, almost always accompany it.",
+    "A few refinements separate good from excellent usage. State verbs such as know, own or believe resist the continuous, so you say 'By May I'll have known her for a decade', not 'been knowing'. As with all future time clauses, by the time and when take a present tense. Natives also use the tense to explain predicted visible effects: 'He'll be shattered; he'll have been revising since dawn.' Finally, it is relatively infrequent, so deploy it when duration genuinely matters rather than as decoration.",
+    "Try this: choose something you have been doing for a long time, such as learning English, playing an instrument or working in your field, and work out how long you will have been doing it on your next birthday. Say it aloud with pride. Mastering a tense this precise shows you are no longer just communicating; you are shaping meaning. That is exactly where a C1 speaker belongs."
+  ],
+  "uses": [
+    {"t": "Duration up to a future point", "d": "How long an activity will have continued by a certain future time.", "e": "By the end of this year, I'll have been living in Berlin for a decade."},
+    {"t": "Duration before another future event", "d": "An ongoing activity measured up to the moment another event happens.", "e": "When the band finally comes on, we'll have been waiting for three hours."},
+    {"t": "Explaining a future state or result", "d": "A long activity that will cause a visible effect later.", "e": "She'll be exhausted tonight; she'll have been hiking since six."},
+    {"t": "Assumptions about an ongoing present activity", "d": "A confident guess about how long something has probably been happening.", "e": "Don't phone him yet; he'll have been working on that code all morning."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Subject + will ('ll) have been + verb-ing", "e": "By June, I'll have been studying Korean for two years."},
+    {"k": "-", "f": "Subject + will not (won't) have been + verb-ing", "e": "By the time you arrive, we won't have been waiting long."},
+    {"k": "?", "f": "Will + subject + have been + verb-ing?", "e": "How long will you have been working here by your retirement?"}
+  ],
+  "table": {
+    "head": ["", "Future Perfect", "Future Perfect Continuous"],
+    "rows": [
+      ["Form", "will have + past participle", "will have been + -ing"],
+      ["Focus", "result, completion, number", "duration, ongoing process"],
+      ["Example", "I'll have written five chapters.", "I'll have been writing for months."],
+      ["Typical words", "by, already, how many", "for, all day, how long"]
+    ]
+  },
+  "signals": ["for two hours", "for ten years", "by the time", "by then", "by next month", "how long", "all day", "since early morning", "in June"],
+  "examples": {
+    "pos": [
+      "By the time the surgery ends, the doctors will have been operating for nine hours.",
+      "Next September, we'll have been running this café for a decade.",
+      "In 2030, she'll have been campaigning for climate justice for twenty years.",
+      "When you get back from lunch, I'll have been staring at this spreadsheet all morning.",
+      "By midnight, the volunteers will have been collecting donations for twelve hours straight.",
+      "He'll look tanned when you see him; he'll have been sailing around Greece all summer.",
+      "By the end of the season, the team will have been training together for five years."
+    ],
+    "neg": [
+      "By the time the course starts, I won't have been studying long enough to feel confident.",
+      "She won't have been sleeping well if the baby is still teething.",
+      "By Friday, they won't have been living in the new flat for even a week.",
+      "We won't have been waiting long by the time the train arrives.",
+      "The company won't have been operating for very long when the new law comes in.",
+      "He won't have been driving for more than an hour when he reaches the border.",
+      "When the annual review takes place, the new manager won't have been working here for long."
+    ],
+    "q": [
+      "How long will you have been learning English by the end of this year?",
+      "Will they have been travelling for long by the time they reach Patagonia?",
+      "By next spring, how long will your grandparents have been living in that village?",
+      "Will she have been working on the novel for five years when it's finally published?",
+      "How many hours will the pilots have been flying by the time they land?",
+      "Will you have been running for more than an hour when you hit the halfway mark?"
+    ]
+  },
+  "mistakes": [
+    {"w": "By June I will be working here for ten years.", "r": "By June I will have been working here for ten years.", "why": "Duration up to a future point needs will have been + -ing."},
+    {"w": "By next year she will have being studying for five years.", "r": "By next year she will have been studying for five years.", "why": "Use been, not being, after have."},
+    {"w": "By midnight we'll have been drive for six hours.", "r": "By midnight we'll have been driving for six hours.", "why": "The main verb takes -ing after been."},
+    {"w": "By the time you will arrive, I'll have been waiting for an hour.", "r": "By the time you arrive, I'll have been waiting for an hour.", "why": "Use the present simple after by the time."},
+    {"w": "He will has been working all day.", "r": "He will have been working all day.", "why": "After will, have never changes to has."},
+    {"w": "Will have you been living here for long?", "r": "Will you have been living here for long?", "why": "Only will moves before the subject."},
+    {"w": "By May I'll have been knowing her for a decade.", "r": "By May I'll have known her for a decade.", "why": "Know is a state verb; use the Future Perfect simple."},
+    {"w": "By 2030 I will have been teaching since twenty years.", "r": "By 2030 I will have been teaching for twenty years.", "why": "Use for with a length of time, not since."},
+    {"w": "By tonight I'll have been written three essays.", "r": "By tonight I'll have written three essays.", "why": "A number of completed items needs the Future Perfect simple."},
+    {"w": "By next week they will been working for a month.", "r": "By next week they will have been working for a month.", "why": "Have is required between will and been."},
+    {"w": "She'll have been owning the shop for ten years in May.", "r": "She'll have owned the shop for ten years in May.", "why": "Own is a state verb and avoids continuous forms."},
+    {"w": "How long you will have been working here?", "r": "How long will you have been working here?", "why": "Question order: How long + will + subject + have been + -ing."},
+    {"w": "By then we'll have been wait for two hours.", "r": "By then we'll have been waiting for two hours.", "why": "Use the -ing form after been."},
+    {"w": "Until December I'll have been working here for a year.", "r": "By December I'll have been working here for a year.", "why": "Use by to mark the future reference point."},
+    {"w": "By ten she won't have been sleep for long.", "r": "By ten she won't have been sleeping for long.", "why": "The verb needs -ing."},
+    {"w": "By the time we land, we will have been flown for fourteen hours.", "r": "By the time we land, we will have been flying for fourteen hours.", "why": "Active duration needs -ing, not the past participle."},
+    {"w": "I'll have been to work here for five years in July.", "r": "I'll have been working here for five years in July.", "why": "Use been + -ing, not been to + verb."},
+    {"w": "By Sunday he'll have been runing every day for a month.", "r": "By Sunday he'll have been running every day for a month.", "why": "Double the n: run becomes running."},
+    {"w": "We don't will have been living here long by then.", "r": "We won't have been living here long by then.", "why": "Form the negative with won't."},
+    {"w": "By 9 p.m. the kids will have been played outside for hours.", "r": "By 9 p.m. the kids will have been playing outside for hours.", "why": "Use the -ing form, not the past participle."}
+  ],
+  "tips": [
+    "Count the pieces: will + have + been + -ing. Four building blocks, always in that order.",
+    "Ask yourself 'how long?' or 'how many?' How long points to this tense; how many points to the Future Perfect simple.",
+    "Pair it with for + a period and a future marker such as by June or by the time.",
+    "State verbs (know, own, believe, have for possession) switch to the simple form: I'll have known her for years."
+  ],
+  "compare": [
+    {"a": "By May I'll have read twelve novels.", "b": "By May I'll have been reading novels in English for a year.", "n": "The simple form counts completed results; the continuous stresses the length of the activity."},
+    {"a": "At six I'll be cooking.", "b": "By six I'll have been cooking for three hours.", "n": "Future Continuous shows an action in progress; the Future Perfect Continuous measures its duration up to that point."},
+    {"a": "I've been working here for ten years.", "b": "Next month I'll have been working here for ten years.", "n": "Present Perfect Continuous measures up to now; Future Perfect Continuous measures up to a future point."}
+  ],
+  "quiz": [
+    {"q": "By next July, I ___ in this company for twenty years.", "o": ["will work", "will be working", "will have been working", "have been working"], "a": 2, "why": "Duration up to a future point: will have been + -ing."},
+    {"q": "Which sentence is correct?", "o": ["She'll have been studying for hours by then.", "She'll have being studying for hours by then.", "She'll been studying for hours by then.", "She'll have been study for hours by then."], "a": 0, "why": "Will + have + been + -ing."},
+    {"q": "By the time the guests ___, we'll have been cooking all day.", "o": ["will arrive", "will have arrived", "arriving", "arrive"], "a": 3, "why": "Present simple after by the time."},
+    {"q": "Which sentence focuses on duration rather than results?", "o": ["By June I'll have written four chapters.", "By June I'll have been writing the book for a year.", "By June I'll write the book.", "By June I'll have finished the book."], "a": 1, "why": "The continuous form with for stresses duration."},
+    {"q": "By 2028, I ___ my best friend for twenty years.", "o": ["will have been knowing", "will be knowing", "will have known", "know"], "a": 2, "why": "Know is a state verb, so use the simple Future Perfect."},
+    {"q": "How long ___ by the time you retire?", "o": ["will you have been teaching", "you will have been teaching", "will you been teaching", "will have you been teaching"], "a": 0, "why": "How long + will + subject + have been + -ing."},
+    {"q": "He'll be exhausted tonight. He ___ since dawn.", "o": ["will be revising", "will have been revising", "has revised", "will revise"], "a": 1, "why": "A long activity explains a future state."},
+    {"q": "Which word is missing? 'By noon we will have ___ driving for six hours.'", "o": ["be", "being", "to be", "been"], "a": 3, "why": "Will have + been + -ing."},
+    {"q": "By Christmas, they ___ the house for eighteen months.", "o": ["will have been renovating", "will renovate", "are renovating", "will have renovate"], "a": 0, "why": "Duration up to Christmas, with for."},
+    {"q": "By the end of the day, how many emails ___?", "o": ["will you have been writing", "will you write already", "will you have written", "you will have written"], "a": 2, "why": "How many counts results: Future Perfect simple."},
+    {"q": "Which sentence is correct?", "o": ["By March I'll have been living here since two years.", "By March I'll have been living here for two years.", "By March I'll be living here for two years.", "By March I'll living here for two years."], "a": 1, "why": "For + period of time, with will have been + -ing."},
+    {"q": "When the marathon ends, the runners ___ for over four hours.", "o": ["will run", "will have run already", "are running", "will have been running"], "a": 3, "why": "Duration measured to a future event."},
+    {"q": "By the time she qualifies, she ___ medicine for seven years.", "o": ["will have been studying", "will study", "studies", "has been studying"], "a": 0, "why": "Duration up to the moment she qualifies."},
+    {"q": "We ___ long when the doors open, so don't worry.", "o": ["won't have waited been", "won't be waited", "won't have been waiting", "don't have been waiting"], "a": 2, "why": "Negative: won't have been + -ing."},
+    {"q": "Which verb sounds wrong in the Future Perfect Continuous?", "o": ["work", "own", "travel", "study"], "a": 1, "why": "Own is a state verb and is not normally used in continuous forms."},
+    {"q": "Don't call her now; she ___ on that report all morning.", "o": ["will be worked", "will have been working", "will work", "has worked already"], "a": 1, "why": "A confident assumption about an ongoing activity."},
+    {"q": "By 2040, humans ___ space tourism for decades.", "o": ["will have been developing", "will developing", "develop", "will have been developed"], "a": 0, "why": "Active duration: will have been + -ing."},
+    {"q": "Which time phrase best fits this tense?", "o": ["yesterday", "every Monday", "right now", "for six months by then"], "a": 3, "why": "Duration (for) plus a future reference point (by then)."},
+    {"q": "In April, our team ___ on this app for a whole year.", "o": ["will be worked", "will work", "will have worked already", "will have been working"], "a": 3, "why": "Duration up to April: will have been working."},
+    {"q": "Which sentence is correct?", "o": ["Will have they been travelling long?", "They will have been travel long?", "Will they have been travelling long?", "Will they been travelling long?"], "a": 2, "why": "Will + subject + have been + -ing."}
+  ],
+  "video": {
+    "hook": "Twenty-two hours on a plane. Your legs ache, the film is over. How does English measure that pain in advance?",
+    "story": "Maya plans a trip around the world by bicycle. Before she leaves, she draws a long line on the map and puts a flag at the finish. 'When I reach this flag,' she tells her mum, 'I'll have been cycling for three hundred days!' Her mum faints. The Future Perfect Continuous is that long line, measured from the start to a future flag.",
+    "mnemonic": "Will have been + -ing: measure how long the future thing!",
+    "outro": "Will have been + -ing: how long, up to a point in the future."
+  }
+}

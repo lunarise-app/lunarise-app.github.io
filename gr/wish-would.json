@@ -1,0 +1,479 @@
+{
+  "id": "wish-would",
+  "title": "Wish + would",
+  "level": "B2",
+  "cat": "Conditionals",
+  "summary": "Wish + would expresses annoyance or impatience about someone's behaviour or a situation we want to change: I wish you would stop interrupting me.",
+  "teacher": [
+    "Some things drive us crazy: a colleague who always talks loudly on the phone, a flatmate who never washes the dishes, the rain that just won't stop. When we want someone or something to change, and we're a bit annoyed or impatient, English uses wish + would. 'I wish you would listen to me!' 'I wish it would stop raining.' It's emotional, very common and a powerful way to express frustration politely.",
+    "The meaning is different from other wishes. 'I wish you were here' is about a state: you aren't here, and I'm sad. 'I wish you would call me more often' is about behaviour: you don't call me, and I want you to change. Wish + would usually refers to actions, habits and things that could change if someone decided to change them, often with a sense of complaint, criticism or impatience.",
+    "The structure is: subject + wish + another person or thing + would (not) + base verb. 'I wish my neighbours would turn their music down.' 'She wishes her boss wouldn't call her at weekends.' With things and situations, it expresses impatience for change: 'I wish this bus would hurry up!' 'I wish the government would do something about house prices.' If only works in the same way, but with more emotion: 'If only he would apologise!'",
+    "Here is the key rule: we don't normally use wish + would about ourselves. 'I wish I would stop smoking' sounds strange, because you control your own actions. Instead say 'I wish I could stop smoking' or 'I wish I didn't smoke.' Also, wish + would is not used for states we can't choose: 'I wish my brother would be taller' is wrong; say 'I wish my brother were taller.' Finally, notice the tone: 'I wish you wouldn't do that' is a polite but clear complaint, often used by parents, partners and teachers.",
+    "Try this: make a list of five things that annoy you about other people or the world around you, and turn them into wish + would sentences. 'I wish people wouldn't leave rubbish in the park. I wish my phone would stop updating at night!' It's a great way to let off steam and practise at the same time."
+  ],
+  "uses": [
+    {
+      "t": "Complaints about behaviour",
+      "d": "Wanting someone to change an annoying habit.",
+      "e": "I wish you wouldn't leave your socks on the floor."
+    },
+    {
+      "t": "Impatience about situations",
+      "d": "Wanting something to happen or stop now.",
+      "e": "I wish the rain would stop so we could go out."
+    },
+    {
+      "t": "Polite requests with emotion",
+      "d": "Showing that you really want someone to act.",
+      "e": "I wish you would tell me what's wrong."
+    },
+    {
+      "t": "Wishes about society and the world",
+      "d": "Wanting authorities or people in general to change.",
+      "e": "I wish the council would build more cycle lanes."
+    },
+    {
+      "t": "Strong feeling (if only + would)",
+      "d": "Adds emotional intensity.",
+      "e": "If only my son would put his phone down at dinner!"
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Subject + wish(es) / If only + another person or thing + would + base verb",
+      "e": "I wish my sister would answer her phone."
+    },
+    {
+      "k": "-",
+      "f": "Subject + wish(es) / If only + another person or thing + wouldn't + base verb",
+      "e": "I wish you wouldn't interrupt me all the time."
+    },
+    {
+      "k": "?",
+      "f": "Don't you wish + someone + would + base verb?",
+      "e": "Don't you wish people would drive more carefully?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "Structure",
+      "Example"
+    ],
+    "rows": [
+      [
+        "Annoying habit",
+        "wish + someone + would / wouldn't",
+        "I wish he wouldn't chew so loudly."
+      ],
+      [
+        "Impatience",
+        "wish + it / thing + would",
+        "I wish this queue would move faster."
+      ],
+      [
+        "Present state",
+        "wish + past simple (not would)",
+        "I wish he were taller."
+      ],
+      [
+        "Yourself",
+        "wish + I could / past simple (not would)",
+        "I wish I could stop smoking."
+      ]
+    ]
+  },
+  "signals": [
+    "always",
+    "all the time",
+    "never",
+    "constantly",
+    "hurry up",
+    "stop",
+    "for once",
+    "please"
+  ],
+  "examples": {
+    "pos": [
+      "I wish my flatmate would wash his dishes after dinner.",
+      "I wish the bus would come; I've been waiting for twenty minutes.",
+      "She wishes her husband would help more with the housework.",
+      "I wish you would tell me the truth for once.",
+      "We wish the landlord would fix the heating.",
+      "I wish it would snow so we could go skiing.",
+      "If only my kids would go to bed on time!"
+    ],
+    "neg": [
+      "I wish you wouldn't talk so loudly on the phone in the office.",
+      "I wish my neighbour's dog wouldn't bark all night.",
+      "She wishes her colleagues wouldn't send emails late at night.",
+      "I wish people wouldn't drop litter in the street.",
+      "My mum wishes I wouldn't spend so much time gaming.",
+      "I wish my computer wouldn't restart in the middle of my work.",
+      "If only he wouldn't keep making the same excuses!"
+    ],
+    "q": [
+      "Don't you wish people would stop using their phones in the cinema?",
+      "Do you ever wish your parents would let you make your own decisions?",
+      "Don't you wish this meeting would end?",
+      "Do you wish your city would invest more in public transport?",
+      "Don't you wish the weather would warm up a bit?",
+      "Do you wish your team would communicate better?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "I wish I would stop eating junk food.",
+      "r": "I wish I could stop eating junk food.",
+      "why": "Don't use wish + would about yourself; use could."
+    },
+    {
+      "w": "I wish my brother would be taller.",
+      "r": "I wish my brother were taller.",
+      "why": "For states people can't change, use the past simple, not would."
+    },
+    {
+      "w": "I wish you will stop shouting.",
+      "r": "I wish you would stop shouting.",
+      "why": "Use would, not will, after wish."
+    },
+    {
+      "w": "I wish you would to listen to me.",
+      "r": "I wish you would listen to me.",
+      "why": "Would + base verb, without to."
+    },
+    {
+      "w": "I wish you don't smoke in the car.",
+      "r": "I wish you wouldn't smoke in the car.",
+      "why": "For annoying behaviour, use wouldn't + base verb."
+    },
+    {
+      "w": "I wish it stops raining.",
+      "r": "I wish it would stop raining.",
+      "why": "For impatience, use wish + would."
+    },
+    {
+      "w": "She wishes he would called her.",
+      "r": "She wishes he would call her.",
+      "why": "Would + base verb."
+    },
+    {
+      "w": "I wish my car would have more space.",
+      "r": "I wish my car had more space.",
+      "why": "Possession is a state: use the past simple."
+    },
+    {
+      "w": "I wish you wouldn't to leave the lights on.",
+      "r": "I wish you wouldn't leave the lights on.",
+      "why": "No to after wouldn't."
+    },
+    {
+      "w": "He wish his boss would give him a raise.",
+      "r": "He wishes his boss would give him a raise.",
+      "why": "He needs wishes."
+    },
+    {
+      "w": "I hope you would stop complaining.",
+      "r": "I wish you would stop complaining.",
+      "why": "Use wish + would for annoyance, not hope."
+    },
+    {
+      "w": "I wish they would being quieter.",
+      "r": "I wish they would be quieter.",
+      "why": "Would + base verb be."
+    },
+    {
+      "w": "If only she would to answer!",
+      "r": "If only she would answer!",
+      "why": "No to after would."
+    },
+    {
+      "w": "I wish I would have a bigger flat.",
+      "r": "I wish I had a bigger flat.",
+      "why": "For your own present state, use the past simple."
+    },
+    {
+      "w": "I wish the train will arrive soon.",
+      "r": "I wish the train would arrive soon.",
+      "why": "Use would after wish."
+    },
+    {
+      "w": "I wish you wouldn't always interrupting me.",
+      "r": "I wish you wouldn't always interrupt me.",
+      "why": "Wouldn't + base verb."
+    },
+    {
+      "w": "I wish my phone would be newer.",
+      "r": "I wish my phone were newer.",
+      "why": "A state, not behaviour: use were."
+    },
+    {
+      "w": "My parents wish I would can study more.",
+      "r": "My parents wish I would study more.",
+      "why": "Don't put two modals together."
+    },
+    {
+      "w": "I wish he'd stops calling me.",
+      "r": "I wish he'd stop calling me.",
+      "why": "After 'd (would), use the base verb."
+    },
+    {
+      "w": "I wish she would arrives on time for once.",
+      "r": "I wish she would arrive on time for once.",
+      "why": "After would, use the base verb without -s."
+    }
+  ],
+  "tips": [
+    "Wish + would = 'Please change!' It's about actions and behaviour, usually with annoyance.",
+    "Not for yourself: I wish I could stop..., not I wish I would stop...",
+    "Not for states: I wish he were taller, not I wish he would be taller.",
+    "I wish you wouldn't... is a polite but firm complaint. Learn it as a chunk.",
+    "For impatience with situations: I wish it would stop raining! I wish the bus would come!"
+  ],
+  "compare": [
+    {
+      "a": "I wish you were here.",
+      "b": "I wish you would come here.",
+      "n": "A state (you aren't here) vs behaviour (I want you to act)."
+    },
+    {
+      "a": "I wish he didn't smoke.",
+      "b": "I wish he wouldn't smoke in the house.",
+      "n": "A general fact about him vs annoyance at his behaviour."
+    },
+    {
+      "a": "I wish I could stop biting my nails.",
+      "b": "I wish you would stop biting your nails.",
+      "n": "About yourself use could; about others use would."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "I wish you ___ stop interrupting me.",
+      "o": [
+        "will",
+        "would",
+        "do",
+        "are"
+      ],
+      "a": 1,
+      "why": "Wish + would for annoying behaviour."
+    },
+    {
+      "q": "I wish my neighbours ___ play loud music at night.",
+      "o": [
+        "wouldn't",
+        "won't",
+        "don't",
+        "aren't"
+      ],
+      "a": 0,
+      "why": "Complaint: wish + wouldn't."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "I wish I would stop smoking.",
+        "I wish I will stop smoking.",
+        "I wish I could stop smoking.",
+        "I wish I stop smoking."
+      ],
+      "a": 2,
+      "why": "About yourself, use could."
+    },
+    {
+      "q": "I wish the bus ___ hurry up!",
+      "o": [
+        "will",
+        "would",
+        "does",
+        "is"
+      ],
+      "a": 1,
+      "why": "Impatience: wish + would."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "I wish he would be taller.",
+        "I wish he will be taller.",
+        "I wish he is taller.",
+        "I wish he were taller."
+      ],
+      "a": 3,
+      "why": "A state can't be chosen: past simple."
+    },
+    {
+      "q": "'I wish you wouldn't leave your shoes there.' The speaker is...",
+      "o": [
+        "happy",
+        "annoyed",
+        "surprised",
+        "confused"
+      ],
+      "a": 1,
+      "why": "Wish + wouldn't expresses annoyance."
+    },
+    {
+      "q": "She wishes her boss ___ her more freedom.",
+      "o": [
+        "would give",
+        "gives",
+        "will give",
+        "would gave"
+      ],
+      "a": 0,
+      "why": "Wish + would + base verb."
+    },
+    {
+      "q": "I wish it ___ stop raining. I want to go out!",
+      "o": [
+        "will",
+        "does",
+        "would",
+        "is"
+      ],
+      "a": 2,
+      "why": "Impatience with the weather: would."
+    },
+    {
+      "q": "Which sentence is about a state, NOT behaviour?",
+      "o": [
+        "I wish you'd call me.",
+        "I wish he'd stop shouting.",
+        "I wish it'd stop snowing.",
+        "I wish my flat were bigger."
+      ],
+      "a": 3,
+      "why": "Size of a flat is a state: past simple."
+    },
+    {
+      "q": "I wish you ___ tell me what's wrong.",
+      "o": [
+        "would",
+        "will",
+        "are",
+        "did to"
+      ],
+      "a": 0,
+      "why": "Wish + would + base verb."
+    },
+    {
+      "q": "If only my son ___ his room!",
+      "o": [
+        "will tidy",
+        "would tidy",
+        "tidies",
+        "would to tidy"
+      ],
+      "a": 1,
+      "why": "If only + would + base verb."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "I wish you wouldn't to shout.",
+        "I wish you don't shout.",
+        "I wish you wouldn't shout.",
+        "I wish you won't shout."
+      ],
+      "a": 2,
+      "why": "Wouldn't + base verb."
+    },
+    {
+      "q": "I wish I ___ a car. (I don't have one)",
+      "o": [
+        "would have",
+        "had",
+        "will have",
+        "have"
+      ],
+      "a": 1,
+      "why": "Own state: past simple had."
+    },
+    {
+      "q": "My dad wishes I ___ so much time on my phone.",
+      "o": [
+        "wouldn't spend",
+        "won't spend",
+        "don't spend",
+        "wouldn't spent"
+      ],
+      "a": 0,
+      "why": "Complaint about behaviour: wouldn't + base verb."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "I hope you would listen.",
+        "I wish you will listen.",
+        "I wish you listening.",
+        "I wish you would listen."
+      ],
+      "a": 3,
+      "why": "Wish + would + base verb."
+    },
+    {
+      "q": "I wish the government ___ more for young people.",
+      "o": [
+        "does",
+        "would do",
+        "will do",
+        "would did"
+      ],
+      "a": 1,
+      "why": "Wish + would for change in society."
+    },
+    {
+      "q": "I wish this computer ___ crash every hour!",
+      "o": [
+        "didn't",
+        "won't",
+        "wouldn't",
+        "doesn't"
+      ],
+      "a": 2,
+      "why": "Impatience: wouldn't + base verb."
+    },
+    {
+      "q": "Which subject sounds WRONG with 'wish ... would'?",
+      "o": [
+        "I wish I would...",
+        "I wish you would...",
+        "I wish they would...",
+        "I wish it would..."
+      ],
+      "a": 0,
+      "why": "We don't use wish + would about ourselves."
+    },
+    {
+      "q": "I wish he ___ stop telling the same jokes.",
+      "o": [
+        "will",
+        "would",
+        "is",
+        "does"
+      ],
+      "a": 1,
+      "why": "Annoying habit: would."
+    },
+    {
+      "q": "Don't you wish people ___ more patient in traffic?",
+      "o": [
+        "would be",
+        "will be",
+        "are",
+        "would being"
+      ],
+      "a": 0,
+      "why": "Wish + would + be for behaviour people can change."
+    }
+  ],
+  "video": {
+    "hook": "Your flatmate leaves dirty dishes everywhere. How do you complain in perfect English without starting a war?",
+    "story": "Mia's flatmate, Dan, is a disaster. Socks on the sofa, music at 2 a.m., pizza boxes under the bed. One day Mia sticks a note on the fridge: 'I wish you would wash your dishes. I wish you wouldn't play music at night.' Dan reads it and writes back: 'I wish I could be tidier!' Smart Dan: would for others, could for himself.",
+    "mnemonic": "Wish + would: please change your habit for good!",
+    "outro": "Annoyed by someone else's behaviour? I wish you would / wouldn't... Never for yourself!"
+  }
+}

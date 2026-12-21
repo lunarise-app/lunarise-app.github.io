@@ -1,0 +1,479 @@
+{
+  "id": "reduced-relative-clauses",
+  "title": "Reduced relative clauses",
+  "level": "B2",
+  "cat": "Clauses",
+  "summary": "A reduced relative clause drops the pronoun and uses an -ing form, past participle or to-infinitive instead: the man sitting there, a car made in Japan.",
+  "teacher": [
+    "Open any news website and you'll see sentences like these: 'Passengers travelling to Paris should go to Gate 12' or 'A report published yesterday shows prices are rising.' Where are the who and which? They've been squeezed out. These are reduced relative clauses, and they make writing tighter, more professional and more elegant. Once you can use them, your essays and reports will instantly sound more advanced.",
+    "The idea is simple: when a relative pronoun is the subject of its clause, we can often remove it together with the auxiliary and keep only a participle. An active meaning uses the -ing form: 'the woman who is sitting by the window' becomes 'the woman sitting by the window'. A passive meaning uses the past participle: 'the cars which are made in Korea' becomes 'the cars made in Korea'.",
+    "Let's build them step by step. First, check that the pronoun is the subject: 'students who live on campus'. Second, if the verb is active, change it to -ing: 'students living on campus'. Third, if the verb is passive, keep only the past participle: 'the photos that were taken at the party' becomes 'the photos taken at the party'. After first, last, only, next and superlatives, we often use a to-infinitive: 'the first woman to win the prize'.",
+    "There are limits. You can't reduce a clause when the pronoun is the object: 'the book which I read' can't become 'the book reading'. Be careful with the -ing form for single, completed past actions: 'the man who stole my bike' shouldn't become 'the man stealing my bike', which sounds like it's happening now. Also, keep commas if the original clause was non-defining: 'The castle, built in 1450, is open to visitors.'",
+    "Here's a writer's trick: when you finish an essay, look for every 'who is', 'which are', 'that was' and ask whether you can trim it. You'll often cut ten or twenty words and make your text sharper. Do this regularly and you'll write like a journalist: short, smart and clear."
+  ],
+  "uses": [
+    {
+      "t": "-ing for active meaning",
+      "d": "Replaces who / which / that + active verb.",
+      "e": "The man waiting outside wants to see you."
+    },
+    {
+      "t": "Past participle for passive meaning",
+      "d": "Replaces who / which / that + be + past participle.",
+      "e": "Most of the furniture sold in this shop is handmade."
+    },
+    {
+      "t": "To-infinitive after first, last, only",
+      "d": "Replaces who + verb after ordinal numbers and superlatives.",
+      "e": "She was the first person to finish the race."
+    },
+    {
+      "t": "Non-defining reduced clauses",
+      "d": "Extra information with commas, very common in writing.",
+      "e": "The bridge, designed by a young architect, opened in 2022."
+    },
+    {
+      "t": "Notices and instructions",
+      "d": "Short, formal style in official language.",
+      "e": "Anyone wishing to leave early must inform reception."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Noun + verb-ing / past participle / to-infinitive + rest of clause",
+      "e": "The documents attached to this email are confidential."
+    },
+    {
+      "k": "-",
+      "f": "Noun + not + verb-ing / past participle + ...",
+      "e": "Students not wearing ID cards won't be allowed in."
+    },
+    {
+      "k": "?",
+      "f": "Question + noun + verb-ing / past participle + ...?",
+      "e": "Who's the girl standing next to your brother?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "Full clause",
+      "Reduced"
+    ],
+    "rows": [
+      [
+        "Active (continuous)",
+        "the boy who is playing",
+        "the boy playing"
+      ],
+      [
+        "Active (simple)",
+        "people who live here",
+        "people living here"
+      ],
+      [
+        "Passive",
+        "a car which was made in 1990",
+        "a car made in 1990"
+      ],
+      [
+        "After first / last / only",
+        "the first man who walked on the moon",
+        "the first man to walk on the moon"
+      ],
+      [
+        "Not possible (object)",
+        "the film which I saw",
+        "(the film I saw)"
+      ]
+    ]
+  },
+  "signals": [
+    "-ing after a noun",
+    "past participle after a noun",
+    "the first to",
+    "the last to",
+    "the only one to",
+    "anyone wishing",
+    "built in",
+    "made in"
+  ],
+  "examples": {
+    "pos": [
+      "The woman talking to the manager is my aunt.",
+      "Most of the clothes sold online are made in Asia.",
+      "He was the last person to leave the office.",
+      "Anyone interested in the course should email me.",
+      "The photos taken at the wedding are amazing.",
+      "Students living in the dormitory get free Wi-Fi.",
+      "The Great Wall, built over many centuries, stretches for thousands of kilometres."
+    ],
+    "neg": [
+      "Bags left unattended will be removed.",
+      "People not following the rules will be asked to leave.",
+      "Cars not parked in the correct area will be fined.",
+      "Any food not eaten by 8 p.m. will be given to charity.",
+      "Employees not wishing to attend must tell HR.",
+      "Items not paid for by Friday will go back on sale.",
+      "Questions not answered in class can be sent by email."
+    ],
+    "q": [
+      "Who's the man sitting in my seat?",
+      "Have you read the article published in today's paper?",
+      "Was she the first woman to climb Everest?",
+      "Are there any trains leaving for Manchester after ten?",
+      "Do you know the people living upstairs?",
+      "Is the laptop sold in this shop cheaper online?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "The man sits by the window is my teacher.",
+      "r": "The man sitting by the window is my teacher.",
+      "why": "Use the -ing form in a reduced active clause."
+    },
+    {
+      "w": "The phones making in China are cheap.",
+      "r": "The phones made in China are cheap.",
+      "why": "Passive meaning needs the past participle."
+    },
+    {
+      "w": "The girl who sitting there is my sister.",
+      "r": "The girl sitting there is my sister.",
+      "why": "Remove who together with the auxiliary."
+    },
+    {
+      "w": "The book reading by everyone is a bestseller.",
+      "r": "The book read by everyone is a bestseller.",
+      "why": "The book is read (passive), so use the participle."
+    },
+    {
+      "w": "He was the first person arriving.",
+      "r": "He was the first person to arrive.",
+      "why": "After first, use the to-infinitive."
+    },
+    {
+      "w": "The letter which sent yesterday has arrived.",
+      "r": "The letter sent yesterday has arrived.",
+      "why": "Remove which too, or keep 'which was sent'."
+    },
+    {
+      "w": "The man stealing my bike last week was caught.",
+      "r": "The man who stole my bike last week was caught.",
+      "why": "For one completed past action, use a full clause."
+    },
+    {
+      "w": "The film I watching was boring.",
+      "r": "The film I was watching was boring.",
+      "why": "This is an object clause; it can't be reduced to -ing."
+    },
+    {
+      "w": "Passengers travel to Rome go to Gate 5.",
+      "r": "Passengers travelling to Rome go to Gate 5.",
+      "why": "Use -ing for an active reduced clause."
+    },
+    {
+      "w": "The house built in 1900 it is for sale.",
+      "r": "The house built in 1900 is for sale.",
+      "why": "Don't repeat the subject."
+    },
+    {
+      "w": "The Eiffel Tower built in 1889 is in Paris.",
+      "r": "The Eiffel Tower, built in 1889, is in Paris.",
+      "why": "Extra information about a unique thing needs commas."
+    },
+    {
+      "w": "Anyone wishes to leave must sign out.",
+      "r": "Anyone wishing to leave must sign out.",
+      "why": "Use the -ing form after the noun."
+    },
+    {
+      "w": "The keys finding on the bus belong to me.",
+      "r": "The keys found on the bus belong to me.",
+      "why": "The keys were found: passive participle."
+    },
+    {
+      "w": "She was the only one passed the test.",
+      "r": "She was the only one to pass the test.",
+      "why": "After only one, use the to-infinitive."
+    },
+    {
+      "w": "The people invited to the party they were late.",
+      "r": "The people invited to the party were late.",
+      "why": "Don't add they."
+    },
+    {
+      "w": "The boy breaking the window yesterday ran away.",
+      "r": "The boy who broke the window yesterday ran away.",
+      "why": "A single past action needs a full relative clause."
+    },
+    {
+      "w": "Students don't wearing uniform will be sent home.",
+      "r": "Students not wearing uniform will be sent home.",
+      "why": "Make the participle negative with not."
+    },
+    {
+      "w": "The cakes baking by my mum are delicious.",
+      "r": "The cakes baked by my mum are delicious.",
+      "why": "By + agent shows passive: use baked."
+    },
+    {
+      "w": "The road connects the two cities is new.",
+      "r": "The road connecting the two cities is new.",
+      "why": "Active reduced clause: connecting."
+    },
+    {
+      "w": "The last one leave must turn off the lights.",
+      "r": "The last one to leave must turn off the lights.",
+      "why": "After the last one, use to + verb."
+    }
+  ],
+  "tips": [
+    "Active? Keep -ing. Passive? Keep the past participle. Delete who / which and the auxiliary.",
+    "Only subject clauses can be reduced: the man (who is) singing, not the song (which) I'm singing → singing.",
+    "First, last, only, next + noun + TO-infinitive.",
+    "For one finished past event, be careful with -ing: keep the full clause.",
+    "Hunt for 'who is / which are / that was' in your writing and trim them."
+  ],
+  "compare": [
+    {
+      "a": "The man painting the fence is my uncle.",
+      "b": "The fence painted by my uncle is blue.",
+      "n": "-ing = active (he paints); past participle = passive (it is painted)."
+    },
+    {
+      "a": "She was the first to arrive.",
+      "b": "She was the first who arrived.",
+      "n": "Both are possible, but the to-infinitive is far more natural."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "The girl ___ next to Tom is his sister.",
+      "o": [
+        "sitting",
+        "sat",
+        "sits",
+        "to sit"
+      ],
+      "a": 0,
+      "why": "Active meaning: -ing form."
+    },
+    {
+      "q": "Most of the cars ___ in this factory are exported.",
+      "o": [
+        "making",
+        "made",
+        "make",
+        "to make"
+      ],
+      "a": 1,
+      "why": "Passive meaning: past participle."
+    },
+    {
+      "q": "She was the first woman ___ the award.",
+      "o": [
+        "winning",
+        "to win",
+        "won",
+        "wins"
+      ],
+      "a": 1,
+      "why": "After first, use to + verb."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "The letters which sent yesterday arrived today.",
+        "The letters sending yesterday arrived today.",
+        "The letters sent yesterday arrived today.",
+        "The letters send yesterday arrived today."
+      ],
+      "a": 2,
+      "why": "Passive reduced clause with the participle sent."
+    },
+    {
+      "q": "Passengers ___ to Rome should go to Gate 4.",
+      "o": [
+        "travel",
+        "travelled",
+        "to travel",
+        "travelling"
+      ],
+      "a": 3,
+      "why": "Active reduced clause: travelling."
+    },
+    {
+      "q": "Which clause can NOT be reduced?",
+      "o": [
+        "the song which I heard",
+        "the man who is singing",
+        "the house which was built",
+        "the people who live here"
+      ],
+      "a": 0,
+      "why": "Which is the object of heard."
+    },
+    {
+      "q": "The photos ___ at the party are on Instagram.",
+      "o": [
+        "taking",
+        "taken",
+        "took",
+        "take"
+      ],
+      "a": 1,
+      "why": "The photos were taken: passive."
+    },
+    {
+      "q": "Anyone ___ to join the trip should sign up today.",
+      "o": [
+        "to wish",
+        "wished",
+        "wishes",
+        "wishing"
+      ],
+      "a": 3,
+      "why": "Active meaning: anyone who wishes."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Taj Mahal built in the 1600s is in India.",
+        "The Taj Mahal, built in the 1600s, is in India.",
+        "The Taj Mahal, building in the 1600s, is in India.",
+        "The Taj Mahal built in the 1600s, is in India."
+      ],
+      "a": 1,
+      "why": "Commas around extra information; passive participle."
+    },
+    {
+      "q": "He was the youngest player ever ___ for the national team.",
+      "o": [
+        "to play",
+        "played",
+        "plays",
+        "playing ever"
+      ],
+      "a": 0,
+      "why": "After a superlative + noun, use to + verb."
+    },
+    {
+      "q": "Bags ___ unattended will be removed.",
+      "o": [
+        "leaving",
+        "to leave",
+        "leave",
+        "left"
+      ],
+      "a": 3,
+      "why": "Bags are left: passive participle."
+    },
+    {
+      "q": "The road ___ the two villages is closed.",
+      "o": [
+        "connecting",
+        "connects",
+        "connected",
+        "to connect"
+      ],
+      "a": 0,
+      "why": "The road connects them: active -ing."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Students not worn ID will be refused.",
+        "Students don't wearing ID will be refused.",
+        "Students not wearing ID will be refused.",
+        "Students no wearing ID will be refused."
+      ],
+      "a": 2,
+      "why": "Not + -ing for a negative reduced clause."
+    },
+    {
+      "q": "Which sentence is the best reduced version of 'The man who stole my wallet was arrested'?",
+      "o": [
+        "The man stealing my wallet was arrested.",
+        "The man stolen my wallet was arrested.",
+        "The man to steal my wallet was arrested.",
+        "It can't be naturally reduced to a participle."
+      ],
+      "a": 3,
+      "why": "A single completed past action is best kept as a full clause."
+    },
+    {
+      "q": "The cake ___ by my grandmother was delicious.",
+      "o": [
+        "baking",
+        "baked",
+        "to bake",
+        "bakes"
+      ],
+      "a": 1,
+      "why": "By shows passive: baked."
+    },
+    {
+      "q": "Who's the man ___ to your boss?",
+      "o": [
+        "to talk",
+        "talked",
+        "talks",
+        "talking"
+      ],
+      "a": 3,
+      "why": "Active, happening now: -ing."
+    },
+    {
+      "q": "Which word was removed in 'the email sent this morning'?",
+      "o": [
+        "who is",
+        "that is being",
+        "which was",
+        "who was"
+      ],
+      "a": 2,
+      "why": "The email which was sent this morning."
+    },
+    {
+      "q": "Neil Armstrong was the first man ___ on the moon.",
+      "o": [
+        "walking",
+        "walked",
+        "to walk",
+        "walks"
+      ],
+      "a": 2,
+      "why": "After the first man, to + verb."
+    },
+    {
+      "q": "Any food ___ by midnight will be thrown away.",
+      "o": [
+        "not eating",
+        "doesn't eat",
+        "not eaten",
+        "not eat"
+      ],
+      "a": 2,
+      "why": "Food is not eaten: not + past participle."
+    },
+    {
+      "q": "People ___ near the airport complain about the noise.",
+      "o": [
+        "living",
+        "to live",
+        "live",
+        "lived"
+      ],
+      "a": 0,
+      "why": "People who live: active -ing."
+    }
+  ],
+  "video": {
+    "hook": "How do journalists say more with fewer words? They have a secret pair of scissors!",
+    "story": "Edna the editor hates wasted words. 'The man who is standing there'? Snip! 'The man standing there.' 'The phones which are made in Korea'? Snip, snip! 'The phones made in Korea.' Her assistant tries 'the film which I watched'. Snip! 'The film watched.' Edna screams: 'No! There, the film is the object. Scissors only cut subject clauses!'",
+    "mnemonic": "Cut who and which: -ing when it does, past participle when it was.",
+    "outro": "Reduced clauses: active -ing, passive participle, first-last-only + to. Snip, snip!"
+  }
+}

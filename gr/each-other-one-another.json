@@ -1,0 +1,124 @@
+{
+  "id": "each-other-one-another",
+  "title": "Each other / one another",
+  "level": "B1",
+  "cat": "Nouns & pronouns",
+  "summary": "Each other and one another show a two-way (reciprocal) action: A does something to B and B does the same to A, as in 'They love each other.'",
+  "teacher": [
+    "Think about the best relationships in your life: friends who help each other, colleagues who respect one another, a couple who text each other all day. To describe these two-way actions, English uses a special little phrase. Without it, you might say 'They love themselves', which means something completely different and quite funny. So this small structure really matters for talking about people.",
+    "Each other and one another are reciprocal pronouns. They mean that the action goes in both directions. 'Anna and Ben hugged each other' means Anna hugged Ben and Ben hugged Anna. Compare it with themselves, which is reflexive: 'Anna and Ben hurt themselves' means Anna hurt Anna and Ben hurt Ben. The arrows point back to the same person with -selves, but across to the other person with each other.",
+    "Building it is easy. Put each other or one another in the object position, after the verb or after a preposition: 'We call each other every weekend', 'They're always arguing with one another', 'The students learnt a lot from each other.' You can also make it possessive: 'They borrowed each other's notes.' Notice the apostrophe: each other's, never each others.",
+    "What about the difference? Traditionally, grammar books said each other was for two people and one another for more than two. In modern English, native speakers use them almost interchangeably, although each other is much more common in conversation and one another sounds a little more formal or written. Also remember: some verbs like meet, marry, kiss and fight often don't need each other at all. 'They met in 2019' is perfect.",
+    "Here is a simple challenge: describe three relationships in your life using this structure. 'My brother and I ...', 'My best friend and I ...', 'My colleagues and I ...'. You will see how natural it feels. Master this and your stories about people will sound warm, clear and genuinely English. Keep going, you are doing brilliantly!"
+  ],
+  "uses": [
+    {"t": "Two-way actions", "d": "Each person does the action to the other.", "e": "My sister and I tell each other everything."},
+    {"t": "Actions within a group", "d": "One another is common for groups, especially in formal English.", "e": "The team members support one another during busy periods."},
+    {"t": "After prepositions", "d": "Each other often follows with, to, from, about, for.", "e": "We've been friends for years and we still laugh at each other's jokes."},
+    {"t": "Possessive form", "d": "Each other's / one another's + noun.", "e": "They often wear each other's clothes."},
+    {"t": "Contrast with -selves", "d": "Each other is two-way; themselves is back to the same person.", "e": "The children introduced themselves, then they asked each other questions."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Subject (plural) + verb + each other / one another", "e": "Tom and Lisa help each other with homework."},
+    {"k": "-", "f": "Subject (plural) + don't / didn't + verb + each other", "e": "My neighbours don't talk to each other any more."},
+    {"k": "?", "f": "Do / Did + plural subject + verb + each other?", "e": "Do you and your brother see each other often?"}
+  ],
+  "table": {
+    "head": ["", "Meaning", "Example"],
+    "rows": [
+      ["each other", "A to B and B to A (most common)", "They looked at each other."],
+      ["one another", "Same meaning; a bit more formal", "Members should respect one another."],
+      ["each other's", "Possessive", "We know each other's passwords."],
+      ["themselves", "A to A, B to B (reflexive)", "They looked at themselves in the mirror."]
+    ]
+  },
+  "signals": ["each other", "one another", "each other's", "with each other", "to each other", "from one another"],
+  "examples": {
+    "pos": [
+      "We've known each other since primary school.",
+      "The two companies compete with each other for customers.",
+      "My grandparents still write letters to one another.",
+      "The flatmates take turns to cook for each other.",
+      "The players congratulated one another after the match.",
+      "Paul and Maria finish each other's sentences.",
+      "In our study group, we check each other's essays before we submit them."
+    ],
+    "neg": [
+      "The twins don't look like each other at all.",
+      "We didn't recognise each other after twenty years.",
+      "My parents never shout at each other.",
+      "The two departments don't communicate with one another very well.",
+      "They hadn't seen each other since the wedding.",
+      "Cats and dogs don't always understand each other.",
+      "We didn't want to hurt each other's feelings."
+    ],
+    "q": [
+      "How long have you known each other?",
+      "Do you and your colleagues help one another?",
+      "Why aren't they speaking to each other?",
+      "Did the guests already know each other?",
+      "How often do you and your cousins visit each other?",
+      "Have you two met each other before?"
+    ]
+  },
+  "mistakes": [
+    {"w": "They love themselves very much.", "r": "They love each other very much.", "why": "For a two-way relationship, use each other, not themselves."},
+    {"w": "We help us with homework.", "r": "We help each other with homework.", "why": "Use each other for reciprocal actions, not an object pronoun."},
+    {"w": "They borrowed each others notes.", "r": "They borrowed each other's notes.", "why": "The possessive is each other's with an apostrophe."},
+    {"w": "We talk each other every day.", "r": "We talk to each other every day.", "why": "Talk needs the preposition to before each other."},
+    {"w": "Each other loves.", "r": "They love each other.", "why": "Each other can't be the subject; it is an object."},
+    {"w": "They each other like.", "r": "They like each other.", "why": "Each other comes after the verb."},
+    {"w": "Sara and I know us since 2015.", "r": "Sara and I have known each other since 2015.", "why": "Use each other, and present perfect with since."},
+    {"w": "The students congratulated each another.", "r": "The students congratulated each other.", "why": "Say each other or one another, not each another."},
+    {"w": "They married with each other in June.", "r": "They got married in June.", "why": "Marry doesn't take with; often no each other is needed."},
+    {"w": "We met each other yesterday at the café by chance and talked each other.", "r": "We met at the café by chance yesterday and talked to each other.", "why": "Talk needs to; met often needs no each other."},
+    {"w": "They are looking to each other.", "r": "They are looking at each other.", "why": "The verb look takes at."},
+    {"w": "We write to each others every week.", "r": "We write to each other every week.", "why": "Other has no -s here."},
+    {"w": "The neighbours don't speak with one other.", "r": "The neighbours don't speak with one another.", "why": "The phrase is one another, not one other."},
+    {"w": "Do you know each other's?", "r": "Do you know each other?", "why": "Use each other's only before a noun."},
+    {"w": "They kissed themselves goodbye.", "r": "They kissed each other goodbye.", "why": "Kissing goes from one person to the other: each other."},
+    {"w": "I and my friend trust each other.", "r": "My friend and I trust each other.", "why": "Put yourself last: my friend and I."},
+    {"w": "The kids were fighting each with other.", "r": "The kids were fighting with each other.", "why": "Keep each other together as one phrase."},
+    {"w": "We often send to each other messages.", "r": "We often send each other messages.", "why": "Send each other messages: no to before each other here."},
+    {"w": "He and she don't agree to each other.", "r": "They don't agree with each other.", "why": "Agree takes with when it means sharing an opinion."},
+    {"w": "My friends and me visit each other at weekends.", "r": "My friends and I visit each other at weekends.", "why": "In the subject position, use I, not me."}
+  ],
+  "tips": [
+    "Draw arrows: each other has arrows crossing between people; themselves has arrows curling back.",
+    "Each other's needs an apostrophe and a noun: each other's phones.",
+    "Keep the verb's normal preposition: talk to, look at, agree with + each other.",
+    "In speech, each other is the safe default; one another sounds a little more formal."
+  ],
+  "compare": [
+    {"a": "They blamed each other.", "b": "They blamed themselves.", "n": "Each other: A blamed B and B blamed A. Themselves: each person blamed himself or herself."},
+    {"a": "The children helped each other.", "b": "The children helped one another.", "n": "Same meaning; one another is slightly more formal and common in writing."}
+  ],
+  "quiz": [
+    {"q": "Tom and Jerry are always chasing ___.", "o": ["themselves", "each other", "them", "theirselves"], "a": 1, "why": "A two-way action uses each other."},
+    {"q": "We send ___ funny videos all the time.", "o": ["us", "ourselves", "each others", "each other"], "a": 3, "why": "Reciprocal object: each other."},
+    {"q": "Which sentence is correct?", "o": ["They used each other's laptops.", "They used each others laptops.", "They used each other laptops.", "They used each others' laptop's."], "a": 0, "why": "The possessive form is each other's."},
+    {"q": "The players hugged ___ after scoring.", "o": ["one other", "each another", "one another", "another one"], "a": 2, "why": "The correct phrase is one another."},
+    {"q": "The two scientists don't agree ___ each other.", "o": ["to", "with", "at", "for"], "a": 1, "why": "Agree with someone."},
+    {"q": "Which sentence describes each person doing the action to himself or herself?", "o": ["They respect each other.", "They respect one another.", "They respect themselves.", "They respect each other's work."], "a": 2, "why": "Themselves is reflexive, not reciprocal."},
+    {"q": "How long have you two known ___?", "o": ["each other", "yourselves", "you", "one other"], "a": 0, "why": "Knowing someone is mutual: each other."},
+    {"q": "Which sentence is correct?", "o": ["We talk each other on the phone.", "We talk to each other on the phone.", "We talk to each others on the phone.", "We each other talk on the phone."], "a": 1, "why": "Talk to + each other."},
+    {"q": "My cousins and I often stay at ___ houses.", "o": ["each other", "each others", "one another", "each other's"], "a": 3, "why": "Before a noun, use the possessive each other's."},
+    {"q": "The two dogs were looking ___ each other suspiciously.", "o": ["to", "at", "on", "for"], "a": 1, "why": "Look at someone."},
+    {"q": "Which sentence is correct?", "o": ["They got married with each other last year.", "They married with each other last year.", "They got married last year.", "They got married themselves last year."], "a": 2, "why": "Got married usually needs no each other or with."},
+    {"q": "In a good team, people learn from ___.", "o": ["one another", "themselves one", "another", "one others"], "a": 0, "why": "Learn from one another (reciprocal)."},
+    {"q": "Which sentence is correct?", "o": ["Each other they like.", "Each other like them.", "They like each others.", "They like each other."], "a": 3, "why": "Subject + verb + each other."},
+    {"q": "We didn't recognise ___ at first because we'd both changed so much.", "o": ["us", "each other", "ourselves", "one other"], "a": 1, "why": "Two-way action: we didn't recognise each other."},
+    {"q": "After the argument, the brothers refused to speak to ___.", "o": ["each other", "themselves", "them", "theirselves"], "a": 0, "why": "Speaking between the brothers is two-way."},
+    {"q": "Which sentence is correct?", "o": ["The children were fighting each with other.", "The children were fighting with each other.", "The children were fighting with them.", "The children were each fighting other."], "a": 1, "why": "Keep the phrase together: with each other."},
+    {"q": "Anna cut ___ while cooking.", "o": ["each other", "one another", "herself", "her"], "a": 2, "why": "One person, action back to herself: reflexive."},
+    {"q": "Do you and your partner share ___ passwords?", "o": ["each other", "one other", "yourselves", "each other's"], "a": 3, "why": "Possessive before a noun: each other's."},
+    {"q": "Which sentence is correct?", "o": ["They met each other in 2018 for the first time.", "They met themselves in 2018.", "They met to each other in 2018.", "They met with themselves in 2018."], "a": 0, "why": "Met each other is correct (each other is optional here)."},
+    {"q": "The members of the club write to ___ every month.", "o": ["themselves", "them", "one another", "another one"], "a": 2, "why": "Writing within the group is reciprocal: one another."}
+  ],
+  "video": {
+    "hook": "'They love themselves' or 'They love each other'? One is a romance, the other is a mirror. Which is which?",
+    "story": "Two penguins, Pip and Pop, stand on the ice. Pip looks in a mirror, Pop looks in a mirror: they admire themselves. Then they turn around, see each other and wave: now they're waving at each other. Same penguins, totally different story. Themselves is a mirror; each other is a bridge between two hearts.",
+    "mnemonic": "Mirror? Themselves. Bridge? Each other.",
+    "outro": "When the action crosses from one person to the other, say each other or one another."
+  }
+}

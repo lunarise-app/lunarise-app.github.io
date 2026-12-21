@@ -1,0 +1,126 @@
+{
+  "id": "comparative-modifiers-much-far-a-bit",
+  "title": "Comparative modifiers: much, far, a bit",
+  "level": "B1",
+  "cat": "Adjectives & adverbs",
+  "summary": "Modifiers such as much, far, a lot, a bit, slightly and a little go before a comparative to show how big the difference is: much cheaper, a bit faster.",
+  "teacher": [
+    "Saying 'The new phone is better' is fine, but it doesn't tell your listener how much better. Is it a tiny improvement or a huge one? In real life this detail matters: when you compare prices, salaries, flats or exam results, you want to show the size of the difference. Comparative modifiers give your English precision, and they make you sound noticeably more fluent.",
+    "There are two groups. For a big difference, use much, far, a lot or, in speech, way: 'The city centre is much more expensive', 'This version is far better.' For a small difference, use a bit, a little, slightly or, in British English, a little bit: 'Can you speak a bit more slowly?', 'Prices are slightly higher this year.' Even shows that something was already high and is now higher: 'Yesterday was cold, but today is even colder.'",
+    "The structure is simple: modifier + comparative (+ than). 'much bigger than', 'far more interesting than', 'a bit less expensive', 'slightly older than me'. The modifier always goes directly before the comparative, including before more and less. With nouns, use much more / far less for uncountable nouns and many more / far fewer for plural nouns: 'many more people', 'much more traffic'.",
+    "Now the classic trap: very. You cannot say 'very bigger' or 'very more expensive'. Very works with normal adjectives (very big), not comparatives. Use much instead. Also, far and much are stronger and a little more formal than a lot, which is very common in speech. Slightly sounds careful and professional, perfect for reports and IELTS Task 1: 'Sales were slightly higher in March.'",
+    "Here's a useful exercise: compare your life now with five years ago using one modifier in each sentence. 'My English is much better now', 'I'm a bit busier', 'My flat is slightly smaller'. Choosing the right modifier will become instinctive very quickly. You're already sounding far more confident!"
+  ],
+  "uses": [
+    {"t": "Big difference", "d": "Much, far, a lot, way (informal) + comparative.", "e": "Flying is much faster than taking the bus."},
+    {"t": "Small difference", "d": "A bit, a little, slightly + comparative.", "e": "The blue jacket is slightly cheaper than the black one."},
+    {"t": "Even + comparative", "d": "Something was already high, and now it is higher.", "e": "The first episode was good, but the second was even better."},
+    {"t": "With nouns: more, fewer, less", "d": "Much / far more + uncountable, many / far more + plural.", "e": "There are many more cars on the road today."},
+    {"t": "Requests and suggestions", "d": "A bit + comparative sounds polite.", "e": "Could you make the music a bit quieter?"}
+  ],
+  "forms": [
+    {"k": "+", "f": "Subject + be + much / far / a bit / slightly + comparative (+ than)", "e": "My new flat is much bigger than my old one."},
+    {"k": "-", "f": "Subject + isn't + much / any + comparative (+ than)", "e": "The new version isn't much better than the old one."},
+    {"k": "?", "f": "Is + subject + much / a lot + comparative (+ than)?", "e": "Is the express train much quicker?"}
+  ],
+  "table": {
+    "head": ["Size of difference", "Modifiers", "Example"],
+    "rows": [
+      ["Very big", "far, much, a lot, way (informal)", "far more expensive"],
+      ["Small", "a bit, a little, slightly", "slightly warmer"],
+      ["Already high + more", "even, still", "even busier"],
+      ["Negative / question", "not much, any", "not much different, any better?"],
+      ["Wrong!", "very + comparative", "very bigger ✗ → much bigger"]
+    ]
+  },
+  "signals": ["much", "far", "a lot", "way", "a bit", "a little", "slightly", "even", "any", "no"],
+  "examples": {
+    "pos": [
+      "The new metro line makes the journey much quicker.",
+      "This laptop is far more powerful than the old one.",
+      "I feel a lot better after a good night's sleep.",
+      "The second hotel was slightly cheaper but a bit further from the beach.",
+      "Housing in the capital is way more expensive than in the regions.",
+      "Yesterday was busy, but today has been even busier.",
+      "There are far fewer students in the summer term."
+    ],
+    "neg": [
+      "The new model isn't much faster than the previous one.",
+      "My Spanish isn't any better than it was last year.",
+      "The price isn't a lot higher, so let's buy it now.",
+      "The traffic wasn't much worse than usual.",
+      "Online courses aren't always far cheaper than classroom courses.",
+      "Today isn't any warmer than yesterday.",
+      "The queue wasn't much longer at lunchtime."
+    ],
+    "q": [
+      "Is it much further to the hotel?",
+      "Are you feeling any better today?",
+      "Is the train a lot more expensive than the bus?",
+      "Could you speak a little more slowly, please?",
+      "Is your new job far more demanding?",
+      "Are prices much higher in the city centre?"
+    ]
+  },
+  "mistakes": [
+    {"w": "This flat is very bigger than ours.", "r": "This flat is much bigger than ours.", "why": "Very can't modify a comparative; use much."},
+    {"w": "It's very more expensive in London.", "r": "It's much more expensive in London.", "why": "Use much, far or a lot before more."},
+    {"w": "She is bit taller than me.", "r": "She is a bit taller than me.", "why": "The phrase is a bit, with a."},
+    {"w": "He's more much experienced than me.", "r": "He's much more experienced than me.", "why": "The modifier goes before more."},
+    {"w": "There are much more people here today.", "r": "There are many more people here today.", "why": "With plural nouns, use many more."},
+    {"w": "There is many more traffic than before.", "r": "There is much more traffic than before.", "why": "Traffic is uncountable, so use much more."},
+    {"w": "The exam was a lot of easier than I expected.", "r": "The exam was a lot easier than I expected.", "why": "Use a lot, not a lot of, before a comparative."},
+    {"w": "Today is even more colder than yesterday.", "r": "Today is even colder than yesterday.", "why": "Don't add more to an -er adjective."},
+    {"w": "My new phone is far best.", "r": "My new phone is far better.", "why": "Use the comparative better after far."},
+    {"w": "The film was slight better than the book.", "r": "The film was slightly better than the book.", "why": "Use the adverb slightly."},
+    {"w": "Are you feeling more better?", "r": "Are you feeling any better?", "why": "Better is already comparative; use any in questions."},
+    {"w": "This route is a little more short.", "r": "This route is a little shorter.", "why": "Short takes -er, not more."},
+    {"w": "There are far less mistakes in your essay now.", "r": "There are far fewer mistakes in your essay now.", "why": "Mistakes is countable: fewer."},
+    {"w": "It's too much better now.", "r": "It's much better now.", "why": "Don't use too before much with comparatives here."},
+    {"w": "My salary is lot higher than before.", "r": "My salary is a lot higher than before.", "why": "The modifier is a lot, with a."},
+    {"w": "The new version isn't many better.", "r": "The new version isn't much better.", "why": "Use much with comparative adjectives."},
+    {"w": "She speaks a little more slow than her sister.", "r": "She speaks a little more slowly than her sister.", "why": "Use the adverb slowly to describe how she speaks."},
+    {"w": "The tickets were far more cheaper online.", "r": "The tickets were far cheaper online.", "why": "Use cheaper alone, without more."},
+    {"w": "It's so much more better this way.", "r": "It's so much better this way.", "why": "Remove more: better is already comparative."},
+    {"w": "The second test was very easier.", "r": "The second test was much easier.", "why": "Use much, not very, with a comparative."}
+  ],
+  "tips": [
+    "Very + comparative = never. Swap very for much: much bigger, much better.",
+    "Big gap: much, far, a lot. Small gap: a bit, a little, slightly.",
+    "Plural nouns: many more / far fewer. Uncountable nouns: much more / far less.",
+    "In reports and IELTS Task 1, slightly and considerably sound precise and professional."
+  ],
+  "compare": [
+    {"a": "The hotel was much cheaper.", "b": "The hotel was slightly cheaper.", "n": "Much = a big difference; slightly = a small difference."},
+    {"a": "It's very cold today.", "b": "It's much colder today.", "n": "Very goes with a normal adjective; much goes with a comparative."},
+    {"a": "The second day was even hotter.", "b": "The second day was much hotter.", "n": "Even suggests the first day was already hot; much just shows a big difference."}
+  ],
+  "quiz": [
+    {"q": "My new flat is ___ bigger than my old one.", "o": ["very", "much", "many", "too"], "a": 1, "why": "Much + comparative."},
+    {"q": "Which sentence is correct?", "o": ["It's a bit warmer today.", "It's bit warmer today.", "It's very warmer today.", "It's a bit more warmer today."], "a": 0, "why": "A bit + comparative."},
+    {"q": "There are ___ more tourists this year than last year.", "o": ["much", "very", "many", "lot"], "a": 2, "why": "Many more + plural noun."},
+    {"q": "Which shows a SMALL difference?", "o": ["far cheaper", "much cheaper", "a lot cheaper", "slightly cheaper"], "a": 3, "why": "Slightly = a small difference."},
+    {"q": "The second film was good, but the third was ___ better.", "o": ["very", "even", "too", "more"], "a": 1, "why": "Even = the second was already good."},
+    {"q": "Which sentence is correct?", "o": ["She's far more confident than before.", "She's more far confident than before.", "She's very more confident than before.", "She's far confidenter than before."], "a": 0, "why": "Far + more + long adjective."},
+    {"q": "There's ___ more pollution in big cities.", "o": ["many", "a few", "much", "very"], "a": 2, "why": "Pollution is uncountable: much more."},
+    {"q": "Are you feeling ___ better today?", "o": ["more", "very", "many", "any"], "a": 3, "why": "Any + comparative in questions."},
+    {"q": "Which sentence is correct?", "o": ["The test was a lot of harder.", "The test was a lot harder.", "The test was lot harder.", "The test was a lots harder."], "a": 1, "why": "A lot + comparative."},
+    {"q": "There were far ___ people at the meeting than we expected.", "o": ["fewer", "less", "little", "few"], "a": 0, "why": "People is countable plural: fewer."},
+    {"q": "Could you speak ___ more slowly, please?", "o": ["very", "many", "a little", "too"], "a": 2, "why": "A little + comparative for a polite request."},
+    {"q": "Which sentence is correct?", "o": ["The new car is many faster.", "The new car is very faster.", "The new car is more much faster.", "The new car is much faster."], "a": 3, "why": "Much + comparative."},
+    {"q": "Prices rose ___ in March, by just 1%.", "o": ["far", "slightly", "a lot", "much"], "a": 1, "why": "Slightly = a small change."},
+    {"q": "Which sentence is correct?", "o": ["Today is even colder than yesterday.", "Today is even more colder than yesterday.", "Today is very colder than yesterday.", "Today is even coldest than yesterday."], "a": 0, "why": "Even + comparative, no more with -er."},
+    {"q": "The new version isn't ___ better than the old one.", "o": ["many", "very", "much", "lot"], "a": 2, "why": "Not much + comparative."},
+    {"q": "Which word is informal for 'much' before a comparative?", "o": ["slightly", "a little", "even", "way"], "a": 3, "why": "Way is informal: way better."},
+    {"q": "Which sentence is correct?", "o": ["He's much more taller than me.", "He's much taller than me.", "He's very taller than me.", "He's much tallest than me."], "a": 1, "why": "Much + taller."},
+    {"q": "I have ___ less free time than I did at university.", "o": ["far", "many", "very", "too"], "a": 0, "why": "Far less + uncountable noun."},
+    {"q": "Which sentence is correct?", "o": ["There's far less mistakes now.", "There are far fewer mistakes now.", "There are much fewer mistake now.", "There are very fewer mistakes now."], "a": 1, "why": "Far fewer + plural noun."},
+    {"q": "The tickets were ___ more expensive than we thought — almost double!", "o": ["slightly", "a little", "a bit", "a lot"], "a": 3, "why": "Almost double is a big difference: a lot."}
+  ],
+  "video": {
+    "hook": "'Very bigger'? Wrong! Here's the secret word natives use instead.",
+    "story": "Imagine a volume knob on a radio. The comparative 'louder' just means the music went up. But how much? Turn the knob a tiny click: a bit louder, slightly louder. Crank it all the way: much louder, far louder, way louder! And 'very'? Very isn't on this radio at all; it belongs to a different machine.",
+    "mnemonic": "A bit is a click, much is a crank, and very gets a blank!",
+    "outro": "Small gap: a bit, slightly. Big gap: much, far, a lot. Never very + -er."
+  }
+}

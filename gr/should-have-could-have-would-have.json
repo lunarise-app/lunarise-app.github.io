@@ -1,0 +1,128 @@
+{
+  "id": "should-have-could-have-would-have",
+  "title": "Should have / could have / would have",
+  "level": "B2",
+  "cat": "Modals",
+  "summary": "Should have, could have and would have + past participle talk about the unreal past: regrets and criticism, missed possibilities, and what we would have done in a different situation.",
+  "teacher": [
+    "We all look back sometimes and think about what we did, or didn't do. 'I should have studied harder.' 'We could have won if we'd played better.' 'I would have called you, but my phone was dead.' These three structures let you talk about the past that never happened: regrets, missed chances and imagined alternatives. They are deeply human, and you'll hear them in every film, every sports interview and many IELTS Speaking answers.",
+    "Each one has its own job. Should have done expresses regret or criticism: the right thing didn't happen. 'You should have told me!' Its negative, shouldn't have done, means something wrong did happen: 'I shouldn't have eaten that third burger.' Could have done describes a possibility or ability that wasn't used: 'You could have asked for help.' Would have done describes an imagined result or a willingness that didn't become reality: 'I would have come, but nobody invited me.'",
+    "The form is identical for all three: modal + have + past participle, and it never changes for he or she. 'She should have left.' 'They could have won.' 'I would have helped.' Negatives: shouldn't have, couldn't have, wouldn't have. Questions: 'What should I have done?' 'Could we have avoided this?' In fast speech, these sound like 'should've', 'could've' and 'would've', which some learners mistakenly write as 'should of'. Always write have.",
+    "Some important details. Would have is the main clause of the third conditional: 'If I'd known, I would have helped.' Could have also expresses angry criticism: 'You could have told me you weren't coming!' Couldn't have plus a comparative is a lovely way to show something was perfect: 'The day couldn't have been better.' Finally, ought to have is a more formal alternative to should have: 'We ought to have checked the forecast.'",
+    "Here's a reflective task: think about last week. Write one regret with should have, one missed chance with could have and one imagined alternative with would have. 'I should have gone to bed earlier. I could have finished my project. I would have enjoyed the weekend more.' This is the language of learning from experience, and honestly, you couldn't have picked a better topic to study today!"
+  ],
+  "uses": [
+    {"t": "Should have: regret or criticism", "d": "The right thing didn't happen in the past.", "e": "I should have checked the weather before we left."},
+    {"t": "Shouldn't have: wrong action in the past", "d": "Something happened that was a bad idea.", "e": "You shouldn't have shouted at her; she was trying to help."},
+    {"t": "Could have: unused possibility or ability", "d": "Something was possible, but it didn't happen.", "e": "We could have taken a taxi, but we decided to walk."},
+    {"t": "Could have: annoyed criticism", "d": "Complaining that someone didn't do something easy.", "e": "You could have told me the meeting was cancelled!"},
+    {"t": "Would have: imagined past result", "d": "What was going to happen in a different situation.", "e": "I would have bought the flat, but the bank refused the loan."},
+    {"t": "Couldn't have + comparative", "d": "Saying something was the best or worst possible.", "e": "The wedding was perfect; it couldn't have gone better."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Subject + should / could / would + have + past participle", "e": "I should have saved more money last year."},
+    {"k": "-", "f": "Subject + shouldn't / couldn't / wouldn't + have + past participle", "e": "We wouldn't have found the hotel without your map."},
+    {"k": "?", "f": "(Question word +) should / could / would + subject + have + past participle?", "e": "What would you have done in my situation?"}
+  ],
+  "table": {
+    "head": ["", "Meaning", "Example"],
+    "rows": [
+      ["should have done", "regret, criticism (it didn't happen)", "I should have listened to you."],
+      ["shouldn't have done", "regret (it happened, but it was wrong)", "I shouldn't have said that."],
+      ["could have done", "possible, but didn't happen", "She could have been a doctor."],
+      ["would have done", "imagined result / willingness", "I would have helped, but I was away."],
+      ["Spoken forms", "should've / could've / would've", "Write: should have (never should of)"]
+    ]
+  },
+  "signals": ["but", "if", "if only", "instead", "in that case", "I wish", "luckily", "otherwise", "last year", "yesterday"],
+  "examples": {
+    "pos": [
+      "I should have bought the tickets when they were cheaper.",
+      "You could have asked me for a lift; I was going that way.",
+      "I would have called you, but my battery died.",
+      "She could have become a professional dancer.",
+      "We should have booked a table; the restaurant is full.",
+      "If you'd told me earlier, I would have changed my plans.",
+      "He could have been seriously injured in that accident."
+    ],
+    "neg": [
+      "I shouldn't have spent so much on clothes this month.",
+      "We couldn't have done it without your support.",
+      "She wouldn't have passed the exam without a tutor.",
+      "You shouldn't have trusted him with your password.",
+      "The holiday couldn't have been more relaxing.",
+      "They wouldn't have missed the flight if they'd left earlier.",
+      "He shouldn't have driven home after such a long shift."
+    ],
+    "q": [
+      "What should I have said in the interview?",
+      "Could we have prevented the problem?",
+      "What would you have done in my position?",
+      "Should I have told her the truth?",
+      "Would you have accepted the offer?",
+      "Couldn't you have chosen a cheaper hotel?"
+    ]
+  },
+  "mistakes": [
+    {"w": "I should have went to the party.", "r": "I should have gone to the party.", "why": "Use the past participle gone, not went."},
+    {"w": "You should of told me.", "r": "You should have told me.", "why": "Write have, never of."},
+    {"w": "She should has called.", "r": "She should have called.", "why": "After a modal, use have, not has."},
+    {"w": "I would had helped you.", "r": "I would have helped you.", "why": "Use have, not had, after would."},
+    {"w": "We could have win the match.", "r": "We could have won the match.", "why": "Use the past participle won."},
+    {"w": "If I had known, I will have come.", "r": "If I had known, I would have come.", "why": "The third conditional uses would have."},
+    {"w": "You should told me yesterday.", "r": "You should have told me yesterday.", "why": "Past regret needs should have + past participle."},
+    {"w": "I shouldn't have eat so much.", "r": "I shouldn't have eaten so much.", "why": "The past participle of eat is eaten."},
+    {"w": "He could has been hurt.", "r": "He could have been hurt.", "why": "Use have after could."},
+    {"w": "If I would have known, I would have come.", "r": "If I had known, I would have come.", "why": "Use the past perfect in the if-clause, not would have."},
+    {"w": "You should to have asked.", "r": "You should have asked.", "why": "No to after should."},
+    {"w": "What I should have done?", "r": "What should I have done?", "why": "In questions, should goes before the subject."},
+    {"w": "I would have came, but I was ill.", "r": "I would have come, but I was ill.", "why": "The past participle of come is come."},
+    {"w": "We should have took the train.", "r": "We should have taken the train.", "why": "The past participle of take is taken."},
+    {"w": "She couldn't have do it better.", "r": "She couldn't have done it better.", "why": "Use the past participle done."},
+    {"w": "You must have told me earlier! (meaning: it was the right thing)", "r": "You should have told me earlier!", "why": "For criticism of the past, use should have, not must have."},
+    {"w": "They would have been arrived on time.", "r": "They would have arrived on time.", "why": "Don't add been to an active verb."},
+    {"w": "I should have study more for the test.", "r": "I should have studied more for the test.", "why": "Use the past participle studied."},
+    {"w": "Would you have to accept the job?", "r": "Would you have accepted the job?", "why": "Use would have + past participle, not have to."},
+    {"w": "I could of been a contender.", "r": "I could have been a contender.", "why": "Write have, not of."}
+  ],
+  "tips": [
+    "Formula: should / could / would + have + past participle. The same for all persons.",
+    "Should have = I regret it. Could have = it was possible. Would have = imagine if...",
+    "Say should've, could've, would've, but always write have, never of.",
+    "In the third conditional, would have goes in the main clause, never in the if-clause.",
+    "Use 'It couldn't have been better!' to praise something perfect."
+  ],
+  "compare": [
+    {"a": "You should call her.", "b": "You should have called her.", "n": "Should = advice for now or the future; should have = criticism or regret about the past."},
+    {"a": "I could have helped you.", "b": "I would have helped you.", "n": "Could have = it was possible for me; would have = I was willing, but something stopped it."},
+    {"a": "She must have left.", "b": "She should have left.", "n": "Must have = I'm sure she left (deduction); should have = it was the right thing, but she didn't."}
+  ],
+  "quiz": [
+    {"q": "I failed the test. I ___ harder.", "o": ["should study", "should have studied", "should studied", "should has studied"], "a": 1, "why": "Regret: should have + past participle."},
+    {"q": "You ___ me you were coming! I'd have cooked something special.", "o": ["could have told", "can tell", "could told", "could of told"], "a": 0, "why": "Annoyed criticism: could have + past participle."},
+    {"q": "If I'd known about the party, I ___.", "o": ["will have come", "would come have", "would have come", "would had come"], "a": 2, "why": "Third conditional: would have + past participle."},
+    {"q": "I feel sick. I ___ so much chocolate.", "o": ["should have eaten", "couldn't have eaten", "would have eaten", "shouldn't have eaten"], "a": 3, "why": "Regret about something that happened: shouldn't have."},
+    {"q": "Which sentence is correct?", "o": ["We should of left earlier.", "We should have left earlier.", "We should have leave earlier.", "We should has left earlier."], "a": 1, "why": "Should + have + past participle."},
+    {"q": "She ___ a great lawyer, but she chose music instead.", "o": ["could have been", "should be", "could been", "can have been"], "a": 0, "why": "Unused possibility: could have been."},
+    {"q": "The trip was perfect. It ___ better.", "o": ["couldn't be", "should have gone", "couldn't have gone", "wouldn't go"], "a": 2, "why": "Couldn't have + comparative = it was the best possible."},
+    {"q": "What ___ in my position?", "o": ["you would have done", "would you have do", "would you had done", "would you have done"], "a": 3, "why": "Question: would + subject + have + past participle."},
+    {"q": "I ___ you, but I didn't have your number.", "o": ["would have called", "would call", "will have called", "would of called"], "a": 0, "why": "Willingness that didn't happen: would have called."},
+    {"q": "Which word is wrong? 'I should have went to bed earlier.'", "o": ["should", "have", "went", "bed"], "a": 2, "why": "Use the past participle gone."},
+    {"q": "We ___ the project without your help. Thank you!", "o": ["could have finished", "couldn't have finished", "should have finished", "would finish"], "a": 1, "why": "Couldn't have = it wasn't possible (without you)."},
+    {"q": "You ___ him your password. It wasn't a good idea.", "o": ["should have given", "could have given", "would have given", "shouldn't have given"], "a": 3, "why": "Criticism of something that happened: shouldn't have."},
+    {"q": "Which sentence expresses regret?", "o": ["I would have gone, but it rained.", "I should have gone to the doctor.", "I could have gone by bus.", "I couldn't have gone faster."], "a": 1, "why": "Should have = regret."},
+    {"q": "If he had been more careful, he ___ the accident.", "o": ["would have avoided", "would avoid", "will avoid", "would had avoided"], "a": 0, "why": "Third conditional result: would have + past participle."},
+    {"q": "Which is the correct written form?", "o": ["could of", "could had", "could have", "could has"], "a": 2, "why": "Always write could have."},
+    {"q": "We ___ a taxi, but we decided to walk.", "o": ["should take", "would took", "could have taken", "could have took"], "a": 2, "why": "An option that wasn't used: could have taken."},
+    {"q": "___ I have apologised sooner?", "o": ["Should", "Did", "Do", "Have"], "a": 0, "why": "Question: Should + subject + have + past participle."},
+    {"q": "Which sentence is correct?", "o": ["If I would have known, I would have helped.", "If I had known, I would have helped.", "If I knew, I would have helped yesterday.", "If I had known, I will have helped."], "a": 1, "why": "If + past perfect, would have + past participle."},
+    {"q": "He was driving too fast. He ___ killed.", "o": ["could have been", "should have been", "would be", "could been"], "a": 0, "why": "A dangerous possibility that didn't happen: could have been."},
+    {"q": "She ___ the job if she had spoken better English.", "o": ["would get", "should have got", "would have to get", "would have got"], "a": 3, "why": "Imagined past result: would have got."}
+  ],
+  "video": {
+    "hook": "Woulda, coulda, shoulda. Everyone has a past they want to rewrite. Here's the grammar for it.",
+    "story": "Max misses his flight to Bali. At the gate he groans: 'I should have left earlier. I could have taken the express train. I would have been on the beach by now!' His phone buzzes: the flight is delayed by three hours. Max laughs, 'I shouldn't have panicked!' Three modals, one traveller, and a past that almost went differently.",
+    "mnemonic": "Should have: I regret. Could have: chance unmet. Would have: dream not yet.",
+    "outro": "Should / could / would + have + past participle: the past that didn't happen."
+  }
+}

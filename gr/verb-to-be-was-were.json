@@ -1,0 +1,123 @@
+{
+  "id": "verb-to-be-was-were",
+  "title": "Verb to be: was, were",
+  "level": "A1",
+  "cat": "Basics",
+  "summary": "Was and were are the past forms of the verb to be; we use them to describe people, places, feelings and situations in the past.",
+  "teacher": [
+    "Think about the last time a friend asked you, 'How was your weekend?' or 'Where were you yesterday?' To answer, you need the past of the verb to be: was and were. 'It was great!' 'I was at my grandmother's house.' These two little words let you tell stories, share memories and describe how things used to be. They are the first step into the past in English.",
+    "The meaning is exactly the same as am, is and are, just moved back in time. 'I am tired' today becomes 'I was tired' last night. We use was and were for past feelings, past locations, past descriptions, past ages and past jobs: 'The hotel was clean', 'We were in Paris in May', 'He was ten in this photo', 'My grandfather was a teacher.'",
+    "Building it is even easier than the present, because there are only two forms. I, he, she and it take was. You, we and they take were. For the negative, add not: wasn't and weren't. For a question, put was or were before the subject: 'Were you at home?' 'Was the film good?' Short answers follow the same pattern: 'Yes, I was.' 'No, they weren't.'",
+    "Watch out for a few traps. Do not use did with be: say 'Were you happy?', not 'Did you be happy?', and 'I wasn't there', not 'I didn't be there.' Remember that you is always were, even when you talk to one person. Plural nouns like 'my parents' or 'the tickets' take were, while uncountable nouns like 'the weather' and 'the food' take was. Natives also use was and were with born: 'I was born in 2005.'",
+    "Here is a lovely way to practise: look at an old photo on your phone and describe it. Where were you? Who was with you? How was the weather? Were you happy? In five minutes you will use was and were again and again, and the past will start to feel natural. Well done for coming this far!"
+  ],
+  "uses": [
+    {"t": "Past feelings and states", "d": "To say how someone felt at a time in the past.", "e": "I was really nervous before my interview."},
+    {"t": "Past locations", "d": "To say where someone or something was.", "e": "We were at the beach all afternoon."},
+    {"t": "Past descriptions", "d": "To describe people, things, places or events in the past.", "e": "The concert was amazing."},
+    {"t": "Past age and jobs", "d": "To give age or job at a time in the past.", "e": "My mum was a journalist when she was young."},
+    {"t": "Birth", "d": "With born to say when or where someone was born.", "e": "Shakespeare was born in Stratford-upon-Avon."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Subject + was / were + noun, adjective or place", "e": "The streets were very busy yesterday."},
+    {"k": "-", "f": "Subject + wasn't / weren't + noun, adjective or place", "e": "I wasn't at the party on Friday."},
+    {"k": "?", "f": "Was / Were + subject + noun, adjective or place?", "e": "Was the exam difficult?"}
+  ],
+  "table": {
+    "head": ["", "Positive", "Negative", "Question"],
+    "rows": [
+      ["I / he / she / it", "was", "wasn't (was not)", "Was ...?"],
+      ["you / we / they", "were", "weren't (were not)", "Were ...?"],
+      ["Short answer", "Yes, I was. / Yes, they were.", "No, I wasn't. / No, they weren't.", ""]
+    ]
+  },
+  "signals": ["yesterday", "last night", "last week", "last year", "two days ago", "in 2019", "when I was a child", "this morning"],
+  "examples": {
+    "pos": [
+      "I was at the gym yesterday evening.",
+      "The pizza was delicious.",
+      "My grandparents were farmers.",
+      "It was rainy and cold last weekend.",
+      "You were brilliant in the presentation.",
+      "We were in the same class at school.",
+      "She was born in Bukhara in 2003."
+    ],
+    "neg": [
+      "The train wasn't on time this morning.",
+      "We weren't at home when you called.",
+      "I wasn't hungry, so I skipped lunch.",
+      "The tickets weren't expensive.",
+      "He wasn't happy with his exam results.",
+      "My parents weren't strict with me.",
+      "It wasn't my fault."
+    ],
+    "q": [
+      "Were you at the meeting this morning?",
+      "Was the hotel near the beach?",
+      "Where were you last night?",
+      "How was your holiday in Turkey?",
+      "Was your teacher nice?",
+      "Why were they so angry?"
+    ]
+  },
+  "mistakes": [
+    {"w": "I were tired yesterday.", "r": "I was tired yesterday.", "why": "I takes was in the past."},
+    {"w": "They was at the cinema.", "r": "They were at the cinema.", "why": "They takes were."},
+    {"w": "You was late this morning.", "r": "You were late this morning.", "why": "You always takes were."},
+    {"w": "Did you be at home?", "r": "Were you at home?", "why": "Don't use did with the verb be."},
+    {"w": "I didn't be there.", "r": "I wasn't there.", "why": "The negative of was is wasn't, without did."},
+    {"w": "She is at the party last night.", "r": "She was at the party last night.", "why": "Last night is past, so use was."},
+    {"w": "My parents was teachers.", "r": "My parents were teachers.", "why": "Plural subjects take were."},
+    {"w": "The weather were lovely.", "r": "The weather was lovely.", "why": "Weather is uncountable and takes was."},
+    {"w": "You were at school yesterday?", "r": "Were you at school yesterday?", "why": "In questions, put was or were before the subject."},
+    {"w": "Where you were on Saturday?", "r": "Where were you on Saturday?", "why": "After a question word, put were before the subject."},
+    {"w": "I born in 2001.", "r": "I was born in 2001.", "why": "Born needs was or were before it."},
+    {"w": "He not was at work.", "r": "He wasn't at work.", "why": "Not comes after was."},
+    {"w": "Was they happy?", "r": "Were they happy?", "why": "Questions with they use were."},
+    {"w": "Yes, I wasn't.", "r": "No, I wasn't.", "why": "A negative short answer starts with no."},
+    {"w": "The children was tired after the trip.", "r": "The children were tired after the trip.", "why": "Children is plural, so use were."},
+    {"w": "It were a long day.", "r": "It was a long day.", "why": "It takes was."},
+    {"w": "We was very hungry.", "r": "We were very hungry.", "why": "We takes were."},
+    {"w": "Were your phone expensive?", "r": "Was your phone expensive?", "why": "Your phone means it, so use was."},
+    {"w": "Yesterday I am sick.", "r": "Yesterday I was sick.", "why": "Yesterday needs the past form."},
+    {"w": "How were the food?", "r": "How was the food?", "why": "Food is uncountable and takes was."}
+  ],
+  "tips": [
+    "Only two forms to learn: was for I, he, she, it; were for you, we, they.",
+    "Never put did next to be: Were you...? not Did you be...?",
+    "Look for past time words like yesterday, last week and ago, then switch am/is to was and are to were.",
+    "Always say I was born, never I born or I am born, for your birth."
+  ],
+  "compare": [
+    {"a": "I am at home now.", "b": "I was at home yesterday.", "n": "Am describes the present; was moves the same idea into the past."},
+    {"a": "Were you tired?", "b": "Did you sleep well?", "n": "Be makes questions without did; other verbs need did."}
+  ],
+  "quiz": [
+    {"q": "I ___ at the library yesterday.", "o": ["was", "were", "am", "be"], "a": 0, "why": "I takes was in the past."},
+    {"q": "They ___ very friendly to us.", "o": ["was", "is", "were", "be"], "a": 2, "why": "They takes were."},
+    {"q": "___ you at the match last night?", "o": ["Was", "Did", "Are", "Were"], "a": 3, "why": "You takes were in questions."},
+    {"q": "The weather ___ awful on our holiday.", "o": ["were", "was", "are", "be"], "a": 1, "why": "Weather is uncountable and takes was."},
+    {"q": "Which sentence is correct?", "o": ["I didn't be at school.", "I wasn't at school.", "I weren't at school.", "I not was at school."], "a": 1, "why": "The negative of I was is I wasn't."},
+    {"q": "My grandparents ___ born in a small village.", "o": ["were", "was", "are", "did"], "a": 0, "why": "Plural subject + were + born."},
+    {"q": "'Was the film good?' 'No, it ___.'", "o": ["weren't", "didn't", "wasn't", "isn't"], "a": 2, "why": "Short answer: No, it wasn't."},
+    {"q": "Where ___ your keys this morning?", "o": ["was", "did", "is", "were"], "a": 3, "why": "Keys is plural, so use were."},
+    {"q": "Which question is correct?", "o": ["Did you be happy?", "Were you happy?", "You were happy?", "Was you happy?"], "a": 1, "why": "Were + you + adjective; no did with be."},
+    {"q": "She ___ at work last Monday because she was ill.", "o": ["wasn't", "weren't", "didn't", "isn't"], "a": 0, "why": "She takes wasn't."},
+    {"q": "We ___ in Rome in 2022.", "o": ["was", "are", "were", "did"], "a": 2, "why": "We takes were."},
+    {"q": "Which sentence is correct?", "o": ["I born in 1999.", "I am born in 1999.", "I was born in 1999.", "I were born in 1999."], "a": 2, "why": "I was born is the correct form."},
+    {"q": "How ___ your trip to London?", "o": ["were", "was", "did", "is"], "a": 1, "why": "Your trip means it, so use was."},
+    {"q": "You ___ right about the restaurant. It was great!", "o": ["were", "was", "are being", "did"], "a": 0, "why": "You always takes were."},
+    {"q": "The shops ___ open on the bank holiday.", "o": ["wasn't", "didn't", "isn't", "weren't"], "a": 3, "why": "The shops is plural, so use weren't."},
+    {"q": "'Were your parents at the wedding?' 'Yes, they ___.'", "o": ["was", "did", "were", "are"], "a": 2, "why": "Short answer: Yes, they were."},
+    {"q": "It ___ a very long day.", "o": ["were", "did", "be", "was"], "a": 3, "why": "It takes was."},
+    {"q": "Which sentence talks about the past?", "o": ["She is in Dubai.", "She was in Dubai.", "She will be in Dubai.", "She's going to Dubai."], "a": 1, "why": "Was is the past form of is."},
+    {"q": "___ the questions easy?", "o": ["Were", "Was", "Did", "Is"], "a": 0, "why": "Questions is plural, so use were."},
+    {"q": "My phone ___ very expensive, but it's great.", "o": ["weren't", "didn't", "wasn't", "not was"], "a": 2, "why": "My phone means it, so use wasn't."}
+  ],
+  "video": {
+    "hook": "Where were you yesterday at 8 p.m.? Answer that and you already know half of today's lesson.",
+    "story": "A detective walks into a room. 'Where were you last night?' he asks the twins. The first twin says, 'I was at the cinema.' The second says, 'I were at home!' The detective smiles: 'Wrong verb, wrong story. Case closed!' Was for one, were for many.",
+    "mnemonic": "One was, many were, and you is always were.",
+    "outro": "Am and is become was; are becomes were. The past is that simple."
+  }
+}

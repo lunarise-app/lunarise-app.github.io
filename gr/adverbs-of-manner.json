@@ -1,0 +1,490 @@
+{
+  "id": "adverbs-of-manner",
+  "title": "Adverbs of manner",
+  "level": "A2",
+  "cat": "Basics",
+  "summary": "Adverbs of manner describe how an action happens; most are formed by adding -ly to an adjective (quick, quickly), and they usually go after the verb or object.",
+  "teacher": [
+    "Imagine a football commentator: 'He runs quickly, passes the ball perfectly and shoots powerfully!' Or a manager giving feedback: 'You handled that client professionally.' Adverbs of manner bring actions to life. They tell us how someone does something, and they help you give compliments, describe skills and tell exciting stories. Without them, your verbs feel flat.",
+    "Here is the key difference. An adjective describes a noun: 'She is a careful driver.' An adverb of manner describes a verb: 'She drives carefully.' The adjective tells us what someone or something is like; the adverb tells us how an action is done. So ask yourself: am I describing a person or thing, or an action? Thing: adjective. Action: adverb.",
+    "To form most adverbs of manner, add -ly to the adjective: slow becomes slowly, quiet becomes quietly, bad becomes badly. If the adjective ends in -y, change y to i: easy becomes easily, happy becomes happily. If it ends in -le, drop the e and add y: gentle becomes gently, terrible becomes terribly. Adjectives ending in -ic usually add -ally: automatic becomes automatically.",
+    "Now the irregular stars. Good becomes well: 'He is a good singer. He sings well.' Fast, hard, late and early stay the same: 'She works hard.' 'The train arrived late.' Careful: hardly and lately are different words with different meanings. On position, put the adverb after the verb, or after the object if there is one: 'She speaks English fluently', never 'She speaks fluently English'. And after linking verbs like be, look, feel and seem, use an adjective, not an adverb.",
+    "Here's a fun exercise: describe how five people you know do things. 'My mum drives carefully. My boss talks fast. My little brother eats noisily.' Then describe yourself honestly. These words make your English vivid and precise, and you are learning them really well!"
+  ],
+  "uses": [
+    {
+      "t": "How an action happens",
+      "d": "Describing the way someone does something.",
+      "e": "She explained the problem clearly."
+    },
+    {
+      "t": "Skills and performance",
+      "d": "Saying how well or badly someone does something.",
+      "e": "He plays the piano beautifully."
+    },
+    {
+      "t": "Instructions",
+      "d": "Telling people how to do something.",
+      "e": "Please close the door quietly."
+    },
+    {
+      "t": "Storytelling",
+      "d": "Making a story more vivid.",
+      "e": "The man slowly opened the old wooden door."
+    },
+    {
+      "t": "Feedback",
+      "d": "Giving praise or criticism about work.",
+      "e": "You did the presentation very professionally."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Subject + verb (+ object) + adverb",
+      "e": "She speaks French fluently."
+    },
+    {
+      "k": "-",
+      "f": "Subject + don't/doesn't/didn't + base verb (+ object) + adverb",
+      "e": "He didn't drive carefully."
+    },
+    {
+      "k": "?",
+      "f": "Do/Does/Did + subject + base verb (+ object) + adverb?",
+      "e": "Did you sleep well?"
+    }
+  ],
+  "table": {
+    "head": [
+      "Adjective",
+      "Adverb",
+      "Rule"
+    ],
+    "rows": [
+      [
+        "slow / quiet",
+        "slowly / quietly",
+        "+ -ly"
+      ],
+      [
+        "easy / happy",
+        "easily / happily",
+        "y to -ily"
+      ],
+      [
+        "gentle / terrible",
+        "gently / terribly",
+        "-le to -ly"
+      ],
+      [
+        "automatic",
+        "automatically",
+        "-ic to -ically"
+      ],
+      [
+        "good",
+        "well",
+        "irregular"
+      ],
+      [
+        "fast / hard / late / early",
+        "fast / hard / late / early",
+        "same form"
+      ]
+    ]
+  },
+  "signals": [
+    "quickly",
+    "slowly",
+    "carefully",
+    "well",
+    "badly",
+    "hard",
+    "fast",
+    "quietly",
+    "loudly",
+    "easily"
+  ],
+  "examples": {
+    "pos": [
+      "My grandmother speaks English surprisingly well.",
+      "The children waited patiently for the bus.",
+      "She answered all the interview questions confidently.",
+      "He works hard and always finishes on time.",
+      "Please drive slowly near the school.",
+      "The team played brilliantly in the second half.",
+      "I easily found the hotel with the map on my phone."
+    ],
+    "neg": [
+      "He doesn't speak very clearly on the phone.",
+      "We didn't play well yesterday.",
+      "She doesn't drive fast; she's very careful.",
+      "The students didn't listen carefully to the instructions.",
+      "I can't type quickly on this small keyboard.",
+      "They didn't treat the customer politely.",
+      "My laptop doesn't work properly any more."
+    ],
+    "q": [
+      "Did you sleep well last night?",
+      "Can you speak more slowly, please?",
+      "Does your brother cook well?",
+      "How carefully did you check the report?",
+      "Did the meeting go smoothly?",
+      "Why are you walking so fast?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "She sings beautiful.",
+      "r": "She sings beautifully.",
+      "why": "Use an adverb to describe a verb."
+    },
+    {
+      "w": "He speaks good English and he speaks it good.",
+      "r": "He speaks good English and he speaks it well.",
+      "why": "The adverb of good is well."
+    },
+    {
+      "w": "She speaks fluently French.",
+      "r": "She speaks French fluently.",
+      "why": "The adverb goes after the object, not between verb and object."
+    },
+    {
+      "w": "He drives very careful.",
+      "r": "He drives very carefully.",
+      "why": "Drives is a verb, so use an adverb."
+    },
+    {
+      "w": "I work very hardly.",
+      "r": "I work very hard.",
+      "why": "The adverb of hard is hard; hardly means almost not."
+    },
+    {
+      "w": "The train arrived lately.",
+      "r": "The train arrived late.",
+      "why": "Late is the adverb; lately means recently."
+    },
+    {
+      "w": "He runs fastly.",
+      "r": "He runs fast.",
+      "why": "Fast is both adjective and adverb."
+    },
+    {
+      "w": "She answered easyly.",
+      "r": "She answered easily.",
+      "why": "Change y to i: easily."
+    },
+    {
+      "w": "Hold the baby gentlely.",
+      "r": "Hold the baby gently.",
+      "why": "-le adjectives drop the e: gently."
+    },
+    {
+      "w": "You look sadly today.",
+      "r": "You look sad today.",
+      "why": "After look (seem), use an adjective."
+    },
+    {
+      "w": "The soup smells deliciously.",
+      "r": "The soup smells delicious.",
+      "why": "Smell is a linking verb here; use an adjective."
+    },
+    {
+      "w": "He is a carefully driver.",
+      "r": "He is a careful driver.",
+      "why": "Before a noun, use an adjective."
+    },
+    {
+      "w": "The door opened automaticly.",
+      "r": "The door opened automatically.",
+      "why": "-ic adjectives add -ally."
+    },
+    {
+      "w": "Please speak more slow.",
+      "r": "Please speak more slowly.",
+      "why": "Speak is a verb; use the adverb slowly."
+    },
+    {
+      "w": "She did the exam bad.",
+      "r": "She did the exam badly.",
+      "why": "Use the adverb badly with a verb."
+    },
+    {
+      "w": "I feel badly about it.",
+      "r": "I feel bad about it.",
+      "why": "After feel, use an adjective."
+    },
+    {
+      "w": "They quietly very talked.",
+      "r": "They talked very quietly.",
+      "why": "Very + adverb go after the verb."
+    },
+    {
+      "w": "He plays good the guitar.",
+      "r": "He plays the guitar well.",
+      "why": "Use well, after the object."
+    },
+    {
+      "w": "The team played terriblely.",
+      "r": "The team played terribly.",
+      "why": "-le to -ly: terribly."
+    },
+    {
+      "w": "He is a friendly person and talks friendly.",
+      "r": "He is a friendly person and talks in a friendly way.",
+      "why": "Friendly is an adjective; use in a friendly way."
+    }
+  ],
+  "tips": [
+    "Ask: thing or action? A thing gets an adjective (a slow car); an action gets an adverb (drive slowly).",
+    "Good becomes well. Fast, hard, late and early don't change.",
+    "Verb + object + adverb. Never break the verb and its object.",
+    "Hardly and lately are traps: hardly = almost not; lately = recently."
+  ],
+  "compare": [
+    {
+      "a": "She is a quick learner.",
+      "b": "She learns quickly.",
+      "n": "Adjective describes the person (noun); adverb describes the action (verb)."
+    },
+    {
+      "a": "He works hard.",
+      "b": "He hardly works.",
+      "n": "Hard = with a lot of effort; hardly = almost not at all."
+    },
+    {
+      "a": "You look good.",
+      "b": "You did the job well.",
+      "n": "Look + adjective (appearance); do + adverb (the way of doing)."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "She drives very ___.",
+      "o": [
+        "carefully",
+        "careful",
+        "care",
+        "carefull"
+      ],
+      "a": 0,
+      "why": "Drives is a verb: use an adverb."
+    },
+    {
+      "q": "He is a ___ driver.",
+      "o": [
+        "carefully",
+        "careful",
+        "caringly",
+        "carefuly"
+      ],
+      "a": 1,
+      "why": "Driver is a noun: use an adjective."
+    },
+    {
+      "q": "My dad cooks really ___.",
+      "o": [
+        "good",
+        "goodly",
+        "well",
+        "best"
+      ],
+      "a": 2,
+      "why": "The adverb of good is well."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "She speaks fluently Spanish.",
+        "She fluently speaks Spanish fluently.",
+        "Fluently she Spanish speaks.",
+        "She speaks Spanish fluently."
+      ],
+      "a": 3,
+      "why": "Verb + object + adverb."
+    },
+    {
+      "q": "The adverb of 'easy' is ___.",
+      "o": [
+        "easyly",
+        "easily",
+        "easly",
+        "easy"
+      ],
+      "a": 1,
+      "why": "Change y to i and add -ly."
+    },
+    {
+      "q": "He studies ___ every night.",
+      "o": [
+        "hard",
+        "hardly",
+        "hardy",
+        "harder of"
+      ],
+      "a": 0,
+      "why": "Hard is the adverb; hardly means almost not."
+    },
+    {
+      "q": "You look ___ today. Is everything OK?",
+      "o": [
+        "sadly",
+        "sad",
+        "sadness",
+        "sadder of"
+      ],
+      "a": 1,
+      "why": "Look (seem) takes an adjective."
+    },
+    {
+      "q": "Please close the door ___. The baby is sleeping.",
+      "o": [
+        "quiet",
+        "quietness",
+        "quite",
+        "quietly"
+      ],
+      "a": 3,
+      "why": "Close is an action: use an adverb."
+    },
+    {
+      "q": "The bus arrived 20 minutes ___.",
+      "o": [
+        "lately",
+        "latest",
+        "late",
+        "lateness"
+      ],
+      "a": 2,
+      "why": "Late is the adverb; lately means recently."
+    },
+    {
+      "q": "The adverb of 'gentle' is ___.",
+      "o": [
+        "gently",
+        "gentlely",
+        "gentily",
+        "gentle"
+      ],
+      "a": 0,
+      "why": "-le becomes -ly."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "He runs fast.",
+        "He runs fastly.",
+        "He fast runs fastly.",
+        "He runs fasty."
+      ],
+      "a": 0,
+      "why": "Fast is also the adverb."
+    },
+    {
+      "q": "This cake tastes ___.",
+      "o": [
+        "wonderfully",
+        "wonderful",
+        "wonder",
+        "wonderfulness"
+      ],
+      "a": 1,
+      "why": "Taste is a linking verb: adjective."
+    },
+    {
+      "q": "The team played ___ and lost 5-0.",
+      "o": [
+        "bad",
+        "worse of",
+        "badly",
+        "baddly"
+      ],
+      "a": 2,
+      "why": "Played is a verb: use the adverb badly."
+    },
+    {
+      "q": "The doors open ___ when you get close.",
+      "o": [
+        "automatic",
+        "automaticly",
+        "automatical",
+        "automatically"
+      ],
+      "a": 3,
+      "why": "-ic adjectives add -ally."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "She sings beautiful.",
+        "She beautiful sings.",
+        "She sings beautifully.",
+        "She sings beauty."
+      ],
+      "a": 2,
+      "why": "Sings is a verb: adverb beautifully."
+    },
+    {
+      "q": "I can ___ hear you. The music is too loud!",
+      "o": [
+        "hard",
+        "hardly",
+        "hardy",
+        "hardily"
+      ],
+      "a": 1,
+      "why": "Hardly = almost not."
+    },
+    {
+      "q": "He answered the question ___.",
+      "o": [
+        "correctly",
+        "correct",
+        "correction",
+        "corrected"
+      ],
+      "a": 0,
+      "why": "Answered is a verb: use the adverb correctly."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "He plays good the piano.",
+        "He plays the piano good.",
+        "He good plays the piano.",
+        "He plays the piano well."
+      ],
+      "a": 3,
+      "why": "Verb + object + well."
+    },
+    {
+      "q": "The children waited ___ for the show to begin.",
+      "o": [
+        "patient",
+        "patiently",
+        "patience",
+        "patients"
+      ],
+      "a": 1,
+      "why": "Waited is a verb: adverb patiently."
+    },
+    {
+      "q": "She smiled ___ when she saw the present.",
+      "o": [
+        "happy",
+        "happyly",
+        "happiness",
+        "happily"
+      ],
+      "a": 3,
+      "why": "Change y to i: happily."
+    }
+  ],
+  "video": {
+    "hook": "Do you sing good or sing well? One tiny ending changes everything. Let's find out!",
+    "story": "Two robots enter a dance contest. Robot A has a manual of nouns and adjectives: 'I am a fast dancer.' Robot B has a manual of verbs and adverbs: 'I dance fast and move gracefully.' The judge says, 'You're both correct! One describes WHO you are, the other HOW you move.' Then Robot A tries to sing 'good', and the judge whispers, 'Well, my friend. Sing WELL.'",
+    "mnemonic": "Thing? Adjective. Action? Add -ly. And good turns into well.",
+    "outro": "Adjectives describe things; adverbs describe actions. Speak clearly, practise regularly!"
+  }
+}

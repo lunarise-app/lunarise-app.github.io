@@ -1,0 +1,127 @@
+{
+  "id": "contrast-whereas-while-however",
+  "title": "Contrast: whereas, while, however",
+  "level": "B2",
+  "cat": "Clauses",
+  "summary": "Whereas and while compare two different facts inside one sentence, while however and on the other hand contrast ideas across two sentences.",
+  "teacher": [
+    "Whenever you compare two things, such as city life and village life, or your sister and yourself, you need clean, elegant ways to show difference. 'My brother loves football, whereas I prefer chess.' 'Rents in London are very high. However, salaries are higher too.' These linkers are at the heart of good academic writing and IELTS Task 1 and Task 2, where comparing and contrasting is exactly what the examiner is looking for.",
+    "Let's separate the meanings. Whereas and while show a direct comparison between two facts that are both true: one thing is like this, the other is like that. However is more general. It shows that the second sentence is different from, or surprising after, the first one. 'The course is expensive. However, it is worth every penny.' Here there is no neat comparison of two subjects, just a contrast of ideas.",
+    "Now the grammar. Whereas and while are conjunctions, so they join two clauses in one sentence: 'Tom is outgoing, whereas his twin is shy.' They can also start the sentence: 'While some people love winter, others hate it.' However is an adverb, so it usually starts a new sentence or follows a semicolon, and it takes a comma after it: 'The flat is tiny; however, the location is perfect.' It can also sit in the middle: 'The flat, however, is tiny.'",
+    "Here are the traps. You cannot join two sentences with just a comma and however: 'It was sunny, however it was cold' is a common error; use a full stop or a semicolon. While has a second meaning, 'during the time that', so make sure the context is clear. And remember that whereas sounds formal, so in conversation natives prefer while or but. On the other hand is another useful partner, often used after however-style contrasts to present the other side of an argument.",
+    "For practice, compare two people you know well using whereas and while, and then write a short paragraph about the pros and cons of something, such as remote work, using however and on the other hand. Read it aloud and check the punctuation. Once your commas and full stops are in the right place, your writing will immediately look more professional. You are doing brilliantly!"
+  ],
+  "uses": [
+    {"t": "Whereas for direct comparison", "d": "Joins two clauses that show a clear difference between two subjects.", "e": "My father is an early bird, whereas my mother works best at night."},
+    {"t": "While for comparison", "d": "Works like whereas and is slightly less formal.", "e": "While coffee keeps me awake, tea helps me relax."},
+    {"t": "However between sentences", "d": "Shows that the next sentence contrasts with the previous one.", "e": "The interview went well. However, I still haven't heard back."},
+    {"t": "However in mid-position", "d": "Placed after the subject for a smoother, more formal style.", "e": "The price, however, was much higher than we expected."},
+    {"t": "On the other hand", "d": "Introduces the opposite side of an argument.", "e": "Online courses are flexible. On the other hand, they can feel lonely."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Clause 1, whereas / while + clause 2 / Sentence 1. However, sentence 2.", "e": "Some students learn by listening, whereas others need to see things written down."},
+    {"k": "-", "f": "Clause 1, whereas + subject + negative verb / Sentence 1. However, subject + negative verb.", "e": "The old phone had a headphone jack. However, the new model doesn't have one."},
+    {"k": "?", "f": "Question + however? / Is it true that ..., whereas ...?", "e": "The hotel looks lovely online. Is it close to the beach, however?"}
+  ],
+  "table": {
+    "head": ["", "Grammar type", "Typical punctuation"],
+    "rows": [
+      ["whereas", "conjunction", "A, whereas B. / Whereas A, B."],
+      ["while", "conjunction", "A, while B. / While A, B."],
+      ["however", "adverb", "A. However, B. / A; however, B."],
+      ["however (mid)", "adverb", "The plan, however, failed."],
+      ["on the other hand", "adverbial phrase", "A. On the other hand, B."],
+      ["but", "conjunction (neutral)", "A, but B."]
+    ]
+  },
+  "signals": ["whereas", "while", "however", "on the other hand", "in contrast", "by contrast", "but"],
+  "examples": {
+    "pos": [
+      "Cats are fairly independent, whereas dogs need a lot of attention.",
+      "While my sister studies law, I'm doing a degree in design.",
+      "The north of the country is mountainous, whereas the south is mostly flat.",
+      "Our team finished the project early. However, the client asked for several changes.",
+      "Living in the city is exciting. On the other hand, it can be very expensive.",
+      "The first version of the app was slow; however, the update fixed most problems.",
+      "The results, however, surprised everyone in the lab."
+    ],
+    "neg": [
+      "My laptop is light, whereas my old one wasn't easy to carry.",
+      "While some people enjoy public speaking, others can't stand it.",
+      "The plan sounded good. However, it didn't work in practice.",
+      "Trains are fast here, whereas buses don't run on time.",
+      "He's very talented; however, he doesn't practise enough.",
+      "The museum is free. However, the special exhibition isn't included.",
+      "My grandparents don't use social media, whereas my parents are online all day."
+    ],
+    "q": [
+      "Isn't it true that cities offer jobs, whereas villages offer peace?",
+      "The course looks great. However, is it suitable for beginners?",
+      "Why do some people love spicy food, while others avoid it?",
+      "The price is low. Does it include delivery, however?",
+      "Do you think teenagers read less, whereas adults read more?",
+      "The weather looks fine today. However, will it rain this afternoon?"
+    ]
+  },
+  "mistakes": [
+    {"w": "It was sunny, however it was very cold.", "r": "It was sunny. However, it was very cold.", "why": "However can't join two clauses with only a comma; use a full stop or semicolon."},
+    {"w": "My brother likes rock music. Whereas I prefer jazz.", "r": "My brother likes rock music, whereas I prefer jazz.", "why": "Whereas joins clauses; it shouldn't start a fragment."},
+    {"w": "However the price was high, we bought it.", "r": "Although the price was high, we bought it.", "why": "However isn't a conjunction for a dependent clause; use although."},
+    {"w": "The job pays well. However it is stressful.", "r": "The job pays well. However, it is stressful.", "why": "Put a comma after however at the start of a sentence."},
+    {"w": "Whereas the rain, we went outside.", "r": "Despite the rain, we went outside.", "why": "Whereas needs a clause and compares two facts; it isn't used before a noun."},
+    {"w": "He is tall, whereas his brother is tall too.", "r": "He is tall, and his brother is tall too.", "why": "Whereas shows difference, not similarity."},
+    {"w": "Some people prefer tea, however others prefer coffee.", "r": "Some people prefer tea, whereas others prefer coffee.", "why": "To compare two groups in one sentence, use whereas or while."},
+    {"w": "The film was long, but however it was interesting.", "r": "The film was long, but it was interesting.", "why": "Don't use but and however together."},
+    {"w": "On the other side, remote work can be lonely.", "r": "On the other hand, remote work can be lonely.", "why": "The fixed phrase is on the other hand."},
+    {"w": "My city is noisy, whereas is my village quiet.", "r": "My city is noisy, whereas my village is quiet.", "why": "Keep normal word order after whereas."},
+    {"w": "The flat is small; however the view is amazing.", "r": "The flat is small; however, the view is amazing.", "why": "However needs a comma after it."},
+    {"w": "While I like summer, but my wife prefers winter.", "r": "While I like summer, my wife prefers winter.", "why": "Don't add but after a while clause."},
+    {"w": "The results however were disappointing.", "r": "The results, however, were disappointing.", "why": "In mid-position, put commas around however."},
+    {"w": "Whereas I was cooking, the phone rang.", "r": "While I was cooking, the phone rang.", "why": "For 'during the time that', use while, not whereas."},
+    {"w": "Prices rose in 2020. Whereas, they fell in 2021.", "r": "Prices rose in 2020. However, they fell in 2021.", "why": "To start a new contrasting sentence, use however."},
+    {"w": "In the other hand, buses are cheaper.", "r": "On the other hand, buses are cheaper.", "why": "Use on, not in."},
+    {"w": "Some students are shy, whereas others they are confident.", "r": "Some students are shy, whereas others are confident.", "why": "Don't repeat the subject with a pronoun."},
+    {"w": "However that he was tired, he helped us.", "r": "Although he was tired, he helped us.", "why": "However that is not English; use although."},
+    {"w": "The north is rainy whereas, the south is dry.", "r": "The north is rainy, whereas the south is dry.", "why": "The comma goes before whereas, not after it."},
+    {"w": "I like the design. However I don't like the colour.", "r": "I like the design. However, I don't like the colour.", "why": "A comma follows sentence-initial however."}
+  ],
+  "tips": [
+    "Whereas and while live inside one sentence; however usually starts a new one.",
+    "Comma-splice alarm: never write ', however' between two full sentences. Use a full stop or a semicolon.",
+    "Use whereas when you can picture a two-column chart: A on the left, B on the right.",
+    "Whereas sounds formal; in friendly speech, but or while is more natural."
+  ],
+  "compare": [
+    {"a": "My job is creative, whereas his is very technical.", "b": "My job is creative. However, it doesn't pay much.", "n": "Whereas compares two things; however contrasts two ideas about the same thing."},
+    {"a": "While I was driving, it started to snow.", "b": "While I love driving, my wife hates it.", "n": "While can mean 'during the time that' or 'whereas'."},
+    {"a": "Although the hotel was old, it was comfortable.", "b": "The hotel was old. However, it was comfortable.", "n": "Same meaning: although joins clauses, however links sentences."}
+  ],
+  "quiz": [
+    {"q": "My brother is very sporty, ___ I prefer reading.", "o": ["however", "whereas", "despite", "on the other hand"], "a": 1, "why": "Whereas joins two contrasting clauses in one sentence."},
+    {"q": "The hotel was beautiful. ___, the service was slow.", "o": ["However", "Whereas", "While", "Although"], "a": 0, "why": "However starts a new contrasting sentence."},
+    {"q": "Which sentence is punctuated correctly?", "o": ["It was late, however we kept working.", "It was late however, we kept working.", "It was late. However, we kept working.", "It was late, however, we kept working."], "a": 2, "why": "However links two sentences: full stop + However + comma."},
+    {"q": "___ some people love the city, others prefer the countryside.", "o": ["However", "On the other hand", "Despite", "While"], "a": 3, "why": "While can start a sentence to compare two groups."},
+    {"q": "Remote work saves time. ___, it can make you feel isolated.", "o": ["On the other hand", "Whereas", "While", "In the other hand"], "a": 0, "why": "On the other hand introduces the opposite side."},
+    {"q": "The flat is small; ___, it's very bright.", "o": ["whereas", "however", "while", "but however"], "a": 1, "why": "Semicolon + however + comma."},
+    {"q": "Which sentence is correct?", "o": ["Whereas I was sleeping, the alarm went off.", "However I was sleeping, the alarm went off.", "While I was sleeping, the alarm went off.", "Whereas sleeping, the alarm went off."], "a": 2, "why": "While means 'during the time that' here."},
+    {"q": "Which word shows a direct comparison of two subjects?", "o": ["however", "whereas", "moreover", "therefore"], "a": 1, "why": "Whereas compares two subjects."},
+    {"q": "The new phone is fast. The battery, ___, is disappointing.", "o": ["whereas", "while", "although", "however"], "a": 3, "why": "However can sit in mid-position between commas."},
+    {"q": "Which sentence is correct?", "o": ["The north is cold, whereas the south is warm.", "The north is cold whereas, the south is warm.", "The north is cold. Whereas the south is warm.", "The north is cold, however the south is warm."], "a": 0, "why": "Comma before whereas, both clauses in one sentence."},
+    {"q": "I wanted to go to the concert. ___, the tickets had sold out.", "o": ["While", "Whereas", "However", "Despite"], "a": 2, "why": "A new sentence showing an unexpected contrast."},
+    {"q": "Which sentence is NOT correct?", "o": ["While tea relaxes me, coffee wakes me up.", "Tea relaxes me, whereas coffee wakes me up.", "Tea relaxes me. However, coffee wakes me up.", "Tea relaxes me, however coffee wakes me up."], "a": 3, "why": "However cannot join two clauses with just a comma."},
+    {"q": "Men in the survey preferred podcasts, ___ women preferred audiobooks.", "o": ["however", "whereas", "although of", "on the other hand"], "a": 1, "why": "Whereas joins the comparison in one sentence."},
+    {"q": "Which phrase is correct?", "o": ["On the other side", "In the other hand", "On the other hand", "At the other hand"], "a": 2, "why": "The fixed phrase is on the other hand."},
+    {"q": "The course is expensive. ___, many graduates find jobs quickly.", "o": ["However", "Whereas", "While", "But however"], "a": 0, "why": "However begins the new sentence."},
+    {"q": "Which sentence is correct?", "o": ["While I like jazz, but my friend likes rap.", "While I like jazz, my friend likes rap.", "While I like jazz, however my friend likes rap.", "While I like jazz. My friend likes rap."], "a": 1, "why": "One contrast word only: while + clause, main clause."},
+    {"q": "Which word fits a formal report? 'Sales rose in Asia, ___ they fell in Europe.'", "o": ["whereas", "but however", "on the other side", "despite"], "a": 0, "why": "Whereas is formal and compares two regions."},
+    {"q": "Which sentence uses however in the middle correctly?", "o": ["The plan however failed.", "The plan, however failed.", "The plan however, failed.", "The plan, however, failed."], "a": 3, "why": "Mid-position however takes commas on both sides."},
+    {"q": "My parents live in the city, ___ my grandparents live on a farm.", "o": ["however", "while", "on the other hand", "despite"], "a": 1, "why": "While can join two contrasting clauses."},
+    {"q": "Which sentence shows similarity, so whereas would be WRONG?", "o": ["Anna is tall; her sister is short.", "Paris is busy; the village is calm.", "Tom loves pizza, and so does Jake.", "Winters are cold; summers are hot."], "a": 2, "why": "Whereas shows difference, so it can't link two similar facts."}
+  ],
+  "video": {
+    "hook": "Your best friend loves mornings, whereas you love midnight snacks. Let's learn how to say that like a pro!",
+    "story": "Whereas and While are two dancers who always perform on the same stage, inside one sentence, holding hands with a comma. However is a solo singer: she needs her own stage, so she waits for a full stop, walks on, bows with a comma and sings: 'However, the show must go on!'",
+    "mnemonic": "Whereas and while share the stage; however starts a brand-new page.",
+    "outro": "Compare inside one sentence with whereas or while; contrast across sentences with however."
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "id": "common-phrasal-verbs",
+  "title": "Common phrasal verbs",
+  "level": "B1",
+  "cat": "Verb patterns",
+  "summary": "Phrasal verbs combine a verb with a particle (up, out, on, off...) to create a new meaning, and the most common ones are essential for natural everyday English.",
+  "teacher": [
+    "If you've ever watched an English series and thought, 'I know every word, but I don't understand the sentence,' phrasal verbs are probably the reason. 'She gave up.' 'We ran out.' 'He showed up late.' Native speakers use them constantly, especially in conversation. Learning the most common ones is one of the fastest ways to understand real English and to sound relaxed rather than bookish.",
+    "A phrasal verb is a verb plus a small word like up, down, out, off, on, in or over, and together they often have a meaning you can't guess from the parts. Give up doesn't mean giving something upwards; it means stop trying or quit. Some are more transparent: sit down, stand up, go out. Others are idiomatic: put up with means tolerate, and get over means recover from.",
+    "Particles do have patterns that help you. Up often means completion or increase: eat up, fill up, speed up. Out often means disappearing or searching: run out, find out, work out. Off often means departure or stopping: take off, set off, turn off. On often means continuation: carry on, go on, keep on. Knowing these tendencies helps you guess new phrasal verbs from context.",
+    "Notice that phrasal verbs are usually informal, and many have a formal one-word equivalent: find out means discover, put off means postpone, look into means investigate, and come up with means suggest or invent. In conversation and emails to friends, the phrasal verb sounds natural. In academic essays, the single verb is often better. Being able to choose between them is a sign of an advanced user.",
+    "Don't try to learn hundreds at once. Choose five phrasal verbs a week, write a sentence about your own life for each, and listen for them in songs, podcasts and films. Phrasal verbs stick best when they're connected to your real experiences, so make them personal and keep going!"
+  ],
+  "uses": [
+    {"t": "Daily routine", "d": "Wake up, get up, get dressed... phrasal verbs describe everyday actions.", "e": "I usually get up at seven and set off for work at eight."},
+    {"t": "Problems and solutions", "d": "Break down, sort out, work out, figure out.", "e": "Don't worry, we'll sort out the problem tomorrow."},
+    {"t": "Relationships", "d": "Get on with, fall out, make up, look up to.", "e": "My sister and I fell out, but we made up the next day."},
+    {"t": "Stopping and continuing", "d": "Give up, carry on, put off, call off.", "e": "The match was called off because of heavy rain."},
+    {"t": "Information", "d": "Find out, look up, point out, come up with.", "e": "I need to find out when the exam starts."},
+    {"t": "Informal style", "d": "Phrasal verbs sound more natural than formal verbs in conversation.", "e": "Can we put off the meeting until Friday?"}
+  ],
+  "forms": [
+    {"k": "+", "f": "Subject + verb + particle (+ object)", "e": "She found out the truth last night."},
+    {"k": "-", "f": "Subject + don't/doesn't/didn't + verb + particle (+ object)", "e": "Don't give up, you're almost there."},
+    {"k": "?", "f": "Do/Does/Did + subject + verb + particle (+ object)?", "e": "Did you work out the answer?"}
+  ],
+  "table": {
+    "head": ["", "Phrasal verb", "Meaning", "Example"],
+    "rows": [
+      ["up", "give up", "stop trying / quit", "He gave up smoking."],
+      ["out", "find out", "discover", "I found out his secret."],
+      ["off", "put off", "postpone", "They put off the wedding."],
+      ["on", "carry on", "continue", "Carry on reading."],
+      ["over", "get over", "recover from", "She got over the flu."],
+      ["with", "put up with", "tolerate", "I can't put up with the noise."],
+      ["up", "come up with", "think of an idea", "She came up with a plan."],
+      ["out", "run out of", "have no more", "We've run out of milk."]
+    ]
+  },
+  "signals": ["up", "down", "out", "off", "on", "over", "back", "away", "in", "into"],
+  "examples": {
+    "pos": [
+      "Our plane took off an hour late.",
+      "He finally figured out how to use the new software.",
+      "I look up to my grandmother; she's so wise.",
+      "We came up with a great idea for the project.",
+      "Please carry on; I didn't mean to interrupt.",
+      "She grew up in a small town near the mountains.",
+      "It took me weeks to get over the flu."
+    ],
+    "neg": [
+      "I can't put up with this noise any longer.",
+      "Don't put off your homework until Sunday night.",
+      "He didn't show up at the meeting.",
+      "We haven't worked out the total cost yet.",
+      "She never gives up, even when things are difficult.",
+      "They didn't find out the results until Monday.",
+      "I don't get on with my new flatmate."
+    ],
+    "q": [
+      "What time do you usually get up?",
+      "Did the concert get called off?",
+      "Who came up with this crazy plan?",
+      "How did you find out about the job?",
+      "Have we run out of bread again?",
+      "Where did you grow up?"
+    ]
+  },
+  "mistakes": [
+    {"w": "Don't give up to try.", "r": "Don't give up trying.", "why": "Give up is followed by -ing."},
+    {"w": "We run out of milk yesterday.", "r": "We ran out of milk yesterday.", "why": "Change the verb part for the past: ran out."},
+    {"w": "She grew in Tashkent up.", "r": "She grew up in Tashkent.", "why": "Grow up has no object; keep the parts together."},
+    {"w": "I can't put up this noise.", "r": "I can't put up with this noise.", "why": "Tolerate = put up with; don't drop with."},
+    {"w": "He finded out the truth.", "r": "He found out the truth.", "why": "Find is irregular: found out."},
+    {"w": "The plane took up at six.", "r": "The plane took off at six.", "why": "Planes take off; take up means start a hobby."},
+    {"w": "She came up a great idea.", "r": "She came up with a great idea.", "why": "Come up with + idea."},
+    {"w": "Let's put away the meeting until Monday.", "r": "Let's put off the meeting until Monday.", "why": "Postpone = put off; put away means tidy."},
+    {"w": "I look up at my father as a role model.", "r": "I look up to my father as a role model.", "why": "Admire = look up to."},
+    {"w": "They called up the match because of rain.", "r": "They called off the match because of rain.", "why": "Cancel = call off."},
+    {"w": "He didn't showed up.", "r": "He didn't show up.", "why": "After didn't, use the base verb."},
+    {"w": "Please carry with your work.", "r": "Please carry on with your work.", "why": "Continue = carry on (with)."},
+    {"w": "It took weeks to get over from the illness.", "r": "It took weeks to get over the illness.", "why": "Get over takes a direct object; no from."},
+    {"w": "I get on good with my colleagues.", "r": "I get on well with my colleagues.", "why": "Use the adverb well with get on."},
+    {"w": "Turn on the TV off.", "r": "Turn off the TV.", "why": "Use one particle; off means stop the device."},
+    {"w": "We worked the answer.", "r": "We worked out the answer.", "why": "Work out means solve; don't drop the particle."},
+    {"w": "She set up for London early in the morning.", "r": "She set off for London early in the morning.", "why": "Start a journey = set off."},
+    {"w": "Can you look after the word in the dictionary?", "r": "Can you look up the word in the dictionary?", "why": "Search in a reference = look up."},
+    {"w": "We fell out but then we made down.", "r": "We fell out but then we made up.", "why": "Become friends again = make up."},
+    {"w": "He gave out smoking last year.", "r": "He gave up smoking last year.", "why": "Quit = give up; give out means distribute."}
+  ],
+  "tips": [
+    "Learn particles' typical meanings: up = complete, out = disappear/discover, off = stop/leave, on = continue.",
+    "Learn phrasal verbs in topic groups: travel, work, relationships.",
+    "Only the verb part changes tense: ran out, gave up, found out.",
+    "In formal essays, consider the one-word version: postpone, discover, tolerate.",
+    "Write a personal sentence for each new phrasal verb: memory loves stories about you."
+  ],
+  "compare": [
+    {"a": "Let's put off the meeting.", "b": "Let's postpone the meeting.", "n": "Same meaning; the phrasal verb is more informal."},
+    {"a": "The plane took off.", "b": "She took up yoga.", "n": "Different particles create completely different meanings."},
+    {"a": "I gave up coffee.", "b": "I gave away my old books.", "n": "Give up = stop; give away = give for free."}
+  ],
+  "quiz": [
+    {"q": "The meeting was ___ because the manager was ill.", "o": ["called up", "called off", "called on", "called out"], "a": 1, "why": "Call off = cancel."},
+    {"q": "I need to ___ what time the train leaves.", "o": ["find out", "find up", "find off", "find on"], "a": 0, "why": "Find out = discover information."},
+    {"q": "Don't ___! You can do it!", "o": ["give out", "give away", "give in to", "give up"], "a": 3, "why": "Give up = stop trying."},
+    {"q": "We've ___ milk. Can you buy some?", "o": ["run over", "run out of", "run into", "run off"], "a": 1, "why": "Run out of = have no more."},
+    {"q": "She ___ in a small village by the sea.", "o": ["grew up", "grew out", "grew on", "grew off"], "a": 0, "why": "Grow up = spend your childhood."},
+    {"q": "I can't ___ my neighbour's loud music anymore.", "o": ["put off", "put on", "put up with", "put away"], "a": 2, "why": "Put up with = tolerate."},
+    {"q": "Our flight ___ at 6 a.m.", "o": ["takes up", "takes in", "takes after", "takes off"], "a": 3, "why": "Planes take off."},
+    {"q": "Who ___ this brilliant idea?", "o": ["came up with", "came across", "came over", "came in"], "a": 0, "why": "Come up with = think of an idea."},
+    {"q": "It took him a month to ___ the breakup.", "o": ["get on", "get over", "get off", "get up"], "a": 1, "why": "Get over = recover from."},
+    {"q": "Which sentence is correct?", "o": ["He finded out the answer.", "He found up the answer.", "He found out the answer.", "He find outed the answer."], "a": 2, "why": "Change only the verb: found out."},
+    {"q": "Let's ___ the trip until next month. We're too busy now.", "o": ["put off", "put on", "put out", "put up"], "a": 0, "why": "Put off = postpone."},
+    {"q": "I really ___ my teacher. She's my role model.", "o": ["look after", "look up to", "look into", "look for"], "a": 1, "why": "Look up to = admire."},
+    {"q": "We had an argument, but we ___ the next day.", "o": ["made out", "made off", "made for", "made up"], "a": 3, "why": "Make up = become friends again."},
+    {"q": "Please ___; I'll wait.", "o": ["carry on", "carry out", "carry off", "carry over"], "a": 0, "why": "Carry on = continue."},
+    {"q": "He didn't ___ at the party. Nobody saw him.", "o": ["show off", "show around", "show up", "show in"], "a": 2, "why": "Show up = arrive, appear."},
+    {"q": "I can't ___ this maths problem.", "o": ["work in", "work out", "work on to", "work off"], "a": 1, "why": "Work out = solve."},
+    {"q": "Which sentence is correct?", "o": ["She took off yoga last year.", "She took on yoga last year.", "She took in yoga last year.", "She took up yoga last year."], "a": 3, "why": "Take up = start a hobby."},
+    {"q": "We ___ early to avoid the traffic.", "o": ["set off", "set up", "set in", "set down"], "a": 0, "why": "Set off = start a journey."},
+    {"q": "Do you ___ well with your colleagues?", "o": ["get over", "get by", "get on", "get off"], "a": 2, "why": "Get on (well) with = have a good relationship."},
+    {"q": "The company ___ a new branch in Samarkand last year.", "o": ["set off", "set up", "set out of", "set on"], "a": 1, "why": "Set up = establish."}
+  ],
+  "video": {
+    "hook": "You know 'give' and you know 'up'. So why does 'give up' mean something totally different?",
+    "story": "Phrasal verbs are like cooking. Flour is boring, eggs are boring, but mix them and you get a cake. Give is plain flour, up is an egg, and together they bake 'give up', meaning quit. Add 'away' instead, and you bake a different cake: 'give away', meaning give for free. Same flour, new recipe, new flavour.",
+    "mnemonic": "Verb plus particle, a brand-new article: up finishes, out finds, off stops, on keeps going.",
+    "outro": "Learn five a week, make them personal, and listen for them everywhere."
+  }
+}

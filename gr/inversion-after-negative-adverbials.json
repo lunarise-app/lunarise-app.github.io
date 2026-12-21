@@ -1,0 +1,500 @@
+{
+  "id": "inversion-after-negative-adverbials",
+  "title": "Inversion after negative adverbials",
+  "level": "C1",
+  "cat": "Advanced & emphasis",
+  "summary": "After a negative or restrictive adverbial such as never, rarely, seldom, little or under no circumstances at the start of a sentence, the auxiliary comes before the subject: Never have I seen such chaos.",
+  "teacher": [
+    "Some sentences make people stop and listen. 'I have never seen such a beautiful sunset' is fine. But 'Never have I seen such a beautiful sunset' sounds like a line from a speech or a novel. This is inversion after a negative adverbial, a hallmark of advanced, formal English. You'll find it in political speeches, news reports, academic essays and dramatic storytelling, and using it correctly instantly signals a C1 level.",
+    "The idea is simple: when you move a negative or limiting expression to the very beginning of the sentence for emphasis, the word order after it changes to question order. Common expressions include never, rarely, seldom, little, at no time, in no way, on no account, under no circumstances, not once, nowhere and not a single. 'Seldom do we see such talent.' 'Under no circumstances should you open this door.'",
+    "To build it, take a normal sentence, move the adverbial to the front, and then invert the auxiliary and the subject. If there is an auxiliary already (have, be, can, will, should), simply swap it: 'I have rarely felt so proud' becomes 'Rarely have I felt so proud.' If there is no auxiliary, add do, does or did: 'She little knew the truth' becomes 'Little did she know the truth.' The main verb returns to its base form after do.",
+    "Several subtle points matter. Inversion only happens when the negative word is at the start and modifies the whole clause; 'Never mind' or 'In no time, we were home' (meaning very quickly) do not invert. Little in this structure means 'not at all', usually with verbs like know, realise and suspect. Be careful not to invert twice or forget the auxiliary. Finally, remember the register: inversion sounds formal or dramatic, so in casual chat, the normal order is more natural.",
+    "To practise, take five ordinary sentences with never, rarely or under no circumstances and rewrite them with inversion. Then read them aloud with a slightly theatrical voice, like a newsreader. Use one in your next formal essay or IELTS Writing Task 2 conclusion. Rarely will you find a structure that adds so much impact with so few words. Well done for tackling one of the most advanced patterns in English!"
+  ],
+  "uses": [
+    {
+      "t": "Never / Rarely / Seldom",
+      "d": "Emphasises how unusual something is.",
+      "e": "Rarely have I tasted such delicious bread."
+    },
+    {
+      "t": "Little",
+      "d": "Means 'not at all', usually with know, realise, suspect, imagine.",
+      "e": "Little did we know that the shop would close forever."
+    },
+    {
+      "t": "Under no circumstances / On no account",
+      "d": "Strong, formal prohibitions.",
+      "e": "On no account should passengers leave their luggage unattended."
+    },
+    {
+      "t": "At no time / In no way",
+      "d": "Formal denials, common in official statements.",
+      "e": "At no time did the company break the law."
+    },
+    {
+      "t": "Not once / Not a single",
+      "d": "Emphasises that something never happened at all.",
+      "e": "Not once did he thank us for our help."
+    },
+    {
+      "t": "Nowhere",
+      "d": "Emphasises that something cannot be found anywhere.",
+      "e": "Nowhere else will you find such friendly people."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Negative adverbial + auxiliary + subject + main verb (with a positive meaning of emphasis)",
+      "e": "Seldom have I met someone so generous."
+    },
+    {
+      "k": "-",
+      "f": "Negative adverbial + do/does/did + subject + base verb (the adverbial already makes it negative)",
+      "e": "Never did she complain about the long hours."
+    },
+    {
+      "k": "?",
+      "f": "Normal question form; inversion after negative adverbials is used in statements, e.g. Have you ever ...? vs Never have I ...",
+      "e": "Have you ever seen such a huge crowd? Never have I seen one!"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "Normal order",
+      "Inversion"
+    ],
+    "rows": [
+      [
+        "never",
+        "I have never been so scared.",
+        "Never have I been so scared."
+      ],
+      [
+        "rarely",
+        "We rarely go out.",
+        "Rarely do we go out."
+      ],
+      [
+        "seldom",
+        "He seldom smiles.",
+        "Seldom does he smile."
+      ],
+      [
+        "little",
+        "She didn't realise the danger.",
+        "Little did she realise the danger."
+      ],
+      [
+        "under no circumstances",
+        "You must not tell anyone.",
+        "Under no circumstances must you tell anyone."
+      ],
+      [
+        "at no time",
+        "I was never informed.",
+        "At no time was I informed."
+      ],
+      [
+        "not once",
+        "He didn't call once.",
+        "Not once did he call."
+      ]
+    ]
+  },
+  "signals": [
+    "never",
+    "rarely",
+    "seldom",
+    "little",
+    "at no time",
+    "in no way",
+    "on no account",
+    "under no circumstances",
+    "not once",
+    "nowhere"
+  ],
+  "examples": {
+    "pos": [
+      "Never have I seen the city so quiet.",
+      "Rarely do you find a hotel with such good service.",
+      "Seldom has a film received such enthusiastic reviews.",
+      "Little did they suspect that their neighbour was a famous author.",
+      "Nowhere in the contract is this fee mentioned.",
+      "Not once has she missed a training session this year.",
+      "At no time were the passengers in danger."
+    ],
+    "neg": [
+      "Under no circumstances should you share your password.",
+      "On no account must the children be left alone.",
+      "In no way does this decision reflect your performance.",
+      "Not a single word did he say during the meeting.",
+      "Never again will I trust that airline.",
+      "At no time did the manager mention a pay cut.",
+      "Little does he realise how much his parents worry."
+    ],
+    "q": [
+      "Never have you looked so relaxed, so what's your secret?",
+      "Little did we know what was coming, did we?",
+      "Rarely do we get a whole day off together, so why don't we go to the coast?",
+      "Not once did he offer to help you, did he?",
+      "At no time were you told about the extra fee, were you?",
+      "Seldom have prices risen this fast, so should we buy now?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "Never I have seen such a mess.",
+      "r": "Never have I seen such a mess.",
+      "why": "After a fronted negative adverbial, invert: have I."
+    },
+    {
+      "w": "Rarely we go to the theatre.",
+      "r": "Rarely do we go to the theatre.",
+      "why": "No auxiliary? Add do before the subject."
+    },
+    {
+      "w": "Little she knew about the surprise.",
+      "r": "Little did she know about the surprise.",
+      "why": "Little at the start needs did + subject + base verb."
+    },
+    {
+      "w": "Seldom does he smiles.",
+      "r": "Seldom does he smile.",
+      "why": "After does, use the base verb."
+    },
+    {
+      "w": "Under no circumstances you should open this door.",
+      "r": "Under no circumstances should you open this door.",
+      "why": "Invert the modal and the subject."
+    },
+    {
+      "w": "Never did I saw anything like it.",
+      "r": "Never did I see anything like it.",
+      "why": "After did, use the base verb."
+    },
+    {
+      "w": "At no time the staff were informed.",
+      "r": "At no time were the staff informed.",
+      "why": "Invert be and the subject."
+    },
+    {
+      "w": "Not once he apologised.",
+      "r": "Not once did he apologise.",
+      "why": "Not once at the start requires did + subject."
+    },
+    {
+      "w": "Never haven't I been so happy.",
+      "r": "Never have I been so happy.",
+      "why": "Never is already negative; no second negative."
+    },
+    {
+      "w": "On no account you must touch the wires.",
+      "r": "On no account must you touch the wires.",
+      "why": "Invert the modal after on no account."
+    },
+    {
+      "w": "Rarely have seen I such talent.",
+      "r": "Rarely have I seen such talent.",
+      "why": "Only the auxiliary moves before the subject."
+    },
+    {
+      "w": "Nowhere you will find better pizza.",
+      "r": "Nowhere will you find better pizza.",
+      "why": "Invert will and the subject."
+    },
+    {
+      "w": "In no way this means you are wrong.",
+      "r": "In no way does this mean you are wrong.",
+      "why": "Add does and use the base verb."
+    },
+    {
+      "w": "Little did we knew what would happen.",
+      "r": "Little did we know what would happen.",
+      "why": "Did + base verb."
+    },
+    {
+      "w": "Seldom I have heard such nonsense.",
+      "r": "Seldom have I heard such nonsense.",
+      "why": "Invert have and I."
+    },
+    {
+      "w": "Never again I will eat there.",
+      "r": "Never again will I eat there.",
+      "why": "Invert will after never again."
+    },
+    {
+      "w": "Not a single email did she replied to.",
+      "r": "Not a single email did she reply to.",
+      "why": "After did, use the base verb."
+    },
+    {
+      "w": "Rarely does they visit us.",
+      "r": "Rarely do they visit us.",
+      "why": "Use do with they."
+    },
+    {
+      "w": "In no time did we arrive home.",
+      "r": "In no time, we arrived home.",
+      "why": "In no time means 'very quickly' and isn't negative, so no inversion."
+    },
+    {
+      "w": "Never had I been seen such a view.",
+      "r": "Never had I seen such a view.",
+      "why": "Keep the original tense; don't add an extra passive."
+    }
+  ],
+  "tips": [
+    "Front the negative, then build a question: Never + have I seen ...",
+    "No auxiliary? Borrow do, does or did, and use the base verb after it.",
+    "Don't add another not: the adverbial already carries the negative meaning.",
+    "Save inversion for formal writing, speeches and dramatic storytelling."
+  ],
+  "compare": [
+    {
+      "a": "I have never been so embarrassed.",
+      "b": "Never have I been so embarrassed.",
+      "n": "Same meaning; the inverted version is more formal and emphatic."
+    },
+    {
+      "a": "She didn't know the truth.",
+      "b": "Little did she know the truth.",
+      "n": "Little + inversion adds drama: she had no idea at all."
+    },
+    {
+      "a": "In no time, we were home.",
+      "b": "At no time were we told.",
+      "n": "In no time = quickly, no inversion; at no time = never, inversion."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Never ___ such a beautiful wedding.",
+      "o": [
+        "I have seen",
+        "have I seen",
+        "I saw",
+        "seen I have"
+      ],
+      "a": 1,
+      "why": "Never + auxiliary + subject + participle."
+    },
+    {
+      "q": "Rarely ___ to bed before midnight.",
+      "o": [
+        "do I go",
+        "I go",
+        "I do go",
+        "go I"
+      ],
+      "a": 0,
+      "why": "No auxiliary, so add do: Rarely do I go."
+    },
+    {
+      "q": "Little ___ that she was being followed.",
+      "o": [
+        "she knew",
+        "she did know",
+        "did she know",
+        "knew she"
+      ],
+      "a": 2,
+      "why": "Little + did + subject + base verb."
+    },
+    {
+      "q": "Under no circumstances ___ the fire exit.",
+      "o": [
+        "you should block",
+        "you block",
+        "block you should",
+        "should you block"
+      ],
+      "a": 3,
+      "why": "Invert the modal after under no circumstances."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Seldom does she take a holiday.",
+        "Seldom she takes a holiday.",
+        "Seldom does she takes a holiday.",
+        "Seldom takes she a holiday."
+      ],
+      "a": 0,
+      "why": "Seldom + does + subject + base verb."
+    },
+    {
+      "q": "At no time ___ that the project was in trouble.",
+      "o": [
+        "they mentioned",
+        "did they mention",
+        "they did mention",
+        "mentioned they"
+      ],
+      "a": 1,
+      "why": "At no time + did + subject + base verb."
+    },
+    {
+      "q": "Not once ___ during the whole trip.",
+      "o": [
+        "he complained",
+        "complained he",
+        "did he complain",
+        "he did complain"
+      ],
+      "a": 2,
+      "why": "Not once + did + subject + base verb."
+    },
+    {
+      "q": "Which sentence does NOT need inversion?",
+      "o": [
+        "Never ___ I been so tired.",
+        "Rarely ___ we eat meat.",
+        "At no time ___ he warned.",
+        "In no time, we ___ finished."
+      ],
+      "a": 3,
+      "why": "In no time means quickly; it isn't negative."
+    },
+    {
+      "q": "Nowhere ___ a better view of the mountains.",
+      "o": [
+        "will you find",
+        "you will find",
+        "you find",
+        "find you will"
+      ],
+      "a": 0,
+      "why": "Nowhere + will + subject + verb."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Never again I will lend him money.",
+        "Never again will I lend him money.",
+        "Never again will I lent him money.",
+        "Never again I lend him money."
+      ],
+      "a": 1,
+      "why": "Never again + will + I + base verb."
+    },
+    {
+      "q": "On no account ___ this medicine to children.",
+      "o": [
+        "you should give",
+        "give you should",
+        "should you give",
+        "you give"
+      ],
+      "a": 2,
+      "why": "On no account + should + subject + verb."
+    },
+    {
+      "q": "Seldom ___ such a generous offer.",
+      "o": [
+        "we have received",
+        "received we have",
+        "we received",
+        "have we received"
+      ],
+      "a": 3,
+      "why": "Seldom + have + subject + participle."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Little did I realise how hard it would be.",
+        "Little I realised how hard it would be.",
+        "Little did I realised how hard it would be.",
+        "Little realised I how hard it would be."
+      ],
+      "a": 0,
+      "why": "Little + did + subject + base verb."
+    },
+    {
+      "q": "In no way ___ this affect your salary.",
+      "o": [
+        "will",
+        "does it",
+        "it will",
+        "won't"
+      ],
+      "a": 0,
+      "why": "In no way + will + this + affect."
+    },
+    {
+      "q": "Rarely ___ such a talented young player.",
+      "o": [
+        "one sees",
+        "does one see",
+        "one does see",
+        "sees one"
+      ],
+      "a": 1,
+      "why": "Rarely + does + one + base verb."
+    },
+    {
+      "q": "Which sentence is NOT correct?",
+      "o": [
+        "Never have I felt so welcome.",
+        "Not once did she look back.",
+        "Seldom we have time to relax.",
+        "At no time was the public at risk."
+      ],
+      "a": 2,
+      "why": "Seldom requires inversion: Seldom do we have time."
+    },
+    {
+      "q": "Not a single mistake ___ in the whole exam.",
+      "o": [
+        "she made",
+        "made she",
+        "she did make",
+        "did she make"
+      ],
+      "a": 3,
+      "why": "Not a single + noun + did + subject + verb."
+    },
+    {
+      "q": "Never ___ so many people in one place before last night.",
+      "o": [
+        "had I seen",
+        "I had seen",
+        "I saw",
+        "did I saw"
+      ],
+      "a": 0,
+      "why": "Past perfect inversion: Never had I seen."
+    },
+    {
+      "q": "Which word in this structure means 'not at all'?",
+      "o": [
+        "Seldom",
+        "Little",
+        "Rarely",
+        "Nowhere"
+      ],
+      "a": 1,
+      "why": "Little did they know = they didn't know at all."
+    },
+    {
+      "q": "Which sentence is more formal and emphatic?",
+      "o": [
+        "I've never heard such nonsense.",
+        "I never heard such nonsense.",
+        "Never have I heard such nonsense.",
+        "Such nonsense I never heard."
+      ],
+      "a": 2,
+      "why": "Inversion after never is formal and emphatic."
+    }
+  ],
+  "video": {
+    "hook": "Never have you heard English sound so dramatic! Want to speak like a movie narrator? Let's go!",
+    "story": "A detective stands in the rain. In a deep voice, he says: 'Little did the thief know that I was watching. Never had I seen such a clumsy crime. Under no circumstances would I let him escape.' Every time he starts with a negative word, the helper verb jumps ahead of the subject, like a dramatic drumbeat before the action.",
+    "mnemonic": "Negative first? Make it a question: Never HAVE I, Rarely DO we.",
+    "outro": "Front the negative, invert the helper, and your English sounds powerful and formal."
+  }
+}

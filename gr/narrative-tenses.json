@@ -1,0 +1,126 @@
+{
+  "id": "narrative-tenses",
+  "title": "Narrative tenses",
+  "level": "B1",
+  "cat": "Tenses",
+  "summary": "Narrative tenses (Past Simple, Past Continuous, Past Perfect and Past Perfect Continuous) work together to tell stories: main events, background, and earlier events.",
+  "teacher": [
+    "Everyone loves a good story: what happened at work, a disastrous holiday, how you met your best friend. But a story told only in the Past Simple sounds flat, like a shopping list: 'I went. I saw. I left.' Native speakers mix several past tenses to create background, action and flashbacks. These are called narrative tenses, and mastering them is the difference between reporting facts and truly telling a story — a key skill in IELTS Speaking Part 2 and in everyday life.",
+    "Let's meet the team. The Past Simple carries the main events, the 'and then' moments: 'I opened the door.' The Past Continuous paints the background, or an action in progress when something happened: 'It was raining and people were rushing home.' The Past Perfect jumps back to earlier events: 'I had forgotten my umbrella.' And the Past Perfect Continuous describes a longer activity before the main moment: 'I had been walking for an hour.'",
+    "Here's how they fit together in one short scene: 'It was getting dark and I was walking home (background). I had been working late all week (earlier, long activity), so I was exhausted. Suddenly, a dog jumped out of a garden (main event). I screamed and dropped my bag (main events). Someone had left the gate open (earlier event).' Each tense has a job, and the listener follows the timeline effortlessly.",
+    "Now the finer points. 'While' usually goes with the Past Continuous for the longer background action: 'While I was cooking, the lights went out.' 'When' often introduces the short main event: 'I was cooking when the lights went out.' Don't use continuous forms with state verbs like know, want or believe. And don't overuse the Past Perfect: once the flashback is clear, natives often slip back into the Past Simple. Useful linkers like suddenly, at first, then, eventually and in the end make the story flow.",
+    "My challenge for you: prepare a two-minute story about something memorable — a journey, a misunderstanding, a lucky escape. Start with background (Past Continuous), then the main events (Past Simple), and add at least one flashback (Past Perfect). Record yourself and listen back. You'll hear how much more alive your English sounds. Stories are how humans connect, and now you have the full toolkit."
+  ],
+  "uses": [
+    {"t": "Past Simple: main events", "d": "The sequence of key actions that move the story forward.", "e": "She grabbed her coat and ran out of the house."},
+    {"t": "Past Continuous: background", "d": "Sets the scene: weather, atmosphere, what people were doing.", "e": "The sun was shining and children were playing in the park."},
+    {"t": "Past Continuous: interrupted action", "d": "A longer action interrupted by a short event.", "e": "I was having a shower when the doorbell rang."},
+    {"t": "Past Perfect: earlier events", "d": "A flashback to something that happened before the main story.", "e": "When I got to the station, I realised I had left my ticket at home."},
+    {"t": "Past Perfect Continuous: earlier long activity", "d": "An activity that had continued up to the main moment.", "e": "He was exhausted because he had been driving all night."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Past Simple (V2) / Past Continuous (was/were + -ing) / Past Perfect (had + V3) / Past Perfect Continuous (had been + -ing)", "e": "I was waiting for the bus when I saw an old friend I hadn't seen for years."},
+    {"k": "-", "f": "didn't + base / wasn't, weren't + -ing / hadn't + V3 / hadn't been + -ing", "e": "We weren't paying attention, so we didn't notice that the train had stopped."},
+    {"k": "?", "f": "Did ...? / Was, Were ... + -ing? / Had ... + V3? / Had ... been + -ing?", "e": "What were you doing when the earthquake started?"}
+  ],
+  "table": {
+    "head": ["", "Form", "Job in the story", "Example"],
+    "rows": [
+      ["Past Simple", "V2", "main events", "I opened the door."],
+      ["Past Continuous", "was/were + -ing", "background, interrupted action", "It was raining."],
+      ["Past Perfect", "had + V3", "earlier events (flashback)", "Someone had broken the lock."],
+      ["Past Perfect Continuous", "had been + -ing", "earlier long activity", "I had been waiting for hours."]
+    ]
+  },
+  "signals": ["when", "while", "as", "suddenly", "by the time", "already", "before", "after", "eventually", "in the end"],
+  "examples": {
+    "pos": [
+      "It was a cold winter morning, and snow was falling softly.",
+      "I was jogging in the park when I saw a man drop his wallet.",
+      "While my parents were sleeping, my brother sneaked out of the house.",
+      "When I arrived at the office, everyone had gone home.",
+      "She had been working on the novel for years before a publisher finally accepted it.",
+      "Suddenly the lights went out and somebody screamed.",
+      "We were tired because we had been travelling since dawn."
+    ],
+    "neg": [
+      "I wasn't looking where I was going, so I walked straight into a lamppost.",
+      "We didn't know that the restaurant had closed down.",
+      "He hadn't been sleeping well, so he missed the alarm.",
+      "Nobody was listening when the teacher explained the homework.",
+      "They hadn't booked a hotel, so they slept in the car.",
+      "She didn't recognise me at first because I had grown a beard.",
+      "The children weren't wearing coats, and it started to rain."
+    ],
+    "q": [
+      "What were you doing when you heard the news?",
+      "How long had you been waiting when the doctor finally called you?",
+      "Had you ever met him before that night?",
+      "Where were you going when the accident happened?",
+      "What did you do when you realised you had lost your passport?",
+      "Was it raining when you left the house?"
+    ]
+  },
+  "mistakes": [
+    {"w": "I walked home when I saw the accident.", "r": "I was walking home when I saw the accident.", "why": "The longer background action needs the Past Continuous."},
+    {"w": "While I cooked, the phone was ringing.", "r": "While I was cooking, the phone rang.", "why": "Background action: Past Continuous; short event: Past Simple."},
+    {"w": "When I arrived, the party already finished.", "r": "When I arrived, the party had already finished.", "why": "Earlier event: Past Perfect."},
+    {"w": "I was knowing the answer.", "r": "I knew the answer.", "why": "Know is a state verb; no continuous form."},
+    {"w": "She was tired because she was working all night. (finished before)", "r": "She was tired because she had been working all night.", "why": "A long activity before the main moment: Past Perfect Continuous."},
+    {"w": "We was walking along the beach.", "r": "We were walking along the beach.", "why": "Use were with we."},
+    {"w": "It rained and the wind blew when we left. (background)", "r": "It was raining and the wind was blowing when we left.", "why": "Background scene-setting uses the Past Continuous."},
+    {"w": "I had opened the door and had seen a cat. (sequence)", "r": "I opened the door and saw a cat.", "why": "Main events in order use the Past Simple."},
+    {"w": "When the phone rang, I was answering it.", "r": "When the phone rang, I answered it.", "why": "A reaction to the event is a main event: Past Simple."},
+    {"w": "He had been break his leg.", "r": "He had broken his leg.", "why": "A single earlier event: had + V3."},
+    {"w": "While she was reading, she was hearing a noise.", "r": "While she was reading, she heard a noise.", "why": "Hear is a short event (and a state verb): Past Simple."},
+    {"w": "Suddenly the dog was jumping on me.", "r": "Suddenly the dog jumped on me.", "why": "Suddenly introduces a short main event: Past Simple."},
+    {"w": "I didn't recognised her.", "r": "I didn't recognise her.", "why": "After didn't, use the base verb."},
+    {"w": "What did you do when the fire started? I slept. (meaning in progress)", "r": "What were you doing when the fire started? I was sleeping.", "why": "Action in progress at that moment: Past Continuous."},
+    {"w": "They had been knowing each other for years.", "r": "They had known each other for years.", "why": "Know is a state verb."},
+    {"w": "As I was walk to work, I met an old friend.", "r": "As I was walking to work, I met an old friend.", "why": "Was + verb-ing."},
+    {"w": "I realised that I forgot my keys.", "r": "I realised that I had forgotten my keys.", "why": "The forgetting happened earlier: Past Perfect."},
+    {"w": "When I got home, my mum cooked dinner. (she was in the middle of it)", "r": "When I got home, my mum was cooking dinner.", "why": "An action in progress at that moment: Past Continuous."},
+    {"w": "He has been waiting for hours when the bus finally came.", "r": "He had been waiting for hours when the bus finally came.", "why": "Looking back from a past moment: had been."},
+    {"w": "While the movie, everyone was laughing.", "r": "During the movie, everyone was laughing.", "why": "While needs a clause; use during before a noun."}
+  ],
+  "tips": [
+    "Think like a film director: Past Continuous = the scenery, Past Simple = the action, Past Perfect = the flashback.",
+    "While + long action (Past Continuous); when + short action (Past Simple).",
+    "Use the Past Perfect only to jump back, then return to the Past Simple.",
+    "Storytelling linkers: at first, then, suddenly, meanwhile, eventually, in the end.",
+    "State verbs (know, want, believe, own) stay simple even in the background."
+  ],
+  "compare": [
+    {"a": "When she arrived, I cooked dinner.", "b": "When she arrived, I was cooking dinner.", "n": "I started cooking after she arrived versus I was in the middle of cooking."},
+    {"a": "When she arrived, I had cooked dinner.", "b": "When she arrived, I had been cooking for hours.", "n": "Dinner was finished before she came versus the focus is on the long activity before she came."},
+    {"a": "I read a book on the train.", "b": "I was reading a book on the train when I fell asleep.", "n": "A complete event versus a background action interrupted by another."}
+  ],
+  "quiz": [
+    {"q": "I ___ along the river when I saw a fox.", "o": ["walked", "was walking", "had walked", "walk"], "a": 1, "why": "Background action interrupted: Past Continuous."},
+    {"q": "When we got to the theatre, the play ___.", "o": ["had started", "starts", "was start", "has started"], "a": 0, "why": "Earlier event: Past Perfect."},
+    {"q": "While she ___ a shower, someone knocked on the door.", "o": ["took", "has taken", "was taking", "had took"], "a": 2, "why": "While + longer action: Past Continuous."},
+    {"q": "He was exhausted because he ___ all day.", "o": ["has worked", "works", "is working", "had been working"], "a": 3, "why": "Long earlier activity: Past Perfect Continuous."},
+    {"q": "Suddenly, the lights ___ out.", "o": ["went", "were going", "had been going", "go"], "a": 0, "why": "Suddenly + short main event: Past Simple."},
+    {"q": "Which tense usually sets the scene at the start of a story?", "o": ["Past Perfect", "Past Continuous", "Present Perfect", "Future Simple"], "a": 1, "why": "Background is described with the Past Continuous."},
+    {"q": "It ___ heavily, so we stayed inside.", "o": ["had snow", "was snowing", "snowing", "has snowing"], "a": 1, "why": "Background weather: Past Continuous."},
+    {"q": "I didn't recognise him because he ___ a lot of weight.", "o": ["was lose", "was losing", "loses", "had lost"], "a": 3, "why": "Earlier change: Past Perfect."},
+    {"q": "What ___ you doing when the earthquake started?", "o": ["did", "were", "had", "have"], "a": 1, "why": "Action in progress: were you doing."},
+    {"q": "Which sentence is correct?", "o": ["I was knowing her for years.", "I had been knowing her.", "I knew her for years.", "I am knowing her."], "a": 2, "why": "Know is a state verb; no continuous."},
+    {"q": "She opened the box, ___ the letter and started to cry.", "o": ["read", "was reading", "had been reading", "reads"], "a": 0, "why": "Sequence of main events: Past Simple."},
+    {"q": "We ___ for two hours when the bus finally arrived.", "o": ["waited", "were waited", "had been waiting", "have been waiting"], "a": 2, "why": "Duration before a past moment."},
+    {"q": "Which word usually goes with the longer background action?", "o": ["suddenly", "while", "then", "eventually"], "a": 1, "why": "While + Past Continuous."},
+    {"q": "When I opened the fridge, I saw that somebody ___ my cake!", "o": ["eats", "was eating", "has eaten", "had eaten"], "a": 3, "why": "The eating happened earlier."},
+    {"q": "The birds ___ and the sun was shining.", "o": ["were singing", "sang", "had sung", "sing"], "a": 0, "why": "Background description: Past Continuous."},
+    {"q": "Which sentence is NOT correct?", "o": ["While I was driving, it began to rain.", "I was driving when it began to rain.", "While I drove, it was beginning to rain.", "It began to rain while I was driving."], "a": 2, "why": "The long action needs the continuous; the short event the simple."},
+    {"q": "When the alarm went off, I ___ out of bed and got dressed.", "o": ["was jumping", "jumped", "had jumped", "had been jumping"], "a": 1, "why": "Reaction in sequence: Past Simple."},
+    {"q": "They ___ the film before, so they knew the ending.", "o": ["had seen", "see", "were seeing", "had been see"], "a": 0, "why": "Earlier experience: Past Perfect."},
+    {"q": "Her hands were covered in paint because she ___ the fence.", "o": ["paints", "was paint", "has painted", "had been painting"], "a": 3, "why": "Earlier long activity with a visible result."},
+    {"q": "Choose the best order: 'I ___ TV when I ___ a strange noise.'", "o": ["watched / was hearing", "was watching / heard", "had watched / was hearing", "watch / heard"], "a": 1, "why": "Background (continuous) + short event (simple)."}
+  ],
+  "video": {
+    "hook": "Want your stories to sound like a movie instead of a shopping list? You need four past tenses working as a team.",
+    "story": "Lights, camera, action! The Past Continuous paints the set: 'Rain was falling, a cat was crying.' The Past Simple brings the action: 'A stranger knocked. I opened the door.' The Past Perfect hits rewind: 'I had seen him before.' And the Past Perfect Continuous adds drama: 'He had been following me for days.' Cue spooky music.",
+    "mnemonic": "Scene, action, rewind: continuous, simple, perfect — a story well designed.",
+    "outro": "Background, main events, flashbacks: mix your past tenses and every story comes alive."
+  }
+}

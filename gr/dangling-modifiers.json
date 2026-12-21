@@ -1,0 +1,129 @@
+{
+  "id": "dangling-modifiers",
+  "title": "Dangling modifiers",
+  "level": "C1",
+  "cat": "Writing grammar",
+  "summary": "A dangling modifier is an introductory phrase whose implied subject is not the subject of the main clause, producing an illogical or comic meaning: Walking home, the rain started.",
+  "teacher": [
+    "Read this sentence from a real hotel review: 'Having eaten breakfast, the taxi took us to the airport.' Grammatically, it says the taxi ate breakfast. That is a dangling modifier, and it is one of the most common errors in advanced writing. Readers usually understand what you mean, but the sentence makes them smile for the wrong reason, and examiners and editors mark it down. At C1 level, avoiding it is a clear sign of control and precision.",
+    "Here is the logic. When a sentence begins with a modifying phrase, especially a participle clause like 'Walking home', 'Having finished', 'Exhausted' or 'To get a good score', English assumes that the subject of the main clause is the one doing that action. So in 'Walking home, I saw a fox', I am walking: perfect. But in 'Walking home, a fox crossed the road', the grammar says the fox was walking home. The modifier 'dangles' because it has nothing correct to hang on to.",
+    "There are two reliable fixes. Fix one: change the main subject so that it is the person or thing doing the action. 'Having eaten breakfast, we took a taxi to the airport.' Fix two: turn the modifier into a full clause with its own subject. 'After we had eaten breakfast, the taxi took us to the airport.' Both are correct; choose the one that best fits your paragraph. The same applies to infinitive phrases: 'To pass the exam, students must revise', not 'To pass the exam, revision is essential.'",
+    "Watch for the hidden versions. Passive main clauses are a common trap: 'Having analysed the data, a conclusion was reached' has no one doing the analysing; write 'Having analysed the data, the researchers reached a conclusion.' Adjective and noun phrases can dangle too: 'As a child, my mother read me stories' means your mother was a child. And watch prepositional phrases with -ing: 'After finishing the report, the computer crashed.' A small set of fixed expressions such as 'generally speaking', 'considering the cost' and 'judging by the reviews' are accepted, because they comment on the whole sentence.",
+    "My advice: every time you start a sentence with an -ing, -ed, having or to phrase, stop and ask, 'Who is doing this?' Then check that the very next noun after the comma is that person or thing. This quick test catches almost every dangling modifier. It will also push you to write more active, direct sentences, which is a big bonus for clarity. Make it a habit, and your writing will be both sophisticated and logical."
+  ],
+  "uses": [
+    {"t": "Participle clauses (-ing)", "d": "The subject of the main clause must be doing the -ing action.", "e": "Running for the bus, I dropped my wallet."},
+    {"t": "Perfect participle (having + past participle)", "d": "The main subject must have completed the earlier action.", "e": "Having checked the figures, the accountant signed the report."},
+    {"t": "Past participle (-ed)", "d": "The main subject must be the one described by the -ed form.", "e": "Exhausted after the match, the players went straight to bed."},
+    {"t": "Infinitive of purpose", "d": "The main subject must be the one who has the purpose.", "e": "To improve your writing, you should read widely."},
+    {"t": "Introductory noun / adjective phrases", "d": "A phrase like As a child or A keen cook must describe the main subject.", "e": "As a teenager, I spent hours playing the guitar."},
+    {"t": "Fix by adding a subject", "d": "Turn the modifier into a full clause when the subjects differ.", "e": "While I was walking home, it started to rain."}
+  ],
+  "forms": [
+    {"k": "+", "f": "-ing / Having + past participle / -ed / To + verb phrase, + the subject who does it + verb", "e": "Having read the reviews, we booked the hotel immediately."},
+    {"k": "-", "f": "Not + -ing / Not having + past participle, + the subject who does it + verb", "e": "Not knowing the area, the tourists got lost."},
+    {"k": "?", "f": "Having / -ing phrase, + auxiliary + the subject who does it + verb?", "e": "Having seen the results, did you change your mind?"}
+  ],
+  "table": {
+    "head": ["", "Dangling (wrong)", "Fixed"],
+    "rows": [
+      ["-ing", "Walking to work, the rain started.", "Walking to work, I got caught in the rain."],
+      ["having", "Having finished lunch, the meeting began.", "Having finished lunch, we began the meeting."],
+      ["-ed", "Tired after the trip, the bed looked inviting.", "Tired after the trip, I found the bed inviting."],
+      ["to + verb", "To get fit, a gym was joined.", "To get fit, Sam joined a gym."],
+      ["noun phrase", "As a child, my father took me fishing.", "When I was a child, my father took me fishing."],
+      ["after + -ing", "After closing the shop, the alarm went off.", "After I closed the shop, the alarm went off."]
+    ]
+  },
+  "signals": ["having", "-ing", "-ed", "to + verb", "after + -ing", "while + -ing", "as a child", "being", "once + -ed"],
+  "examples": {
+    "pos": [
+      "Looking out of the window, I noticed a rainbow over the hills.",
+      "Having lived in Seoul for five years, Mark speaks fluent Korean.",
+      "Founded in 1890, the company is one of the oldest in the country.",
+      "To save money, we cook at home most evenings.",
+      "As a nurse, my sister works long night shifts.",
+      "After reading the instructions twice, I finally assembled the desk.",
+      "While waiting for the train, she answered her emails."
+    ],
+    "neg": [
+      "Not having a car, we rely on public transport.",
+      "Unable to find a parking space, Tom drove home again.",
+      "Not wanting to wake the baby, they whispered all evening.",
+      "Having never flown before, my grandmother didn't know what to expect.",
+      "Without checking the weather, we didn't pack any umbrellas.",
+      "Not understanding the question, the candidate asked the examiner to repeat it.",
+      "Never having studied economics, I don't feel qualified to comment."
+    ],
+    "q": [
+      "Having read the contract, are you happy to sign it?",
+      "Walking through the old town, did you see the cathedral?",
+      "To prepare for the interview, what research should I do?",
+      "Living abroad, do you ever feel homesick?",
+      "After finishing your degree, what do you plan to do?",
+      "Being a vegetarian, would you prefer the pasta?"
+    ]
+  },
+  "mistakes": [
+    {"w": "Walking home, the rain started.", "r": "Walking home, I got caught in the rain.", "why": "The rain wasn't walking; the person was."},
+    {"w": "Having eaten breakfast, the taxi took us to the airport.", "r": "Having eaten breakfast, we took a taxi to the airport.", "why": "The taxi didn't eat breakfast."},
+    {"w": "Having analysed the data, a conclusion was reached.", "r": "Having analysed the data, the researchers reached a conclusion.", "why": "A passive main clause hides who analysed."},
+    {"w": "To pass the exam, hard work is necessary.", "r": "To pass the exam, you need to work hard.", "why": "Hard work isn't trying to pass; you are."},
+    {"w": "As a child, my mother read me stories every night.", "r": "When I was a child, my mother read me stories every night.", "why": "Your mother wasn't the child."},
+    {"w": "After finishing the report, the computer crashed.", "r": "After I finished the report, the computer crashed.", "why": "The computer didn't finish the report."},
+    {"w": "Exhausted after the hike, the sofa looked very inviting.", "r": "Exhausted after the hike, I found the sofa very inviting.", "why": "The sofa wasn't exhausted."},
+    {"w": "Driving through the forest, a deer jumped onto the road.", "r": "As we were driving through the forest, a deer jumped onto the road.", "why": "The deer wasn't driving."},
+    {"w": "Being a rainy day, we stayed indoors.", "r": "As it was a rainy day, we stayed indoors.", "why": "We weren't a rainy day; give the clause its own subject."},
+    {"w": "Covered in chocolate, the children loved the cake.", "r": "The children loved the cake, which was covered in chocolate.", "why": "The cake was covered, not the children."},
+    {"w": "While cooking dinner, the smoke alarm went off.", "r": "While I was cooking dinner, the smoke alarm went off.", "why": "The alarm wasn't cooking."},
+    {"w": "Having been delayed for hours, the airline offered us free meals.", "r": "Having been delayed for hours, we were offered free meals by the airline.", "why": "The passengers were delayed, not the airline."},
+    {"w": "To get a refund, the receipt must be shown.", "r": "To get a refund, you must show the receipt.", "why": "The receipt isn't trying to get a refund."},
+    {"w": "Looking at the menu, the prices seemed very high.", "r": "Looking at the menu, I thought the prices were very high.", "why": "The prices weren't looking at the menu."},
+    {"w": "Born in Paris, French is his first language.", "r": "Born in Paris, he speaks French as his first language.", "why": "French wasn't born in Paris."},
+    {"w": "Arriving late, the doors were already closed.", "r": "Arriving late, we found the doors already closed.", "why": "The doors didn't arrive late."},
+    {"w": "Once painted, you will love the new kitchen.", "r": "Once it is painted, you will love the new kitchen.", "why": "You won't be painted; the kitchen will."},
+    {"w": "After years of saving, the house was finally bought.", "r": "After years of saving, they finally bought the house.", "why": "The house didn't save for years."},
+    {"w": "Being only five years old, the film was too scary for my son.", "r": "Because my son was only five, the film was too scary for him.", "why": "The film wasn't five years old."},
+    {"w": "Reading the email again, a mistake caught my eye.", "r": "Reading the email again, I noticed a mistake.", "why": "The mistake wasn't reading the email."}
+  ],
+  "tips": [
+    "Who's doing it? test: the first noun after the comma must be the doer of the -ing, -ed, having or to action.",
+    "Two quick fixes: change the main subject, or give the modifier its own subject (While I was...).",
+    "Beware of passive main clauses after a participle; they almost always dangle.",
+    "As a child, As a student, As a teacher: check that the main subject really was that person.",
+    "Fixed phrases like generally speaking, judging by and considering are acceptable exceptions."
+  ],
+  "compare": [
+    {"a": "Hiking up the mountain, the view became more beautiful.", "b": "Hiking up the mountain, we found the view more and more beautiful.", "n": "In the first, the view is hiking; in the second, we are."},
+    {"a": "Having finished the exam, the students left the hall.", "b": "After the students had finished the exam, the teacher collected the papers.", "n": "Same subject: participle clause works. Different subjects: use a full clause."},
+    {"a": "Judging by the reviews, the restaurant is excellent.", "b": "Judging the competition, the reviews were read carefully.", "n": "The first is an accepted fixed expression; the second dangles."}
+  ],
+  "quiz": [
+    {"q": "Which sentence has a dangling modifier?", "o": ["Walking home, I saw a fox.", "Walking home, a fox crossed my path.", "While I was walking home, a fox crossed my path.", "I saw a fox while walking home."], "a": 1, "why": "The fox wasn't walking home."},
+    {"q": "Having finished the project, ___.", "o": ["the team celebrated with a dinner", "a dinner was held", "the dinner tasted great", "it was time to celebrate"], "a": 0, "why": "The team is the one who finished the project."},
+    {"q": "To improve your pronunciation, ___.", "o": ["podcasts are helpful", "listening is important", "you should listen to podcasts", "podcasts should be listened to"], "a": 2, "why": "You are the one who wants to improve."},
+    {"q": "Which is the best correction of 'As a child, my grandfather taught me chess'?", "o": ["As a child, chess was taught to me by my grandfather.", "As a child, my grandfather was teaching me chess.", "My grandfather, as a child, taught me chess.", "When I was a child, my grandfather taught me chess."], "a": 3, "why": "Giving the clause its own subject removes the dangle."},
+    {"q": "Exhausted after work, ___.", "o": ["the bed looked wonderful", "she went straight to bed", "the evening was quiet", "dinner was skipped"], "a": 1, "why": "She is the one who was exhausted."},
+    {"q": "Which sentence is correct?", "o": ["Having read the reviews, we booked the hotel.", "Having read the reviews, the hotel was booked.", "Having read the reviews, the hotel looked great.", "Having read the reviews, booking was easy."], "a": 0, "why": "We read the reviews and booked the hotel."},
+    {"q": "Which sentence has a dangling modifier?", "o": ["After I washed the car, it rained.", "After washing the car, I noticed a scratch.", "After washing the car, it started to rain.", "I washed the car before it rained."], "a": 2, "why": "It (the weather) didn't wash the car."},
+    {"q": "Arriving at the station, ___.", "o": ["the train had already left", "the train was gone", "the platform was empty", "we discovered that the train had already left"], "a": 3, "why": "We arrived at the station."},
+    {"q": "Which fix is correct for 'While cooking, the phone rang'?", "o": ["While cooking, the phone was ringing.", "While I was cooking, the phone rang.", "Cooking, the phone rang.", "While cooking, the phone rang loudly."], "a": 1, "why": "Adding I gives the clause its own subject."},
+    {"q": "Born in Brazil, ___.", "o": ["Luis grew up speaking Portuguese", "Portuguese is Luis's first language", "Luis's first language is Portuguese", "the language Luis speaks is Portuguese"], "a": 0, "why": "Luis was born in Brazil."},
+    {"q": "Which sentence is NOT a dangling modifier?", "o": ["Running late, the bus left without me.", "Tired, the film seemed long.", "Generally speaking, prices are higher in summer.", "Having lost my keys, the door wouldn't open."], "a": 2, "why": "Generally speaking is an accepted fixed expression."},
+    {"q": "Not knowing the way, ___.", "o": ["the map was useful", "directions were needed", "the streets were confusing", "we asked a local for directions"], "a": 3, "why": "We didn't know the way."},
+    {"q": "Which sentence is correct?", "o": ["To get a visa, an interview is required.", "To get a visa, applicants must attend an interview.", "To get a visa, the embassy interviews you.", "To get a visa, the forms are long."], "a": 1, "why": "Applicants are the ones getting a visa."},
+    {"q": "What does 'Having fed the cat, the cat food ran out' literally say?", "o": ["The cat food fed the cat.", "The cat was hungry.", "Someone ran out of the house.", "The cat ate all the food."], "a": 0, "why": "Grammatically, the subject cat food did the feeding."},
+    {"q": "Having been told the news, ___.", "o": ["the news shocked her", "the room went silent", "she burst into tears", "it was a shock"], "a": 2, "why": "She was told the news."},
+    {"q": "Which correction keeps a participle clause?", "o": ["After we had finished dinner, the waiter brought the bill.", "When dinner was finished, the bill came.", "Dinner finished, and the bill came.", "Having finished dinner, we asked for the bill."], "a": 3, "why": "The participle clause now matches the subject we."},
+    {"q": "Which sentence has a dangling modifier?", "o": ["Feeling ill, Sara stayed at home.", "Feeling ill, the day seemed endless.", "Because she felt ill, Sara stayed at home.", "Sara felt ill, so she stayed at home."], "a": 1, "why": "The day wasn't feeling ill."},
+    {"q": "Once repaired, ___.", "o": ["the bike will be as good as new", "you can ride the bike again", "we can go cycling", "I will ride to work"], "a": 0, "why": "The bike is the thing that will be repaired."},
+    {"q": "Which sentence is correct?", "o": ["Looking up, a plane flew overhead.", "Looking up, the sky was full of stars.", "Looking up, I saw a plane fly overhead.", "Looking up, there was a plane."], "a": 2, "why": "I am the one looking up."},
+    {"q": "Being a doctor, ___.", "o": ["long hours are normal", "the job is stressful", "night shifts are common", "my aunt often works at weekends"], "a": 3, "why": "My aunt is the doctor."}
+  ],
+  "video": {
+    "hook": "Did the taxi really eat breakfast? According to your sentence, it did!",
+    "story": "A tourist writes a postcard: 'Having eaten breakfast, the taxi drove us to the airport.' On the other side of town, a taxi driver reads it and gasps: 'My taxi ate eggs?' The poor car is checked by a mechanic for toast in the engine. All because the sentence forgot who was eating. One fix: 'Having eaten breakfast, we took a taxi.' No more hungry cars.",
+    "mnemonic": "Before the comma, an action; after the comma, the one in action!",
+    "outro": "Starting with -ing, -ed or having? Make sure the next noun is the doer."
+  }
+}

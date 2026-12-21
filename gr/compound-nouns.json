@@ -1,0 +1,492 @@
+{
+  "id": "compound-nouns",
+  "title": "Compound nouns",
+  "level": "B1",
+  "cat": "Nouns & pronouns",
+  "summary": "A compound noun joins two or more words to make one noun with its own meaning, such as bus stop, toothbrush or mother-in-law; the last word is the main noun and the first describes it.",
+  "teacher": [
+    "English loves building new words like Lego. Instead of saying 'a stop for buses' or 'a brush for teeth', we simply say 'a bus stop' and 'a toothbrush'. These are compound nouns, and they are everywhere: in airports (boarding pass, baggage claim), in offices (password, deadline) and at home (washing machine, bedroom). Learning how they work helps you understand new words instantly and sound much more natural.",
+    "The key idea is that the last word is the main noun, the 'head'. The first word describes it, a bit like an adjective. A 'coffee cup' is a kind of cup, while a 'cup of coffee' is coffee in a cup. A 'race horse' is a horse that races, but a 'horse race' is a race for horses. So always look at the last word to find out what the thing really is.",
+    "Compound nouns can be written in three ways: as one word (sunglasses, bedroom), as two words (credit card, swimming pool) or with a hyphen (mother-in-law, check-in). There is no perfect rule, and dictionaries sometimes disagree, so when you write, it's worth checking. The most common types are noun + noun (bus driver), adjective + noun (blackboard), -ing + noun (living room) and noun + -ing (weightlifting).",
+    "Watch the plurals and the stress. Normally only the last word becomes plural: 'bus stops', 'car keys', not 'buses stops'. The first noun usually stays singular even when the meaning is plural: 'a shoe shop' sells many shoes, and 'a ten-minute walk' has no -s on minute. Hyphenated people words are special: 'mothers-in-law', 'passers-by'. In speech, the stress usually falls on the first part: 'BUS stop', 'GREEN house', which helps listeners know it's a compound.",
+    "My advice: start a compound noun notebook. Each time you see one, write it down and ask, 'What's the main noun?' Then try making your own: a box for lunch is a lunchbox, a key for a car is a car key. Soon you'll create and understand dozens of words without a dictionary. You're building English like a professional!"
+  ],
+  "uses": [
+    {
+      "t": "Noun + noun",
+      "d": "The first noun describes the second.",
+      "e": "I left my car keys on the kitchen table."
+    },
+    {
+      "t": "Adjective + noun",
+      "d": "A fixed combination with its own meaning.",
+      "e": "Grandma grows tomatoes in a small greenhouse."
+    },
+    {
+      "t": "-ing + noun",
+      "d": "The -ing word shows the purpose of the thing.",
+      "e": "Our washing machine has stopped working."
+    },
+    {
+      "t": "Noun + -ing",
+      "d": "An activity named after its object.",
+      "e": "Sightseeing is the best part of any trip."
+    },
+    {
+      "t": "Verb + particle",
+      "d": "Nouns formed from phrasal verbs.",
+      "e": "The check-in desk opens two hours before the flight."
+    },
+    {
+      "t": "Hyphenated people words",
+      "d": "Family and role words with hyphens.",
+      "e": "My sister-in-law is a vet."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "describing word + main noun (plural only on the last word)",
+      "e": "We bought two new toothbrushes."
+    },
+    {
+      "k": "-",
+      "f": "Negative verb + compound noun",
+      "e": "The hotel doesn't have a swimming pool."
+    },
+    {
+      "k": "?",
+      "f": "Question + compound noun?",
+      "e": "Where is the nearest bus stop?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "Type",
+      "Plural"
+    ],
+    "rows": [
+      [
+        "bedroom",
+        "one word",
+        "bedrooms"
+      ],
+      [
+        "credit card",
+        "two words",
+        "credit cards"
+      ],
+      [
+        "mother-in-law",
+        "hyphenated",
+        "mothers-in-law"
+      ],
+      [
+        "passer-by",
+        "hyphenated",
+        "passers-by"
+      ],
+      [
+        "check-in",
+        "verb + particle",
+        "check-ins"
+      ],
+      [
+        "a ten-minute break",
+        "number + noun (adjective)",
+        "no -s on minute"
+      ]
+    ]
+  },
+  "signals": [
+    "-room",
+    "-ing + noun",
+    "-in-law",
+    "-by",
+    "-out / -up / -in",
+    "stress on the first word"
+  ],
+  "examples": {
+    "pos": [
+      "I need to buy a new phone charger.",
+      "The bus driver was very friendly.",
+      "My father-in-law grows tomatoes in his greenhouse.",
+      "We sat in the waiting room for almost an hour.",
+      "She's studying for her driving test.",
+      "There's a great bookshop near the train station.",
+      "It's a five-minute walk from here to the beach."
+    ],
+    "neg": [
+      "I can't remember my password.",
+      "Our flat doesn't have a dishwasher.",
+      "The shopping centre isn't open on public holidays.",
+      "He didn't bring his sunglasses to the beach.",
+      "There aren't any parking spaces left.",
+      "She hasn't paid her phone bill yet.",
+      "We didn't take the motorway because of the traffic jam."
+    ],
+    "q": [
+      "Have you seen my headphones?",
+      "Is there a cash machine near here?",
+      "What time does the check-in desk open?",
+      "Do you have a library card?",
+      "Where did you put the remote control?",
+      "How many bedrooms does the flat have?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "I lost my keys of car.",
+      "r": "I lost my car keys.",
+      "why": "Use a compound noun: car keys."
+    },
+    {
+      "w": "We waited at the stop of the bus.",
+      "r": "We waited at the bus stop.",
+      "why": "Bus stop is the natural compound."
+    },
+    {
+      "w": "There are three buses stops here.",
+      "r": "There are three bus stops here.",
+      "why": "Only the last word becomes plural."
+    },
+    {
+      "w": "He works in a shoes shop.",
+      "r": "He works in a shoe shop.",
+      "why": "The first noun usually stays singular."
+    },
+    {
+      "w": "It's a ten-minutes walk.",
+      "r": "It's a ten-minute walk.",
+      "why": "Number + noun before a noun takes no -s."
+    },
+    {
+      "w": "My mother-in-laws are lovely.",
+      "r": "My mothers-in-law are lovely.",
+      "why": "Pluralise the main word: mothers-in-law."
+    },
+    {
+      "w": "I bought a cup of coffee to keep on my desk for pens.",
+      "r": "I bought a coffee cup to keep on my desk for pens.",
+      "why": "A cup for coffee is a coffee cup; a cup of coffee contains coffee."
+    },
+    {
+      "w": "She has a five-years-old son.",
+      "r": "She has a five-year-old son.",
+      "why": "Compound adjectives with numbers take no -s."
+    },
+    {
+      "w": "Turn on the machine for washing.",
+      "r": "Turn on the washing machine.",
+      "why": "Use the compound: washing machine."
+    },
+    {
+      "w": "I need a brush of teeth.",
+      "r": "I need a toothbrush.",
+      "why": "The compound is toothbrush."
+    },
+    {
+      "w": "Where's the room of living?",
+      "r": "Where's the living room?",
+      "why": "-ing + noun compound: living room."
+    },
+    {
+      "w": "We have two passer-bys as witnesses.",
+      "r": "We have two passers-by as witnesses.",
+      "why": "The plural is passers-by."
+    },
+    {
+      "w": "My teeth brush is old.",
+      "r": "My toothbrush is old.",
+      "why": "The first part stays singular: toothbrush."
+    },
+    {
+      "w": "The traffics lights were red.",
+      "r": "The traffic lights were red.",
+      "why": "Only the main noun takes -s."
+    },
+    {
+      "w": "I lost my card of credit.",
+      "r": "I lost my credit card.",
+      "why": "Use the compound credit card."
+    },
+    {
+      "w": "We had a meeting about the plan of business.",
+      "r": "We had a meeting about the business plan.",
+      "why": "Business plan is the natural compound."
+    },
+    {
+      "w": "My sister's law is a nurse.",
+      "r": "My sister-in-law is a nurse.",
+      "why": "The family compound is sister-in-law."
+    },
+    {
+      "w": "We need a new dishes washer.",
+      "r": "We need a new dishwasher.",
+      "why": "The first part stays singular: dishwasher."
+    },
+    {
+      "w": "He's a horse race who wins every year.",
+      "r": "He's a racehorse that wins every year.",
+      "why": "The main noun is last: a racehorse is a horse."
+    },
+    {
+      "w": "I booked a two-weeks holiday.",
+      "r": "I booked a two-week holiday.",
+      "why": "Number + noun as a modifier has no -s."
+    }
+  ],
+  "tips": [
+    "The last word is the boss: a racehorse is a horse; a horse race is a race.",
+    "Make only the last word plural: bus stops, car parks, but mothers-in-law.",
+    "Number + noun before another noun has no -s: a three-hour flight.",
+    "Stress the first part when you speak: BUS stop, PASSword, BEDroom.",
+    "Not sure about one word, two words or a hyphen? Check a modern dictionary."
+  ],
+  "compare": [
+    {
+      "a": "a coffee cup",
+      "b": "a cup of coffee",
+      "n": "A cup made for coffee (maybe empty) versus a cup containing coffee."
+    },
+    {
+      "a": "a racehorse",
+      "b": "a horse race",
+      "n": "A horse that races versus a race for horses."
+    },
+    {
+      "a": "a greenhouse",
+      "b": "a green house",
+      "n": "A glass building for plants (stress on GREEN) versus a house painted green."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "I can't find my ___ .",
+      "o": [
+        "keys of car",
+        "car keys",
+        "cars keys",
+        "car's key of"
+      ],
+      "a": 1,
+      "why": "Compound noun: car keys."
+    },
+    {
+      "q": "There are two ___ in this street.",
+      "o": [
+        "buses stops",
+        "bus stops",
+        "buses stop",
+        "bus's stop"
+      ],
+      "a": 1,
+      "why": "Only the last word is plural."
+    },
+    {
+      "q": "It's a ___ drive to the airport.",
+      "o": [
+        "twenty-minute",
+        "twenty-minutes",
+        "twenty minutes'",
+        "twenty-minuted"
+      ],
+      "a": 0,
+      "why": "Number + noun as a modifier: no -s."
+    },
+    {
+      "q": "What's the plural of 'mother-in-law'?",
+      "o": [
+        "mother-in-laws",
+        "mothers-in-laws",
+        "mother-ins-law",
+        "mothers-in-law"
+      ],
+      "a": 3,
+      "why": "Pluralise the main noun: mothers."
+    },
+    {
+      "q": "Which is a kind of horse?",
+      "o": [
+        "a horse race",
+        "a racehorse",
+        "a horse's race",
+        "a race of horse"
+      ],
+      "a": 1,
+      "why": "The last word is the main noun."
+    },
+    {
+      "q": "We put our dirty clothes in the ___ .",
+      "o": [
+        "machine washing",
+        "washing machine",
+        "washing's machine",
+        "wash machines"
+      ],
+      "a": 1,
+      "why": "-ing + noun: washing machine."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "He works in a shoes shop.",
+        "He works in a shoe's shop.",
+        "He works in a shoe shop.",
+        "He works in a shop of shoes."
+      ],
+      "a": 2,
+      "why": "The first noun stays singular."
+    },
+    {
+      "q": "Our flat has two ___ .",
+      "o": [
+        "beds rooms",
+        "bedsroom",
+        "bedroom",
+        "bedrooms"
+      ],
+      "a": 3,
+      "why": "One word; plural on the end."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Two passers-by helped me.",
+        "Two passer-bys helped me.",
+        "Two passers-bys helped me.",
+        "Two passer-by helped me."
+      ],
+      "a": 0,
+      "why": "The plural is passers-by."
+    },
+    {
+      "q": "Please show your boarding pass at the ___ desk.",
+      "o": [
+        "in-check",
+        "check-in",
+        "checks-in",
+        "checking"
+      ],
+      "a": 1,
+      "why": "Verb + particle noun: check-in."
+    },
+    {
+      "q": "Where is the stress in 'greenhouse' (a building for plants)?",
+      "o": [
+        "on house",
+        "equal stress",
+        "on green",
+        "no stress"
+      ],
+      "a": 2,
+      "why": "Compounds are usually stressed on the first part."
+    },
+    {
+      "q": "I need to buy a new ___ ; mine is broken.",
+      "o": [
+        "teeth brush",
+        "brush of teeth",
+        "teethbrush",
+        "toothbrush"
+      ],
+      "a": 3,
+      "why": "First part singular: toothbrush."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "She has a six-year-old daughter.",
+        "She has a six-years-old daughter.",
+        "She has a six-year-olds daughter.",
+        "She has a six years old's daughter."
+      ],
+      "a": 0,
+      "why": "No -s in number compounds before a noun."
+    },
+    {
+      "q": "A cup that is made for coffee is a ___ .",
+      "o": [
+        "cup of coffee",
+        "coffee's cup",
+        "coffee cup",
+        "cups coffee"
+      ],
+      "a": 2,
+      "why": "Noun + noun: coffee cup."
+    },
+    {
+      "q": "The ___ were red, so we stopped.",
+      "o": [
+        "traffics lights",
+        "traffic lights",
+        "traffics light",
+        "light traffics"
+      ],
+      "a": 1,
+      "why": "Plural only on the last word."
+    },
+    {
+      "q": "Which compound is written as ONE word?",
+      "o": [
+        "sunglasses",
+        "credit card",
+        "swimming pool",
+        "bus stop"
+      ],
+      "a": 0,
+      "why": "Sunglasses is written as one word."
+    },
+    {
+      "q": "My brother's wife is my ___ .",
+      "o": [
+        "sister-in-law",
+        "sister's law",
+        "law sister",
+        "sister of law"
+      ],
+      "a": 0,
+      "why": "Family compound: sister-in-law."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "I booked a three-weeks trip.",
+        "I booked a three week's trip.",
+        "I booked a three-weeks' trip.",
+        "I booked a three-week trip."
+      ],
+      "a": 3,
+      "why": "Number compound before a noun: no -s."
+    },
+    {
+      "q": "Activities like visiting famous places are called ___ .",
+      "o": [
+        "seeing-sight",
+        "sightseeing",
+        "sights seeing",
+        "seeingsights"
+      ],
+      "a": 1,
+      "why": "Noun + -ing: sightseeing."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Where is the room of waiting?",
+        "Where is the waitings room?",
+        "Where is the waiting room?",
+        "Where is the room waiting?"
+      ],
+      "a": 2,
+      "why": "-ing + noun: waiting room."
+    }
+  ],
+  "video": {
+    "hook": "What do you call a race for horses, and a horse that races? English answers with Lego bricks!",
+    "story": "Imagine two Lego bricks: 'horse' and 'race'. Click them one way and you get a 'horse race', an exciting event. Click them the other way and you get a 'racehorse', a fast animal eating hay. Same bricks, different toy. The secret? The last brick is always the boss; the first brick just tells you what kind.",
+    "mnemonic": "The last word's the boss; the first one just adds the sauce.",
+    "outro": "Compound nouns: the last word is the main noun, and only it gets the plural -s."
+  }
+}

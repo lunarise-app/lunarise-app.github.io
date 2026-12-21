@@ -1,0 +1,127 @@
+{
+  "id": "reflexive-pronouns",
+  "title": "Reflexive pronouns",
+  "level": "A2",
+  "cat": "Basics",
+  "summary": "Reflexive pronouns (myself, yourself, himself, herself, itself, ourselves, yourselves, themselves) show that the subject and the object are the same person or thing, or add emphasis.",
+  "teacher": [
+    "Have you ever cut yourself while cooking, or taught yourself a skill from YouTube videos? Then you already need reflexive pronouns. Words like myself, yourself and themselves appear in everyday situations: 'Help yourself to some tea', 'Enjoy yourselves!', 'I made this cake myself.' They make your English sound warm, natural and precise, and they are very common in both conversation and writing.",
+    "A reflexive pronoun is used when the subject and the object are the same person. If I cut my finger, I cut myself; I'm both the person doing it and the person receiving it. Compare 'She looked at her' (another woman) and 'She looked at herself' (in the mirror). We also use reflexive pronouns for emphasis, to show that someone did something personally, without help: 'The CEO answered the email herself.'",
+    "Building them is straightforward. Singular forms end in -self: myself, yourself, himself, herself, itself. Plural forms end in -selves: ourselves, yourselves, themselves. Notice that we have two forms for you: yourself for one person and yourselves for a group. Put the reflexive pronoun after the verb ('He hurt himself') or after a preposition ('She's proud of herself'), or at the end of the sentence for emphasis ('We painted the house ourselves').",
+    "Now the tricky points. Many verbs that are reflexive in other languages are not reflexive in English: we say 'I feel tired', 'I relax', 'I wash and get dressed', not 'I feel myself tired' or 'I relax myself.' By myself means alone: 'She lives by herself.' Don't confuse themselves (reflexive) with each other (two people doing something to the other): 'They looked at each other.' And never say hisself or theirselves; the correct forms are himself and themselves.",
+    "Here's a little task: write about a time you did something by yourself for the first time, like cooking a meal or travelling alone. Use at least four reflexive pronouns. Then tell a friend to 'Help yourself!' next time they visit. You should be really proud of yourself for the progress you're making!"
+  ],
+  "uses": [
+    {"t": "Same subject and object", "d": "When the action goes back to the subject.", "e": "Be careful! Don't burn yourself."},
+    {"t": "Emphasis", "d": "To stress that someone did it personally.", "e": "The manager herself called to apologise."},
+    {"t": "By + reflexive = alone", "d": "To mean alone or without help.", "e": "My grandfather still lives by himself."},
+    {"t": "After prepositions", "d": "When the object of the preposition is the subject.", "e": "He's always talking about himself."},
+    {"t": "Fixed expressions", "d": "Common phrases for hospitality and good wishes.", "e": "Enjoy yourselves at the party!"}
+  ],
+  "forms": [
+    {"k": "+", "f": "Subject + verb + reflexive pronoun", "e": "I taught myself to play the guitar."},
+    {"k": "-", "f": "Subject + auxiliary + not + verb + reflexive pronoun", "e": "They didn't enjoy themselves at the concert."},
+    {"k": "?", "f": "Auxiliary + subject + verb + reflexive pronoun?", "e": "Did you hurt yourself?"}
+  ],
+  "table": {
+    "head": ["", "Subject", "Reflexive pronoun"],
+    "rows": [
+      ["1st singular", "I", "myself"],
+      ["2nd singular", "you", "yourself"],
+      ["3rd singular", "he / she / it", "himself / herself / itself"],
+      ["1st plural", "we", "ourselves"],
+      ["2nd plural", "you", "yourselves"],
+      ["3rd plural", "they", "themselves"]
+    ]
+  },
+  "signals": ["by myself", "on my own", "enjoy", "help yourself", "hurt", "cut", "teach", "be proud of"],
+  "examples": {
+    "pos": [
+      "I made this birthday card myself.",
+      "She taught herself Spanish with an app.",
+      "Please help yourself to some fruit.",
+      "We really enjoyed ourselves at the wedding.",
+      "The kids built the treehouse themselves.",
+      "He cut himself while he was shaving.",
+      "The door locks itself automatically."
+    ],
+    "neg": [
+      "Don't blame yourself for the accident.",
+      "She doesn't like to travel by herself.",
+      "We didn't do the repairs ourselves; we called a plumber.",
+      "He can't forgive himself for missing the match.",
+      "The children shouldn't play by themselves near the river.",
+      "I didn't introduce myself properly.",
+      "Don't push yourselves too hard, team."
+    ],
+    "q": [
+      "Did you make this soup yourself?",
+      "Are you enjoying yourselves?",
+      "Does he live by himself?",
+      "Did she hurt herself when she fell?",
+      "Can the robot clean itself?",
+      "Why do you always blame yourself?"
+    ]
+  },
+  "mistakes": [
+    {"w": "He hurt hisself.", "r": "He hurt himself.", "why": "The correct form is himself."},
+    {"w": "They enjoyed theirselves.", "r": "They enjoyed themselves.", "why": "The correct form is themselves."},
+    {"w": "I feel myself tired.", "r": "I feel tired.", "why": "Feel + adjective is not reflexive in English."},
+    {"w": "I relaxed myself on the beach.", "r": "I relaxed on the beach.", "why": "Relax is usually not reflexive in English."},
+    {"w": "She looked at her in the mirror.", "r": "She looked at herself in the mirror.", "why": "Same person as subject and object: herself."},
+    {"w": "Children, help yourself to cake!", "r": "Children, help yourselves to cake!", "why": "For more than one person, use yourselves."},
+    {"w": "We did it by ourself.", "r": "We did it by ourselves.", "why": "The plural form is ourselves."},
+    {"w": "Myself will do it.", "r": "I'll do it myself.", "why": "A reflexive pronoun can't be the subject."},
+    {"w": "Tom and Lisa love themselves. (each loves the other)", "r": "Tom and Lisa love each other.", "why": "For a two-way action, use each other."},
+    {"w": "I washed myself and dressed myself quickly.", "r": "I washed and got dressed quickly.", "why": "In everyday English, wash and dress are usually not reflexive."},
+    {"w": "Please contact myself for details.", "r": "Please contact me for details.", "why": "Use me when the subject is someone else."},
+    {"w": "He lives by his own.", "r": "He lives by himself.", "why": "Say by himself or on his own."},
+    {"w": "Did you enjoy you at the party?", "r": "Did you enjoy yourself at the party?", "why": "Enjoy needs a reflexive object here."},
+    {"w": "The cat is washing herselfs.", "r": "The cat is washing itself.", "why": "Use itself for an animal, and no -s."},
+    {"w": "I cut me with a knife.", "r": "I cut myself with a knife.", "why": "Same subject and object: myself."},
+    {"w": "She is proud of her.", "r": "She is proud of herself.", "why": "The person she is proud of is herself."},
+    {"w": "We introduced us to the class.", "r": "We introduced ourselves to the class.", "why": "Same subject and object: ourselves."},
+    {"w": "My friend and myself went shopping.", "r": "My friend and I went shopping.", "why": "Use I as a subject, not myself."},
+    {"w": "They taught themself to code.", "r": "They taught themselves to code.", "why": "They takes the plural form themselves."},
+    {"w": "I concentrate myself on my work.", "r": "I concentrate on my work.", "why": "Concentrate is not reflexive in English."}
+  ],
+  "tips": [
+    "Ask: is the subject doing the action to itself? If yes, use a -self or -selves word.",
+    "Singular -self, plural -selves; yourself for one person, yourselves for a group.",
+    "By myself = alone. Do it yourself = without help.",
+    "Feel, relax, concentrate, wash and dress are normally not reflexive in English."
+  ],
+  "compare": [
+    {"a": "She looked at herself.", "b": "She looked at her.", "n": "Herself = the same woman; her = a different woman."},
+    {"a": "They blamed themselves.", "b": "They blamed each other.", "n": "Each person blamed himself or herself versus each blamed the other."},
+    {"a": "I live by myself.", "b": "I did it myself.", "n": "By myself = alone; myself at the end = personally, without help."}
+  ],
+  "quiz": [
+    {"q": "Be careful with that knife. Don't cut ___.", "o": ["yourself", "you", "your", "yours"], "a": 0, "why": "Same subject and object: yourself."},
+    {"q": "We really enjoyed ___ at the festival.", "o": ["us", "ourself", "ourselves", "our"], "a": 2, "why": "We takes ourselves."},
+    {"q": "He fell off his bike and hurt ___.", "o": ["hisself", "him", "his", "himself"], "a": 3, "why": "The correct form is himself."},
+    {"q": "Which sentence is correct?", "o": ["I feel myself happy.", "I feel happy.", "I feel me happy.", "I myself feel me happy."], "a": 1, "why": "Feel + adjective is not reflexive."},
+    {"q": "My little sister can tie her shoes by ___ now.", "o": ["herself", "her", "she", "hers"], "a": 0, "why": "By herself = without help."},
+    {"q": "Kids, please help ___ to sandwiches.", "o": ["yourself", "yourselves", "you", "yours"], "a": 1, "why": "More than one person: yourselves."},
+    {"q": "The machine switches ___ off after an hour.", "o": ["it", "itselves", "itself", "its"], "a": 2, "why": "Use itself for things."},
+    {"q": "Which sentence is correct?", "o": ["They did it theirselves.", "They did it themself.", "They did it themselfs.", "They did it themselves."], "a": 3, "why": "The correct plural is themselves."},
+    {"q": "Ali and Sara looked at ___ and smiled. (each looked at the other)", "o": ["each other", "themselves", "theirselves", "them"], "a": 0, "why": "A two-way action uses each other."},
+    {"q": "I taught ___ to cook during the lockdown.", "o": ["me", "myself", "mine", "my"], "a": 1, "why": "Same subject and object: myself."},
+    {"q": "She lives by ___ in a small flat.", "o": ["herself", "her", "hers", "she"], "a": 0, "why": "By herself means alone."},
+    {"q": "Which sentence is correct?", "o": ["Please call myself tomorrow.", "Please call I tomorrow.", "Please call me tomorrow.", "Please call mine tomorrow."], "a": 2, "why": "The subject is you, so the object is me."},
+    {"q": "Did you two enjoy ___ last night?", "o": ["yourself", "you", "your", "yourselves"], "a": 3, "why": "You two = plural: yourselves."},
+    {"q": "Our cat cleans ___ all day long.", "o": ["itself", "it", "its", "herselves"], "a": 0, "why": "Use itself (or herself/himself for a pet you know well)."},
+    {"q": "We painted the whole flat ___. It took three days!", "o": ["ourself", "ourselves", "us", "our own"], "a": 1, "why": "Emphatic use: ourselves."},
+    {"q": "Which sentence is correct?", "o": ["Myself and Tom are coming.", "Tom and myself are coming.", "Tom and I are coming.", "Me myself and Tom are coming."], "a": 2, "why": "Use I as a subject."},
+    {"q": "He's very proud of ___ for passing the exam.", "o": ["him", "his", "he", "himself"], "a": 3, "why": "Same person: himself."},
+    {"q": "Which sentence is correct?", "o": ["Try to relax yourself.", "Try to relax.", "Try to relax you.", "Try to relaxing yourself."], "a": 1, "why": "Relax is normally not reflexive."},
+    {"q": "Make ___ at home, Mrs Brown.", "o": ["yourself", "yourselves", "you", "your"], "a": 0, "why": "One person: yourself."},
+    {"q": "The president ___ opened the new hospital.", "o": ["his", "him", "himself", "hisself"], "a": 2, "why": "Emphatic use after the noun: himself."}
+  ],
+  "video": {
+    "hook": "Have you ever talked to yourself in the mirror? Congratulations, you just used today's grammar!",
+    "story": "A proud parrot sits in front of a mirror all day. 'Who's that handsome bird?' he asks. His owner laughs: 'That's you! You're looking at yourself!' The parrot is shocked. Later he tries to feed himself, wash himself and even teach himself to sing. Now he's so proud of himself that he never leaves the mirror.",
+    "mnemonic": "Do it to you? Add -self for one, -selves for two!",
+    "outro": "Same person doing and receiving? Myself, yourself, themselves, and you've got it."
+  }
+}

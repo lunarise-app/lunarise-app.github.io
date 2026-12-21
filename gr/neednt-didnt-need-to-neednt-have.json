@@ -1,0 +1,485 @@
+{
+  "id": "neednt-didnt-need-to-neednt-have",
+  "title": "Needn't / didn't need to / needn't have",
+  "level": "B2",
+  "cat": "Modals",
+  "summary": "Needn't and don't need to mean something isn't necessary; didn't need to says something wasn't necessary in the past; needn't have done means you did something that turned out to be unnecessary.",
+  "teacher": [
+    "Have you ever rushed to the station only to find the train was delayed, or cooked a huge meal and then half the guests cancelled? You did something, and afterwards you realised it wasn't necessary. English has a wonderfully precise way to express that feeling: 'I needn't have hurried.' This lesson is about the small but important difference between things that weren't necessary and you didn't do, and things that weren't necessary but you did anyway.",
+    "Let's start with the present. Needn't and don't need to both mean 'it isn't necessary': 'You needn't bring anything' and 'You don't need to bring anything' mean the same. Needn't is more British and slightly more formal; don't need to is common everywhere. In the past, there are two different ideas. Didn't need to do usually means it wasn't necessary, so I didn't do it: 'I didn't need to take a taxi, so I walked.' Needn't have done means it wasn't necessary, but I did it: 'I needn't have taken a taxi; the hotel was just around the corner.'",
+    "Look at the forms carefully. Needn't is a modal: needn't + base verb, the same for everyone, with no to: 'She needn't worry.' Don't need to works like a normal verb: 'He doesn't need to worry.' For the past: didn't need to + base verb, and needn't have + past participle. 'We didn't need to queue.' 'We needn't have queued.' Questions usually use the normal verb: 'Do I need to book?' 'Did you need to show your passport?'",
+    "A few subtle points for B2 learners. Didn't need to can sometimes describe an action that happened, if the context makes it clear: 'I didn't need to go, but I went anyway.' But needn't have done always means the action did happen, and it often expresses mild regret or relief. Positive need is a normal verb in modern English: 'I need to leave', never 'I need leave'. You'll also hear 'There's no need to...' and 'It wasn't necessary to...' as natural alternatives.",
+    "Try this: think of three things you did last month that turned out to be unnecessary, like buying something you never used or worrying about an exam that was easy. Say them with needn't have: 'I needn't have worried so much.' Then three things that weren't necessary, so you skipped them, with didn't need to. You needn't feel nervous about this topic any more; you've got it!"
+  ],
+  "uses": [
+    {
+      "t": "Needn't / don't need to: not necessary now",
+      "d": "There is no obligation in the present or future.",
+      "e": "You needn't come to the airport; I'll take a taxi."
+    },
+    {
+      "t": "Didn't need to: not necessary, so not done",
+      "d": "Something wasn't necessary in the past, and usually it didn't happen.",
+      "e": "It was sunny, so we didn't need to take umbrellas."
+    },
+    {
+      "t": "Needn't have + past participle: done, but unnecessary",
+      "d": "Something happened in the past, but it wasn't necessary.",
+      "e": "I needn't have cooked so much; only three people came."
+    },
+    {
+      "t": "Giving permission not to do something",
+      "d": "Telling someone they are free not to do something.",
+      "e": "You don't need to reply to this email."
+    },
+    {
+      "t": "Questions about necessity",
+      "d": "Asking if something is or was necessary.",
+      "e": "Did you need to get a visa for Georgia?"
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Subject + need(s) to + base verb (necessary)",
+      "e": "I need to renew my driving licence."
+    },
+    {
+      "k": "-",
+      "f": "Subject + needn't / don't need to + base verb | didn't need to + base verb | needn't have + past participle",
+      "e": "We needn't have booked; the restaurant was almost empty."
+    },
+    {
+      "k": "?",
+      "f": "Do / Does / Did + subject + need to + base verb?",
+      "e": "Do we need to bring our own towels?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "Form",
+      "Meaning",
+      "Example"
+    ],
+    "rows": [
+      [
+        "Present",
+        "needn't / don't need to + verb",
+        "not necessary",
+        "You needn't wait."
+      ],
+      [
+        "Past (not done)",
+        "didn't need to + verb",
+        "wasn't necessary, so I didn't",
+        "I didn't need to wait."
+      ],
+      [
+        "Past (done)",
+        "needn't have + past participle",
+        "I did it, but it wasn't necessary",
+        "I needn't have waited."
+      ],
+      [
+        "Question",
+        "Do/Did ... need to + verb?",
+        "asking about necessity",
+        "Did you need to wait?"
+      ]
+    ]
+  },
+  "signals": [
+    "anyway",
+    "after all",
+    "as it turned out",
+    "it wasn't necessary",
+    "there's no need",
+    "so",
+    "but",
+    "in the end",
+    "luckily"
+  ],
+  "examples": {
+    "pos": [
+      "I need to pick up my sister from school at four.",
+      "She needs to submit her application by Friday.",
+      "We needed to change trains twice to get to Edinburgh.",
+      "You need to charge the scooter before you use it.",
+      "They needed to hire a translator for the meeting.",
+      "He needs to update his CV before applying.",
+      "I needed to take a day off to sort out my visa."
+    ],
+    "neg": [
+      "You needn't worry about the bill; it's on me.",
+      "We didn't need to buy tickets because entry was free.",
+      "I needn't have studied so hard; the test was really easy.",
+      "She doesn't need to wear a suit at her new job.",
+      "They needn't have left so early; the flight was delayed.",
+      "He didn't need to translate the letter, so he saved a lot of time.",
+      "You needn't have bought me a present, but thank you so much!"
+    ],
+    "q": [
+      "Do I need to bring my passport?",
+      "Did you need to wait long at the doctor's?",
+      "Does she need to take the exam again?",
+      "Did they need to pay for parking?",
+      "Do we need to book a table for Saturday?",
+      "Why did you need to leave so early?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "You needn't to come.",
+      "r": "You needn't come.",
+      "why": "No to after the modal needn't."
+    },
+    {
+      "w": "She needn't worries.",
+      "r": "She needn't worry.",
+      "why": "Use the base verb after needn't."
+    },
+    {
+      "w": "I needn't have buy so much food.",
+      "r": "I needn't have bought so much food.",
+      "why": "Use the past participle after needn't have."
+    },
+    {
+      "w": "He doesn't need come.",
+      "r": "He doesn't need to come.",
+      "why": "Don't need to needs to before the verb."
+    },
+    {
+      "w": "I needn't have went to the bank; it was closed anyway.",
+      "r": "I needn't have gone to the bank; it was closed anyway.",
+      "why": "The past participle of go is gone."
+    },
+    {
+      "w": "We took a taxi, but we didn't need take it.",
+      "r": "We took a taxi, but we needn't have taken it.",
+      "why": "For an unnecessary action that happened, use needn't have + past participle."
+    },
+    {
+      "w": "I need leave now.",
+      "r": "I need to leave now.",
+      "why": "In positive sentences, need is a normal verb + to."
+    },
+    {
+      "w": "She needs not to work tomorrow.",
+      "r": "She doesn't need to work tomorrow.",
+      "why": "The normal negative is doesn't need to."
+    },
+    {
+      "w": "Need I to bring anything?",
+      "r": "Do I need to bring anything?",
+      "why": "Use do + need to for questions."
+    },
+    {
+      "w": "I didn't needed to pay.",
+      "r": "I didn't need to pay.",
+      "why": "After didn't, use the base form need."
+    },
+    {
+      "w": "You needn't had cooked.",
+      "r": "You needn't have cooked.",
+      "why": "Use have, not had, after needn't."
+    },
+    {
+      "w": "We don't need hurry; we have time.",
+      "r": "We don't need to hurry; we have time.",
+      "why": "Don't forget to after need."
+    },
+    {
+      "w": "Did you needed a visa?",
+      "r": "Did you need a visa?",
+      "why": "After did, use the base form need."
+    },
+    {
+      "w": "He needn't have worry about the interview.",
+      "r": "He needn't have worried about the interview.",
+      "why": "Use the past participle worried."
+    },
+    {
+      "w": "I needn't have took my umbrella.",
+      "r": "I needn't have taken my umbrella.",
+      "why": "The past participle of take is taken."
+    },
+    {
+      "w": "She don't need to call.",
+      "r": "She doesn't need to call.",
+      "why": "Use doesn't with she."
+    },
+    {
+      "w": "You mustn't bring food; we have plenty. (meaning: not necessary)",
+      "r": "You needn't bring food; we have plenty.",
+      "why": "Not necessary = needn't; mustn't means forbidden."
+    },
+    {
+      "w": "Yesterday I needn't go to work.",
+      "r": "Yesterday I didn't need to go to work.",
+      "why": "For past lack of necessity, use didn't need to."
+    },
+    {
+      "w": "They needn't to have waited.",
+      "r": "They needn't have waited.",
+      "why": "No to in needn't have."
+    },
+    {
+      "w": "Does he needs to sign it?",
+      "r": "Does he need to sign it?",
+      "why": "After does, use the base form need."
+    }
+  ],
+  "tips": [
+    "Needn't + base verb (no to). Don't need to + base verb (with to). Same meaning now.",
+    "Didn't need to = not necessary, so usually not done. Needn't have done = done, but unnecessary.",
+    "Needn't have always comes with a past participle: needn't have bought, gone, worried.",
+    "Positive need is normal: I need to go. Never 'I need go'.",
+    "Needn't means 'no need'; mustn't means 'don't do it'. Very different!"
+  ],
+  "compare": [
+    {
+      "a": "I didn't need to buy bread, so I didn't.",
+      "b": "I needn't have bought bread; we already had two loaves.",
+      "n": "Didn't need to = unnecessary and not done; needn't have = done, but unnecessary."
+    },
+    {
+      "a": "You needn't bring a gift.",
+      "b": "You mustn't bring a gift.",
+      "n": "Needn't = it isn't necessary; mustn't = it's not allowed."
+    },
+    {
+      "a": "You needn't wait.",
+      "b": "You don't need to wait.",
+      "n": "Same meaning; needn't is more British and slightly more formal."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "You ___ come with me; I can go on my own.",
+      "o": [
+        "needn't",
+        "needn't to",
+        "don't need",
+        "mustn't"
+      ],
+      "a": 0,
+      "why": "Not necessary: needn't + base verb."
+    },
+    {
+      "q": "I ___ so much food. Half the guests didn't come!",
+      "o": [
+        "didn't need to cook",
+        "needn't have cooked",
+        "needn't cook",
+        "mustn't have cooked"
+      ],
+      "a": 1,
+      "why": "Done, but unnecessary: needn't have + past participle."
+    },
+    {
+      "q": "The museum was free, so we ___ pay.",
+      "o": [
+        "needn't have",
+        "mustn't",
+        "didn't need to",
+        "needn't to"
+      ],
+      "a": 2,
+      "why": "Not necessary, so not done: didn't need to."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "She needn't to worry.",
+        "She needn't worries.",
+        "She doesn't need worry.",
+        "She needn't worry."
+      ],
+      "a": 3,
+      "why": "Needn't + base verb."
+    },
+    {
+      "q": "We left at six, but the shop opened at ten. We ___ so early.",
+      "o": [
+        "needn't have left",
+        "didn't need leave",
+        "needn't leave",
+        "mustn't have left"
+      ],
+      "a": 0,
+      "why": "We left early, but it was unnecessary."
+    },
+    {
+      "q": "___ you need to show your ID at the bank yesterday?",
+      "o": [
+        "Do",
+        "Need",
+        "Did",
+        "Have"
+      ],
+      "a": 2,
+      "why": "Past question: Did + subject + need to."
+    },
+    {
+      "q": "He ___ to wear a tie at work; it's very casual.",
+      "o": [
+        "needn't",
+        "doesn't need",
+        "don't need",
+        "didn't needs"
+      ],
+      "a": 1,
+      "why": "Present: doesn't need to (with he)."
+    },
+    {
+      "q": "Which sentence means the action DID happen?",
+      "o": [
+        "I didn't need to call him.",
+        "I don't need to call him.",
+        "I needn't call him.",
+        "I needn't have called him."
+      ],
+      "a": 3,
+      "why": "Needn't have done = I did it, but it was unnecessary."
+    },
+    {
+      "q": "I ___ my umbrella; it didn't rain at all.",
+      "o": [
+        "needn't have taken",
+        "needn't have took",
+        "needn't take",
+        "didn't need take"
+      ],
+      "a": 0,
+      "why": "Needn't have + taken (past participle)."
+    },
+    {
+      "q": "Which word is wrong? 'You needn't to have bought me flowers.'",
+      "o": [
+        "needn't",
+        "to",
+        "have",
+        "bought"
+      ],
+      "a": 1,
+      "why": "No to in needn't have."
+    },
+    {
+      "q": "I ___ leave now, or I'll miss my bus.",
+      "o": [
+        "need",
+        "needn't",
+        "need to",
+        "needs to"
+      ],
+      "a": 2,
+      "why": "Positive need is a normal verb + to."
+    },
+    {
+      "q": "You ___ bring food. We've got plenty! (not necessary)",
+      "o": [
+        "mustn't",
+        "can't",
+        "needn't",
+        "aren't allowed to"
+      ],
+      "a": 2,
+      "why": "Not necessary: needn't."
+    },
+    {
+      "q": "My friend lent me her car, so I ___ rent one.",
+      "o": [
+        "didn't need to",
+        "needn't have",
+        "mustn't",
+        "don't need"
+      ],
+      "a": 0,
+      "why": "Not necessary and not done: didn't need to."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Did you needed help?",
+        "Did you need help?",
+        "Do you needed help?",
+        "Need you helped?"
+      ],
+      "a": 1,
+      "why": "Did + subject + base verb need."
+    },
+    {
+      "q": "They ___ have worried; everything went perfectly.",
+      "o": [
+        "didn't",
+        "don't",
+        "mustn't",
+        "needn't"
+      ],
+      "a": 3,
+      "why": "Needn't have + past participle."
+    },
+    {
+      "q": "What is the meaning of 'I needn't have hurried'?",
+      "o": [
+        "I didn't hurry.",
+        "I hurried, but it wasn't necessary.",
+        "I wasn't allowed to hurry.",
+        "I must hurry."
+      ],
+      "a": 1,
+      "why": "The action happened, but it was unnecessary."
+    },
+    {
+      "q": "___ we need to book in advance?",
+      "o": [
+        "Need",
+        "Are",
+        "Have",
+        "Do"
+      ],
+      "a": 3,
+      "why": "Question: Do + subject + need to."
+    },
+    {
+      "q": "She ___ have called the plumber; her husband fixed the tap.",
+      "o": [
+        "needn't",
+        "doesn't need",
+        "didn't need",
+        "mustn't"
+      ],
+      "a": 0,
+      "why": "Needn't have called: she called, but it wasn't necessary."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "I needn't have went.",
+        "I needn't have go.",
+        "I needn't have gone.",
+        "I needn't had gone."
+      ],
+      "a": 2,
+      "why": "Needn't have + gone."
+    },
+    {
+      "q": "The exam was cancelled, so we ___ revise all weekend after all.",
+      "o": [
+        "needn't have",
+        "didn't need to",
+        "mustn't",
+        "needn't to"
+      ],
+      "a": 1,
+      "why": "It wasn't necessary, so (presumably) we didn't: didn't need to."
+    }
+  ],
+  "video": {
+    "hook": "You ran all the way to the station... and the train was delayed. There's a perfect English sentence for that feeling.",
+    "story": "Nadia packs five jumpers, two raincoats and a hot-water bottle for her trip to Cyprus. It's 35 degrees every day. She sits sweating by the pool and sighs, 'I needn't have packed all this.' Her brother, who packed only shorts, grins: 'I didn't need to pack much, so I didn't!' Same trip, two lessons.",
+    "mnemonic": "Needn't have done: you did it for none. Didn't need to: you skipped it, well done!",
+    "outro": "Didn't need to = not done. Needn't have + past participle = done, but unnecessary."
+  }
+}

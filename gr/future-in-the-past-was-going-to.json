@@ -1,0 +1,125 @@
+{
+  "id": "future-in-the-past-was-going-to",
+  "title": "Future in the past: was going to",
+  "level": "B2",
+  "cat": "Future",
+  "summary": "Was/were going to + base verb describes a plan, intention or prediction that existed in the past, often one that did not happen: I was going to call you, but...",
+  "teacher": [
+    "We all have plans that never happen. You meant to go to the gym, you intended to reply to that message, you planned a trip that got cancelled. When you explain these broken plans in English, you need one very useful structure: was going to. 'I was going to call you, but my phone died.' It is the language of excuses, apologies, changes of plan and surprises, so you will use it constantly in real conversations.",
+    "The idea is 'the future seen from the past'. At some moment in the past, an action was still in the future: you had a plan or you could see something coming. 'We were going to move to Lisbon' means that, back then, moving was our plan. Very often the plan didn't happen, and we explain why with but: 'She was going to study law, but she chose art instead.' It can also describe a past prediction: 'The sky was so dark that I knew it was going to rain.'",
+    "The form is simply the past of be going to: was or were + going to + base verb. Use was with I, he, she and it; were with you, we and they. The negative is wasn't or weren't going to: 'I wasn't going to tell anyone.' Questions put was or were first: 'Were you going to invite me?' Remember that the verb after to is always the base form, never past: 'I was going to buy', not 'I was going to bought'.",
+    "Native speakers love this structure for polite softening. 'I was going to ask you something' sounds gentler than 'I want to ask you something'. It is also great for reporting: 'He said he was going to resign.' Similar meanings come from was about to, was planning to and would, as in 'I knew it would be difficult.' Don't forget the classic pronunciation: in relaxed speech, going to often sounds like 'gonna', but write it in full.",
+    "Here is your mission: think of three plans you had recently that changed. Say them out loud: 'I was going to cook tonight, but I ordered pizza instead.' This is real, everyday English, and once you feel comfortable with it, your explanations and apologies will sound much more natural. Great work!"
+  ],
+  "uses": [
+    {"t": "Past plans that didn't happen", "d": "An intention in the past that was changed or cancelled.", "e": "We were going to drive to Scotland, but the car broke down."},
+    {"t": "Past predictions", "d": "Something that looked certain to happen from a past point of view.", "e": "When I saw the queue, I knew we were going to miss the film."},
+    {"t": "Excuses and apologies", "d": "Explaining why you didn't do something.", "e": "Sorry, I was going to reply to your email, but I completely forgot."},
+    {"t": "Reported plans", "d": "Reporting what someone said they intended to do.", "e": "Daniel told me he was going to apply for the job in Dubai."},
+    {"t": "Softening a request or statement", "d": "Making what you say sound less direct.", "e": "I was going to ask if I could leave a bit early today."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Subject + was / were going to + base verb", "e": "I was going to phone you last night."},
+    {"k": "-", "f": "Subject + wasn't / weren't going to + base verb", "e": "They weren't going to come, but we persuaded them."},
+    {"k": "?", "f": "Was / Were + subject + going to + base verb?", "e": "Were you going to tell me about the party?"}
+  ],
+  "table": {
+    "head": ["", "I / he / she / it", "you / we / they"],
+    "rows": [
+      ["+", "was going to leave", "were going to leave"],
+      ["-", "wasn't going to leave", "weren't going to leave"],
+      ["?", "Was ... going to leave?", "Were ... going to leave?"],
+      ["Short answer", "Yes, I was. / No, I wasn't.", "Yes, we were. / No, we weren't."]
+    ]
+  },
+  "signals": ["but", "instead", "then", "at the last minute", "I knew", "I thought", "last week", "yesterday", "earlier", "he said"],
+  "examples": {
+    "pos": [
+      "I was going to take the train, but I got a lift instead.",
+      "She was going to become a doctor before she discovered photography.",
+      "We were going to have a barbecue, but it poured with rain all day.",
+      "He said he was going to fix the tap at the weekend.",
+      "When the lights went out, I knew it was going to be a long night.",
+      "They were going to sell the house, but prices dropped.",
+      "I was going to suggest the Italian place on the corner."
+    ],
+    "neg": [
+      "I wasn't going to say anything, but she asked me directly.",
+      "We weren't going to buy a new sofa, but this one was half price.",
+      "He wasn't going to come to the reunion until his best friend called.",
+      "They weren't going to stay long, but they ended up talking until midnight.",
+      "She wasn't going to apply for the job at first.",
+      "I wasn't going to eat dessert, but the cheesecake looked amazing.",
+      "You weren't going to tell me about the accident, were you?"
+    ],
+    "q": [
+      "Were you going to invite me to the wedding?",
+      "What were you going to say before I interrupted you?",
+      "Was she going to study abroad last year?",
+      "Where were they going to live after the wedding?",
+      "Was it going to be a surprise?",
+      "Why weren't you going to tell your parents?"
+    ]
+  },
+  "mistakes": [
+    {"w": "I was going to called you, but I forgot.", "r": "I was going to call you, but I forgot.", "why": "Use the base verb after going to."},
+    {"w": "We was going to travel to Peru.", "r": "We were going to travel to Peru.", "why": "Use were with we, you and they."},
+    {"w": "She were going to study law.", "r": "She was going to study law.", "why": "Use was with I, he, she and it."},
+    {"w": "I am going to call you yesterday, but I didn't.", "r": "I was going to call you yesterday, but I didn't.", "why": "A past plan needs was going to, not am going to."},
+    {"w": "He was going to bought a new car.", "r": "He was going to buy a new car.", "why": "The verb after to stays in the base form."},
+    {"w": "You were going tell me?", "r": "Were you going to tell me?", "why": "Questions need inversion, and don't forget to."},
+    {"w": "I didn't was going to come.", "r": "I wasn't going to come.", "why": "Make the negative with wasn't, not didn't was."},
+    {"w": "They were go to sell the flat.", "r": "They were going to sell the flat.", "why": "The structure is were going to, not were go to."},
+    {"w": "I was going to went home early.", "r": "I was going to go home early.", "why": "Go, not went, after going to."},
+    {"w": "What you were going to say?", "r": "What were you going to say?", "why": "Wh- questions put was/were before the subject."},
+    {"w": "I was gonna call you. (in a formal email)", "r": "I was going to call you.", "why": "Gonna is spoken and informal; write going to in full."},
+    {"w": "She said she is going to resign, and she resigned last month.", "r": "She said she was going to resign, and she resigned last month.", "why": "In reported past speech, am/is going to usually becomes was going to."},
+    {"w": "I was going to calling you.", "r": "I was going to call you.", "why": "Use the base form, not -ing, after to."},
+    {"w": "Were he going to join us?", "r": "Was he going to join us?", "why": "Use was with he."},
+    {"w": "We weren't going to not stay.", "r": "We weren't going to stay.", "why": "One negative is enough."},
+    {"w": "I knew it is going to rain.", "r": "I knew it was going to rain.", "why": "After a past verb like knew, use was going to for a past prediction."},
+    {"w": "He was going to to start a business.", "r": "He was going to start a business.", "why": "Only one to is needed."},
+    {"w": "I was going to tell you, but I forget.", "r": "I was going to tell you, but I forgot.", "why": "The reason after but is also in the past."},
+    {"w": "Yes, I was going. (answer to 'Were you going to call?')", "r": "Yes, I was.", "why": "Short answers use was or wasn't alone."},
+    {"w": "They was going to visit us in May.", "r": "They were going to visit us in May.", "why": "They takes were."}
+  ],
+  "tips": [
+    "Think 'broken plan': if a plan existed but something got in the way, use was going to + but.",
+    "Was for I, he, she, it; were for you, we, they, exactly like the past of be.",
+    "After going to, the verb never changes: was going to buy, never was going to bought.",
+    "Use 'I was going to ask...' to make a request sound softer and more polite."
+  ],
+  "compare": [
+    {"a": "I'm going to visit Rome.", "b": "I was going to visit Rome.", "n": "The first is a current plan; the second was a plan in the past, often one that changed."},
+    {"a": "I was going to leave when the phone rang.", "b": "I was about to leave when the phone rang.", "n": "Was about to means the action was going to happen in the next moment."},
+    {"a": "She knew she would win.", "b": "She knew she was going to win.", "n": "Both express a past prediction; was going to often suggests evidence or certainty at that moment."}
+  ],
+  "quiz": [
+    {"q": "I ___ call you, but my phone battery died.", "o": ["am going to", "was going to", "will", "going to"], "a": 1, "why": "A past plan that didn't happen: was going to."},
+    {"q": "We ___ going to stay at a hotel, but my aunt invited us.", "o": ["was", "are", "were", "did"], "a": 2, "why": "Use were with we."},
+    {"q": "Which sentence is correct?", "o": ["She was going to bought a dress.", "She was going to buy a dress.", "She were going to buy a dress.", "She was going buy a dress."], "a": 1, "why": "Was + going to + base verb."},
+    {"q": "___ you going to tell me about your new job?", "o": ["Were", "Did", "Was", "Are"], "a": 0, "why": "Past question with you: Were you going to...?"},
+    {"q": "I ___ going to eat the last biscuit, I promise!", "o": ["didn't", "weren't", "don't", "wasn't"], "a": 3, "why": "Negative with I: wasn't going to."},
+    {"q": "The clouds were black. We knew it ___ rain.", "o": ["is going to", "was going to", "goes to", "going to"], "a": 1, "why": "A past prediction based on evidence."},
+    {"q": "He said he ___ start a podcast.", "o": ["was going to", "is going to started", "going to", "were going to"], "a": 0, "why": "Reported past plan: was going to."},
+    {"q": "What ___ you going to say before the phone rang?", "o": ["did", "was", "are", "were"], "a": 3, "why": "Were with you."},
+    {"q": "Which sentence shows a plan that changed?", "o": ["I'm going to learn French.", "I learnt French.", "I was going to learn French, but I chose Spanish.", "I learn French."], "a": 2, "why": "Was going to + but shows a changed plan."},
+    {"q": "They ___ to come, but we convinced them.", "o": ["weren't going", "wasn't going", "didn't going", "weren't go"], "a": 0, "why": "Negative with they: weren't going to."},
+    {"q": "Which word is wrong? 'I was going to visited my cousin.'", "o": ["was", "going", "visited", "my"], "a": 2, "why": "Use the base form visit after to."},
+    {"q": "I ___ ask whether you needed any help with the move.", "o": ["will going to", "am going to asked", "was gone to", "was going to"], "a": 3, "why": "Was going to softens a polite offer or question."},
+    {"q": "'Were you going to phone her?' 'Yes, I ___.'", "o": ["was going", "was", "did", "were"], "a": 1, "why": "Short answer: Yes, I was."},
+    {"q": "Which sentence is correct?", "o": ["We was going to move.", "We were going move.", "We going to move.", "We were going to move."], "a": 3, "why": "We + were + going to + base verb."},
+    {"q": "She ___ going to become a lawyer, but now she's a chef.", "o": ["was", "is", "were", "has"], "a": 0, "why": "Past plan with she: was going to."},
+    {"q": "I ___ going to go out, but I was too tired.", "o": ["am", "was", "will", "had"], "a": 1, "why": "A past intention that didn't happen."},
+    {"q": "When I saw the score, I knew our team ___ lose.", "o": ["was going to", "is going to", "will", "goes to"], "a": 0, "why": "A past prediction after knew."},
+    {"q": "Which is the best written form?", "o": ["I was gonna write", "I was going write", "I was going to write", "I were going to write"], "a": 2, "why": "In writing, use going to in full with was."},
+    {"q": "Where ___ the new airport going to be built before the plan was cancelled?", "o": ["were", "did", "is", "was"], "a": 3, "why": "The airport is singular: was."},
+    {"q": "Which sentence is correct?", "o": ["I didn't was going to come.", "I wasn't going to come.", "I wasn't going come.", "I not was going to come."], "a": 1, "why": "Wasn't going to + base verb."}
+  ],
+  "video": {
+    "hook": "How many times this week did you plan something that never happened? English has a perfect excuse machine for that.",
+    "story": "Tom had a wonderful plan for Saturday. He was going to clean the flat, go for a run and cook a healthy dinner. Then he sat on the sofa 'for five minutes'. Six episodes later, pizza boxes everywhere, his flatmate asks, 'Weren't you going to clean?' Tom smiles: 'I was going to... but the sofa had other plans.'",
+    "mnemonic": "Was going to, then came 'but': the plan got stuck in a rut!",
+    "outro": "Was or were going to + base verb: the future that lived in the past."
+  }
+}

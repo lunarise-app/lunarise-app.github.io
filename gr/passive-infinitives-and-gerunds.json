@@ -1,0 +1,485 @@
+{
+  "id": "passive-infinitives-and-gerunds",
+  "title": "Passive infinitives and gerunds",
+  "level": "C1",
+  "cat": "Passive",
+  "summary": "Passive infinitives (to be done, to have been done) and passive gerunds (being done, having been done) let us use the passive after verbs, adjectives and prepositions.",
+  "teacher": [
+    "Think about how you feel at work or university: 'I want to be taken seriously.' 'I hate being interrupted.' 'She was delighted to have been chosen.' These sentences express some of our deepest feelings about how other people treat us, and they all need a passive infinitive or a passive gerund. At C1 level, this is what lets you express subtle ideas about respect, recognition and experience with real precision.",
+    "Here's the core idea. Some verbs are followed by a to-infinitive (want, expect, hope, need, deserve), and some are followed by a gerund (enjoy, hate, avoid, remember, mind). Prepositions are always followed by a gerund. When the subject receives the action instead of doing it, you simply make that infinitive or gerund passive. 'I want to promote him' becomes 'He wants to be promoted.' 'I hate criticising people' becomes 'I hate being criticised.'",
+    "Let's build them. The passive infinitive is 'to be + past participle': 'to be invited', 'to be told'. For an earlier action, use the perfect passive infinitive: 'to have been + past participle': 'He seems to have been injured.' The passive gerund is 'being + past participle': 'being ignored', 'being asked'. For an earlier action, use 'having been + past participle': 'Having been warned, we took an umbrella.' Without 'to' after modals, it becomes simply 'be done' or 'have been done'.",
+    "Now the finer points. Choose infinitive or gerund according to the verb before it, exactly as in the active: 'avoid being seen', but 'hope to be seen'. After prepositions, always use the gerund: 'without being noticed', 'instead of being punished', 'the fear of being forgotten'. The perfect forms show that the passive action happened first: 'I don't remember having been told' is very formal; in everyday English 'I don't remember being told' is more natural. And watch the difference between 'I like being photographed' (by others) and 'I like photographing' (I do it).",
+    "Try this mini challenge: write about how you like to be treated. 'I love being surprised. I hate being kept waiting. I expect to be paid on time. I'd like to be given more responsibility.' These are honest, personal sentences, and they're perfect for job interviews, IELTS Speaking Part 3 and meaningful conversations."
+  ],
+  "uses": [
+    {
+      "t": "Passive infinitive after verbs",
+      "d": "Verbs like want, expect, hope, need, deserve, refuse.",
+      "e": "Everyone deserves to be treated with respect."
+    },
+    {
+      "t": "Passive gerund after verbs",
+      "d": "Verbs like hate, enjoy, avoid, mind, remember, risk.",
+      "e": "Most people don't enjoy being criticised in public."
+    },
+    {
+      "t": "Passive gerund after prepositions",
+      "d": "After, before, without, instead of, by, of, about.",
+      "e": "He left the room without being noticed."
+    },
+    {
+      "t": "Perfect passive infinitive",
+      "d": "An earlier passive action after seem, appear, claim, be said.",
+      "e": "The documents appear to have been altered."
+    },
+    {
+      "t": "Perfect passive gerund",
+      "d": "An earlier passive action, often at the start of a sentence.",
+      "e": "Having been rejected twice, she finally got the job."
+    },
+    {
+      "t": "Passive infinitive after adjectives and nouns",
+      "d": "Happy to be, the first to be, nothing to be done.",
+      "e": "She was the first woman to be elected mayor of the city."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Verb + to be + past participle / Verb or preposition + being + past participle",
+      "e": "I hope to be selected for the team."
+    },
+    {
+      "k": "-",
+      "f": "Verb + not to be + past participle / not being + past participle",
+      "e": "He asked not to be disturbed."
+    },
+    {
+      "k": "?",
+      "f": "Auxiliary + subject + verb + to be / being + past participle?",
+      "e": "Do you mind being recorded during the interview?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "Infinitive",
+      "Gerund"
+    ],
+    "rows": [
+      [
+        "Active",
+        "to invite",
+        "inviting"
+      ],
+      [
+        "Passive",
+        "to be invited",
+        "being invited"
+      ],
+      [
+        "Perfect active",
+        "to have invited",
+        "having invited"
+      ],
+      [
+        "Perfect passive",
+        "to have been invited",
+        "having been invited"
+      ]
+    ]
+  },
+  "signals": [
+    "want to be",
+    "expect to be",
+    "hate being",
+    "avoid being",
+    "without being",
+    "seems to have been",
+    "having been",
+    "deserve to be",
+    "the first to be"
+  ],
+  "examples": {
+    "pos": [
+      "I'd love to be invited to speak at the conference.",
+      "She hates being told what to do.",
+      "The new law is expected to be passed next week.",
+      "After being stuck in traffic for hours, we finally arrived.",
+      "The suspect claims to have been threatened by the police.",
+      "Having been trained in Germany, he speaks fluent German.",
+      "This problem needs to be solved immediately."
+    ],
+    "neg": [
+      "He asked not to be named in the article.",
+      "Nobody likes being ignored.",
+      "They managed to escape without being seen.",
+      "I don't remember being told about the meeting.",
+      "The document doesn't seem to have been signed.",
+      "She was disappointed not to have been chosen.",
+      "Children shouldn't be afraid of being laughed at for asking questions."
+    ],
+    "q": [
+      "Do you enjoy being the centre of attention?",
+      "Would you like to be promoted to manager?",
+      "How does it feel to be recognised in the street?",
+      "Do you mind being called by your nickname?",
+      "Does the car seem to have been damaged?",
+      "Are you worried about being replaced by AI?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "I want to promote this year.",
+      "r": "I want to be promoted this year.",
+      "why": "You receive the promotion: use to be + participle."
+    },
+    {
+      "w": "She hates criticising by her boss.",
+      "r": "She hates being criticised by her boss.",
+      "why": "She receives the criticism: being + participle."
+    },
+    {
+      "w": "He left without to be seen.",
+      "r": "He left without being seen.",
+      "why": "After a preposition, use the gerund."
+    },
+    {
+      "w": "I expect being paid on Friday.",
+      "r": "I expect to be paid on Friday.",
+      "why": "Expect is followed by a to-infinitive."
+    },
+    {
+      "w": "Nobody likes be ignored.",
+      "r": "Nobody likes being ignored.",
+      "why": "Use being + participle after like."
+    },
+    {
+      "w": "The car seems to be stolen last night.",
+      "r": "The car seems to have been stolen last night.",
+      "why": "An earlier passive action needs to have been."
+    },
+    {
+      "w": "Having warned, we took an umbrella.",
+      "r": "Having been warned, we took an umbrella.",
+      "why": "We received the warning: having been + participle."
+    },
+    {
+      "w": "She deserves to be give a prize.",
+      "r": "She deserves to be given a prize.",
+      "why": "Use the past participle given."
+    },
+    {
+      "w": "I don't mind to be photographed.",
+      "r": "I don't mind being photographed.",
+      "why": "Mind is followed by a gerund."
+    },
+    {
+      "w": "He was the first person to elected.",
+      "r": "He was the first person to be elected.",
+      "why": "Add be: to be elected."
+    },
+    {
+      "w": "They avoided to be caught.",
+      "r": "They avoided being caught.",
+      "why": "Avoid takes a gerund."
+    },
+    {
+      "w": "I hope being chosen for the role.",
+      "r": "I hope to be chosen for the role.",
+      "why": "Hope takes a to-infinitive."
+    },
+    {
+      "w": "He asked to not be disturbed.",
+      "r": "He asked not to be disturbed.",
+      "why": "Standard formal order: not to be."
+    },
+    {
+      "w": "After been interviewed, I felt relieved.",
+      "r": "After being interviewed, I felt relieved.",
+      "why": "After a preposition, use being, not been."
+    },
+    {
+      "w": "The house needs to paint.",
+      "r": "The house needs to be painted.",
+      "why": "The house receives the action: to be + participle."
+    },
+    {
+      "w": "She was upset about not being invite.",
+      "r": "She was upset about not being invited.",
+      "why": "Use the past participle invited."
+    },
+    {
+      "w": "He claims to have been attack.",
+      "r": "He claims to have been attacked.",
+      "why": "Use the past participle attacked."
+    },
+    {
+      "w": "I can't stand being keeping waiting.",
+      "r": "I can't stand being kept waiting.",
+      "why": "Being + past participle kept."
+    },
+    {
+      "w": "Being rejected twice, she gave up.",
+      "r": "Having been rejected twice, she gave up.",
+      "why": "An earlier completed action: having been + participle."
+    },
+    {
+      "w": "I'm afraid of be forgotten.",
+      "r": "I'm afraid of being forgotten.",
+      "why": "After of, use the gerund being."
+    }
+  ],
+  "tips": [
+    "First ask: does the subject do it or receive it? Receive = passive.",
+    "Then ask: does the verb before take TO or -ING? Use the same in the passive.",
+    "Prepositions always want -ING: without being seen, instead of being fired.",
+    "Earlier action? Add HAVE BEEN or HAVING BEEN.",
+    "Collect feeling phrases: hate being..., love being..., deserve to be..., expect to be..."
+  ],
+  "compare": [
+    {
+      "a": "I like taking photos.",
+      "b": "I like being photographed.",
+      "n": "I do the action versus others do it to me."
+    },
+    {
+      "a": "He seems to be ignored.",
+      "b": "He seems to have been ignored.",
+      "n": "Present situation versus an earlier passive action."
+    },
+    {
+      "a": "I remember telling him.",
+      "b": "I remember being told.",
+      "n": "Active (I told him) versus passive gerund (someone told me)."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Everyone wants ___ fairly.",
+      "o": [
+        "to treat",
+        "to be treated",
+        "being treated",
+        "be treated"
+      ],
+      "a": 1,
+      "why": "Want + passive infinitive."
+    },
+    {
+      "q": "She hates ___ in front of her colleagues.",
+      "o": [
+        "being criticised",
+        "to criticise",
+        "criticising",
+        "be criticised"
+      ],
+      "a": 0,
+      "why": "She receives the action: being + participle."
+    },
+    {
+      "q": "He escaped without ___.",
+      "o": [
+        "to be noticed",
+        "be noticed",
+        "being noticed",
+        "noticed"
+      ],
+      "a": 2,
+      "why": "After a preposition: being + participle."
+    },
+    {
+      "q": "The painting appears ___ in the 1990s.",
+      "o": [
+        "to restore",
+        "to be restoring",
+        "being restored",
+        "to have been restored"
+      ],
+      "a": 3,
+      "why": "Earlier passive action: to have been + participle."
+    },
+    {
+      "q": "___ warned about the storm, we stayed indoors.",
+      "o": [
+        "Having warned",
+        "Having been warned",
+        "Being warn",
+        "To be warned"
+      ],
+      "a": 1,
+      "why": "Earlier passive action: having been + participle."
+    },
+    {
+      "q": "Do you mind ___ by your first name?",
+      "o": [
+        "being called",
+        "to be called",
+        "calling",
+        "be called"
+      ],
+      "a": 0,
+      "why": "Mind + gerund; you receive the action."
+    },
+    {
+      "q": "This report needs ___ by Friday.",
+      "o": [
+        "finishing to",
+        "to finish",
+        "to be finished",
+        "be finished"
+      ],
+      "a": 2,
+      "why": "Need + passive infinitive."
+    },
+    {
+      "q": "She was the first woman ___ president of the club.",
+      "o": [
+        "electing",
+        "being elect",
+        "to elect",
+        "to be elected"
+      ],
+      "a": 3,
+      "why": "The first + passive infinitive."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "I avoid to be seen.",
+        "I avoid being seen.",
+        "I avoid be seen.",
+        "I avoid been seen."
+      ],
+      "a": 1,
+      "why": "Avoid + passive gerund."
+    },
+    {
+      "q": "I expect ___ for the extra hours.",
+      "o": [
+        "to be paid",
+        "being paid",
+        "to pay",
+        "paid"
+      ],
+      "a": 0,
+      "why": "Expect + passive infinitive."
+    },
+    {
+      "q": "He asked ___ disturbed during the exam.",
+      "o": [
+        "to not been",
+        "not being",
+        "not to be",
+        "no to be"
+      ],
+      "a": 2,
+      "why": "Negative passive infinitive: not to be."
+    },
+    {
+      "q": "I can't stand ___ waiting.",
+      "o": [
+        "to be keeping",
+        "keeping",
+        "be kept",
+        "being kept"
+      ],
+      "a": 3,
+      "why": "Can't stand + passive gerund."
+    },
+    {
+      "q": "The witness claims ___ money to stay silent.",
+      "o": [
+        "to have been offered",
+        "to offer",
+        "having offered",
+        "to be offering"
+      ],
+      "a": 0,
+      "why": "Earlier passive action: to have been offered."
+    },
+    {
+      "q": "Which sentence means others photograph me?",
+      "o": [
+        "I love photographing.",
+        "I love being photographed.",
+        "I love to photograph.",
+        "I loved photographing."
+      ],
+      "a": 1,
+      "why": "Being photographed = passive."
+    },
+    {
+      "q": "Many workers are afraid of ___ by robots.",
+      "o": [
+        "replacing",
+        "to be replaced",
+        "being replaced",
+        "be replaced"
+      ],
+      "a": 2,
+      "why": "Preposition of + passive gerund."
+    },
+    {
+      "q": "The suspect is believed ___ by a friend.",
+      "o": [
+        "to hide",
+        "being hidden",
+        "to hiding",
+        "to have been hidden"
+      ],
+      "a": 3,
+      "why": "Earlier passive action after a reporting verb."
+    },
+    {
+      "q": "Which sentence is NOT correct?",
+      "o": [
+        "She deserves to be thanked.",
+        "She avoids to be thanked.",
+        "She hopes to be thanked.",
+        "She enjoys being thanked."
+      ],
+      "a": 1,
+      "why": "Avoid takes a gerund: avoids being thanked."
+    },
+    {
+      "q": "After ___ for two hours, the patient was sent home.",
+      "o": [
+        "being examined",
+        "examining",
+        "to be examined",
+        "been examined"
+      ],
+      "a": 0,
+      "why": "After + passive gerund."
+    },
+    {
+      "q": "The children were excited ___ to the zoo.",
+      "o": [
+        "being taking",
+        "taking",
+        "to be taken",
+        "to take them"
+      ],
+      "a": 2,
+      "why": "Adjective + passive infinitive."
+    },
+    {
+      "q": "I don't remember ___ about the price change.",
+      "o": [
+        "to tell",
+        "telling",
+        "to be telling",
+        "being told"
+      ],
+      "a": 3,
+      "why": "Remember (a past experience) + passive gerund."
+    }
+  ],
+  "video": {
+    "hook": "Do you love being surprised, but hate being ignored? Then you already need this grammar!",
+    "story": "Meet Max the cat. Max loves being stroked, hates being bathed and expects to be fed at exactly six. Yesterday he escaped without being seen and came back looking like he had been chased by a dog. His owner sighs: 'He appears to have been in a fight.' Max just yawns. He deserves to be spoiled.",
+    "mnemonic": "TO BE done or BEING done: let the first verb choose which one.",
+    "outro": "Infinitive or gerund? Ask the verb. Passive? Add be or being plus V3."
+  }
+}

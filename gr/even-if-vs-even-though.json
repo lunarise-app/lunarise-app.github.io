@@ -1,0 +1,483 @@
+{
+  "id": "even-if-vs-even-though",
+  "title": "Even if vs even though",
+  "level": "B2",
+  "cat": "Conditionals",
+  "summary": "Even though introduces a real fact that doesn't change the result; even if introduces a possible or imaginary condition that wouldn't change the result.",
+  "teacher": [
+    "These two phrases look almost identical, but they live in different worlds. 'Even though it's raining, we're going for a walk' describes reality: it IS raining. 'Even if it rains, we'll go for a walk' describes a possibility: maybe it will rain, maybe not, but it doesn't matter. Choosing correctly shows that you really understand English logic, and examiners love testing this pair.",
+    "Let's start with even though. It is a stronger version of although. It introduces a fact, something true, and says the result is surprising or unexpected. 'Even though she's a millionaire, she drives an old car.' She really is a millionaire. Use it to express contrast with real situations in the present or past: 'Even though I studied all night, I failed.'",
+    "Even if is a stronger version of if. It introduces a condition, real or imaginary, and says the result will not change, whatever happens. 'Even if you apologise, I won't forgive you.' We don't know if you will apologise. It follows conditional grammar: present for the future ('Even if it rains, we'll go'), past for imaginary ('Even if I had the money, I wouldn't buy it'), and past perfect for the unreal past ('Even if you had warned me, I would have gone').",
+    "The easiest test is this question: is the information definitely true? If yes, use even though. If it's uncertain or imagined, use even if. Remember too that, unlike if, even though is never followed by would in a conditional pattern; it just takes normal tenses. Both clauses can come first, followed by a comma, or second, normally without one. In speech, natives stress the word even to show emotion: 'EVEN if you pay me, I won't do it!'",
+    "Practise by making two sentences about the same topic. 'Even though I'm tired, I'm going to the gym' (I am tired). 'Even if I'm tired after work, I'll go to the gym' (I might be tired). Saying both versions side by side trains your brain to feel the difference between reality and possibility, and soon you'll choose correctly without stopping to think."
+  ],
+  "uses": [
+    {
+      "t": "Surprising contrast with a fact (even though)",
+      "d": "Something true that doesn't change the result.",
+      "e": "Even though he was ill, he went to work."
+    },
+    {
+      "t": "Unchanged result in a possible future (even if)",
+      "d": "Whatever happens, the result is the same.",
+      "e": "Even if it snows, the flight will leave."
+    },
+    {
+      "t": "Imaginary situations (even if)",
+      "d": "Even if + past simple, would + verb.",
+      "e": "Even if I were rich, I wouldn't buy a yacht."
+    },
+    {
+      "t": "Unreal past (even if)",
+      "d": "Even if + past perfect, would have + past participle.",
+      "e": "Even if we had left earlier, we would have missed the train."
+    },
+    {
+      "t": "Strong determination",
+      "d": "Showing that nothing will change your mind.",
+      "e": "I'm going to finish this marathon even if it takes all day."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Even though + fact, result / Even if + condition (present/past), will/would + verb",
+      "e": "Even though it was late, we stayed at the party."
+    },
+    {
+      "k": "-",
+      "f": "Even though / even if + subject + negative verb, result",
+      "e": "Even if you don't like the food, try a little."
+    },
+    {
+      "k": "?",
+      "f": "Will / Would + subject + base verb + even if ...? / Why + question + even though ...?",
+      "e": "Would you still go even if it rained all day?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "even though",
+      "even if"
+    ],
+    "rows": [
+      [
+        "Is it true?",
+        "Yes, it's a fact.",
+        "Maybe, or it's imaginary."
+      ],
+      [
+        "Similar to",
+        "although (stronger)",
+        "if (stronger)"
+      ],
+      [
+        "Present / future",
+        "Even though it's raining, we're out.",
+        "Even if it rains, we'll go out."
+      ],
+      [
+        "Imaginary",
+        "not used",
+        "Even if I had time, I wouldn't go."
+      ],
+      [
+        "Past",
+        "Even though I studied, I failed.",
+        "Even if I had studied, I would have failed."
+      ]
+    ]
+  },
+  "signals": [
+    "still",
+    "anyway",
+    "whatever happens",
+    "no matter what",
+    "although",
+    "despite",
+    "nevertheless"
+  ],
+  "examples": {
+    "pos": [
+      "Even though I'd seen the film before, I enjoyed it again.",
+      "Even if it rains, the concert will go ahead.",
+      "She went to the interview even though she had a terrible cold.",
+      "Even if you offered me double, I would say no.",
+      "Even though the hotel was expensive, it was worth every penny.",
+      "I'll support you even if everyone else disagrees.",
+      "Even if we had taken a taxi, we would have been late."
+    ],
+    "neg": [
+      "Even though he didn't study, he passed the exam.",
+      "Even if you don't agree with her, you should listen to her.",
+      "I couldn't sleep even though I wasn't worried about anything.",
+      "Even if the shop isn't busy, they never open the second till.",
+      "Even though she doesn't speak Spanish, she understood the film.",
+      "We won't change the date even if the speaker can't come.",
+      "Even if I hadn't been tired, I wouldn't have gone out."
+    ],
+    "q": [
+      "Would you still live here even if you won the lottery?",
+      "Why did you go out even though you were ill?",
+      "Will they still have the picnic even if it's cold?",
+      "Why is she smiling even though she lost the match?",
+      "Would you tell the truth even if it hurt someone?",
+      "Did you finish the race even though your knee hurt?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "Even if it's raining right now, we're going out.",
+      "r": "Even though it's raining right now, we're going out.",
+      "why": "It is a fact that it's raining, so use even though."
+    },
+    {
+      "w": "Even though it rains tomorrow, we'll play.",
+      "r": "Even if it rains tomorrow, we'll play.",
+      "why": "Tomorrow's rain is uncertain, so use even if."
+    },
+    {
+      "w": "Even if it will rain, we'll go.",
+      "r": "Even if it rains, we'll go.",
+      "why": "Use the present simple after even if, not will."
+    },
+    {
+      "w": "Even though I would have money, I wouldn't buy it.",
+      "r": "Even if I had money, I wouldn't buy it.",
+      "why": "Imaginary situations use even if + past simple."
+    },
+    {
+      "w": "Even I studied hard, I failed.",
+      "r": "Even though I studied hard, I failed.",
+      "why": "Even alone can't join clauses; use even though."
+    },
+    {
+      "w": "Even though she is rich, but she lives simply.",
+      "r": "Even though she is rich, she lives simply.",
+      "why": "Don't use but with even though."
+    },
+    {
+      "w": "Even if I were you, I would go.",
+      "r": "If I were you, I would go.",
+      "why": "The advice phrase is If I were you, without even."
+    },
+    {
+      "w": "Even though tired, I went to work.",
+      "r": "Even though I was tired, I went to work.",
+      "why": "Even though needs a full clause with a subject and verb."
+    },
+    {
+      "w": "Evenif you ask, I won't tell you.",
+      "r": "Even if you ask, I won't tell you.",
+      "why": "Even if is two words."
+    },
+    {
+      "w": "Even if I had known, I would come.",
+      "r": "Even if I had known, I would have come.",
+      "why": "Past perfect condition needs would have + past participle."
+    },
+    {
+      "w": "Even though the weather is bad tomorrow, we'll travel.",
+      "r": "Even if the weather is bad tomorrow, we'll travel.",
+      "why": "Future weather is not a fact; use even if."
+    },
+    {
+      "w": "Even if he was my brother, I didn't trust him.",
+      "r": "Even though he was my brother, I didn't trust him.",
+      "why": "He really was my brother: a fact, so even though."
+    },
+    {
+      "w": "Even though you will apologise, I won't forgive you.",
+      "r": "Even if you apologise, I won't forgive you.",
+      "why": "A possible future action uses even if + present."
+    },
+    {
+      "w": "I love her even if she's very stubborn.",
+      "r": "I love her even though she's very stubborn.",
+      "why": "Her stubbornness is a known fact: even though."
+    },
+    {
+      "w": "Even if she didn't feel well yesterday, she came.",
+      "r": "Even though she didn't feel well yesterday, she came.",
+      "why": "A real past fact needs even though."
+    },
+    {
+      "w": "Even though I'd had more time, I wouldn't have finished.",
+      "r": "Even if I'd had more time, I wouldn't have finished.",
+      "why": "An unreal past condition uses even if."
+    },
+    {
+      "w": "Even so it was cold, we swam.",
+      "r": "Even though it was cold, we swam.",
+      "why": "Even so is an adverb; to join clauses use even though."
+    },
+    {
+      "w": "Even if you don't likes it, eat it.",
+      "r": "Even if you don't like it, eat it.",
+      "why": "After don't, use the base verb."
+    },
+    {
+      "w": "Even if he's my boss, I disagree with him on this.",
+      "r": "Even though he's my boss, I disagree with him on this.",
+      "why": "He really is my boss: a fact, so use even though."
+    },
+    {
+      "w": "Even if I lived in Paris, I won't learn French.",
+      "r": "Even if I lived in Paris, I wouldn't learn French.",
+      "why": "Imaginary condition + would, not will."
+    }
+  ],
+  "tips": [
+    "Fact? Even though. Possibility or imagination? Even if.",
+    "Even though = strong although. Even if = strong if.",
+    "Even if follows conditional rules: no will after it; past for imaginary.",
+    "Never add but after even though: one connector is enough.",
+    "Ask yourself: Do I know it's true? Yes → though. No → if."
+  ],
+  "compare": [
+    {
+      "a": "Even though it's raining, I'm going out.",
+      "b": "Even if it rains, I'll go out.",
+      "n": "It is raining (fact) vs it might rain (possibility)."
+    },
+    {
+      "a": "Even though he's rich, he's unhappy.",
+      "b": "Even if he were rich, he'd be unhappy.",
+      "n": "He is rich (fact) vs he isn't rich (imaginary)."
+    },
+    {
+      "a": "Even though I left early, I was late.",
+      "b": "Even if I had left early, I would have been late.",
+      "n": "I left early (fact) vs I didn't leave early (unreal past)."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "___ it's raining, the children are playing outside.",
+      "o": [
+        "Even if",
+        "Even though",
+        "Even",
+        "Unless"
+      ],
+      "a": 1,
+      "why": "It is raining now: a fact."
+    },
+    {
+      "q": "___ it rains tomorrow, the match will be played.",
+      "o": [
+        "Even if",
+        "Even though",
+        "Although",
+        "Even so"
+      ],
+      "a": 0,
+      "why": "Tomorrow's rain is uncertain."
+    },
+    {
+      "q": "Even if you ___ me a million pounds, I wouldn't do it.",
+      "o": [
+        "give",
+        "will give",
+        "would give",
+        "gave"
+      ],
+      "a": 3,
+      "why": "Imaginary: past simple + would."
+    },
+    {
+      "q": "She passed ___ she didn't study at all.",
+      "o": [
+        "even if",
+        "unless",
+        "even though",
+        "in case"
+      ],
+      "a": 2,
+      "why": "She really didn't study: fact."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Even if it will snow, we'll go.",
+        "Even if it snows, we'll go.",
+        "Even though it snows tomorrow, we'll go.",
+        "Even it snows, we'll go."
+      ],
+      "a": 1,
+      "why": "Even if + present simple for a possible future."
+    },
+    {
+      "q": "'Even if I had the time, I wouldn't go.' Do I have the time?",
+      "o": [
+        "Yes",
+        "Maybe",
+        "Definitely",
+        "No"
+      ],
+      "a": 3,
+      "why": "Past simple after even if = imaginary."
+    },
+    {
+      "q": "Even though he ___ my best friend, he didn't help me.",
+      "o": [
+        "is",
+        "was",
+        "would be",
+        "were"
+      ],
+      "a": 1,
+      "why": "A past fact: was."
+    },
+    {
+      "q": "Even if we ___ earlier, we would have missed the bus.",
+      "o": [
+        "left",
+        "would leave",
+        "had left",
+        "leave"
+      ],
+      "a": 2,
+      "why": "Unreal past: past perfect."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Even though she's tired, she's still working.",
+        "Even though she's tired, but she's working.",
+        "Even if she's tired right now, she's working.",
+        "Even she's tired, she's working."
+      ],
+      "a": 0,
+      "why": "Fact + even though, no but."
+    },
+    {
+      "q": "I'll finish this project ___ I have to work all night.",
+      "o": [
+        "even though",
+        "even if",
+        "although",
+        "even so"
+      ],
+      "a": 1,
+      "why": "A possible condition: even if."
+    },
+    {
+      "q": "Even though is closest in meaning to...",
+      "o": [
+        "if",
+        "unless",
+        "although",
+        "in case"
+      ],
+      "a": 2,
+      "why": "Even though = a stronger although."
+    },
+    {
+      "q": "Even if is closest in meaning to...",
+      "o": [
+        "whether or not",
+        "because",
+        "so that",
+        "although"
+      ],
+      "a": 0,
+      "why": "Even if = whatever happens."
+    },
+    {
+      "q": "___ I've lived here for years, I still get lost.",
+      "o": [
+        "Even if",
+        "Even",
+        "In case",
+        "Even though"
+      ],
+      "a": 3,
+      "why": "I have lived here: a fact."
+    },
+    {
+      "q": "Even if I lived next door, I ___ visit him.",
+      "o": [
+        "won't",
+        "don't",
+        "wouldn't",
+        "didn't"
+      ],
+      "a": 2,
+      "why": "Imaginary result: wouldn't."
+    },
+    {
+      "q": "Which shows a real fact?",
+      "o": [
+        "Even if he calls, I won't answer.",
+        "Even though he called, I didn't answer.",
+        "Even if he called, I wouldn't answer.",
+        "Even if he had called, I wouldn't have answered."
+      ],
+      "a": 1,
+      "why": "Even though + real past fact."
+    },
+    {
+      "q": "We'll go hiking even if the weather ___ perfect.",
+      "o": [
+        "won't be",
+        "isn't",
+        "wasn't",
+        "wouldn't be"
+      ],
+      "a": 1,
+      "why": "Present simple after even if for the future."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Even though I would know, I wouldn't tell.",
+        "Even if I knew, I won't tell.",
+        "Even if I knew, I wouldn't tell.",
+        "Even though I knew, I wouldn't told."
+      ],
+      "a": 2,
+      "why": "Imaginary: even if + past, wouldn't + verb."
+    },
+    {
+      "q": "She loves the city ___ it's noisy and expensive.",
+      "o": [
+        "even though",
+        "even if",
+        "unless",
+        "as long as"
+      ],
+      "a": 0,
+      "why": "The city really is noisy: fact."
+    },
+    {
+      "q": "Even if you ___ agree, please respect my decision.",
+      "o": [
+        "won't",
+        "didn't",
+        "wouldn't",
+        "don't"
+      ],
+      "a": 3,
+      "why": "Present simple: don't."
+    },
+    {
+      "q": "'Even though it was late, we kept talking.' Was it late?",
+      "o": [
+        "No",
+        "Maybe",
+        "We don't know",
+        "Yes"
+      ],
+      "a": 3,
+      "why": "Even though introduces a fact."
+    }
+  ],
+  "video": {
+    "hook": "'Even if it rains' and 'even though it rains': one word changes reality into imagination. Can you feel it?",
+    "story": "Two umbrellas wait by the door. Though the umbrella only opens when it's REALLY raining: 'Even though it's pouring, we're going out!' If the umbrella opens just in imagination: 'Even if it rains tomorrow, we'll go out.' One morning Though looks outside: sunshine. He stays closed. If opens anyway, dreaming of storms.",
+    "mnemonic": "THOUGH is TRUE; IF is IMAGINED.",
+    "outro": "Fact? Even though. Maybe or imaginary? Even if. Either way, the result stays the same."
+  }
+}

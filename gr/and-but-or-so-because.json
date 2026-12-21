@@ -1,0 +1,476 @@
+{
+  "id": "and-but-or-so-because",
+  "title": "And, but, or, so, because",
+  "level": "A1",
+  "cat": "Basics",
+  "summary": "And, but, or, so and because are linking words that join ideas: and adds, but contrasts, or gives a choice, so shows a result and because gives a reason.",
+  "teacher": [
+    "Listen to a beginner: 'I like coffee. I don't like tea. I'm tired. I go to bed.' Now listen to a confident speaker: 'I like coffee, but I don't like tea. I'm tired, so I'm going to bed.' The difference is five little words. And, but, or, so and because glue your ideas together and make your English flow. They are essential for conversation, emails and every writing task in exams like IELTS.",
+    "Each word has its own job. And adds information: 'I play the guitar and the piano.' But shows a contrast or surprise: 'The hotel was cheap but clean.' Or gives a choice: 'Would you like tea or coffee?' So shows a result: 'It was raining, so we stayed at home.' Because gives a reason: 'We stayed at home because it was raining.' Notice that so and because are like two sides of one coin.",
+    "Using them is simple. Put the linking word between two ideas. And, but, or and so usually go in the middle of the sentence: idea one, link, idea two. Before but and so, we often use a comma when the two parts are full sentences: 'I called her, but she didn't answer.' Because answers the question 'Why?', and the reason comes after it: 'I'm happy because I passed my exam.'",
+    "Now the important details. So introduces the result, and because introduces the reason, so don't mix them: 'I was hungry, so I ate', but 'I ate because I was hungry'. In negative sentences, we normally use or, not and: 'I don't like tea or coffee.' In formal writing, try not to start a sentence with and, but or so, although native speakers often do it in speech. Because alone cannot be a full sentence in writing: 'Because I was tired.' is incomplete.",
+    "Here's a simple challenge: tell me about your day in five sentences, using each of the five words once. 'I got up early because I had a meeting, so I was tired.' You will instantly sound more fluent. These small connectors are your bridge from simple sentences to real conversation. Keep building those bridges!"
+  ],
+  "uses": [
+    {
+      "t": "And: adding",
+      "d": "Joins similar ideas or adds more information.",
+      "e": "My sister is a doctor and my brother is a pilot."
+    },
+    {
+      "t": "But: contrast",
+      "d": "Shows a difference or something surprising.",
+      "e": "The flat is small but very comfortable."
+    },
+    {
+      "t": "Or: choice",
+      "d": "Gives alternatives; also used in negatives.",
+      "e": "Do you want pasta or pizza?"
+    },
+    {
+      "t": "So: result",
+      "d": "Shows what happens because of the first idea.",
+      "e": "I missed the bus, so I took a taxi."
+    },
+    {
+      "t": "Because: reason",
+      "d": "Explains why something happens.",
+      "e": "She's learning English because she wants to study in London."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Clause 1 + and / but / or / so / because + clause 2",
+      "e": "It was late, so we went home."
+    },
+    {
+      "k": "-",
+      "f": "Negative clause + or (for two negatives) / + but / because + clause",
+      "e": "I don't eat meat or fish."
+    },
+    {
+      "k": "?",
+      "f": "Question + or + option? / Why...? - Because + reason",
+      "e": "Do you want to walk or take the bus?"
+    }
+  ],
+  "table": {
+    "head": [
+      "Word",
+      "Job",
+      "Example"
+    ],
+    "rows": [
+      [
+        "and",
+        "adds",
+        "I like reading and swimming."
+      ],
+      [
+        "but",
+        "contrasts",
+        "It's old but beautiful."
+      ],
+      [
+        "or",
+        "gives a choice",
+        "Tea or coffee?"
+      ],
+      [
+        "so",
+        "result",
+        "I was ill, so I stayed in bed."
+      ],
+      [
+        "because",
+        "reason",
+        "I stayed in bed because I was ill."
+      ]
+    ]
+  },
+  "signals": [
+    "and",
+    "but",
+    "or",
+    "so",
+    "because",
+    "Why?"
+  ],
+  "examples": {
+    "pos": [
+      "I bought some bread and cheese on the way home.",
+      "The test was difficult, but I passed it.",
+      "You can pay by card or in cash.",
+      "It was my mum's birthday, so we went out for dinner.",
+      "He's wearing a coat because it's cold outside.",
+      "My phone was dead, so I couldn't call you.",
+      "She loves her job because her colleagues are so friendly."
+    ],
+    "neg": [
+      "I don't like horror films or thrillers.",
+      "He wanted to come, but he didn't have time.",
+      "We didn't go to the beach because it was raining.",
+      "The shop was closed, so I didn't buy any milk.",
+      "She doesn't drink tea or coffee in the evening.",
+      "I studied hard, but I didn't pass the exam.",
+      "They can't come to the party because their son is ill."
+    ],
+    "q": [
+      "Do you prefer the mountains or the beach?",
+      "Why are you smiling? Is it because of the good news?",
+      "Did you call him, or did you send an email?",
+      "Shall we eat now or after the film?",
+      "Did you leave early because of the traffic?",
+      "Are you coming with us, or are you staying at home?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "I was tired, because I went to bed.",
+      "r": "I was tired, so I went to bed.",
+      "why": "Going to bed is the result: use so."
+    },
+    {
+      "w": "I ate a sandwich so I was hungry.",
+      "r": "I ate a sandwich because I was hungry.",
+      "why": "Being hungry is the reason: use because."
+    },
+    {
+      "w": "I don't like cats and dogs.",
+      "r": "I don't like cats or dogs.",
+      "why": "In negative sentences, use or to join two items."
+    },
+    {
+      "w": "The car is old and it works perfectly.",
+      "r": "The car is old, but it works perfectly.",
+      "why": "A contrast needs but."
+    },
+    {
+      "w": "Because I was late.",
+      "r": "I took a taxi because I was late.",
+      "why": "Because needs a main clause to be a full sentence."
+    },
+    {
+      "w": "Do you want tea and coffee? (a choice)",
+      "r": "Do you want tea or coffee?",
+      "why": "For a choice, use or."
+    },
+    {
+      "w": "I stayed home because of I was sick.",
+      "r": "I stayed home because I was sick.",
+      "why": "Because + clause; because of + noun."
+    },
+    {
+      "w": "I have a cat but a dog.",
+      "r": "I have a cat and a dog.",
+      "why": "There is no contrast; you are just adding, so use and."
+    },
+    {
+      "w": "It was cold so that I wore a hat.",
+      "r": "It was cold, so I wore a hat.",
+      "why": "For a simple result, use so."
+    },
+    {
+      "w": "I like football, but I like tennis too.",
+      "r": "I like football and I like tennis too.",
+      "why": "Two similar ideas: use and."
+    },
+    {
+      "w": "I can't swim and ski.",
+      "r": "I can't swim or ski.",
+      "why": "Use or after a negative verb."
+    },
+    {
+      "w": "He was ill, so he went to work.",
+      "r": "He was ill, but he went to work.",
+      "why": "This is a surprising contrast: use but."
+    },
+    {
+      "w": "We went to the park because it was sunny day.",
+      "r": "We went to the park because it was a sunny day.",
+      "why": "A singular countable noun needs a."
+    },
+    {
+      "w": "Why you are sad? Because I lost my keys.",
+      "r": "Why are you sad? Because I lost my keys.",
+      "why": "In questions, be goes before the subject."
+    },
+    {
+      "w": "I was late because the traffic.",
+      "r": "I was late because of the traffic.",
+      "why": "Before a noun, use because of."
+    },
+    {
+      "w": "It's expensive, so I will buy it.",
+      "r": "It's expensive, but I will buy it.",
+      "why": "A contrast needs but."
+    },
+    {
+      "w": "Do you live in a house and a flat?",
+      "r": "Do you live in a house or a flat?",
+      "why": "For a choice between two, use or."
+    },
+    {
+      "w": "I missed the train so I am late so I am sorry.",
+      "r": "I missed the train, so I'm late. I'm sorry.",
+      "why": "Don't chain several so's; split the sentence."
+    },
+    {
+      "w": "She speaks French, and but not German.",
+      "r": "She speaks French, but not German.",
+      "why": "Use only one linking word."
+    },
+    {
+      "w": "I'm happy so I passed my test.",
+      "r": "I'm happy because I passed my test.",
+      "why": "Passing is the reason: use because."
+    }
+  ],
+  "tips": [
+    "So points forward to the result; because points back to the reason.",
+    "Negatives prefer or: I don't eat meat or fish.",
+    "Use a comma before but and so when they join two full sentences.",
+    "Because + subject + verb; because of + noun."
+  ],
+  "compare": [
+    {
+      "a": "It rained, so we stayed in.",
+      "b": "We stayed in because it rained.",
+      "n": "Same meaning: so introduces the result; because introduces the reason."
+    },
+    {
+      "a": "I like tea and coffee.",
+      "b": "I don't like tea or coffee.",
+      "n": "Use and in positive sentences and or in negative ones."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "I was thirsty, ___ I drank some water.",
+      "o": [
+        "so",
+        "because",
+        "but",
+        "or"
+      ],
+      "a": 0,
+      "why": "Drinking is the result."
+    },
+    {
+      "q": "I drank some water ___ I was thirsty.",
+      "o": [
+        "so",
+        "but",
+        "because",
+        "or"
+      ],
+      "a": 2,
+      "why": "Being thirsty is the reason."
+    },
+    {
+      "q": "Would you like juice ___ water?",
+      "o": [
+        "and",
+        "or",
+        "so",
+        "because"
+      ],
+      "a": 1,
+      "why": "A choice: or."
+    },
+    {
+      "q": "The flat is small, ___ it's very cosy.",
+      "o": [
+        "so",
+        "or",
+        "because",
+        "but"
+      ],
+      "a": 3,
+      "why": "A contrast: but."
+    },
+    {
+      "q": "I don't speak Russian ___ Chinese.",
+      "o": [
+        "or",
+        "and",
+        "but",
+        "so"
+      ],
+      "a": 0,
+      "why": "In negatives, join items with or."
+    },
+    {
+      "q": "She plays the violin ___ the piano.",
+      "o": [
+        "but",
+        "or",
+        "and",
+        "because"
+      ],
+      "a": 2,
+      "why": "Adding information: and."
+    },
+    {
+      "q": "We stayed inside ___ the storm.",
+      "o": [
+        "because",
+        "because of",
+        "so",
+        "but"
+      ],
+      "a": 1,
+      "why": "Before a noun, use because of."
+    },
+    {
+      "q": "He was very tired, ___ he finished the race.",
+      "o": [
+        "so",
+        "because",
+        "but",
+        "or"
+      ],
+      "a": 2,
+      "why": "A surprising contrast: but."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "I'm late so the traffic.",
+        "I'm late because of the traffic.",
+        "I'm late because the traffic.",
+        "I'm late or the traffic."
+      ],
+      "a": 1,
+      "why": "Because of + noun."
+    },
+    {
+      "q": "It was a holiday, ___ the banks were closed.",
+      "o": [
+        "but",
+        "or",
+        "because",
+        "so"
+      ],
+      "a": 3,
+      "why": "The banks closing is the result."
+    },
+    {
+      "q": "'Why are you learning English?' '___ I want to travel.'",
+      "o": [
+        "Because",
+        "So",
+        "But",
+        "And"
+      ],
+      "a": 0,
+      "why": "Because answers Why?"
+    },
+    {
+      "q": "Which sentence has the right linking word?",
+      "o": [
+        "It's cheap, but good. I'll buy it.",
+        "It's cheap, or I'll buy it.",
+        "It's cheap, because I'll buy it.",
+        "It's cheap and or good."
+      ],
+      "a": 0,
+      "why": "Cheap but good shows a positive contrast."
+    },
+    {
+      "q": "Do you want to go now ___ later?",
+      "o": [
+        "and",
+        "so",
+        "or",
+        "but"
+      ],
+      "a": 2,
+      "why": "A choice: or."
+    },
+    {
+      "q": "I love cooking, ___ I hate washing up!",
+      "o": [
+        "so",
+        "or",
+        "and so",
+        "but"
+      ],
+      "a": 3,
+      "why": "Contrast: but."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "I don't like milk and cheese.",
+        "I don't like milk or cheese.",
+        "I don't like milk so cheese.",
+        "I don't like milk because cheese."
+      ],
+      "a": 1,
+      "why": "Negative: or."
+    },
+    {
+      "q": "My phone battery was low, ___ I charged it.",
+      "o": [
+        "because",
+        "but",
+        "or",
+        "so"
+      ],
+      "a": 3,
+      "why": "Charging it is the result."
+    },
+    {
+      "q": "She got the job ___ her English was excellent.",
+      "o": [
+        "because",
+        "so",
+        "or",
+        "but"
+      ],
+      "a": 0,
+      "why": "Excellent English is the reason."
+    },
+    {
+      "q": "My brother is tall ___ my sister is short.",
+      "o": [
+        "or",
+        "so",
+        "but",
+        "because"
+      ],
+      "a": 2,
+      "why": "A contrast between two people: but."
+    },
+    {
+      "q": "Which sentence is NOT complete in writing?",
+      "o": [
+        "I left early.",
+        "Because I was ill.",
+        "I left early because I was ill.",
+        "I was ill, so I left early."
+      ],
+      "a": 1,
+      "why": "Because + clause needs a main clause."
+    },
+    {
+      "q": "We can take the train ___ the bus. Both are fine.",
+      "o": [
+        "but",
+        "so",
+        "because",
+        "or"
+      ],
+      "a": 3,
+      "why": "A choice: or."
+    }
+  ],
+  "video": {
+    "hook": "Five tiny words can turn your robot-English into smooth, natural conversation. Want to know which ones?",
+    "story": "Imagine building a train. Each sentence is a carriage, and the linking words are the couplings. And hooks on another carriage. But hooks on a carriage going the opposite way. Or lets the passengers choose one. So pulls the train forward to the result, and because looks back to explain why the train left. No couplings? Just lonely carriages sitting at the station.",
+    "mnemonic": "And adds, but bends, or picks, so sends, because explains.",
+    "outro": "So moves forward to the result; because looks back for the reason. Link your ideas!"
+  }
+}

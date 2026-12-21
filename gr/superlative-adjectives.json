@@ -1,0 +1,128 @@
+{
+  "id": "superlative-adjectives",
+  "title": "Superlative adjectives",
+  "level": "A2",
+  "cat": "Adjectives & adverbs",
+  "summary": "Superlative adjectives compare one thing with a whole group to show it is at the top or bottom: the tallest, the most beautiful, the best, the worst.",
+  "teacher": [
+    "Who is the funniest person you know? What was the best day of your life? Which is the most beautiful city you've ever visited? These are some of the most interesting questions in any conversation, and they all use superlatives. When you want to say that something is number one, or the absolute last, in a group, superlatives are the tool you need.",
+    "The meaning is clear: a superlative compares one person or thing with all the others in a group. A comparative compares two ('Ali is taller than Sam'), but a superlative compares three or more ('Ali is the tallest in the class'). We almost always use the before a superlative, because there is only one winner. You can also use a possessive instead: 'my best friend', 'Uzbekistan's biggest city'.",
+    "The rules match the comparative rules. Short adjectives add -est: cheap, the cheapest; old, the oldest. If they end in -e, add -st: nice, the nicest. One vowel plus one consonant? Double it: big, the biggest; hot, the hottest. Two syllables ending in -y change to -iest: happy, the happiest. Longer adjectives use the most: the most expensive, the most popular. For the bottom of the scale, use the least: the least expensive.",
+    "Remember the irregulars: good, the best; bad, the worst; far, the furthest or farthest. After a superlative we normally use in with places and groups ('the best student in the class', 'the tallest building in the world') and of with periods or numbers ('the best day of my life', 'the oldest of the three'). Natives also love the present perfect with ever: 'It's the best film I've ever seen.'",
+    "Your mission today: write your personal 'top list'. The best meal you've ever eaten, the most exciting place you've visited, the worst job you've had, and the kindest person you know. Share it with a friend or say it out loud. You'll be practising one of the most useful structures in English. You're one of the hardest-working learners I know, so keep it up!"
+  ],
+  "uses": [
+    {"t": "Number one in a group", "d": "The + adjective-est / the most + adjective.", "e": "Mount Everest is the highest mountain in the world."},
+    {"t": "Personal experience", "d": "Superlative + present perfect + ever.", "e": "This is the most delicious pizza I've ever eaten."},
+    {"t": "Bottom of the scale", "d": "The least + adjective.", "e": "This is the least crowded beach on the island."},
+    {"t": "With in or of", "d": "In for places and groups, of for periods and numbers.", "e": "June is the busiest month of the year."},
+    {"t": "One of the + superlative + plural noun", "d": "To say something is among the top few.", "e": "She's one of the most talented singers in the country."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Subject + be + the + adjective-est / the most + adjective (+ in / of ...)", "e": "Tokyo is the largest city in the world."},
+    {"k": "-", "f": "Subject + isn't / aren't + the + superlative", "e": "This isn't the cheapest option, but it's the best."},
+    {"k": "?", "f": "Which / Who / What + is + the + superlative ...?", "e": "Which is the fastest way to the airport?"}
+  ],
+  "table": {
+    "head": ["Adjective", "Comparative", "Superlative"],
+    "rows": [
+      ["cheap", "cheaper", "the cheapest"],
+      ["large", "larger", "the largest"],
+      ["big", "bigger", "the biggest"],
+      ["funny", "funnier", "the funniest"],
+      ["popular", "more popular", "the most popular"],
+      ["good", "better", "the best"],
+      ["bad", "worse", "the worst"],
+      ["far", "further / farther", "the furthest / farthest"]
+    ]
+  },
+  "signals": ["the", "the most", "the least", "ever", "in the world", "of all", "one of the", "by far"],
+  "examples": {
+    "pos": [
+      "Friday is the busiest day of the week at our restaurant.",
+      "That was the funniest film I've seen this year.",
+      "My grandmother is the wisest person in our family.",
+      "This is by far the most comfortable sofa in the shop.",
+      "The Nile is one of the longest rivers in the world.",
+      "Our team had the best results in the whole company.",
+      "This is the least expensive phone in the range."
+    ],
+    "neg": [
+      "It isn't the most beautiful city in the country, but it's charming.",
+      "He isn't the fastest runner on the team.",
+      "That wasn't the worst exam I've ever taken.",
+      "This isn't the shortest way to the station.",
+      "They aren't the richest family in the village.",
+      "It wasn't the hottest summer on record.",
+      "The cheapest flights aren't always the best ones."
+    ],
+    "q": [
+      "What's the best book you've ever read?",
+      "Who is the oldest person in your family?",
+      "Which is the most popular sport in your country?",
+      "What was the most difficult decision of your life?",
+      "Where is the nearest pharmacy?",
+      "Which season is the wettest here?"
+    ]
+  },
+  "mistakes": [
+    {"w": "She is most intelligent student in the class.", "r": "She is the most intelligent student in the class.", "why": "Superlatives normally need the."},
+    {"w": "It's the most cheapest hotel.", "r": "It's the cheapest hotel.", "why": "Don't use most with -est."},
+    {"w": "He's the goodest player.", "r": "He's the best player.", "why": "Good is irregular: the best."},
+    {"w": "It was the baddest day of my life.", "r": "It was the worst day of my life.", "why": "Bad is irregular: the worst."},
+    {"w": "This is the bigest room.", "r": "This is the biggest room.", "why": "Double the g: biggest."},
+    {"w": "She's the happyest person I know.", "r": "She's the happiest person I know.", "why": "Consonant + y becomes -iest."},
+    {"w": "It's the tallest building of the city.", "r": "It's the tallest building in the city.", "why": "Use in with places."},
+    {"w": "He's the most tall in his family.", "r": "He's the tallest in his family.", "why": "Short adjectives take -est."},
+    {"w": "It's the beautifulest place.", "r": "It's the most beautiful place.", "why": "Long adjectives use the most."},
+    {"w": "She is one of the best student in school.", "r": "She is one of the best students in the school.", "why": "One of the + superlative + plural noun."},
+    {"w": "This is the better film I've ever seen.", "r": "This is the best film I've ever seen.", "why": "Use the superlative with ever and a whole group."},
+    {"w": "My grandfather is the most oldest person in our street.", "r": "My grandfather is the oldest person in our street.", "why": "Old takes -est; never add most as well."},
+    {"w": "It's the most hot month.", "r": "It's the hottest month.", "why": "Hot takes -est with a double t."},
+    {"w": "That's the worse decision I've ever made.", "r": "That's the worst decision I've ever made.", "why": "Superlative of bad is worst."},
+    {"w": "Which is the more popular app in the world?", "r": "Which is the most popular app in the world?", "why": "Comparing with the whole world needs the superlative."},
+    {"w": "It was the best day in my life.", "r": "It was the best day of my life.", "why": "Use of with periods of time like life or year."},
+    {"w": "He is the less experienced worker here.", "r": "He is the least experienced worker here.", "why": "The opposite of the most is the least."},
+    {"w": "It's the nicer restaurant in town.", "r": "It's the nicest restaurant in town.", "why": "A whole group needs -est."},
+    {"w": "This is the most fast car.", "r": "This is the fastest car.", "why": "One-syllable adjectives take -est."},
+    {"w": "Who is oldest person in your family?", "r": "Who is the oldest person in your family?", "why": "Use the before a superlative."}
+  ],
+  "tips": [
+    "Superlative = only one winner, so use the: THE best, THE tallest.",
+    "Short adjective + -est; long adjective: the most. Never both.",
+    "In for places and groups; of for time and numbers: in the world, of the year.",
+    "Pair it with ever: the best ... I've ever ..."
+  ],
+  "compare": [
+    {"a": "Ali is taller than Sam.", "b": "Ali is the tallest in the class.", "n": "Comparative = two things; superlative = one compared with the whole group."},
+    {"a": "This is the most expensive car.", "b": "This is the least expensive car.", "n": "The most = top of the scale; the least = bottom of the scale."}
+  ],
+  "quiz": [
+    {"q": "Mount Everest is ___ mountain in the world.", "o": ["higher", "the highest", "the most high", "highest"], "a": 1, "why": "Whole group: the + -est."},
+    {"q": "This is ___ film I've ever seen.", "o": ["the best", "the better", "the goodest", "best"], "a": 0, "why": "Good → the best."},
+    {"q": "Which sentence is correct?", "o": ["She's the most kindest.", "She's kindest person.", "She's the kindest person I know.", "She's the more kind person I know."], "a": 2, "why": "The + kindest."},
+    {"q": "July is ___ month of the year here.", "o": ["the hotest", "the most hot", "hotter", "the hottest"], "a": 3, "why": "Double t: hottest."},
+    {"q": "It was ___ day of my life.", "o": ["the worse", "the worst", "the baddest", "worst"], "a": 1, "why": "Bad → the worst."},
+    {"q": "She's one of the most famous ___ in the world.", "o": ["actors", "actor", "actor's", "of actors"], "a": 0, "why": "One of the + superlative + plural noun."},
+    {"q": "Which is ___ language to learn?", "o": ["the difficultest", "most difficult", "the most difficult", "the more difficult"], "a": 2, "why": "Long adjective: the most."},
+    {"q": "That's the tallest building ___ Tashkent.", "o": ["of", "at", "on", "in"], "a": 3, "why": "Use in with places."},
+    {"q": "Which sentence is correct?", "o": ["It's the happyest day.", "It's the happiest day.", "It's the most happiest day.", "It's happiest day."], "a": 1, "why": "Happy → the happiest."},
+    {"q": "This phone is ___ expensive in the shop; it costs only $50.", "o": ["the least", "the less", "the fewest", "the most"], "a": 0, "why": "Bottom of the scale: the least."},
+    {"q": "Which sentence is correct?", "o": ["It's the bigest city.", "It's the most big city.", "It's the biggest city.", "It's biggest the city."], "a": 2, "why": "Double g: biggest."},
+    {"q": "Saturday is the busiest day ___ the week.", "o": ["in", "at", "for", "of"], "a": 3, "why": "Of with periods of time."},
+    {"q": "Who is ___ person in your family?", "o": ["the funniest", "the funnyest", "the most funny", "funnier"], "a": 0, "why": "Funny → the funniest."},
+    {"q": "Which sentence is correct?", "o": ["This is the more beautiful beach in Spain.", "This is the most beautiful beach in Spain.", "This is most beautiful beach in Spain.", "This is the beautifulest beach in Spain."], "a": 1, "why": "The most + long adjective."},
+    {"q": "My village is ___ place from the capital.", "o": ["the most far", "the farer", "the furthest", "the further"], "a": 2, "why": "Far → the furthest."},
+    {"q": "This is the ___ pizza I've ever had!", "o": ["deliciousest", "more delicious", "most deliciousest", "most delicious"], "a": 3, "why": "Long adjective: most delicious."},
+    {"q": "Which sentence is correct?", "o": ["He's the fastest runner on the team.", "He's the most fast runner on the team.", "He's the faster runner on the team.", "He's fastest runner of the team."], "a": 0, "why": "Short adjective: the fastest."},
+    {"q": "Of all my friends, Lola is ___.", "o": ["the more generous", "the most generous", "most generouser", "the generousest"], "a": 1, "why": "Compared with all friends: the most generous."},
+    {"q": "Which is ___ way to get to the stadium?", "o": ["the quicker", "the most quick", "the quickest", "quickest the"], "a": 2, "why": "Quick → the quickest."},
+    {"q": "That was ___ experienced team in the tournament, so they lost.", "o": ["the less", "least", "the fewer", "the least"], "a": 3, "why": "The least + adjective."}
+  ],
+  "video": {
+    "hook": "What's the best thing you've ever eaten? You just heard a superlative. Let's make you the best at them!",
+    "story": "It's the Olympics of adjectives. On the podium stands THE champion, and 'the' is the gold medal around its neck: no medal, no champion. Short runners like 'fast' get a tiny -est cape: the fastest. Long runners like 'beautiful' are too tall for capes, so they carry a 'most' flag: the most beautiful. And Good and Bad? They show up in costumes: the best and the worst.",
+    "mnemonic": "Only one winner on the podium: THE + -est, or THE most.",
+    "outro": "Superlatives crown one winner: the biggest, the most amazing, the best you've ever seen."
+  }
+}

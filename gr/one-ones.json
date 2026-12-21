@@ -1,0 +1,124 @@
+{
+  "id": "one-ones",
+  "title": "One / ones",
+  "level": "B1",
+  "cat": "Nouns & pronouns",
+  "summary": "One and ones replace a countable noun we have already mentioned, so we don't repeat it: 'I like the blue shirt, not the red one.'",
+  "teacher": [
+    "Imagine you are in a shop and the assistant asks, 'Which jacket would you like?' You don't say, 'I'd like the black jacket, not the brown jacket.' That sounds robotic. A native speaker says, 'The black one, please.' This tiny word saves you from repeating nouns again and again, and it makes your English sound smooth, natural and confident in shops, cafés, offices and everyday conversation.",
+    "So what does it mean? One replaces a singular countable noun, and ones replaces a plural countable noun. The listener already knows what thing you are talking about, so you only need to add the important new information, usually an adjective or a phrase: 'the big one', 'the ones on the left', 'a cheaper one', 'the one I bought yesterday'. The noun is understood, so you don't need to say it again.",
+    "Building it is simple. Take your normal noun phrase and swap the noun for one or ones: 'a new phone' becomes 'a new one'; 'the red apples' becomes 'the red ones'. You can use it after the, a, this, that, which, every, each and adjectives: 'Which one?', 'this one', 'the other one', 'the ones with long sleeves'. In questions it is very common: 'Which ones do you prefer?'",
+    "Now the tricky points. One only works with countable nouns, so you can't say 'I prefer white wine to red one'; just say 'to red'. After my, your, his and other possessives we normally use mine, yours or his instead: 'my car and yours', not 'your one' in formal English, although 'your one' is heard in casual British speech. Don't use 'a one' on its own: say 'I need one' or 'I need a new one'. And after these and those you usually drop ones: 'I like these.'",
+    "My advice: next time you go shopping or look at a menu, practise pointing and choosing in English: 'this one', 'the smaller one', 'the ones by the window'. It is one of the quickest ways to sound fluent, and once you start noticing it, you will hear it in every film and every conversation. You are already doing great!"
+  ],
+  "uses": [
+    {"t": "Avoiding repetition", "d": "Replace a countable noun that was just mentioned.", "e": "My laptop is very slow, so I'm buying a new one."},
+    {"t": "Choosing between things", "d": "With which, this, that and adjectives when we pick something.", "e": "Which cake would you like? The chocolate one, please."},
+    {"t": "Plural replacement", "d": "Ones replaces a plural countable noun.", "e": "These trainers are too tight. Have you got any bigger ones?"},
+    {"t": "Identifying with a phrase or clause", "d": "The one / the ones + phrase or relative clause.", "e": "The flat we liked best was the one near the park."},
+    {"t": "The other one / another one", "d": "To talk about a second or additional item.", "e": "This pen doesn't work. Can I have another one?"}
+  ],
+  "forms": [
+    {"k": "+", "f": "a / the / this / adjective + one (singular) or ones (plural)", "e": "I don't like this bag. I prefer the leather one."},
+    {"k": "-", "f": "Subject + don't / doesn't / isn't + ... + one / ones", "e": "I don't want the expensive ones."},
+    {"k": "?", "f": "Which one(s) / Do you want the ... one(s)?", "e": "Which one is yours?"}
+  ],
+  "table": {
+    "head": ["", "Singular", "Plural"],
+    "rows": [
+      ["Full noun", "the red car", "the red cars"],
+      ["With one / ones", "the red one", "the red ones"],
+      ["Question", "Which one?", "Which ones?"],
+      ["Uncountable noun", "No one: red wine, not red one", "No ones"]
+    ]
+  },
+  "signals": ["which one", "this one", "that one", "the other one", "another one", "the ones", "a new one", "the big one"],
+  "examples": {
+    "pos": [
+      "My phone screen is cracked, so I need a new one.",
+      "I'll take the small coffee, not the large one.",
+      "Those sunglasses look great, but the plastic ones are cheaper.",
+      "The best teachers are the ones who really listen.",
+      "We looked at three flats and chose the one with a balcony.",
+      "If you need an umbrella, you can borrow one of mine.",
+      "Our old fridge broke, so we ordered one online."
+    ],
+    "neg": [
+      "I don't like the green towels; I prefer the white ones.",
+      "This isn't the right charger; the right one is in my bag.",
+      "She didn't buy the cheap boots, she bought the waterproof ones.",
+      "We don't need a big car, a small one is fine.",
+      "He isn't the one who called you this morning.",
+      "These aren't the photos I wanted; I wanted the ones from Rome.",
+      "I haven't got a pen. Have you got one?"
+    ],
+    "q": [
+      "Which one is your suitcase?",
+      "Do you want the blue mug or the yellow one?",
+      "Are these the shoes you ordered, or are they the old ones?",
+      "Is this the one you were telling me about?",
+      "Which ones are on sale this week?",
+      "Have you got a smaller one in this colour?"
+    ]
+  },
+  "mistakes": [
+    {"w": "I don't like this shirt. I prefer the blue.", "r": "I don't like this shirt. I prefer the blue one.", "why": "After the + adjective, add one to replace a singular countable noun."},
+    {"w": "These apples are sour. Can I have the sweet one?", "r": "These apples are sour. Can I have the sweet ones?", "why": "Apples is plural, so use ones."},
+    {"w": "I prefer red wine to white one.", "r": "I prefer red wine to white.", "why": "Wine is uncountable; one only replaces countable nouns."},
+    {"w": "My bike is old. I need a new.", "r": "My bike is old. I need a new one.", "why": "An adjective can't stand alone here; add one."},
+    {"w": "I need a one.", "r": "I need one.", "why": "Don't use a before one when there is no adjective."},
+    {"w": "Which ones car is yours?", "r": "Which car is yours?", "why": "Use one or the noun, not both together."},
+    {"w": "This is my phone and that is your one.", "r": "This is my phone and that is yours.", "why": "In standard English, use the possessive pronoun yours."},
+    {"w": "I like these ones shoes.", "r": "I like these shoes.", "why": "Don't put ones in front of the noun."},
+    {"w": "The film was better than the last ones.", "r": "The film was better than the last one.", "why": "Film is singular, so use one."},
+    {"w": "Give me the information, the new one.", "r": "Give me the new information.", "why": "Information is uncountable, so one cannot replace it."},
+    {"w": "There are two buses. Take the first.", "r": "There are two buses. Take the first one.", "why": "In natural speech, ordinals usually take one: the first one."},
+    {"w": "The one who I met were very kind.", "r": "The one who I met was very kind.", "why": "The one is singular and needs a singular verb."},
+    {"w": "Those ones is my glasses.", "r": "Those are my glasses.", "why": "Use a plural verb, and ones isn't needed after those here."},
+    {"w": "I lost my umbrella, so I bought it again.", "r": "I lost my umbrella, so I bought a new one.", "why": "It means the same umbrella; one means a different umbrella of that type."},
+    {"w": "Do you have one bigger?", "r": "Do you have a bigger one?", "why": "The adjective goes before one: a bigger one."},
+    {"w": "My keys? I left it on the table.", "r": "My keys? I left them on the table.", "why": "For the same specific plural things, use them, not one or it."},
+    {"w": "I want the ones cake with strawberries.", "r": "I want the cake with strawberries.", "why": "Ones replaces a noun; don't use it with the noun."},
+    {"w": "Is there a supermarket near here? Yes, there's it on the corner.", "r": "Is there a supermarket near here? Yes, there's one on the corner.", "why": "Use one for any member of a group, not it."},
+    {"w": "The new students are more motivated than the old one.", "r": "The new students are more motivated than the old ones.", "why": "Students is plural, so use ones."},
+    {"w": "I'd like a black coffee and a white ones.", "r": "I'd like a black coffee and a white one.", "why": "A is singular, so use one."}
+  ],
+  "tips": [
+    "Ask yourself: can I count it? If yes, one or ones can replace it; if not, just drop the noun.",
+    "Singular noun = one, plural noun = ones. Match them like socks.",
+    "It means the same exact thing; one means another thing of the same type.",
+    "Point and practise in shops: this one, that one, the bigger one, the ones on the left."
+  ],
+  "compare": [
+    {"a": "I lost my pen, so I bought one.", "b": "I lost my pen, but then I found it.", "n": "One = a different pen of the same type; it = the same pen."},
+    {"a": "I like the red ones.", "b": "I like red wine more than white.", "n": "Ones replaces countable nouns; with uncountable nouns we simply leave the noun out."}
+  ],
+  "quiz": [
+    {"q": "I don't like this hat. Can I see the grey ___?", "o": ["ones", "one", "it", "them"], "a": 1, "why": "Hat is singular, so use one."},
+    {"q": "These jeans are too long. Do you have any shorter ___?", "o": ["one", "it", "ones", "them"], "a": 2, "why": "Jeans is plural, so use ones."},
+    {"q": "Which sentence is correct?", "o": ["I prefer white bread to brown one.", "I prefer white bread to brown ones.", "I prefer white bread to brown it.", "I prefer white bread to brown."], "a": 3, "why": "Bread is uncountable, so we don't use one."},
+    {"q": "My phone is broken. I need a new ___.", "o": ["one", "ones", "it", "-"], "a": 0, "why": "A new + one replaces a singular noun."},
+    {"q": "Is there a cash machine near here? Yes, there's ___ outside the bank.", "o": ["it", "one", "ones", "the one"], "a": 1, "why": "Any member of a group = one."},
+    {"q": "Which sentence is correct?", "o": ["I need a one.", "I need one.", "I need ones.", "I need the ones one."], "a": 1, "why": "Without an adjective, don't use a before one."},
+    {"q": "The best restaurants are the ___ that use local food.", "o": ["one", "it", "they", "ones"], "a": 3, "why": "Restaurants is plural: the ones that ..."},
+    {"q": "Do you want the large pizza or the medium ___?", "o": ["one", "ones", "it", "this"], "a": 0, "why": "Pizza is singular: the medium one."},
+    {"q": "I lost my keys, but luckily I found ___ in my coat.", "o": ["ones", "one", "them", "it"], "a": 2, "why": "The same specific keys = them."},
+    {"q": "Which sentence is correct?", "o": ["Have you got one bigger?", "Have you got a bigger one?", "Have you got a one bigger?", "Have you got bigger ones one?"], "a": 1, "why": "Adjective goes before one: a bigger one."},
+    {"q": "___ one is your brother?", "o": ["What's", "Who", "Which", "Whose"], "a": 2, "why": "Which one is used to choose from a group."},
+    {"q": "This is my coat and that is ___.", "o": ["your one", "yours", "you one", "your ones"], "a": 1, "why": "In standard English, use the possessive pronoun yours."},
+    {"q": "These glasses are dirty. Can I have some clean ___?", "o": ["one", "it", "ones", "them"], "a": 2, "why": "Glasses is plural, so use ones."},
+    {"q": "The flat we rented was the ___ next to the station.", "o": ["one", "ones", "it", "which"], "a": 0, "why": "Flat is singular: the one + phrase."},
+    {"q": "Which sentence is correct?", "o": ["Give me the advice, the useful one.", "Give me the useful advices.", "Give me the useful ones advice.", "Give me the useful advice."], "a": 3, "why": "Advice is uncountable, so one can't replace it."},
+    {"q": "This pen has run out. Have you got another ___?", "o": ["ones", "one", "it", "them"], "a": 1, "why": "Another + one (singular)."},
+    {"q": "The students who arrived late were the ___ from Group B.", "o": ["one", "it", "ones", "them"], "a": 2, "why": "Students is plural: the ones."},
+    {"q": "Which sentence is correct?", "o": ["Those ones is mine.", "Those is mine ones.", "That ones are mine.", "Those are mine."], "a": 3, "why": "Those + plural verb; ones is not needed here."},
+    {"q": "I'd like two croissants: a plain one and a chocolate ___.", "o": ["ones", "it", "one", "croissants one"], "a": 2, "why": "A chocolate + one (singular)."},
+    {"q": "Our TV is twenty years old, so we're getting a ___.", "o": ["new one", "new", "new ones", "one new"], "a": 0, "why": "A + adjective + one."}
+  ],
+  "video": {
+    "hook": "Ever said the same noun twice in one sentence and felt like a robot? There's a tiny word that fixes it.",
+    "story": "Picture a shoe shop. A customer says, 'I want the red shoe, not the blue shoe, and maybe the green shoe.' The assistant yawns. Then a cool shopper walks in and says, 'The red ones, please.' Done in four words. The assistant smiles: one and ones are the shortcut keys of English.",
+    "mnemonic": "Don't say it twice, it isn't nice: one for one thing, ones for a few!",
+    "outro": "Countable noun already said? Swap it for one or ones and keep it moving."
+  }
+}

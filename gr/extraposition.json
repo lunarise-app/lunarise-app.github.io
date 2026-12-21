@@ -1,0 +1,128 @@
+{
+  "id": "extraposition",
+  "title": "Extraposition",
+  "level": "C1",
+  "cat": "Advanced & emphasis",
+  "summary": "Extraposition moves a long clause subject or object to the end of the sentence and puts it or there in its place: It is important to rest.",
+  "teacher": [
+    "Read this sentence aloud: 'That the company lost so much money in a single year surprised everyone.' Grammatically it is fine, but it feels top-heavy, like a tower about to fall over. Now try: 'It surprised everyone that the company lost so much money in a single year.' Much easier, isn't it? That simple move is called extraposition, and it is everywhere in good English, from news reports to academic essays to everyday chat.",
+    "The idea is this. English prefers short, light subjects and puts heavy, new information at the end of the sentence. When the real subject is a long to-infinitive, a that-clause, a wh-clause or an -ing phrase, we move it to the end and fill the empty subject position with the dummy word it. 'To learn a language in six months is difficult' becomes 'It is difficult to learn a language in six months.' The it carries no meaning; it just holds the seat.",
+    "Building it follows a clear pattern: It + verb (often be, seem, appear, surprise, worry) + adjective or noun + the moved clause. 'It is essential that every student registers by Friday.' 'It seems unlikely that prices will fall.' 'It's no use complaining now.' 'It doesn't matter what you wear.' Extraposition also works with objects: 'I find it hard to concentrate in open-plan offices' — here the it stands in for the object 'to concentrate in open-plan offices'.",
+    "Now the tricky parts. You cannot simply drop the it: 'Is important to rest' is wrong, because English sentences need a subject. Don't use this or that instead of it: 'This is clear that...' is incorrect. Don't confuse it with there: 'It is a problem that...' but 'There is a problem with...'. In the object pattern, after verbs like find, make, consider and think, the it is compulsory: 'I consider it a privilege to work here', never 'I consider a privilege to work here'.",
+    "Extraposition is a quiet superstar of IELTS and academic writing, because it lets you sound objective: 'It is widely believed that...', 'It could be argued that...', 'It is worth noting that...'. Learn a handful of these frames and you will instantly sound more mature and balanced. Start today: rewrite three of your own heavy sentences with it at the front, and notice how much more readable they become."
+  ],
+  "uses": [
+    {"t": "Extraposed to-infinitive", "d": "Move a long infinitive subject to the end.", "e": "It is impossible to finish all this work by Monday."},
+    {"t": "Extraposed that-clause", "d": "Move a that-clause subject to the end.", "e": "It worries me that he hasn't replied yet."},
+    {"t": "Extraposed wh-clause", "d": "Move a question-word clause to the end.", "e": "It doesn't matter where we meet."},
+    {"t": "Extraposed -ing phrase", "d": "Common with fixed expressions like no use, no good, worth.", "e": "It's no use arguing with the referee."},
+    {"t": "Object extraposition", "d": "After find, make, consider, think, put it as the object and move the clause to the end.", "e": "The noise made it difficult to sleep."},
+    {"t": "Impersonal academic frames", "d": "Present ideas objectively without naming the speaker.", "e": "It is widely accepted that exercise improves mood."}
+  ],
+  "forms": [
+    {"k": "+", "f": "It + verb + adjective / noun + to-infinitive / that-clause / wh-clause", "e": "It is clear that the plan needs more funding."},
+    {"k": "-", "f": "It + negative verb + adjective / noun + clause", "e": "It isn't easy to say no to your boss."},
+    {"k": "?", "f": "Is / Does / Would + it + adjective / verb + clause?", "e": "Is it necessary to bring a passport?"}
+  ],
+  "table": {
+    "head": ["", "Heavy subject (avoid)", "Extraposed (natural)"],
+    "rows": [
+      ["to-infinitive", "To cancel now would be rude.", "It would be rude to cancel now."],
+      ["that-clause", "That she resigned shocked us.", "It shocked us that she resigned."],
+      ["wh-clause", "Who pays doesn't matter.", "It doesn't matter who pays."],
+      ["-ing phrase", "Crying is no use.", "It's no use crying."],
+      ["object", "I find to wake up early hard. (wrong)", "I find it hard to wake up early."]
+    ]
+  },
+  "signals": ["it is important", "it is clear", "it seems", "it appears", "it is worth", "it's no use", "it doesn't matter", "I find it", "it is believed"],
+  "examples": {
+    "pos": [
+      "It is essential to back up your files regularly.",
+      "It surprised me that the tickets sold out so quickly.",
+      "It seems likely that interest rates will rise again.",
+      "It's worth visiting the old town if you have a free afternoon.",
+      "I find it relaxing to cook after a long day at work.",
+      "It is widely believed that bilingual children develop strong problem-solving skills.",
+      "The new software makes it easy to share documents with clients."
+    ],
+    "neg": [
+      "It isn't necessary to print the boarding pass.",
+      "It doesn't matter what time you arrive.",
+      "It wasn't clear who was responsible for the mistake.",
+      "It's no good waiting for the perfect moment.",
+      "I don't think it's fair to blame the new intern.",
+      "It didn't occur to me that the shop might be closed.",
+      "She doesn't consider it appropriate to discuss salaries at work."
+    ],
+    "q": [
+      "Is it possible to change my seat?",
+      "Does it matter which pen I use?",
+      "Would it be rude to leave before the speeches?",
+      "Why is it so hard to find an affordable flat in this city?",
+      "Is it true that the office is moving next year?",
+      "Do you find it difficult to concentrate at home?"
+    ]
+  },
+  "mistakes": [
+    {"w": "Is important to drink enough water.", "r": "It is important to drink enough water.", "why": "English needs a subject; use dummy it."},
+    {"w": "This is clear that we need more staff.", "r": "It is clear that we need more staff.", "why": "Only it works as the dummy subject."},
+    {"w": "I find difficult to wake up early.", "r": "I find it difficult to wake up early.", "why": "After find, the object it is compulsory."},
+    {"w": "It is a lot of traffic in the city.", "r": "There is a lot of traffic in the city.", "why": "Use there to say something exists."},
+    {"w": "It is no use complain.", "r": "It is no use complaining.", "why": "No use is followed by the -ing form."},
+    {"w": "It's worth to visit the museum.", "r": "It's worth visiting the museum.", "why": "Worth is followed by -ing."},
+    {"w": "That he lied it surprised me.", "r": "It surprised me that he lied.", "why": "Don't keep both the clause and it at the front."},
+    {"w": "It is necessary that he comes tomorrow it.", "r": "It is necessary that he comes tomorrow.", "why": "Use it only once, at the start."},
+    {"w": "The heat made difficult to sleep.", "r": "The heat made it difficult to sleep.", "why": "After make + adjective, the object it is needed."},
+    {"w": "Is it difficult learn Chinese?", "r": "Is it difficult to learn Chinese?", "why": "The extraposed verb needs to."},
+    {"w": "It doesn't matter what do you wear.", "r": "It doesn't matter what you wear.", "why": "Embedded wh-clauses use statement word order."},
+    {"w": "It seems that he is likely that he will win.", "r": "It seems likely that he will win.", "why": "Use one extraposed clause, not two."},
+    {"w": "I consider an honour to be here.", "r": "I consider it an honour to be here.", "why": "Consider + it + noun + to-infinitive."},
+    {"w": "It is believed what the virus started in bats.", "r": "It is believed that the virus started in bats.", "why": "Reporting verbs take that, not what."},
+    {"w": "Was surprising how quickly she learned.", "r": "It was surprising how quickly she learned.", "why": "The subject it cannot be left out."},
+    {"w": "It is easy for understanding this rule.", "r": "It is easy to understand this rule.", "why": "Use a to-infinitive after the adjective."},
+    {"w": "It's a pity what you can't come.", "r": "It's a pity that you can't come.", "why": "Use that for a fact, not what."},
+    {"w": "They made it clearly that we were unwelcome.", "r": "They made it clear that we were unwelcome.", "why": "Make it + adjective, not adverb."},
+    {"w": "It is important for him to studies more.", "r": "It is important for him to study more.", "why": "After to, use the base verb."},
+    {"w": "Do you think is a good idea to leave now?", "r": "Do you think it is a good idea to leave now?", "why": "Keep the dummy subject it in reported questions."}
+  ],
+  "tips": [
+    "Light first, heavy last: if the subject is a long clause, send it to the end and put it in front.",
+    "Never start with Is important or Was clear; English always needs the dummy it.",
+    "After find, make, consider and think + adjective, remember the hidden it: I find it hard to...",
+    "Learn five academic frames: It is clear that, It is worth noting that, It could be argued that, It is widely believed that, It seems unlikely that.",
+    "It for an idea or fact; there for existence: It is a problem that... / There is a problem with..."
+  ],
+  "compare": [
+    {"a": "To find a parking space here is impossible.", "b": "It is impossible to find a parking space here.", "n": "Both are grammatical, but the extraposed version is far more natural."},
+    {"a": "It is a problem with the printer.", "b": "There is a problem with the printer.", "n": "There introduces something that exists; the first sentence is wrong."},
+    {"a": "I find it easy to relax.", "b": "I find relaxing easy.", "n": "Both are correct; with a to-infinitive you need it, with an -ing noun you don't."}
+  ],
+  "quiz": [
+    {"q": "___ is important to read the contract carefully.", "o": ["This", "It", "There", "That"], "a": 1, "why": "Dummy it introduces the extraposed infinitive."},
+    {"q": "I find ___ hard to concentrate with music on.", "o": ["it", "this", "that", "—"], "a": 0, "why": "After find + adjective, the object it is needed."},
+    {"q": "It's no use ___ about the weather.", "o": ["to complain", "complain", "complaining", "complained"], "a": 2, "why": "It's no use + -ing."},
+    {"q": "Which sentence is correct?", "o": ["Is clear that he's lying.", "This is clear that he's lying.", "There is clear that he's lying.", "It is clear that he's lying."], "a": 3, "why": "Use dummy it with a that-clause."},
+    {"q": "It doesn't matter ___.", "o": ["what do you think", "what you think", "what think you", "you think what"], "a": 1, "why": "Embedded clauses use statement word order."},
+    {"q": "___ a lot of noise coming from next door.", "o": ["There is", "It is", "It has", "This is"], "a": 0, "why": "Existence uses there, not it."},
+    {"q": "It's worth ___ the early train to avoid the crowds.", "o": ["to take", "take", "taking", "taken"], "a": 2, "why": "Worth + -ing."},
+    {"q": "Which is the most natural sentence?", "o": ["That the meeting was cancelled annoyed everyone.", "Annoyed everyone that the meeting was cancelled.", "The meeting was cancelled it annoyed everyone.", "It annoyed everyone that the meeting was cancelled."], "a": 3, "why": "The heavy that-clause moves to the end after it."},
+    {"q": "The bad signal made ___ impossible to call home.", "o": ["that", "it", "this", "there"], "a": 1, "why": "Make + it + adjective + to-infinitive."},
+    {"q": "It ___ that the economy will recover next year.", "o": ["seems likely", "seems likely it", "likely seems it", "is seeming likely it"], "a": 0, "why": "It + seems + adjective + that-clause."},
+    {"q": "Is it necessary ___ a reservation?", "o": ["make", "making", "to make", "for make"], "a": 2, "why": "Necessary + to-infinitive."},
+    {"q": "Which academic frame is correct?", "o": ["It could argue that...", "It could be argued that...", "It could be arguing that...", "It can arguing that..."], "a": 1, "why": "The passive frame It could be argued that is standard."},
+    {"q": "I consider ___ a privilege to teach such motivated students.", "o": ["—", "that", "there", "it"], "a": 3, "why": "Consider + it + noun + to-infinitive."},
+    {"q": "It's a shame ___ you missed the concert.", "o": ["that", "what", "which", "who"], "a": 0, "why": "A fact is introduced by that."},
+    {"q": "Which sentence is NOT correct?", "o": ["It is easy to get lost here.", "It was kind of you to help.", "Was difficult to find the hotel.", "It took ages to find the hotel."], "a": 2, "why": "The dummy subject it cannot be omitted."},
+    {"q": "It ___ me that nobody noticed the error.", "o": ["surprised", "was surprised", "surprising", "surprises it"], "a": 0, "why": "It + surprised + me + that-clause."},
+    {"q": "They made it ___ that late arrivals would not be admitted.", "o": ["clearly", "clarity", "clear", "clearing"], "a": 2, "why": "Make it + adjective."},
+    {"q": "Which sentence is correct?", "o": ["It's no good shouted.", "It's no good shouting.", "It's no good shout.", "Is no good shouting."], "a": 1, "why": "It's no good + -ing, with the subject it."},
+    {"q": "It is widely ___ that sleep affects memory.", "o": ["believing", "believe", "to believe", "believed"], "a": 3, "why": "Passive frame: It is widely believed that."},
+    {"q": "Does it ___ if I'm a few minutes late?", "o": ["matter", "matters", "mattering", "to matter"], "a": 0, "why": "After does, use the base verb matter."}
+  ],
+  "video": {
+    "hook": "Ever written a sentence so long at the front that it fell over? Let's fix that with one tiny word: it.",
+    "story": "Picture a bus. A giant passenger called 'To-find-a-cheap-flat-in-London' squeezes into the driver's seat. The bus can't move! So the giant goes to the back row, and a tiny driver called It takes the wheel: 'It is hard to find a cheap flat in London.' Now the bus flies. Little It drives; the heavy clause relaxes in the back.",
+    "mnemonic": "Little it up front, heavy load at the back!",
+    "outro": "Long subject? Send it to the end and let it drive."
+  }
+}

@@ -1,0 +1,500 @@
+{
+  "id": "nominalisation-in-academic-english",
+  "title": "Nominalisation in academic English",
+  "level": "C1",
+  "cat": "Advanced & emphasis",
+  "summary": "Nominalisation turns verbs and adjectives into nouns (analyse becomes analysis, important becomes importance) to make academic writing more concise, objective and formal.",
+  "teacher": [
+    "Compare these two sentences. 'Because the government reduced taxes, people spent more money.' And: 'The reduction in taxes led to an increase in spending.' Both are correct, but the second one sounds like it belongs in a report, an essay or a news analysis. The difference is nominalisation: turning actions and qualities into nouns. If you want a high score in IELTS Writing or want your university essays to sound professional, this is one of the most powerful tools you can learn.",
+    "What does nominalisation actually do? In everyday speech, we describe events with verbs: people do things. In academic writing, we often talk about the processes and ideas themselves, so we turn them into nouns: develop becomes development, fail becomes failure, accurate becomes accuracy. This lets you pack more information into a sentence, focus on ideas rather than people, and make abstract concepts the subject of your sentence: 'Urbanisation has transformed rural life.'",
+    "Here is how to build it, step by step. First, find the key verb or adjective: 'Scientists discovered the vaccine quickly.' Second, change it into a noun: discover becomes discovery. Third, turn the subject and object into noun phrases using of or by: 'the rapid discovery of the vaccine by scientists.' Fourth, connect it with a new linking verb such as led to, resulted in, caused, contributed to or was due to: 'The rapid discovery of the vaccine saved millions of lives.'",
+    "Now some important warnings. Learn the correct noun forms, because many are irregular: decide becomes decision, analyse becomes analysis, fail becomes failure, high becomes height, free becomes freedom. Notice that adverbs become adjectives when the verb becomes a noun: 'prices rose sharply' becomes 'a sharp rise in prices'. Also watch the prepositions: an increase in, a decline in, the cause of, the impact on, a demand for. And don't overdo it: too many nouns in a row make writing heavy and unclear.",
+    "My advice is to aim for balance. Use nominalisation for key ideas and topic sentences, but keep some strong verbs so your writing still breathes. A great exercise: take a paragraph you wrote in a conversational style and rewrite three sentences using nominalisation. You will immediately see your style become more mature, more precise and more academic. That is exactly what examiners and professors are looking for."
+  ],
+  "uses": [
+    {
+      "t": "Conciseness",
+      "d": "Pack a whole clause into a single noun phrase.",
+      "e": "The closure of the factory affected the whole town."
+    },
+    {
+      "t": "Objectivity",
+      "d": "Focus on processes rather than on who did them.",
+      "e": "An investigation into the incident is under way."
+    },
+    {
+      "t": "Cause and effect",
+      "d": "Link noun phrases with verbs like lead to and result in.",
+      "e": "Deforestation has resulted in a loss of biodiversity."
+    },
+    {
+      "t": "Cohesion",
+      "d": "Summarise the previous sentence in one noun to link ideas.",
+      "e": "Prices rose by 20%. This increase hit low-income families hardest."
+    },
+    {
+      "t": "Formal register",
+      "d": "Make writing sound academic and professional.",
+      "e": "The implementation of the new policy will take two years."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "The + noun (from verb/adjective) + of/in + noun phrase + verb",
+      "e": "The expansion of online learning has changed higher education."
+    },
+    {
+      "k": "-",
+      "f": "There + be + no / little + noun / The + noun + did not + verb",
+      "e": "The introduction of the ban did not reduce plastic waste."
+    },
+    {
+      "k": "?",
+      "f": "What / How + auxiliary + the + noun phrase + verb?",
+      "e": "What was the main cause of the decline in tourism?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "Noun",
+      "Typical pattern"
+    ],
+    "rows": [
+      [
+        "increase (verb)",
+        "an increase",
+        "an increase in sales"
+      ],
+      [
+        "decide (verb)",
+        "a decision",
+        "a decision to invest"
+      ],
+      [
+        "analyse (verb)",
+        "an analysis",
+        "an analysis of the data"
+      ],
+      [
+        "fail (verb)",
+        "a failure",
+        "a failure to act"
+      ],
+      [
+        "reduce (verb)",
+        "a reduction",
+        "a reduction in costs"
+      ],
+      [
+        "important (adjective)",
+        "importance",
+        "the importance of sleep"
+      ],
+      [
+        "able (adjective)",
+        "ability",
+        "the ability to adapt"
+      ],
+      [
+        "develop (verb)",
+        "development",
+        "the development of new drugs"
+      ]
+    ]
+  },
+  "signals": [
+    "led to",
+    "resulted in",
+    "contributed to",
+    "was due to",
+    "the cause of",
+    "an increase in",
+    "a decline in",
+    "the impact of",
+    "the importance of"
+  ],
+  "examples": {
+    "pos": [
+      "The rapid growth of cities has put pressure on public transport.",
+      "The introduction of a four-day week improved employee wellbeing.",
+      "Regular exercise contributes to the prevention of heart disease.",
+      "There has been a sharp decline in the number of smokers.",
+      "The analysis of the survey data revealed surprising trends.",
+      "A lack of affordable housing is a major concern for young people.",
+      "The government's decision to raise fuel prices caused widespread protests."
+    ],
+    "neg": [
+      "The expansion of the airport did not lead to more jobs for local people.",
+      "There was no significant improvement in test scores after the reform.",
+      "The removal of the speed cameras has not resulted in more accidents.",
+      "There is little evidence of a link between screen time and intelligence.",
+      "The researchers' failure to publish their data was not accidental.",
+      "The availability of cheap flights has not reduced the popularity of rail travel.",
+      "The rise in temperatures cannot be explained by natural factors alone."
+    ],
+    "q": [
+      "What are the main causes of the increase in obesity?",
+      "How has the growth of social media affected communication?",
+      "Did the reduction in staff lead to lower productivity?",
+      "What impact will the development of artificial intelligence have on jobs?",
+      "Is there any evidence of a connection between diet and mood?",
+      "What explains the popularity of online shopping among older adults?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "The increase of prices worried consumers.",
+      "r": "The increase in prices worried consumers.",
+      "why": "Use increase in for a rise in quantity."
+    },
+    {
+      "w": "The analyse of the results took weeks.",
+      "r": "The analysis of the results took weeks.",
+      "why": "The noun form of analyse is analysis."
+    },
+    {
+      "w": "There was a sharply rise in unemployment.",
+      "r": "There was a sharp rise in unemployment.",
+      "why": "Nouns are modified by adjectives, not adverbs."
+    },
+    {
+      "w": "The government's decide to build a bridge was popular.",
+      "r": "The government's decision to build a bridge was popular.",
+      "why": "Use the noun decision, not the verb decide."
+    },
+    {
+      "w": "The fail of the project cost millions.",
+      "r": "The failure of the project cost millions.",
+      "why": "The noun of fail is failure."
+    },
+    {
+      "w": "Pollution has a big impact to health.",
+      "r": "Pollution has a big impact on health.",
+      "why": "Impact takes the preposition on."
+    },
+    {
+      "w": "The important of education cannot be overstated.",
+      "r": "The importance of education cannot be overstated.",
+      "why": "Use the noun importance."
+    },
+    {
+      "w": "The reduce in costs helped the company survive.",
+      "r": "The reduction in costs helped the company survive.",
+      "why": "The noun form is reduction."
+    },
+    {
+      "w": "The develop of new drugs is expensive.",
+      "r": "The development of new drugs is expensive.",
+      "why": "The noun form is development."
+    },
+    {
+      "w": "There is a high demand of nurses.",
+      "r": "There is a high demand for nurses.",
+      "why": "Demand takes the preposition for."
+    },
+    {
+      "w": "The cause for the accident is unknown.",
+      "r": "The cause of the accident is unknown.",
+      "why": "Use cause of."
+    },
+    {
+      "w": "The government's quick respond reduced the damage.",
+      "r": "The government's quick response reduced the damage.",
+      "why": "The noun of respond is response."
+    },
+    {
+      "w": "The able to speak two languages is valuable.",
+      "r": "The ability to speak two languages is valuable.",
+      "why": "The noun of able is ability."
+    },
+    {
+      "w": "The growing of tourism has created jobs.",
+      "r": "The growth of tourism has created jobs.",
+      "why": "The standard noun of grow is growth."
+    },
+    {
+      "w": "The decline of the number of births is worrying.",
+      "r": "The decline in the number of births is worrying.",
+      "why": "Use decline in for a fall in quantity."
+    },
+    {
+      "w": "The introduction of the law it reduced crime.",
+      "r": "The introduction of the law reduced crime.",
+      "why": "The noun phrase is the subject; don't add it."
+    },
+    {
+      "w": "The high of the building is 300 metres.",
+      "r": "The height of the building is 300 metres.",
+      "why": "The noun of high is height."
+    },
+    {
+      "w": "There was a significantly improvement in results.",
+      "r": "There was a significant improvement in results.",
+      "why": "Use an adjective before the noun improvement."
+    },
+    {
+      "w": "The destroy of the rainforest threatens wildlife.",
+      "r": "The destruction of the rainforest threatens wildlife.",
+      "why": "The noun of destroy is destruction."
+    },
+    {
+      "w": "The free of speech is a basic right.",
+      "r": "Freedom of speech is a basic right.",
+      "why": "The noun of free is freedom; no article here."
+    }
+  ],
+  "tips": [
+    "Verb plus adverb becomes adjective plus noun: rose sharply becomes a sharp rise.",
+    "Learn noun-preposition pairs as chunks: increase in, cause of, impact on, demand for, solution to.",
+    "Link your noun phrases with cause-effect verbs: led to, resulted in, contributed to, stemmed from.",
+    "Use a nominalisation to summarise the previous sentence: This decision..., This growth...",
+    "Balance is key: one or two nominalisations per sentence, not five in a row."
+  ],
+  "compare": [
+    {
+      "a": "Because people use cars more, the air is more polluted.",
+      "b": "Increased car use has led to higher levels of air pollution.",
+      "n": "Spoken, verb-based style versus concise, academic noun-based style."
+    },
+    {
+      "a": "Unemployment fell dramatically.",
+      "b": "There was a dramatic fall in unemployment.",
+      "n": "The adverb dramatically becomes the adjective dramatic before the noun."
+    },
+    {
+      "a": "Scientists analysed the samples carefully.",
+      "b": "A careful analysis of the samples was carried out.",
+      "n": "The second hides the actor and focuses on the process, which is typical of reports."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "The ___ of the new stadium took four years.",
+      "o": [
+        "construct",
+        "construction",
+        "constructive",
+        "constructing of"
+      ],
+      "a": 1,
+      "why": "The noun form of construct is construction."
+    },
+    {
+      "q": "There has been a steady increase ___ online sales.",
+      "o": [
+        "in",
+        "of",
+        "on",
+        "at"
+      ],
+      "a": 0,
+      "why": "Increase in + the thing that rises."
+    },
+    {
+      "q": "Prices rose sharply. → There was a ___ rise in prices.",
+      "o": [
+        "sharply",
+        "sharpness",
+        "sharp",
+        "sharpen"
+      ],
+      "a": 2,
+      "why": "An adjective modifies the noun rise."
+    },
+    {
+      "q": "Which is the noun form of 'analyse'?",
+      "o": [
+        "analyst",
+        "analytic",
+        "analysing",
+        "analysis"
+      ],
+      "a": 3,
+      "why": "Analysis is the process noun."
+    },
+    {
+      "q": "Smoking has a negative impact ___ health.",
+      "o": [
+        "to",
+        "on",
+        "for",
+        "at"
+      ],
+      "a": 1,
+      "why": "Impact on is the correct collocation."
+    },
+    {
+      "q": "Which sentence is the most academic?",
+      "o": [
+        "The closure of local shops has weakened communities.",
+        "Lots of shops closed and that's bad.",
+        "Shops are closing, which is really sad.",
+        "When shops close, people get upset."
+      ],
+      "a": 0,
+      "why": "It uses nominalisation and a formal cause-effect verb."
+    },
+    {
+      "q": "The government's ___ to raise taxes was unpopular.",
+      "o": [
+        "decide",
+        "decisive",
+        "decision",
+        "deciding"
+      ],
+      "a": 2,
+      "why": "The noun decision is followed by to-infinitive."
+    },
+    {
+      "q": "Which noun comes from 'fail'?",
+      "o": [
+        "failness",
+        "failing of",
+        "fails",
+        "failure"
+      ],
+      "a": 3,
+      "why": "The noun is failure."
+    },
+    {
+      "q": "There is a growing demand ___ renewable energy.",
+      "o": [
+        "of",
+        "for",
+        "in",
+        "to"
+      ],
+      "a": 1,
+      "why": "Demand for is the correct collocation."
+    },
+    {
+      "q": "Deforestation has ___ a loss of habitats.",
+      "o": [
+        "resulted in",
+        "resulted to",
+        "resulted of",
+        "resulted from in"
+      ],
+      "a": 0,
+      "why": "Result in introduces the effect."
+    },
+    {
+      "q": "Which noun comes from 'able'?",
+      "o": [
+        "ableness",
+        "enable",
+        "ability",
+        "ablement"
+      ],
+      "a": 2,
+      "why": "The noun is ability."
+    },
+    {
+      "q": "The main cause ___ the fire was faulty wiring.",
+      "o": [
+        "for",
+        "in",
+        "to",
+        "of"
+      ],
+      "a": 3,
+      "why": "Cause of is correct."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "The reduce of waste is vital.",
+        "The reduction of waste is vital.",
+        "The reducing in waste is vital.",
+        "The reduce in waste is vital."
+      ],
+      "a": 1,
+      "why": "The noun is reduction."
+    },
+    {
+      "q": "Rewrite: 'Tourism grew quickly.' → 'The ___ growth of tourism...'",
+      "o": [
+        "rapid",
+        "rapidly",
+        "rapidity",
+        "rapids"
+      ],
+      "a": 0,
+      "why": "Use an adjective before the noun growth."
+    },
+    {
+      "q": "The ___ of the bridge is 1.2 kilometres.",
+      "o": [
+        "long",
+        "longly",
+        "length",
+        "longing"
+      ],
+      "a": 2,
+      "why": "The noun of long is length."
+    },
+    {
+      "q": "Which noun comes from 'destroy'?",
+      "o": [
+        "destroyment",
+        "destroyal",
+        "destroying of",
+        "destruction"
+      ],
+      "a": 3,
+      "why": "The noun is destruction."
+    },
+    {
+      "q": "Unemployment fell. ___ fall was the largest in a decade.",
+      "o": [
+        "It",
+        "This",
+        "There",
+        "What"
+      ],
+      "a": 1,
+      "why": "This + noun summarises the previous idea."
+    },
+    {
+      "q": "There is no easy solution ___ climate change.",
+      "o": [
+        "to",
+        "of",
+        "for in",
+        "at"
+      ],
+      "a": 0,
+      "why": "Solution to is the standard collocation."
+    },
+    {
+      "q": "Which sentence is NOT correct?",
+      "o": [
+        "The growth of cities is rapid.",
+        "The importance of sleep is clear.",
+        "There was a significantly improvement.",
+        "The development of the app was costly."
+      ],
+      "a": 2,
+      "why": "Use the adjective significant before the noun improvement."
+    },
+    {
+      "q": "The ___ of the policy will begin next year.",
+      "o": [
+        "implement",
+        "implemented",
+        "implementing of",
+        "implementation"
+      ],
+      "a": 3,
+      "why": "The noun form is implementation."
+    }
+  ],
+  "video": {
+    "hook": "Want your essay to sound like a professor wrote it? Turn your verbs into nouns.",
+    "story": "Meet Verb, a hyperactive kid who runs everywhere: 'Prices increased! People decided! Cities grew!' Then Verb puts on a suit and glasses and becomes Noun: 'The increase in prices... the decision... the growth of cities...' Same ideas, but now Noun gets invited to every academic conference. The trick? The suit costs only a suffix: -tion, -ment, -ity, -ure.",
+    "mnemonic": "Put the action in a suit: -tion, -ment, -ity, -ure!",
+    "outro": "Nominalise key ideas, link them with cause and effect, and your writing levels up."
+  }
+}

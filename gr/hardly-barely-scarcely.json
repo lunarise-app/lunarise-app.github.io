@@ -1,0 +1,491 @@
+{
+  "id": "hardly-barely-scarcely",
+  "title": "Hardly, barely, scarcely",
+  "level": "B2",
+  "cat": "Adjectives & adverbs",
+  "summary": "Hardly, barely and scarcely mean 'almost not' or 'only just'; they already carry a negative meaning, so they never need not or no.",
+  "teacher": [
+    "Have you ever finished a busy day and thought, 'I barely had time to breathe'? Or arrived at a party where you hardly knew anyone? These three words describe the grey zone between yes and no: something happened, but only a tiny bit, or only just. They are elegant, very natural and loved by examiners, because they show you can express nuance instead of saying only 'not' or 'a little'.",
+    "All three mean 'almost not'. 'I can hardly hear you' means I can hear you, but only with great difficulty. Hardly is the most common in everyday speech. Barely often stresses 'only just enough': 'She barely passed the exam' means she passed, but by one or two points. Scarcely means the same but sounds more formal and literary; you'll see it in novels and serious articles more than in chats.",
+    "Building the sentence is easy. Put the word in the middle position, like other adverbs: after be and the first auxiliary, before the main verb. 'He's hardly ever late.' 'I could barely stand up.' 'We had scarcely arrived when it started to rain.' Very common partners are any, anyone, anything and ever: 'hardly any money', 'barely anyone', 'scarcely ever'. These mean 'almost no money', 'almost nobody', 'almost never'.",
+    "Now the biggest trap: because these words are already negative, never add not or no. 'I can't hardly see' is a double negative and is wrong in standard English. Use 'any', not 'no', after them: 'hardly any time', not 'hardly no time'. Also, don't confuse hardly with hard: 'He works hard' means with great effort; 'He hardly works' means he almost doesn't work at all! In formal writing you may meet inversion: 'Hardly had we sat down when the fire alarm went off.'",
+    "Try this today: describe your week using each word once. 'I hardly slept on Monday, I barely caught my bus on Wednesday, and I've scarcely had a moment to relax.' Keep the rule 'one negative is enough' in your head, and these words will instantly lift your English to a more advanced level."
+  ],
+  "uses": [
+    {
+      "t": "Almost not",
+      "d": "Something happens, but only to a very small degree.",
+      "e": "I can hardly hear you; the music is too loud."
+    },
+    {
+      "t": "Only just",
+      "d": "Barely often shows that something was just enough.",
+      "e": "We barely caught the last train home."
+    },
+    {
+      "t": "Almost no / almost nobody",
+      "d": "With any, anyone or anything.",
+      "e": "There was hardly anyone at the gym this morning."
+    },
+    {
+      "t": "Almost never",
+      "d": "Hardly ever and scarcely ever mean very rarely.",
+      "e": "My brother hardly ever calls me."
+    },
+    {
+      "t": "One thing straight after another",
+      "d": "Formal: hardly/scarcely/barely ... when, often with inversion.",
+      "e": "Scarcely had the meeting started when the power went off."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Subject + (auxiliary) + hardly / barely / scarcely + main verb",
+      "e": "I could barely keep my eyes open."
+    },
+    {
+      "k": "-",
+      "f": "Subject + hardly / barely / scarcely + any / ever / anyone (never with not or no)",
+      "e": "We have hardly any milk left."
+    },
+    {
+      "k": "?",
+      "f": "Statement with hardly + positive tag, or Is there hardly any ...?",
+      "e": "You can hardly expect a reply on a Sunday, can you?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "Meaning",
+      "Style",
+      "Example"
+    ],
+    "rows": [
+      [
+        "hardly",
+        "almost not",
+        "neutral, most common",
+        "I hardly know her."
+      ],
+      [
+        "barely",
+        "only just, almost not",
+        "neutral",
+        "He barely passed."
+      ],
+      [
+        "scarcely",
+        "almost not",
+        "formal, written",
+        "She scarcely noticed."
+      ],
+      [
+        "hardly any",
+        "almost no",
+        "neutral",
+        "hardly any time"
+      ],
+      [
+        "hardly ever",
+        "almost never",
+        "neutral",
+        "I hardly ever drive."
+      ]
+    ]
+  },
+  "signals": [
+    "hardly",
+    "barely",
+    "scarcely",
+    "hardly any",
+    "hardly ever",
+    "barely anyone",
+    "scarcely anything",
+    "hardly ... when",
+    "can hardly"
+  ],
+  "examples": {
+    "pos": [
+      "I could hardly believe my eyes when I saw the bill.",
+      "She barely passed her driving test.",
+      "We had scarcely sat down when the waiter brought the menu.",
+      "He was so tired that he could barely walk.",
+      "I hardly recognised you with short hair!",
+      "The baby was barely six months old when she started crawling.",
+      "The two sisters scarcely speak to each other these days."
+    ],
+    "neg": [
+      "There's hardly any coffee left in the jar.",
+      "I hardly ever eat fast food.",
+      "Barely anyone came to the online meeting.",
+      "She scarcely ever complains about her job.",
+      "We have hardly any time before the deadline.",
+      "There was scarcely anything to eat in the fridge.",
+      "Hardly anybody uses cheques any more."
+    ],
+    "q": [
+      "You can hardly blame him for being angry, can you?",
+      "Is there hardly any traffic at this time of day?",
+      "Why do you hardly ever reply to my messages?",
+      "Did he really barely survive the crash?",
+      "She hardly knows anyone here, does she?",
+      "Why is there scarcely any snow this winter?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "I can't hardly hear you.",
+      "r": "I can hardly hear you.",
+      "why": "Hardly is already negative; don't add not."
+    },
+    {
+      "w": "There's hardly no milk left.",
+      "r": "There's hardly any milk left.",
+      "why": "Use any, not no, after hardly."
+    },
+    {
+      "w": "He doesn't barely speak to me.",
+      "r": "He barely speaks to me.",
+      "why": "Barely is negative; remove doesn't."
+    },
+    {
+      "w": "She works hardly every day.",
+      "r": "She works hard every day.",
+      "why": "Hard means with effort; hardly means almost not."
+    },
+    {
+      "w": "I hardly can believe it.",
+      "r": "I can hardly believe it.",
+      "why": "Hardly goes after the modal, before the main verb."
+    },
+    {
+      "w": "We hardly never go out.",
+      "r": "We hardly ever go out.",
+      "why": "Use hardly ever, not hardly never."
+    },
+    {
+      "w": "Hardly I had arrived when it started raining.",
+      "r": "Hardly had I arrived when it started raining.",
+      "why": "Initial hardly needs inversion: had I."
+    },
+    {
+      "w": "Scarcely had we left than the phone rang.",
+      "r": "Scarcely had we left when the phone rang.",
+      "why": "Scarcely goes with when; no sooner goes with than."
+    },
+    {
+      "w": "Nobody hardly came to the event.",
+      "r": "Hardly anybody came to the event.",
+      "why": "Use hardly anybody, not nobody hardly."
+    },
+    {
+      "w": "You can hardly see it, can't you?",
+      "r": "You can hardly see it, can you?",
+      "why": "After hardly, the question tag is positive."
+    },
+    {
+      "w": "I barely don't have time.",
+      "r": "I barely have time.",
+      "why": "Barely already makes the sentence negative."
+    },
+    {
+      "w": "There were hardly some people there.",
+      "r": "There were hardly any people there.",
+      "why": "Use any, not some, after hardly."
+    },
+    {
+      "w": "She hardly studied, so she got top marks.",
+      "r": "She studied hard, so she got top marks.",
+      "why": "Hardly means almost not; here the meaning needs hard."
+    },
+    {
+      "w": "He scarcely not noticed me.",
+      "r": "He scarcely noticed me.",
+      "why": "Never put not after scarcely."
+    },
+    {
+      "w": "I had hardly time to eat.",
+      "r": "I hardly had time to eat.",
+      "why": "Hardly normally goes before the main verb."
+    },
+    {
+      "w": "We barely caught the train in time not.",
+      "r": "We barely caught the train in time.",
+      "why": "Barely needs no extra negative word."
+    },
+    {
+      "w": "Hardly anyone know his name.",
+      "r": "Hardly anyone knows his name.",
+      "why": "Hardly anyone is singular, so the verb takes -s."
+    },
+    {
+      "w": "It's hardly worth to try.",
+      "r": "It's hardly worth trying.",
+      "why": "Worth is followed by the -ing form."
+    },
+    {
+      "w": "There is barely nothing to do here.",
+      "r": "There is barely anything to do here.",
+      "why": "Use anything, not nothing, after barely."
+    },
+    {
+      "w": "I can scarcely to wait for the holidays.",
+      "r": "I can scarcely wait for the holidays.",
+      "why": "After can, use the bare infinitive."
+    }
+  ],
+  "tips": [
+    "One negative is enough: hardly, barely and scarcely already mean 'almost not'.",
+    "After them, always use the any-family: any, anyone, anything, ever.",
+    "Hard = with effort; hardly = almost not. 'I work hard' is a compliment; 'I hardly work' is a confession!",
+    "Positive tag after a negative adverb: You can hardly see, CAN you?",
+    "Hardly / Scarcely / Barely ... WHEN; No sooner ... THAN."
+  ],
+  "compare": [
+    {
+      "a": "He works hard.",
+      "b": "He hardly works.",
+      "n": "With great effort versus almost not at all."
+    },
+    {
+      "a": "She barely passed.",
+      "b": "She didn't pass.",
+      "n": "Barely = passed, but only just; didn't = failed."
+    },
+    {
+      "a": "Hardly had I left when he arrived.",
+      "b": "No sooner had I left than he arrived.",
+      "n": "Same meaning; hardly takes when, no sooner takes than."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "I can ___ hear you; can you speak up?",
+      "o": [
+        "hardly",
+        "hard",
+        "not hardly",
+        "hardly not"
+      ],
+      "a": 0,
+      "why": "Hardly = almost not."
+    },
+    {
+      "q": "There's ___ milk left. Can you buy some?",
+      "o": [
+        "hardly no",
+        "hardly any",
+        "hardly some",
+        "not hardly"
+      ],
+      "a": 1,
+      "why": "Hardly is followed by any."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "I can't hardly wait.",
+        "I hardly can wait.",
+        "I can hardly wait.",
+        "I can wait hardly."
+      ],
+      "a": 2,
+      "why": "Modal + hardly + main verb, with no extra negative."
+    },
+    {
+      "q": "We ___ go to the cinema; maybe twice a year.",
+      "o": [
+        "hardly never",
+        "hardly not",
+        "hard ever",
+        "hardly ever"
+      ],
+      "a": 3,
+      "why": "Hardly ever = almost never."
+    },
+    {
+      "q": "She trained ___ and won the race.",
+      "o": [
+        "hard",
+        "hardly",
+        "barely",
+        "scarcely"
+      ],
+      "a": 0,
+      "why": "Hard = with great effort; hardly would mean almost not."
+    },
+    {
+      "q": "Hardly ___ the door when the phone rang.",
+      "o": [
+        "I had opened",
+        "had I opened",
+        "I opened",
+        "did I opened"
+      ],
+      "a": 1,
+      "why": "Hardly at the start needs inversion: had I opened."
+    },
+    {
+      "q": "Scarcely had we arrived ___ it began to snow.",
+      "o": [
+        "than",
+        "then",
+        "that",
+        "when"
+      ],
+      "a": 3,
+      "why": "Scarcely ... when."
+    },
+    {
+      "q": "You can hardly blame her, ___?",
+      "o": [
+        "can't you",
+        "can you",
+        "do you",
+        "don't you"
+      ],
+      "a": 1,
+      "why": "Hardly makes the sentence negative, so the tag is positive."
+    },
+    {
+      "q": "Which word is the most formal?",
+      "o": [
+        "hardly",
+        "barely",
+        "scarcely",
+        "hard"
+      ],
+      "a": 2,
+      "why": "Scarcely is typical of formal and literary English."
+    },
+    {
+      "q": "___ came to the meeting; there were only three of us.",
+      "o": [
+        "Hardly anyone",
+        "Hardly no one",
+        "Nobody hardly",
+        "Hardly someone"
+      ],
+      "a": 0,
+      "why": "Hardly anyone = almost nobody."
+    },
+    {
+      "q": "She ___ passed the exam: she got 50.5%, and the pass mark was 50%.",
+      "o": [
+        "hard",
+        "barely",
+        "hardly ever",
+        "not barely"
+      ],
+      "a": 1,
+      "why": "Barely = only just."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "There's barely nothing to do.",
+        "There's barely something to do.",
+        "There isn't barely anything to do.",
+        "There's barely anything to do."
+      ],
+      "a": 3,
+      "why": "Barely + anything, without another negative."
+    },
+    {
+      "q": "I was so tired I could ___ keep my eyes open.",
+      "o": [
+        "barely",
+        "hard",
+        "not barely",
+        "barely not"
+      ],
+      "a": 0,
+      "why": "Could barely = could only just."
+    },
+    {
+      "q": "Which sentence means 'almost never'?",
+      "o": [
+        "I hardly drive.",
+        "I drive hard.",
+        "I hardly ever drive.",
+        "I can hardly drive."
+      ],
+      "a": 2,
+      "why": "Hardly ever is about frequency."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "He doesn't hardly eat meat.",
+        "He hardly eats meat.",
+        "He hardly doesn't eat meat.",
+        "He eats hardly not meat."
+      ],
+      "a": 1,
+      "why": "Hardly + positive verb."
+    },
+    {
+      "q": "It's ___ surprising that he's tired; he works twelve hours a day.",
+      "o": [
+        "hard",
+        "hardly not",
+        "not hardly",
+        "hardly"
+      ],
+      "a": 3,
+      "why": "Hardly surprising = not surprising at all."
+    },
+    {
+      "q": "She hardly knows anyone here, ___?",
+      "o": [
+        "doesn't she",
+        "isn't she",
+        "does she",
+        "is she"
+      ],
+      "a": 2,
+      "why": "Positive tag after hardly; knows takes does."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Barely had I sat down when my boss called.",
+        "Barely I had sat down when my boss called.",
+        "Barely had I sat down than my boss called.",
+        "Had barely I sat down when my boss called."
+      ],
+      "a": 0,
+      "why": "Barely + inversion + when."
+    },
+    {
+      "q": "The film was so quiet that we could ___ hear the actors.",
+      "o": [
+        "hardly not",
+        "scarcely",
+        "hard",
+        "scarcely no"
+      ],
+      "a": 1,
+      "why": "Scarcely = almost not, without another negative."
+    },
+    {
+      "q": "We have ___ time before the train leaves; let's run!",
+      "o": [
+        "hardly some",
+        "hardly no",
+        "not hardly any",
+        "hardly any"
+      ],
+      "a": 3,
+      "why": "Hardly any = almost no."
+    }
+  ],
+  "video": {
+    "hook": "Why does 'I can't hardly breathe' make English teachers faint? Let's find out!",
+    "story": "Meet Hardly, Barely and Scarcely, three tiny ninjas who each carry a secret 'not' in their pocket. When a learner adds another 'not', the ninjas fight: two nots cancel out and the meaning explodes. So they have one rule: travel light. Bring 'any' and 'ever' as friends, but never bring another 'not'.",
+    "mnemonic": "Hardly, barely, scarcely: they bring their own NOT, so leave yours on the spot!",
+    "outro": "Hardly, barely, scarcely mean almost not. One negative is all you've got!"
+  }
+}

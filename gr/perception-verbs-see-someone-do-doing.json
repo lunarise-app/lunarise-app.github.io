@@ -1,0 +1,496 @@
+{
+  "id": "perception-verbs-see-someone-do-doing",
+  "title": "Perception verbs: see someone do / doing",
+  "level": "B2",
+  "cat": "Verb patterns",
+  "summary": "Verbs of the senses (see, hear, watch, notice, feel, smell) take object + base verb for a complete action and object + -ing for an action in progress.",
+  "teacher": [
+    "Imagine you're a witness describing an incident to the police, or telling a friend about a concert. 'I saw the man take the bag.' 'I heard someone shouting.' 'We watched the band play their final song.' Perception verbs let you report what you saw, heard or felt, and English gives you two slightly different patterns to show exactly how much of the action you experienced.",
+    "Here is the difference. Object + base verb means you perceived the whole action from beginning to end: 'I saw her cross the road' means I saw her start and reach the other side. Object + -ing means you perceived the action in progress, maybe only part of it: 'I saw her crossing the road' means she was in the middle of crossing when I noticed. It's like the difference between watching a whole film and seeing a few seconds of it.",
+    "Building it is straightforward: perception verb + object + base verb or -ing. The main verbs are see, hear, watch, notice, feel, smell, listen to and observe. 'We heard the baby cry.' 'I felt something touching my foot.' Note that smell almost always takes -ing: 'I can smell something burning.' Short, single actions usually prefer the base verb: 'I heard the door slam.' Repeated or long actions usually prefer -ing: 'I heard the dog barking all night.'",
+    "There's one important passive trap. In the active, there is no to: 'They saw him leave.' But in the passive, to suddenly appears: 'He was seen to leave the building.' With -ing, nothing changes: 'He was seen leaving the building.' Also remember that we often use can and could with perception verbs: 'I could hear people talking next door.' This is extremely natural in spoken English.",
+    "To practise, sit in a café or look out of your window for two minutes and describe what you notice: 'I can see a woman waiting for a bus. I just heard a car horn beep.' You'll train both patterns at once and sharpen your descriptive English at the same time."
+  ],
+  "uses": [
+    {
+      "t": "Complete action: object + base verb",
+      "d": "You perceived the whole action from start to finish.",
+      "e": "I watched him score the winning goal."
+    },
+    {
+      "t": "Action in progress: object + -ing",
+      "d": "You perceived part of an action that was happening.",
+      "e": "When I arrived, I saw my colleagues waiting outside."
+    },
+    {
+      "t": "Short, single actions",
+      "d": "Quick events usually take the base verb.",
+      "e": "Did you hear the glass break?"
+    },
+    {
+      "t": "Long or repeated actions",
+      "d": "Continuing or repeated actions usually take -ing.",
+      "e": "We heard the neighbours arguing for hours."
+    },
+    {
+      "t": "Smell + -ing",
+      "d": "Smell is almost always followed by -ing.",
+      "e": "I can smell bread baking in the kitchen."
+    },
+    {
+      "t": "Passive with to",
+      "d": "In the passive, the base verb becomes to-infinitive.",
+      "e": "The suspect was seen to enter the bank at noon."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Subject + see/hear/watch/notice/feel + object + base verb / verb-ing",
+      "e": "I heard someone knock on the door."
+    },
+    {
+      "k": "-",
+      "f": "Subject + didn't/couldn't + see/hear... + object + base verb / verb-ing",
+      "e": "I didn't notice anyone following us."
+    },
+    {
+      "k": "?",
+      "f": "Did/Could + subject + see/hear... + object + base verb / verb-ing?",
+      "e": "Did you see the children leave the building?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "Object + base verb",
+      "Object + -ing"
+    ],
+    "rows": [
+      [
+        "Meaning",
+        "whole action, start to finish",
+        "part of action, in progress"
+      ],
+      [
+        "see",
+        "I saw him park the car.",
+        "I saw him parking the car."
+      ],
+      [
+        "hear",
+        "I heard her sing a song.",
+        "I heard her singing in the shower."
+      ],
+      [
+        "feel",
+        "I felt the ground shake.",
+        "I felt the ground shaking."
+      ],
+      [
+        "smell",
+        "rare",
+        "I smell something burning."
+      ],
+      [
+        "Passive",
+        "He was seen to leave.",
+        "He was seen leaving."
+      ]
+    ]
+  },
+  "signals": [
+    "see",
+    "hear",
+    "watch",
+    "notice",
+    "feel",
+    "smell",
+    "listen to",
+    "can see",
+    "could hear",
+    "observe"
+  ],
+  "examples": {
+    "pos": [
+      "I saw the cat jump onto the table.",
+      "We heard the guide explain the history of the castle.",
+      "I noticed a man standing near the entrance.",
+      "She felt her phone vibrate in her pocket.",
+      "We watched the sun go down over the sea.",
+      "I could hear my neighbours laughing through the wall.",
+      "He smelt smoke coming from the kitchen."
+    ],
+    "neg": [
+      "I didn't see anyone enter the room.",
+      "Nobody heard the alarm go off.",
+      "She didn't notice her colleague leaving early.",
+      "I've never heard him speak Russian.",
+      "We couldn't hear the speaker talking at the back of the hall.",
+      "I didn't feel the plane land.",
+      "He didn't see the bus coming."
+    ],
+    "q": [
+      "Did you see the accident happen?",
+      "Can you hear the birds singing?",
+      "Did anyone notice the man leave his bag?",
+      "Have you ever watched a chef prepare sushi?",
+      "Did you feel the building shaking?",
+      "Can you smell something burning?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "I saw him to leave the house.",
+      "r": "I saw him leave the house.",
+      "why": "In the active, no to after the object."
+    },
+    {
+      "w": "I heard she singing.",
+      "r": "I heard her singing.",
+      "why": "Use an object pronoun after perception verbs."
+    },
+    {
+      "w": "We watched the players to warm up.",
+      "r": "We watched the players warm up.",
+      "why": "Watch + object + base verb, no to."
+    },
+    {
+      "w": "He was seen leave the building.",
+      "r": "He was seen to leave the building.",
+      "why": "In the passive, use to-infinitive."
+    },
+    {
+      "w": "I can smell something burn.",
+      "r": "I can smell something burning.",
+      "why": "Smell is normally followed by -ing."
+    },
+    {
+      "w": "I felt the floor to shake.",
+      "r": "I felt the floor shake.",
+      "why": "Feel + object + base verb, no to."
+    },
+    {
+      "w": "I noticed that him waiting.",
+      "r": "I noticed him waiting.",
+      "why": "Use object + -ing, not that + object."
+    },
+    {
+      "w": "She heard the baby cried.",
+      "r": "She heard the baby cry.",
+      "why": "Use the base verb, not the past form."
+    },
+    {
+      "w": "Did you see them left?",
+      "r": "Did you see them leave?",
+      "why": "After the object, use the base verb."
+    },
+    {
+      "w": "I saw he crossing the street.",
+      "r": "I saw him crossing the street.",
+      "why": "Object pronoun him, not subject he."
+    },
+    {
+      "w": "We listened the band play.",
+      "r": "We listened to the band play.",
+      "why": "Listen needs to before the object."
+    },
+    {
+      "w": "I heard the dog barked all night.",
+      "r": "I heard the dog barking all night.",
+      "why": "A long, repeated action takes -ing; never the past form."
+    },
+    {
+      "w": "They were heard shout in the street.",
+      "r": "They were heard shouting in the street.",
+      "why": "In the passive, use -ing or to-infinitive, not the base verb."
+    },
+    {
+      "w": "I watched him to cook dinner.",
+      "r": "I watched him cook dinner.",
+      "why": "No to in the active pattern."
+    },
+    {
+      "w": "Can you hear somebody to knock?",
+      "r": "Can you hear somebody knocking?",
+      "why": "Use -ing for an action in progress; no to."
+    },
+    {
+      "w": "I watched them played tennis.",
+      "r": "I watched them play tennis.",
+      "why": "After the object, use the base verb, not a past form."
+    },
+    {
+      "w": "We saw the plane landed.",
+      "r": "We saw the plane land.",
+      "why": "Use the base verb, not the past tense."
+    },
+    {
+      "w": "I felt someone touched my shoulder.",
+      "r": "I felt someone touch my shoulder.",
+      "why": "Feel + object + base verb."
+    },
+    {
+      "w": "I could hear the music to play next door.",
+      "r": "I could hear the music playing next door.",
+      "why": "No to after the object; use -ing for an ongoing sound."
+    },
+    {
+      "w": "She heard them to whisper.",
+      "r": "She heard them whispering.",
+      "why": "No to after an object in the active."
+    }
+  ],
+  "tips": [
+    "Whole film = base verb; a clip of the film = -ing.",
+    "No to in the active: saw him leave. To appears in the passive: was seen to leave.",
+    "Smell almost always takes -ing: smell something cooking.",
+    "Use can/could with see, hear, smell for natural speech: I could hear music playing.",
+    "After the object, never use a past form: saw him go, not saw him went."
+  ],
+  "compare": [
+    {
+      "a": "I saw her cross the road.",
+      "b": "I saw her crossing the road.",
+      "n": "The whole crossing versus part of the crossing in progress."
+    },
+    {
+      "a": "I heard him play the violin.",
+      "b": "I heard him playing the violin.",
+      "n": "A complete performance versus a moment of his playing."
+    },
+    {
+      "a": "They saw him enter.",
+      "b": "He was seen to enter.",
+      "n": "Active has no to; passive needs to."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "I watched the plane ___ off. It was amazing from start to finish.",
+      "o": [
+        "to take",
+        "take",
+        "took",
+        "taken"
+      ],
+      "a": 1,
+      "why": "A complete action: object + base verb."
+    },
+    {
+      "q": "As I walked past, I heard someone ___ the piano.",
+      "o": [
+        "playing",
+        "to play",
+        "played",
+        "plays"
+      ],
+      "a": 0,
+      "why": "Part of an action in progress: -ing."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "I saw him to steal the bike.",
+        "I saw he steal the bike.",
+        "I saw him stole the bike.",
+        "I saw him steal the bike."
+      ],
+      "a": 3,
+      "why": "Object pronoun + base verb, no to."
+    },
+    {
+      "q": "I can smell something ___.",
+      "o": [
+        "burn",
+        "to burn",
+        "burning",
+        "burnt to"
+      ],
+      "a": 2,
+      "why": "Smell + object + -ing."
+    },
+    {
+      "q": "He was seen ___ the bank at 10 p.m.",
+      "o": [
+        "leave",
+        "to leave",
+        "left",
+        "leaves"
+      ],
+      "a": 1,
+      "why": "Passive: to-infinitive."
+    },
+    {
+      "q": "Did you hear the door ___?",
+      "o": [
+        "slam",
+        "to slam",
+        "slammed",
+        "slams"
+      ],
+      "a": 0,
+      "why": "A short single action: base verb."
+    },
+    {
+      "q": "We heard the dogs ___ all night long.",
+      "o": [
+        "bark",
+        "to bark",
+        "barked",
+        "barking"
+      ],
+      "a": 3,
+      "why": "A long, repeated action: -ing."
+    },
+    {
+      "q": "I felt the ground ___ during the earthquake.",
+      "o": [
+        "shaking",
+        "to shake",
+        "shook",
+        "shaken"
+      ],
+      "a": 0,
+      "why": "Feel + object + -ing for an action in progress."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "We listened the teacher explain.",
+        "We listened to the teacher explain.",
+        "We listened to the teacher to explain.",
+        "We listened the teacher explained."
+      ],
+      "a": 1,
+      "why": "Listen to + object + base verb."
+    },
+    {
+      "q": "Choose the correct pronoun: I noticed ___ waiting outside.",
+      "o": [
+        "she",
+        "her",
+        "hers",
+        "herself"
+      ],
+      "a": 1,
+      "why": "Object pronoun after the perception verb."
+    },
+    {
+      "q": "They were heard ___ in the corridor.",
+      "o": [
+        "argue",
+        "argued",
+        "arguing",
+        "argues"
+      ],
+      "a": 2,
+      "why": "Passive + -ing is correct."
+    },
+    {
+      "q": "I saw the boy ___ into the river and swim to the other side.",
+      "o": [
+        "jumping",
+        "to jump",
+        "jumped",
+        "jump"
+      ],
+      "a": 3,
+      "why": "Complete sequence of actions: base verb."
+    },
+    {
+      "q": "Which sentence describes only part of an action?",
+      "o": [
+        "I saw him paint the wall.",
+        "I saw him painting the wall.",
+        "I saw him to paint the wall.",
+        "I saw him painted the wall."
+      ],
+      "a": 1,
+      "why": "-ing shows the action in progress."
+    },
+    {
+      "q": "Can you hear the rain ___ on the roof?",
+      "o": [
+        "falling",
+        "to fall",
+        "fell",
+        "falls"
+      ],
+      "a": 0,
+      "why": "Ongoing action: -ing."
+    },
+    {
+      "q": "Nobody saw the thief ___ the building.",
+      "o": [
+        "entered",
+        "to enter",
+        "enters",
+        "enter"
+      ],
+      "a": 3,
+      "why": "Active: object + base verb."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "The suspect was seen run away.",
+        "The suspect was seen to running away.",
+        "The suspect was seen running away.",
+        "The suspect was seen ran away."
+      ],
+      "a": 2,
+      "why": "Passive + -ing works; base verb alone does not."
+    },
+    {
+      "q": "I watched my grandmother ___ the whole cake from scratch.",
+      "o": [
+        "bake",
+        "to bake",
+        "baked",
+        "bakes"
+      ],
+      "a": 0,
+      "why": "The whole process: base verb."
+    },
+    {
+      "q": "She felt someone ___ her arm.",
+      "o": [
+        "touched",
+        "to touch",
+        "touch",
+        "touches"
+      ],
+      "a": 2,
+      "why": "Feel + object + base verb."
+    },
+    {
+      "q": "Did you notice anyone ___ around the car?",
+      "o": [
+        "hangs",
+        "to hang",
+        "hung",
+        "hanging"
+      ],
+      "a": 3,
+      "why": "Notice + object + -ing for an action in progress."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "I heard they talk.",
+        "I heard them talking.",
+        "I heard them to talk.",
+        "I heard them talked."
+      ],
+      "a": 1,
+      "why": "Object pronoun + -ing."
+    }
+  ],
+  "video": {
+    "hook": "Did you see the goal, or did you just see the player running? English has two patterns for that.",
+    "story": "Two fans miss parts of a football match. Malik was in his seat the whole time: 'I saw Ronaldo score!' Sara came back from buying snacks at the last second: 'I saw Ronaldo running towards the goal, then the crowd screamed!' Malik saw the full movie. Sara saw a trailer. Base verb for the full movie, -ing for the trailer.",
+    "mnemonic": "Full movie? Base verb. Just a trailer? Add -ing!",
+    "outro": "See someone do = the whole action. See someone doing = the action in progress."
+  }
+}

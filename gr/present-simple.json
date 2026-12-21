@@ -1,0 +1,124 @@
+{
+  "id": "present-simple",
+  "title": "Present Simple",
+  "level": "A1",
+  "cat": "Tenses",
+  "summary": "The Present Simple describes habits, routines, facts and things that are generally true: I work, she lives, water boils.",
+  "teacher": [
+    "Let's start with the tense you will use more than any other. Every time you talk about your life — where you live, what you do, what you like — you need the Present Simple. When someone at a party asks, 'What do you do?', the answer is in the Present Simple: 'I teach maths' or 'I study medicine.' Master this and you can already describe your whole world.",
+    "So what does it mean? The Present Simple is for things that are true in general, not just right now. Habits and routines: 'I get up at seven.' Facts: 'The sun rises in the east.' Permanent situations: 'My parents live in Tashkent.' Likes and opinions: 'She loves jazz.' It also works for timetables: 'The train leaves at 9:15.' Think of it as the tense of 'usually' and 'always'.",
+    "Building it is easy, with one golden rule. For I, you, we and they, use the base verb: 'I work', 'they play'. For he, she and it, add -s or -es: 'he works', 'she watches', 'it goes'. For negatives and questions we bring in a helper: do or does. 'I don't drink coffee.' 'Does he speak French?' Notice that once does appears, the main verb goes back to its base form: 'Does he speak', never 'Does he speaks'.",
+    "Now the tricky points. Verbs ending in -s, -sh, -ch, -x or -o take -es: 'she washes', 'he fixes', 'it goes'. A consonant + y becomes -ies: 'study' becomes 'studies', but 'play' stays 'plays'. And 'have' becomes 'has'. Native speakers also use frequency words with this tense, and those words sit before the main verb but after 'be': 'She often calls me', but 'She is often late.'",
+    "Here is my advice: say your daily routine out loud in English tonight — from waking up to going to bed — and every time you talk about a friend, check that little -s. That one letter is the most common mistake even advanced learners make, and fixing it will make your English sound instantly more natural. You've got this!"
+  ],
+  "uses": [
+    {"t": "Habits and routines", "d": "Things you do regularly.", "e": "I go to the gym three times a week."},
+    {"t": "Facts and general truths", "d": "Things that are always or scientifically true.", "e": "Water boils at 100 degrees Celsius."},
+    {"t": "Permanent situations", "d": "Situations that are not temporary.", "e": "My sister works for an IT company."},
+    {"t": "Likes, feelings and opinions", "d": "With verbs like love, hate, think, believe.", "e": "I think online courses are really useful."},
+    {"t": "Timetables and schedules", "d": "Fixed times for transport, events and classes.", "e": "The flight to Istanbul leaves at 6 a.m."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Subject + base verb (add -s/-es with he, she, it)", "e": "She works in a hospital."},
+    {"k": "-", "f": "Subject + do not (don't) / does not (doesn't) + base verb", "e": "He doesn't eat meat."},
+    {"k": "?", "f": "Do / Does + subject + base verb?", "e": "Do you live near here?"}
+  ],
+  "table": {
+    "head": ["", "I / you / we / they", "he / she / it"],
+    "rows": [
+      ["+", "work", "works"],
+      ["-", "don't work", "doesn't work"],
+      ["?", "Do ... work?", "Does ... work?"],
+      ["Short answer", "Yes, I do. / No, I don't.", "Yes, she does. / No, she doesn't."]
+    ]
+  },
+  "signals": ["always", "usually", "often", "sometimes", "rarely", "never", "every day", "on Mondays", "once a week", "in the morning"],
+  "examples": {
+    "pos": [
+      "I wake up at 6:30 every morning.",
+      "My brother plays football on Sundays.",
+      "She speaks three languages fluently.",
+      "The museum opens at ten o'clock.",
+      "We usually have dinner together as a family.",
+      "He watches the news before he goes to bed.",
+      "Cats sleep for about fifteen hours a day."
+    ],
+    "neg": [
+      "I don't like horror films.",
+      "My father doesn't drive to work.",
+      "They don't live in the city centre.",
+      "She doesn't drink coffee in the evening.",
+      "We don't have classes on Saturdays.",
+      "It doesn't snow much in this part of the country.",
+      "He doesn't understand the new software."
+    ],
+    "q": [
+      "Do you work or study?",
+      "Does your sister live with you?",
+      "What time does the bank close?",
+      "How often do you check your phone?",
+      "Does this bus go to the airport?",
+      "Where do your parents work?"
+    ]
+  },
+  "mistakes": [
+    {"w": "He go to school by bus.", "r": "He goes to school by bus.", "why": "With he, she and it, add -s or -es to the verb."},
+    {"w": "She don't like tea.", "r": "She doesn't like tea.", "why": "Use doesn't with he, she and it."},
+    {"w": "Does he speaks English?", "r": "Does he speak English?", "why": "After does, the main verb returns to its base form."},
+    {"w": "He doesn't works on Fridays.", "r": "He doesn't work on Fridays.", "why": "After doesn't, use the base verb without -s."},
+    {"w": "My mother studys medicine.", "r": "My mother studies medicine.", "why": "Consonant + y changes to -ies."},
+    {"w": "She watchs TV every night.", "r": "She watches TV every night.", "why": "Verbs ending in -ch take -es."},
+    {"w": "He haves two cars.", "r": "He has two cars.", "why": "Have becomes has with he, she and it."},
+    {"w": "You live here?", "r": "Do you live here?", "why": "Questions need do or does before the subject."},
+    {"w": "Where you work?", "r": "Where do you work?", "why": "Wh- questions also need do or does."},
+    {"w": "I am work in a bank.", "r": "I work in a bank.", "why": "Don't add am/is/are before a present simple verb."},
+    {"w": "She always is late.", "r": "She is always late.", "why": "Frequency adverbs go after the verb be."},
+    {"w": "I go always to the gym.", "r": "I always go to the gym.", "why": "Frequency adverbs go before the main verb."},
+    {"w": "The shop open at nine.", "r": "The shop opens at nine.", "why": "A singular noun subject takes the -s form."},
+    {"w": "My friends plays basketball.", "r": "My friends play basketball.", "why": "Plural subjects use the base verb."},
+    {"w": "Does they like music?", "r": "Do they like music?", "why": "Use do, not does, with they."},
+    {"w": "He fixs computers.", "r": "He fixes computers.", "why": "Verbs ending in -x take -es."},
+    {"w": "She gos to work early.", "r": "She goes to work early.", "why": "Go becomes goes with he, she and it."},
+    {"w": "I don't never eat fast food.", "r": "I never eat fast food.", "why": "Never is already negative; don't use two negatives."},
+    {"w": "Water boil at 100 degrees.", "r": "Water boils at 100 degrees.", "why": "Uncountable nouns like water take the -s form."},
+    {"w": "Yes, I like. (answer to 'Do you like it?')", "r": "Yes, I do.", "why": "Short answers use the auxiliary do or does."}
+  ],
+  "tips": [
+    "Remember the 'he-she-it S': if you can replace the subject with he, she or it, the verb needs -s.",
+    "Does already carries the -s, so the main verb never takes it: Does she like? Not Does she likes?",
+    "Frequency words go before the main verb but after be: I often cook / I am often tired.",
+    "Use it for your life story in general; switch to Present Continuous for what is happening right now."
+  ],
+  "compare": [
+    {"a": "I work in a bank.", "b": "I'm working from home this week.", "n": "Present Simple = permanent; Present Continuous = temporary, around now."},
+    {"a": "She plays the piano.", "b": "She is playing the piano.", "n": "A skill or habit versus an action happening at this moment."}
+  ],
+  "quiz": [
+    {"q": "She ___ English every evening.", "o": ["study", "studies", "studying", "is study"], "a": 1, "why": "He/she/it + verb + -s; study becomes studies."},
+    {"q": "___ you work on Saturdays?", "o": ["Do", "Does", "Are", "Is"], "a": 0, "why": "Use do with you in questions."},
+    {"q": "He doesn't ___ coffee.", "o": ["drinks", "drinking", "drink", "drank"], "a": 2, "why": "After doesn't, use the base verb."},
+    {"q": "Water ___ at 100°C.", "o": ["boil", "is boil", "boiling", "boils"], "a": 3, "why": "A general fact; water is singular, so add -s."},
+    {"q": "Which sentence is correct?", "o": ["Does she speaks French?", "Does she speak French?", "Do she speak French?", "She does speaks French?"], "a": 1, "why": "Does + subject + base verb."},
+    {"q": "My parents ___ in a small village.", "o": ["live", "lives", "living", "are live"], "a": 0, "why": "Plural subject, so no -s."},
+    {"q": "The train ___ at 8:45 tomorrow.", "o": ["leave", "is leave", "leaves", "leaving"], "a": 2, "why": "Timetables use the Present Simple."},
+    {"q": "Which sentence is correct?", "o": ["I go always to bed late.", "I always go to bed late.", "Always I go to bed late.", "I go to bed always late."], "a": 1, "why": "The frequency adverb goes before the main verb."},
+    {"q": "What time ___ the shop close?", "o": ["do", "is", "are", "does"], "a": 3, "why": "The shop = it, so use does."},
+    {"q": "He ___ his car every Sunday.", "o": ["washes", "washs", "wash", "is wash"], "a": 0, "why": "Verbs ending in -sh take -es."},
+    {"q": "They ___ like spicy food.", "o": ["doesn't", "don't", "aren't", "not"], "a": 1, "why": "Use don't with they."},
+    {"q": "Which sentence is correct?", "o": ["She is often tired.", "She often is tired.", "Often she tired is.", "She tired often is."], "a": 0, "why": "Frequency adverbs come after be."},
+    {"q": "My cat ___ fish.", "o": ["love", "loving", "is love", "loves"], "a": 3, "why": "My cat = it, so add -s."},
+    {"q": "'Does your brother play chess?' 'Yes, he ___.'", "o": ["plays", "is", "does", "do"], "a": 2, "why": "Short answers repeat the auxiliary does."},
+    {"q": "Mark ___ two sisters.", "o": ["have", "has", "haves", "having"], "a": 1, "why": "Have becomes has with he, she, it."},
+    {"q": "How often ___ you visit your grandparents?", "o": ["are", "does", "do", "is"], "a": 2, "why": "Do with you."},
+    {"q": "Which sentence describes a habit?", "o": ["I am cooking now.", "I cooked yesterday.", "I will cook later.", "I cook every evening."], "a": 3, "why": "Every evening signals a routine: Present Simple."},
+    {"q": "She ___ to work by metro.", "o": ["gos", "go", "goes", "going"], "a": 2, "why": "Go becomes goes with she."},
+    {"q": "Which sentence is correct?", "o": ["He don't understand.", "He doesn't understands.", "He not understand.", "He doesn't understand."], "a": 3, "why": "Doesn't + base verb."},
+    {"q": "The Earth ___ around the Sun.", "o": ["goes", "go", "is go", "going"], "a": 0, "why": "A scientific fact with a singular subject."}
+  ],
+  "video": {
+    "hook": "What do you do every single day without thinking? Whatever it is, English describes it with just one tense.",
+    "story": "Meet Sam the robot. Sam wakes up at seven, charges his battery and walks the dog. Every day, the same routine. One morning Sam's friend asks, 'Does Sam like his life?' And Sam says, 'Yes, he does.' Notice the little -s on wakes, charges and walks: that tiny letter is Sam's badge for he, she and it.",
+    "mnemonic": "He, she, it — the S must fit!",
+    "outro": "Habits, facts and routines: Present Simple. And never forget the he-she-it S."
+  }
+}

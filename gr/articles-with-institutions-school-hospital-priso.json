@@ -1,0 +1,491 @@
+{
+  "id": "articles-with-institutions-school-hospital-priso",
+  "title": "Articles with institutions: school, hospital, prison",
+  "level": "B2",
+  "cat": "Articles & determiners",
+  "summary": "With school, university, hospital, prison, church, court and similar places, no article means the institution's main purpose, while 'the' means the building as a place.",
+  "teacher": [
+    "Here is a pair of sentences that native speakers understand instantly: 'Her son is in prison' and 'Her son is in the prison'. The first means he is a prisoner. The second probably means he is visiting, delivering something, or working there. One small article changes the whole story. Mastering this distinction lets you express precise meaning in conversation, in news reports and in formal writing.",
+    "The key idea is purpose. Words like school, college, university, hospital, prison, church, court and bed can be used with no article when we think of the activity the place exists for: learning, medical treatment, punishment, worship, a legal case, sleep. 'She's at university' means she is a student. 'He went to church' means he went to worship. The place becomes almost an abstract idea, like 'education' or 'treatment'.",
+    "When we simply mean the building, or we go there for a different reason, we use 'the' (or 'a'). 'I went to the school to collect my daughter' means you are a parent, not a pupil. 'The hospital is next to the park' talks about the building's location. We also use an article when the noun is defined or described: 'the university where she teaches', 'a very old church'.",
+    "There are some differences between varieties of English. British speakers say 'in hospital' and 'at university', while American speakers usually say 'in the hospital' and 'in college'. Words like 'office', 'cinema' and 'station' don't work this way; they always take an article. Also note 'home' and 'work': 'at home', 'go home', 'at work', 'go to work', never with 'the' in their usual sense.",
+    "To master this, ask yourself: 'Am I thinking of the purpose or just the building?' If someone is there as a student, patient, prisoner or worshipper, drop the article. If they are visiting, working, repairing or describing the place, use 'the'. Once you see this logic, you'll find it everywhere, from news headlines to everyday chat. You're working at a truly advanced level now!"
+  ],
+  "uses": [
+    {
+      "t": "Main purpose: no article",
+      "d": "The person is there for the institution's main activity.",
+      "e": "My little sister started school this year."
+    },
+    {
+      "t": "The building: the",
+      "d": "We mean the physical place or go there for another reason.",
+      "e": "Dad went to the school to talk to her teacher."
+    },
+    {
+      "t": "Defined or described: the/a",
+      "d": "An adjective or clause identifies the institution.",
+      "e": "She works at a hospital that specialises in children's health."
+    },
+    {
+      "t": "Bed, home, work",
+      "d": "Fixed purpose phrases with no article.",
+      "e": "I usually go to bed after midnight."
+    },
+    {
+      "t": "British vs American use",
+      "d": "British English drops the article in 'in hospital' and 'at university'.",
+      "e": "Grandma has been in hospital since Monday."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "be/go + at/in/to + institution (no article = purpose) / the + institution (= building)",
+      "e": "He's in court today because he is a witness."
+    },
+    {
+      "k": "-",
+      "f": "Negative verb + (the) + institution",
+      "e": "She didn't go to university; she started a business instead."
+    },
+    {
+      "k": "?",
+      "f": "Question + (the) + institution?",
+      "e": "Is your brother still at school?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "No article (purpose)",
+      "The (building / other reason)"
+    ],
+    "rows": [
+      [
+        "school",
+        "Kids go to school at seven.",
+        "I went to the school for a parents' meeting."
+      ],
+      [
+        "hospital",
+        "He was taken to hospital after the crash.",
+        "She works as a cleaner at the hospital."
+      ],
+      [
+        "prison",
+        "He spent five years in prison.",
+        "Journalists visited the prison."
+      ],
+      [
+        "church",
+        "They go to church on Sundays.",
+        "Tourists photographed the church."
+      ],
+      [
+        "university",
+        "She's at university in Tashkent.",
+        "The university has a new library."
+      ],
+      [
+        "court",
+        "The case went to court.",
+        "The court was full of reporters."
+      ]
+    ]
+  },
+  "signals": [
+    "at school / university",
+    "in hospital / prison / court",
+    "go to church / bed",
+    "as a student / patient / prisoner",
+    "visit the ...",
+    "work at the ..."
+  ],
+  "examples": {
+    "pos": [
+      "My nephew left school at sixteen to become an apprentice.",
+      "After the accident, she spent two weeks in hospital.",
+      "The new prison is being built outside the city.",
+      "He was sent to prison for tax fraud.",
+      "We met at university and have been friends ever since.",
+      "The church in our village is over four hundred years old.",
+      "The plumber came to the school to fix the heating."
+    ],
+    "neg": [
+      "My grandfather didn't go to university, but he reads constantly.",
+      "She isn't in hospital any more; she went home yesterday.",
+      "The prison doesn't allow visitors on Mondays.",
+      "The children didn't go to school because of the snow.",
+      "He has never been in prison, despite the rumours.",
+      "The university isn't far from the city centre.",
+      "They don't go to church very often."
+    ],
+    "q": [
+      "What time do your kids finish school?",
+      "How long was your father in hospital?",
+      "Is the hospital open to visitors in the evening?",
+      "Did she go to university or straight into work?",
+      "Why did the police officer go to the prison?",
+      "Which court will the case go to?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "My son is nine, and he goes to the school by bus every day.",
+      "r": "My son is nine, and he goes to school by bus every day.",
+      "why": "He goes as a pupil, for the purpose: no article."
+    },
+    {
+      "w": "She is at the university studying law.",
+      "r": "She is at university studying law.",
+      "why": "As a student (purpose), British English uses no article."
+    },
+    {
+      "w": "He was taken to the hospital and he's still a patient there. (British English)",
+      "r": "He was taken to hospital and he's still a patient there.",
+      "why": "British English: in/to hospital for patients."
+    },
+    {
+      "w": "The thief was sent to the prison for three years.",
+      "r": "The thief was sent to prison for three years.",
+      "why": "As a prisoner: no article."
+    },
+    {
+      "w": "I went to school to pick up my daughter.",
+      "r": "I went to the school to pick up my daughter.",
+      "why": "A parent visits the building: use the."
+    },
+    {
+      "w": "I'm going to the bed now; I'm exhausted.",
+      "r": "I'm going to bed now; I'm exhausted.",
+      "why": "Go to bed (to sleep) has no article."
+    },
+    {
+      "w": "The electrician is working in prison today.",
+      "r": "The electrician is working in the prison today.",
+      "why": "He is there to work, not as a prisoner."
+    },
+    {
+      "w": "She finished the school last year.",
+      "r": "She finished school last year.",
+      "why": "Finish school means complete your education."
+    },
+    {
+      "w": "They go to the church every Sunday to pray.",
+      "r": "They go to church every Sunday to pray.",
+      "why": "For worship, no article."
+    },
+    {
+      "w": "Hospital is next to the shopping centre.",
+      "r": "The hospital is next to the shopping centre.",
+      "why": "Talking about the building's location needs the."
+    },
+    {
+      "w": "He went to the work early today.",
+      "r": "He went to work early today.",
+      "why": "Go to work has no article."
+    },
+    {
+      "w": "We visited prison where Nelson Mandela was held.",
+      "r": "We visited the prison where Nelson Mandela was held.",
+      "why": "A defining clause makes it specific: the."
+    },
+    {
+      "w": "I'm at the home all day today.",
+      "r": "I'm at home all day today.",
+      "why": "At home has no article."
+    },
+    {
+      "w": "The case will go to the court next month.",
+      "r": "The case will go to court next month.",
+      "why": "Go to court (legal process) takes no article."
+    },
+    {
+      "w": "She works at university where I studied.",
+      "r": "She works at the university where I studied.",
+      "why": "A defining clause needs the."
+    },
+    {
+      "w": "I'll meet you at cinema.",
+      "r": "I'll meet you at the cinema.",
+      "why": "Cinema is not an institution word; it needs the."
+    },
+    {
+      "w": "My brother is still in the school; he's only fifteen.",
+      "r": "My brother is still at school; he's only fifteen.",
+      "why": "Still at school means still a pupil."
+    },
+    {
+      "w": "He was released from the prison after ten years.",
+      "r": "He was released from prison after ten years.",
+      "why": "As a former prisoner: no article."
+    },
+    {
+      "w": "There is a beautiful old church in the square and church has a tall tower.",
+      "r": "There is a beautiful old church in the square, and the church has a tall tower.",
+      "why": "Second mention of the building takes the."
+    },
+    {
+      "w": "I left the office and went to the home.",
+      "r": "I left the office and went home.",
+      "why": "Go home takes no article or preposition."
+    }
+  ],
+  "tips": [
+    "Purpose = no article: pupil at school, patient in hospital, prisoner in prison, worshipper at church.",
+    "Building or other reason = the: the parent at the school, the plumber in the hospital.",
+    "A defining clause or adjective adds an article: the school where I teach, a new hospital.",
+    "Office, cinema, station and library always need an article: they don't follow this rule."
+  ],
+  "compare": [
+    {
+      "a": "Her husband is in prison.",
+      "b": "Her husband is at the prison.",
+      "n": "He's a prisoner versus he's visiting or working there."
+    },
+    {
+      "a": "She went to hospital.",
+      "b": "She went to the hospital.",
+      "n": "British English: as a patient versus as a visitor (American English often uses the for both)."
+    },
+    {
+      "a": "He's at school.",
+      "b": "He's at the school.",
+      "n": "He's a pupil versus he's at that building for some reason."
+    },
+    {
+      "a": "They went to church.",
+      "b": "They went to the church.",
+      "n": "To worship versus to visit or see the building."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "My daughter starts ___ in September; she's five.",
+      "o": [
+        "the school",
+        "school",
+        "a school",
+        "schools"
+      ],
+      "a": 1,
+      "why": "As a pupil: no article."
+    },
+    {
+      "q": "The robber was sent to ___ for six years.",
+      "o": [
+        "prison",
+        "the prison",
+        "a prison",
+        "prisons"
+      ],
+      "a": 0,
+      "why": "As a prisoner: no article."
+    },
+    {
+      "q": "I went to ___ to see my son's teacher.",
+      "o": [
+        "school",
+        "a school",
+        "schools",
+        "the school"
+      ],
+      "a": 3,
+      "why": "A parent visiting the building."
+    },
+    {
+      "q": "Which sentence is correct (British English)?",
+      "o": [
+        "She's in the hospital with a broken leg as a patient.",
+        "She's in hospital with a broken leg.",
+        "She's in a hospitals with a broken leg.",
+        "She's at hospitals with a broken leg."
+      ],
+      "a": 1,
+      "why": "British English: in hospital for a patient."
+    },
+    {
+      "q": "Workmen are repairing the roof of ___ .",
+      "o": [
+        "church",
+        "churches",
+        "the church",
+        "a churches"
+      ],
+      "a": 2,
+      "why": "The building is meant, not worship."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "After school, he went to university.",
+        "After the school, he went to the university to study.",
+        "After a school, he went to a university.",
+        "After schools, he went to universities."
+      ],
+      "a": 0,
+      "why": "Purpose: education, so no articles."
+    },
+    {
+      "q": "I'm so tired; I'm going to ___ .",
+      "o": [
+        "the bed",
+        "a bed",
+        "bed",
+        "beds"
+      ],
+      "a": 2,
+      "why": "Go to bed means to sleep."
+    },
+    {
+      "q": "The journalist visited ___ to interview the prisoners.",
+      "o": [
+        "prison",
+        "prisons",
+        "a prisons",
+        "the prison"
+      ],
+      "a": 3,
+      "why": "She went there as a visitor."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "He works at the university where I studied.",
+        "He works at university where I studied.",
+        "He works at an university where I studied.",
+        "He works at universities where I studied."
+      ],
+      "a": 0,
+      "why": "A defining clause makes it specific."
+    },
+    {
+      "q": "We'll meet at ___ at seven.",
+      "o": [
+        "cinema",
+        "the cinema",
+        "cinemas",
+        "a cinemas"
+      ],
+      "a": 1,
+      "why": "Cinema isn't an institution word; it needs the."
+    },
+    {
+      "q": "The case finally went to ___ last year.",
+      "o": [
+        "court",
+        "the courts",
+        "a court",
+        "courts"
+      ],
+      "a": 0,
+      "why": "Go to court is the legal process."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "I'm at the home today.",
+        "I'm in home today.",
+        "I'm at home today.",
+        "I'm at a home today."
+      ],
+      "a": 2,
+      "why": "At home has no article."
+    },
+    {
+      "q": "Is your brother still at ___, or has he started working?",
+      "o": [
+        "a university",
+        "the universities",
+        "universities",
+        "university"
+      ],
+      "a": 3,
+      "why": "As a student: no article."
+    },
+    {
+      "q": "Which sentence means he is a patient?",
+      "o": [
+        "He's at the hospital visiting Mum.",
+        "He's in hospital.",
+        "He works at the hospital.",
+        "He drove past the hospital."
+      ],
+      "a": 1,
+      "why": "In hospital (British) = receiving treatment."
+    },
+    {
+      "q": "___ is next to the main road, so it's easy to find.",
+      "o": [
+        "Hospital",
+        "Hospitals",
+        "The hospital",
+        "A hospitals"
+      ],
+      "a": 2,
+      "why": "Talking about the building's location."
+    },
+    {
+      "q": "She was released from ___ last month after serving her sentence.",
+      "o": [
+        "the prisons",
+        "prison",
+        "a prisons",
+        "prisons"
+      ],
+      "a": 1,
+      "why": "As a former prisoner: no article."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "He goes to the work by car.",
+        "He goes to work by car.",
+        "He goes to a work by car.",
+        "He goes to works by car."
+      ],
+      "a": 1,
+      "why": "Go to work has no article."
+    },
+    {
+      "q": "My mum is a cleaner. She works at ___ near our flat.",
+      "o": [
+        "school",
+        "schools",
+        "a school",
+        "an school"
+      ],
+      "a": 2,
+      "why": "A specific building where she works (first mention)."
+    },
+    {
+      "q": "Which sentence means they went to worship?",
+      "o": [
+        "They went to the church to take photos.",
+        "They painted the church.",
+        "They went to church.",
+        "They walked past the church."
+      ],
+      "a": 2,
+      "why": "No article = purpose (worship)."
+    },
+    {
+      "q": "After lunch, the inspector visited ___ .",
+      "o": [
+        "school",
+        "schools",
+        "a schools",
+        "the school"
+      ],
+      "a": 3,
+      "why": "An inspector goes to the building, not as a pupil."
+    }
+  ],
+  "video": {
+    "hook": "'He's in prison' or 'He's in the prison'? One tiny word decides whether he's a criminal or a visitor!",
+    "story": "Two men walk into a prison. One is wearing an orange jumpsuit; the other carries a toolbox. The first one is 'in prison': that's why the building exists. The second is a plumber 'in the prison', fixing a leaky pipe, then going home for dinner. Same building, very different evenings, all thanks to one little 'the'.",
+    "mnemonic": "No 'the' for the reason you're there; 'the' for the bricks and the stairs.",
+    "outro": "Purpose? No article. Just the building? Use the. Ask why the person is there."
+  }
+}

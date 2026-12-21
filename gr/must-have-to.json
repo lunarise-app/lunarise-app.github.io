@@ -1,0 +1,485 @@
+{
+  "id": "must-have-to",
+  "title": "Must / have to",
+  "level": "A2",
+  "cat": "Modals",
+  "summary": "Must and have to express obligation and necessity: must often shows the speaker's own feeling or a written rule, while have to describes external rules and situations.",
+  "teacher": [
+    "Every day there are things you need to do. You have to get up for work, you have to pay your bills, and sometimes you think, 'I must call my mum this weekend!' English has two main ways to talk about obligation: must and have to. You'll meet them on signs, in rules at work, in travel instructions and in conversations with friends, so they're essential for real life.",
+    "What's the difference? Both mean something is necessary. Must often comes from the speaker: it's your personal opinion or strong feeling. 'I must drink more water.' 'You must try this cake!' Have to usually describes an obligation from outside, such as rules, laws or circumstances: 'I have to wear a uniform at work.' 'We have to show our passports at the border.' Must is also very common in written rules: 'Passengers must wear seat belts.'",
+    "Let's build them. Must + base verb is the same for all people: 'I must', 'she must'. Have to changes like a normal verb: 'I have to', 'she has to', 'they have to'. Questions and negatives with have to need do or does: 'Do you have to work tomorrow?' 'He doesn't have to come.' Important: must has no past or future form, so we use had to and will have to: 'I had to wait for an hour yesterday.' 'You'll have to book in advance.'",
+    "Now be careful with negatives, because they are very different! Mustn't means 'it's not allowed, don't do it': 'You mustn't smoke here.' Don't have to means 'it's not necessary, but you can if you want': 'You don't have to bring anything; we have plenty of food.' In everyday spoken English, have to is more common than must, and many people also say have got to: 'I've got to go now!'",
+    "Try this little exercise: write three rules from your job or school using have to, and three personal goals using must. 'I have to start work at nine. I must read more books.' Say them aloud and feel the difference between outside rules and your own decisions. You must be proud of your progress; you really are improving!"
+  ],
+  "uses": [
+    {
+      "t": "Personal obligation (must)",
+      "d": "The speaker feels something is necessary or important.",
+      "e": "I must remember to buy Dad a birthday card."
+    },
+    {
+      "t": "External obligation (have to)",
+      "d": "Rules, laws or situations make something necessary.",
+      "e": "Nurses have to work night shifts sometimes."
+    },
+    {
+      "t": "Written rules and notices (must)",
+      "d": "Official signs, instructions and regulations.",
+      "e": "All visitors must report to reception."
+    },
+    {
+      "t": "Strong recommendation (must)",
+      "d": "Telling someone something is really worth doing.",
+      "e": "You must see the new Spider-Man film; it's brilliant!"
+    },
+    {
+      "t": "Past and future obligation (had to / will have to)",
+      "d": "Must has no past or future, so we use have to.",
+      "e": "We had to cancel our holiday because of the strike."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Subject + must + base verb / Subject + have to / has to + base verb",
+      "e": "She has to finish her report by Friday."
+    },
+    {
+      "k": "-",
+      "f": "Subject + mustn't + base verb (not allowed) / Subject + don't / doesn't have to + base verb (not necessary)",
+      "e": "You don't have to pay; it's free."
+    },
+    {
+      "k": "?",
+      "f": "Do / Does + subject + have to + base verb? (Must + subject + base verb? is less common)",
+      "e": "Do we have to bring our own laptops?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "Must",
+      "Have to"
+    ],
+    "rows": [
+      [
+        "Present",
+        "I must go.",
+        "I have to go. / She has to go."
+      ],
+      [
+        "Past",
+        "-",
+        "I had to go."
+      ],
+      [
+        "Future",
+        "-",
+        "I will have to go."
+      ],
+      [
+        "Negative",
+        "mustn't = not allowed",
+        "don't have to = not necessary"
+      ],
+      [
+        "Question",
+        "Must I go? (rare)",
+        "Do I have to go?"
+      ]
+    ]
+  },
+  "signals": [
+    "rules",
+    "law",
+    "it's necessary",
+    "every day",
+    "by Friday",
+    "tomorrow",
+    "yesterday",
+    "according to",
+    "obligatory"
+  ],
+  "examples": {
+    "pos": [
+      "I must call the dentist and make an appointment.",
+      "Students have to wear a uniform at my school.",
+      "You must try the plov at this restaurant; it's amazing.",
+      "My brother has to get up at five for his new job.",
+      "We had to wait two hours at the airport yesterday.",
+      "Drivers must stop at a red light.",
+      "You'll have to show your ticket at the entrance."
+    ],
+    "neg": [
+      "You mustn't use your phone during the exam.",
+      "We don't have to wear a tie at the office.",
+      "She doesn't have to cook tonight; we're eating out.",
+      "Passengers mustn't leave their bags unattended.",
+      "I didn't have to pay for the museum; it was free.",
+      "You mustn't tell anyone about the surprise party.",
+      "They won't have to change trains; it's a direct service."
+    ],
+    "q": [
+      "Do you have to work on Saturdays?",
+      "Does your sister have to take the bus to school?",
+      "What time do we have to check out of the hotel?",
+      "Did you have to show your passport?",
+      "Will I have to pay extra for luggage?",
+      "Must you play your music so loudly?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "I must to go now.",
+      "r": "I must go now.",
+      "why": "No to after must."
+    },
+    {
+      "w": "She have to work today.",
+      "r": "She has to work today.",
+      "why": "Use has to with he, she and it."
+    },
+    {
+      "w": "I musted leave early yesterday.",
+      "r": "I had to leave early yesterday.",
+      "why": "Must has no past form; use had to."
+    },
+    {
+      "w": "You will must book in advance.",
+      "r": "You will have to book in advance.",
+      "why": "Must has no future form; use will have to."
+    },
+    {
+      "w": "Do you must wear a uniform?",
+      "r": "Do you have to wear a uniform?",
+      "why": "Don't use do with must; use have to in questions."
+    },
+    {
+      "w": "He doesn't has to come.",
+      "r": "He doesn't have to come.",
+      "why": "After doesn't, use have, not has."
+    },
+    {
+      "w": "You mustn't bring food; we have lots. (meaning: it's not necessary)",
+      "r": "You don't have to bring food; we have lots.",
+      "why": "Not necessary = don't have to; mustn't means it's forbidden."
+    },
+    {
+      "w": "You don't have to smoke in the hospital. (meaning: it's forbidden)",
+      "r": "You mustn't smoke in the hospital.",
+      "why": "For a prohibition, use mustn't."
+    },
+    {
+      "w": "She musts study harder.",
+      "r": "She must study harder.",
+      "why": "Must never takes -s."
+    },
+    {
+      "w": "I have to went to the bank.",
+      "r": "I had to go to the bank.",
+      "why": "For the past, use had to + base verb."
+    },
+    {
+      "w": "Does she has to wear glasses?",
+      "r": "Does she have to wear glasses?",
+      "why": "After does, use have, not has."
+    },
+    {
+      "w": "We must working late tonight.",
+      "r": "We must work late tonight.",
+      "why": "Use the base verb after must."
+    },
+    {
+      "w": "I don't must go to school tomorrow.",
+      "r": "I don't have to go to school tomorrow.",
+      "why": "Use don't have to for 'not necessary'."
+    },
+    {
+      "w": "Did you had to wait long?",
+      "r": "Did you have to wait long?",
+      "why": "After did, use the base form have."
+    },
+    {
+      "w": "They has to leave at six.",
+      "r": "They have to leave at six.",
+      "why": "Use have to with they."
+    },
+    {
+      "w": "He have got to finish it.",
+      "r": "He has got to finish it.",
+      "why": "Use has got to with he, she and it."
+    },
+    {
+      "w": "You haven't to touch the paintings.",
+      "r": "You mustn't touch the paintings.",
+      "why": "Haven't to is not standard; use mustn't for something forbidden."
+    },
+    {
+      "w": "I must to have my passport renewed.",
+      "r": "I must have my passport renewed.",
+      "why": "Must is followed by the base verb with no to."
+    },
+    {
+      "w": "Yesterday I must stay at home.",
+      "r": "Yesterday I had to stay at home.",
+      "why": "Use had to for past obligation."
+    },
+    {
+      "w": "What time you have to start work?",
+      "r": "What time do you have to start work?",
+      "why": "Questions with have to need do or does."
+    }
+  ],
+  "tips": [
+    "Must comes from inside (your feelings); have to comes from outside (rules and situations).",
+    "Must has no past or future: use had to and will have to.",
+    "Mustn't = DON'T do it. Don't have to = you don't NEED to do it. Never mix them up!",
+    "Have to behaves like a normal verb: do you have to? she doesn't have to.",
+    "In casual speech, have got to (I've got to go) means the same as have to."
+  ],
+  "compare": [
+    {
+      "a": "I must get fit.",
+      "b": "I have to wear a helmet at work.",
+      "n": "Must = my own decision; have to = a rule from outside."
+    },
+    {
+      "a": "You mustn't park here.",
+      "b": "You don't have to park here.",
+      "n": "Mustn't = it's forbidden; don't have to = it isn't necessary, but you can."
+    },
+    {
+      "a": "I must finish this.",
+      "b": "I had to finish it yesterday.",
+      "n": "Must for present or future obligation; had to for the past."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "My sister ___ wear a uniform at work.",
+      "o": [
+        "have to",
+        "has to",
+        "must to",
+        "musts"
+      ],
+      "a": 1,
+      "why": "Use has to with she."
+    },
+    {
+      "q": "You ___ smoke in the hospital. It's forbidden.",
+      "o": [
+        "mustn't",
+        "don't have to",
+        "doesn't have to",
+        "not must"
+      ],
+      "a": 0,
+      "why": "Prohibition: mustn't."
+    },
+    {
+      "q": "You ___ bring a towel. The hotel provides them.",
+      "o": [
+        "mustn't",
+        "must",
+        "don't have to",
+        "has to"
+      ],
+      "a": 2,
+      "why": "Not necessary: don't have to."
+    },
+    {
+      "q": "Yesterday I ___ wait for the bus for forty minutes.",
+      "o": [
+        "must",
+        "have to",
+        "musted",
+        "had to"
+      ],
+      "a": 3,
+      "why": "Past obligation: had to."
+    },
+    {
+      "q": "___ you have to work this weekend?",
+      "o": [
+        "Do",
+        "Must",
+        "Are",
+        "Have"
+      ],
+      "a": 0,
+      "why": "Questions with have to need do."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "I must to study.",
+        "I must studying.",
+        "I must study.",
+        "I musts study."
+      ],
+      "a": 2,
+      "why": "Must + base verb."
+    },
+    {
+      "q": "Next year, you ___ pay more tax.",
+      "o": [
+        "will must",
+        "will have to",
+        "must to",
+        "had to"
+      ],
+      "a": 1,
+      "why": "Future obligation: will have to."
+    },
+    {
+      "q": "He ___ have to get up early on Sundays.",
+      "o": [
+        "don't",
+        "isn't",
+        "doesn't",
+        "mustn't"
+      ],
+      "a": 2,
+      "why": "Negative with he: doesn't have to."
+    },
+    {
+      "q": "Which sentence is a written rule?",
+      "o": [
+        "I must call my aunt.",
+        "You must try the soup!",
+        "I have to go now.",
+        "Passengers must wear seat belts."
+      ],
+      "a": 3,
+      "why": "Must is typical in official rules and notices."
+    },
+    {
+      "q": "This film is amazing. You ___ see it!",
+      "o": [
+        "must",
+        "have to not",
+        "mustn't",
+        "don't have to"
+      ],
+      "a": 0,
+      "why": "Must for a strong personal recommendation."
+    },
+    {
+      "q": "___ she have to take the exam again?",
+      "o": [
+        "Do",
+        "Does",
+        "Is",
+        "Has"
+      ],
+      "a": 1,
+      "why": "She + does + have to."
+    },
+    {
+      "q": "Which sentence means 'it's not necessary'?",
+      "o": [
+        "You mustn't come.",
+        "You must come.",
+        "You have to come.",
+        "You don't have to come."
+      ],
+      "a": 3,
+      "why": "Don't have to = not necessary."
+    },
+    {
+      "q": "Did you ___ show your ID at the club?",
+      "o": [
+        "have to",
+        "had to",
+        "must",
+        "has to"
+      ],
+      "a": 0,
+      "why": "After did, use the base form have to."
+    },
+    {
+      "q": "I ___ remember to water the plants. (my own idea)",
+      "o": [
+        "have to",
+        "must",
+        "has to",
+        "had to"
+      ],
+      "a": 1,
+      "why": "Personal obligation: must."
+    },
+    {
+      "q": "Which word is wrong? 'She doesn't has to pay.'",
+      "o": [
+        "She",
+        "doesn't",
+        "has",
+        "pay"
+      ],
+      "a": 2,
+      "why": "After doesn't, use have."
+    },
+    {
+      "q": "Children ___ play near the railway. It's dangerous.",
+      "o": [
+        "don't have to",
+        "mustn't",
+        "doesn't have to",
+        "haven't to"
+      ],
+      "a": 1,
+      "why": "Prohibition: mustn't."
+    },
+    {
+      "q": "I'm sorry, I've ___ go. My train leaves in ten minutes.",
+      "o": [
+        "must",
+        "to",
+        "got to",
+        "have"
+      ],
+      "a": 2,
+      "why": "I've got to = I have to (informal)."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Do you must leave?",
+        "You have to leave?",
+        "Must you to leave?",
+        "Do you have to leave?"
+      ],
+      "a": 3,
+      "why": "Do + subject + have to + base verb."
+    },
+    {
+      "q": "We ___ cook tonight; Mum is bringing pizza.",
+      "o": [
+        "mustn't",
+        "must",
+        "don't have to",
+        "have to"
+      ],
+      "a": 2,
+      "why": "Not necessary: don't have to."
+    },
+    {
+      "q": "All employees ___ complete the safety training by May.",
+      "o": [
+        "must",
+        "mustn't",
+        "don't have to",
+        "musts"
+      ],
+      "a": 0,
+      "why": "An official rule: must."
+    }
+  ],
+  "video": {
+    "hook": "Mustn't and don't have to look like twins, but they mean totally different things. Can you tell them apart?",
+    "story": "Two guards stand at a castle gate. The first, Mr Mustn't, has a huge red STOP sign: 'You mustn't enter! Forbidden!' The second, Mr Don't-Have-To, is lying in a hammock: 'Come in or don't, I don't mind. You don't have to.' Behind them, the King says, 'I must eat more vegetables,' and the Queen replies, 'Well, the doctor says you have to.'",
+    "mnemonic": "Mustn't means STOP! Don't have to means no need. Must is me; have to is the rule.",
+    "outro": "Must = my rule. Have to = their rule. Mustn't = forbidden. Don't have to = optional."
+  }
+}

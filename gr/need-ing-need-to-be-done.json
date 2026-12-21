@@ -1,0 +1,484 @@
+{
+  "id": "need-ing-need-to-be-done",
+  "title": "Need + -ing / need to be done",
+  "level": "B2",
+  "cat": "Passive",
+  "summary": "When a thing requires an action, use need + -ing (informal, British) or need to be + past participle (neutral): The car needs washing / needs to be washed.",
+  "teacher": [
+    "Look around your home. Maybe the plants need watering, the windows need cleaning and your phone needs charging. When we talk about jobs that are waiting to be done, English has two neat ways to say it: 'The grass needs cutting' or 'The grass needs to be cut.' Both mean the same thing, and both are incredibly useful for daily life, flatmate negotiations and describing problems at work.",
+    "Why does this structure exist? Because the thing that needs the action can't do it itself. A car doesn't wash itself; it needs someone to wash it. So the meaning is passive, even when the form 'need + -ing' looks active. 'My hair needs cutting' means 'My hair needs to be cut by someone.' Compare it with a person: 'I need to cut my hair' means I will do the cutting myself.",
+    "Let's build the two versions. Version one: thing + need + -ing: 'The walls need painting.' This is especially common in British English and in conversation. Version two: thing + need + to be + past participle: 'The walls need to be painted.' This works everywhere and in every style, including formal writing. The tense goes on need: 'The car needed fixing', 'The car will need to be fixed', 'Does the soup need stirring?' The verb 'want' can also be used like this in informal British English: 'Your shirt wants ironing.'",
+    "Watch out for the classic error: 'The car needs to wash.' This sounds as if the car is going to wash something! Also, don't mix the two forms: 'needs being washed' and 'needs to washing' are both wrong. Use 'need + -ing' only when the subject is a thing that receives the action; for people doing something, use the normal 'need to + verb'. Finally, in negatives, 'doesn't need' and 'needn't' are both possible: 'The shirt doesn't need ironing' or, more formally, 'The shirt needn't be ironed.'",
+    "Here's a practical task: walk around your home and make a 'to-do' list in English: 'The fridge needs cleaning. The light bulb needs to be changed. The plants need watering.' Then put it on the fridge! You'll practise the grammar every time you open it, and maybe your home will get cleaner too."
+  ],
+  "uses": [
+    {
+      "t": "Need + -ing",
+      "d": "Informal, very common in British English, for things that require action.",
+      "e": "This shirt needs ironing before the interview."
+    },
+    {
+      "t": "Need + to be + past participle",
+      "d": "Neutral and formal, used everywhere.",
+      "e": "The contract needs to be signed by both parties."
+    },
+    {
+      "t": "Contrast with people",
+      "d": "People who do the action use need + to-infinitive.",
+      "e": "I need to clean the kitchen tonight."
+    },
+    {
+      "t": "Negative: no action required",
+      "d": "Doesn't need + -ing / needn't be + participle.",
+      "e": "The car doesn't need servicing until next year."
+    },
+    {
+      "t": "Want + -ing (informal British)",
+      "d": "Same meaning as need + -ing in casual speech.",
+      "e": "Those curtains want washing."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Thing + need(s) + -ing / Thing + need(s) + to be + past participle",
+      "e": "The printer needs fixing. / The printer needs to be fixed."
+    },
+    {
+      "k": "-",
+      "f": "Thing + doesn't / don't need + -ing / to be + past participle",
+      "e": "The plants don't need watering today."
+    },
+    {
+      "k": "?",
+      "f": "Does / Do + thing + need + -ing / to be + past participle?",
+      "e": "Does the report need to be translated?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "Informal",
+      "Neutral / formal"
+    ],
+    "rows": [
+      [
+        "Present",
+        "It needs cleaning.",
+        "It needs to be cleaned."
+      ],
+      [
+        "Past",
+        "It needed cleaning.",
+        "It needed to be cleaned."
+      ],
+      [
+        "Future",
+        "It will need cleaning.",
+        "It will need to be cleaned."
+      ],
+      [
+        "Negative",
+        "It doesn't need cleaning.",
+        "It doesn't need to be cleaned."
+      ],
+      [
+        "Question",
+        "Does it need cleaning?",
+        "Does it need to be cleaned?"
+      ],
+      [
+        "Person (active)",
+        "I need to clean it.",
+        "I need to clean it."
+      ]
+    ]
+  },
+  "signals": [
+    "needs",
+    "needed",
+    "urgently",
+    "badly",
+    "soon",
+    "before",
+    "again",
+    "wants (BrE informal)"
+  ],
+  "examples": {
+    "pos": [
+      "The kitchen floor really needs mopping.",
+      "My laptop battery needs to be replaced.",
+      "These trousers need taking up a few centimetres.",
+      "The whole website needs to be redesigned.",
+      "The baby's nappy needs changing.",
+      "Our old sofa badly needed cleaning.",
+      "All the passwords will need to be updated next month."
+    ],
+    "neg": [
+      "The tyres don't need changing yet.",
+      "This jumper doesn't need to be washed separately.",
+      "The form didn't need signing, so I sent it straight away.",
+      "The dog doesn't need walking; my brother took him out.",
+      "Your essay doesn't need to be rewritten, just checked.",
+      "These tomatoes don't need peeling for this recipe.",
+      "The software doesn't need updating until next week."
+    ],
+    "q": [
+      "Does this dress need ironing?",
+      "Do the windows need to be cleaned again?",
+      "What needs doing before the guests arrive?",
+      "Does the car need to be serviced before our trip?",
+      "Which documents need translating?",
+      "How often does the filter need to be changed?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "The car needs to wash.",
+      "r": "The car needs washing.",
+      "why": "The car can't wash; use -ing or to be washed."
+    },
+    {
+      "w": "The walls need to paint.",
+      "r": "The walls need to be painted.",
+      "why": "The walls receive the action: to be + participle."
+    },
+    {
+      "w": "My hair needs cut.",
+      "r": "My hair needs cutting.",
+      "why": "Use need + -ing or need to be cut."
+    },
+    {
+      "w": "The windows need being cleaned.",
+      "r": "The windows need cleaning.",
+      "why": "Don't add being; need + -ing already has passive meaning."
+    },
+    {
+      "w": "The report needs to be finish today.",
+      "r": "The report needs to be finished today.",
+      "why": "Use the past participle finished."
+    },
+    {
+      "w": "I need cleaning my room.",
+      "r": "I need to clean my room.",
+      "why": "A person doing the action uses need to + verb."
+    },
+    {
+      "w": "The plants needs watering.",
+      "r": "The plants need watering.",
+      "why": "Plural subject: need, not needs."
+    },
+    {
+      "w": "The roof need repairing.",
+      "r": "The roof needs repairing.",
+      "why": "Singular subject: needs."
+    },
+    {
+      "w": "Does the soup needs stirring?",
+      "r": "Does the soup need stirring?",
+      "why": "After does, use the base form need."
+    },
+    {
+      "w": "The dishes need to washing.",
+      "r": "The dishes need washing.",
+      "why": "Don't mix to with -ing."
+    },
+    {
+      "w": "The letter needed to be send yesterday.",
+      "r": "The letter needed to be sent yesterday.",
+      "why": "Sent is the past participle of send."
+    },
+    {
+      "w": "The kitchen needs to clean up.",
+      "r": "The kitchen needs cleaning up.",
+      "why": "Use the -ing form for a thing that receives the action."
+    },
+    {
+      "w": "This shirt doesn't need iron.",
+      "r": "This shirt doesn't need ironing.",
+      "why": "Use the -ing form after need."
+    },
+    {
+      "w": "The documents need be checked.",
+      "r": "The documents need to be checked.",
+      "why": "Need + to be + participle."
+    },
+    {
+      "w": "My car need to be serviced.",
+      "r": "My car needs to be serviced.",
+      "why": "Third person singular: needs."
+    },
+    {
+      "w": "The bathroom is needing cleaning.",
+      "r": "The bathroom needs cleaning.",
+      "why": "Need is a state verb; use the simple form."
+    },
+    {
+      "w": "The tyres needed to be changing.",
+      "r": "The tyres needed to be changed.",
+      "why": "After to be, use the past participle."
+    },
+    {
+      "w": "The grass needs cuting.",
+      "r": "The grass needs cutting.",
+      "why": "Double the t: cutting."
+    },
+    {
+      "w": "Do the rules need to change by the manager?",
+      "r": "Do the rules need to be changed by the manager?",
+      "why": "With a doer, use the passive infinitive."
+    },
+    {
+      "w": "The computer needs to be repair.",
+      "r": "The computer needs to be repaired.",
+      "why": "Use the past participle repaired."
+    }
+  ],
+  "tips": [
+    "Thing + needs + -ING = a job waiting to be done.",
+    "Need + -ing and need + to be + V3 mean the same: choose -ing for chat, to be + V3 for writing.",
+    "People do things: I need to clean. Things have things done: It needs cleaning.",
+    "Never say 'The car needs to wash' unless your car has a bucket and sponge!",
+    "Make a home to-do list with need + -ing and stick it on the fridge."
+  ],
+  "compare": [
+    {
+      "a": "I need to cut my hair.",
+      "b": "My hair needs cutting.",
+      "n": "A person does the action versus a thing that requires the action."
+    },
+    {
+      "a": "The car needs washing.",
+      "b": "The car needs to be washed.",
+      "n": "Same meaning; -ing is more informal, to be + participle more neutral."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "The windows are dirty. They need ___.",
+      "o": [
+        "clean",
+        "cleaning",
+        "to clean",
+        "cleaned"
+      ],
+      "a": 1,
+      "why": "Thing + need + -ing."
+    },
+    {
+      "q": "The contract needs ___ by the director.",
+      "o": [
+        "to be signed",
+        "signing to",
+        "to sign",
+        "be signed"
+      ],
+      "a": 0,
+      "why": "Need + to be + participle; by + doer."
+    },
+    {
+      "q": "I need ___ my room this weekend.",
+      "o": [
+        "tidying",
+        "to be tidied",
+        "to tidy",
+        "tidied"
+      ],
+      "a": 2,
+      "why": "A person does the action: need to + verb."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "The car needs to repair.",
+        "The car needs repair it.",
+        "The car needs being repaired.",
+        "The car needs repairing."
+      ],
+      "a": 3,
+      "why": "Thing + needs + -ing."
+    },
+    {
+      "q": "The plants don't need ___ today; it rained.",
+      "o": [
+        "water",
+        "watering",
+        "to water",
+        "watered"
+      ],
+      "a": 1,
+      "why": "Negative: doesn't/don't need + -ing."
+    },
+    {
+      "q": "My phone needs ___. The battery is at 2%.",
+      "o": [
+        "charging",
+        "to charge",
+        "charge",
+        "charged"
+      ],
+      "a": 0,
+      "why": "Thing + need + -ing."
+    },
+    {
+      "q": "These documents need ___ into English.",
+      "o": [
+        "to translate",
+        "translate",
+        "to be translated",
+        "being translated"
+      ],
+      "a": 2,
+      "why": "Need + to be + participle."
+    },
+    {
+      "q": "___ the soup need more salt?",
+      "o": [
+        "Is",
+        "Do",
+        "Has",
+        "Does"
+      ],
+      "a": 3,
+      "why": "The soup = it: Does."
+    },
+    {
+      "q": "Which sentence means 'someone should iron the shirt'?",
+      "o": [
+        "The shirt needs to iron.",
+        "The shirt needs ironing.",
+        "The shirt is ironing.",
+        "The shirt needs iron."
+      ],
+      "a": 1,
+      "why": "Needs + -ing = passive meaning."
+    },
+    {
+      "q": "The roof ___ repairing after the storm.",
+      "o": [
+        "needed",
+        "needing",
+        "was need",
+        "need"
+      ],
+      "a": 0,
+      "why": "Past simple: needed + -ing."
+    },
+    {
+      "q": "The tyres will need ___ before winter.",
+      "o": [
+        "changed",
+        "to change",
+        "to be changed",
+        "be changing"
+      ],
+      "a": 2,
+      "why": "Future: will need + to be + participle."
+    },
+    {
+      "q": "What ___ doing before the party?",
+      "o": [
+        "need",
+        "is needed",
+        "does need",
+        "needs"
+      ],
+      "a": 3,
+      "why": "What (singular) + needs + -ing."
+    },
+    {
+      "q": "Which sentence is NOT correct?",
+      "o": [
+        "The car needs a wash.",
+        "The car needs washing.",
+        "The car needs to wash.",
+        "The car needs to be washed."
+      ],
+      "a": 2,
+      "why": "The car can't wash anything: needs to wash is wrong here."
+    },
+    {
+      "q": "Those curtains really ___ washing. (informal British)",
+      "o": [
+        "want",
+        "would",
+        "like",
+        "wish"
+      ],
+      "a": 0,
+      "why": "Want + -ing = need + -ing in informal British English."
+    },
+    {
+      "q": "Your essay doesn't need ___, just a few small changes.",
+      "o": [
+        "to rewrite",
+        "to be rewritten",
+        "rewrite",
+        "be rewriting"
+      ],
+      "a": 1,
+      "why": "Passive infinitive: to be + participle."
+    },
+    {
+      "q": "The grass ___ cutting every week in summer.",
+      "o": [
+        "need",
+        "needing",
+        "is need",
+        "needs"
+      ],
+      "a": 3,
+      "why": "Singular subject: needs."
+    },
+    {
+      "q": "Does this jacket need ___?",
+      "o": [
+        "dry-cleaning",
+        "to dry-clean",
+        "dry-clean",
+        "be dry-cleaned"
+      ],
+      "a": 0,
+      "why": "Need + -ing in a question."
+    },
+    {
+      "q": "The meeting room needs ___ before the clients arrive.",
+      "o": [
+        "prepare",
+        "to prepare",
+        "preparing",
+        "be prepared"
+      ],
+      "a": 2,
+      "why": "Thing + need + -ing."
+    },
+    {
+      "q": "Which sentence is more formal?",
+      "o": [
+        "The form needs signing.",
+        "The form needs to be signed.",
+        "The form wants signing.",
+        "The form needs a signature, mate."
+      ],
+      "a": 1,
+      "why": "Need to be + participle is neutral/formal."
+    },
+    {
+      "q": "The light bulb needed ___ twice last month.",
+      "o": [
+        "to change",
+        "changed",
+        "change",
+        "to be changed"
+      ],
+      "a": 3,
+      "why": "Past + passive infinitive."
+    }
+  ],
+  "video": {
+    "hook": "Does your car need to wash? Careful! In English, that means your car is going to do the washing!",
+    "story": "Imagine a lazy house that talks. The fridge groans, 'I need cleaning!' The plants whisper, 'We need watering.' The dog barks, 'I need walking!' Not one of them can do the job themselves, so they all use -ing. Then the owner walks in and says, 'I need to buy a robot.' People do, things need doing.",
+    "mnemonic": "Things need DOING; people need TO DO.",
+    "outro": "My car needs washing, my plants need watering, and you just need to practise!"
+  }
+}

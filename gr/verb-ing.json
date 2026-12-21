@@ -1,0 +1,128 @@
+{
+  "id": "verb-ing",
+  "title": "Verb + -ing",
+  "level": "A2",
+  "cat": "Verb patterns",
+  "summary": "Some verbs, such as enjoy, finish, mind, avoid and suggest, are always followed by another verb in the -ing form: I enjoy cooking.",
+  "teacher": [
+    "When you talk about your hobbies, your habits and your plans, you often put two verbs together: 'I enjoy swimming,' 'I don't mind waiting,' 'She keeps calling me.' The second verb has to be in the right form, and for a group of very common verbs that form is -ing. Learn this group well and you will avoid one of the most frequent mistakes in spoken and written English.",
+    "So what's happening here? After certain verbs, the second action works like a noun. Think of 'I enjoy music' and 'I enjoy dancing': dancing is the thing you enjoy. That's why we use the -ing form, which we call a gerund. The most important verbs in this group are enjoy, finish, mind, avoid, keep, practise, suggest, miss, imagine, consider, can't stand and give up.",
+    "Building it is easy. Take the first verb in the correct tense, then add the second verb with -ing. 'I finished writing the email.' 'She has given up eating sugar.' Most of the time, the negative goes on the first verb: 'I don't mind waiting,' 'She doesn't enjoy cooking.' If you want to make the -ing action negative, put not before it: 'I enjoy not having to get up early on Sundays.'",
+    "Watch the spelling. Most verbs just add -ing: play becomes playing. A final -e usually disappears: make becomes making. Short verbs ending in consonant-vowel-consonant double the last letter: swim becomes swimming, stop becomes stopping. Also remember that 'Would you mind...?' is a polite request: 'Would you mind opening the window?' The answer 'Not at all' means yes, you can.",
+    "Here's a little homework: write five sentences about yourself using enjoy, can't stand, don't mind, keep and give up. Say them aloud a few times. These verbs appear in almost every conversation about daily life, so once they feel natural, you'll be using them all the time."
+  ],
+  "uses": [
+    {"t": "Likes and dislikes", "d": "Enjoy, love, like, don't mind, can't stand, hate are followed by -ing.", "e": "I can't stand waiting in long queues."},
+    {"t": "Starting, continuing, stopping", "d": "Keep, finish, give up and stop take -ing.", "e": "He finally gave up smoking last year."},
+    {"t": "Avoiding and risking", "d": "Avoid, risk and delay are followed by -ing.", "e": "Try to avoid using your phone before bed."},
+    {"t": "Suggesting and considering", "d": "Suggest, recommend, consider and imagine take -ing.", "e": "We're considering moving to the countryside."},
+    {"t": "Polite requests", "d": "Would you mind + -ing asks someone politely to do something.", "e": "Would you mind closing the door?"},
+    {"t": "Missing and practising", "d": "Miss and practise are followed by -ing.", "e": "I really miss living near the sea."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Subject + verb (enjoy, finish, mind...) + verb-ing", "e": "My son enjoys playing chess with his grandfather."},
+    {"k": "-", "f": "Subject + don't/doesn't/didn't + verb + verb-ing", "e": "I don't mind working at weekends."},
+    {"k": "?", "f": "Do/Does/Did + subject + verb + verb-ing?", "e": "Have you finished cleaning your room?"}
+  ],
+  "table": {
+    "head": ["", "Verb", "Example"],
+    "rows": [
+      ["Likes", "enjoy, love, don't mind", "She enjoys reading."],
+      ["Dislikes", "hate, can't stand", "I can't stand cooking."],
+      ["Continue / stop", "keep, finish, give up", "He kept talking."],
+      ["Avoid", "avoid, risk, delay", "Avoid eating late."],
+      ["Ideas", "suggest, consider, imagine", "I suggest leaving now."],
+      ["Other", "miss, practise", "I miss seeing you."]
+    ]
+  },
+  "signals": ["enjoy", "finish", "mind", "avoid", "keep", "practise", "suggest", "miss", "can't stand", "give up"],
+  "examples": {
+    "pos": [
+      "I enjoy walking in the park after work.",
+      "She has just finished writing her CV.",
+      "We should practise speaking English every day.",
+      "My dad keeps forgetting his glasses.",
+      "Our teacher suggested watching films with subtitles.",
+      "I miss eating my grandmother's cooking.",
+      "They are considering buying an electric car."
+    ],
+    "neg": [
+      "I don't mind sharing a room.",
+      "He doesn't enjoy driving in the city.",
+      "We didn't finish painting the kitchen yesterday.",
+      "She can't stand talking on the phone.",
+      "He never risks leaving his bike unlocked.",
+      "My brother hasn't given up playing video games.",
+      "I don't feel like going out tonight."
+    ],
+    "q": [
+      "Do you enjoy travelling alone?",
+      "Would you mind turning the music down?",
+      "Have you finished using the laptop?",
+      "Why do you keep checking your phone?",
+      "Does she mind working late?",
+      "What do you miss doing most from your childhood?"
+    ]
+  },
+  "mistakes": [
+    {"w": "I enjoy to swim.", "r": "I enjoy swimming.", "why": "Enjoy is always followed by -ing."},
+    {"w": "She finished to clean the house.", "r": "She finished cleaning the house.", "why": "Finish takes -ing."},
+    {"w": "Do you mind to wait?", "r": "Do you mind waiting?", "why": "Mind is followed by -ing."},
+    {"w": "He suggested to go to the beach.", "r": "He suggested going to the beach.", "why": "Suggest takes -ing, not to-infinitive."},
+    {"w": "I avoid to eat sugar.", "r": "I avoid eating sugar.", "why": "Avoid is followed by -ing."},
+    {"w": "She keeps to call me.", "r": "She keeps calling me.", "why": "Keep takes -ing."},
+    {"w": "I miss to see my friends.", "r": "I miss seeing my friends.", "why": "Miss is followed by -ing."},
+    {"w": "He gave up to smoke.", "r": "He gave up smoking.", "why": "Give up takes -ing."},
+    {"w": "I can't stand wait.", "r": "I can't stand waiting.", "why": "Can't stand is followed by -ing."},
+    {"w": "We practise speak English.", "r": "We practise speaking English.", "why": "Practise takes -ing."},
+    {"w": "I enjoy swiming.", "r": "I enjoy swimming.", "why": "Double the final consonant: swim becomes swimming."},
+    {"w": "She enjoys makeing cakes.", "r": "She enjoys making cakes.", "why": "Drop the final -e before -ing."},
+    {"w": "Would you mind open the window?", "r": "Would you mind opening the window?", "why": "Would you mind + -ing."},
+    {"w": "He is considering to change jobs.", "r": "He is considering changing jobs.", "why": "Consider is followed by -ing."},
+    {"w": "I don't mind to help you.", "r": "I don't mind helping you.", "why": "Mind takes -ing in negatives too."},
+    {"w": "They finished eat at nine.", "r": "They finished eating at nine.", "why": "Use -ing after finish, not the base verb."},
+    {"w": "She enjoys to not working on Fridays.", "r": "She enjoys not working on Fridays.", "why": "Negative gerund: not + -ing, without to."},
+    {"w": "I imagine to live in Paris.", "r": "I imagine living in Paris.", "why": "Imagine takes -ing."},
+    {"w": "He risked to lose his job.", "r": "He risked losing his job.", "why": "Risk is followed by -ing."},
+    {"w": "Stop to talk, please. I'm trying to concentrate.", "r": "Stop talking, please. I'm trying to concentrate.", "why": "Stop + -ing means end an activity."}
+  ],
+  "tips": [
+    "Remember the group with the sentence: 'I enjoy, finish, mind, avoid, keep, practise, suggest and miss -ing!'",
+    "Think of the -ing form as a noun: I enjoy football / I enjoy playing football.",
+    "Spelling: swim → swimming, make → making, play → playing.",
+    "Would you mind + -ing is a perfect polite request for work and travel.",
+    "Make the first verb negative, not the -ing form: I don't enjoy cooking."
+  ],
+  "compare": [
+    {"a": "I enjoy cooking.", "b": "I want to cook.", "n": "Enjoy takes -ing; want takes to-infinitive. Learn each verb's partner."},
+    {"a": "Do you mind waiting?", "b": "Would you mind waiting?", "n": "Both are polite; would you mind is even more polite."}
+  ],
+  "quiz": [
+    {"q": "I enjoy ___ to music.", "o": ["listen", "to listen", "listening", "listened"], "a": 2, "why": "Enjoy + -ing."},
+    {"q": "Would you mind ___ me with this box?", "o": ["helping", "help", "to help", "helped"], "a": 0, "why": "Would you mind + -ing."},
+    {"q": "She finished ___ her homework at nine.", "o": ["do", "to do", "did", "doing"], "a": 3, "why": "Finish + -ing."},
+    {"q": "Which sentence is correct?", "o": ["He avoids to drive at night.", "He avoids driving at night.", "He avoids drive at night.", "He avoids drove at night."], "a": 1, "why": "Avoid + -ing."},
+    {"q": "My little brother keeps ___ my things.", "o": ["take", "taken", "to take", "taking"], "a": 3, "why": "Keep + -ing."},
+    {"q": "We suggest ___ the train. It's faster.", "o": ["taking", "to take", "take", "took"], "a": 0, "why": "Suggest + -ing."},
+    {"q": "Choose the correct spelling: I love ___ in the sea.", "o": ["swiming", "swimming", "swimmming", "swimeing"], "a": 1, "why": "Double the m: swimming."},
+    {"q": "He gave up ___ meat two years ago.", "o": ["eat", "to eat", "eating", "ate"], "a": 2, "why": "Give up + -ing."},
+    {"q": "I don't mind ___ at home tonight.", "o": ["stay", "to stay", "stayed", "staying"], "a": 3, "why": "Mind + -ing."},
+    {"q": "Which verb is followed by -ing?", "o": ["want", "decide", "enjoy", "hope"], "a": 2, "why": "Enjoy takes -ing; the others take to-infinitive."},
+    {"q": "She misses ___ her family.", "o": ["seeing", "to see", "see", "saw"], "a": 0, "why": "Miss + -ing."},
+    {"q": "Have you finished ___ the dishes?", "o": ["wash", "washed", "washing", "to wash"], "a": 2, "why": "Finish + -ing."},
+    {"q": "Choose the correct spelling: She enjoys ___ cakes.", "o": ["makeing", "making", "makking", "maked"], "a": 1, "why": "Drop the final -e: making."},
+    {"q": "I can't stand ___ in traffic.", "o": ["sit", "to sitting", "sat", "sitting"], "a": 3, "why": "Can't stand + -ing."},
+    {"q": "Which sentence is correct?", "o": ["They are considering moving abroad.", "They are considering to move abroad.", "They are considering move abroad.", "They are considering to moving abroad."], "a": 0, "why": "Consider + -ing."},
+    {"q": "You should practise ___ the guitar every day.", "o": ["to play", "playing", "play", "played"], "a": 1, "why": "Practise + -ing."},
+    {"q": "He risked ___ the bus.", "o": ["miss", "to miss", "missing", "missed"], "a": 2, "why": "Risk + -ing."},
+    {"q": "Which sentence is correct?", "o": ["I enjoy to not work.", "I enjoy not to work.", "I not enjoy working.", "I enjoy not working on Sundays."], "a": 3, "why": "Negative gerund: not + -ing."},
+    {"q": "Can you imagine ___ on the moon?", "o": ["living", "to live", "live", "lived"], "a": 0, "why": "Imagine + -ing."},
+    {"q": "Please stop ___ so loudly.", "o": ["to talk", "talk", "talked", "talking"], "a": 3, "why": "Stop + -ing means end the activity."}
+  ],
+  "video": {
+    "hook": "Why do we say 'I enjoy dancing' but never 'I enjoy to dance'? Let's find out in sixty seconds.",
+    "story": "Meet the -ing Club. Its members are Enjoy, Finish, Mind, Avoid, Keep, Practise, Suggest and Miss. They have one strict rule: every verb that walks in after them must wear an -ing badge. One day 'to swim' tries to enter after Enjoy. The bouncer says, 'No badge, no entry!' Swim puts on -ming and dances inside.",
+    "mnemonic": "Enjoy, finish, mind and miss: after them, -ing is a must!",
+    "outro": "Enjoy, finish, mind, avoid, keep, suggest: add -ing and you're the best."
+  }
+}

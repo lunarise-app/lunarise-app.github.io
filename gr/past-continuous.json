@@ -1,0 +1,478 @@
+{
+  "id": "past-continuous",
+  "title": "Past Continuous",
+  "level": "A2",
+  "cat": "Tenses",
+  "summary": "The Past Continuous (was/were + verb-ing) describes actions in progress at a moment in the past, background scenes in stories and interrupted actions.",
+  "teacher": [
+    "Imagine a police officer asking, 'What were you doing at 9 p.m. last night?' You can't answer 'I watched TV', because that sounds like a finished event. You need to describe what was in progress at that moment: 'I was watching TV.' The Past Continuous paints the scene. It's essential for stories, explanations and alibis, and it makes your storytelling sound vivid and natural.",
+    "The Past Continuous describes an action that was in progress at a particular time in the past. It started before that moment and continued after it: 'At eight o'clock, I was having breakfast.' It's also perfect for setting the scene at the start of a story: 'The sun was shining and the birds were singing.' And it shows two actions happening at the same time: 'While I was cooking, my husband was setting the table.'",
+    "Building it is simple: was or were plus verb-ing. Use was with I, he, she and it; use were with you, we and they. 'She was reading.' 'They were playing.' For negatives, add not: wasn't, weren't. 'I wasn't sleeping.' For questions, move was or were to the front: 'Were you sleeping?' 'What was he doing?' Short answers: 'Yes, I was.' 'No, they weren't.' The -ing spelling rules are the same as in the Present Continuous: making, sitting, lying.",
+    "Now the clever part. We often combine this tense with the Past Simple to show an interrupted action: the long action in progress uses the Past Continuous, and the short action that interrupts it uses the Past Simple. 'I was walking home when it started to rain.' 'While she was sleeping, the phone rang.' Remember, stative verbs like know, want and believe normally don't take the continuous form: 'I knew him', not 'I was knowing him'.",
+    "Here's a memorable exercise: think of an exciting moment from your past, like a power cut or a big surprise, and describe what everyone was doing when it happened. 'My dad was watching the news, my sister was doing her homework, and I was playing games when suddenly the lights went out.' Your stories will instantly become richer. You were doing well before, and now you're doing even better!"
+  ],
+  "uses": [
+    {
+      "t": "Action in progress at a past time",
+      "d": "Something happening at a specific moment in the past.",
+      "e": "At midnight, I was still working on my essay."
+    },
+    {
+      "t": "Background of a story",
+      "d": "Describing the scene before the main events.",
+      "e": "It was a cold night and the wind was blowing."
+    },
+    {
+      "t": "Interrupted actions",
+      "d": "A longer action interrupted by a shorter one.",
+      "e": "I was taking a shower when the doorbell rang."
+    },
+    {
+      "t": "Parallel actions",
+      "d": "Two actions in progress at the same time.",
+      "e": "While I was cooking, the kids were watching cartoons."
+    },
+    {
+      "t": "Annoying past habits (with always)",
+      "d": "Repeated actions that irritated someone.",
+      "e": "My old flatmate was always borrowing my clothes."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Subject + was / were + verb-ing",
+      "e": "We were driving to the coast."
+    },
+    {
+      "k": "-",
+      "f": "Subject + wasn't / weren't + verb-ing",
+      "e": "He wasn't listening to the teacher."
+    },
+    {
+      "k": "?",
+      "f": "Was / Were + subject + verb-ing?",
+      "e": "Were you sleeping when I called?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "I / he / she / it",
+      "you / we / they"
+    ],
+    "rows": [
+      [
+        "+",
+        "was working",
+        "were working"
+      ],
+      [
+        "-",
+        "wasn't working",
+        "weren't working"
+      ],
+      [
+        "?",
+        "Was she working?",
+        "Were they working?"
+      ],
+      [
+        "Short answer",
+        "Yes, she was. / No, she wasn't.",
+        "Yes, they were. / No, they weren't."
+      ]
+    ]
+  },
+  "signals": [
+    "at 8 o'clock yesterday",
+    "at that moment",
+    "while",
+    "when",
+    "all morning",
+    "this time last week",
+    "at midnight",
+    "all day"
+  ],
+  "examples": {
+    "pos": [
+      "At seven o'clock this morning, I was jogging in the park.",
+      "The children were playing in the garden when it started to snow.",
+      "She was talking on the phone for over an hour.",
+      "While we were having dinner, the lights went out.",
+      "It was raining heavily and everyone was hurrying home.",
+      "This time last year, I was living in Barcelona.",
+      "He was always complaining about his job."
+    ],
+    "neg": [
+      "I wasn't sleeping when you called; I was reading.",
+      "They weren't paying attention during the presentation.",
+      "She wasn't wearing a coat, so she felt cold.",
+      "We weren't expecting so many guests.",
+      "The printer wasn't working this morning.",
+      "He wasn't driving fast when the accident happened.",
+      "You weren't listening, were you?"
+    ],
+    "q": [
+      "What were you doing at 10 p.m. last night?",
+      "Was it raining when you left the office?",
+      "Were they waiting for us at the station?",
+      "Who was she talking to?",
+      "Why were you laughing during the meeting?",
+      "Was your brother still studying when you got home?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "I was watch TV at nine.",
+      "r": "I was watching TV at nine.",
+      "why": "Add -ing after was or were."
+    },
+    {
+      "w": "They was playing football.",
+      "r": "They were playing football.",
+      "why": "Use were with they."
+    },
+    {
+      "w": "I were sleeping.",
+      "r": "I was sleeping.",
+      "why": "Use was with I."
+    },
+    {
+      "w": "She sleeping when I arrived.",
+      "r": "She was sleeping when I arrived.",
+      "why": "Don't forget was or were."
+    },
+    {
+      "w": "Did you sleeping at midnight?",
+      "r": "Were you sleeping at midnight?",
+      "why": "Questions use was or were, not did."
+    },
+    {
+      "w": "He didn't working yesterday at five.",
+      "r": "He wasn't working yesterday at five.",
+      "why": "Negatives use wasn't or weren't."
+    },
+    {
+      "w": "What you were doing?",
+      "r": "What were you doing?",
+      "why": "Wh-word + was/were + subject + verb-ing."
+    },
+    {
+      "w": "I was knowing the answer.",
+      "r": "I knew the answer.",
+      "why": "Know is stative."
+    },
+    {
+      "w": "While I cooked, the phone was ringing.",
+      "r": "While I was cooking, the phone rang.",
+      "why": "The long action is continuous; the short interruption is simple."
+    },
+    {
+      "w": "I was walking home when it was starting to rain.",
+      "r": "I was walking home when it started to rain.",
+      "why": "The interrupting action uses the Past Simple."
+    },
+    {
+      "w": "We were siting in the garden.",
+      "r": "We were sitting in the garden.",
+      "why": "Sit doubles the t: sitting."
+    },
+    {
+      "w": "She was writeing an email.",
+      "r": "She was writing an email.",
+      "why": "Drop the -e before -ing."
+    },
+    {
+      "w": "It was rain all day.",
+      "r": "It was raining all day.",
+      "why": "Use the -ing form after was."
+    },
+    {
+      "w": "'Were you working?' 'Yes, I were.'",
+      "r": "'Were you working?' 'Yes, I was.'",
+      "why": "Answer with I was."
+    },
+    {
+      "w": "The sun shined and the birds sang when we arrived.",
+      "r": "The sun was shining and the birds were singing when we arrived.",
+      "why": "Background scenes use the Past Continuous."
+    },
+    {
+      "w": "I was wanting to go home.",
+      "r": "I wanted to go home.",
+      "why": "Want is stative."
+    },
+    {
+      "w": "When the teacher came in, we talked. (in progress)",
+      "r": "When the teacher came in, we were talking.",
+      "why": "An action already in progress uses the Continuous."
+    },
+    {
+      "w": "Was they waiting outside?",
+      "r": "Were they waiting outside?",
+      "why": "Use were with they."
+    },
+    {
+      "w": "The dog was lieing on the sofa.",
+      "r": "The dog was lying on the sofa.",
+      "why": "-ie becomes -y: lying."
+    },
+    {
+      "w": "He wasn't listen to me.",
+      "r": "He wasn't listening to me.",
+      "why": "After wasn't, use verb-ing."
+    }
+  ],
+  "tips": [
+    "Was/were + -ING: a past camera filming one moment in progress.",
+    "Long background action = Past Continuous; short sudden action = Past Simple.",
+    "While + long action; when + short action: While I was cooking, the phone rang.",
+    "Was with I, he, she, it; were with you, we, they."
+  ],
+  "compare": [
+    {
+      "a": "I was cooking when he arrived.",
+      "b": "I cooked when he arrived.",
+      "n": "Continuous: cooking had already started; Simple: he arrived, then I cooked."
+    },
+    {
+      "a": "At 8 p.m. I was watching a film.",
+      "b": "At 8 p.m. I watched a film.",
+      "n": "In progress at that moment versus the whole film starting at 8."
+    },
+    {
+      "a": "While she was reading, he was cooking.",
+      "b": "She read the letter and cried.",
+      "n": "Two parallel actions versus a sequence of completed actions."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "At 9 p.m. yesterday, I ___ a film.",
+      "o": [
+        "watching",
+        "was watching",
+        "watch",
+        "were watching"
+      ],
+      "a": 1,
+      "why": "An action in progress at a past moment."
+    },
+    {
+      "q": "They ___ football when it started to rain.",
+      "o": [
+        "were playing",
+        "was playing",
+        "play",
+        "are playing"
+      ],
+      "a": 0,
+      "why": "They + were + verb-ing."
+    },
+    {
+      "q": "___ you sleeping when I called?",
+      "o": [
+        "Did",
+        "Was",
+        "Are",
+        "Were"
+      ],
+      "a": 3,
+      "why": "You + were."
+    },
+    {
+      "q": "She ___ attention, so she missed the instructions.",
+      "o": [
+        "didn't paying",
+        "weren't paying",
+        "wasn't paying",
+        "not paying"
+      ],
+      "a": 2,
+      "why": "She + wasn't + verb-ing."
+    },
+    {
+      "q": "While I ___ dinner, the phone rang.",
+      "o": [
+        "cooks",
+        "was cooking",
+        "were cooking",
+        "cook"
+      ],
+      "a": 1,
+      "why": "The long action in progress."
+    },
+    {
+      "q": "I was walking home when I ___ an old friend.",
+      "o": [
+        "saw",
+        "was seeing",
+        "see",
+        "were seeing"
+      ],
+      "a": 0,
+      "why": "The short interrupting action: Past Simple."
+    },
+    {
+      "q": "What ___ you ___ at midnight?",
+      "o": [
+        "did / doing",
+        "was / doing",
+        "were / do",
+        "were / doing"
+      ],
+      "a": 3,
+      "why": "Wh-word + were + you + verb-ing."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "It was rain all night.",
+        "It was raining all night.",
+        "It were raining all night.",
+        "It raining all night."
+      ],
+      "a": 1,
+      "why": "It + was + verb-ing."
+    },
+    {
+      "q": "'Was he driving?' 'No, he ___.'",
+      "o": [
+        "didn't",
+        "weren't",
+        "wasn't",
+        "isn't"
+      ],
+      "a": 2,
+      "why": "Short answer: he wasn't."
+    },
+    {
+      "q": "Which sentence sets the scene of a story?",
+      "o": [
+        "The wind was blowing and the trees were shaking.",
+        "The wind blows.",
+        "The wind will blow.",
+        "The wind has blown."
+      ],
+      "a": 0,
+      "why": "Background scenes use the Past Continuous."
+    },
+    {
+      "q": "I ___ the answer, but I was too shy to say it.",
+      "o": [
+        "was knowing",
+        "were knowing",
+        "knowing",
+        "knew"
+      ],
+      "a": 3,
+      "why": "Know is stative."
+    },
+    {
+      "q": "When the alarm went off, we ___.",
+      "o": [
+        "were sleeping",
+        "was sleeping",
+        "slept were",
+        "are sleeping"
+      ],
+      "a": 0,
+      "why": "We + were + verb-ing; an action in progress."
+    },
+    {
+      "q": "Which spelling is correct?",
+      "o": [
+        "siting",
+        "sitting",
+        "sitteing",
+        "sitin"
+      ],
+      "a": 1,
+      "why": "Sit doubles the t."
+    },
+    {
+      "q": "This time last year, they ___ in Australia.",
+      "o": [
+        "were travelling",
+        "was travelling",
+        "travel",
+        "are travelling"
+      ],
+      "a": 0,
+      "why": "In progress at a past time."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Did you working yesterday?",
+        "Were you work yesterday?",
+        "Was you working yesterday?",
+        "Were you working yesterday?"
+      ],
+      "a": 3,
+      "why": "Were + you + verb-ing."
+    },
+    {
+      "q": "While my mum was reading, my dad ___ the dishes.",
+      "o": [
+        "washing",
+        "were washing",
+        "was washing",
+        "is washing"
+      ],
+      "a": 2,
+      "why": "Two parallel actions: he + was + verb-ing."
+    },
+    {
+      "q": "The lights went out while we ___ a board game.",
+      "o": [
+        "plays",
+        "were playing",
+        "was playing",
+        "play"
+      ],
+      "a": 1,
+      "why": "While + the longer action in progress."
+    },
+    {
+      "q": "'Were they waiting for long?' 'Yes, they ___.'",
+      "o": [
+        "were",
+        "was",
+        "did",
+        "are"
+      ],
+      "a": 0,
+      "why": "Short answer: they were."
+    },
+    {
+      "q": "My old neighbour was always ___ loud music at night.",
+      "o": [
+        "play",
+        "played",
+        "plays",
+        "playing"
+      ],
+      "a": 3,
+      "why": "Was always + -ing: an annoying past habit."
+    },
+    {
+      "q": "I ___ my phone while I was running for the bus.",
+      "o": [
+        "was dropping",
+        "were dropping",
+        "dropped",
+        "drop"
+      ],
+      "a": 2,
+      "why": "A short action during a longer one: Past Simple."
+    }
+  ],
+  "video": {
+    "hook": "What were you doing at exactly 9 o'clock last night? Be careful: a detective is asking!",
+    "story": "Detective Grey interviews three suspects. 'At nine, I was washing my hair,' says the singer. 'I was walking my dog,' says the chef. 'I was sleeping,' says the butler. Grey smiles at the chef: 'But the storm started at nine, and your shoes are perfectly dry!' The long scene: was plus -ing. The sudden event: Past Simple.",
+    "mnemonic": "Was or were plus -ing: the past was happening!",
+    "outro": "Long action in the background: was/were + -ing. Sudden action: Past Simple. Case closed!"
+  }
+}

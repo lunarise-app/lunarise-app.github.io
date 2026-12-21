@@ -1,0 +1,127 @@
+{
+  "id": "could-be-able-to-for-ability",
+  "title": "Could / be able to for ability",
+  "level": "A2",
+  "cat": "Modals",
+  "summary": "Could is the past of can for general ability; be able to talks about ability in any tense and about managing to do something on one occasion.",
+  "teacher": [
+    "Think about your childhood. What could you do when you were five? Maybe you could swim, or you could ride a bike. And what will you be able to do in five years? Maybe you'll be able to speak English fluently! To talk about ability in the past and the future, you need two friends: could and be able to. They help you tell your life story and talk about your skills in job interviews.",
+    "Let's look at the meaning. Could is the past of can. We use it for general ability in the past: 'My grandfather could speak four languages.' Be able to means the same as can, but it works in every tense: 'I'll be able to help you tomorrow', 'I've never been able to cook rice properly.' This is important, because can has no future or perfect form.",
+    "Building them is easy. Could + base verb is the same for everyone: 'I could', 'she could', 'they could'. The negative is couldn't: 'I couldn't sleep last night.' Questions start with could: 'Could you read when you were four?' Be able to changes be: 'I am able to', 'he was able to', 'we will be able to'. Negative: 'I wasn't able to come.' Question: 'Were you able to find the hotel?'",
+    "Now the important trick. For one specific success in the past, we use was able to or managed to, not could: 'The fire was big, but everyone was able to escape.' Could feels like a general skill, so 'everyone could escape' sounds strange here. But in the negative, couldn't is fine for both: 'I couldn't find my keys this morning.' Also, could works well with senses: 'I could hear music next door.'",
+    "Here is your practice: write three things you could do as a child, three things you couldn't do, and three things you will be able to do next year. Read them aloud. This is a fantastic speaking topic and it will help you feel the difference between these forms. You can do this, and soon you'll be able to do much more!"
+  ],
+  "uses": [
+    {"t": "General ability in the past", "d": "A skill someone had over a period of time.", "e": "When I was ten, I could run really fast."},
+    {"t": "Success on one occasion in the past", "d": "Use was/were able to (or managed to) for a single achievement.", "e": "The road was closed, but we were able to find another way."},
+    {"t": "Past inability", "d": "Couldn't works for general and single situations.", "e": "I couldn't open the jar; the lid was too tight."},
+    {"t": "Ability in the future", "d": "Use will be able to, because can has no future form.", "e": "After this course, you'll be able to write formal emails."},
+    {"t": "Ability in perfect tenses and after other verbs", "d": "Use been able to and to be able to.", "e": "I'd love to be able to play the piano."},
+    {"t": "Senses in the past", "d": "Could with see, hear, smell, taste and feel.", "e": "We could see the mountains from our hotel room."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Subject + could + base verb / Subject + am/is/are/was/were/will be able to + base verb", "e": "She could swim when she was four."},
+    {"k": "-", "f": "Subject + couldn't + base verb / Subject + be + not able to + base verb", "e": "I wasn't able to finish the test in time."},
+    {"k": "?", "f": "Could + subject + base verb? / Be + subject + able to + base verb?", "e": "Were you able to get tickets for the concert?"}
+  ],
+  "table": {
+    "head": ["", "Can", "Be able to"],
+    "rows": [
+      ["Present", "I can swim.", "I am able to swim."],
+      ["Past", "I could swim.", "I was able to swim."],
+      ["Future", "-", "I will be able to swim."],
+      ["Present perfect", "-", "I have been able to swim since 2020."],
+      ["After a verb", "-", "I want to be able to swim."]
+    ]
+  },
+  "signals": ["when I was young", "as a child", "at the age of", "last year", "yesterday", "in the end", "finally", "next year", "soon", "never"],
+  "examples": {
+    "pos": [
+      "My grandmother could sew beautiful dresses.",
+      "I could read before I started school.",
+      "The exam was hard, but I was able to answer every question.",
+      "Next year, you'll be able to vote.",
+      "I've been able to work from home since the pandemic.",
+      "We could hear the waves from our tent.",
+      "She hopes to be able to run a marathon by spring."
+    ],
+    "neg": [
+      "I couldn't ride a bike until I was nine.",
+      "We weren't able to get a table at the restaurant.",
+      "He couldn't understand the instructions.",
+      "I won't be able to come to your party on Saturday.",
+      "They haven't been able to sell their flat yet.",
+      "She couldn't sleep because of the noise.",
+      "I wasn't able to download the file; the link was broken."
+    ],
+    "q": [
+      "Could you speak English when you were a child?",
+      "Were you able to fix the printer?",
+      "Will you be able to help me move on Sunday?",
+      "Could your grandparents read and write?",
+      "Have you been able to contact the bank?",
+      "How many languages could you speak before you moved here?"
+    ]
+  },
+  "mistakes": [
+    {"w": "I will can help you tomorrow.", "r": "I will be able to help you tomorrow.", "why": "Can has no future form; use will be able to."},
+    {"w": "She could to swim at five.", "r": "She could swim at five.", "why": "No to after could."},
+    {"w": "The fire was huge, but everyone could escape.", "r": "The fire was huge, but everyone was able to escape.", "why": "For one specific success in the past, use was able to."},
+    {"w": "I have could finish the work.", "r": "I have been able to finish the work.", "why": "Use been able to in perfect tenses."},
+    {"w": "He coulds play the guitar.", "r": "He could play the guitar.", "why": "Could never takes -s."},
+    {"w": "I want to can drive.", "r": "I want to be able to drive.", "why": "After want to, use be able to."},
+    {"w": "Were you able find the hotel?", "r": "Were you able to find the hotel?", "why": "Don't forget to after able."},
+    {"w": "I didn't could open the door.", "r": "I couldn't open the door.", "why": "Make the negative with couldn't, not didn't could."},
+    {"w": "She was able to speaking French.", "r": "She was able to speak French.", "why": "Use the base verb after able to."},
+    {"w": "Could you swimming when you were young?", "r": "Could you swim when you were young?", "why": "Use the base verb after could."},
+    {"w": "They was able to win the match.", "r": "They were able to win the match.", "why": "Use were with they."},
+    {"w": "I am able to went there yesterday.", "r": "I was able to go there yesterday.", "why": "Use was for the past and the base verb go."},
+    {"w": "I could able to see the sea.", "r": "I could see the sea.", "why": "Use could or be able to, not both."},
+    {"w": "He won't can come to the party.", "r": "He won't be able to come to the party.", "why": "Use won't be able to for future inability."},
+    {"w": "You could came earlier.", "r": "You could come earlier.", "why": "Use the base verb after could."},
+    {"w": "We are able to finish yesterday.", "r": "We were able to finish yesterday.", "why": "For the past, use was or were able to."},
+    {"w": "Did you could find your keys?", "r": "Could you find your keys?", "why": "Could forms its own question; don't add did."},
+    {"w": "I hope I can to visit you soon.", "r": "I hope I can visit you soon.", "why": "No to after can."},
+    {"w": "She has been able speak Arabic since childhood.", "r": "She has been able to speak Arabic since childhood.", "why": "The structure is been able to + base verb."},
+    {"w": "After many tries, he could pass his driving test.", "r": "After many tries, he was able to pass his driving test.", "why": "A single past achievement needs was able to or managed to."}
+  ],
+  "tips": [
+    "Can has only two forms: can and could. For every other tense, use be able to.",
+    "General skill in the past = could. One special success = was able to or managed to.",
+    "In the negative, couldn't is always safe: I couldn't find it.",
+    "Never put two modals together: will can and could able to are both wrong."
+  ],
+  "compare": [
+    {"a": "I could swim when I was six.", "b": "The sea was rough, but I was able to swim to the boat.", "n": "Could = general past skill; was able to = success on one specific occasion."},
+    {"a": "I can speak Spanish.", "b": "I'll be able to speak Spanish after the course.", "n": "Can for the present; will be able to for the future."},
+    {"a": "I couldn't find a parking space.", "b": "I wasn't able to find a parking space.", "n": "Both are correct in the negative; was able to is slightly more formal."}
+  ],
+  "quiz": [
+    {"q": "When I was a child, I ___ climb trees really well.", "o": ["can", "could", "will be able", "am able"], "a": 1, "why": "General past ability: could."},
+    {"q": "I ___ help you tomorrow; I'm free all day.", "o": ["will be able to", "will can", "could to", "am able"], "a": 0, "why": "Future ability: will be able to."},
+    {"q": "Which sentence is correct?", "o": ["She could to sing.", "She coulds sing.", "She could sang.", "She could sing."], "a": 3, "why": "Could + base verb."},
+    {"q": "The building was on fire, but everyone ___ get out safely.", "o": ["could", "can", "was able to", "is able to"], "a": 2, "why": "A single past success: was able to."},
+    {"q": "I ___ sleep last night because of the storm.", "o": ["couldn't", "can't", "wasn't able", "didn't could"], "a": 0, "why": "Past inability: couldn't."},
+    {"q": "I've never ___ to understand chess.", "o": ["could", "been able", "can", "be able"], "a": 1, "why": "Present perfect: have been able to."},
+    {"q": "___ you able to find a parking space?", "o": ["Could", "Did", "Was", "Were"], "a": 3, "why": "Were you able to...?"},
+    {"q": "I'd love to ___ speak Japanese.", "o": ["can", "could", "be able to", "able to"], "a": 2, "why": "After 'to', use be able to."},
+    {"q": "From the top of the tower, we ___ see the whole city.", "o": ["could", "can to", "were able", "able to"], "a": 0, "why": "Could is common with verbs of the senses."},
+    {"q": "Which sentence is NOT correct?", "o": ["I couldn't swim.", "I wasn't able to swim.", "I didn't could swim.", "I could swim."], "a": 2, "why": "Didn't could is wrong; use couldn't."},
+    {"q": "He ___ pass the exam in the end after studying for months.", "o": ["could", "can", "was able to", "coulds"], "a": 2, "why": "A specific success after effort: was able to."},
+    {"q": "We ___ to come to the meeting next week.", "o": ["can't", "won't be able", "couldn't", "aren't can"], "a": 1, "why": "Future negative: won't be able to."},
+    {"q": "My grandfather ___ speak five languages.", "o": ["could", "was able", "can to", "could to"], "a": 0, "why": "General past ability: could."},
+    {"q": "Which word is missing? 'Were you able ___ call her?'", "o": ["for", "at", "of", "to"], "a": 3, "why": "Able is followed by to + base verb."},
+    {"q": "___ you read when you were four?", "o": ["Can", "Could", "Did", "Were"], "a": 1, "why": "Past ability question: Could you...?"},
+    {"q": "She hasn't ___ to contact her family since the storm.", "o": ["could", "can", "able", "been able"], "a": 3, "why": "Present perfect negative: hasn't been able to."},
+    {"q": "Which sentence is correct?", "o": ["I will can drive soon.", "I will be able to drive soon.", "I will able to drive soon.", "I can will drive soon."], "a": 1, "why": "Future ability: will be able to."},
+    {"q": "They ___ able to win the final.", "o": ["were", "was", "could", "did"], "a": 0, "why": "They + were able to."},
+    {"q": "I tried for an hour, but I ___ open the box.", "o": ["could", "can", "was able", "couldn't"], "a": 3, "why": "Past inability: couldn't."},
+    {"q": "Which sentence talks about the future?", "o": ["I could ski.", "I was able to ski.", "I'll be able to ski.", "I can ski."], "a": 2, "why": "Will be able to refers to the future."}
+  ],
+  "video": {
+    "hook": "Can is a superhero, but it has one weakness. It can't travel through time. Who helps it?",
+    "story": "Can lives only in the present. When he wants to visit the past, he puts on an old hat and becomes Could: 'I could swim at six!' But for the future and other tenses, he calls his friend Be Able To, who has a time machine: 'I'll be able to fly!', 'I've been able to fly for years!' And when Can wins one difficult battle in the past, he proudly says, 'I was able to win!'",
+    "mnemonic": "Could for the past skill, was able to for the one-time thrill!",
+    "outro": "Could = past ability. Be able to = any tense, and one-time success."
+  }
+}

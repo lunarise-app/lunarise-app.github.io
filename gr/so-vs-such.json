@@ -1,0 +1,126 @@
+{
+  "id": "so-vs-such",
+  "title": "So vs such",
+  "level": "B1",
+  "cat": "Adjectives & adverbs",
+  "summary": "So and such both make a description stronger: so goes before an adjective or adverb (so kind), and such goes before a noun phrase (such a kind person).",
+  "teacher": [
+    "When you're excited, surprised or impressed, you want your English to show it. 'The film was good' is fine, but 'The film was so good!' or 'It was such a good film!' carries real emotion. So and such are everywhere in conversation, messages and reviews, and they are also great for explaining results: 'It was so cold that we stayed inside.' Let's make sure you always choose the right one.",
+    "Both words mean 'very' or 'to a high degree', and both add emphasis and feeling. The difference is not meaning but grammar: what comes after them. So is followed by an adjective or an adverb on its own: so beautiful, so quickly. Such is followed by a noun, usually with an adjective in front of it: such a beautiful day, such nice people, such good weather.",
+    "Here are the patterns step by step. So + adjective: 'She's so funny.' So + adverb: 'He speaks so fast.' Such + a/an + adjective + singular noun: 'She's such a funny person.' Such + adjective + plural noun: 'They're such kind neighbours.' Such + adjective + uncountable noun: 'We had such fun.' Notice that a/an comes after such, never before: 'such a', not 'a such'.",
+    "Two more useful points. Both structures can be followed by a that-clause to show a result: 'The coffee was so hot that I couldn't drink it', 'It was such a long film that I fell asleep.' In speech, that is often dropped. And with quantity words, use so: so many people, so much money, so few chances, so little time. Never say 'such many' or 'such much'. 'Such a lot of' is fine, though: 'such a lot of homework'.",
+    "Practise by turning one into the other. Take 'The view was so beautiful' and rewrite it as 'It was such a beautiful view.' Do this with five sentences about your weekend. This simple exercise trains your brain to look at what comes next. You're making such great progress, and your English is getting so much more natural!"
+  ],
+  "uses": [
+    {"t": "So + adjective / adverb", "d": "Emphasis on a quality or manner.", "e": "This cake is so delicious!"},
+    {"t": "Such + (a/an) + adjective + noun", "d": "Emphasis on a noun phrase.", "e": "You have such a lovely garden."},
+    {"t": "Result clauses", "d": "So / such ... that + result.", "e": "The film was so boring that I left early."},
+    {"t": "So + quantity words", "d": "So many, so much, so few, so little.", "e": "There were so many people at the market."},
+    {"t": "Such + plural or uncountable noun", "d": "No article with plural or uncountable nouns.", "e": "We had such terrible weather on holiday."}
+  ],
+  "forms": [
+    {"k": "+", "f": "so + adjective / adverb; such + (a/an) + adjective + noun (+ that ...)", "e": "It was such a hot day that we went swimming."},
+    {"k": "-", "f": "not + so + adjective; not + such + (a/an) + adjective + noun", "e": "It wasn't such a bad idea after all."},
+    {"k": "?", "f": "Why is ... so + adjective? / Was it really such a + noun?", "e": "Why is everything so expensive here?"}
+  ],
+  "table": {
+    "head": ["Word", "Pattern", "Example"],
+    "rows": [
+      ["so", "so + adjective", "so tired"],
+      ["so", "so + adverb", "so slowly"],
+      ["so", "so + many / much / few / little", "so many questions"],
+      ["such", "such + a/an + adjective + singular noun", "such a nice day"],
+      ["such", "such + adjective + plural noun", "such nice people"],
+      ["such", "such + adjective + uncountable noun", "such bad luck"]
+    ]
+  },
+  "signals": ["so ... that", "such ... that", "so many", "so much", "such a", "such a lot of"],
+  "examples": {
+    "pos": [
+      "Your new flat is so bright and spacious!",
+      "It was such a relaxing holiday.",
+      "He drives so carefully that it takes ages to get anywhere.",
+      "They're such friendly neighbours.",
+      "I've got so much work to do this week.",
+      "We had such a good time at your wedding.",
+      "The questions were so easy that everyone finished early."
+    ],
+    "neg": [
+      "The test wasn't so difficult in the end.",
+      "It wasn't such a long journey after all.",
+      "I don't have so many friends in this city yet.",
+      "She isn't such a bad driver; she's just nervous.",
+      "The weather isn't so cold today.",
+      "Don't worry, it isn't such a big problem.",
+      "He didn't speak so quickly this time."
+    ],
+    "q": [
+      "Why are you so happy today?",
+      "How did you get such a good mark?",
+      "Why is the traffic so heavy this morning?",
+      "Was it really such a terrible film?",
+      "Why did you buy so many bananas?",
+      "Have you ever seen such a beautiful sunset?"
+    ]
+  },
+  "mistakes": [
+    {"w": "It was so a beautiful day.", "r": "It was such a beautiful day.", "why": "Before a + adjective + noun, use such."},
+    {"w": "She is such kind.", "r": "She is so kind.", "why": "Before an adjective on its own, use so."},
+    {"w": "They are so nice people.", "r": "They are such nice people.", "why": "Before adjective + noun, use such."},
+    {"w": "It was a such good film.", "r": "It was such a good film.", "why": "Such comes before a, not after."},
+    {"w": "There were such many people.", "r": "There were so many people.", "why": "Use so with many and much."},
+    {"w": "I have such much homework.", "r": "I have so much homework.", "why": "Use so much, not such much."},
+    {"w": "We had such a fun.", "r": "We had such fun.", "why": "Fun is uncountable, so no a."},
+    {"w": "It was so hot as we stayed inside.", "r": "It was so hot that we stayed inside.", "why": "The result clause starts with that, not as."},
+    {"w": "He runs such fast.", "r": "He runs so fast.", "why": "Use so before an adverb."},
+    {"w": "We had such a good weather in Spain.", "r": "We had such good weather in Spain.", "why": "Weather is uncountable: such good weather, no a."},
+    {"w": "She has so beautiful eyes.", "r": "She has such beautiful eyes.", "why": "Adjective + plural noun takes such."},
+    {"w": "It was such an expensive.", "r": "It was so expensive.", "why": "No noun after the adjective, so use so."},
+    {"w": "The book was so interesting book.", "r": "It was such an interesting book.", "why": "With a noun, use such + an + adjective + noun."},
+    {"w": "I've never seen such a beautiful views.", "r": "I've never seen such beautiful views.", "why": "Don't use a with plural nouns."},
+    {"w": "There's so little time and such little money.", "r": "There's so little time and so little money.", "why": "Use so with little and few."},
+    {"w": "He is so an intelligent man.", "r": "He is such an intelligent man.", "why": "Such + an + adjective + noun."},
+    {"w": "It was such cold that the lake froze.", "r": "It was so cold that the lake froze.", "why": "Cold is an adjective alone: so."},
+    {"w": "You speak English so good!", "r": "You speak English so well!", "why": "After a verb, use the adverb well."},
+    {"w": "It was so a shame you missed it.", "r": "It was such a shame you missed it.", "why": "A shame is a noun phrase: such."},
+    {"w": "She was a so nice teacher.", "r": "She was such a nice teacher.", "why": "Such a + adjective + noun."}
+  ],
+  "tips": [
+    "Look right! If a noun comes after the adjective, use such. If not, use so.",
+    "Such goes in front of a: such a ..., never a such.",
+    "Quantity words love so: so many, so much, so few, so little.",
+    "Transform to practise: so nice → such a nice day."
+  ],
+  "compare": [
+    {"a": "The day was so beautiful.", "b": "It was such a beautiful day.", "n": "Same meaning; so + adjective alone, such + a + adjective + noun."},
+    {"a": "There were so many people.", "b": "There were such a lot of people.", "n": "Both correct: so with many, such with a lot of."}
+  ],
+  "quiz": [
+    {"q": "The film was ___ funny!", "o": ["such", "so", "such a", "so a"], "a": 1, "why": "Adjective alone: so."},
+    {"q": "It was ___ funny film!", "o": ["such a", "so", "so a", "a such"], "a": 0, "why": "A + adjective + noun: such a."},
+    {"q": "They are ___ helpful colleagues.", "o": ["so", "such a", "such", "so much"], "a": 2, "why": "Adjective + plural noun: such."},
+    {"q": "There were ___ cars on the road.", "o": ["such", "such many", "so much", "so many"], "a": 3, "why": "Countable plural: so many."},
+    {"q": "Which sentence is correct?", "o": ["It was a such long day.", "It was such a long day.", "It was so a long day.", "It was so long day."], "a": 1, "why": "Such + a + adjective + noun."},
+    {"q": "We had ___ terrible weather last week.", "o": ["such", "such a", "so", "so a"], "a": 0, "why": "Weather is uncountable: such, no a."},
+    {"q": "The coffee was ___ hot that I burned my tongue.", "o": ["such", "such a", "so", "too"], "a": 2, "why": "Adjective alone + that: so."},
+    {"q": "I've got ___ much to tell you!", "o": ["such", "such a", "a so", "so"], "a": 3, "why": "So much."},
+    {"q": "Which sentence is correct?", "o": ["She's so a nice person.", "She's such nice.", "She's such a nice person.", "She's a such nice person."], "a": 2, "why": "Such a + adjective + noun."},
+    {"q": "He speaks ___ quickly that I can't understand him.", "o": ["so", "such", "such a", "very"], "a": 0, "why": "Adverb + that: so."},
+    {"q": "It was ___ amazing experience.", "o": ["so", "such", "so an", "such an"], "a": 3, "why": "Such an + vowel-sound adjective + noun."},
+    {"q": "Which sentence is correct?", "o": ["We had such a fun at the party.", "We had such fun at the party.", "We had so fun at the party.", "We had so a fun at the party."], "a": 1, "why": "Fun is uncountable: such fun."},
+    {"q": "There's ___ little time left before the exam.", "o": ["so", "such", "such a", "so a"], "a": 0, "why": "So little."},
+    {"q": "Which sentence is correct?", "o": ["You have so beautiful children.", "You have such a beautiful children.", "You have such beautiful children.", "You have a such beautiful children."], "a": 2, "why": "Such + adjective + plural noun."},
+    {"q": "It's ___ shame that you can't come.", "o": ["so", "so a", "such", "such a"], "a": 3, "why": "A shame is a noun phrase: such a shame."},
+    {"q": "I was ___ tired that I fell asleep on the bus.", "o": ["such", "so", "such a", "so much"], "a": 1, "why": "Adjective alone: so."},
+    {"q": "Which sentence is correct?", "o": ["There were such many tourists.", "There were so much tourists.", "There were so many tourists.", "There were such much tourists."], "a": 2, "why": "So many + plural noun."},
+    {"q": "She's ___ talented musician that she plays in three bands.", "o": ["such a", "so", "so a", "such"], "a": 0, "why": "Such a + adjective + singular noun + that."},
+    {"q": "Which sentence is correct?", "o": ["Thank you, you've been such helpful.", "Thank you, you've been so helpful.", "Thank you, you've been such a helpful.", "Thank you, you've been so a help."], "a": 1, "why": "Adjective alone: so helpful."},
+    {"q": "The shoes were ___ expensive that I didn't buy them.", "o": ["such", "such an", "very", "so"], "a": 3, "why": "Adjective + that clause: so."}
+  ],
+  "video": {
+    "hook": "'So beautiful' or 'such beautiful'? One tiny glance to the right tells you the answer every time.",
+    "story": "So and Such are twins who throw parties. So only invites adjectives: 'Come in, kind! Come in, quickly!' Such is fussier: Such only lets in guests who bring a noun as their plus-one. 'Beautiful? Where's your noun? Oh, beautiful day! Come in!' And if the noun is single, Such makes it wear an 'a' badge: such a beautiful day.",
+    "mnemonic": "So stands alone; such needs a noun to call home.",
+    "outro": "So + adjective. Such + (a) + adjective + noun. Look right, and you'll always get it right."
+  }
+}

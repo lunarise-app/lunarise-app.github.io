@@ -1,0 +1,482 @@
+{
+  "id": "non-defining-relative-clauses",
+  "title": "Non-defining relative clauses",
+  "level": "B1",
+  "cat": "Clauses",
+  "summary": "A non-defining relative clause adds extra, non-essential information about a noun we have already identified; it always has commas and never uses that.",
+  "teacher": [
+    "Imagine you're telling a friend about your weekend: 'I visited my grandmother. She's 92. She still goes swimming every morning.' That's three short sentences. Now listen to this: 'I visited my grandmother, who's 92 and still goes swimming every morning.' Much smoother! A non-defining relative clause lets you add a bonus fact without starting a new sentence. It is a key tool for good writing, IELTS essays and natural storytelling.",
+    "The important word is 'extra'. The person or thing is already clear, so the clause doesn't tell us which one; it just gives more information. 'Paris, which is the capital of France, is beautiful.' We know which Paris! If you delete the clause, the sentence still works perfectly. That's the test: if the information is a bonus, not a clue, the clause is non-defining.",
+    "To build one, put a comma after the noun, add who for people, which for things or whose for possession, then the clause, and close it with another comma if the sentence continues. 'My boss, who is from Canada, speaks four languages.' In speech, your voice pauses where the commas are, like putting the extra information in brackets. You can also use whom in formal writing when it's the object: 'The director, whom I met in Cannes, was charming.'",
+    "Three strict rules. First, never use that in a non-defining clause: 'My car, that is blue' is wrong. Second, never leave out the relative pronoun, even when it's the object: 'This phone, which I bought in Dubai, ...' must keep which. Third, which can refer to a whole idea: 'He passed his driving test first time, which surprised everyone.' This last use is very natural and extremely common in conversation.",
+    "Here's an easy practice. Take two simple sentences about your city and join them: 'Tashkent is a big city. It has a beautiful metro.' becomes 'Tashkent, which has a beautiful metro, is a big city.' Do this with three facts each day. Remember the commas, say goodbye to that, and your writing will sound elegant, mature and natural."
+  ],
+  "uses": [
+    {
+      "t": "Extra information about a person",
+      "d": "Adds a fact about someone already identified.",
+      "e": "My sister, who lives in Seoul, is a graphic designer."
+    },
+    {
+      "t": "Extra information about a thing or place",
+      "d": "Adds a fact about something already clear.",
+      "e": "The Eiffel Tower, which was built in 1889, attracts millions of tourists."
+    },
+    {
+      "t": "Possession",
+      "d": "Whose adds a fact about something that belongs to someone.",
+      "e": "Our neighbour, whose dog barks all night, finally moved."
+    },
+    {
+      "t": "Commenting on a whole idea",
+      "d": "Which can refer to the whole previous clause.",
+      "e": "The flight was cancelled, which meant we had to stay another night."
+    },
+    {
+      "t": "Formal object: whom",
+      "d": "In formal English, whom is used for people as the object.",
+      "e": "The professor, whom I greatly admire, gave a brilliant talk."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Noun + comma + who / which / whose + clause + comma (+ rest of sentence)",
+      "e": "Our teacher, who is from Ireland, tells great stories."
+    },
+    {
+      "k": "-",
+      "f": "Noun + , + who / which + don't / doesn't / didn't + verb + ,",
+      "e": "My brother, who doesn't like sport, watched the final with us."
+    },
+    {
+      "k": "?",
+      "f": "Question + noun + , + who / which + clause?",
+      "e": "Have you met Ahmed, who started work on Monday?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "Defining",
+      "Non-defining"
+    ],
+    "rows": [
+      [
+        "Information",
+        "essential",
+        "extra"
+      ],
+      [
+        "Commas",
+        "no",
+        "yes"
+      ],
+      [
+        "that",
+        "possible",
+        "never"
+      ],
+      [
+        "Leave out pronoun?",
+        "yes, if object",
+        "never"
+      ],
+      [
+        "Refers to a whole clause",
+        "no",
+        "yes, with which"
+      ]
+    ]
+  },
+  "signals": [
+    ", who",
+    ", which",
+    ", whose",
+    ", whom",
+    ", which means",
+    ", which surprised"
+  ],
+  "examples": {
+    "pos": [
+      "My best friend, who is a nurse, works night shifts.",
+      "London, which has over nine million people, is very expensive.",
+      "I'm reading Atomic Habits, which my colleague recommended.",
+      "Our manager, whose office is next to mine, is very supportive.",
+      "He finished the marathon in under three hours, which was amazing.",
+      "My grandfather, who was born in 1940, still drives every day.",
+      "The new library, which opened last month, is open until midnight."
+    ],
+    "neg": [
+      "My father, who doesn't eat meat, ordered the vegetable curry.",
+      "The hotel, which wasn't cheap, had a terrible Wi-Fi connection.",
+      "She didn't reply to my message, which was a bit rude.",
+      "Our old car, which never started in winter, finally broke down.",
+      "Mr Lee, whose lectures aren't always easy, is a fantastic teacher.",
+      "The museum, which doesn't open on Mondays, is free for students.",
+      "My cousin, who can't swim, refused to go on the boat."
+    ],
+    "q": [
+      "Have you met Sara, who joined our team last week?",
+      "Did you visit Edinburgh, which is famous for its castle?",
+      "Do you know my uncle, whose restaurant is near the station?",
+      "Why did he quit his job, which paid so well?",
+      "Is Tokyo, which hosted the Olympics in 2021, worth visiting?",
+      "Did you enjoy the concert, which lasted three hours?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "My mother who is a doctor works in Leeds.",
+      "r": "My mother, who is a doctor, works in Leeds.",
+      "why": "Non-defining clauses need commas; you have only one mother."
+    },
+    {
+      "w": "My car, that is blue, is very old.",
+      "r": "My car, which is blue, is very old.",
+      "why": "Never use that in a non-defining clause."
+    },
+    {
+      "w": "This phone, I bought in Dubai, works perfectly.",
+      "r": "This phone, which I bought in Dubai, works perfectly.",
+      "why": "You can't leave out the pronoun in a non-defining clause."
+    },
+    {
+      "w": "Mr Kim, which teaches us maths, is very strict.",
+      "r": "Mr Kim, who teaches us maths, is very strict.",
+      "why": "Use who for people."
+    },
+    {
+      "w": "He passed the exam, what surprised everyone.",
+      "r": "He passed the exam, which surprised everyone.",
+      "why": "Use which to refer to a whole clause."
+    },
+    {
+      "w": "Rome, which is the capital of Italy, it is beautiful.",
+      "r": "Rome, which is the capital of Italy, is beautiful.",
+      "why": "Don't repeat the subject after the clause."
+    },
+    {
+      "w": "My boss, who he is very kind, gave us a day off.",
+      "r": "My boss, who is very kind, gave us a day off.",
+      "why": "Don't repeat the subject after who."
+    },
+    {
+      "w": "My neighbour, who's dog is huge, is very friendly.",
+      "r": "My neighbour, whose dog is huge, is very friendly.",
+      "why": "Use whose for possession; who's means who is."
+    },
+    {
+      "w": "Ana, who I met in Lisbon, she is a dancer.",
+      "r": "Ana, who I met in Lisbon, is a dancer.",
+      "why": "The main verb follows the closing comma directly."
+    },
+    {
+      "w": "My sister, who live in Paris, is visiting us.",
+      "r": "My sister, who lives in Paris, is visiting us.",
+      "why": "The verb agrees with sister: lives."
+    },
+    {
+      "w": "The Nile, which it is very long, flows into the sea.",
+      "r": "The Nile, which is very long, flows into the sea.",
+      "why": "Which replaces it; don't use both."
+    },
+    {
+      "w": "My laptop, which I bought it last year, is slow.",
+      "r": "My laptop, which I bought last year, is slow.",
+      "why": "Don't repeat the object after which."
+    },
+    {
+      "w": "I lost my wallet, that was annoying.",
+      "r": "I lost my wallet, which was annoying.",
+      "why": "Use which, not that, for a comment on the whole clause."
+    },
+    {
+      "w": "Dr Patel, whom treated my father, is excellent.",
+      "r": "Dr Patel, who treated my father, is excellent.",
+      "why": "Use who when it is the subject; whom is only an object."
+    },
+    {
+      "w": "My brother, who works in IT he earns a lot.",
+      "r": "My brother, who works in IT, earns a lot.",
+      "why": "Close the clause with a comma and don't repeat he."
+    },
+    {
+      "w": "The film, which we saw yesterday was brilliant.",
+      "r": "The film, which we saw yesterday, was brilliant.",
+      "why": "Close a non-defining clause with a second comma."
+    },
+    {
+      "w": "My parents, which live in the countryside, keep chickens.",
+      "r": "My parents, who live in the countryside, keep chickens.",
+      "why": "Parents are people, so use who."
+    },
+    {
+      "w": "She arrived late, which it made the boss angry.",
+      "r": "She arrived late, which made the boss angry.",
+      "why": "Which is the subject; don't add it."
+    },
+    {
+      "w": "Mount Everest, that is the highest mountain, is in Nepal.",
+      "r": "Mount Everest, which is the highest mountain, is in Nepal.",
+      "why": "That is not used after a comma."
+    },
+    {
+      "w": "My friend Tom, who's sister you met, is getting married.",
+      "r": "My friend Tom, whose sister you met, is getting married.",
+      "why": "Whose + noun shows possession."
+    }
+  ],
+  "tips": [
+    "Commas work like brackets: (who is a nurse). If you can put brackets around it, it's non-defining.",
+    "No that after a comma, ever!",
+    "Never drop the pronoun: who, which or whose must stay.",
+    "', which' can comment on a whole sentence: ..., which was great / which meant ... / which surprised me.",
+    "Names, unique things and 'my mother / my hometown' usually take non-defining clauses."
+  ],
+  "compare": [
+    {
+      "a": "The students who passed got a certificate.",
+      "b": "The students, who passed, got a certificate.",
+      "n": "Defining: only some passed. Non-defining: all of them passed."
+    },
+    {
+      "a": "He lent me a book which was boring.",
+      "b": "He lent me a book, which was kind of him.",
+      "n": "Which describes the book versus which comments on the whole action."
+    },
+    {
+      "a": "The man who I met was a pilot.",
+      "b": "Mark, who I met in Rome, is a pilot.",
+      "n": "Pronoun can be left out in the first, never in the second."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "My brother, ___ lives in Canada, is a chef.",
+      "o": [
+        "whose",
+        "that",
+        "which",
+        "who"
+      ],
+      "a": 3,
+      "why": "Who for people; that is not used after a comma."
+    },
+    {
+      "q": "Berlin, ___ is the capital of Germany, has great museums.",
+      "o": [
+        "which",
+        "who",
+        "that",
+        "what"
+      ],
+      "a": 0,
+      "why": "Which for places in non-defining clauses."
+    },
+    {
+      "q": "He forgot my birthday, ___ really upset me.",
+      "o": [
+        "which",
+        "what",
+        "who",
+        "that"
+      ],
+      "a": 0,
+      "why": "Which refers to the whole previous clause."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "My car, that is red, is new.",
+        "My car which is red, is new.",
+        "My car, which is red, is new.",
+        "My car, which is red is new."
+      ],
+      "a": 2,
+      "why": "Which with two commas."
+    },
+    {
+      "q": "Our teacher, ___ husband is a pilot, travels a lot.",
+      "o": [
+        "whose",
+        "who's",
+        "who",
+        "which"
+      ],
+      "a": 0,
+      "why": "Whose shows possession."
+    },
+    {
+      "q": "Which sentence is a non-defining relative clause?",
+      "o": [
+        "The man who called is here.",
+        "I like films that make me laugh.",
+        "My dad, who loves golf, is retired.",
+        "The book I read was great."
+      ],
+      "a": 2,
+      "why": "It has commas and gives extra information."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "This bag, I bought in Milan, was expensive.",
+        "This bag, what I bought in Milan, was expensive.",
+        "This bag, that I bought in Milan, was expensive.",
+        "This bag, which I bought in Milan, was expensive."
+      ],
+      "a": 3,
+      "why": "Keep which; never omit or use that."
+    },
+    {
+      "q": "The CEO, ___ I met at the conference, was very friendly.",
+      "o": [
+        "whom",
+        "whose",
+        "which",
+        "that"
+      ],
+      "a": 0,
+      "why": "Whom is the formal object pronoun for people."
+    },
+    {
+      "q": "Why does 'My mother, who is a teacher, ...' have commas?",
+      "o": [
+        "Because who always needs commas.",
+        "Because I have only one mother, so it is extra information.",
+        "Because it is a question.",
+        "Because teacher is a job."
+      ],
+      "a": 1,
+      "why": "The person is already identified."
+    },
+    {
+      "q": "The train was cancelled, ___ meant we had to take a taxi.",
+      "o": [
+        "that",
+        "who",
+        "which",
+        "what"
+      ],
+      "a": 2,
+      "why": "Which comments on the whole situation."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Sara, who she is my cousin, is a nurse.",
+        "Sara, who is my cousin, she is a nurse.",
+        "Sara who is my cousin, is a nurse.",
+        "Sara, who is my cousin, is a nurse."
+      ],
+      "a": 3,
+      "why": "No repeated subject and two commas."
+    },
+    {
+      "q": "My parents, ___ live in a village, have a big garden.",
+      "o": [
+        "which",
+        "whose",
+        "who",
+        "that"
+      ],
+      "a": 2,
+      "why": "Who for people."
+    },
+    {
+      "q": "Can you leave out the pronoun in 'Paris, which I visited in May, was lovely'?",
+      "o": [
+        "Yes, always.",
+        "Yes, because it is the object.",
+        "Only in speech.",
+        "No, never in a non-defining clause."
+      ],
+      "a": 3,
+      "why": "Non-defining clauses always keep the pronoun."
+    },
+    {
+      "q": "Mr Brown, ___ son is in my class, is a police officer.",
+      "o": [
+        "who",
+        "whose",
+        "who's",
+        "which"
+      ],
+      "a": 1,
+      "why": "Whose + son: possession."
+    },
+    {
+      "q": "Which sentence means that ALL the passengers were injured?",
+      "o": [
+        "The passengers who were injured went to hospital.",
+        "The passengers, who were injured, went to hospital.",
+        "The passengers that were injured went to hospital.",
+        "The passengers injured went to hospital."
+      ],
+      "a": 1,
+      "why": "Commas mean the information is about all of them."
+    },
+    {
+      "q": "The Amazon, ___ flows through several countries, is the largest rainforest river.",
+      "o": [
+        "that",
+        "which",
+        "who",
+        "whom"
+      ],
+      "a": 1,
+      "why": "Which, with commas, for a thing."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "She won the prize, what made her parents proud.",
+        "She won the prize, that made her parents proud.",
+        "She won the prize, which made her parents proud.",
+        "She won the prize which it made her parents proud."
+      ],
+      "a": 2,
+      "why": "Which comments on the whole event."
+    },
+    {
+      "q": "My laptop, ___ is five years old, still works well.",
+      "o": [
+        "who",
+        "which",
+        "whose",
+        "that"
+      ],
+      "a": 1,
+      "why": "Which for things; that is not used after a comma."
+    },
+    {
+      "q": "Dr Ali, ___ treated my mother, is an excellent surgeon.",
+      "o": [
+        "whose",
+        "whom",
+        "which",
+        "who"
+      ],
+      "a": 3,
+      "why": "Who is the subject of treated."
+    },
+    {
+      "q": "Which word can NEVER start a non-defining clause?",
+      "o": [
+        "that",
+        "which",
+        "whose",
+        "who"
+      ],
+      "a": 0,
+      "why": "That is never used in non-defining clauses."
+    }
+  ],
+  "video": {
+    "hook": "What do brackets, whispers and bonus facts have in common? They're all non-defining clauses in disguise!",
+    "story": "A tour guide points: 'This is Big Ben.' Everyone knows which one. Then she leans in and whispers, 'which, by the way, isn't the tower, it's the bell.' That whisper is a non-defining clause: a bonus fact between two pauses. The commas are her pauses. And her assistant, That, is never allowed to whisper. Only Who, Which and Whose get the microphone.",
+    "mnemonic": "Commas round the extra bit; who or which, but that won't fit!",
+    "outro": "Extra information? Two commas, who or which, and never that."
+  }
+}

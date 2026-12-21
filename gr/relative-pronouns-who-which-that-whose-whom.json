@@ -1,0 +1,491 @@
+{
+  "id": "relative-pronouns-who-which-that-whose-whom",
+  "title": "Relative pronouns: who, which, that, whose, whom",
+  "level": "B1",
+  "cat": "Clauses",
+  "summary": "Relative pronouns (who, which, that, whose, whom) connect a noun to a clause that describes it; each one has its own job for people, things or possession.",
+  "teacher": [
+    "Relative pronouns are the glue of English sentences. Without them, you'd talk like a robot: 'I have a friend. He is a chef. His restaurant is in Rome.' With them, you sound natural: 'I have a friend who is a chef and whose restaurant is in Rome.' In job interviews, essays and everyday chats, these five little words help you connect ideas smoothly and describe people and things in detail.",
+    "Each pronoun has a clear job. Who is for people: 'the doctor who saved my life'. Which is for things and animals: 'the bike which I ride to work'. That can replace who or which in defining clauses, and it's very common in speech: 'the song that I love'. Whose shows possession for people and things: 'the girl whose phone rang', 'the company whose profits doubled'. Whom is a formal object form of who.",
+    "To choose the right one, ask two questions. First: is the noun a person or a thing? Second: is the pronoun the subject, the object or a possessive in its clause? In 'the man who called me', who is the subject of called. In 'the man who(m) I called', it's the object of called; here, everyday English says who, formal writing says whom, and you can often leave it out. In 'the man whose car I borrowed', whose connects the man with his car.",
+    "Now the delicate points. Whom is used mainly in formal writing and especially after prepositions: 'the person to whom I spoke'. In conversation, people say 'the person I spoke to'. Never use that after a comma or straight after a preposition: 'the house in that I live' is wrong; say 'the house in which I live' or 'the house I live in'. And remember that what is not a relative pronoun after a noun: 'the thing what I need' is a classic mistake.",
+    "My suggestion: make a mini profile of your family using all five words. 'My uncle, who lives in Bukhara, is a carpet maker whose designs are famous. The carpet that he gave us is in our living room. The customer to whom he sold his biggest carpet was a museum.' It sounds rich, precise and adult. You're ready to glue your sentences together like a pro."
+  ],
+  "uses": [
+    {
+      "t": "Who: people",
+      "d": "Used for people as subject, and informally as object.",
+      "e": "The nurse who looked after me was wonderful."
+    },
+    {
+      "t": "Which: things and animals",
+      "d": "Used for things, animals and whole ideas.",
+      "e": "The parcel which arrived this morning is for you."
+    },
+    {
+      "t": "That: people or things",
+      "d": "Common in defining clauses; never after a comma or preposition.",
+      "e": "Is there anything that I can do to help?"
+    },
+    {
+      "t": "Whose: possession",
+      "d": "Shows that something belongs to a person or thing.",
+      "e": "She's the designer whose dresses are in Vogue."
+    },
+    {
+      "t": "Whom: formal object",
+      "d": "Formal object form of who, especially after prepositions.",
+      "e": "The candidate whom we interviewed yesterday has accepted the offer."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Noun + who / which / that / whose + noun / whom + clause",
+      "e": "The company whose app I use is based in Finland."
+    },
+    {
+      "k": "-",
+      "f": "Noun + relative pronoun + negative verb",
+      "e": "I prefer restaurants that don't play loud music."
+    },
+    {
+      "k": "?",
+      "f": "Question + noun + relative pronoun + clause?",
+      "e": "Who's the actor whose film won the award?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "People",
+      "Things / animals",
+      "Note"
+    ],
+    "rows": [
+      [
+        "Subject",
+        "who / that",
+        "which / that",
+        "cannot be left out"
+      ],
+      [
+        "Object",
+        "who / whom / that",
+        "which / that",
+        "can be left out in defining clauses"
+      ],
+      [
+        "Possession",
+        "whose",
+        "whose",
+        "always + noun"
+      ],
+      [
+        "After a preposition",
+        "whom",
+        "which",
+        "never that or who"
+      ],
+      [
+        "After a comma",
+        "who / whom",
+        "which",
+        "never that"
+      ]
+    ]
+  },
+  "signals": [
+    "who",
+    "which",
+    "that",
+    "whose",
+    "whom",
+    "to whom",
+    "in which",
+    "of which",
+    "with whom"
+  ],
+  "examples": {
+    "pos": [
+      "The engineer who designed this bridge is only thirty.",
+      "I finally found the charger which I lost last week.",
+      "This is the song that always makes me cry.",
+      "We stayed with a family whose house overlooks the sea.",
+      "The client with whom I had lunch wants to sign the contract.",
+      "Tom, whose sister is a lawyer, gave me some advice.",
+      "The report, which took me three days, is finally finished."
+    ],
+    "neg": [
+      "I don't trust people who never say sorry.",
+      "This is a jacket that doesn't need ironing.",
+      "She's the only person whose name I can't remember.",
+      "The printer, which hasn't worked for weeks, is going back to the shop.",
+      "He's a manager whom nobody really respects.",
+      "There's nothing that you can't learn with practice.",
+      "The flat which we didn't rent was cheaper but darker."
+    ],
+    "q": [
+      "Who's the person who organised this event?",
+      "Is this the cable that you need?",
+      "Do you know a dentist whose prices are reasonable?",
+      "To whom should I address the letter?",
+      "What's the name of the shop which sells old cameras?",
+      "Have you read the article that I sent you?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "The man which helped me was kind.",
+      "r": "The man who helped me was kind.",
+      "why": "Use who for people."
+    },
+    {
+      "w": "The laptop who I bought is fast.",
+      "r": "The laptop which I bought is fast.",
+      "why": "Use which or that for things."
+    },
+    {
+      "w": "The thing what I need is time.",
+      "r": "The thing that I need is time.",
+      "why": "What is not used after a noun."
+    },
+    {
+      "w": "She's the girl who's bag was stolen.",
+      "r": "She's the girl whose bag was stolen.",
+      "why": "Whose = possession; who's = who is."
+    },
+    {
+      "w": "The house in that I grew up was small.",
+      "r": "The house in which I grew up was small.",
+      "why": "Never use that after a preposition."
+    },
+    {
+      "w": "The person to who I spoke was helpful.",
+      "r": "The person to whom I spoke was helpful.",
+      "why": "After a preposition, use whom."
+    },
+    {
+      "w": "My boss, that is very strict, gave me a bonus.",
+      "r": "My boss, who is very strict, gave me a bonus.",
+      "why": "That cannot follow a comma."
+    },
+    {
+      "w": "The woman whom lives next door is a pilot.",
+      "r": "The woman who lives next door is a pilot.",
+      "why": "Whom is never the subject of a verb."
+    },
+    {
+      "w": "I met a man who his wife is a judge.",
+      "r": "I met a man whose wife is a judge.",
+      "why": "Whose replaces his."
+    },
+    {
+      "w": "The company which profits fell is closing.",
+      "r": "The company whose profits fell is closing.",
+      "why": "Possession needs whose, even for things."
+    },
+    {
+      "w": "The film which I saw it was boring.",
+      "r": "The film which I saw was boring.",
+      "why": "The pronoun already replaces it."
+    },
+    {
+      "w": "It's a city who never sleeps.",
+      "r": "It's a city that never sleeps.",
+      "why": "A city is a thing: use that or which."
+    },
+    {
+      "w": "The students that is in my class are friendly.",
+      "r": "The students that are in my class are friendly.",
+      "why": "The verb agrees with students."
+    },
+    {
+      "w": "The guy with who I work is from Spain.",
+      "r": "The guy I work with is from Spain.",
+      "why": "Use with whom (formal) or move the preposition to the end."
+    },
+    {
+      "w": "The book of that I spoke is on the shelf.",
+      "r": "The book of which I spoke is on the shelf.",
+      "why": "After a preposition, use which, not that."
+    },
+    {
+      "w": "Everything which she cooks is delicious.",
+      "r": "Everything that she cooks is delicious.",
+      "why": "After everything, that is preferred."
+    },
+    {
+      "w": "The singer whose I like is touring.",
+      "r": "The singer who I like is touring.",
+      "why": "Whose must be followed by a noun."
+    },
+    {
+      "w": "My phone, who is new, has a great camera.",
+      "r": "My phone, which is new, has a great camera.",
+      "why": "Use which for things."
+    },
+    {
+      "w": "The man whose I borrowed his car is my uncle.",
+      "r": "The man whose car I borrowed is my uncle.",
+      "why": "Whose + noun; don't add his."
+    },
+    {
+      "w": "I have two brothers, both of who are doctors.",
+      "r": "I have two brothers, both of whom are doctors.",
+      "why": "After of, use whom for people."
+    }
+  ],
+  "tips": [
+    "Person? who. Thing? which. Not sure or speaking fast? that (but only without commas).",
+    "Whose is always followed by a noun: whose car, whose idea, whose profits.",
+    "Whom = him/them. If you could answer with 'him', whom fits: I met him → the man whom I met.",
+    "After a preposition: whom for people, which for things, never that.",
+    "Who's = who is; whose = belonging to. Say the full form to check."
+  ],
+  "compare": [
+    {
+      "a": "The person to whom I spoke was polite.",
+      "b": "The person I spoke to was polite.",
+      "n": "Formal written style versus natural spoken style."
+    },
+    {
+      "a": "The girl who's singing is my niece.",
+      "b": "The girl whose song won is my niece.",
+      "n": "Who's = who is; whose = possession."
+    },
+    {
+      "a": "The hotel that we chose was cheap.",
+      "b": "The Ritz, which we chose, was expensive.",
+      "n": "That in defining clauses; which after a comma."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "The woman ___ owns this café is from Italy.",
+      "o": [
+        "whose",
+        "which",
+        "who",
+        "whom"
+      ],
+      "a": 2,
+      "why": "Who is the subject and refers to a person."
+    },
+    {
+      "q": "The bike ___ I bought last year was stolen.",
+      "o": [
+        "who",
+        "whom",
+        "whose",
+        "which"
+      ],
+      "a": 3,
+      "why": "Which for things."
+    },
+    {
+      "q": "That's the boy ___ dog bit my sister.",
+      "o": [
+        "who",
+        "whose",
+        "who's",
+        "which"
+      ],
+      "a": 1,
+      "why": "Whose + noun shows possession."
+    },
+    {
+      "q": "The person to ___ you should send the form is Ms Ali.",
+      "o": [
+        "who",
+        "that",
+        "whom",
+        "which"
+      ],
+      "a": 2,
+      "why": "After a preposition, use whom for people."
+    },
+    {
+      "q": "My grandmother, ___ is 95, still reads every day.",
+      "o": [
+        "who",
+        "which",
+        "whom",
+        "that"
+      ],
+      "a": 0,
+      "why": "Who after a comma for a person, as the subject."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "The house in that I live is old.",
+        "The house in whose I live is old.",
+        "The house in who I live is old.",
+        "The house in which I live is old."
+      ],
+      "a": 3,
+      "why": "Preposition + which for things."
+    },
+    {
+      "q": "Is there anything ___ I can do?",
+      "o": [
+        "that",
+        "who",
+        "what",
+        "whom"
+      ],
+      "a": 0,
+      "why": "After anything, use that."
+    },
+    {
+      "q": "This is the company ___ products are sold worldwide.",
+      "o": [
+        "which",
+        "whose",
+        "that",
+        "who"
+      ],
+      "a": 1,
+      "why": "Whose can be used for things too."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "The woman whom lives here is kind.",
+        "The woman whose lives here is kind.",
+        "The woman which lives here is kind.",
+        "The woman who lives here is kind."
+      ],
+      "a": 3,
+      "why": "Who is the subject; whom is never a subject."
+    },
+    {
+      "q": "I have three cousins, all of ___ live abroad.",
+      "o": [
+        "who",
+        "them",
+        "whom",
+        "which"
+      ],
+      "a": 2,
+      "why": "After of, use whom for people."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Paris, which I love, is crowded.",
+        "Paris, that I love, is crowded.",
+        "Paris, who I love, is crowded.",
+        "Paris, whose I love, is crowded."
+      ],
+      "a": 0,
+      "why": "After a comma, which for a place."
+    },
+    {
+      "q": "The man ___ I interviewed was very nervous.",
+      "o": [
+        "whose",
+        "whom",
+        "which",
+        "what"
+      ],
+      "a": 1,
+      "why": "Whom is the object; who or that are also possible in speech."
+    },
+    {
+      "q": "Which word is always followed by a noun?",
+      "o": [
+        "whose",
+        "which",
+        "who",
+        "that"
+      ],
+      "a": 0,
+      "why": "Whose + noun: whose car, whose idea."
+    },
+    {
+      "q": "The film ___ won the award is about climate change.",
+      "o": [
+        "who",
+        "whom",
+        "that",
+        "whose"
+      ],
+      "a": 2,
+      "why": "That for things, as the subject."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "The thing what I want is peace.",
+        "The thing who I want is peace.",
+        "The thing that I want is peace.",
+        "The thing whom I want is peace."
+      ],
+      "a": 2,
+      "why": "That after a noun; what is wrong here."
+    },
+    {
+      "q": "She's the author ___ we met at the book fair.",
+      "o": [
+        "which",
+        "whose",
+        "what",
+        "who"
+      ],
+      "a": 3,
+      "why": "Who for people, here as the object."
+    },
+    {
+      "q": "I sold my old car, ___ was very slow.",
+      "o": [
+        "which",
+        "that",
+        "who",
+        "whose"
+      ],
+      "a": 0,
+      "why": "Which after a comma for a thing."
+    },
+    {
+      "q": "The team ___ manager resigned lost the next match.",
+      "o": [
+        "that",
+        "who",
+        "which",
+        "whose"
+      ],
+      "a": 3,
+      "why": "Whose + manager: possession."
+    },
+    {
+      "q": "Which pronoun can NOT follow a preposition?",
+      "o": [
+        "whom",
+        "that",
+        "whose",
+        "which"
+      ],
+      "a": 1,
+      "why": "That never comes directly after a preposition."
+    },
+    {
+      "q": "The guests, most of ___ were students, enjoyed the party.",
+      "o": [
+        "who",
+        "whom",
+        "them",
+        "which"
+      ],
+      "a": 1,
+      "why": "After of, use whom."
+    }
+  ],
+  "video": {
+    "hook": "Five tiny words, five different jobs. Can you hire the right one every time?",
+    "story": "Welcome to the Relative Pronoun Office. WHO works with people only. WHICH handles things and animals. THAT is the friendly freelancer who helps both, but never works after a comma. WHOSE manages property: 'Whose car is this?' And WHOM wears a suit and only works in formal meetings, usually behind a preposition: 'To whom it may concern.'",
+    "mnemonic": "Who for humans, which for stuff, whose for owners, whom when posh enough!",
+    "outro": "Who, which, that, whose, whom: pick the right worker and your sentences flow."
+  }
+}

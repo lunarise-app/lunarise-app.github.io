@@ -1,0 +1,127 @@
+{
+  "id": "past-perfect-continuous",
+  "title": "Past Perfect Continuous",
+  "level": "B2",
+  "cat": "Tenses",
+  "summary": "The Past Perfect Continuous (had been + -ing) describes an activity that continued up to, or until shortly before, a moment in the past, often explaining a past situation.",
+  "teacher": [
+    "Imagine telling a friend about a terrible job interview: 'When I finally went in, I was exhausted. I'd been waiting in the corridor for two hours, and I'd been rehearsing my answers all night.' Those 'I'd been' sentences explain why you felt the way you did. They describe long activities that happened before a moment in the past. This is the Past Perfect Continuous, and it gives your stories depth, cause and emotion.",
+    "Here's the meaning. The Past Perfect Continuous looks back from a point in the past to an activity that was in progress before it. It answers questions like 'How long had it been going on?' and 'Why was the situation like that?' 'She had been working at the company for ten years when it closed.' 'The ground was wet because it had been raining.' It's essentially the Present Perfect Continuous moved one step back into the past.",
+    "The form never changes for different subjects: had + been + verb-ing. 'I had been driving', 'they had been driving'. In conversation, had contracts to 'd: 'We'd been talking for hours.' The negative is hadn't been + -ing: 'He hadn't been sleeping well.' Questions put had at the front: 'Had you been drinking?' 'How long had they been living there?' It's a three-part structure, so make sure all three parts are present.",
+    "Now for the finer points. Like other continuous forms, it isn't normally used with state verbs such as know, believe, own or want: 'I had known him for years', not 'had been knowing'. It focuses on duration and activity, whereas the Past Perfect Simple focuses on completion and quantity: 'She had been writing emails all morning' versus 'She had written thirty emails by noon.' Finally, it's very common in narrative writing and reported speech: 'He said he'd been feeling ill for days.'",
+    "My advice: take one dramatic moment from your past — the minute before an exam, a wedding or a flight — and describe what had been happening before it. 'I'd been studying for weeks. I'd been dreaming about this day.' This tense is a favourite of novelists and journalists because it sets the scene so vividly. Use it in your next story and watch your listener lean in."
+  ],
+  "uses": [
+    {"t": "Duration before a past moment", "d": "How long an activity continued up to a point in the past.", "e": "They had been dating for five years when they got engaged."},
+    {"t": "Cause of a past situation", "d": "A long activity explains a past result or evidence.", "e": "His clothes were dirty because he had been fixing the car."},
+    {"t": "Interrupted past activities", "d": "An activity that was in progress until something stopped it.", "e": "I had been reading for an hour when the power went off."},
+    {"t": "Reported speech", "d": "Reporting the Present Perfect Continuous or Past Continuous.", "e": "She said she had been looking for a new flat."},
+    {"t": "Repeated actions over a past period", "d": "Activities that happened regularly up to a past moment.", "e": "He had been going to the gym every day before he hurt his knee."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Subject + had ('d) + been + verb-ing", "e": "We had been walking for hours when we found the village."},
+    {"k": "-", "f": "Subject + had not (hadn't) + been + verb-ing", "e": "She hadn't been paying attention, so she missed the exit."},
+    {"k": "?", "f": "(How long) + had + subject + been + verb-ing?", "e": "How long had you been waiting when the bus came?"}
+  ],
+  "table": {
+    "head": ["", "Past Perfect Simple", "Past Perfect Continuous"],
+    "rows": [
+      ["Form", "had + V3", "had been + verb-ing"],
+      ["Focus", "completion, result, number", "duration, activity, cause"],
+      ["Example", "I had written ten pages.", "I had been writing for hours."],
+      ["State verbs", "Yes: had known", "No: had been knowing"],
+      ["Typical words", "by then, already, how many", "for, since, how long, all day"]
+    ]
+  },
+  "signals": ["for", "since", "how long", "all day", "all night", "when", "before", "until", "by the time", "for ages"],
+  "examples": {
+    "pos": [
+      "I had been working at the bank for three years when I decided to retrain as a teacher.",
+      "Her eyes were red because she had been crying.",
+      "We'd been driving for six hours, so we stopped at a motel.",
+      "The kids had been playing in the mud, and their shoes were ruined.",
+      "He had been feeling unwell for weeks before he finally saw a doctor.",
+      "It had been snowing all night, so the roads were closed.",
+      "They'd been arguing just before I walked in — I could feel the tension."
+    ],
+    "neg": [
+      "I hadn't been sleeping well, so I made a lot of mistakes at work.",
+      "She hadn't been studying regularly, so the exam was a shock.",
+      "We hadn't been waiting long when the doors opened.",
+      "He hadn't been driving for very long when the tyre burst.",
+      "They hadn't been living there long enough to know the neighbours.",
+      "The machine hadn't been working properly for months.",
+      "I hadn't been expecting visitors, so the flat was a mess."
+    ],
+    "q": [
+      "How long had you been learning English before you moved to the UK?",
+      "Had she been working late before she got ill?",
+      "What had they been doing to make so much noise?",
+      "Had it been raining before the match started?",
+      "How long had he been waiting when you finally arrived?",
+      "Had you been planning the trip for a long time?"
+    ]
+  },
+  "mistakes": [
+    {"w": "I had been knowing her for years before we worked together.", "r": "I had known her for years before we worked together.", "why": "Know is a state verb; use the Past Perfect Simple."},
+    {"w": "She had been work there for ten years.", "r": "She had been working there for ten years.", "why": "Had been + verb-ing."},
+    {"w": "We had being waiting for an hour.", "r": "We had been waiting for an hour.", "why": "Use been, not being."},
+    {"w": "He has been running before the race started.", "r": "He had been running before the race started.", "why": "Looking back from a past moment needs had."},
+    {"w": "I was waiting for two hours when he finally arrived.", "r": "I had been waiting for two hours when he finally arrived.", "why": "Duration up to a past moment: had been + -ing."},
+    {"w": "They had been wrote emails all morning.", "r": "They had been writing emails all morning.", "why": "After been, use verb-ing."},
+    {"w": "She had been reading five books that summer.", "r": "She had read five books that summer.", "why": "A counted result needs the Past Perfect Simple."},
+    {"w": "Had you been wait long?", "r": "Had you been waiting long?", "why": "Use verb-ing after been."},
+    {"w": "How long you had been living there?", "r": "How long had you been living there?", "why": "In questions, had comes before the subject."},
+    {"w": "He had been owning the car for a year when it broke down.", "r": "He had owned the car for a year when it broke down.", "why": "Own is a state verb."},
+    {"w": "I hadn't been sleep for two days.", "r": "I hadn't slept for two days.", "why": "Use hadn't been sleeping or hadn't slept; never been + base verb."},
+    {"w": "Her hands were dirty because she gardened.", "r": "Her hands were dirty because she had been gardening.", "why": "A recent activity explains a past result."},
+    {"w": "We had been finished the work by six.", "r": "We had finished the work by six.", "why": "Completion uses had + past participle."},
+    {"w": "They have been living in Rome for years when the war began.", "r": "They had been living in Rome for years when the war began.", "why": "The reference point is past: use had."},
+    {"w": "She had been believed in him.", "r": "She had believed in him.", "why": "Believe is a state verb, and been + past participle is passive."},
+    {"w": "It had been rain all day.", "r": "It had been raining all day.", "why": "Had been + -ing."},
+    {"w": "He said he has been feeling ill.", "r": "He said he had been feeling ill.", "why": "Reported speech shifts back to the past perfect continuous."},
+    {"w": "Had been you crying?", "r": "Had you been crying?", "why": "Word order: Had + subject + been + -ing."},
+    {"w": "I had been break my leg skiing.", "r": "I had broken my leg skiing.", "why": "A single completed event: had + V3."},
+    {"w": "We had been waiting since two hours.", "r": "We had been waiting for two hours.", "why": "Use for with a period of time."}
+  ],
+  "tips": [
+    "It's the Present Perfect Continuous moved back one step: have been + -ing becomes had been + -ing.",
+    "Ask 'Why was it like that?' — the answer is often had been + -ing: 'because she'd been running'.",
+    "Counting results (ten pages, three cups)? Use had + V3 instead.",
+    "State verbs stay simple: had known, had owned, had wanted.",
+    "Very common with for, since and how long + a past reference point (when, before, by the time)."
+  ],
+  "compare": [
+    {"a": "She had been painting the room.", "b": "She had painted the room.", "n": "Focus on the activity (maybe unfinished) versus the completed result."},
+    {"a": "I had been waiting for an hour when he came.", "b": "I was waiting when he came.", "n": "Duration up to a past moment versus an activity in progress at that moment."},
+    {"a": "He'd been working all day.", "b": "He's been working all day.", "n": "Looking back from a past moment versus looking back from now."}
+  ],
+  "quiz": [
+    {"q": "When I found her, she ___ for over an hour.", "o": ["has been searching", "had been searching", "was searched", "searches"], "a": 1, "why": "Duration up to a past moment."},
+    {"q": "His eyes were tired because he ___ at the screen all day.", "o": ["had been staring", "has stared", "stares", "was stare"], "a": 0, "why": "Long activity explaining a past result."},
+    {"q": "We had ___ walking for hours before we found water.", "o": ["being", "be", "been", "was"], "a": 2, "why": "Had + been + -ing."},
+    {"q": "Which sentence is correct?", "o": ["I had been knowing him for years.", "I have been knowing him for years.", "I was knowing him for years.", "I had known him for years."], "a": 3, "why": "Know is a state verb."},
+    {"q": "How long ___ you been living there before you moved?", "o": ["have", "did", "had", "were"], "a": 2, "why": "How long + had + subject + been + -ing."},
+    {"q": "By noon, she ___ thirty emails.", "o": ["had been writing", "had written", "has written", "writes"], "a": 1, "why": "A counted result: Past Perfect Simple."},
+    {"q": "The road was wet. It ___.", "o": ["had been raining", "has been raining", "rains", "is raining"], "a": 0, "why": "Past evidence of an earlier activity."},
+    {"q": "He said he ___ for a new job for months.", "o": ["has been looking", "is looking", "looks", "had been looking"], "a": 3, "why": "Reported speech shifts back."},
+    {"q": "Which sentence is NOT correct?", "o": ["They'd been talking for hours.", "She hadn't been listening.", "We had been owning a cat.", "Had you been running?"], "a": 2, "why": "Own is a state verb."},
+    {"q": "I ___ long when the doors opened.", "o": ["hadn't been waiting", "haven't waited", "didn't been waiting", "hasn't been waiting"], "a": 0, "why": "Negative: hadn't + been + -ing."},
+    {"q": "Which question is correct?", "o": ["Had been you working?", "Had you been working?", "You had been working?", "Did you had been working?"], "a": 1, "why": "Had + subject + been + -ing?"},
+    {"q": "She was out of breath because she ___.", "o": ["has run", "runs", "had been running", "was run"], "a": 2, "why": "Recent activity explaining a past state."},
+    {"q": "They ___ together for ten years when they opened their own restaurant.", "o": ["have been cooking", "had been cooking", "cook", "are cooking"], "a": 1, "why": "Duration up to a past event."},
+    {"q": "In 'We'd been arguing', 'd means:", "o": ["would", "did", "had", "could"], "a": 2, "why": "'d been = had been."},
+    {"q": "The kitchen smelled wonderful. Mum ___ bread.", "o": ["had been baking", "bakes", "has baked", "is baking"], "a": 0, "why": "An earlier activity with a sensory result in the past."},
+    {"q": "Which sentence focuses on DURATION?", "o": ["I had read the book.", "I had read three chapters.", "I had been reading for three hours.", "I read the book."], "a": 2, "why": "Had been + -ing + for = duration."},
+    {"q": "He ___ well for weeks, so we weren't surprised when he went to hospital.", "o": ["isn't feeling", "hasn't felt", "doesn't feel", "hadn't been feeling"], "a": 3, "why": "Negative duration before a past moment."},
+    {"q": "I ___ my keys, so I couldn't get in.", "o": ["had been losing", "had lost", "have been losing", "was losing"], "a": 1, "why": "A single completed action: Past Perfect Simple."},
+    {"q": "How long had the baby ___ before she woke up?", "o": ["sleep", "been sleeping", "slept been", "sleeping"], "a": 1, "why": "Had + subject + been + -ing."},
+    {"q": "When the teacher came back, the students ___ — the room was a mess.", "o": ["have been fighting", "fight", "were fought", "had been fighting"], "a": 3, "why": "An earlier activity explains the mess."}
+  ],
+  "video": {
+    "hook": "Why was he soaking wet, exhausted and smiling? The answer lives in a tense called had been doing.",
+    "story": "Officer Kim knocks on the door. A man opens it: muddy boots, sweaty face, a giant shovel. 'Sir, what had you been doing before we arrived?' 'I'd been digging for treasure all night!' he says, holding up... an old spoon. The muddy boots are the evidence; had been digging is the story behind them.",
+    "mnemonic": "Had been + ing: the long story behind a past thing.",
+    "outro": "Past Perfect Continuous: had been + -ing for long activities before a past moment."
+  }
+}

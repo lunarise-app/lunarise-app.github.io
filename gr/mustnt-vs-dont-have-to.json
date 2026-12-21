@@ -1,0 +1,126 @@
+{
+  "id": "mustnt-vs-dont-have-to",
+  "title": "Mustn't vs don't have to",
+  "level": "B1",
+  "cat": "Modals",
+  "summary": "Mustn't means something is forbidden (don't do it!), while don't have to means something is not necessary (you can if you want, but you don't need to).",
+  "teacher": [
+    "In the positive, must and have to are close friends with similar meanings. But in the negative, they become complete opposites, and mixing them up can cause real confusion. Imagine telling a guest 'You mustn't bring a present' when you meant 'You don't have to'! They will think presents are banned. This lesson will make sure you never fall into that trap, at work, on holiday or at a friend's house.",
+    "Let's make the meanings crystal clear. Mustn't means prohibition: it is not allowed, it is a bad idea, so do NOT do it. 'You mustn't drive without a licence.' 'You mustn't touch that wire!' Don't have to means lack of necessity: it isn't required, so you are free to choose. 'You don't have to come to the meeting; it's optional.' 'I don't have to work tomorrow, so I can sleep late.' One is a red light; the other is an open door.",
+    "Building them is simple. Mustn't (must not) + base verb is the same for everyone: 'I mustn't', 'she mustn't'. Don't have to changes with the subject: 'I don't have to', 'she doesn't have to'. For the past, mustn't has no form of its own, so we use wasn't allowed to or couldn't for prohibition, and didn't have to for 'not necessary': 'We didn't have to pay; it was free.' For the future: won't have to.",
+    "Here are some useful alternatives that natives use all the time. For prohibition you'll also hear can't and not allowed to: 'You can't park here.' 'You're not allowed to take photos.' For lack of necessity you'll hear don't need to and needn't: 'You don't need to call back.' In American English, mustn't is rare in speech; Americans usually say can't or shouldn't instead. In British English, mustn't is also used for personal reminders: 'I mustn't forget my keys.'",
+    "To fix this forever, try my traffic-light test: before you speak, ask yourself, 'Is this a red light or a free choice?' Red light: mustn't. Free choice: don't have to. Then write five rules for a dream workplace, some forbidden, some optional. It's fun, and your meaning will always be clear. Fantastic effort today!"
+  ],
+  "uses": [
+    {"t": "Mustn't: prohibition", "d": "Something is forbidden or a very bad idea.", "e": "You mustn't use your phone while you're driving."},
+    {"t": "Mustn't: personal reminder", "d": "Telling yourself not to do something.", "e": "I mustn't eat any more chocolate this week."},
+    {"t": "Don't have to: not necessary", "d": "There's no obligation; it's your choice.", "e": "You don't have to wear a suit; the party is casual."},
+    {"t": "Past: didn't have to / wasn't allowed to", "d": "Mustn't has no past form, so we use other structures.", "e": "We didn't have to queue because we had VIP tickets."},
+    {"t": "Future: won't have to", "d": "Something won't be necessary in the future.", "e": "When the new metro opens, I won't have to take two buses."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Subject + must / have to + base verb (for contrast)", "e": "You have to register online first."},
+    {"k": "-", "f": "Subject + mustn't + base verb / Subject + don't / doesn't have to + base verb", "e": "You mustn't be late, but you don't have to dress formally."},
+    {"k": "?", "f": "Do / Does + subject + have to + base verb? / Am I allowed to + base verb?", "e": "Do I have to pay for parking here?"}
+  ],
+  "table": {
+    "head": ["", "Mustn't", "Don't have to"],
+    "rows": [
+      ["Meaning", "forbidden / don't do it", "not necessary / optional"],
+      ["Similar to", "can't, not allowed to", "don't need to, needn't"],
+      ["Past", "wasn't allowed to / couldn't", "didn't have to"],
+      ["Future", "won't be allowed to", "won't have to"],
+      ["Example", "You mustn't park here.", "You don't have to park here."]
+    ]
+  },
+  "signals": ["forbidden", "not allowed", "prohibited", "it's against the rules", "optional", "it's up to you", "free", "not necessary", "if you want"],
+  "examples": {
+    "pos": [
+      "You must switch off your phone in the cinema.",
+      "I have to renew my passport before the trip.",
+      "Visitors must sign in at reception.",
+      "She has to take her medicine twice a day.",
+      "We had to fill in a long form at the embassy.",
+      "Everyone must wear a helmet on the building site.",
+      "You'll have to change trains at Birmingham."
+    ],
+    "neg": [
+      "You mustn't feed the animals at the zoo.",
+      "You don't have to tip in this restaurant; service is included.",
+      "Students mustn't copy answers from the internet.",
+      "My dad doesn't have to work on Fridays any more.",
+      "We didn't have to show our tickets at the door.",
+      "You mustn't tell Grandma about the party; it's a surprise.",
+      "I won't have to commute when I start working remotely."
+    ],
+    "q": [
+      "Do we have to bring our own food to the picnic?",
+      "Does he have to wear a uniform at his new job?",
+      "Are we allowed to take photos inside the museum?",
+      "Did you have to pay a deposit for the flat?",
+      "Will I have to take another test next year?",
+      "Do children have to wear school uniforms in your country?"
+    ]
+  },
+  "mistakes": [
+    {"w": "You mustn't come to the party if you're busy.", "r": "You don't have to come to the party if you're busy.", "why": "It's optional, so use don't have to, not mustn't."},
+    {"w": "You don't have to touch the oven; it's very hot!", "r": "You mustn't touch the oven; it's very hot!", "why": "It's dangerous and forbidden, so use mustn't."},
+    {"w": "You mustn't to park here.", "r": "You mustn't park here.", "why": "No to after mustn't."},
+    {"w": "She don't have to work today.", "r": "She doesn't have to work today.", "why": "Use doesn't with he, she and it."},
+    {"w": "He doesn't has to wear a tie.", "r": "He doesn't have to wear a tie.", "why": "After doesn't, use have."},
+    {"w": "We mustn't pay yesterday; it was free.", "r": "We didn't have to pay yesterday; it was free.", "why": "Use didn't have to for past lack of necessity."},
+    {"w": "You haven't to wear a uniform.", "r": "You don't have to wear a uniform.", "why": "The negative of have to uses do/does."},
+    {"w": "Passengers don't have to smoke on the plane.", "r": "Passengers mustn't smoke on the plane.", "why": "Smoking is forbidden, so use mustn't."},
+    {"w": "You mustn't bring a gift, but it's nice if you do.", "r": "You don't have to bring a gift, but it's nice if you do.", "why": "It's optional, so use don't have to."},
+    {"w": "I didn't must work last weekend.", "r": "I didn't have to work last weekend.", "why": "Must has no past form; use didn't have to."},
+    {"w": "You mustn't worrying about it.", "r": "You mustn't worry about it.", "why": "Use the base verb after mustn't."},
+    {"w": "Do I must pay now?", "r": "Do I have to pay now?", "why": "Use have to in questions with do."},
+    {"w": "Children don't have to play with matches.", "r": "Children mustn't play with matches.", "why": "It's dangerous and forbidden: mustn't."},
+    {"w": "You don't have to wearing a coat.", "r": "You don't have to wear a coat.", "why": "Use the base verb after have to."},
+    {"w": "Tomorrow we mustn't go to school; it's a holiday.", "r": "Tomorrow we don't have to go to school; it's a holiday.", "why": "No obligation, so use don't have to."},
+    {"w": "You not must cheat in the exam.", "r": "You mustn't cheat in the exam.", "why": "Not comes after must: must not / mustn't."},
+    {"w": "He didn't had to wait.", "r": "He didn't have to wait.", "why": "After didn't, use the base form have."},
+    {"w": "You mustn't to tell lies.", "r": "You mustn't tell lies.", "why": "No to after mustn't."},
+    {"w": "Employees mustn't attend the party, but most of them do.", "r": "Employees don't have to attend the party, but most of them do.", "why": "Attendance is optional, so use don't have to."},
+    {"w": "We won't must take the exam again.", "r": "We won't have to take the exam again.", "why": "Use won't have to for the future."}
+  ],
+  "tips": [
+    "Red light = mustn't (STOP!). Green light with a choice = don't have to (up to you).",
+    "Swap test: if you can say 'it's forbidden', use mustn't. If you can say 'it's optional', use don't have to.",
+    "Past: didn't have to (not necessary) or wasn't allowed to (forbidden). There is no 'mustn't' in the past.",
+    "Don't need to and needn't mean the same as don't have to."
+  ],
+  "compare": [
+    {"a": "You mustn't eat in the library.", "b": "You don't have to eat in the library.", "n": "The first is a rule (eating is forbidden); the second only says eating there isn't required."},
+    {"a": "I mustn't forget her birthday.", "b": "I don't have to buy her a present.", "n": "Mustn't = an important reminder; don't have to = it's not necessary."},
+    {"a": "We weren't allowed to talk.", "b": "We didn't have to talk.", "n": "Past prohibition versus past lack of necessity."}
+  ],
+  "quiz": [
+    {"q": "You ___ drive faster than 50 km/h in the city. It's the law.", "o": ["don't have to", "mustn't", "doesn't have to", "needn't"], "a": 1, "why": "A legal prohibition: mustn't."},
+    {"q": "You ___ come to the meeting if you're busy. It's optional.", "o": ["don't have to", "mustn't", "can't", "aren't allowed to"], "a": 0, "why": "Optional: don't have to."},
+    {"q": "Which sentence means 'it's forbidden'?", "o": ["You don't have to swim here.", "You don't need to swim here.", "You needn't swim here.", "You mustn't swim here."], "a": 3, "why": "Mustn't = prohibition."},
+    {"q": "Which sentence means 'it's not necessary'?", "o": ["You mustn't book.", "You can't book.", "You don't have to book.", "You aren't allowed to book."], "a": 2, "why": "Don't have to = not necessary."},
+    {"q": "She ___ wear a uniform; she can wear what she likes.", "o": ["mustn't", "doesn't have to", "don't have to", "has to"], "a": 1, "why": "No obligation with she: doesn't have to."},
+    {"q": "You ___ tell anyone my secret! Promise?", "o": ["mustn't", "don't have to", "needn't", "didn't have to"], "a": 0, "why": "A strong 'don't do it': mustn't."},
+    {"q": "Last year we ___ pay for the course; the company paid.", "o": ["mustn't", "didn't must", "didn't have to", "haven't to"], "a": 2, "why": "Past lack of necessity: didn't have to."},
+    {"q": "Kids, you ___ play with the knives!", "o": ["don't have to", "mustn't", "don't need to", "needn't"], "a": 1, "why": "Dangerous and forbidden: mustn't."},
+    {"q": "Which sentence is correct?", "o": ["You mustn't to smoke here.", "You don't must smoke here.", "You not must smoke here.", "You mustn't smoke here."], "a": 3, "why": "Mustn't + base verb."},
+    {"q": "It's Saturday! I ___ get up early.", "o": ["mustn't", "don't have to", "doesn't have to", "can't"], "a": 1, "why": "Not necessary on Saturday: don't have to."},
+    {"q": "Passengers ___ leave their luggage unattended.", "o": ["mustn't", "don't have to", "doesn't have to", "didn't have to"], "a": 0, "why": "An official prohibition."},
+    {"q": "When I retire, I ___ set an alarm clock.", "o": ["mustn't", "won't must", "won't have to", "don't must"], "a": 2, "why": "Future lack of necessity: won't have to."},
+    {"q": "Which word is wrong? 'He don't have to work today.'", "o": ["He", "don't", "have", "work"], "a": 1, "why": "Use doesn't with he."},
+    {"q": "You ___ bring anything to the barbecue, but you can bring drinks if you like.", "o": ["mustn't", "can't", "aren't allowed to", "don't have to"], "a": 3, "why": "Optional: don't have to."},
+    {"q": "Which word has the same meaning as don't have to?", "o": ["mustn't", "can't", "don't need to", "aren't allowed to"], "a": 2, "why": "Don't need to = not necessary."},
+    {"q": "I ___ forget to call the bank tomorrow. It's important.", "o": ["mustn't", "don't have to", "didn't have to", "doesn't have to"], "a": 0, "why": "A personal reminder: mustn't."},
+    {"q": "When I was at school, we ___ use phones in class.", "o": ["mustn't", "don't have to", "weren't allowed to", "didn't must"], "a": 2, "why": "Past prohibition: weren't allowed to."},
+    {"q": "Which sentence is correct?", "o": ["Does she has to go?", "Does she have to go?", "Do she have to go?", "Must she to go?"], "a": 1, "why": "Does + subject + have to + base verb."},
+    {"q": "This museum is free. You ___ buy a ticket.", "o": ["mustn't", "can't", "don't have to", "aren't allowed to"], "a": 2, "why": "It's free, so buying a ticket is not necessary."},
+    {"q": "You ___ walk on the grass. Look at the sign!", "o": ["don't have to", "needn't", "don't need to", "mustn't"], "a": 3, "why": "A sign showing a rule: mustn't."}
+  ],
+  "video": {
+    "hook": "Two tiny negatives. One means 'STOP!' The other means 'relax!' Mix them up and your guests will panic.",
+    "story": "Aunt Lola writes on her party invitation: 'You mustn't bring presents.' Nobody brings anything, and she cries all night. Next year, she writes: 'You don't have to bring presents.' Everyone arrives with flowers and cake. Same party, same aunt, one tiny grammar change. Mustn't closed the door; don't have to opened it.",
+    "mnemonic": "Mustn't: the door is locked. Don't have to: the door is open, your choice.",
+    "outro": "Mustn't = forbidden. Don't have to = not necessary. Red light versus free choice."
+  }
+}

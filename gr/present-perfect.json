@@ -1,0 +1,127 @@
+{
+  "id": "present-perfect",
+  "title": "Present Perfect",
+  "level": "A2",
+  "cat": "Tenses",
+  "summary": "The Present Perfect (have/has + past participle) connects the past to now: life experiences, recent news, and situations that started in the past and continue.",
+  "teacher": [
+    "Here is a tense that many learners find mysterious, but I promise it's friendlier than it looks. Imagine you meet a new friend. You want to know about their life: 'Have you ever been to Japan?' 'I've lived here for three years.' 'I've just finished my exams!' None of these sentences tells a story about a specific moment in the past. Instead, they all connect the past to now. That bridge between then and now is the Present Perfect.",
+    "So what does it mean? It has three main jobs. First, life experiences, when the exact time is not important: 'I've seen that film.' Second, situations that started in the past and are still true: 'She has worked here since 2020.' Third, recent past actions with a result now: 'I've lost my keys' — so I can't get into my flat. The key idea in all three is the word 'now'. The past matters because of the present.",
+    "Building it is straightforward. Use have or has, then the past participle. With I, you, we and they, use have: 'I have finished', 'they have gone'. With he, she and it, use has: 'he has finished'. In speech we usually contract: I've, you've, she's, it's. For negatives, add not: 'I haven't finished', 'he hasn't called'. For questions, put have or has first: 'Have you eaten?' 'Has she arrived?'",
+    "Now the tricky parts. Regular verbs make the past participle with -ed, but many common verbs are irregular: go becomes gone, see becomes seen, write becomes written, eat becomes eaten. Learn them in groups. The biggest rule of all: never use the Present Perfect with a finished time like yesterday, last week, in 2019 or two days ago. 'I have seen him yesterday' is wrong; that needs the Past Simple. Also, he's can mean he is or he has, so look at the next word: 'He's gone' means he has gone.",
+    "My advice: make a list of five experiences you've had and five you haven't. 'I've climbed a mountain. I've never eaten sushi.' Then ask a friend 'Have you ever...?' questions. This tense is everywhere in real conversation, in the news ('Prices have risen') and in emails ('I have attached the file'). Once it clicks, you'll hear it all the time!"
+  ],
+  "uses": [
+    {"t": "Life experiences", "d": "Things that happened at some time in your life; the exact time is not important.", "e": "I've visited Istanbul twice."},
+    {"t": "Unfinished time and situations", "d": "Situations that started in the past and continue now, often with for or since.", "e": "We've lived in this flat for six years."},
+    {"t": "Recent actions with a present result", "d": "Something happened recently and we can see the result now.", "e": "Someone has broken the printer, so I can't print my report."},
+    {"t": "News and announcements", "d": "Giving new information for the first time.", "e": "The government has announced new tax rules."},
+    {"t": "Unfinished time periods", "d": "With today, this week, this year when the period is not over.", "e": "I've drunk three coffees today."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Subject + have / has + past participle", "e": "She has finished her report."},
+    {"k": "-", "f": "Subject + have not (haven't) / has not (hasn't) + past participle", "e": "They haven't booked the hotel yet."},
+    {"k": "?", "f": "Have / Has + subject + past participle?", "e": "Have you ever ridden a horse?"}
+  ],
+  "table": {
+    "head": ["", "I / you / we / they", "he / she / it"],
+    "rows": [
+      ["+", "have ('ve) worked", "has ('s) worked"],
+      ["-", "haven't worked", "hasn't worked"],
+      ["?", "Have ... worked?", "Has ... worked?"],
+      ["Short answer", "Yes, I have. / No, I haven't.", "Yes, she has. / No, she hasn't."],
+      ["Irregular examples", "go - gone, see - seen", "write - written, eat - eaten"]
+    ]
+  },
+  "signals": ["ever", "never", "already", "yet", "just", "for", "since", "so far", "recently", "this week"],
+  "examples": {
+    "pos": [
+      "I've read this book three times.",
+      "My brother has just bought a new laptop.",
+      "We've known each other since primary school.",
+      "She has travelled to more than twenty countries.",
+      "The meeting has started, so please be quiet.",
+      "They've moved to a bigger flat near the river.",
+      "I've written two emails this morning."
+    ],
+    "neg": [
+      "I haven't seen my cousins for ages.",
+      "He hasn't replied to my message.",
+      "We haven't decided where to go on holiday.",
+      "She hasn't eaten anything since breakfast.",
+      "They haven't finished building the new bridge.",
+      "I've never tried Korean food.",
+      "The parcel hasn't arrived yet."
+    ],
+    "q": [
+      "Have you ever been to London?",
+      "Has your sister found a job?",
+      "How long have you lived in this city?",
+      "Have they called the doctor?",
+      "What have you done with my charger?",
+      "Has the film started yet?"
+    ]
+  },
+  "mistakes": [
+    {"w": "I have seen him yesterday.", "r": "I saw him yesterday.", "why": "Finished time (yesterday) needs the Past Simple."},
+    {"w": "She have finished her homework.", "r": "She has finished her homework.", "why": "Use has with he, she and it."},
+    {"w": "He has went home.", "r": "He has gone home.", "why": "Use the past participle gone, not the past simple went."},
+    {"w": "I have saw that film.", "r": "I have seen that film.", "why": "The past participle of see is seen."},
+    {"w": "Have you ever eat sushi?", "r": "Have you ever eaten sushi?", "why": "Have + past participle: eaten."},
+    {"w": "I live here since 2018.", "r": "I have lived here since 2018.", "why": "A situation continuing until now needs the Present Perfect."},
+    {"w": "I am here for two hours.", "r": "I have been here for two hours.", "why": "For duration up to now, use the Present Perfect."},
+    {"w": "Did you ever visit Rome?", "r": "Have you ever visited Rome?", "why": "Life experience questions with ever use the Present Perfect."},
+    {"w": "We have arrived last night.", "r": "We arrived last night.", "why": "Last night is finished time: Past Simple."},
+    {"w": "She hasn't call me.", "r": "She hasn't called me.", "why": "Use the past participle called."},
+    {"w": "Has they finished?", "r": "Have they finished?", "why": "Use have with they."},
+    {"w": "I have wrote three emails.", "r": "I have written three emails.", "why": "The past participle of write is written."},
+    {"w": "You have finished?", "r": "Have you finished?", "why": "In questions, have comes before the subject."},
+    {"w": "I have been to Paris in 2015.", "r": "I went to Paris in 2015.", "why": "A specific year is finished time: Past Simple."},
+    {"w": "I have losed my keys.", "r": "I have lost my keys.", "why": "Lose is irregular: lose - lost - lost."},
+    {"w": "He has broke his leg.", "r": "He has broken his leg.", "why": "The past participle of break is broken."},
+    {"w": "I haven't never been to Asia.", "r": "I have never been to Asia.", "why": "Never is already negative; don't add not."},
+    {"w": "How long do you know her?", "r": "How long have you known her?", "why": "Duration up to now needs the Present Perfect."},
+    {"w": "They has lived here for years.", "r": "They have lived here for years.", "why": "They takes have."},
+    {"w": "When have you arrived?", "r": "When did you arrive?", "why": "Questions with when ask about a specific time: Past Simple."}
+  ],
+  "tips": [
+    "Think of it as a bridge: past action, present importance. If there's no link to now, you probably need the Past Simple.",
+    "Finished time words (yesterday, ago, last year, in 2010) are a red light for the Present Perfect.",
+    "Learn irregular past participles in sound groups: sing-sang-sung, drink-drank-drunk, swim-swam-swum.",
+    "When you see 's before a past participle (she's gone), it means has, not is.",
+    "Start conversations with 'Have you ever...?' and continue the story with the Past Simple: 'When did you go?'"
+  ],
+  "compare": [
+    {"a": "I've lost my phone.", "b": "I lost my phone last week.", "n": "Present Perfect focuses on the result now (I don't have it); Past Simple gives a finished event with a time."},
+    {"a": "She has lived in Paris for two years.", "b": "She lived in Paris for two years.", "n": "She still lives there versus she doesn't live there now."},
+    {"a": "Have you ever been to Egypt?", "b": "When did you go to Egypt?", "n": "Experience without time versus a question about a specific past time."}
+  ],
+  "quiz": [
+    {"q": "I ___ never seen snow.", "o": ["have", "has", "did", "am"], "a": 0, "why": "I + have + past participle."},
+    {"q": "She ___ her keys, so she can't open the door.", "o": ["lost", "has lost", "loses", "have lost"], "a": 1, "why": "A past action with a present result: has lost."},
+    {"q": "Which sentence is correct?", "o": ["I have seen her yesterday.", "I seen her yesterday.", "I have see her yesterday.", "I saw her yesterday."], "a": 3, "why": "Yesterday is finished time: Past Simple."},
+    {"q": "Have you ever ___ a horse?", "o": ["rode", "ride", "ridden", "riding"], "a": 2, "why": "Have + past participle: ridden."},
+    {"q": "We ___ here since 2019.", "o": ["have lived", "live", "lived", "are living"], "a": 0, "why": "A situation that started in the past and continues: Present Perfect."},
+    {"q": "He ___ to Madrid. He'll be back next week.", "o": ["has been", "has gone", "went", "have gone"], "a": 1, "why": "Has gone = he is there now and hasn't returned."},
+    {"q": "Which question is correct?", "o": ["Have she finished?", "Did she finished?", "Has she finished?", "She has finished?"], "a": 2, "why": "Has + she + past participle."},
+    {"q": "They ___ the news yet.", "o": ["didn't hear", "hasn't heard", "don't hear", "haven't heard"], "a": 3, "why": "They + haven't + past participle; yet signals Present Perfect."},
+    {"q": "The past participle of 'write' is:", "o": ["wrote", "written", "writed", "writing"], "a": 1, "why": "Write - wrote - written."},
+    {"q": "How long ___ you known your best friend?", "o": ["do", "did", "have", "are"], "a": 2, "why": "Duration up to now: How long have you known?"},
+    {"q": "Which sentence is correct?", "o": ["I have been to Paris in 2018.", "I went to Paris in 2018.", "I have gone to Paris in 2018.", "I go to Paris in 2018."], "a": 1, "why": "In 2018 is finished time: Past Simple."},
+    {"q": "'Has the bus left?' 'Yes, it ___.'", "o": ["has", "did", "is", "have"], "a": 0, "why": "Short answers repeat has."},
+    {"q": "I've drunk four cups of coffee ___.", "o": ["yesterday", "last night", "today", "two days ago"], "a": 2, "why": "Today is an unfinished time period."},
+    {"q": "Which sentence uses the Present Perfect for news?", "o": ["Scientists discovered a planet in 1846.", "Scientists discover planets.", "Scientists are discovering it.", "Scientists have discovered a new planet."], "a": 3, "why": "Breaking news is often given in the Present Perfect."},
+    {"q": "She ___ never ___ a plane.", "o": ["has / flew", "have / flown", "has / flown", "did / fly"], "a": 2, "why": "She + has + past participle flown."},
+    {"q": "When ___ you arrive in Tashkent?", "o": ["did", "have", "has", "are"], "a": 0, "why": "When asks for a specific time: Past Simple."},
+    {"q": "In 'He's broken his arm', 's means:", "o": ["is", "was", "has", "does"], "a": 2, "why": "'s + past participle = has."},
+    {"q": "Which sentence is NOT correct?", "o": ["I've just eaten.", "We haven't met before.", "Has he called you?", "They has left."], "a": 3, "why": "They takes have, not has."},
+    {"q": "My parents ___ married for thirty years.", "o": ["are", "have been", "were", "has been"], "a": 1, "why": "A state continuing up to now: have been."},
+    {"q": "I can't find my wallet. I think I ___ it.", "o": ["have lost", "lose", "had lost", "am losing"], "a": 0, "why": "Recent action with a present result."}
+  ],
+  "video": {
+    "hook": "Why do the English say 'I've lost my keys' and not 'I lost my keys'? The answer is one tiny bridge.",
+    "story": "Picture a bridge. On one side is the past; on the other side is now. The Present Perfect walks across it carrying something. 'I've lost my keys' carries a problem: you're locked out right now. 'I've been to Japan' carries an experience you still have. But try to carry 'yesterday' across, and the bridge collapses! Finished times stay on the past side.",
+    "mnemonic": "Have plus participle builds the bridge; yesterday can't cross the ridge.",
+    "outro": "Present Perfect: past action, present connection. Have or has + past participle."
+  }
+}

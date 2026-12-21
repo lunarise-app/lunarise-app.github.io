@@ -1,0 +1,129 @@
+{
+  "id": "modal-verbs-in-reported-speech",
+  "title": "Modal verbs in reported speech",
+  "level": "B2",
+  "cat": "Reported speech",
+  "summary": "When we report speech, will, can, may and must usually shift to would, could, might and had to, while would, could, should, might and ought to stay the same.",
+  "teacher": [
+    "Think about how often you pass on what someone said: 'My manager said I could leave early,' or 'The receptionist said the doctor would call back.' Every one of those sentences contains a modal verb that has quietly changed its form. If you get these shifts right, your reported speech sounds smooth and natural; if you get them wrong, listeners may misunderstand when or whether something is possible.",
+    "The logic is simple. When the reporting verb is in the past, such as said or told, we usually move the original verb one step back in time. For modals that means will becomes would, can becomes could, may becomes might, and shall becomes should or would. 'I can help you' turns into 'She said she could help me.' The idea is the same; only the grammar moves back.",
+    "Some modals are already past or hypothetical, so they have nowhere to go. Would, could, should, might and ought to stay exactly the same. 'You should apply,' becomes 'He said I should apply.' Must is special: for obligation we usually change it to had to, but we can also keep must, especially when the rule is still true. For deduction, must stays as must: 'It must be late' becomes 'She said it must be late.'",
+    "Here are the finer points. If the situation is still true now, native speakers often don't shift at all: 'He said he can speak five languages' is fine if he still can. When the reporting verb is in the present, such as says, nothing changes: 'She says she will be there.' And for requests and offers with shall or can, we often prefer a reporting verb instead: 'Shall I open the window?' becomes 'He offered to open the window.'",
+    "So your checklist is short: find the modal, ask if it can move back, then ask if the situation is still true. Practise by reporting messages from your phone or a recent conversation, and pay attention to how news reporters handle modals. With a little practice, this will feel completely natural."
+  ],
+  "uses": [
+    {"t": "will → would", "d": "Future promises and predictions move back to would.", "e": "She said she would send the invoice on Monday."},
+    {"t": "can → could", "d": "Ability and permission move back to could.", "e": "He told me he could fix the printer."},
+    {"t": "may → might", "d": "Possibility and permission with may usually become might.", "e": "The forecast said it might snow overnight."},
+    {"t": "must → had to (or must)", "d": "Obligation usually becomes had to; must is also possible.", "e": "The coach said we had to train every morning."},
+    {"t": "No change", "d": "Would, could, should, might and ought to stay the same.", "e": "My tutor said I should read more widely."},
+    {"t": "Shall for offers and suggestions", "d": "Shall I/we often becomes offered to or suggested.", "e": "He asked whether he should close the door."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Subject + said/told someone + (that) + subject + would/could/might/had to + base verb", "e": "Maria said that she could meet us at noon."},
+    {"k": "-", "f": "Subject + said + (that) + subject + wouldn't/couldn't/mightn't/didn't have to + base verb", "e": "He said he wouldn't be able to come."},
+    {"k": "?", "f": "Subject + asked + if/whether/wh- + subject + would/could/should + base verb", "e": "She asked if she could borrow my charger."}
+  ],
+  "table": {
+    "head": ["", "Direct speech", "Reported speech"],
+    "rows": [
+      ["will", "'I will call you.'", "He said he would call me."],
+      ["can", "'I can swim.'", "She said she could swim."],
+      ["may", "'I may be late.'", "He said he might be late."],
+      ["must (obligation)", "'You must wear a helmet.'", "She said I had to wear a helmet."],
+      ["shall (offer)", "'Shall I help?'", "He asked if he should help."],
+      ["would / could / should / might", "'You should rest.'", "She said I should rest."]
+    ]
+  },
+  "signals": ["said", "told", "asked", "explained", "would", "could", "might", "had to", "if", "whether"],
+  "examples": {
+    "pos": [
+      "The landlord said he would repair the boiler by Friday.",
+      "My teacher said I could retake the exam in June.",
+      "The airline announced that flights might be delayed.",
+      "The nurse told me I had to fast before the blood test.",
+      "Dad said we ought to leave early to avoid traffic.",
+      "She said she would rather stay at home.",
+      "The engineer explained that the bridge must be very old."
+    ],
+    "neg": [
+      "He said he wouldn't tell anyone.",
+      "She told me she couldn't open the attachment.",
+      "The manager said we didn't have to wear a tie.",
+      "My friend said he might not join us tonight.",
+      "They said we mustn't park in front of the gate.",
+      "The receptionist said the doctor couldn't see me until Thursday.",
+      "Our guide said we shouldn't drink the tap water."
+    ],
+    "q": [
+      "Did she say she would be at the conference?",
+      "What did the IT team say you had to do?",
+      "Did he tell you he could speak Japanese?",
+      "Why did the officer say we couldn't enter?",
+      "Did they say when the results might come out?",
+      "Who said we should book in advance?"
+    ]
+  },
+  "mistakes": [
+    {"w": "She said she will call me later.", "r": "She said she would call me later.", "why": "After said, will usually shifts back to would."},
+    {"w": "He said he can come tomorrow.", "r": "He said he could come the next day.", "why": "Can becomes could after a past reporting verb."},
+    {"w": "She said she may be late.", "r": "She said she might be late.", "why": "May usually becomes might in reported speech."},
+    {"w": "He said I must to show my ID.", "r": "He said I had to show my ID.", "why": "Must becomes had to; never use to after must."},
+    {"w": "She said I should to rest.", "r": "She said I should rest.", "why": "Should is followed by the base verb, no to."},
+    {"w": "He said he would could help.", "r": "He said he could help.", "why": "Use only one modal; could already shows ability."},
+    {"w": "They said we shoulded leave.", "r": "They said we should leave.", "why": "Should never changes form."},
+    {"w": "He said he musted work late.", "r": "He said he had to work late.", "why": "Must has no past form; use had to."},
+    {"w": "She asked could she borrow my pen.", "r": "She asked if she could borrow my pen.", "why": "Reported questions need if/whether and statement word order."},
+    {"w": "He asked me what should I do.", "r": "He asked me what he should do.", "why": "Use subject + modal order in reported questions."},
+    {"w": "She said she didn't must go.", "r": "She said she didn't have to go.", "why": "The negative of had to is didn't have to."},
+    {"w": "He said he would can drive.", "r": "He said he would be able to drive.", "why": "Can has no infinitive; use be able to after would."},
+    {"w": "She told she might come.", "r": "She said she might come.", "why": "Tell needs a person; use said."},
+    {"w": "He said he will not to forget.", "r": "He said he would not forget.", "why": "Shift will to would and remove to."},
+    {"w": "The pilot said we could to land soon.", "r": "The pilot said we could land soon.", "why": "Could is followed by the base verb."},
+    {"w": "She asked me if I can help her.", "r": "She asked me if I could help her.", "why": "Can shifts to could in reported questions."},
+    {"w": "He said that he had to must leave.", "r": "He said that he had to leave.", "why": "Had to already replaces must; don't use both."},
+    {"w": "She said she might wins the prize.", "r": "She said she might win the prize.", "why": "After a modal, use the base verb."},
+    {"w": "He said they ought study harder.", "r": "He said they ought to study harder.", "why": "Ought always needs to."},
+    {"w": "Mum asked shall she cook dinner.", "r": "Mum asked if she should cook dinner.", "why": "Shall in offers becomes should, with if and statement order."}
+  ],
+  "tips": [
+    "Move one step back: will to would, can to could, may to might, must to had to.",
+    "The 'already past' modals never move: would, could, should, might, ought to.",
+    "If the fact is still true now, you may keep the original modal.",
+    "Deduction must (It must be true) stays as must.",
+    "With says (present), nothing shifts: She says she will come."
+  ],
+  "compare": [
+    {"a": "He said he would help.", "b": "He says he will help.", "n": "A past reporting verb shifts will to would; a present one keeps will."},
+    {"a": "She said I had to leave.", "b": "She said I must leave.", "n": "Both are possible for obligation; had to is more common in conversation."},
+    {"a": "He said she could be right.", "b": "He said she must be right.", "n": "Could shows possibility; must shows strong deduction. Neither changes."}
+  ],
+  "quiz": [
+    {"q": "'I will text you.' → She said she ___ text me.", "o": ["will", "would", "should", "had"], "a": 1, "why": "Will shifts back to would."},
+    {"q": "'I can't swim.' → He said he ___ swim.", "o": ["couldn't", "can't", "mustn't", "wouldn't to"], "a": 0, "why": "Can't shifts to couldn't."},
+    {"q": "'It may rain.' → The forecast said it ___ rain.", "o": ["may to", "must", "might", "can"], "a": 2, "why": "May usually becomes might."},
+    {"q": "'You must sign here.' → The clerk said I ___ sign there.", "o": ["musted", "must to", "have", "had to"], "a": 3, "why": "Must for obligation becomes had to."},
+    {"q": "'You should see a dentist.' → She said I ___ see a dentist.", "o": ["should", "shall", "would should", "should to"], "a": 0, "why": "Should does not change."},
+    {"q": "Which sentence is correct?", "o": ["He asked could he sit there.", "He asked if he could sit there.", "He asked if could he sit there.", "He asked he could sit there?"], "a": 1, "why": "Reported question: if + subject + modal."},
+    {"q": "'We don't have to wait.' → They said they ___ wait.", "o": ["didn't must", "mustn't to", "didn't have to", "hadn't to"], "a": 2, "why": "Don't have to becomes didn't have to."},
+    {"q": "'I might be late.' → He said he ___ be late.", "o": ["will", "might", "may to", "had"], "a": 1, "why": "Might stays the same."},
+    {"q": "'Shall I carry your bag?' → He asked if he ___ carry my bag.", "o": ["shall to", "will", "must", "should"], "a": 3, "why": "Shall in offers becomes should."},
+    {"q": "'I won't forget.' → She promised she ___ forget.", "o": ["wouldn't", "won't to", "didn't", "couldn't to"], "a": 0, "why": "Won't shifts to wouldn't."},
+    {"q": "Which sentence is correct?", "o": ["She said she would can come.", "She said she can to come.", "She said she would be able to come.", "She said she could to come."], "a": 2, "why": "After would, use be able to."},
+    {"q": "'You ought to apologise.' → He said I ___ apologise.", "o": ["ought", "ought to", "oughted to", "had ought"], "a": 1, "why": "Ought to does not change and keeps to."},
+    {"q": "'It must be his car.' (deduction) → She said it ___ his car.", "o": ["had to be", "must be", "musted be", "must to be"], "a": 1, "why": "Must for deduction usually stays as must."},
+    {"q": "'Can you help me?' → She asked me if I ___ help her.", "o": ["can to", "could", "would can", "may"], "a": 1, "why": "Can shifts to could."},
+    {"q": "She says she ___ come tomorrow. (present reporting verb)", "o": ["had", "will", "willed", "willing"], "a": 1, "why": "With a present reporting verb there is no shift."},
+    {"q": "'Where can I park?' → He asked where he ___ park.", "o": ["can he", "could he", "could", "he could to"], "a": 2, "why": "Statement order: where + subject + could."},
+    {"q": "'You mustn't touch the paintings.' → The guard told us we ___ touch the paintings.", "o": ["didn't must", "hadn't to", "musted not", "mustn't"], "a": 3, "why": "Mustn't for prohibition usually stays the same."},
+    {"q": "'I could be wrong.' → He admitted he ___ wrong.", "o": ["could be", "can be", "could to be", "would could be"], "a": 0, "why": "Could stays the same."},
+    {"q": "Which sentence is correct?", "o": ["The doctor said I must to rest.", "The doctor said I musted rest.", "The doctor said I have to resting.", "The doctor said I had to rest."], "a": 3, "why": "Must → had to + base verb."},
+    {"q": "'We'll be there by eight.' → They said they ___ there by eight.", "o": ["will", "would be", "would", "will be"], "a": 1, "why": "Will be → would be after said."}
+  ],
+  "video": {
+    "hook": "When words travel into the past, modal verbs pack a suitcase. Which ones travel, and which ones stay home?",
+    "story": "Imagine a train called Reported Speech heading back in time. Will jumps on and becomes Would. Can becomes Could. May becomes Might. Must grabs a ticket and becomes Had To. But Would, Could, Should, Might and Ought To are already living in the past, so they wave from the platform and stay exactly as they are.",
+    "mnemonic": "Will, can, may, must: would, could, might, had to. The rest just stay with you!",
+    "outro": "Shift will, can, may and must one step back; leave the rest alone."
+  }
+}

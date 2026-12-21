@@ -1,0 +1,508 @@
+{
+  "id": "perfect-and-continuous-infinitives",
+  "title": "Perfect and continuous infinitives",
+  "level": "C1",
+  "cat": "Verb patterns",
+  "summary": "The perfect infinitive (to have done) refers to an earlier time, and the continuous infinitive (to be doing) to an action in progress, adding precision to verbs, modals and reporting structures.",
+  "teacher": [
+    "At advanced level, precision about time becomes a mark of real command of English. Compare 'She seems to be happy' with 'She seems to have been happy' and 'She seems to be enjoying herself.' Three different time frames, all expressed through the infinitive. Journalists, academics and diplomats rely on these forms constantly, and mastering them will lift both your writing and your speaking to a genuinely sophisticated level.",
+    "Let's clarify the forms. The simple infinitive, to do, refers to the same time as the main verb or to the future. The continuous infinitive, to be doing, describes an action in progress around that time. The perfect infinitive, to have done, refers to something earlier than the main verb. And the perfect continuous, to have been doing, describes an earlier activity that lasted for a period. 'He claims to have been working all night' packs a whole timeline into one clause.",
+    "You'll meet these forms in four key places. After verbs such as seem, appear, claim, pretend, happen and expect: 'They appear to have left.' After modals for speculation about the past: 'She must have forgotten,' 'You should have told me.' In impersonal passive reporting: 'The minister is said to be considering resignation,' 'The painting is believed to have been stolen in 1990.' And after expressions of feeling: 'I'm delighted to have been invited.'",
+    "A few subtleties. After would like, would love and would hate, the perfect infinitive expresses a past wish that didn't happen: 'I would love to have seen her face.' After meant to, was to or hoped to, it signals unfulfilled plans: 'I was to have started the job in June, but the offer was withdrawn.' In negatives, not goes before to: 'He pretended not to have noticed.' And remember the bare forms after modals: 'might have been,' never 'might to have been.'",
+    "Train your eye by reading quality news: phrases like 'is thought to have' and 'is reported to be' appear in almost every article. Then rewrite simple sentences of your own using these forms. You'll quickly find that your writing becomes more concise, more cautious where it needs to be, and impressively precise."
+  ],
+  "uses": [
+    {
+      "t": "Perfect infinitive for an earlier action",
+      "d": "To have + past participle refers to a time before the main verb.",
+      "e": "She seems to have forgotten our appointment."
+    },
+    {
+      "t": "Continuous infinitive for an action in progress",
+      "d": "To be + -ing describes something happening around that time.",
+      "e": "The children appear to be enjoying the show."
+    },
+    {
+      "t": "Perfect continuous infinitive",
+      "d": "To have been + -ing stresses an earlier activity over a period.",
+      "e": "He claims to have been studying all weekend."
+    },
+    {
+      "t": "Modals + perfect infinitive",
+      "d": "Must, might, could, should + have done for the past.",
+      "e": "You should have checked the address before leaving."
+    },
+    {
+      "t": "Impersonal passive reporting",
+      "d": "Be said/believed/thought + perfect or continuous infinitive.",
+      "e": "The company is reported to be planning major job cuts."
+    },
+    {
+      "t": "Unfulfilled wishes and plans",
+      "d": "Would like/love/hate or was meant + perfect infinitive.",
+      "e": "I would like to have travelled more when I was younger."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Subject + seem/claim/be said... + to have + past participle / to be + -ing / to have been + -ing",
+      "e": "The ancient city is thought to have been destroyed by an earthquake."
+    },
+    {
+      "k": "-",
+      "f": "Subject + verb + not + to have + past participle / not + to be + -ing",
+      "e": "He pretended not to have heard the question."
+    },
+    {
+      "k": "?",
+      "f": "Does/Did + subject + seem/claim + to have + past participle / to be + -ing?",
+      "e": "Does he seem to be making any progress?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "Form",
+      "Time",
+      "Example"
+    ],
+    "rows": [
+      [
+        "Simple",
+        "to do",
+        "same time / future",
+        "She seems to know him."
+      ],
+      [
+        "Continuous",
+        "to be doing",
+        "in progress",
+        "She seems to be working."
+      ],
+      [
+        "Perfect",
+        "to have done",
+        "earlier",
+        "She seems to have left."
+      ],
+      [
+        "Perfect continuous",
+        "to have been doing",
+        "earlier, over a period",
+        "She seems to have been crying."
+      ],
+      [
+        "Passive perfect",
+        "to have been done",
+        "earlier, passive",
+        "It is said to have been built in 1600."
+      ],
+      [
+        "After modals",
+        "have done (no to)",
+        "past speculation",
+        "She must have left."
+      ]
+    ]
+  },
+  "signals": [
+    "seem",
+    "appear",
+    "claim",
+    "pretend",
+    "is said",
+    "is believed",
+    "is thought",
+    "must have",
+    "should have",
+    "would like to have"
+  ],
+  "examples": {
+    "pos": [
+      "The suspect is believed to have fled the country.",
+      "You look exhausted; you seem to have been working too hard.",
+      "The negotiations are said to be making good progress.",
+      "I'm honoured to have been chosen for this award.",
+      "She claims to have met the president twice.",
+      "The flight must have been delayed by the storm.",
+      "I would love to have seen the look on his face."
+    ],
+    "neg": [
+      "He pretended not to have seen the message.",
+      "The documents don't appear to have been signed.",
+      "She doesn't seem to be taking the situation seriously.",
+      "You shouldn't have spent so much money on me.",
+      "The company is not thought to be considering a merger.",
+      "They can't have finished the whole project already.",
+      "I'd hate to have missed such an important meeting."
+    ],
+    "q": [
+      "Does she seem to have recovered from the flu?",
+      "Is the museum said to have been built by Italian architects?",
+      "Who claims to have discovered the cure?",
+      "Could he have misunderstood the instructions?",
+      "Do they appear to be getting along with each other?",
+      "Is the CEO reported to be stepping down?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "She seems to forget our meeting yesterday.",
+      "r": "She seems to have forgotten our meeting yesterday.",
+      "why": "An earlier action needs the perfect infinitive."
+    },
+    {
+      "w": "He claims to be met the president.",
+      "r": "He claims to have met the president.",
+      "why": "The perfect infinitive is to have + past participle."
+    },
+    {
+      "w": "You should to have called me.",
+      "r": "You should have called me.",
+      "why": "No to after modal verbs."
+    },
+    {
+      "w": "She must has left early.",
+      "r": "She must have left early.",
+      "why": "After a modal, always use have, never has."
+    },
+    {
+      "w": "The castle is said to be built in 1200.",
+      "r": "The castle is said to have been built in 1200.",
+      "why": "A past passive event needs to have been + participle."
+    },
+    {
+      "w": "He appears to sleeping.",
+      "r": "He appears to be sleeping.",
+      "why": "The continuous infinitive is to be + -ing."
+    },
+    {
+      "w": "I would like to have went to the concert.",
+      "r": "I would like to have gone to the concert.",
+      "why": "Use the past participle, not the past simple."
+    },
+    {
+      "w": "He pretended to not have heard me.",
+      "r": "He pretended not to have heard me.",
+      "why": "Not goes before to."
+    },
+    {
+      "w": "The minister is reported to resign last week.",
+      "r": "The minister is reported to have resigned last week.",
+      "why": "Last week shows an earlier action: perfect infinitive."
+    },
+    {
+      "w": "They seem to have been arrive late.",
+      "r": "They seem to have arrived late.",
+      "why": "Don't add been before a past participle in active sentences."
+    },
+    {
+      "w": "She might of forgotten.",
+      "r": "She might have forgotten.",
+      "why": "Of is a spelling error for have."
+    },
+    {
+      "w": "He is thought to be stolen the money.",
+      "r": "He is thought to have stolen the money.",
+      "why": "An active past action: to have + past participle."
+    },
+    {
+      "w": "I'm happy to be invited to your wedding last month.",
+      "r": "I was happy to have been invited to your wedding last month.",
+      "why": "A past invitation needs the perfect passive infinitive."
+    },
+    {
+      "w": "The prisoners are believed to escaping.",
+      "r": "The prisoners are believed to be escaping.",
+      "why": "Continuous infinitive: to be + -ing."
+    },
+    {
+      "w": "She seems to have been worked here for years.",
+      "r": "She seems to have been working here for years.",
+      "why": "Perfect continuous uses -ing, not the past participle."
+    },
+    {
+      "w": "They can't to have finished yet.",
+      "r": "They can't have finished yet.",
+      "why": "Modals take a bare perfect infinitive."
+    },
+    {
+      "w": "The museum is said to have been opening in 1850.",
+      "r": "The museum is said to have opened in 1850.",
+      "why": "A single completed past event needs the perfect, not the perfect continuous."
+    },
+    {
+      "w": "The fire is believed to have start in the kitchen.",
+      "r": "The fire is believed to have started in the kitchen.",
+      "why": "Use the past participle after to have."
+    },
+    {
+      "w": "You needn't to have bought a gift.",
+      "r": "You needn't have bought a gift.",
+      "why": "Modal needn't takes have without to."
+    },
+    {
+      "w": "He seems being very busy at the moment.",
+      "r": "He seems to be very busy at the moment.",
+      "why": "Seem is followed by to-infinitive, not -ing."
+    }
+  ],
+  "tips": [
+    "Ask: earlier, at the same time or in progress? Then choose to have done, to do or to be doing.",
+    "Modals drop to: must have, should have, might have.",
+    "Learn news formulas: is said to have, is believed to be, is thought to have been.",
+    "Not always goes before to: pretended not to have seen.",
+    "Would love to have done = a past wish that didn't come true."
+  ],
+  "compare": [
+    {
+      "a": "He seems to work hard.",
+      "b": "He seems to have worked hard.",
+      "n": "A general present impression versus an impression about the past."
+    },
+    {
+      "a": "She appears to be crying.",
+      "b": "She appears to have been crying.",
+      "n": "She is crying now versus she was crying before (red eyes now)."
+    },
+    {
+      "a": "It is said that he lived here.",
+      "b": "He is said to have lived here.",
+      "n": "Same meaning; the infinitive version is more concise and formal."
+    },
+    {
+      "a": "I'd like to go.",
+      "b": "I'd like to have gone.",
+      "n": "A wish for the future versus regret about a missed past chance."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "He seems ___ his keys again. He can't open the door.",
+      "o": [
+        "to lose",
+        "to have lost",
+        "to be lost",
+        "losing"
+      ],
+      "a": 1,
+      "why": "The losing happened earlier: perfect infinitive."
+    },
+    {
+      "q": "Listen! The neighbours appear ___ a party.",
+      "o": [
+        "to be having",
+        "to have had",
+        "having",
+        "to had"
+      ],
+      "a": 0,
+      "why": "An action in progress: continuous infinitive."
+    },
+    {
+      "q": "The bridge is said ___ in the 18th century.",
+      "o": [
+        "to build",
+        "to be building",
+        "to have built",
+        "to have been built"
+      ],
+      "a": 3,
+      "why": "Past passive: to have been + participle."
+    },
+    {
+      "q": "You ___ me you were coming. I'd have cooked!",
+      "o": [
+        "should have told",
+        "should to have told",
+        "should told",
+        "should have tell"
+      ],
+      "a": 0,
+      "why": "Modal + have + past participle, no to."
+    },
+    {
+      "q": "Her eyes are red. She seems ___.",
+      "o": [
+        "to cry",
+        "to have been crying",
+        "crying",
+        "to be cried"
+      ],
+      "a": 1,
+      "why": "An earlier activity over a period with a visible result."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "He pretended to not have noticed.",
+        "He pretended not have noticed.",
+        "He pretended not to have noticed.",
+        "He pretended to have not notice."
+      ],
+      "a": 2,
+      "why": "Not before to; to have + past participle."
+    },
+    {
+      "q": "I would love ___ the match, but I was working.",
+      "o": [
+        "to see",
+        "to have seen",
+        "seeing",
+        "to be seen"
+      ],
+      "a": 1,
+      "why": "Missed past opportunity: perfect infinitive."
+    },
+    {
+      "q": "The CEO is reported ___ a new strategy at the moment.",
+      "o": [
+        "to have developed",
+        "to develop",
+        "to have been developing",
+        "to be developing"
+      ],
+      "a": 3,
+      "why": "In progress now: continuous infinitive."
+    },
+    {
+      "q": "She can't ___ the email; she hasn't replied.",
+      "o": [
+        "have read",
+        "to have read",
+        "had read",
+        "has read"
+      ],
+      "a": 0,
+      "why": "Modal + bare perfect infinitive."
+    },
+    {
+      "q": "The thieves are believed ___ through the back window.",
+      "o": [
+        "to enter",
+        "to be entered",
+        "entering",
+        "to have entered"
+      ],
+      "a": 3,
+      "why": "An earlier active action: to have + participle."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "He claims to have been working all night.",
+        "He claims to have been worked all night.",
+        "He claims to be have worked all night.",
+        "He claims having been working all night."
+      ],
+      "a": 0,
+      "why": "Perfect continuous: to have been + -ing."
+    },
+    {
+      "q": "I'm delighted ___ to speak at this conference.",
+      "o": [
+        "to invite",
+        "to have been invited",
+        "to have invited",
+        "inviting"
+      ],
+      "a": 1,
+      "why": "Passive and earlier: to have been invited."
+    },
+    {
+      "q": "The plane must ___ by now.",
+      "o": [
+        "to land",
+        "have landed",
+        "to have landed",
+        "landed"
+      ],
+      "a": 1,
+      "why": "Modal + have + past participle."
+    },
+    {
+      "q": "He doesn't seem ___ much attention right now.",
+      "o": [
+        "to have paid",
+        "paying",
+        "to be paying",
+        "to pay been"
+      ],
+      "a": 2,
+      "why": "Right now: continuous infinitive."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "You needn't to have worried.",
+        "You needn't have worried.",
+        "You needn't have worry.",
+        "You needn't worried."
+      ],
+      "a": 1,
+      "why": "Needn't + have + past participle."
+    },
+    {
+      "q": "The painting is thought ___ worth millions.",
+      "o": [
+        "to be",
+        "to being",
+        "to have be",
+        "be"
+      ],
+      "a": 0,
+      "why": "A present state: simple infinitive."
+    },
+    {
+      "q": "She appears ___ the company in 2019.",
+      "o": [
+        "to join",
+        "to be joining",
+        "joining",
+        "to have joined"
+      ],
+      "a": 3,
+      "why": "A past event: perfect infinitive."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "They might of missed the bus.",
+        "They might to have missed the bus.",
+        "They might have missed the bus.",
+        "They might have miss the bus."
+      ],
+      "a": 2,
+      "why": "Might + have + past participle."
+    },
+    {
+      "q": "I was to ___ the job in May, but the offer was withdrawn.",
+      "o": [
+        "start",
+        "have started",
+        "be started",
+        "starting"
+      ],
+      "a": 1,
+      "why": "An unfulfilled past plan: was to have done."
+    },
+    {
+      "q": "The suspect is said ___ for the police for weeks.",
+      "o": [
+        "to hide",
+        "to have hidden",
+        "to have been hiding",
+        "hiding"
+      ],
+      "a": 2,
+      "why": "An earlier, ongoing activity: perfect continuous infinitive."
+    }
+  ],
+  "video": {
+    "hook": "One infinitive, four time machines. Can you control them all?",
+    "story": "Detective Rose enters a quiet room. A cup is still warm: the suspect seems to have left minutes ago. The window rattles: someone appears to be climbing down the wall. The floor is muddy: he seems to have been walking in the rain for hours. Rose grins: 'He is believed to be hiding next door.' Every clue is a different infinitive.",
+    "mnemonic": "To do: now. To be doing: in progress. To have done: before. To have been doing: before, for ages.",
+    "outro": "Choose your time machine: to do, to be doing, to have done, to have been doing."
+  }
+}

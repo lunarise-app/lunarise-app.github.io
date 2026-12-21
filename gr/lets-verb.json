@@ -1,0 +1,126 @@
+{
+  "id": "lets-verb",
+  "title": "Let's + verb",
+  "level": "A1",
+  "cat": "Basics",
+  "summary": "Let's + base verb makes a friendly suggestion for you and other people to do something together: Let's go! Let's not wait.",
+  "teacher": [
+    "Picture a Friday evening with your friends. Someone says, 'Let's order pizza!' Someone else says, 'Let's watch a film!' Let's is how English speakers make plans together. It is warm, friendly and positive, and it shows you want to include other people. Whether you are planning a trip, a study session or a team project, let's is the key to sounding like a natural, cooperative speaker.",
+    "Let's is short for let us, and it means 'I suggest that we do this.' It always includes the speaker and the listener. Compare 'Go home' (you go) with 'Let's go home' (we all go). We use it for suggestions ('Let's take a break'), for starting an activity ('Let's begin'), and for agreeing to a plan ('OK, let's do that'). In everyday English, natives almost always use the short form let's.",
+    "The structure couldn't be simpler: Let's + base verb. 'Let's eat.' 'Let's meet at six.' 'Let's be honest.' For the negative, put not after let's: 'Let's not argue.' 'Let's not be late.' To turn it into a question or check what the other person thinks, add the tag shall we?: 'Let's go, shall we?' We can also ask 'Shall we go?', which means the same thing.",
+    "Watch out for the apostrophe. Let's (with an apostrophe) means let us and makes suggestions. Lets (without an apostrophe) is the verb let with -s: 'My mum lets me use her car.' Also, the verb after let's has no to and no -ing: say 'Let's go', not 'Let's to go' or 'Let's going.' Natives often reply 'Yes, let's!' or 'Good idea!' to agree, and 'Let's not' to politely refuse.",
+    "Try this today: make five suggestions to a friend or classmate using let's. 'Let's study together. Let's practise English every evening. Let's not give up!' It is a tiny phrase, but it builds teamwork and makes your English sound kind and confident. Come on, let's keep learning!"
+  ],
+  "uses": [
+    {"t": "Making suggestions", "d": "To suggest an activity for you and others.", "e": "Let's go for a walk after lunch."},
+    {"t": "Starting something", "d": "To begin a lesson, meeting or task.", "e": "Right, let's start with the first question."},
+    {"t": "Agreeing to a plan", "d": "To accept someone's idea.", "e": "Pizza tonight? Yes, let's!"},
+    {"t": "Negative suggestions", "d": "To suggest not doing something.", "e": "Let's not talk about work tonight."},
+    {"t": "Checking agreement", "d": "With shall we? to invite the other person's opinion.", "e": "Let's take a taxi, shall we?"}
+  ],
+  "forms": [
+    {"k": "+", "f": "Let's + base verb", "e": "Let's meet outside the cinema."},
+    {"k": "-", "f": "Let's not + base verb", "e": "Let's not waste any more time."},
+    {"k": "?", "f": "Let's + base verb ..., shall we? / Shall we + base verb?", "e": "Let's have a coffee, shall we?"}
+  ],
+  "table": {
+    "head": ["", "Form", "Example"],
+    "rows": [
+      ["Suggestion", "Let's + verb", "Let's go."],
+      ["Negative", "Let's not + verb", "Let's not go."],
+      ["Check", "Let's + verb, shall we?", "Let's go, shall we?"],
+      ["Agree", "Yes, let's. / Good idea!", "Yes, let's!"],
+      ["Refuse politely", "Let's not. / I'd rather not.", "Hmm, let's not."]
+    ]
+  },
+  "signals": ["shall we?", "Yes, let's!", "Good idea!", "together", "tonight", "now", "right"],
+  "examples": {
+    "pos": [
+      "Let's go to the beach this weekend.",
+      "Let's ask the teacher for help.",
+      "Let's split the bill.",
+      "Let's be careful with our money this month.",
+      "Let's try that new Korean restaurant.",
+      "It's late. Let's go home.",
+      "Let's practise the dialogue one more time."
+    ],
+    "neg": [
+      "Let's not tell anyone yet.",
+      "Let's not stay up too late.",
+      "Let's not be negative about the project.",
+      "Let's not take the car; the traffic is awful.",
+      "Let's not forget Mum's birthday this year.",
+      "Let's not worry about the small details.",
+      "Let's not argue in front of the kids."
+    ],
+    "q": [
+      "Let's order a takeaway, shall we?",
+      "Let's take a short break, shall we?",
+      "Let's call him later, shall we?",
+      "Let's leave early tomorrow, shall we?",
+      "Let's sit by the window, shall we?",
+      "Let's start the meeting, shall we?"
+    ]
+  },
+  "mistakes": [
+    {"w": "Let's to go to the park.", "r": "Let's go to the park.", "why": "After let's, use the base verb without to."},
+    {"w": "Let's going shopping.", "r": "Let's go shopping.", "why": "Use the base verb, not -ing, after let's."},
+    {"w": "Lets have lunch.", "r": "Let's have lunch.", "why": "The suggestion needs an apostrophe: let's = let us."},
+    {"w": "Let's don't wait.", "r": "Let's not wait.", "why": "The negative is let's not, not let's don't."},
+    {"w": "Let's not went there again.", "r": "Let's not go there again.", "why": "Use the base verb, not the past, after let's not."},
+    {"w": "Let's we go now.", "r": "Let's go now.", "why": "Let's already includes we."},
+    {"w": "Let us goes home.", "r": "Let's go home.", "why": "The verb after let's has no -s."},
+    {"w": "Let's go, do we?", "r": "Let's go, shall we?", "why": "The question tag after let's is shall we?"},
+    {"w": "Let's to not be late.", "r": "Let's not be late.", "why": "Let's not + base verb, without to."},
+    {"w": "Let's went to the cinema.", "r": "Let's go to the cinema.", "why": "Use the base form, not the past."},
+    {"w": "Let's to be friends.", "r": "Let's be friends.", "why": "No to after let's."},
+    {"w": "Let's not to forget the tickets.", "r": "Let's not forget the tickets.", "why": "No to after let's not."},
+    {"w": "Let's not going out tonight.", "r": "Let's not go out tonight.", "why": "Use the base verb after let's not."},
+    {"w": "Let's will meet at eight.", "r": "Let's meet at eight.", "why": "Don't add will after let's."},
+    {"w": "Let's can study together.", "r": "Let's study together.", "why": "Don't use modal verbs after let's."},
+    {"w": "Let's eats something.", "r": "Let's eat something.", "why": "No -s on the verb after let's."},
+    {"w": "Good idea! Yes, let's do.", "r": "Good idea! Yes, let's.", "why": "The short agreement is simply Yes, let's."},
+    {"w": "Let's that we ask him.", "r": "Let's ask him.", "why": "Let's is followed directly by the verb."},
+    {"w": "Let's play football, will you?", "r": "Let's play football, shall we?", "why": "With let's, the tag is shall we?"},
+    {"w": "Let's not to be angry.", "r": "Let's not be angry.", "why": "Let's not + be, without to."}
+  ],
+  "tips": [
+    "Let's = let us = I suggest we do it together.",
+    "Formula: Let's + base verb. Nothing else in between: no to, no -ing, no we.",
+    "Negative: Let's not + verb. Question tag: ..., shall we?",
+    "Apostrophe check: let's for suggestions, lets for 'allows' (She lets me drive)."
+  ],
+  "compare": [
+    {"a": "Go to bed.", "b": "Let's go to bed.", "n": "An imperative tells you; let's includes me too."},
+    {"a": "Let's play outside.", "b": "My dad lets us play outside.", "n": "Let's = a suggestion; lets = allows."},
+    {"a": "Let's go, shall we?", "b": "Shall we go?", "n": "Both are suggestions; the tag version sounds a bit more decided."}
+  ],
+  "quiz": [
+    {"q": "Let's ___ a picnic on Sunday.", "o": ["have", "to have", "having", "has"], "a": 0, "why": "Let's + base verb."},
+    {"q": "Let's ___ about it now. I'm too tired.", "o": ["don't talk", "not to talk", "not talk", "no talk"], "a": 2, "why": "Negative: let's not + base verb."},
+    {"q": "Let's go to the museum, ___?", "o": ["will we", "do we", "don't we", "shall we"], "a": 3, "why": "The tag after let's is shall we?"},
+    {"q": "Which sentence is correct?", "o": ["Let's to start.", "Let's start.", "Let's starting.", "Let's we start."], "a": 1, "why": "Let's + base verb, nothing in between."},
+    {"q": "'Let's go swimming!' '___'", "o": ["Yes, let's!", "Yes, let's do!", "Yes, let's go to!", "Yes, we let's!"], "a": 0, "why": "The natural short agreement is Yes, let's!"},
+    {"q": "Which sentence is a suggestion?", "o": ["My boss lets me leave early.", "She lets her son play games.", "Let's leave early.", "He let me use his pen."], "a": 2, "why": "Let's with an apostrophe makes a suggestion."},
+    {"q": "Let's ___ honest with each other.", "o": ["are", "be", "being", "to be"], "a": 1, "why": "The base form of the verb be is be."},
+    {"q": "Which sentence is correct?", "o": ["Let's don't be late.", "Let's not to be late.", "Let's not being late.", "Let's not be late."], "a": 3, "why": "Let's not + be."},
+    {"q": "It's raining. Let's ___ a taxi.", "o": ["take", "took", "taking", "takes"], "a": 0, "why": "Let's + base verb."},
+    {"q": "Let's is short for ___.", "o": ["let is", "let has", "let us", "let as"], "a": 2, "why": "Let's = let us."},
+    {"q": "Let's ___ the last bus!", "o": ["not to miss", "not miss", "don't miss", "no miss"], "a": 1, "why": "Let's not + base verb."},
+    {"q": "Which sentence is correct?", "o": ["Let's eat out, shall we?", "Let's eat out, will we?", "Let's eat out, don't we?", "Let's eat out, do we?"], "a": 0, "why": "The tag for let's is shall we?"},
+    {"q": "We're hungry. Let's ___ something.", "o": ["cooking", "cooks", "to cook", "cook"], "a": 3, "why": "Let's + base verb."},
+    {"q": "My parents ___ me stay out until eleven.", "o": ["let's", "lets", "let us", "let's not"], "a": 1, "why": "Here lets means allows, so no apostrophe."},
+    {"q": "Which reply politely refuses 'Let's go running at 6 a.m.'?", "o": ["Yes, let's!", "Good idea!", "Hmm, let's not.", "Let's do it!"], "a": 2, "why": "Let's not politely refuses a suggestion."},
+    {"q": "Let's ___ about the exam until tomorrow.", "o": ["not to think", "not thinking", "don't think", "not think"], "a": 3, "why": "Let's not + base verb."},
+    {"q": "Which sentence is correct?", "o": ["Let's we watch a film.", "Let's watching a film.", "Let's watch a film.", "Let's to watch a film."], "a": 2, "why": "Let's + base verb."},
+    {"q": "Let's ___ friends again.", "o": ["be", "are", "were", "being"], "a": 0, "why": "Base form be after let's."},
+    {"q": "Let's ___ the meeting at nine.", "o": ["will start", "start", "can start", "started"], "a": 1, "why": "No modal verbs or past forms after let's."},
+    {"q": "Which word completes it? 'Let's ___ go yet. The party is great!'", "o": ["don't", "no", "not to", "not"], "a": 3, "why": "Let's not + verb."}
+  ],
+  "video": {
+    "hook": "Want to sound friendly, positive and like a natural team player in English? You need just one tiny word.",
+    "story": "Two penguins stand on the ice. One says, 'Go into the water.' The other just stares. Then the first penguin smiles and says, 'Let's go into the water!' They jump in together. That's the magic of let's: it never pushes, it invites. And if the water is freezing? 'Let's not do that again!'",
+    "mnemonic": "Let's means us: no to, no fuss!",
+    "outro": "Let's + verb to suggest, let's not to stop. Now let's practise!"
+  }
+}

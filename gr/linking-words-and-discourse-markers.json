@@ -1,0 +1,129 @@
+{
+  "id": "linking-words-and-discourse-markers",
+  "title": "Linking words and discourse markers",
+  "level": "B2",
+  "cat": "Clauses",
+  "summary": "Linking words and discourse markers such as moreover, therefore, as a result and anyway connect ideas and guide the listener through what you say or write.",
+  "teacher": [
+    "Imagine a city with beautiful buildings but no roads between them. That is what speaking without linking words feels like: good ideas, but no way to travel from one to the next. Words like firstly, moreover, therefore and in conclusion are the roads. They tell your listener where you are going: adding, contrasting, explaining a result or finishing. In IELTS, 'coherence and cohesion' is a quarter of your writing score, and these words are a big part of it.",
+    "Let's group them by meaning. To add ideas: moreover, furthermore, in addition, what's more. To show cause and result: therefore, as a result, consequently, so. To contrast: however, nevertheless, on the other hand. To give examples: for example, for instance, such as. To sequence: firstly, then, finally. To sum up: in conclusion, overall, to sum up. In conversation we also use discourse markers like anyway, by the way, actually and well to manage the flow of talk.",
+    "Grammar and punctuation matter. Most sentence linkers, such as moreover, therefore and however, start a new sentence and are followed by a comma: 'The flat is central. Moreover, it's cheap.' Some can sit after the subject: 'She was, therefore, the best candidate.' Words like and, but, so and because are conjunctions and join clauses inside one sentence. Such as and for example are different too: such as comes directly before nouns, while for example usually introduces a full sentence or sits between commas.",
+    "Now the traps. Don't overuse linkers; three 'moreover's in a paragraph sounds robotic. Don't start every sentence with one either. Avoid mixing two linkers that do the same job, like 'but however' or 'so therefore'. Choose the register: furthermore and consequently are formal; plus, anyway and so are conversational. And make sure the meaning really matches: 'therefore' must introduce a logical result, not just the next idea.",
+    "Here's a practical routine: take a short paragraph you have written and highlight every linking word. Is each one correct in meaning? Is there a comma after the sentence linkers? Could you replace a repeated 'and' or 'but' with something more precise? Do this regularly and your writing will flow like a well-planned journey. Your examiner, your boss and your readers will thank you!"
+  ],
+  "uses": [
+    {"t": "Adding information", "d": "Moreover, furthermore, in addition and what's more add a further point.", "e": "The course is affordable. In addition, it includes free materials."},
+    {"t": "Showing result", "d": "Therefore, as a result and consequently show what happened because of something.", "e": "The flight was cancelled. As a result, we spent the night at the airport."},
+    {"t": "Contrasting", "d": "However, nevertheless and on the other hand introduce an opposite idea.", "e": "The plan is risky. Nevertheless, we've decided to try it."},
+    {"t": "Giving examples", "d": "For example, for instance and such as introduce examples.", "e": "Many apps, such as Duolingo and Anki, use spaced repetition."},
+    {"t": "Sequencing and concluding", "d": "Firstly, secondly, finally and in conclusion organise a text.", "e": "Firstly, open the app. Then, create an account."},
+    {"t": "Managing conversation", "d": "Anyway, by the way, actually and well guide spoken interaction.", "e": "Anyway, let's get back to the main topic."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Sentence 1. Linker, + sentence 2. / Subject, linker, + verb ...", "e": "The office is near the station. Moreover, it has free parking."},
+    {"k": "-", "f": "Sentence 1. Linker, + subject + negative verb ...", "e": "The software was outdated. Consequently, it didn't support the new files."},
+    {"k": "?", "f": "Sentence 1. Linker, + question? / By the way, + question?", "e": "By the way, have you seen my charger?"}
+  ],
+  "table": {
+    "head": ["", "Formal", "Neutral / informal"],
+    "rows": [
+      ["Addition", "moreover, furthermore", "also, plus, what's more"],
+      ["Result", "consequently, therefore", "so, that's why"],
+      ["Contrast", "nevertheless, nonetheless", "but, though, still"],
+      ["Example", "for instance", "for example, like"],
+      ["Sequence", "firstly, subsequently", "first, then, after that"],
+      ["Conclusion", "in conclusion, to sum up", "basically, all in all"],
+      ["Changing topic", "turning to", "anyway, by the way"]
+    ]
+  },
+  "signals": ["moreover", "furthermore", "in addition", "therefore", "as a result", "consequently", "nevertheless", "for instance", "in conclusion", "anyway"],
+  "examples": {
+    "pos": [
+      "Cycling to work keeps you fit. Furthermore, it saves money on fuel.",
+      "The company invested in training. As a result, productivity rose by twenty per cent.",
+      "Many cities, such as Amsterdam and Copenhagen, have excellent cycle lanes.",
+      "Firstly, I'd like to thank everyone for coming tonight.",
+      "The evidence is clear; therefore, we need to act now.",
+      "In conclusion, technology has made learning more accessible than ever.",
+      "Actually, I think you might be right about the deadline."
+    ],
+    "neg": [
+      "The tickets were expensive. Moreover, the seats weren't very comfortable.",
+      "He missed several classes. Consequently, he didn't understand the final topic.",
+      "The weather was awful. Nevertheless, nobody wanted to go home early.",
+      "Some foods, for instance white bread, don't keep you full for long.",
+      "The report was late. What's more, it didn't include the latest figures.",
+      "Anyway, that isn't the main problem right now.",
+      "The machine is old; therefore, it doesn't meet current safety standards."
+    ],
+    "q": [
+      "By the way, did you book the restaurant for Friday?",
+      "The plan is cheap. However, is it realistic?",
+      "Anyway, where were we?",
+      "So, what did you decide in the end?",
+      "Actually, could we move the meeting to Thursday?",
+      "The results are good. Therefore, should we expand the project?"
+    ]
+  },
+  "mistakes": [
+    {"w": "The hotel was cheap. Moreover it was clean.", "r": "The hotel was cheap. Moreover, it was clean.", "why": "Put a comma after a sentence-initial linker."},
+    {"w": "The bus was late, therefore I missed the class.", "r": "The bus was late, so I missed the class.", "why": "Therefore can't join two clauses with a comma; use so or a full stop."},
+    {"w": "It was raining but however we went out.", "r": "It was raining, but we went out.", "why": "Don't combine two contrast words."},
+    {"w": "So therefore, we need more staff.", "r": "Therefore, we need more staff.", "why": "So and therefore mean the same; use only one."},
+    {"w": "I like many sports, for example, football and tennis.", "r": "I like many sports, such as football and tennis.", "why": "Before a list of nouns, such as is more natural."},
+    {"w": "In the conclusion, smartphones are useful.", "r": "In conclusion, smartphones are useful.", "why": "The fixed phrase is in conclusion, without the."},
+    {"w": "Moreover, I don't like it. (as a first point)", "r": "Firstly, I don't like it.", "why": "Moreover adds to a previous point; it can't start a list."},
+    {"w": "In addition of this, the price is low.", "r": "In addition to this, the price is low.", "why": "The preposition is to: in addition to."},
+    {"w": "As result, sales increased.", "r": "As a result, sales increased.", "why": "The phrase needs a: as a result."},
+    {"w": "Furthermore, the film was boring. (contrasting a good point)", "r": "However, the film was boring.", "why": "Furthermore adds; use however for contrast."},
+    {"w": "The flat is small. On the other side, it's central.", "r": "The flat is small. On the other hand, it's central.", "why": "The fixed phrase is on the other hand."},
+    {"w": "Besides of the cost, it's a great idea.", "r": "Besides the cost, it's a great idea.", "why": "Besides is not followed by of."},
+    {"w": "Firstly, ... Secondly, ... At the end, ...", "r": "Firstly, ... Secondly, ... Finally, ...", "why": "To end a sequence of points, use finally, not at the end."},
+    {"w": "Because of he was ill, he stayed home.", "r": "Because he was ill, he stayed home.", "why": "Because of takes a noun; because takes a clause."},
+    {"w": "He is clever. Nevertheless he is lazy.", "r": "He is clever. Nevertheless, he is lazy.", "why": "Add a comma after nevertheless."},
+    {"w": "Consequently of the storm, the roads closed.", "r": "As a result of the storm, the roads closed.", "why": "Consequently is an adverb; use as a result of before a noun."},
+    {"w": "Although, I agree with you.", "r": "However, I agree with you.", "why": "Although is a conjunction and can't stand alone with a comma."},
+    {"w": "Anyway, by the way, so, I wanted to say thanks.", "r": "Anyway, I wanted to say thanks.", "why": "Too many discourse markers sound unnatural; choose one."},
+    {"w": "Even, the teacher was surprised.", "r": "Even the teacher was surprised.", "why": "Even is not a linker with a comma; it focuses on a word."},
+    {"w": "On the contrary, my brother likes cats and I like dogs.", "r": "My brother likes cats. In contrast, I like dogs.", "why": "On the contrary rejects a statement; use in contrast to compare."}
+  ],
+  "tips": [
+    "Sort linkers into six boxes: add, contrast, result, example, sequence, conclusion. Learn two from each box.",
+    "Comma after a sentence-starting linker: Moreover, ... Therefore, ... However, ...",
+    "One linker per job: never 'but however' or 'so therefore'.",
+    "Variety beats volume: a few precise linkers sound better than one in every sentence."
+  ],
+  "compare": [
+    {"a": "I was tired, so I went to bed.", "b": "I was tired. Therefore, I went to bed.", "n": "So joins clauses informally; therefore starts a new, more formal sentence."},
+    {"a": "Many fruits, such as mangoes, are rich in vitamin C.", "b": "Many fruits are rich in vitamin C. For example, mangoes contain plenty.", "n": "Such as precedes nouns; for example often introduces a full sentence."},
+    {"a": "In contrast, prices in the south are lower.", "b": "'Is it cheap?' 'On the contrary, it's very expensive.'", "n": "In contrast compares; on the contrary says the opposite of what was suggested."}
+  ],
+  "quiz": [
+    {"q": "The job is well paid. ___, the hours are flexible.", "o": ["However", "Moreover", "Therefore", "Instead"], "a": 1, "why": "Moreover adds a second positive point."},
+    {"q": "It snowed heavily. ___, the schools were closed.", "o": ["As a result", "Moreover", "For instance", "In contrast"], "a": 0, "why": "School closures are a result of the snow."},
+    {"q": "Which sentence is punctuated correctly?", "o": ["The film was long, therefore I left.", "The film was long therefore, I left.", "The film was long. Therefore, I left.", "The film was long. Therefore I, left."], "a": 2, "why": "Therefore starts a new sentence, followed by a comma."},
+    {"q": "Many sports, ___ swimming and yoga, are good for your back.", "o": ["moreover", "therefore", "in addition", "such as"], "a": 3, "why": "Such as introduces examples before nouns."},
+    {"q": "Which expression is correct?", "o": ["As result", "As a result", "As the result of that so", "In result"], "a": 1, "why": "The fixed phrase is as a result."},
+    {"q": "The test was very hard. ___, most students passed.", "o": ["Nevertheless", "Therefore", "Furthermore", "Consequently"], "a": 0, "why": "Nevertheless shows a surprising contrast."},
+    {"q": "Which is the best way to end an essay?", "o": ["At the end, ...", "In the conclusion, ...", "In conclusion, ...", "Finally of all, ..."], "a": 2, "why": "In conclusion is the standard phrase."},
+    {"q": "___, I'd like to thank my team for their support.", "o": ["Moreover", "Firstly", "Consequently", "Nevertheless"], "a": 1, "why": "Firstly begins a sequence."},
+    {"q": "Which sentence is correct?", "o": ["In addition of the price, the quality is low.", "In addition to the price, the quality is low.", "In addition with the price, the quality is low.", "In addition for the price, the quality is low."], "a": 1, "why": "In addition to + noun."},
+    {"q": "'So, that's the budget. ___, how was your holiday?' (changing topic)", "o": ["Therefore", "Moreover", "Furthermore", "Anyway"], "a": 3, "why": "Anyway changes the topic in conversation."},
+    {"q": "Which pair is a mistake because both words do the same job?", "o": ["and then", "but however", "so that", "even though"], "a": 1, "why": "But and however are both contrast words."},
+    {"q": "Prices rose sharply. ___, many families cut their spending.", "o": ["Consequently", "For instance", "On the contrary", "In addition to"], "a": 0, "why": "Consequently introduces a result."},
+    {"q": "'You must be exhausted.' '___, I feel great!'", "o": ["In contrast", "Moreover", "On the contrary", "Therefore"], "a": 2, "why": "On the contrary rejects the previous statement."},
+    {"q": "Which word is most informal for adding a point?", "o": ["Furthermore", "Moreover", "In addition", "Plus"], "a": 3, "why": "Plus is conversational."},
+    {"q": "Some cities are expensive. ___, others are surprisingly cheap.", "o": ["On the other hand", "Therefore", "Furthermore", "As a result"], "a": 0, "why": "On the other hand presents a contrast."},
+    {"q": "Which sentence is correct?", "o": ["Because of it rained, we stayed in.", "Because it rained, we stayed in.", "Because of rained, we stayed in.", "Because it of rain, we stayed in."], "a": 1, "why": "Because + clause."},
+    {"q": "There are many ways to save money. ___, you can cook at home.", "o": ["For example", "However", "Consequently", "In conclusion"], "a": 0, "why": "For example introduces an example."},
+    {"q": "Which sentence uses therefore in mid-position correctly?", "o": ["She was therefore, the winner.", "She was, therefore the winner.", "She therefore, was the winner.", "She was, therefore, the winner."], "a": 3, "why": "Mid-position linkers take commas on both sides."},
+    {"q": "Which linker shows addition in a formal essay?", "o": ["Anyway", "Furthermore", "By the way", "Still"], "a": 1, "why": "Furthermore is a formal addition linker."},
+    {"q": "Which sentence is correct?", "o": ["Besides of being cheap, it's fast.", "Besides to being cheap, it's fast.", "Besides being cheap, it's fast.", "Besides that being cheap, it's fast."], "a": 2, "why": "Besides + -ing, no of."}
+  ],
+  "video": {
+    "hook": "What's the difference between a pile of bricks and a beautiful house? The cement. In English, the cement is linking words.",
+    "story": "Picture a taxi driver called Link. Passengers jump in: 'Moreover!' means drive further down the same road. 'However!' means do a U-turn. 'Therefore!' means take the exit to Result Street. 'In conclusion!' means park at the final destination. Without Link, your ideas are just tourists wandering around, lost and confused.",
+    "mnemonic": "Add, contrast, result, example, sequence, end: six roads for every idea you send.",
+    "outro": "Choose the right linker, add a comma, and guide your reader all the way home."
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "id": "i-wish-if-only-present",
+  "title": "I wish / if only: present",
+  "level": "B1",
+  "cat": "Conditionals",
+  "summary": "I wish and if only + past simple (or could) express a wish that the present situation were different: I wish I had more time.",
+  "teacher": [
+    "We all want things to be different sometimes. You're stuck in traffic: 'I wish I lived closer to work.' You see a friend speaking fluent Spanish: 'If only I could speak Spanish!' I wish and if only are how English expresses dissatisfaction with the present and our dreams of a different reality. They're emotional, very human and extremely common in conversation, songs and films.",
+    "The meaning is always the same: the real situation is the opposite of the wish. 'I wish I had a car' means I don't have a car. 'I wish it weren't so cold' means it is cold. If only has the same meaning, but it's stronger and more emotional, often used in exclamations: 'If only I knew the answer!' Think of if only as I wish with extra feeling.",
+    "Here's the clever part: to talk about the present, we use a past tense. I wish + past simple: 'I wish I knew her number.' For the verb be, we often use were for all persons, especially in careful English: 'I wish I were taller.' 'I wish he were here.' In informal speech, was is also common: 'I wish it was Friday.' For abilities, use could: 'I wish I could swim.' For actions in progress now, use the past continuous: 'I wish I weren't working today.'",
+    "Watch out for a few traps. Don't use the present after wish for present wishes: 'I wish I have more money' is wrong. And don't confuse wish with hope. Hope is for real possibilities and takes a normal tense: 'I hope you feel better soon.' Wish is for imaginary or impossible things: 'I wish you didn't live so far away.' Also, 'I wish' + someone + would is a different structure, used for complaints about other people's behaviour, which you'll study separately.",
+    "Make a little wish list about your life right now. Five things you wish were different: your job, your flat, your skills, the weather, your city. 'I wish I had a balcony. If only I could cook like my grandmother!' It's a fun, honest exercise, and the past-for-present pattern will soon feel completely natural."
+  ],
+  "uses": [
+    {"t": "Wishes about present situations", "d": "Wanting a present fact to be different.", "e": "I wish I lived by the sea."},
+    {"t": "Wishes about abilities", "d": "Wish + could for things you can't do.", "e": "I wish I could play the guitar."},
+    {"t": "Wishes about states with be", "d": "Wish + were for imaginary states.", "e": "I wish my flat were bigger."},
+    {"t": "Wishes about actions in progress", "d": "Wish + past continuous for what is happening now.", "e": "I wish it wasn't raining right now."},
+    {"t": "Strong emotion (if only)", "d": "If only adds intensity and feeling.", "e": "If only I knew what to say to her!"}
+  ],
+  "forms": [
+    {"k": "+", "f": "Subject + wish(es) / If only + subject + past simple / were / could + base verb", "e": "I wish I had more free time."},
+    {"k": "-", "f": "Subject + wish(es) / If only + subject + didn't + verb / weren't / couldn't", "e": "I wish I didn't have to work on Saturdays."},
+    {"k": "?", "f": "Do you ever wish + subject + past simple?", "e": "Do you ever wish you lived in a different country?"}
+  ],
+  "table": {
+    "head": ["Reality now", "Wish", "If only"],
+    "rows": [
+      ["I don't have a car.", "I wish I had a car.", "If only I had a car!"],
+      ["I'm not tall.", "I wish I were taller.", "If only I were taller!"],
+      ["I can't swim.", "I wish I could swim.", "If only I could swim!"],
+      ["It's raining.", "I wish it weren't raining.", "If only it weren't raining!"],
+      ["I have to work.", "I wish I didn't have to work.", "If only I didn't have to work!"]
+    ]
+  },
+  "signals": ["I wish", "if only", "now", "right now", "these days", "at the moment", "unfortunately"],
+  "examples": {
+    "pos": [
+      "I wish I had a bigger kitchen.",
+      "She wishes she could speak Italian fluently.",
+      "If only I knew where my keys were!",
+      "I wish my best friend lived in the same city as me.",
+      "We wish we were on holiday right now.",
+      "He wishes he had more confidence when he speaks in public.",
+      "If only I could stop checking my phone every five minutes!"
+    ],
+    "neg": [
+      "I wish I didn't have so much homework.",
+      "If only it weren't so expensive to rent a flat here!",
+      "She wishes she didn't live so far from her parents.",
+      "I wish I wasn't so tired all the time.",
+      "They wish their neighbours weren't so noisy.",
+      "I wish I didn't need glasses.",
+      "If only we didn't have to wake up so early!"
+    ],
+    "q": [
+      "Do you ever wish you were famous?",
+      "Don't you wish you could fly?",
+      "Does your brother wish he had more free time?",
+      "What do you wish you could change about your city?",
+      "Do you wish you lived in the countryside?",
+      "Which language do you wish you spoke?"
+    ]
+  },
+  "mistakes": [
+    {"w": "I wish I have a car.", "r": "I wish I had a car.", "why": "Use the past simple after wish for present wishes."},
+    {"w": "I wish I can swim.", "r": "I wish I could swim.", "why": "Use could, not can, after wish."},
+    {"w": "I wish I am taller.", "r": "I wish I were taller.", "why": "Use were (or was) after wish, not am."},
+    {"w": "I wish you feel better soon.", "r": "I hope you feel better soon.", "why": "For real possibilities, use hope, not wish."},
+    {"w": "If only I know the answer!", "r": "If only I knew the answer!", "why": "If only + past simple for present wishes."},
+    {"w": "She wish she lived in London.", "r": "She wishes she lived in London.", "why": "She needs wishes, with -es."},
+    {"w": "I wish I don't have to work today.", "r": "I wish I didn't have to work today.", "why": "Use didn't, the past form, after wish."},
+    {"w": "I wish I would have a dog.", "r": "I wish I had a dog.", "why": "Don't use would with I for present states."},
+    {"w": "I wish it isn't raining.", "r": "I wish it wasn't raining.", "why": "Use the past continuous for actions in progress."},
+    {"w": "He wishes he can drive.", "r": "He wishes he could drive.", "why": "Ability after wish: could."},
+    {"w": "I wish to I had more money.", "r": "I wish I had more money.", "why": "No to before the clause."},
+    {"w": "If only I am rich!", "r": "If only I were rich!", "why": "If only + were for present states."},
+    {"w": "I wish I knowed her name.", "r": "I wish I knew her name.", "why": "The past simple of know is knew."},
+    {"w": "I hope I were on the beach now.", "r": "I wish I were on the beach now.", "why": "For impossible present situations, use wish."},
+    {"w": "We wish we live closer to the city.", "r": "We wish we lived closer to the city.", "why": "Past simple after wish."},
+    {"w": "I wish I could to dance.", "r": "I wish I could dance.", "why": "Could + base verb, without to."},
+    {"w": "My parents wish I study medicine.", "r": "My parents wish I studied medicine.", "why": "Past simple after wish."},
+    {"w": "I wish I didn't had so many meetings.", "r": "I wish I didn't have so many meetings.", "why": "After didn't, use the base verb."},
+    {"w": "If only I could speaking French!", "r": "If only I could speak French!", "why": "Could + base verb."},
+    {"w": "Do you wish you are younger?", "r": "Do you wish you were younger?", "why": "Use were after wish for an imaginary state."}
+  ],
+  "tips": [
+    "Go back one step: present reality → past tense after wish. have → had, can → could, am → were.",
+    "If only = I wish + emotion. Add an exclamation mark!",
+    "Wish = impossible or unlikely; hope = possible. I hope it's sunny tomorrow; I wish it were sunny now.",
+    "Were works for everyone after wish: I wish I were, she wished she were.",
+    "The wish is always the opposite of reality: I wish I had = I don't have."
+  ],
+  "compare": [
+    {"a": "I hope I get the job.", "b": "I wish I had a better job.", "n": "Hope = a real future possibility; wish = unhappy with the present."},
+    {"a": "I wish I had a car.", "b": "I wish I had had a car last year.", "n": "Present wish (past simple) vs past regret (past perfect)."},
+    {"a": "I wish I could sing.", "b": "If only I could sing!", "n": "Same meaning; if only is stronger and more emotional."}
+  ],
+  "quiz": [
+    {"q": "I wish I ___ more money.", "o": ["have", "had", "will have", "having"], "a": 1, "why": "Past simple after wish for present."},
+    {"q": "I wish I ___ swim.", "o": ["can", "will", "could", "would"], "a": 2, "why": "Ability: could."},
+    {"q": "If only I ___ taller!", "o": ["were", "am", "be", "will be"], "a": 0, "why": "If only + were."},
+    {"q": "'I wish I lived in Rome.' Where do I live?", "o": ["In Rome", "Maybe in Rome", "Near Rome", "Not in Rome"], "a": 3, "why": "The wish is the opposite of reality."},
+    {"q": "Which sentence is correct?", "o": ["I wish I don't have to go.", "I wish I didn't have to go.", "I wish I haven't to go.", "I wish I not have to go."], "a": 1, "why": "Didn't + base verb after wish."},
+    {"q": "I ___ you have a great holiday!", "o": ["hope", "wish", "if only", "wished"], "a": 0, "why": "Real future possibility: hope."},
+    {"q": "She wishes she ___ so busy.", "o": ["isn't", "won't be", "doesn't", "weren't"], "a": 3, "why": "Past form of be: weren't."},
+    {"q": "I wish it ___ raining right now.", "o": ["isn't", "wasn't", "didn't", "doesn't"], "a": 1, "why": "Past continuous for an action in progress."},
+    {"q": "If only I ___ the answer!", "o": ["knew", "know", "will know", "known"], "a": 0, "why": "Past simple after if only."},
+    {"q": "He ___ he had a bigger house.", "o": ["wish", "wishing", "wishes", "is wish"], "a": 2, "why": "He + wishes."},
+    {"q": "Which sentence is correct?", "o": ["I wish I can drive.", "I wish I could to drive.", "I wish I could driving.", "I wish I could drive."], "a": 3, "why": "Wish + could + base verb."},
+    {"q": "I wish my neighbours ___ so much noise.", "o": ["didn't make", "don't make", "won't make", "not make"], "a": 0, "why": "Negative past simple: didn't make."},
+    {"q": "Which word is stronger and more emotional than 'I wish'?", "o": ["Hope", "If only", "Maybe", "Unless"], "a": 1, "why": "If only expresses strong feeling."},
+    {"q": "Do you ever wish you ___ a different job?", "o": ["have", "will have", "had", "having"], "a": 2, "why": "Past simple after wish."},
+    {"q": "I wish I ___ so shy.", "o": ["am not", "won't be", "not", "weren't"], "a": 3, "why": "Past negative of be: weren't."},
+    {"q": "Which sentence is correct?", "o": ["I wish I knowed the way.", "I wish I knew the way.", "I wish I know the way.", "I wish I knowing the way."], "a": 1, "why": "Knew = past simple of know."},
+    {"q": "'I wish I could cook.' Can I cook?", "o": ["No", "Yes", "Very well", "Sometimes"], "a": 0, "why": "The wish shows the opposite of reality."},
+    {"q": "My kids wish they ___ go to school on Mondays.", "o": ["don't have to", "won't have to", "didn't have to", "hadn't to"], "a": 2, "why": "Past form: didn't have to."},
+    {"q": "Which sentence uses 'hope' correctly?", "o": ["I hope I were rich.", "I hope I could fly.", "I hope I had wings.", "I hope you enjoy the concert."], "a": 3, "why": "Hope + normal tense for a real possibility."},
+    {"q": "If only we ___ more time together!", "o": ["spent", "spend", "will spend", "spending"], "a": 0, "why": "If only + past simple."}
+  ],
+  "video": {
+    "hook": "Want to change your life right now? Grammar can't do it, but it can help you wish properly!",
+    "story": "Leo finds a magic lamp. The genie says, 'Speak your wish in the present tense.' Leo says, 'I wish I have a Ferrari.' Nothing happens. The genie whispers, 'Go back in time, my friend.' Leo tries again: 'I wish I had a Ferrari!' POOF! A tiny toy Ferrari appears. 'You didn't say a big one,' the genie laughs.",
+    "mnemonic": "To wish for now, step back one: have becomes had, can becomes could.",
+    "outro": "I wish / if only + past simple: dreaming about a different now."
+  }
+}

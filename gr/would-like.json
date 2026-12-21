@@ -1,0 +1,482 @@
+{
+  "id": "would-like",
+  "title": "Would like",
+  "level": "A1",
+  "cat": "Basics",
+  "summary": "Would like ('d like) is a polite way to say what you want or to offer something: I'd like a coffee; Would you like some tea?",
+  "teacher": [
+    "Picture yourself in a café in London. You walk to the counter and say, 'I want a coffee.' It is grammatically fine, but it sounds a little direct, even rude. Now try, 'I'd like a coffee, please.' Much better! Would like is the polite, friendly way to ask for things, and it is the phrase you will use in restaurants, shops, hotels and offices every single day.",
+    "Would like means want, but softer and more polite. We use it to order food and drinks ('I'd like the soup, please'), to talk about wishes ('I'd like to visit Japan one day') and to make offers and invitations ('Would you like a biscuit?' 'Would you like to come to my party?'). It is about what you want now or in the future, not about general likes.",
+    "Here is how to build it. Would like never changes: I would like, she would like, they would like. In speaking, we shorten it to 'd like: I'd like, he'd like, we'd like. After would like, use a noun ('I'd like a sandwich') or to + base verb ('I'd like to book a table'). For the negative, say wouldn't like, but for polite refusals, 'No, thank you' is more natural. For questions, put would first: 'Would you like some water?'",
+    "Now the classic trap. 'Do you like coffee?' and 'Would you like a coffee?' are very different. The first asks about your general taste: 'Yes, I do. I drink it every day.' The second is an offer right now: 'Yes, please!' or 'No, thanks.' Also, after would like we use to + verb, not -ing: 'I'd like to go', not 'I'd like going'. And remember there is no -s: 'She would like', never 'She would likes'.",
+    "Your mission: next time you order anything, even in your head, use 'I'd like ..., please.' Then practise offering things to friends: 'Would you like some cake?' Polite English opens doors, and this two-word phrase is one of the best keys you can carry. Well done for learning it!"
+  ],
+  "uses": [
+    {
+      "t": "Ordering politely",
+      "d": "Asking for food, drinks or services.",
+      "e": "I'd like a cappuccino and a croissant, please."
+    },
+    {
+      "t": "Offers",
+      "d": "Offering something to someone.",
+      "e": "Would you like some more rice?"
+    },
+    {
+      "t": "Invitations",
+      "d": "Inviting someone to do something.",
+      "e": "Would you like to have dinner with us on Saturday?"
+    },
+    {
+      "t": "Wishes and plans",
+      "d": "Saying what you want to do in the future.",
+      "e": "I'd like to study abroad next year."
+    },
+    {
+      "t": "Polite requests",
+      "d": "Asking for something in a formal situation.",
+      "e": "I'd like to speak to the manager, please."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Subject + would ('d) like + noun / to + base verb",
+      "e": "We'd like two tickets, please."
+    },
+    {
+      "k": "-",
+      "f": "Subject + wouldn't like + noun / to + base verb",
+      "e": "I wouldn't like to live in a big city."
+    },
+    {
+      "k": "?",
+      "f": "Would + subject + like + noun / to + base verb?",
+      "e": "Would you like to see the menu?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "Full form",
+      "Short form"
+    ],
+    "rows": [
+      [
+        "I / you / we / they",
+        "I would like",
+        "I'd like"
+      ],
+      [
+        "he / she / it",
+        "she would like",
+        "she'd like"
+      ],
+      [
+        "Negative",
+        "would not like",
+        "wouldn't like"
+      ],
+      [
+        "Question",
+        "Would you like ...?",
+        "-"
+      ],
+      [
+        "Short answers",
+        "Yes, please. / No, thank you.",
+        "Yes, I would. / No, I wouldn't."
+      ]
+    ]
+  },
+  "signals": [
+    "please",
+    "thank you",
+    "some",
+    "a cup of",
+    "one day",
+    "Yes, please",
+    "No, thanks"
+  ],
+  "examples": {
+    "pos": [
+      "I'd like a table for two, please.",
+      "She would like to learn how to play the drums.",
+      "We'd like to check out of our room now.",
+      "My parents would like to retire by the sea.",
+      "He'd like a glass of sparkling water with ice.",
+      "I'd like to book an appointment for Tuesday.",
+      "They'd like to buy a bigger flat next year."
+    ],
+    "neg": [
+      "I wouldn't like to work night shifts.",
+      "She wouldn't like to be famous.",
+      "We wouldn't like to miss the last train.",
+      "My brother wouldn't like a job in an office.",
+      "They wouldn't like to live without the internet.",
+      "He wouldn't like to fly in bad weather.",
+      "I wouldn't like to be a teenager again."
+    ],
+    "q": [
+      "Would you like a cup of tea?",
+      "Would you like to join us for lunch?",
+      "What would you like to drink?",
+      "Would your children like some ice cream?",
+      "Where would you like to go on holiday?",
+      "Would she like to come to the concert with us?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "I would like going to Paris.",
+      "r": "I would like to go to Paris.",
+      "why": "Would like is followed by to + base verb."
+    },
+    {
+      "w": "She would likes a coffee.",
+      "r": "She would like a coffee.",
+      "why": "No -s after would."
+    },
+    {
+      "w": "I would like go home.",
+      "r": "I would like to go home.",
+      "why": "Don't forget to before the verb."
+    },
+    {
+      "w": "Do you like a coffee? (an offer)",
+      "r": "Would you like a coffee?",
+      "why": "Use would like for offers right now."
+    },
+    {
+      "w": "'Would you like some cake?' 'Yes, I like.'",
+      "r": "'Would you like some cake?' 'Yes, please.'",
+      "why": "Answer offers with Yes, please or No, thank you."
+    },
+    {
+      "w": "You would like some water?",
+      "r": "Would you like some water?",
+      "why": "Put would before the subject in questions."
+    },
+    {
+      "w": "What you would like to eat?",
+      "r": "What would you like to eat?",
+      "why": "Wh-word + would + subject + like."
+    },
+    {
+      "w": "I'd like to booking a room.",
+      "r": "I'd like to book a room.",
+      "why": "After to, use the base verb."
+    },
+    {
+      "w": "He'd likes to come.",
+      "r": "He'd like to come.",
+      "why": "Would like never takes -s."
+    },
+    {
+      "w": "I don't would like to go.",
+      "r": "I wouldn't like to go.",
+      "why": "The negative is wouldn't like."
+    },
+    {
+      "w": "Would you like to coming?",
+      "r": "Would you like to come?",
+      "why": "Use the base verb after to."
+    },
+    {
+      "w": "I want a coffee, please. (formal café)",
+      "r": "I'd like a coffee, please.",
+      "why": "Would like sounds more polite when ordering."
+    },
+    {
+      "w": "Would you like a tea? Yes, I would like.",
+      "r": "Would you like a tea? Yes, I would.",
+      "why": "Short answers end with would, not like."
+    },
+    {
+      "w": "I'd like one water.",
+      "r": "I'd like a glass of water.",
+      "why": "Water is uncountable; use a glass of."
+    },
+    {
+      "w": "Would like you some help?",
+      "r": "Would you like some help?",
+      "why": "The subject goes between would and like."
+    },
+    {
+      "w": "Does she would like a ticket?",
+      "r": "Would she like a ticket?",
+      "why": "Would makes its own questions; no does."
+    },
+    {
+      "w": "I'd like to can drive.",
+      "r": "I'd like to be able to drive.",
+      "why": "Can has no infinitive; use be able to."
+    },
+    {
+      "w": "We would liked to stay.",
+      "r": "We would like to stay.",
+      "why": "Use like, not liked, after would."
+    },
+    {
+      "w": "I'd like that you help me.",
+      "r": "I'd like you to help me.",
+      "why": "Use would like + person + to + verb."
+    },
+    {
+      "w": "Would you like to a sandwich?",
+      "r": "Would you like a sandwich?",
+      "why": "Use to only before a verb, not before a noun."
+    }
+  ],
+  "tips": [
+    "Polite formula: I'd like + thing + please. Use it every time you order.",
+    "Would like = want now; like = enjoy in general. Do you like...? asks about taste; Would you like...? offers.",
+    "After would like comes a noun or to + verb, never -ing.",
+    "Answer offers with Yes, please or No, thank you, not Yes, I like."
+  ],
+  "compare": [
+    {
+      "a": "Do you like tea?",
+      "b": "Would you like a tea?",
+      "n": "General taste versus an offer right now."
+    },
+    {
+      "a": "I like travelling.",
+      "b": "I'd like to travel to Peru.",
+      "n": "Like + -ing = general enjoyment; would like + to = a specific wish."
+    },
+    {
+      "a": "I want the bill.",
+      "b": "I'd like the bill, please.",
+      "n": "Both have the same meaning, but would like is much more polite."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "I'd like ___ a table for four, please.",
+      "o": [
+        "to book",
+        "booking",
+        "book",
+        "books"
+      ],
+      "a": 0,
+      "why": "Would like + to + base verb."
+    },
+    {
+      "q": "___ you like some coffee?",
+      "o": [
+        "Would",
+        "Do",
+        "Are",
+        "Will"
+      ],
+      "a": 0,
+      "why": "Offers use Would you like...?"
+    },
+    {
+      "q": "She ___ to visit Canada one day.",
+      "o": [
+        "would likes",
+        "like",
+        "would like",
+        "woulds like"
+      ],
+      "a": 2,
+      "why": "Would like never takes -s."
+    },
+    {
+      "q": "'Would you like a biscuit?' '___'",
+      "o": [
+        "Yes, I like.",
+        "Yes, I do.",
+        "Yes, I'd.",
+        "Yes, please."
+      ],
+      "a": 3,
+      "why": "Answer offers with Yes, please."
+    },
+    {
+      "q": "Which sentence is an offer?",
+      "o": [
+        "Do you like chocolate?",
+        "Would you like some chocolate?",
+        "You like chocolate.",
+        "I like chocolate."
+      ],
+      "a": 1,
+      "why": "Would you like...? makes an offer."
+    },
+    {
+      "q": "What ___ to eat tonight?",
+      "o": [
+        "you would like",
+        "would you like",
+        "do you would like",
+        "would like you"
+      ],
+      "a": 1,
+      "why": "Wh-word + would + subject + like."
+    },
+    {
+      "q": "I wouldn't like ___ in a cold country.",
+      "o": [
+        "live",
+        "living",
+        "lives",
+        "to live"
+      ],
+      "a": 3,
+      "why": "Wouldn't like + to + base verb."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "I'd like going home.",
+        "I'd like go home.",
+        "I'd like to go home.",
+        "I'd likes to go home."
+      ],
+      "a": 2,
+      "why": "Would like + to + base verb."
+    },
+    {
+      "q": "'Would you like to come with us?' 'Yes, I ___.'",
+      "o": [
+        "would",
+        "like",
+        "do",
+        "'d"
+      ],
+      "a": 0,
+      "why": "Short answer: Yes, I would (no contraction)."
+    },
+    {
+      "q": "What does 'I'd like' mean?",
+      "o": [
+        "I liked",
+        "I would like",
+        "I did like",
+        "I had like"
+      ],
+      "a": 1,
+      "why": "'d like is the short form of would like."
+    },
+    {
+      "q": "Which is the most polite in a restaurant?",
+      "o": [
+        "Give me the fish.",
+        "I want the fish.",
+        "Fish!",
+        "I'd like the fish, please."
+      ],
+      "a": 3,
+      "why": "I'd like ..., please is polite."
+    },
+    {
+      "q": "'Do you like football?' '___'",
+      "o": [
+        "Yes, please.",
+        "No, thanks.",
+        "Yes, I do.",
+        "Yes, I would."
+      ],
+      "a": 2,
+      "why": "Do you like asks about general taste: Yes, I do."
+    },
+    {
+      "q": "We'd like ___ two tickets for the 8 o'clock film.",
+      "o": [
+        "buying",
+        "to buy",
+        "buy",
+        "bought"
+      ],
+      "a": 1,
+      "why": "Would like + to + base verb."
+    },
+    {
+      "q": "Which question is correct?",
+      "o": [
+        "Would like you a drink?",
+        "You would like a drink?",
+        "Would you like a drink?",
+        "Do you would like a drink?"
+      ],
+      "a": 2,
+      "why": "Would + subject + like."
+    },
+    {
+      "q": "My parents ___ to meet you.",
+      "o": [
+        "would like",
+        "would likes",
+        "would to like",
+        "woulds like"
+      ],
+      "a": 0,
+      "why": "Would like is the same for all subjects."
+    },
+    {
+      "q": "'Would you like more soup?' '___, I'm full.'",
+      "o": [
+        "Yes, please",
+        "No, thank you",
+        "Yes, I would",
+        "No, I like"
+      ],
+      "a": 1,
+      "why": "I'm full shows a polite refusal."
+    },
+    {
+      "q": "I'd like you ___ me with this box.",
+      "o": [
+        "help",
+        "helping",
+        "that you help",
+        "to help"
+      ],
+      "a": 3,
+      "why": "Would like + person + to + verb."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Would you like to a tea?",
+        "Would you like to have a tea?",
+        "Would you like having a tea?",
+        "Would you liking a tea?"
+      ],
+      "a": 1,
+      "why": "Would like + to + base verb (have)."
+    },
+    {
+      "q": "He ___ like to work from home.",
+      "o": [
+        "don't would",
+        "doesn't would",
+        "wouldn't",
+        "not would"
+      ],
+      "a": 2,
+      "why": "The negative is wouldn't like."
+    },
+    {
+      "q": "Where ___ to go this summer?",
+      "o": [
+        "you would like",
+        "do you like",
+        "would like you",
+        "would you like"
+      ],
+      "a": 3,
+      "why": "Wh-word + would + you + like + to."
+    }
+  ],
+  "video": {
+    "hook": "Two words can make you sound rude or charming in English. Which do you use when you order coffee?",
+    "story": "Two customers walk into a café. The first shouts, 'I want coffee!' The barista frowns and makes it very, very slowly. The second smiles: 'I'd like a coffee, please.' She gets a free cookie and a heart in her latte foam. Same coffee, different magic words.",
+    "mnemonic": "Want is a shout; I'd like is a smile.",
+    "outro": "I'd like + thing, or I'd like + to + verb. Polite, simple, powerful."
+  }
+}

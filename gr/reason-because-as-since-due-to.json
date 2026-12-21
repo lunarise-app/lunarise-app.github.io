@@ -1,0 +1,491 @@
+{
+  "id": "reason-because-as-since-due-to",
+  "title": "Reason: because, as, since, due to",
+  "level": "B1",
+  "cat": "Clauses",
+  "summary": "Because, as and since introduce a reason clause (subject + verb), while because of, due to and owing to are followed by a noun or -ing form.",
+  "teacher": [
+    "Every day, people ask you 'Why?' Why are you late? Why did you choose this job? Why are prices going up? To answer, you need a toolbox of reason words: because, as, since, because of and due to. They help you explain, justify and argue, which is exactly what you do in emails, meetings and IELTS essays. Choosing the right one also makes you sound more precise and more natural.",
+    "Let's look at the meaning. Because is the most common and the strongest; it puts the focus on the reason, often new information: 'I'm late because my bus broke down.' As and since are a bit more formal and usually give a reason the listener already knows or can guess: 'As it's raining, let's stay in.' 'Since you're here, can you help me?' Because of, due to and owing to mean the same, but they're followed by a noun, not a full clause.",
+    "Here's how to build them. Because, as and since are followed by a subject and a verb: 'because the traffic was heavy'. Because of, due to and owing to are followed by a noun or noun phrase: 'because of the heavy traffic', 'due to the bad weather'. Position matters too: because usually comes in the middle of the sentence; as and since usually come at the beginning, followed by a comma: 'Since the shop was closed, we went home.'",
+    "Now the tricky points. 'Because of' and 'because' are not the same: 'because of the rain' but 'because it was raining'. Due to traditionally follows the verb be: 'The delay was due to a technical problem', though in modern English it's also used like because of: 'The flight was cancelled due to fog.' Watch out, too, because since can also mean 'from a time in the past', as in 'since 2019', and as can mean 'while' or 'like'. Context will tell you which meaning is intended.",
+    "Practise by answering ten 'why' questions about your life using a different word each time: 'I study English because...', 'As I work from home, I...', 'Due to the high rent, I...'. Mix clauses and nouns. In a week you'll switch between them easily, and your explanations will sound clear, logical and professional."
+  ],
+  "uses": [
+    {
+      "t": "Because + clause",
+      "d": "The most common way to give a reason; focus on the reason.",
+      "e": "I didn't call you because my phone was dead."
+    },
+    {
+      "t": "As / since + clause",
+      "d": "A known or obvious reason, often at the start.",
+      "e": "As it was late, we took a taxi home."
+    },
+    {
+      "t": "Because of + noun",
+      "d": "Gives a reason with a noun or -ing form.",
+      "e": "The match was postponed because of the storm."
+    },
+    {
+      "t": "Due to / owing to + noun",
+      "d": "More formal; common in announcements and reports.",
+      "e": "The train is delayed due to a signal failure."
+    },
+    {
+      "t": "Be + due to",
+      "d": "Due to after be, meaning 'caused by'.",
+      "e": "The rise in prices is due to higher energy costs."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Main clause + because / as / since + subject + verb, or + because of / due to + noun",
+      "e": "We stayed inside because of the heat."
+    },
+    {
+      "k": "-",
+      "f": "Negative clause + because + clause, or because + negative clause",
+      "e": "She didn't come to the party because she wasn't feeling well."
+    },
+    {
+      "k": "?",
+      "f": "Question + because / because of + ...? / Why + question? — Because + clause.",
+      "e": "Did you leave early because of the traffic?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "Followed by",
+      "Style",
+      "Example"
+    ],
+    "rows": [
+      [
+        "because",
+        "subject + verb",
+        "neutral",
+        "because it was cold"
+      ],
+      [
+        "as / since",
+        "subject + verb",
+        "slightly formal",
+        "As it was cold, ..."
+      ],
+      [
+        "because of",
+        "noun / -ing",
+        "neutral",
+        "because of the cold"
+      ],
+      [
+        "due to",
+        "noun / -ing",
+        "formal",
+        "due to the cold weather"
+      ],
+      [
+        "owing to",
+        "noun / -ing",
+        "formal",
+        "owing to the cold weather"
+      ]
+    ]
+  },
+  "signals": [
+    "because",
+    "as",
+    "since",
+    "because of",
+    "due to",
+    "owing to",
+    "the reason is that",
+    "that's why",
+    "so"
+  ],
+  "examples": {
+    "pos": [
+      "I'm learning Korean because I want to work in Seoul.",
+      "As it's your birthday, I'll pay for dinner.",
+      "Since you've finished your work, you can go home early.",
+      "The concert was cancelled because of the storm.",
+      "Our flight was delayed due to heavy fog.",
+      "Owing to high demand, tickets sold out in an hour.",
+      "His success is due to years of hard work."
+    ],
+    "neg": [
+      "I didn't go to work because I had a fever.",
+      "As we don't have much time, let's start now.",
+      "Since the shop wasn't open, we went to the market instead.",
+      "We couldn't swim because of the strong currents.",
+      "The event won't take place due to the lack of funding.",
+      "He didn't get the job because he arrived late for the interview.",
+      "Owing to the rain, the match didn't finish."
+    ],
+    "q": [
+      "Are you tired because you worked late?",
+      "Was the train late because of the snow?",
+      "Why are you studying English?",
+      "Is the delay due to the weather?",
+      "Did they move abroad because of their jobs?",
+      "Since you're going to the shop, could you buy some milk?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "We stayed at home because of it was raining.",
+      "r": "We stayed at home because it was raining.",
+      "why": "Because + clause; because of + noun."
+    },
+    {
+      "w": "We stayed at home because the rain.",
+      "r": "We stayed at home because of the rain.",
+      "why": "Before a noun, use because of."
+    },
+    {
+      "w": "The flight was cancelled due to it was foggy.",
+      "r": "The flight was cancelled due to the fog.",
+      "why": "Due to is followed by a noun, not a clause."
+    },
+    {
+      "w": "Because I was tired. I went to bed.",
+      "r": "Because I was tired, I went to bed.",
+      "why": "A because-clause can't stand alone in writing."
+    },
+    {
+      "w": "As it was late so we took a taxi.",
+      "r": "As it was late, we took a taxi.",
+      "why": "Don't use as and so together."
+    },
+    {
+      "w": "Because he was ill, so he stayed home.",
+      "r": "Because he was ill, he stayed home.",
+      "why": "Use because or so, not both."
+    },
+    {
+      "w": "I was late because of I missed the bus.",
+      "r": "I was late because I missed the bus.",
+      "why": "Because (not because of) + clause."
+    },
+    {
+      "w": "Owing to the traffic was bad, we were late.",
+      "r": "Owing to the bad traffic, we were late.",
+      "why": "Owing to + noun phrase."
+    },
+    {
+      "w": "Since it is raining, so we'll stay in.",
+      "r": "Since it is raining, we'll stay in.",
+      "why": "Since already shows the reason; remove so."
+    },
+    {
+      "w": "The delay was because of the weather was bad.",
+      "r": "The delay was because of the bad weather.",
+      "why": "Because of + noun phrase."
+    },
+    {
+      "w": "He failed due to he didn't study.",
+      "r": "He failed because he didn't study.",
+      "why": "Use because before a clause."
+    },
+    {
+      "w": "I like her because of she is kind.",
+      "r": "I like her because she is kind.",
+      "why": "Because + subject + verb."
+    },
+    {
+      "w": "Due to of the strike, schools are closed.",
+      "r": "Due to the strike, schools are closed.",
+      "why": "Due to, not due to of."
+    },
+    {
+      "w": "Thanks to the rain, the match was cancelled.",
+      "r": "Because of the rain, the match was cancelled.",
+      "why": "Thanks to is usually for positive results."
+    },
+    {
+      "w": "As the result of the storm, trees fell.",
+      "r": "As a result of the storm, trees fell.",
+      "why": "The fixed phrase is as a result of."
+    },
+    {
+      "w": "Why you are late? Because the bus.",
+      "r": "Why are you late? Because of the bus.",
+      "why": "Question word order, and because of + noun."
+    },
+    {
+      "w": "Because of to be ill, she missed class.",
+      "r": "Because of being ill, she missed class.",
+      "why": "Because of + -ing, not to-infinitive."
+    },
+    {
+      "w": "Since that you're here, help me.",
+      "r": "Since you're here, help me.",
+      "why": "Don't add that after since."
+    },
+    {
+      "w": "The reason is because the shop was closed.",
+      "r": "The reason is that the shop was closed.",
+      "why": "Use the reason is that in good English."
+    },
+    {
+      "w": "I'm happy due to I passed the exam.",
+      "r": "I'm happy because I passed the exam.",
+      "why": "Due to can't be followed by a clause."
+    }
+  ],
+  "tips": [
+    "Clause or noun? because / as / since + clause; because of / due to / owing to + noun.",
+    "Never mix because and so, or as and so, in the same sentence.",
+    "New, important reason? Use because. Known reason at the start? Use as or since.",
+    "In formal emails and announcements, due to and owing to sound professional.",
+    "Quick test: if a verb follows, delete 'of'. If a noun follows, add 'of'."
+  ],
+  "compare": [
+    {
+      "a": "We left because it was raining.",
+      "b": "We left because of the rain.",
+      "n": "Because + clause versus because of + noun."
+    },
+    {
+      "a": "Since it's late, let's go home.",
+      "b": "I've lived here since 2018.",
+      "n": "Since = because versus since = from a time in the past."
+    },
+    {
+      "a": "As you know, the office is closed.",
+      "b": "As the office is closed, we'll meet online.",
+      "n": "As = like (as you know) versus as = because."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "I'm tired ___ I didn't sleep well.",
+      "o": [
+        "due to",
+        "because of",
+        "because",
+        "owing to"
+      ],
+      "a": 2,
+      "why": "Because + clause."
+    },
+    {
+      "q": "The match was cancelled ___ the rain.",
+      "o": [
+        "because",
+        "since",
+        "as",
+        "because of"
+      ],
+      "a": 3,
+      "why": "Because of + noun."
+    },
+    {
+      "q": "___ it's late, let's order a pizza.",
+      "o": [
+        "Because of",
+        "Due to",
+        "Owing to",
+        "As"
+      ],
+      "a": 3,
+      "why": "As + clause at the start."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Because it was cold, so we stayed in.",
+        "Because of it was cold, we stayed in.",
+        "Because it was cold, we stayed in.",
+        "Due to it was cold, we stayed in."
+      ],
+      "a": 2,
+      "why": "Because + clause, without so."
+    },
+    {
+      "q": "The train is delayed ___ a technical problem.",
+      "o": [
+        "because",
+        "as",
+        "due to",
+        "since"
+      ],
+      "a": 2,
+      "why": "Due to + noun phrase."
+    },
+    {
+      "q": "___ you're here, could you help me move this table?",
+      "o": [
+        "Since",
+        "Because of",
+        "Due to",
+        "Owing to"
+      ],
+      "a": 0,
+      "why": "Since + clause for a known reason."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "I was late because I missed the bus.",
+        "I was late because of I missed the bus.",
+        "I was late due to I missed the bus.",
+        "I was late owing to I missed the bus."
+      ],
+      "a": 0,
+      "why": "Because + clause."
+    },
+    {
+      "q": "The company's success is ___ its excellent staff.",
+      "o": [
+        "due to",
+        "since",
+        "as",
+        "because"
+      ],
+      "a": 0,
+      "why": "Be + due to + noun."
+    },
+    {
+      "q": "___ heavy snow, the airport was closed.",
+      "o": [
+        "Because",
+        "Owing to",
+        "As",
+        "Since"
+      ],
+      "a": 1,
+      "why": "Owing to + noun phrase."
+    },
+    {
+      "q": "Which word can mean both 'because' and 'from a time in the past'?",
+      "o": [
+        "as",
+        "since",
+        "due to",
+        "because"
+      ],
+      "a": 1,
+      "why": "Since 2019 / since you're here."
+    },
+    {
+      "q": "He couldn't sleep ___ the noise from the street.",
+      "o": [
+        "because of",
+        "because",
+        "as",
+        "since"
+      ],
+      "a": 0,
+      "why": "Because of + noun."
+    },
+    {
+      "q": "Which sentence is NOT correct?",
+      "o": [
+        "We left early because we were tired.",
+        "We left early because of tiredness.",
+        "We left early due to we were tired.",
+        "As we were tired, we left early."
+      ],
+      "a": 2,
+      "why": "Due to can't be followed by a clause."
+    },
+    {
+      "q": "'Why are you smiling?' '___ I got the job!'",
+      "o": [
+        "Because of",
+        "Because",
+        "Due to",
+        "Owing"
+      ],
+      "a": 1,
+      "why": "Because + clause in a short spoken answer."
+    },
+    {
+      "q": "The reason for the delay is ___ the pilot was ill.",
+      "o": [
+        "because of",
+        "that",
+        "due to",
+        "owing"
+      ],
+      "a": 1,
+      "why": "The reason is that + clause."
+    },
+    {
+      "q": "Which is the most formal?",
+      "o": [
+        "because",
+        "'cause",
+        "because of",
+        "owing to"
+      ],
+      "a": 3,
+      "why": "Owing to is typical of formal English."
+    },
+    {
+      "q": "She missed the class ___ being ill.",
+      "o": [
+        "because",
+        "since",
+        "as",
+        "because of"
+      ],
+      "a": 3,
+      "why": "Because of + -ing."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "As it was raining so we took the car.",
+        "As of the rain, we took the car.",
+        "As it was raining, we took the car.",
+        "As it was raining. We took the car."
+      ],
+      "a": 2,
+      "why": "As + clause + comma, without so."
+    },
+    {
+      "q": "Prices have risen ___ higher fuel costs.",
+      "o": [
+        "because",
+        "due to",
+        "since",
+        "as"
+      ],
+      "a": 1,
+      "why": "Due to + noun phrase."
+    },
+    {
+      "q": "We didn't go out ___ we were too tired.",
+      "o": [
+        "due to",
+        "because of",
+        "owing to",
+        "because"
+      ],
+      "a": 3,
+      "why": "Because + clause."
+    },
+    {
+      "q": "Where does 'as' (meaning because) usually go?",
+      "o": [
+        "At the start of the sentence, followed by a comma",
+        "Only at the very end",
+        "Only in questions",
+        "Before a noun"
+      ],
+      "a": 0,
+      "why": "As-reason clauses usually come first."
+    }
+  ],
+  "video": {
+    "hook": "Why are you late? 'Because the traffic!' Hmm... something's missing. Can you spot it?",
+    "story": "Think of reason words as two types of plugs. Because, as and since are big plugs: they only fit a full sentence socket with a subject and a verb. Because of, due to and owing to are small plugs: they only fit a noun socket. Push a big plug into a small socket, 'because the traffic', and sparks fly! Add 'of', and the light switches on.",
+    "mnemonic": "Clause? Because! Noun? Because OF, due to, owing to: done!",
+    "outro": "Because + clause, because of + noun. Plug in the right reason!"
+  }
+}

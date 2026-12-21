@@ -1,0 +1,127 @@
+{
+  "id": "purpose-so-that-in-order-to",
+  "title": "Purpose: so that, in order to",
+  "level": "B1",
+  "cat": "Clauses",
+  "summary": "Purpose expressions such as to, in order to, so as to and so that explain why someone does something: I saved money so that I could travel.",
+  "teacher": [
+    "Every action has a reason behind it, and people love to ask 'Why?' When you explain why you are learning English, why you left early or why you saved your salary, you need a way to show purpose. 'I'm learning English to get a better job.' 'I left early so that I wouldn't miss the train.' These small structures make your speaking logical and clear, and examiners in tests like IELTS notice them immediately.",
+    "The meaning is simple: purpose answers the question 'What for?' or 'Why?' The easiest form is just to + base verb: 'I went to the shop to buy milk.' In order to and so as to mean exactly the same thing but sound a little more formal and careful: 'We changed the design in order to reduce costs.' So that is different in form, because it introduces a full clause with its own subject and verb.",
+    "Let's build them step by step. With to, in order to and so as to, add the base verb: 'She studies at night in order to pass the exam.' For the negative, put not before to: 'in order not to forget' or 'so as not to wake the baby.' With so that, add a subject and usually a modal: can or will for the present and future, could or would for the past. 'I'll send the file now so that you can check it tonight.' 'He whispered so that nobody would hear.'",
+    "Now the tricky points. First, never say 'for to do' or 'for buy': 'I came here for study' is wrong; say 'to study'. Use for + noun instead: 'I came here for a meeting.' Second, a simple 'not to' alone for purpose sounds unnatural: say 'in order not to' or 'so as not to', or use so that + won't/wouldn't. Third, use so that when the subject changes: 'I gave her my number so that she could call me.' In speech, natives often drop that: 'Speak louder so we can hear you.'",
+    "My advice is to practise by explaining your own day. Why did you get up early? Why do you use this app? Answer each question with to, in order to and so that, and notice how so that lets you add a second person to the story. Once these patterns feel automatic, your explanations will sound organised, mature and convincing. Well done for getting this far!"
+  ],
+  "uses": [
+    {"t": "Simple purpose with to", "d": "The most common, neutral way to give a reason for an action.", "e": "I opened the window to get some fresh air."},
+    {"t": "Formal purpose with in order to / so as to", "d": "A slightly more formal or emphatic way to state purpose.", "e": "The company cut prices in order to attract new customers."},
+    {"t": "Negative purpose", "d": "Use in order not to, so as not to or so that + won't/wouldn't.", "e": "We spoke quietly so as not to disturb the other passengers."},
+    {"t": "Purpose with a different subject", "d": "So that + subject + modal is needed when another person is involved.", "e": "I printed the tickets so that my parents could see the seat numbers."},
+    {"t": "Purpose of a thing with for", "d": "For + noun or for + -ing explains what something is used for.", "e": "This knife is for cutting bread."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Main clause + to / in order to / so as to + base verb, or + so that + subject + can/could/will/would + verb", "e": "I moved closer to the stage so that I could see better."},
+    {"k": "-", "f": "Main clause + in order not to / so as not to + base verb, or + so that + subject + won't/wouldn't + verb", "e": "She set two alarms so as not to oversleep."},
+    {"k": "?", "f": "Why + auxiliary + subject + verb? / Did you ... in order to / so that ...?", "e": "Did you take the job so that you could live closer to your family?"}
+  ],
+  "table": {
+    "head": ["", "Structure", "Example"],
+    "rows": [
+      ["to", "to + base verb", "I called to say thank you."],
+      ["in order to", "in order (not) to + base verb", "He trains daily in order to stay fit."],
+      ["so as to", "so as (not) to + base verb", "Leave now so as not to be late."],
+      ["so that (present/future)", "so that + subject + can / will", "I'll write it down so that I won't forget."],
+      ["so that (past)", "so that + subject + could / would", "She left a note so that we would know."],
+      ["for", "for + noun / -ing (function)", "This app is for tracking your sleep."]
+    ]
+  },
+  "signals": ["to", "in order to", "so as to", "so that", "in order not to", "so as not to", "for + noun", "Why?", "What for?"],
+  "examples": {
+    "pos": [
+      "I'm saving money to buy a new laptop.",
+      "She joined a speaking club in order to improve her fluency.",
+      "We booked the tickets early so as to get the best seats.",
+      "He turned on the subtitles so that his grandmother could follow the film.",
+      "I'll charge my phone now so that it will be ready for the trip.",
+      "They moved to a bigger flat so that the children could have their own rooms.",
+      "Many students record their lectures in order to review them later."
+    ],
+    "neg": [
+      "I wrote the password down in order not to forget it.",
+      "She left the office quietly so as not to disturb anyone.",
+      "We took a taxi so that we wouldn't miss our flight.",
+      "Turn your camera off so that the connection doesn't freeze.",
+      "He never eats late in the evening so as not to sleep badly.",
+      "I backed up my files so that I wouldn't lose my work.",
+      "Please wear a helmet in order not to get hurt."
+    ],
+    "q": [
+      "Why did you go to the bank?",
+      "Did you take the course in order to get a promotion?",
+      "Should we leave now so that we can avoid the traffic?",
+      "What do you use this app for?",
+      "Did she call you so that you would remember the meeting?",
+      "Are you learning Spanish to travel or to work?"
+    ]
+  },
+  "mistakes": [
+    {"w": "I came to London for study English.", "r": "I came to London to study English.", "why": "Use to + base verb for purpose, not for + verb."},
+    {"w": "She went to the shop for to buy bread.", "r": "She went to the shop to buy bread.", "why": "Never use for to; just use to."},
+    {"w": "I left early so that I can catch the train.", "r": "I left early so that I could catch the train.", "why": "In a past context, use could or would after so that."},
+    {"w": "He studies hard in order to he passes the exam.", "r": "He studies hard in order to pass the exam.", "why": "In order to is followed by a base verb, not a subject."},
+    {"w": "We whispered so that the baby not wake up.", "r": "We whispered so that the baby wouldn't wake up.", "why": "So that needs a full clause with a modal: wouldn't wake."},
+    {"w": "I set an alarm in order to not forget.", "r": "I set an alarm in order not to forget.", "why": "Not goes before to: in order not to."},
+    {"w": "She spoke slowly so as to we could understand.", "r": "She spoke slowly so that we could understand.", "why": "Use so that, not so as to, before a new subject."},
+    {"w": "I gave him my number in order to he could call me.", "r": "I gave him my number so that he could call me.", "why": "With a different subject, use so that + clause."},
+    {"w": "I'm going to the gym for getting fit.", "r": "I'm going to the gym to get fit.", "why": "For a person's purpose, use to + verb, not for + -ing."},
+    {"w": "He saved money so that buy a car.", "r": "He saved money to buy a car.", "why": "So that needs a subject and verb; otherwise use to."},
+    {"w": "I study English for to get a job abroad.", "r": "I study English to get a job abroad.", "why": "For to is never correct in modern English."},
+    {"w": "Take an umbrella so as not get wet.", "r": "Take an umbrella so as not to get wet.", "why": "The full form is so as not to + base verb."},
+    {"w": "I turned the music down so that my neighbours can sleep last night.", "r": "I turned the music down so that my neighbours could sleep last night.", "why": "Past situation: use could after so that."},
+    {"w": "We left early in order that to avoid traffic.", "r": "We left early in order to avoid traffic.", "why": "Do not mix in order that with to."},
+    {"w": "She went to Paris to studying art.", "r": "She went to Paris to study art.", "why": "After to of purpose, use the base verb, not -ing."},
+    {"w": "I'm calling for ask about the job.", "r": "I'm calling to ask about the job.", "why": "Purpose of an action uses to + verb."},
+    {"w": "He wore a coat so that not to feel cold.", "r": "He wore a coat so as not to feel cold.", "why": "So that does not combine with not to; use so as not to."},
+    {"w": "I'll text you so that you will can find the café.", "r": "I'll text you so that you can find the café.", "why": "Never put two modals together; use can alone."},
+    {"w": "They closed the road in order for repair it.", "r": "They closed the road in order to repair it.", "why": "In order is followed by to + base verb."},
+    {"w": "This tool is to cut metal for.", "r": "This tool is for cutting metal.", "why": "To describe a thing's function, use for + -ing."}
+  ],
+  "tips": [
+    "Ask yourself: same subject? Use to or in order to. New subject? Use so that.",
+    "Never write 'for to' or 'for + base verb' for purpose. Think: for + noun, to + verb.",
+    "Negative purpose loves the full forms: in order not to, so as not to.",
+    "After so that, match the time: can/will for now and the future, could/would for the past."
+  ],
+  "compare": [
+    {"a": "I went to the station to meet my aunt.", "b": "I went to the station so that my aunt wouldn't have to wait alone.", "n": "To keeps the same subject; so that introduces a new subject and a modal."},
+    {"a": "I came here for a job interview.", "b": "I came here to have a job interview.", "n": "For is followed by a noun; to is followed by a verb."},
+    {"a": "She left early in order not to miss the bus.", "b": "She left early so that she wouldn't miss the bus.", "n": "Both express negative purpose; so that is more flexible but longer."}
+  ],
+  "quiz": [
+    {"q": "I went to the pharmacy ___ some painkillers.", "o": ["for buy", "to buy", "for to buy", "buying"], "a": 1, "why": "Purpose of an action: to + base verb."},
+    {"q": "She whispered ___ nobody could hear her.", "o": ["so that", "in order to", "so as to", "for"], "a": 0, "why": "A new subject (nobody) needs so that + clause."},
+    {"q": "We left early ___ miss the start of the film.", "o": ["so as to not", "in order to not", "so as not to", "for not"], "a": 2, "why": "The correct negative form is so as not to."},
+    {"q": "He saved every month so that he ___ buy a car.", "o": ["can to", "will could", "buys", "could"], "a": 3, "why": "Past context after so that: could + base verb."},
+    {"q": "Which sentence is correct?", "o": ["I study hard for pass my exams.", "I study hard in order to pass my exams.", "I study hard so that pass my exams.", "I study hard for to pass my exams."], "a": 1, "why": "In order to + base verb is correct."},
+    {"q": "This drawer is ___ keeping important documents.", "o": ["for", "to", "so that", "in order"], "a": 0, "why": "For + -ing describes the function of a thing."},
+    {"q": "I'll write the address down so that I ___ forget it.", "o": ["wouldn't", "not", "won't", "don't to"], "a": 2, "why": "Future context: so that + won't."},
+    {"q": "Which sentence is correct?", "o": ["She took notes in order to not forget.", "She took notes in order not forget.", "She took notes so as not forget.", "She took notes in order not to forget."], "a": 3, "why": "Not comes before to: in order not to."},
+    {"q": "I gave my brother a key ___ he could get in.", "o": ["in order to", "so that", "so as to", "for"], "a": 1, "why": "Different subject: so that + he could."},
+    {"q": "The government raised taxes ___ fund new hospitals.", "o": ["in order to", "so that", "for", "in order that"], "a": 0, "why": "Same subject + base verb: in order to."},
+    {"q": "I came to this city ___ a conference.", "o": ["to", "so that", "for", "in order to"], "a": 2, "why": "Before a noun, use for."},
+    {"q": "Which sentence is correct?", "o": ["Speak louder so that everyone can hear you.", "Speak louder in order to everyone hear you.", "Speak louder so as everyone hears you.", "Speak louder for everyone can hear you."], "a": 0, "why": "So that + subject + can is correct."},
+    {"q": "We booked early ___ we would get good seats.", "o": ["so as to", "in order to", "for", "so that"], "a": 3, "why": "A clause with a subject follows so that."},
+    {"q": "She put on sunscreen ___ get burnt.", "o": ["so that not", "so as not to", "for not", "in order to not"], "a": 1, "why": "So as not to + base verb is the correct negative."},
+    {"q": "I'm calling ___ about the flat you advertised.", "o": ["for ask", "to asking", "for asking", "to ask"], "a": 3, "why": "Purpose of a call: to + base verb."},
+    {"q": "He turned off his phone so that it ___ ring during the exam.", "o": ["wouldn't", "doesn't to", "not", "won't to"], "a": 0, "why": "Past context: so that + wouldn't."},
+    {"q": "Which word can replace 'in order to' in 'I left early in order to catch the bus'?", "o": ["for", "so that", "so as to", "that"], "a": 2, "why": "So as to has the same structure and meaning."},
+    {"q": "Which sentence is correct?", "o": ["I need a bag to carrying my books.", "I need a bag for carry my books.", "I need a bag to carry my books.", "I need a bag so that carry my books."], "a": 2, "why": "To + base verb expresses purpose."},
+    {"q": "Turn the heating on so that the room ___ warm when guests arrive.", "o": ["is being", "will be", "would to be", "be"], "a": 1, "why": "Future context after so that: will be."},
+    {"q": "She moved to Seoul ___ learn Korean.", "o": ["for", "so that", "that", "in order to"], "a": 3, "why": "Same subject + base verb: in order to."}
+  ],
+  "video": {
+    "hook": "Why are you watching this video? Whatever your answer is, you need a purpose structure to say it!",
+    "story": "Grandma bakes forty cookies. Why? To feed the family. Why forty? So that nobody fights over the last one. Why does she hide ten in a tin? So as not to run out before Sunday. Grandma is a purpose machine: every action has a to, an in order to or a so that.",
+    "mnemonic": "Same person? Use TO. New person? SO THAT they can go!",
+    "outro": "To + verb for your own purpose, so that + clause when someone else is involved."
+  }
+}

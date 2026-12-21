@@ -1,0 +1,479 @@
+{
+  "id": "indirect-questions",
+  "title": "Indirect questions",
+  "level": "B1",
+  "cat": "Clauses",
+  "summary": "Indirect questions are polite questions inside another phrase, like 'Could you tell me where the station is?'; they use normal statement word order, without do, does or did.",
+  "teacher": [
+    "Imagine you're in London and you need help. You could stop someone and say, 'Where is the station?' That's correct, but it can sound a little direct. Now try, 'Excuse me, could you tell me where the station is?' Much more polite! That's an indirect question. They are essential when you talk to strangers, customers, receptionists and teachers, and they're a big part of sounding friendly and professional in English.",
+    "An indirect question is a normal question placed inside an introductory phrase. Common openings are: Could you tell me..., Do you know..., I'd like to know..., I was wondering..., Can you remember..., and I'm not sure... The meaning doesn't change; only the tone becomes softer and more polite. You'll also use them when you're thinking aloud: 'I wonder why she hasn't called.'",
+    "Building them has one golden rule: after the opening phrase, use statement word order. The subject comes before the verb. 'Where is the bank?' becomes 'Do you know where the bank is?' 'What time does the film start?' becomes 'Could you tell me what time the film starts?' Notice that does disappears, and the -s goes back onto the main verb. For yes/no questions, use if or whether: 'Is it open?' becomes 'Do you know if it's open?'",
+    "Now watch the punctuation and the traps. If the opening phrase is a question, finish with a question mark: 'Do you know where he lives?' If it's a statement, use a full stop: 'I wonder where he lives.' The most common mistake is keeping the question order: 'Can you tell me where is the toilet?' sounds natural to many learners, but it's wrong. Also, don't forget if or whether for yes/no questions; 'Do you know is she coming?' is incorrect.",
+    "Here's a simple routine: every time you think of a direct question today, rewrite it starting with 'Could you tell me...' or 'Do you know...'. Say it out loud. 'How much is this?' becomes 'Could you tell me how much this is?' After a week, polite questions will come out automatically, and you'll sound confident in every shop, office and hotel."
+  ],
+  "uses": [
+    {
+      "t": "Polite requests for information",
+      "d": "Softer than direct questions, especially with strangers.",
+      "e": "Could you tell me where the nearest pharmacy is?"
+    },
+    {
+      "t": "Formal situations",
+      "d": "Useful at work, in emails and with customers.",
+      "e": "I'd like to know when my order will arrive."
+    },
+    {
+      "t": "Yes/no indirect questions",
+      "d": "Use if or whether.",
+      "e": "Do you know if this seat is free?"
+    },
+    {
+      "t": "Thinking aloud",
+      "d": "With I wonder, I'm not sure, I don't know.",
+      "e": "I wonder what time it is in New York."
+    },
+    {
+      "t": "Asking about memory",
+      "d": "With Can you remember, Have you any idea.",
+      "e": "Can you remember where we parked the car?"
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "I wonder / I'd like to know + wh-word / if + subject + verb",
+      "e": "I'd like to know how much the course costs."
+    },
+    {
+      "k": "-",
+      "f": "I don't know / I'm not sure + wh-word / if + subject + verb",
+      "e": "I'm not sure what time the meeting starts."
+    },
+    {
+      "k": "?",
+      "f": "Could you tell me / Do you know + wh-word / if + subject + verb?",
+      "e": "Do you know where Sarah lives?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "Direct question",
+      "Indirect question"
+    ],
+    "rows": [
+      [
+        "be",
+        "Where is the bank?",
+        "Do you know where the bank is?"
+      ],
+      [
+        "do / does",
+        "What time does it open?",
+        "Could you tell me what time it opens?"
+      ],
+      [
+        "did",
+        "Why did she leave?",
+        "I wonder why she left."
+      ],
+      [
+        "modal",
+        "How can I get there?",
+        "Can you tell me how I can get there?"
+      ],
+      [
+        "yes / no",
+        "Is he at home?",
+        "Do you know if he's at home?"
+      ]
+    ]
+  },
+  "signals": [
+    "Could you tell me",
+    "Do you know",
+    "I wonder",
+    "I'd like to know",
+    "Can you remember",
+    "I'm not sure",
+    "Have you any idea",
+    "I was wondering"
+  ],
+  "examples": {
+    "pos": [
+      "I wonder why the train is late again.",
+      "I'd like to know when the next bus leaves.",
+      "I'm curious about how you learned Chinese so fast.",
+      "She asked me where I bought my jacket.",
+      "I was wondering if you could help me with my CV.",
+      "I need to find out what documents I should bring.",
+      "Let me check whether the room is available."
+    ],
+    "neg": [
+      "I don't know where I left my glasses.",
+      "I'm not sure if the shop accepts cards.",
+      "He didn't tell me what time the party starts.",
+      "We have no idea how much the repairs will cost.",
+      "I can't remember whether I locked the door.",
+      "She doesn't understand why her flight was cancelled.",
+      "I don't know who sent me this message."
+    ],
+    "q": [
+      "Could you tell me where the toilets are?",
+      "Do you know what time the museum closes?",
+      "Can you remember who won the match last year?",
+      "Have you any idea how long the journey takes?",
+      "Do you know if there's a cash machine near here?",
+      "Could you tell me how I can get to the city centre?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "Can you tell me where is the station?",
+      "r": "Can you tell me where the station is?",
+      "why": "Use statement order: subject before verb."
+    },
+    {
+      "w": "Do you know what time does the film start?",
+      "r": "Do you know what time the film starts?",
+      "why": "Remove does and add -s to the verb."
+    },
+    {
+      "w": "I wonder why did she leave.",
+      "r": "I wonder why she left.",
+      "why": "Remove did and use the past form."
+    },
+    {
+      "w": "Do you know is he at home?",
+      "r": "Do you know if he's at home?",
+      "why": "Yes/no questions need if or whether."
+    },
+    {
+      "w": "I don't know where does he live.",
+      "r": "I don't know where he lives.",
+      "why": "No does in an indirect question."
+    },
+    {
+      "w": "Could you tell me how much costs this?",
+      "r": "Could you tell me how much this costs?",
+      "why": "Subject (this) before the verb (costs)."
+    },
+    {
+      "w": "I wonder where she lives?",
+      "r": "I wonder where she lives.",
+      "why": "The opening is a statement, so use a full stop."
+    },
+    {
+      "w": "Do you know where she lives.",
+      "r": "Do you know where she lives?",
+      "why": "The opening is a question, so use a question mark."
+    },
+    {
+      "w": "Can you tell me what is your name?",
+      "r": "Can you tell me what your name is?",
+      "why": "Statement order: your name is."
+    },
+    {
+      "w": "I'd like to know when will the results come out.",
+      "r": "I'd like to know when the results will come out.",
+      "why": "Subject before will."
+    },
+    {
+      "w": "Do you know that if the shop is open?",
+      "r": "Do you know if the shop is open?",
+      "why": "Don't use that and if together."
+    },
+    {
+      "w": "Could you tell me where can I park?",
+      "r": "Could you tell me where I can park?",
+      "why": "Subject before the modal can."
+    },
+    {
+      "w": "I don't know what does this word mean.",
+      "r": "I don't know what this word means.",
+      "why": "Remove does and add -s to mean."
+    },
+    {
+      "w": "Do you know who did call me?",
+      "r": "Do you know who called me?",
+      "why": "Who is the subject; no did."
+    },
+    {
+      "w": "Have you any idea how long does it take?",
+      "r": "Have you any idea how long it takes?",
+      "why": "No does; statement order."
+    },
+    {
+      "w": "I'm not sure has she finished.",
+      "r": "I'm not sure if she has finished.",
+      "why": "Add if and use statement order."
+    },
+    {
+      "w": "Can you tell me where the bus stop?",
+      "r": "Can you tell me where the bus stop is?",
+      "why": "Don't forget the verb is."
+    },
+    {
+      "w": "Do you know what time it does open?",
+      "r": "Do you know what time it opens?",
+      "why": "Use opens, without does."
+    },
+    {
+      "w": "I asked her where was she going.",
+      "r": "I asked her where she was going.",
+      "why": "Statement order in reported questions too."
+    },
+    {
+      "w": "Could you tell me whether is breakfast included?",
+      "r": "Could you tell me whether breakfast is included?",
+      "why": "Subject before is."
+    }
+  ],
+  "tips": [
+    "Polite opening + statement order. That's the whole recipe.",
+    "Do, does and did disappear! Give the -s or past form back to the main verb.",
+    "No question word? Add if or whether.",
+    "Punctuation follows the opening: Do you know...? / I wonder... .",
+    "Practise with 'Could you tell me...' in every shop and café."
+  ],
+  "compare": [
+    {
+      "a": "Where is the post office?",
+      "b": "Could you tell me where the post office is?",
+      "n": "Direct versus polite indirect; the verb moves to the end."
+    },
+    {
+      "a": "Does he like sushi?",
+      "b": "Do you know if he likes sushi?",
+      "n": "Yes/no question: add if, remove does, add -s."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Could you tell me where ___?",
+      "o": [
+        "is the station",
+        "the station is",
+        "does the station",
+        "the station does"
+      ],
+      "a": 1,
+      "why": "Statement order: subject + verb."
+    },
+    {
+      "q": "Do you know what time ___?",
+      "o": [
+        "does the shop close",
+        "the shop does close",
+        "closes the shop",
+        "the shop closes"
+      ],
+      "a": 3,
+      "why": "Remove does; add -s to the verb."
+    },
+    {
+      "q": "I wonder why ___.",
+      "o": [
+        "he left",
+        "he did leave",
+        "did he leave",
+        "left he"
+      ],
+      "a": 0,
+      "why": "Remove did; use the past form."
+    },
+    {
+      "q": "Do you know ___ the museum is open on Mondays?",
+      "o": [
+        "if",
+        "is",
+        "what",
+        "that"
+      ],
+      "a": 0,
+      "why": "Yes/no indirect question: if."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Can you tell me how much is it?",
+        "Can you tell me how much it is?",
+        "Can you tell me how much does it cost?",
+        "Can you tell me how much it does cost?"
+      ],
+      "a": 1,
+      "why": "Statement order: it is."
+    },
+    {
+      "q": "Which sentence has the correct punctuation?",
+      "o": [
+        "I wonder where he is?",
+        "Do you know where he is.",
+        "I wonder? where he is.",
+        "I wonder where he is."
+      ],
+      "a": 3,
+      "why": "I wonder is a statement, so a full stop."
+    },
+    {
+      "q": "I'd like to know when ___.",
+      "o": [
+        "the course will start",
+        "will the course start",
+        "does the course start",
+        "starts the course will"
+      ],
+      "a": 0,
+      "why": "Subject before will."
+    },
+    {
+      "q": "Do you know who ___ this cake?",
+      "o": [
+        "did make",
+        "make",
+        "does make",
+        "made"
+      ],
+      "a": 3,
+      "why": "Who is the subject: who made."
+    },
+    {
+      "q": "I'm not sure ___ she's coming tonight.",
+      "o": [
+        "is",
+        "that",
+        "whether",
+        "does"
+      ],
+      "a": 2,
+      "why": "Yes/no indirect question: whether."
+    },
+    {
+      "q": "Could you tell me how ___ to the airport?",
+      "o": [
+        "I can get",
+        "can I get",
+        "do I get",
+        "get I can"
+      ],
+      "a": 0,
+      "why": "Subject before the modal."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "I don't know what it means.",
+        "I don't know what it does mean.",
+        "I don't know what means it.",
+        "I don't know what does it mean."
+      ],
+      "a": 0,
+      "why": "Statement order and means."
+    },
+    {
+      "q": "Which is the most polite?",
+      "o": [
+        "Where's the toilet?",
+        "Tell me where the toilet is.",
+        "Could you tell me where the toilet is?",
+        "Where the toilet is?"
+      ],
+      "a": 2,
+      "why": "Could you tell me + indirect question."
+    },
+    {
+      "q": "Have you any idea how long ___?",
+      "o": [
+        "does the flight take",
+        "the flight takes",
+        "takes the flight",
+        "the flight does take"
+      ],
+      "a": 1,
+      "why": "Statement order, no does."
+    },
+    {
+      "q": "Change to indirect: 'Is she married?' → Do you know ___?",
+      "o": [
+        "is she married",
+        "she is married",
+        "if she is married",
+        "that is she married"
+      ],
+      "a": 2,
+      "why": "If + statement order."
+    },
+    {
+      "q": "Can you remember where ___ the keys?",
+      "o": [
+        "did I put",
+        "I did put them",
+        "put I",
+        "I put"
+      ],
+      "a": 3,
+      "why": "Remove did; use put (past)."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Do you know is it raining?",
+        "Do you know if it's raining?",
+        "Do you know if is it raining?",
+        "Do you know it's raining if?"
+      ],
+      "a": 1,
+      "why": "If + statement order."
+    },
+    {
+      "q": "She asked me where ___.",
+      "o": [
+        "was I going",
+        "am I going",
+        "I was going",
+        "did I go"
+      ],
+      "a": 2,
+      "why": "Reported question: statement order."
+    },
+    {
+      "q": "I was wondering ___ you could help me.",
+      "o": [
+        "what",
+        "that",
+        "if",
+        "do"
+      ],
+      "a": 2,
+      "why": "I was wondering if = a very polite request."
+    },
+    {
+      "q": "Could you tell me what ___?",
+      "o": [
+        "is your address",
+        "your address is",
+        "does your address",
+        "your address"
+      ],
+      "a": 1,
+      "why": "Statement order: your address is."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Could you tell me whether is breakfast included?",
+        "Could you tell me breakfast is included whether?",
+        "Could you tell me whether does breakfast include?",
+        "Could you tell me whether breakfast is included?"
+      ],
+      "a": 3,
+      "why": "Whether + subject + verb."
+    }
+  ],
+  "video": {
+    "hook": "Want to sound twice as polite with the same question? Just add a few magic words and flip the order back!",
+    "story": "A tourist runs up to a Londoner: 'Where is Big Ben?' The Londoner blinks. The tourist tries again: 'Could you tell me where Big Ben is?' The Londoner smiles, offers directions, a map and a cup of tea. What changed? A polite opening, and the verb 'is' walked politely to the end of the line, like a good British queue.",
+    "mnemonic": "Polite start, then queue up right: subject first, verb behind, and do goes out of sight.",
+    "outro": "Indirect questions: polite opening plus statement order. No do, does or did!"
+  }
+}

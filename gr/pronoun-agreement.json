@@ -1,0 +1,495 @@
+{
+  "id": "pronoun-agreement",
+  "title": "Pronoun agreement",
+  "level": "B2",
+  "cat": "Writing grammar",
+  "summary": "Pronoun agreement means a pronoun matches the noun it refers to (its antecedent) in number, person and gender, and that the reference is always clear.",
+  "teacher": [
+    "Imagine reading this: 'When Sara met her sister, she was upset.' Who was upset, Sara or her sister? Or this: 'The company announced their profits, and it said they were pleased.' Is the company one thing or many? Pronouns are wonderful shortcuts, but only if the reader knows exactly what they point to. Clear, consistent pronouns make your writing smooth and professional; confusing ones make your reader stop and reread, which is the last thing you want in an exam or a report.",
+    "A pronoun replaces a noun, and that noun is called its antecedent. Agreement means they match. Singular noun, singular pronoun: 'The museum has changed its opening hours.' Plural noun, plural pronoun: 'The museums have changed their opening hours.' They must also match in person: if you start with 'you', don't switch to 'one' or 'we' halfway through. And the reference must be clear: each pronoun should point to one obvious noun.",
+    "Let's look at the patterns. Things and animals usually take it/its, people take he/she/they. For a person whose gender is unknown or unimportant, modern English uses singular they: 'If a customer calls, ask them to leave their number.' Words like everyone, somebody, each and anyone are grammatically singular with the verb ('Everyone has...') but are naturally followed by they/their: 'Everyone has their own opinion.' Collective nouns like company, team and government are usually it/its in formal writing, especially in American English; British English sometimes uses they.",
+    "Now the main traps. Mixing singular and plural for the same thing: 'The company has increased their prices' should be 'its prices' or, in British usage, 'The company have increased their prices', but never a mix. Shifting person: 'If you want to learn English, one must practise' should stay with you. Vague this or it: 'He failed the test and missed the bus, which annoyed him' is unclear; say exactly what annoyed him. Ambiguous he or she: repeat the noun if two people could be meant.",
+    "Here is my practical method: whenever you write a pronoun, draw an imaginary arrow back to its noun. If the arrow points to more than one possibility, or the noun and pronoun don't match in number, rewrite. In formal essays, be consistent: choose it or they for organisations and stick with it. These small checks make your writing feel controlled and precise, which is exactly what readers and examiners reward."
+  ],
+  "uses": [
+    {
+      "t": "Number agreement",
+      "d": "Singular nouns take singular pronouns; plural nouns take plural pronouns.",
+      "e": "The students handed in their projects on time."
+    },
+    {
+      "t": "Things and organisations",
+      "d": "Use it / its for objects and, in formal writing, for organisations.",
+      "e": "The bank has updated its mobile app."
+    },
+    {
+      "t": "Singular they",
+      "d": "Use they / them / their for one person of unknown or unspecified gender.",
+      "e": "Each applicant must bring their passport."
+    },
+    {
+      "t": "Indefinite pronouns",
+      "d": "Everyone, someone, nobody: singular verb, but they / their is natural.",
+      "e": "Somebody left their umbrella on the bus."
+    },
+    {
+      "t": "Consistent person",
+      "d": "Don't switch between you, one, we and they for the same group.",
+      "e": "If you exercise regularly, you will sleep better."
+    },
+    {
+      "t": "Clear reference",
+      "d": "Make sure each pronoun points to one obvious noun.",
+      "e": "When Lena called her mother, Lena was in tears."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Singular antecedent + its / his / her / their (singular they); plural antecedent + their / them",
+      "e": "The government has published its new climate plan."
+    },
+    {
+      "k": "-",
+      "f": "Antecedent + negative verb + matching pronoun",
+      "e": "Nobody wants to lose their job."
+    },
+    {
+      "k": "?",
+      "f": "Auxiliary + antecedent + verb + matching pronoun?",
+      "e": "Has everyone brought their ID card?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "Antecedent",
+      "Pronoun"
+    ],
+    "rows": [
+      [
+        "Thing (singular)",
+        "the phone, the city",
+        "it / its"
+      ],
+      [
+        "Things (plural)",
+        "the phones, the cities",
+        "they / them / their"
+      ],
+      [
+        "Person, gender unknown",
+        "a student, the user, someone",
+        "they / them / their"
+      ],
+      [
+        "Organisation (formal)",
+        "the company, the university",
+        "it / its"
+      ],
+      [
+        "Organisation (informal British)",
+        "the team, the band",
+        "they / their"
+      ],
+      [
+        "Indefinite",
+        "everyone, nobody, each",
+        "they / their (verb stays singular)"
+      ]
+    ]
+  },
+  "signals": [
+    "its",
+    "their",
+    "they",
+    "everyone",
+    "each",
+    "someone",
+    "nobody",
+    "the company",
+    "the team"
+  ],
+  "examples": {
+    "pos": [
+      "The café has extended its opening hours for the summer.",
+      "My parents sold their flat and moved to the coast.",
+      "If a guest arrives early, please show them to the lounge.",
+      "Everyone in the office has their own parking space.",
+      "The city is famous for its beautiful old bridges.",
+      "Each child brought their favourite book to class.",
+      "The researchers presented their findings at the conference."
+    ],
+    "neg": [
+      "Nobody likes to have their mistakes pointed out in public.",
+      "The hotel doesn't allow its guests to smoke on the balconies.",
+      "The dog didn't finish its dinner.",
+      "If a customer isn't satisfied, they can ask for a refund.",
+      "The students haven't received their exam results yet.",
+      "The app doesn't save your data unless you change its settings.",
+      "None of the passengers had their luggage checked."
+    ],
+    "q": [
+      "Has everybody remembered to bring their laptop?",
+      "Does the university publish its rankings every year?",
+      "If someone calls while I'm out, could you take their number?",
+      "Did the twins enjoy their birthday party?",
+      "Has the company announced its new CEO?",
+      "Does each employee have their own email address?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "The company has increased their prices.",
+      "r": "The company has increased its prices.",
+      "why": "Has treats the company as singular, so use its."
+    },
+    {
+      "w": "Every student must bring his books. (mixed class)",
+      "r": "Every student must bring their books.",
+      "why": "Use singular they when gender is mixed or unknown."
+    },
+    {
+      "w": "The children lost its ball.",
+      "r": "The children lost their ball.",
+      "why": "Children is plural, so use their."
+    },
+    {
+      "w": "If you want to succeed, one must work hard.",
+      "r": "If you want to succeed, you must work hard.",
+      "why": "Don't switch from you to one."
+    },
+    {
+      "w": "The tree lost his leaves.",
+      "r": "The tree lost its leaves.",
+      "why": "Things take it / its."
+    },
+    {
+      "w": "When Tom met Jack, he was nervous.",
+      "r": "When Tom met Jack, Tom was nervous.",
+      "why": "He is unclear; repeat the name."
+    },
+    {
+      "w": "The team won it's first match.",
+      "r": "The team won its first match.",
+      "why": "The possessive its has no apostrophe."
+    },
+    {
+      "w": "A doctor should listen to their patients, and he should be kind.",
+      "r": "A doctor should listen to their patients and should be kind.",
+      "why": "Don't switch from their to he for the same person."
+    },
+    {
+      "w": "The museum opened their doors at nine, and it closed at five.",
+      "r": "The museum opened its doors at nine and closed at five.",
+      "why": "Don't switch between their and it for the same noun."
+    },
+    {
+      "w": "The government say it will lower taxes.",
+      "r": "The government says it will lower taxes.",
+      "why": "Match verb and pronoun: singular says with it."
+    },
+    {
+      "w": "My phone fell, and now they doesn't work.",
+      "r": "My phone fell, and now it doesn't work.",
+      "why": "One phone = it."
+    },
+    {
+      "w": "If a student is late, he or she or they must sign in.",
+      "r": "If a student is late, they must sign in.",
+      "why": "Choose one form; singular they is simplest."
+    },
+    {
+      "w": "The shops are closing early because it has no staff.",
+      "r": "The shops are closing early because they have no staff.",
+      "why": "Shops is plural, so use they."
+    },
+    {
+      "w": "She lost her keys and her phone, and it was in her bag.",
+      "r": "She lost her keys and her phone, which were both in her bag.",
+      "why": "Two items need a plural pronoun."
+    },
+    {
+      "w": "Somebody left his or her coat, and they should collect it.",
+      "r": "Somebody left their coat, and they should collect it.",
+      "why": "Be consistent: use they throughout."
+    },
+    {
+      "w": "The jury gave its verdict, and they were all crying.",
+      "r": "The jury gave its verdict, and its members were all crying.",
+      "why": "Don't switch from it to they for the same group."
+    },
+    {
+      "w": "My laptop and my tablet needs its batteries replaced.",
+      "r": "My laptop and my tablet need their batteries replaced.",
+      "why": "Two nouns joined by and are plural."
+    },
+    {
+      "w": "Lena told Maria that her car had been stolen.",
+      "r": "Lena told Maria, 'My car has been stolen.'",
+      "why": "Her is ambiguous; rewrite so the owner is clear."
+    },
+    {
+      "w": "Every country has their own traditions. (formal essay)",
+      "r": "Every country has its own traditions.",
+      "why": "For a place or institution, formal writing uses its."
+    },
+    {
+      "w": "The cat cleaned themselves.",
+      "r": "The cat cleaned itself.",
+      "why": "One animal = itself."
+    }
+  ],
+  "tips": [
+    "Draw an arrow: every pronoun should point back clearly to one noun.",
+    "Things and organisations in formal writing: it / its. People of unknown gender: they / their.",
+    "Choose one pronoun for a noun and stay consistent all the way through.",
+    "If two people of the same gender appear, repeat the name instead of he or she.",
+    "Its = belonging to it; it's = it is. Never write it's for possession."
+  ],
+  "compare": [
+    {
+      "a": "The team is proud of its success.",
+      "b": "The team are proud of their success.",
+      "n": "Both are possible in British English; just don't mix is with their."
+    },
+    {
+      "a": "A user should change his password.",
+      "b": "A user should change their password.",
+      "n": "Singular they is inclusive and standard in modern English."
+    },
+    {
+      "a": "When Anna met Maria, she smiled.",
+      "b": "When Anna met Maria, Maria smiled.",
+      "n": "The first is ambiguous; the second is clear."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "The restaurant has changed ___ menu.",
+      "o": [
+        "their",
+        "its",
+        "it's",
+        "his"
+      ],
+      "a": 1,
+      "why": "The restaurant + has = singular, so its."
+    },
+    {
+      "q": "The students forgot ___ homework.",
+      "o": [
+        "their",
+        "its",
+        "his",
+        "her"
+      ],
+      "a": 0,
+      "why": "Students is plural."
+    },
+    {
+      "q": "If a customer complains, listen to ___ carefully.",
+      "o": [
+        "it",
+        "him or it",
+        "them",
+        "their"
+      ],
+      "a": 2,
+      "why": "Singular they as an object: them."
+    },
+    {
+      "q": "Everyone should bring ___ own lunch.",
+      "o": [
+        "its",
+        "his",
+        "they're",
+        "their"
+      ],
+      "a": 3,
+      "why": "Everyone is naturally followed by their."
+    },
+    {
+      "q": "The dog hurt ___ paw.",
+      "o": [
+        "it's",
+        "its",
+        "their",
+        "his's"
+      ],
+      "a": 1,
+      "why": "Its = belonging to it, no apostrophe."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "The university has announced its new fees.",
+        "The university has announced their new fees.",
+        "The university have announced its new fees.",
+        "The university has announced it's new fees."
+      ],
+      "a": 0,
+      "why": "Singular verb + its is consistent."
+    },
+    {
+      "q": "If you want to pass, ___ need to study.",
+      "o": [
+        "one",
+        "they",
+        "you",
+        "we"
+      ],
+      "a": 2,
+      "why": "Stay with you."
+    },
+    {
+      "q": "My shoes are old; I need to replace ___.",
+      "o": [
+        "it",
+        "its",
+        "their",
+        "them"
+      ],
+      "a": 3,
+      "why": "Shoes are plural, and this is an object: them."
+    },
+    {
+      "q": "Which sentence is clearest?",
+      "o": [
+        "When Ali saw Omar, he laughed.",
+        "When Ali saw Omar, Omar laughed.",
+        "When he saw him, he laughed.",
+        "When Ali saw him, he laughed."
+      ],
+      "a": 1,
+      "why": "Repeating the name removes ambiguity."
+    },
+    {
+      "q": "Nobody wants ___ privacy invaded.",
+      "o": [
+        "their",
+        "its",
+        "our",
+        "your"
+      ],
+      "a": 0,
+      "why": "Nobody is followed by their."
+    },
+    {
+      "q": "The government says ___ will cut taxes.",
+      "o": [
+        "they",
+        "he",
+        "it",
+        "them"
+      ],
+      "a": 2,
+      "why": "Says treats the government as singular: it."
+    },
+    {
+      "q": "Each of the boys brought ___ bike.",
+      "o": [
+        "its",
+        "their own's",
+        "them",
+        "his"
+      ],
+      "a": 3,
+      "why": "Each of the boys: a singular male reference, so his (their is also common in speech)."
+    },
+    {
+      "q": "Which sentence is NOT correct?",
+      "o": [
+        "The band released its album.",
+        "The band have released its album.",
+        "The band has released its album.",
+        "The band have released their album."
+      ],
+      "a": 1,
+      "why": "Have (plural) doesn't match its (singular)."
+    },
+    {
+      "q": "My computer is slow because ___ is very old.",
+      "o": [
+        "it",
+        "they",
+        "he",
+        "its"
+      ],
+      "a": 0,
+      "why": "One computer = it."
+    },
+    {
+      "q": "Somebody has left ___ phone in the meeting room.",
+      "o": [
+        "they",
+        "its",
+        "their",
+        "there"
+      ],
+      "a": 2,
+      "why": "Somebody + their."
+    },
+    {
+      "q": "The children cleaned the room by ___.",
+      "o": [
+        "himself",
+        "itself",
+        "theirselves",
+        "themselves"
+      ],
+      "a": 3,
+      "why": "Plural reflexive: themselves."
+    },
+    {
+      "q": "Which sentence is consistent?",
+      "o": [
+        "If one works hard, you will succeed.",
+        "If you work hard, you will succeed.",
+        "If you work hard, one will succeed.",
+        "If we work hard, you will succeed."
+      ],
+      "a": 1,
+      "why": "The same person throughout."
+    },
+    {
+      "q": "The cat licked ___ after eating.",
+      "o": [
+        "itself",
+        "themselves",
+        "it",
+        "its"
+      ],
+      "a": 0,
+      "why": "One animal: itself."
+    },
+    {
+      "q": "My brother and sister visited ___ grandparents.",
+      "o": [
+        "his",
+        "her",
+        "their",
+        "its"
+      ],
+      "a": 2,
+      "why": "Two people = plural their."
+    },
+    {
+      "q": "Each country has ___ own flag. (formal essay)",
+      "o": [
+        "their",
+        "it's",
+        "his",
+        "its"
+      ],
+      "a": 3,
+      "why": "A country in formal writing: its."
+    }
+  ],
+  "video": {
+    "hook": "'She told her that she was wrong.' Who was wrong? Pronouns can save time or start arguments!",
+    "story": "Every pronoun is a dog on a lead, and its owner is the noun. 'The company' walks 'its' perfectly. But one day, 'the company' tries to walk 'their', a dog that belongs to a group. The lead tangles. Then two owners called Tom and Jack both shout 'He!' and the dog runs in circles. Rule: one dog, one owner, one clear lead.",
+    "mnemonic": "Match the pronoun to its owner: one to one, many to many, clear as day!",
+    "outro": "Match in number, stay consistent, and make every pronoun point clearly."
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "id": "position-of-only-and-even",
+  "title": "Position of only and even",
+  "level": "B2",
+  "cat": "Adjectives & adverbs",
+  "summary": "Only and even are focus adverbs: where you put them changes which word they highlight, and so it can change the whole meaning of the sentence.",
+  "teacher": [
+    "Here is a small word with a big personality. Look at these: 'Only I told her the news' and 'I told only her the news.' Same words, different stories! In the first, nobody else told her. In the second, I told nobody else. In emails, reports and IELTS essays, putting only or even in the wrong place can say something you never meant, so this topic is about precision and confidence.",
+    "Both only and even are called focus adverbs, because they point a spotlight at one part of the sentence. Only means 'no more than this' or 'nothing and nobody else': 'She only drinks tea.' Even adds surprise; it means 'and this is more than you would expect': 'Even my grandmother uses Instagram.' The spotlight usually falls on the word or phrase that comes straight after them.",
+    "So how do you place them? In everyday speech, both words usually sit in the middle position, like other adverbs: after the first auxiliary or be, and before the main verb. 'I've only met him once.' 'He didn't even say goodbye.' 'She is even taller than her brother.' In speech, your voice shows the focus by stressing the important word. In careful writing, put only directly before the word it focuses on: 'The offer is open to students only' or 'Only three people came.'",
+    "Watch out for a few traps. Even with a negative is very common: 'not even', 'didn't even'. Even can make comparatives stronger: 'even better', 'even more expensive'. Do not use 'even' to mean 'although'; for that we say 'even though' or 'even if'. When only begins a sentence with a time phrase, as in 'Only then did I understand', the verb is inverted, but that is a more formal style. And never put even at the very end of a sentence the way some languages do.",
+    "Here's a little exercise for tonight: take one sentence, like 'I gave my sister a book for her birthday', and move only through every position. Say each version out loud and explain the meaning to yourself. You'll be amazed how a tiny word moves the spotlight. Once you hear it, you'll never put it in the wrong place again."
+  ],
+  "uses": [
+    {"t": "Only: nothing or nobody else", "d": "Limits the meaning to the word it focuses on.", "e": "Only Lisa knows the Wi-Fi password."},
+    {"t": "Only: no more than", "d": "Shows a small number or amount.", "e": "The tickets cost only ten pounds."},
+    {"t": "Even: surprise", "d": "Shows that something is more than expected.", "e": "Even the manager came to the party."},
+    {"t": "Not even", "d": "Stresses that something expected did not happen.", "e": "He didn't even look at my report."},
+    {"t": "Even + comparative", "d": "Makes a comparison stronger.", "e": "The new version is even faster."},
+    {"t": "Mid-position in speech", "d": "Both words usually go after the auxiliary and before the main verb.", "e": "I've only been to London once."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Subject + (auxiliary) + only / even + main verb, or only / even + focused word", "e": "She even remembered my mother's birthday."},
+    {"k": "-", "f": "Subject + auxiliary + not + even + main verb / not only ... but also", "e": "They didn't even reply to my email."},
+    {"k": "?", "f": "Auxiliary + subject + only / even + main verb ...?", "e": "Did you even read the instructions?"}
+  ],
+  "table": {
+    "head": ["", "Sentence", "Meaning"],
+    "rows": [
+      ["1", "Only I saw the email.", "Nobody else saw it."],
+      ["2", "I only saw the email.", "I didn't reply or do anything else."],
+      ["3", "I saw only the email.", "I didn't see the attachment."],
+      ["4", "Even I saw the email.", "Surprising: I never check my inbox!"],
+      ["5", "I didn't even see the email.", "Surprising: I missed it completely."]
+    ]
+  },
+  "signals": ["only", "even", "not even", "even if", "even though", "even more", "only just", "if only", "not only ... but also"],
+  "examples": {
+    "pos": [
+      "I only need five more minutes to finish this.",
+      "Only two students passed the advanced test.",
+      "Even my little brother can use this app.",
+      "The second season was even better than the first.",
+      "She works even on public holidays.",
+      "We've only lived here since March.",
+      "This discount is for members only."
+    ],
+    "neg": [
+      "I didn't even know you had a sister.",
+      "He can't even boil an egg.",
+      "Not even the teacher knew the answer.",
+      "They haven't even started the project yet.",
+      "She didn't only lose her keys; she lost her wallet too.",
+      "I'm not even hungry, so I'll skip lunch.",
+      "We don't only sell books; we also run workshops."
+    ],
+    "q": [
+      "Did you even try to call me?",
+      "Is it only me, or is it cold in here?",
+      "Have you only got one suitcase?",
+      "Do you even know what time it is?",
+      "Why did only three people come to the meeting?",
+      "Can even beginners join this course?"
+    ]
+  },
+  "mistakes": [
+    {"w": "I didn't see even him.", "r": "I didn't even see him.", "why": "Even goes before the main verb, after the auxiliary."},
+    {"w": "He even didn't say thank you.", "r": "He didn't even say thank you.", "why": "Even comes after didn't, not before it."},
+    {"w": "Even he is a millionaire, he lives simply.", "r": "Even though he is a millionaire, he lives simply.", "why": "To mean although, use even though."},
+    {"w": "She speaks English even.", "r": "She even speaks English.", "why": "Even does not go at the end of the sentence."},
+    {"w": "I have been only once to Paris.", "r": "I have only been to Paris once.", "why": "In speech, only usually goes after the auxiliary, before the main verb."},
+    {"w": "Only she ate one biscuit, not the whole packet.", "r": "She ate only one biscuit, not the whole packet.", "why": "Put only before the word it limits: one biscuit."},
+    {"w": "Only I invited Tom, nobody else.", "r": "I invited only Tom, nobody else.", "why": "Only must go next to the person it limits, Tom."},
+    {"w": "The new phone is even more better.", "r": "The new phone is even better.", "why": "Don't add more to an -er comparative."},
+    {"w": "The exam was even very hard.", "r": "The exam was even harder than last year's.", "why": "Even strengthens comparatives, not very + adjective."},
+    {"w": "Even if I was tired, I finished the essay.", "r": "Even though I was tired, I finished the essay.", "why": "For a real fact use even though; even if is hypothetical."},
+    {"w": "Not only she sings, but she also dances.", "r": "Not only does she sing, but she also dances.", "why": "At the start, not only needs inversion."},
+    {"w": "Only then I understood the problem.", "r": "Only then did I understand the problem.", "why": "Only + time phrase at the start needs inversion."},
+    {"w": "I only have even five euros.", "r": "I only have five euros.", "why": "Don't combine only and even for the same focus."},
+    {"w": "Even I didn't know, I helped her.", "r": "Even though I didn't know her, I helped her.", "why": "Even alone cannot join two clauses."},
+    {"w": "He doesn't know even my name.", "r": "He doesn't even know my name.", "why": "In natural speech, even goes before the main verb."},
+    {"w": "This offer is only valid for students only.", "r": "This offer is valid for students only.", "why": "Use only once in a sentence."},
+    {"w": "I can only to stay for an hour.", "r": "I can only stay for an hour.", "why": "After a modal, use the bare infinitive."},
+    {"w": "Even the children was excited.", "r": "Even the children were excited.", "why": "Even doesn't change agreement: children takes were."},
+    {"w": "She is only twenty years.", "r": "She is only twenty.", "why": "Say twenty or twenty years old, not twenty years."},
+    {"w": "If only that I had more time!", "r": "If only I had more time!", "why": "If only is followed directly by the clause, without that."}
+  ],
+  "tips": [
+    "Think of only and even as a torch: the beam lands on the word right after them.",
+    "In speech, park them in the middle: after the first auxiliary, before the main verb.",
+    "In formal writing, put only right next to the word you want to limit.",
+    "Even = surprise; not even = surprise that something didn't happen at all.",
+    "Even + clause? You need even though (fact) or even if (possibility)."
+  ],
+  "compare": [
+    {"a": "Only Anna called me yesterday.", "b": "Anna called only me yesterday.", "n": "Nobody else called me versus she called nobody else."},
+    {"a": "Even though it rained, we went out.", "b": "Even if it rains, we'll go out.", "n": "Even though = a real fact; even if = a possibility."},
+    {"a": "He didn't even apologise.", "b": "He didn't apologise.", "n": "Adding even shows surprise or annoyance."}
+  ],
+  "quiz": [
+    {"q": "He ___ say goodbye before he left.", "o": ["even didn't", "didn't even", "didn't say even", "even not"], "a": 1, "why": "Even goes after the auxiliary didn't."},
+    {"q": "Which sentence means 'nobody else saw the email'?", "o": ["I only saw the email.", "I saw only the email.", "Only I saw the email.", "I saw the email only once."], "a": 2, "why": "Only before I limits the subject."},
+    {"q": "The sequel is ___ better than the original.", "o": ["even", "only", "even more", "very"], "a": 0, "why": "Even strengthens a comparative."},
+    {"q": "___ it was raining, we went for a walk.", "o": ["Even", "Only", "Even if", "Even though"], "a": 3, "why": "A real fact, so even though."},
+    {"q": "Which sentence is correct?", "o": ["I have been only twice to Rome.", "I have only been to Rome twice.", "I only have been to Rome twice.", "Only I have twice been to Rome."], "a": 1, "why": "Only after the auxiliary have, before the main verb."},
+    {"q": "Which sentence is correct?", "o": ["She can't even cook pasta.", "She even can't cook pasta.", "She can't cook even pasta even.", "Even she can't cook even pasta."], "a": 0, "why": "Even goes after can't, before the main verb."},
+    {"q": "Which sentence means 'I didn't phone anyone else'?", "o": ["Only I phoned Sam.", "I phoned only Sam.", "Even I phoned Sam.", "I even phoned Sam."], "a": 1, "why": "Only before Sam limits the object."},
+    {"q": "___ the teacher couldn't solve the puzzle!", "o": ["Only", "Even though", "Even", "Even if"], "a": 2, "why": "Even shows surprise about the subject."},
+    {"q": "Only then ___ the truth.", "o": ["I realised", "I did realise", "realised I", "did I realise"], "a": 3, "why": "Only + time phrase at the start needs inversion."},
+    {"q": "Which sentence is correct?", "o": ["She speaks Japanese even.", "Even she speaks Japanese even.", "She speaks even Japanese even.", "She even speaks Japanese."], "a": 3, "why": "Even goes before the main verb."},
+    {"q": "I'll go to the gym ___ I'm tired.", "o": ["even if", "only", "even", "only if not"], "a": 0, "why": "A possible situation: even if."},
+    {"q": "This car park is for staff ___.", "o": ["even", "only", "even only", "not even"], "a": 1, "why": "In notices, only can follow the noun it limits."},
+    {"q": "They haven't ___ unpacked their boxes yet.", "o": ["only", "even though", "even", "not"], "a": 2, "why": "Not ... even stresses surprise."},
+    {"q": "Which sentence is correct?", "o": ["Not only she is clever, but kind.", "Not only is she clever, but she is also kind.", "Not only she clever is, but kind.", "Only not is she clever but kind."], "a": 1, "why": "Not only at the start needs inversion."},
+    {"q": "We ___ have ten minutes before the train leaves.", "o": ["even", "not even", "even though", "only"], "a": 3, "why": "Only = no more than."},
+    {"q": "Which sentence is correct?", "o": ["The prices are even more higher.", "The prices are even very high.", "The prices are even higher.", "The prices even are higher more."], "a": 2, "why": "Even + comparative, without more."},
+    {"q": "Which sentence shows surprise?", "o": ["Even my dad uses TikTok.", "My dad only uses email.", "Only my dad uses email.", "My dad uses TikTok."], "a": 0, "why": "Even shows that something is unexpected."},
+    {"q": "Which sentence is correct?", "o": ["He doesn't know even my name.", "He even doesn't know my name.", "He doesn't know my name even.", "He doesn't even know my name."], "a": 3, "why": "Even goes between doesn't and the main verb."},
+    {"q": "I've ___ just arrived, so give me a minute.", "o": ["even", "only", "even though", "even if"], "a": 1, "why": "Only just = a very short time ago."},
+    {"q": "Which sentence means 'I didn't do anything else with the cake'?", "o": ["Only I tasted the cake.", "I tasted only the cake.", "I only tasted the cake.", "Even I tasted the cake."], "a": 2, "why": "Only before the verb limits the action: I tasted, but didn't eat it."}
+  ],
+  "video": {
+    "hook": "Move one tiny word and the whole story changes. Want to see how 'only' can start a family argument?",
+    "story": "Mum finds a note: 'Only Dad ate the cake.' Dad is in trouble. Then she reads it again: 'Dad only ate the cake' – so he didn't wash the plate. Then: 'Dad ate only the cake' – he ignored the vegetables! Same four words, three different crimes. That's the power of where you put 'only'.",
+    "mnemonic": "Only and even shine a light: the next word gets the spotlight.",
+    "outro": "Put only and even next to what you mean. Move the word, move the meaning!"
+  }
+}

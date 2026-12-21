@@ -1,0 +1,125 @@
+{
+  "id": "the-more-the-more",
+  "title": "The more ..., the more ...",
+  "level": "B2",
+  "cat": "Adjectives & adverbs",
+  "summary": "The + comparative ..., the + comparative ... shows that two things change together: when one increases or decreases, so does the other: The more you practise, the better you get.",
+  "teacher": [
+    "'The more you practise, the better you get.' You have probably heard this sentence from a coach or a teacher, and it is a perfect example of one of the most elegant structures in English. It lets you express cause and effect, trends and life lessons in a single, balanced sentence. It is excellent for IELTS essays, presentations and persuasive speaking, where you need to show how two things are connected.",
+    "The meaning is that two changes happen together, in proportion. As one thing increases or decreases, the other one changes as well. 'The older I get, the less I worry' means: as my age increases, my worrying decreases. 'The sooner we leave, the sooner we'll arrive' links two actions. The first part usually describes the cause or condition, and the second part describes the result.",
+    "Building it takes a little care. Each half starts with the, followed by a comparative, and then usually a subject and verb: 'The harder you work, the more you earn.' The comparative can be an adjective (the bigger), an adverb (the faster), more/less on its own (the more you read), or more/less/fewer + noun (the more money you have). Put a comma between the two halves. The word order inside each half is normal statement order: 'the more you study', never 'the more study you'.",
+    "There are some important tricks. You can shorten the structure in fixed phrases: 'The more, the merrier', 'The sooner, the better', 'The bigger, the better.' With be, the verb is often dropped in short sentences: 'The simpler the design, the better.' A common error is leaving out the second the or using a normal adjective: 'The more you practise, better you become' is wrong. And remember that the second half often uses will for future results: 'The earlier you book, the cheaper the tickets will be.'",
+    "Your mission: write five personal life rules with this structure, about sleep, money, travel, food and learning. For example: 'The more I read in English, the faster I understand.' Put them on a sticky note and read them every morning. The more you use this pattern, the more naturally it will come. I promise!"
+  ],
+  "uses": [
+    {"t": "Parallel change", "d": "Two things increase or decrease together.", "e": "The longer you wait, the more expensive the tickets become."},
+    {"t": "Opposite change", "d": "One goes up while the other goes down.", "e": "The more I exercise, the less tired I feel."},
+    {"t": "Advice and life lessons", "d": "General rules about how things work.", "e": "The earlier you start saving, the more comfortable your retirement will be."},
+    {"t": "With nouns", "d": "The more / less / fewer + noun.", "e": "The more experience you have, the higher your salary."},
+    {"t": "Short fixed phrases", "d": "Common idiomatic short forms.", "e": "Bring your friends to the party — the more, the merrier!"}
+  ],
+  "forms": [
+    {"k": "+", "f": "The + comparative + subject + verb, the + comparative + subject + verb", "e": "The more you listen, the more you understand."},
+    {"k": "-", "f": "The + comparative + subject + don't / doesn't + verb, the + comparative ...", "e": "The less you sleep, the less you can concentrate."},
+    {"k": "?", "f": "Is it true that the + comparative ..., the + comparative ...?", "e": "Is it true that the more you pay, the better the quality?"}
+  ],
+  "table": {
+    "head": ["Type", "First half", "Second half"],
+    "rows": [
+      ["Adjective", "The older I get,", "the wiser I become."],
+      ["Adverb", "The faster you drive,", "the more dangerous it is."],
+      ["More / less alone", "The more you read,", "the more you know."],
+      ["With a noun", "The more money he earns,", "the more he spends."],
+      ["Without a verb", "The simpler,", "the better."]
+    ]
+  },
+  "signals": ["the more", "the less", "the fewer", "the better", "the sooner", "the harder", "the bigger", "the merrier"],
+  "examples": {
+    "pos": [
+      "The more I learn about history, the more fascinated I become.",
+      "The harder the question, the longer I need to think.",
+      "The sooner you apply, the better your chances are.",
+      "The more people join the club, the cheaper the membership gets.",
+      "The warmer the weather, the busier the beaches.",
+      "The more carefully you plan, the smoother the trip will be.",
+      "The bigger the city, the higher the rents."
+    ],
+    "neg": [
+      "The less you worry, the happier you'll be.",
+      "The fewer mistakes you make, the higher your score.",
+      "The less sugar you eat, the less you crave it.",
+      "The less time we spend on our phones, the more we talk to each other.",
+      "The less I see him, the less I miss him.",
+      "The fewer cars there are, the cleaner the air becomes.",
+      "The less you say in an argument, the less you'll regret later."
+    ],
+    "q": [
+      "Do you think the more you earn, the happier you are?",
+      "Is it true that the older you get, the faster time goes?",
+      "Does the more you pay always mean the better the service?",
+      "Why is it that the more I sleep, the more tired I feel?",
+      "Do you agree that the earlier children learn a language, the better?",
+      "Isn't it true that the more you practise, the easier it gets?"
+    ]
+  },
+  "mistakes": [
+    {"w": "More you practise, better you get.", "r": "The more you practise, the better you get.", "why": "Both halves need the."},
+    {"w": "The more you practise, better you get.", "r": "The more you practise, the better you get.", "why": "Don't forget the second the."},
+    {"w": "The more you study, the more good your grades are.", "r": "The more you study, the better your grades are.", "why": "Good has an irregular comparative: better."},
+    {"w": "The more study you, the more you learn.", "r": "The more you study, the more you learn.", "why": "Use normal statement order: subject + verb."},
+    {"w": "The more old I get, the wiser I become.", "r": "The older I get, the wiser I become.", "why": "Old takes -er: older."},
+    {"w": "The most you read, the most you know.", "r": "The more you read, the more you know.", "why": "Use the comparative more, not the superlative most."},
+    {"w": "The more you have money, the more you spend.", "r": "The more money you have, the more you spend.", "why": "Keep more and its noun together."},
+    {"w": "The less mistakes you make, the better.", "r": "The fewer mistakes you make, the better.", "why": "Mistakes is countable: fewer."},
+    {"w": "The more I eat, the more I am getting fat.", "r": "The more I eat, the fatter I get.", "why": "Use a comparative in the second half."},
+    {"w": "The earlier you book, the cheap the tickets are.", "r": "The earlier you book, the cheaper the tickets are.", "why": "The second half also needs a comparative."},
+    {"w": "The sooner the best.", "r": "The sooner, the better.", "why": "Use the comparative better, not best."},
+    {"w": "The more it is difficult, the more interesting it is.", "r": "The more difficult it is, the more interesting it is.", "why": "Keep more + adjective together at the front."},
+    {"w": "The more you will practise, the better you will be.", "r": "The more you practise, the better you will be.", "why": "Use the present in the condition half, like in if-clauses."},
+    {"w": "The more faster you drive, the more dangerous it is.", "r": "The faster you drive, the more dangerous it is.", "why": "Don't add more to an -er form."},
+    {"w": "The more, the more merry.", "r": "The more, the merrier.", "why": "The fixed phrase is the more, the merrier."},
+    {"w": "The hard you work, the more you earn.", "r": "The harder you work, the more you earn.", "why": "Use the comparative harder."},
+    {"w": "The more I listen podcasts, the more I understand.", "r": "The more I listen to podcasts, the more I understand.", "why": "Listen needs to before an object."},
+    {"w": "More quickly you finish, sooner you can leave.", "r": "The more quickly you finish, the sooner you can leave.", "why": "Each half must begin with the."},
+    {"w": "The bigger is the flat, the higher is the rent.", "r": "The bigger the flat, the higher the rent.", "why": "Don't invert be; drop it or use subject + is."},
+    {"w": "The less I sleep, the much tired I feel.", "r": "The less I sleep, the more tired I feel.", "why": "Use the comparative more tired."}
+  ],
+  "tips": [
+    "Two halves, two thes, two comparatives — like a seesaw that moves together.",
+    "Inside each half keep normal word order: the more YOU STUDY.",
+    "Keep more + noun or more + adjective glued together at the front: the more money you have.",
+    "Learn the short classics: the sooner, the better; the more, the merrier."
+  ],
+  "compare": [
+    {"a": "The more you practise, the better you get.", "b": "If you practise more, you get better.", "n": "Same idea; the the-the structure stresses that the two changes grow in proportion."},
+    {"a": "The more, the merrier.", "b": "The more people there are, the more fun it is.", "n": "The short version is a fixed idiom; the long one is the full grammatical form."}
+  ],
+  "quiz": [
+    {"q": "The more you read, ___ you learn.", "o": ["more", "the more", "the most", "most"], "a": 1, "why": "The second half also needs the + comparative."},
+    {"q": "Which sentence is correct?", "o": ["The older I get, the calmer I become.", "Older I get, calmer I become.", "The old I get, the calm I become.", "The more old I get, the more calm I become."], "a": 0, "why": "The + -er, the + -er."},
+    {"q": "___ we leave, the earlier we'll arrive.", "o": ["Sooner", "The soon", "The sooner", "The soonest"], "a": 2, "why": "The + comparative."},
+    {"q": "The ___ mistakes you make, the higher your mark.", "o": ["less", "little", "least", "fewer"], "a": 3, "why": "Mistakes is countable: fewer."},
+    {"q": "Which sentence is correct?", "o": ["The more study you, the more you know.", "The more you study, the more you know.", "The more you study, more you know.", "The most you study, the most you know."], "a": 1, "why": "Normal word order and two thes."},
+    {"q": "The harder you train, the ___ you'll run.", "o": ["faster", "fast", "fastest", "more fast"], "a": 0, "why": "Fast → faster."},
+    {"q": "'Should I invite my cousins?' 'Of course! The more, the ___!'", "o": ["merry", "more merry", "merrier", "merriest"], "a": 2, "why": "Fixed phrase: the more, the merrier."},
+    {"q": "The more money you earn, the more you ___.", "o": ["will to spend", "spending", "are spend", "spend"], "a": 3, "why": "Subject + verb in the second half."},
+    {"q": "Which sentence is correct?", "o": ["The more you have money, the more you want.", "The more money you have, the more you want.", "More money you have, more you want.", "The money more you have, the more you want."], "a": 1, "why": "More + noun stay together."},
+    {"q": "The ___ the hotel, the higher the price.", "o": ["more luxurious", "luxurious", "most luxurious", "luxuriouser"], "a": 0, "why": "Long adjective: more luxurious."},
+    {"q": "'When should I send the report?' 'The sooner, the ___.'", "o": ["best", "good", "better", "well"], "a": 2, "why": "Fixed phrase: the sooner, the better."},
+    {"q": "Which sentence is correct?", "o": ["The more you will practise, the better you will speak.", "The more you practising, the better you speak.", "More you practise, the better you speak.", "The more you practise, the better you will speak."], "a": 3, "why": "Present in the first half, will is possible in the result half."},
+    {"q": "The less you sleep, the ___ you feel.", "o": ["tired", "more tired", "most tired", "much tired"], "a": 1, "why": "Comparative: more tired."},
+    {"q": "The ___ I know him, the more I like him.", "o": ["better", "good", "best", "well"], "a": 0, "why": "Know someone well → the better I know him."},
+    {"q": "Which sentence is correct?", "o": ["The more it is expensive, the more I want it.", "The expensiver it is, the more I want it.", "The more expensive it is, the more I want it.", "The most expensive it is, the more I want it."], "a": 2, "why": "More + adjective together at the front."},
+    {"q": "The ___ the weather, the more people go to the park.", "o": ["nice", "nicest", "more nice", "nicer"], "a": 3, "why": "Nice → nicer."},
+    {"q": "The less sugar you eat, the ___ your teeth will be.", "o": ["healthy", "healthier", "healthiest", "more healthier"], "a": 1, "why": "Healthy → healthier."},
+    {"q": "The more carefully you check your work, ___ mistakes you'll find later.", "o": ["the fewer", "fewer", "the less", "the few"], "a": 0, "why": "The + fewer + countable noun."},
+    {"q": "Which sentence is correct?", "o": ["The bigger is the house, the more is the cleaning.", "The bigger the house, the more cleaning it needs.", "Bigger the house, more the cleaning.", "The big the house, the more the cleaning."], "a": 1, "why": "Be can be dropped: the bigger the house."},
+    {"q": "The more you smile, the ___ people will smile back.", "o": ["most", "much", "more", "many"], "a": 2, "why": "The more ..., the more ..."}
+  ],
+  "video": {
+    "hook": "The more you watch this video, the better your English gets. Want to know why that sentence works?",
+    "story": "Picture a seesaw in a playground, but a magic one: both ends go up together. On the left sits 'the more you practise'; on the right sits 'the better you get'. Push one side up, and the other rises too. Sometimes it's a sneaky seesaw: 'the more coffee I drink, the less I sleep'. Either way, both seats always start with 'the'.",
+    "mnemonic": "The ...-er, the ...-er: two seats, two thes, one seesaw.",
+    "outro": "The more you use it, the easier it gets: the + comparative, the + comparative."
+  }
+}

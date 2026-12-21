@@ -1,0 +1,490 @@
+{
+  "id": "future-time-clauses-when-as-soon-as-until",
+  "title": "Future time clauses: when, as soon as, until",
+  "level": "B1",
+  "cat": "Future",
+  "summary": "In clauses about the future that begin with when, as soon as, until, before, after and once, English uses a present tense, not will: I'll call you when I arrive.",
+  "teacher": [
+    "Here is a sentence learners say every day: 'I'll text you when I will arrive.' It sounds logical, because arriving is in the future, but to a native speaker it sounds wrong. The correct version is 'I'll text you when I arrive.' This little rule appears in emails, travel plans, promises and every IELTS conversation about the future, so learning it today will remove one of the most common errors in your English.",
+    "The meaning is easy. A future time clause tells us when the main action will happen. It starts with a time word: when, as soon as, until, before, after, once or by the time. 'As soon as the meeting finishes, I'll call you.' 'We'll wait until the rain stops.' The main clause carries the future meaning with will, going to, an imperative or a modal, so the time clause doesn't need will. English simply doesn't say the future twice.",
+    "Here is how to build it. Step one: write the main clause with will or another future form: 'I'll make dinner.' Step two: add the time word: 'after'. Step three: use the present simple in the time clause: 'after I get home'. Result: 'I'll make dinner after I get home.' You can put the time clause first or second; if it comes first, add a comma: 'When you see Anna, say hello from me.'",
+    "Now the tricky points. If you want to show that the action in the time clause will be finished first, use the present perfect: 'I'll lend you the book when I've read it.' Be careful with until: it already contains the idea of 'not before', so say 'I won't leave until you arrive', never 'until you won't arrive'. And remember the difference between when and if: when means you are sure it will happen; if means it might.",
+    "My advice is to create a little list of your next steps today: 'When I finish this lesson, I'll make some tea. As soon as I drink it, I'll do the quiz.' Say them out loud and listen for the absence of will after the time word. Once your ear gets used to it, the mistake disappears for ever. You're doing great!"
+  ],
+  "uses": [
+    {
+      "t": "When",
+      "d": "At the time something happens in the future.",
+      "e": "When I get my salary, I'll buy new trainers."
+    },
+    {
+      "t": "As soon as / once",
+      "d": "Immediately after something happens.",
+      "e": "I'll send you the photos as soon as I get home."
+    },
+    {
+      "t": "Until / till",
+      "d": "Up to the moment something happens.",
+      "e": "Please wait here until the doctor calls your name."
+    },
+    {
+      "t": "Before / after",
+      "d": "Earlier or later than another future action.",
+      "e": "Turn off the lights before you leave the office."
+    },
+    {
+      "t": "Present perfect for completion",
+      "d": "Shows the first action will be fully finished.",
+      "e": "You can watch TV after you've done your homework."
+    },
+    {
+      "t": "By the time",
+      "d": "Not later than the moment something happens.",
+      "e": "By the time you read this message, I'll be in Paris."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Main clause (will / going to / imperative) + when / as soon as / until + present simple",
+      "e": "I'll call you as soon as I land."
+    },
+    {
+      "k": "-",
+      "f": "Main clause with won't + time word + present simple (or present clause with don't/doesn't)",
+      "e": "We won't start until everyone arrives."
+    },
+    {
+      "k": "?",
+      "f": "Will / What will + subject + verb + time word + present simple?",
+      "e": "What will you do when you finish university?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "Time clause",
+      "Main clause"
+    ],
+    "rows": [
+      [
+        "when",
+        "When I see her,",
+        "I'll give her the keys."
+      ],
+      [
+        "as soon as",
+        "As soon as the film ends,",
+        "we're going to leave."
+      ],
+      [
+        "until",
+        "Until the rain stops,",
+        "we'll stay inside."
+      ],
+      [
+        "after (perfect)",
+        "After I've finished,",
+        "I'll check my emails."
+      ],
+      [
+        "before",
+        "Before you go,",
+        "close the windows."
+      ]
+    ]
+  },
+  "signals": [
+    "when",
+    "as soon as",
+    "until",
+    "till",
+    "before",
+    "after",
+    "once",
+    "by the time",
+    "the moment"
+  ],
+  "examples": {
+    "pos": [
+      "I'll send you a message when I reach the hotel.",
+      "As soon as the shop opens, we'll buy the tickets.",
+      "She's going to stay in London until she finds a job.",
+      "Once you've registered, you'll receive a confirmation email.",
+      "We'll have a party after the exams finish.",
+      "Brush your teeth before you go to bed.",
+      "By the time we get there, the concert will have started."
+    ],
+    "neg": [
+      "I won't leave until you come back.",
+      "We won't know the results until the teacher marks the tests.",
+      "When you get to the airport, don't forget to check in online first.",
+      "He won't relax until he finishes the project.",
+      "Don't open the oven before the timer rings.",
+      "If the boss isn't there when you arrive, wait in reception.",
+      "They won't serve dinner until all the guests sit down."
+    ],
+    "q": [
+      "What will you do when you retire?",
+      "Will you call me as soon as you hear any news?",
+      "Where are you going to live after you graduate?",
+      "Will you wait for me until I finish work?",
+      "What are you going to buy when you get your first salary?",
+      "Will the shop still be open by the time we get there?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "I'll call you when I will arrive.",
+      "r": "I'll call you when I arrive.",
+      "why": "Use the present simple, not will, after when."
+    },
+    {
+      "w": "As soon as I will get home, I'll cook.",
+      "r": "As soon as I get home, I'll cook.",
+      "why": "No will after as soon as."
+    },
+    {
+      "w": "We'll wait until the rain will stop.",
+      "r": "We'll wait until the rain stops.",
+      "why": "Use the present simple after until."
+    },
+    {
+      "w": "Before you will leave, close the door.",
+      "r": "Before you leave, close the door.",
+      "why": "No will after before."
+    },
+    {
+      "w": "I won't leave until you don't arrive.",
+      "r": "I won't leave until you arrive.",
+      "why": "Until already has a negative idea; don't make the clause negative."
+    },
+    {
+      "w": "When he will finish school, he'll travel.",
+      "r": "When he finishes school, he'll travel.",
+      "why": "Use the present simple with -es for he."
+    },
+    {
+      "w": "I'll lend you the book after I will read it.",
+      "r": "I'll lend you the book after I've read it.",
+      "why": "Use the present perfect to show completion, not will."
+    },
+    {
+      "w": "When you'll see Maria, say hi.",
+      "r": "When you see Maria, say hi.",
+      "why": "No will ('ll) after when."
+    },
+    {
+      "w": "I call you as soon as I arrive.",
+      "r": "I'll call you as soon as I arrive.",
+      "why": "The main clause needs a future form like will."
+    },
+    {
+      "w": "After she will graduate, she'll look for a job.",
+      "r": "After she graduates, she'll look for a job.",
+      "why": "Use the present simple after after."
+    },
+    {
+      "w": "By the time you will come, we'll have eaten.",
+      "r": "By the time you come, we'll have eaten.",
+      "why": "No will after by the time."
+    },
+    {
+      "w": "Once I will save enough, I'll buy a car.",
+      "r": "Once I've saved enough, I'll buy a car.",
+      "why": "Use the present perfect or present simple after once."
+    },
+    {
+      "w": "What will you do when you will finish university?",
+      "r": "What will you do when you finish university?",
+      "why": "Will appears only in the main clause."
+    },
+    {
+      "w": "I'll stay here until he come.",
+      "r": "I'll stay here until he comes.",
+      "why": "He needs the -s form in the present simple."
+    },
+    {
+      "w": "I'll help you when I will have time.",
+      "r": "I'll help you when I have time.",
+      "why": "Use the present simple, not will, after when."
+    },
+    {
+      "w": "We'll go out as soon as it will stop raining.",
+      "r": "We'll go out as soon as it stops raining.",
+      "why": "Use the present simple after as soon as."
+    },
+    {
+      "w": "She'll be happy when she will see you.",
+      "r": "She'll be happy when she sees you.",
+      "why": "No will after when."
+    },
+    {
+      "w": "Don't go anywhere until I won't call you.",
+      "r": "Don't go anywhere until I call you.",
+      "why": "Don't use won't after until."
+    },
+    {
+      "w": "I'm going to buy a house when I'm going to have money.",
+      "r": "I'm going to buy a house when I have money.",
+      "why": "No going to in the time clause; use the present simple."
+    },
+    {
+      "w": "Wait until I'll come back.",
+      "r": "Wait until I come back.",
+      "why": "No will after until."
+    }
+  ],
+  "tips": [
+    "No will after the time word: when, as soon as, until, before, after, once, by the time.",
+    "The future lives only in the main clause; the time clause stays in the present.",
+    "Want to show the first action is fully finished? Use the present perfect: when I've finished.",
+    "Time clause first? Add a comma. Time clause second? No comma needed.",
+    "Never use not after until in this pattern: I'll wait until you arrive, not until you don't arrive."
+  ],
+  "compare": [
+    {
+      "a": "I'll call you when I get home.",
+      "b": "I'll call you if I get home early.",
+      "n": "When = you are sure it will happen; if = it might or might not happen."
+    },
+    {
+      "a": "I'll read the article when I have time.",
+      "b": "I'll lend you the article when I've read it.",
+      "n": "Present simple for the moment; present perfect to stress that the first action is finished."
+    },
+    {
+      "a": "I'll wait until six.",
+      "b": "I'll have finished by six.",
+      "n": "Until = continuously up to that time; by = at or before that time."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "I'll phone you when I ___ at the station.",
+      "o": [
+        "will arrive",
+        "arrive",
+        "arrived",
+        "am going to arrive"
+      ],
+      "a": 1,
+      "why": "Present simple after when in future time clauses."
+    },
+    {
+      "q": "As soon as the film ___, we'll go for dinner.",
+      "o": [
+        "ends",
+        "will end",
+        "ended",
+        "is going to end"
+      ],
+      "a": 0,
+      "why": "Present simple after as soon as."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "We'll wait until she will arrive.",
+        "We wait until she will arrive.",
+        "We'll wait until she arrives.",
+        "We'll wait until she doesn't arrive."
+      ],
+      "a": 2,
+      "why": "Will in the main clause, present simple after until."
+    },
+    {
+      "q": "Before you ___, please switch off the computer.",
+      "o": [
+        "will leave",
+        "left",
+        "leaving",
+        "leave"
+      ],
+      "a": 3,
+      "why": "Present simple after before."
+    },
+    {
+      "q": "I'll give you the book after I ___ it.",
+      "o": [
+        "will finish",
+        "'ve finished",
+        "finished",
+        "am finish"
+      ],
+      "a": 1,
+      "why": "Present perfect shows completion before the main action."
+    },
+    {
+      "q": "When she ___ her exams, she'll go on holiday.",
+      "o": [
+        "finishes",
+        "will finish",
+        "finish",
+        "finished"
+      ],
+      "a": 0,
+      "why": "Present simple, with -es for she."
+    },
+    {
+      "q": "I won't go to bed until you ___ home.",
+      "o": [
+        "won't come",
+        "don't come",
+        "will come",
+        "come"
+      ],
+      "a": 3,
+      "why": "Until + positive present simple."
+    },
+    {
+      "q": "What will you do when you ___ school?",
+      "o": [
+        "will leave",
+        "leave",
+        "left",
+        "are leaving to"
+      ],
+      "a": 1,
+      "why": "No will after when."
+    },
+    {
+      "q": "Which word completes the sentence? 'Text me ___ you land.'",
+      "o": [
+        "as soon as",
+        "during",
+        "while that",
+        "since"
+      ],
+      "a": 0,
+      "why": "As soon as = immediately after."
+    },
+    {
+      "q": "By the time we ___ to the cinema, the film will have started.",
+      "o": [
+        "will get",
+        "got",
+        "get",
+        "are getting to"
+      ],
+      "a": 2,
+      "why": "Present simple after by the time."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "When I'll see him, I'll tell him.",
+        "When I see him, I tell him tomorrow.",
+        "When I will see him, I'll tell him.",
+        "When I see him, I'll tell him."
+      ],
+      "a": 3,
+      "why": "Present simple in the time clause, will in the main clause."
+    },
+    {
+      "q": "We ___ start the meeting until everybody is here.",
+      "o": [
+        "won't",
+        "don't will",
+        "aren't",
+        "not"
+      ],
+      "a": 0,
+      "why": "The main clause takes won't."
+    },
+    {
+      "q": "Once you ___ the form, send it to HR.",
+      "o": [
+        "will complete",
+        "'ll have completed",
+        "'ve completed",
+        "completing"
+      ],
+      "a": 2,
+      "why": "Once + present perfect for a completed action."
+    },
+    {
+      "q": "I'm going to travel around Asia after I ___.",
+      "o": [
+        "graduate",
+        "will graduate",
+        "am going to graduate",
+        "graduated"
+      ],
+      "a": 0,
+      "why": "Present simple after after."
+    },
+    {
+      "q": "'Wait here ___ I come back.'",
+      "o": [
+        "by",
+        "until",
+        "since",
+        "as"
+      ],
+      "a": 1,
+      "why": "Until = up to the moment."
+    },
+    {
+      "q": "Turn off the oven ___ the cake is ready.",
+      "o": [
+        "until",
+        "by",
+        "during",
+        "when"
+      ],
+      "a": 3,
+      "why": "When + present simple: at the moment the cake is ready."
+    },
+    {
+      "q": "She'll be so happy when she ___ the news.",
+      "o": [
+        "will hear",
+        "hears",
+        "hear",
+        "heard"
+      ],
+      "a": 1,
+      "why": "Present simple, he/she + -s."
+    },
+    {
+      "q": "Which word shows you are sure it will happen?",
+      "o": [
+        "if",
+        "unless",
+        "when",
+        "in case"
+      ],
+      "a": 2,
+      "why": "When = sure; if = maybe."
+    },
+    {
+      "q": "Will you call me as soon as you ___ the results?",
+      "o": [
+        "will get",
+        "get",
+        "got",
+        "getting"
+      ],
+      "a": 1,
+      "why": "Present simple after as soon as, even in questions."
+    },
+    {
+      "q": "Don't touch anything until the police ___.",
+      "o": [
+        "will arrive",
+        "won't arrive",
+        "arrived",
+        "arrive"
+      ],
+      "a": 3,
+      "why": "Until + present simple; police is plural."
+    }
+  ],
+  "video": {
+    "hook": "Why do English speakers say 'when I arrive' and not 'when I will arrive'? The answer is a secret rule.",
+    "story": "Imagine a small hotel with one strict doorman named Will. He works only in the main building. The little side rooms called When, As Soon As and Until have a big sign on the door: 'No Will allowed!' Every time a learner tries to bring Will into those rooms, the doorman points to the sign. In those rooms, only the present tense may stay.",
+    "mnemonic": "After when, until, as soon as: Will must wait outside the class!",
+    "outro": "Future in the main clause, present after the time word. No will after when!"
+  }
+}

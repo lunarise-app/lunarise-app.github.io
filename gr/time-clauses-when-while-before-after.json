@@ -1,0 +1,495 @@
+{
+  "id": "time-clauses-when-while-before-after",
+  "title": "Time clauses: when, while, before, after",
+  "level": "B1",
+  "cat": "Clauses",
+  "summary": "Time clauses with when, while, before, after, as soon as and until show the order of events; for the future, they use a present tense, not will.",
+  "teacher": [
+    "Every story you tell has a timeline. 'When I got home, I made dinner.' 'While I was cooking, the phone rang.' 'After I finished eating, I called my mum back.' These little words, when, while, before and after, are the hinges of your stories and plans. Use them well and listeners can follow your ideas easily, whether you're describing your weekend, explaining a process at work or answering an IELTS speaking question.",
+    "Each word has its own job. When is for a point in time or for one action happening at the moment of another: 'When the film ended, we left.' While is for two longer actions happening at the same time, or for a long background action: 'While I was waiting, I read a magazine.' Before and after show which action came first: 'Wash your hands before you eat.' 'After the meeting finished, we had lunch.' As soon as means immediately after, and until means up to that time.",
+    "Building the sentence is easy: a time clause plus a main clause. The time clause can come first, followed by a comma: 'When I arrived, everyone cheered.' Or second, with no comma: 'Everyone cheered when I arrived.' With while, we usually use a continuous tense for the longer action: 'While she was jogging, she saw a fox.' After before and after, you can also use -ing: 'Before leaving, turn off the lights.'",
+    "Here's the rule that catches almost everyone: when you talk about the future, the time clause uses a present tense, not will. 'I'll call you when I arrive', not 'when I will arrive'. 'We'll start after everyone gets here.' You can also use the present perfect to show that something will be finished first: 'I'll go out after I've finished my homework.' And don't confuse when (one moment) with while (a period of time) or with if (a possibility).",
+    "A great way to practise is to describe your daily routine and your plans with these words. 'After I wake up, I check my phone. Before I leave home, I have coffee. When I get to work tomorrow, I'll speak to my boss.' Say it out loud every morning for a week. Soon your stories will flow in perfect order, and you'll never put will in a time clause again."
+  ],
+  "uses": [
+    {
+      "t": "When: a point in time",
+      "d": "One action happens at the moment of another.",
+      "e": "When the alarm rang, I jumped out of bed."
+    },
+    {
+      "t": "While: at the same time",
+      "d": "Two longer actions, or a background action.",
+      "e": "While I was cooking, my son was doing his homework."
+    },
+    {
+      "t": "Before: the earlier action",
+      "d": "The main clause happens first.",
+      "e": "Always check your email before you send it."
+    },
+    {
+      "t": "After: the later action",
+      "d": "The time clause happens first.",
+      "e": "After we had dinner, we went for a walk."
+    },
+    {
+      "t": "As soon as / until",
+      "d": "Immediately after / up to that time.",
+      "e": "I'll text you as soon as I land."
+    },
+    {
+      "t": "Future meaning with present tense",
+      "d": "Time clauses about the future use present simple or present perfect.",
+      "e": "We'll leave when the rain stops."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "When / while / before / after + subject + verb, + main clause (or main clause + time clause)",
+      "e": "After I finish work, I'll go to the gym."
+    },
+    {
+      "k": "-",
+      "f": "Time clause + negative main clause, or time clause with a negative verb",
+      "e": "Don't cross the road until the light turns green."
+    },
+    {
+      "k": "?",
+      "f": "Question + time clause (present tense for the future)?",
+      "e": "What will you do when you graduate?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "Meaning",
+      "Future example"
+    ],
+    "rows": [
+      [
+        "when",
+        "at that moment",
+        "I'll call you when I arrive."
+      ],
+      [
+        "while",
+        "during that time",
+        "I'll read while you're driving."
+      ],
+      [
+        "before",
+        "earlier than",
+        "Eat something before you go."
+      ],
+      [
+        "after",
+        "later than",
+        "I'll relax after I've finished."
+      ],
+      [
+        "as soon as",
+        "immediately after",
+        "Tell me as soon as you know."
+      ],
+      [
+        "until",
+        "up to that time",
+        "Wait here until I come back."
+      ]
+    ]
+  },
+  "signals": [
+    "when",
+    "while",
+    "before",
+    "after",
+    "as soon as",
+    "until",
+    "by the time",
+    "once",
+    "the moment"
+  ],
+  "examples": {
+    "pos": [
+      "When I was a child, I lived near the sea.",
+      "While we were walking in the park, it started to snow.",
+      "I always stretch before I go running.",
+      "After she graduated, she moved to Berlin.",
+      "I'll send you the photos as soon as I get home.",
+      "We'll wait here until the taxi arrives.",
+      "Before leaving the office, make sure your computer is off."
+    ],
+    "neg": [
+      "Don't start eating until everyone has sat down.",
+      "I didn't feel nervous until I saw the audience.",
+      "When I got to the station, the train wasn't there.",
+      "While I was on holiday, I didn't check my email once.",
+      "We won't leave before the meeting ends.",
+      "After he moved to Canada, he didn't visit us for years.",
+      "I can't relax when my phone keeps buzzing."
+    ],
+    "q": [
+      "What will you do when you finish university?",
+      "Did you see anyone while you were waiting?",
+      "Can you call me before you leave?",
+      "What happened after you left the party?",
+      "Will you let me know as soon as you hear any news?",
+      "Where did you live when you were a teenager?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "I'll call you when I will arrive.",
+      "r": "I'll call you when I arrive.",
+      "why": "Use a present tense in future time clauses."
+    },
+    {
+      "w": "After I will finish, I'll go home.",
+      "r": "After I finish, I'll go home.",
+      "why": "No will after after."
+    },
+    {
+      "w": "While I cooked dinner, the phone was ringing.",
+      "r": "While I was cooking dinner, the phone rang.",
+      "why": "Long background action: past continuous; short action: past simple."
+    },
+    {
+      "w": "When I was walking, I was seeing a fox.",
+      "r": "While I was walking, I saw a fox.",
+      "why": "The short, sudden action is past simple."
+    },
+    {
+      "w": "Before to leave, close the window.",
+      "r": "Before leaving, close the window.",
+      "why": "Before + -ing, not to."
+    },
+    {
+      "w": "Wait here until I will come back.",
+      "r": "Wait here until I come back.",
+      "why": "No will after until."
+    },
+    {
+      "w": "As soon as she will get the results, she'll tell us.",
+      "r": "As soon as she gets the results, she'll tell us.",
+      "why": "Present simple after as soon as."
+    },
+    {
+      "w": "While the film ended, we left the cinema.",
+      "r": "When the film ended, we left the cinema.",
+      "why": "A single moment needs when, not while."
+    },
+    {
+      "w": "After finish work, I go to the gym.",
+      "r": "After finishing work, I go to the gym.",
+      "why": "After + -ing or after + subject + verb."
+    },
+    {
+      "w": "When I arrived the party had started.",
+      "r": "When I arrived, the party had started.",
+      "why": "Use a comma after a time clause at the start."
+    },
+    {
+      "w": "I'll stay at home until it doesn't stop raining.",
+      "r": "I'll stay at home until it stops raining.",
+      "why": "Until already contains the idea of 'not before'."
+    },
+    {
+      "w": "During I was in London, I visited the British Museum.",
+      "r": "While I was in London, I visited the British Museum.",
+      "why": "During + noun; while + clause."
+    },
+    {
+      "w": "When I will be older, I'll travel the world.",
+      "r": "When I'm older, I'll travel the world.",
+      "why": "Present tense in the time clause."
+    },
+    {
+      "w": "Before I go out I always am checking the weather.",
+      "r": "Before I go out, I always check the weather.",
+      "why": "Routine: present simple; add a comma."
+    },
+    {
+      "w": "After that I had lunch, I went back to work.",
+      "r": "After I had lunch, I went back to work.",
+      "why": "Don't add that after after."
+    },
+    {
+      "w": "I'll go out after I will have finished my homework.",
+      "r": "I'll go out after I've finished my homework.",
+      "why": "Use the present perfect, not will have."
+    },
+    {
+      "w": "I met her when I studying in Paris.",
+      "r": "I met her when I was studying in Paris.",
+      "why": "Don't forget the auxiliary was."
+    },
+    {
+      "w": "Until he arrived, we waited him.",
+      "r": "Until he arrived, we waited for him.",
+      "why": "Wait for someone."
+    },
+    {
+      "w": "While my holiday, I read three books.",
+      "r": "During my holiday, I read three books.",
+      "why": "Before a noun, use during, not while."
+    },
+    {
+      "w": "We'll start the meeting when everyone will be here.",
+      "r": "We'll start the meeting when everyone is here.",
+      "why": "Present tense after when for the future."
+    }
+  ],
+  "tips": [
+    "No will after when, while, before, after, until or as soon as!",
+    "When = a moment; while = a period. Short event: when. Long background: while.",
+    "Time clause first? Add a comma. Main clause first? No comma needed.",
+    "During + noun (during the film); while + clause (while I was watching).",
+    "Want to show something will be finished first? Use the present perfect: after I've eaten."
+  ],
+  "compare": [
+    {
+      "a": "When I arrived, she left.",
+      "b": "When I arrived, she had left.",
+      "n": "She left at that moment versus she left before I got there."
+    },
+    {
+      "a": "While I was cooking, he cleaned.",
+      "b": "While I was cooking, the phone rang.",
+      "n": "Two long actions together versus a background and a sudden event."
+    },
+    {
+      "a": "I'll call you when I get home.",
+      "b": "I'll call you if I get home early.",
+      "n": "When = it will definitely happen; if = it might happen."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "I'll text you when I ___ at the airport.",
+      "o": [
+        "arrived",
+        "will arrive",
+        "arrive",
+        "am going to arrive"
+      ],
+      "a": 2,
+      "why": "Present simple in a future time clause."
+    },
+    {
+      "q": "___ I was having a shower, someone knocked on the door.",
+      "o": [
+        "While",
+        "During",
+        "Until",
+        "Before that"
+      ],
+      "a": 0,
+      "why": "While + a longer background action."
+    },
+    {
+      "q": "Wash your hands ___ you eat.",
+      "o": [
+        "after that",
+        "during",
+        "while that",
+        "before"
+      ],
+      "a": 3,
+      "why": "Before shows that washing comes first."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "After I will finish, I'll call you.",
+        "After I finish, I'll call you.",
+        "After I finished, I'll call you.",
+        "After finish, I'll call you."
+      ],
+      "a": 1,
+      "why": "Present tense in the time clause."
+    },
+    {
+      "q": "___ the film ended, everyone clapped.",
+      "o": [
+        "While",
+        "When",
+        "Until",
+        "During"
+      ],
+      "a": 1,
+      "why": "A single moment: when."
+    },
+    {
+      "q": "Don't go out ___ you've finished your homework.",
+      "o": [
+        "until",
+        "while",
+        "during",
+        "as soon"
+      ],
+      "a": 0,
+      "why": "Until = not before that time."
+    },
+    {
+      "q": "___ leaving the house, I checked the windows.",
+      "o": [
+        "Until",
+        "While that",
+        "Before",
+        "During"
+      ],
+      "a": 2,
+      "why": "Before + -ing."
+    },
+    {
+      "q": "I fell asleep ___ the film.",
+      "o": [
+        "while",
+        "during",
+        "when",
+        "as soon as"
+      ],
+      "a": 1,
+      "why": "During + noun."
+    },
+    {
+      "q": "I'll tell you ___ I hear anything.",
+      "o": [
+        "as soon as",
+        "during",
+        "while that",
+        "until that"
+      ],
+      "a": 0,
+      "why": "As soon as = immediately when."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "While I walked home, I was seeing an accident.",
+        "While I walk home, I saw an accident.",
+        "When I was walking home, I was seeing an accident.",
+        "While I was walking home, I saw an accident."
+      ],
+      "a": 3,
+      "why": "Long action: continuous; short event: past simple."
+    },
+    {
+      "q": "We'll start the meeting when everyone ___ here.",
+      "o": [
+        "will be",
+        "was",
+        "is",
+        "be"
+      ],
+      "a": 2,
+      "why": "Present tense after when for the future."
+    },
+    {
+      "q": "___ we had dinner, we watched a film.",
+      "o": [
+        "While that",
+        "During",
+        "Until",
+        "After"
+      ],
+      "a": 3,
+      "why": "After shows dinner came first."
+    },
+    {
+      "q": "Which sentence has the correct punctuation?",
+      "o": [
+        "When I got home I had a shower.",
+        "When I got, home I had a shower.",
+        "When, I got home I had a shower.",
+        "When I got home, I had a shower."
+      ],
+      "a": 3,
+      "why": "Comma after a time clause at the start."
+    },
+    {
+      "q": "I'll go to bed after I ___ this chapter.",
+      "o": [
+        "will finish",
+        "have finished",
+        "will have finished",
+        "finishing"
+      ],
+      "a": 1,
+      "why": "Present perfect shows completion before the main action."
+    },
+    {
+      "q": "When I arrived at the party, Tom ___. I didn't see him at all.",
+      "o": [
+        "left",
+        "leaves",
+        "was leaving",
+        "had already left"
+      ],
+      "a": 3,
+      "why": "He left before I arrived: past perfect."
+    },
+    {
+      "q": "What will you do when you ___ school?",
+      "o": [
+        "will leave",
+        "leave",
+        "left",
+        "leaving"
+      ],
+      "a": 1,
+      "why": "Present simple in a future time clause."
+    },
+    {
+      "q": "Which word is followed by a noun, NOT a clause?",
+      "o": [
+        "during",
+        "when",
+        "while",
+        "until"
+      ],
+      "a": 0,
+      "why": "During + noun: during the lesson."
+    },
+    {
+      "q": "Please wait here ___ I come back.",
+      "o": [
+        "while that",
+        "during",
+        "until",
+        "as soon"
+      ],
+      "a": 2,
+      "why": "Until = up to the time when."
+    },
+    {
+      "q": "My phone rang ___ I was driving.",
+      "o": [
+        "during",
+        "until",
+        "while",
+        "before that"
+      ],
+      "a": 2,
+      "why": "While + clause for the longer action."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "As soon as he calls, I'll tell you.",
+        "As soon as he will call, I'll tell you.",
+        "As soon as he called, I'll tell you.",
+        "As soon he calls, I'll tell you."
+      ],
+      "a": 0,
+      "why": "As soon as + present simple for the future."
+    }
+  ],
+  "video": {
+    "hook": "Why does English refuse to say 'when I will arrive'? The future is hiding somewhere else!",
+    "story": "Imagine a train with two carriages. The front carriage is the main clause, and it carries the future: 'I'll call you.' The back carriage is the time clause: 'when I arrive.' The conductor has a rule: only one 'will' ticket per train, and it always goes in the front carriage. Try to sneak a second 'will' into the back, and you're thrown off at the next station!",
+    "mnemonic": "When, while, before, after, until: in the time clause, never will!",
+    "outro": "Time clauses order your story. For the future, the time clause stays in the present."
+  }
+}

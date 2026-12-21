@@ -1,0 +1,127 @@
+{
+  "id": "second-conditional",
+  "title": "Second conditional",
+  "level": "B1",
+  "cat": "Conditionals",
+  "summary": "The second conditional (if + past simple, would + verb) talks about imaginary, unlikely or impossible situations in the present or future and their results.",
+  "teacher": [
+    "Everybody loves to dream. What would you do if you won a million dollars? Where would you live if you could live anywhere? If I were you, would I take that job? These questions use the second conditional, the grammar of imagination. It lets you talk about dreams, hypothetical situations and polite advice, and it appears constantly in conversation, interviews and IELTS speaking tests.",
+    "The meaning is important: the situation is not real, or it is very unlikely. 'If I had more time, I'd learn the piano' tells us I don't have more time. 'If I lived by the sea, I'd swim every day' means I don't live by the sea. Even though we use a past tense, we are NOT talking about the past. We are talking about now or the future, in an imaginary world.",
+    "The structure is: if + past simple, would + base verb. 'If I knew the answer, I would tell you.' Would is usually shortened to 'd: 'I'd tell you.' You can swap the clauses: 'I'd tell you if I knew the answer.' Instead of would, you can use could (ability) or might (possibility) in the result: 'If I had a car, I could drive you home.' 'If you asked her, she might say yes.'",
+    "Now, a famous detail. With the verb be, we often use were for all subjects, especially in formal English and in the fixed phrase 'If I were you', which is used to give advice: 'If I were you, I'd apologise.' In informal speech, 'If I was' is also common, but 'were' always sounds correct and elegant. And never put would in the if-clause: 'If I would have money' is wrong. The past simple does the job alone.",
+    "To practise, answer some classic dream questions in full sentences: What would you do if you could fly? If you were the president, what would you change? If you could speak to any famous person, who would it be? Talking about dreams is fun, and it trains the structure perfectly. Let your imagination work for your English!"
+  ],
+  "uses": [
+    {"t": "Imaginary present situations", "d": "Situations that are not true now.", "e": "If I lived closer to work, I'd walk every day."},
+    {"t": "Unlikely future situations", "d": "Things that probably won't happen.", "e": "If I won the lottery, I'd buy a house for my parents."},
+    {"t": "Giving advice", "d": "The fixed phrase If I were you.", "e": "If I were you, I'd talk to your manager."},
+    {"t": "Polite requests and suggestions", "d": "Softening a request.", "e": "It would be great if you could send it today."},
+    {"t": "Hypothetical questions", "d": "Asking about dreams and imaginary situations.", "e": "What would you do if you could travel in time?"}
+  ],
+  "forms": [
+    {"k": "+", "f": "If + subject + past simple, subject + would ('d) + base verb", "e": "If I had more money, I'd travel around the world."},
+    {"k": "-", "f": "If + subject + didn't + verb, subject + wouldn't + base verb", "e": "If she didn't love her job, she wouldn't work so hard."},
+    {"k": "?", "f": "What would + subject + do if + past simple? / Would + subject + base verb + if ...?", "e": "What would you do if you lost your passport?"}
+  ],
+  "table": {
+    "head": ["", "If-clause", "Main clause"],
+    "rows": [
+      ["Tense", "past simple", "would / could / might + base verb"],
+      ["Example", "If I had wings,", "I would fly to work."],
+      ["Be", "If I were rich,", "I'd buy an island."],
+      ["Negative", "If he didn't smoke,", "he'd feel healthier."],
+      ["Advice", "If I were you,", "I'd accept the offer."]
+    ]
+  },
+  "signals": ["if I were you", "imagine", "suppose", "in an ideal world", "would", "could", "might", "dream"],
+  "examples": {
+    "pos": [
+      "If I had a garden, I'd grow my own vegetables.",
+      "If she spoke Japanese, she could work in Tokyo.",
+      "If I were you, I'd take the job in Berlin.",
+      "We'd buy a bigger flat if house prices were lower.",
+      "If my grandparents lived nearer, I'd visit them every weekend.",
+      "If you asked him nicely, he might help you.",
+      "If I could choose any job, I'd be a wildlife photographer."
+    ],
+    "neg": [
+      "If I didn't have to work tomorrow, I'd stay at the party.",
+      "I wouldn't eat that if I were you.",
+      "If he didn't spend so much time online, he'd sleep better.",
+      "If the city weren't so expensive, more young people would live there.",
+      "We wouldn't need a car if public transport were better.",
+      "If you didn't complain all the time, people would listen to you.",
+      "She wouldn't feel so tired if she went to bed earlier."
+    ],
+    "q": [
+      "What would you do if you won a million pounds?",
+      "Where would you live if you could live anywhere?",
+      "Would you quit your job if you got a better offer?",
+      "If you could meet any famous person, who would it be?",
+      "What would you change if you were the head teacher?",
+      "Would you be angry if I didn't come to your party?"
+    ]
+  },
+  "mistakes": [
+    {"w": "If I would have money, I'd buy a car.", "r": "If I had money, I'd buy a car.", "why": "No would in the if-clause; use the past simple."},
+    {"w": "If I have more time, I would learn Spanish.", "r": "If I had more time, I would learn Spanish.", "why": "Use the past simple for an imaginary situation."},
+    {"w": "If I were you, I will apologise.", "r": "If I were you, I would apologise.", "why": "The second conditional uses would, not will."},
+    {"w": "If I am you, I'd call her.", "r": "If I were you, I'd call her.", "why": "The fixed advice phrase is If I were you."},
+    {"w": "If she knew the answer, she would told us.", "r": "If she knew the answer, she would tell us.", "why": "Would + base verb."},
+    {"w": "If I had a car, I would to drive to work.", "r": "If I had a car, I would drive to work.", "why": "No to after would."},
+    {"w": "If he wouldn't be so busy, he'd help.", "r": "If he weren't so busy, he'd help.", "why": "Use the past simple, not wouldn't, in the if-clause."},
+    {"w": "What you would do if you were rich?", "r": "What would you do if you were rich?", "why": "In questions, would goes before the subject."},
+    {"w": "If I knew her number, I'll call her.", "r": "If I knew her number, I'd call her.", "why": "Past simple in the if-clause needs would, not will."},
+    {"w": "If I didn't had a job, I'd travel.", "r": "If I didn't have a job, I'd travel.", "why": "After didn't, use the base verb."},
+    {"w": "I'd go out, if it wasn't raining.", "r": "I'd go out if it wasn't raining.", "why": "No comma when the if-clause comes second."},
+    {"w": "If I could fly, I would visited every country.", "r": "If I could fly, I would visit every country.", "why": "Would + base verb."},
+    {"w": "If we lived by the sea, we swim every day.", "r": "If we lived by the sea, we'd swim every day.", "why": "The result needs would."},
+    {"w": "If he studies more, he would get better grades.", "r": "If he studied more, he would get better grades.", "why": "Match past simple with would."},
+    {"w": "Would you be happy if you win?", "r": "Would you be happy if you won?", "why": "Use the past simple after if with would."},
+    {"w": "If I was you, I'd see a doctor.", "r": "If I were you, I'd see a doctor.", "why": "In the advice phrase, were is the correct standard form."},
+    {"w": "If they would ask me, I'd help them.", "r": "If they asked me, I'd help them.", "why": "No would in the if-clause."},
+    {"w": "If I had a dog, I'd walking it every day.", "r": "If I had a dog, I'd walk it every day.", "why": "Would + base verb, not -ing."},
+    {"w": "If it was cheaper, more people will buy it.", "r": "If it was cheaper, more people would buy it.", "why": "Use would in the second conditional."},
+    {"w": "She'd be happier if she doesn't work so much.", "r": "She'd be happier if she didn't work so much.", "why": "Use the past simple didn't after if."}
+  ],
+  "tips": [
+    "Past form, present dream: the past simple here does not mean past time.",
+    "Formula: If + past, would + verb. Never would in both halves.",
+    "If I were you, I'd... is the classic way to give advice. Learn it as one chunk.",
+    "Use could for imaginary ability and might for imaginary possibility.",
+    "Real chance? First conditional. Dream? Second conditional."
+  ],
+  "compare": [
+    {"a": "If I have time, I'll help you.", "b": "If I had time, I'd help you.", "n": "First = real possibility; second = imaginary (I don't have time)."},
+    {"a": "If I were rich, I'd buy a boat.", "b": "If I had been rich, I'd have bought a boat.", "n": "Second = imaginary present; third = imaginary past."},
+    {"a": "If I won, I'd be happy.", "b": "If I win, I'll be happy.", "n": "Second = I probably won't win; first = I might really win."}
+  ],
+  "quiz": [
+    {"q": "If I ___ rich, I'd travel the world.", "o": ["am", "will be", "were", "would be"], "a": 2, "why": "Imaginary present: if I were."},
+    {"q": "If she had a car, she ___ drive to work.", "o": ["will", "would", "has", "did"], "a": 1, "why": "Second conditional result: would."},
+    {"q": "If I were you, I ___ that jacket.", "o": ["wouldn't buy", "won't buy", "don't buy", "didn't buy"], "a": 0, "why": "Advice: If I were you, I wouldn't..."},
+    {"q": "Which sentence is correct?", "o": ["If I would know, I'd tell you.", "If I knew, I'll tell you.", "If I know, I'd tell you.", "If I knew, I'd tell you."], "a": 3, "why": "If + past simple, would + verb."},
+    {"q": "What would you do if you ___ a famous singer?", "o": ["meet", "met", "will meet", "would meet"], "a": 1, "why": "Past simple after if."},
+    {"q": "If we ___ live in the city, we'd have a big garden.", "o": ["didn't", "don't", "wouldn't", "won't"], "a": 0, "why": "Negative past simple: didn't."},
+    {"q": "'If I had wings, I'd fly.' Do I have wings?", "o": ["Yes", "Maybe", "Sometimes", "No"], "a": 3, "why": "The second conditional describes unreal situations."},
+    {"q": "If you asked him, he ___ say yes.", "o": ["will", "might", "may to", "can"], "a": 1, "why": "Might + verb for imaginary possibility."},
+    {"q": "Which sentence is a second conditional?", "o": ["If you heat ice, it melts.", "If it rains, we'll stay in.", "If I lived in Paris, I'd eat croissants daily.", "If I'd known, I'd have come."], "a": 2, "why": "If + past simple, would + verb."},
+    {"q": "If he ___ so much, he'd have more money.", "o": ["didn't spend", "doesn't spend", "wouldn't spend", "won't spend"], "a": 0, "why": "Past simple negative in the if-clause."},
+    {"q": "I'd help you if I ___ how.", "o": ["know", "will know", "would know", "knew"], "a": 3, "why": "Past simple after if."},
+    {"q": "If I could speak five languages, I ___ as a translator.", "o": ["work", "would work", "will work", "worked"], "a": 1, "why": "Would + base verb."},
+    {"q": "Which sentence gives advice?", "o": ["If I were you, I'd rest.", "If I rest, I'll feel better.", "If you rest, you feel better.", "If I rested, I'd feel better."], "a": 0, "why": "If I were you + would = advice."},
+    {"q": "Would you be angry if I ___ late?", "o": ["am", "will be", "would be", "was"], "a": 3, "why": "Past simple after if."},
+    {"q": "If my phone ___ so old, I wouldn't need a new one.", "o": ["isn't", "weren't", "wouldn't be", "won't be"], "a": 1, "why": "Past simple of be: weren't."},
+    {"q": "Which sentence is correct?", "o": ["If I had time, I would to cook.", "If I had time, I would cooked.", "If I had time, I would cook.", "If I have time, I would cook."], "a": 2, "why": "If + past, would + base verb."},
+    {"q": "Where ___ you live if you could choose any country?", "o": ["will", "do", "would", "did"], "a": 2, "why": "Hypothetical question: would."},
+    {"q": "If they ___ the rules, the game would be easier.", "o": ["changed", "change", "would change", "will change"], "a": 0, "why": "Past simple after if."},
+    {"q": "If I ___ you, I'd call her back.", "o": ["am", "be", "was being", "were"], "a": 3, "why": "If I were you: fixed phrase."},
+    {"q": "We ___ go to the beach if it were warmer.", "o": ["will", "can", "could", "are"], "a": 2, "why": "Could = imaginary ability."}
+  ],
+  "video": {
+    "hook": "What would you do if you woke up tomorrow as a cat? Hold that thought: you just used the second conditional.",
+    "story": "Lily keeps a dream jar. Every night she writes a wish: 'If I had a dragon, I'd fly to school.' 'If I were the queen, I'd ban homework.' One day her teacher finds the jar and laughs: 'All past tenses, but none of them are about the past!' Lily smiles: 'Of course. Dreams live in the past simple, but they happen in my imagination now.'",
+    "mnemonic": "Past tense dress, dreamy address: if + past, would + verb.",
+    "outro": "If + past simple, would + verb: the grammar of dreams. If I were you, I'd practise today!"
+  }
+}

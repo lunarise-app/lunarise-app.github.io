@@ -1,0 +1,483 @@
+{
+  "id": "leaving-out-relative-pronouns",
+  "title": "Leaving out relative pronouns",
+  "level": "B1",
+  "cat": "Clauses",
+  "summary": "In defining relative clauses, we can leave out who, which or that when it is the object of the clause: the film (that) we watched.",
+  "teacher": [
+    "Listen carefully to native speakers and you'll notice something: they often skip words. 'Is this the jacket you wanted?' 'The guy I told you about is here.' Where's the who or that? It has disappeared! This is called leaving out, or omitting, the relative pronoun. It makes speech faster and more natural, and once you understand it, you'll also understand fast spoken English much better.",
+    "Here's the rule in one sentence: you can leave out who, which or that when it is the object of the relative clause, but not when it is the subject. How do you know? Look at what comes straight after the pronoun. If a new subject follows (I, you, she, my friend...), the pronoun is the object and can go: 'the book (that) I borrowed'. If a verb follows, the pronoun is the subject and must stay: 'the book that changed my life'.",
+    "Let's build it. Start with two sentences: 'I met a woman. You know her.' The object is her. Join them: 'I met a woman who you know.' Now, because who is the object, simply drop it: 'I met a woman you know.' Prepositions move to the end: 'This is the flat. I live in it.' becomes 'This is the flat I live in.' This is exactly how people speak every day.",
+    "Three important limits. First, you can only do this in defining clauses, never in non-defining clauses with commas: 'My car, which I love, is old' must keep which. Second, whose can never be left out. Third, the subject pronoun must stay, even when there is a lot of information: 'The woman who lives upstairs', not 'The woman lives upstairs'. In formal writing, many people still keep the pronoun, and that is perfectly fine too.",
+    "Practise by finding sentences with that or who in your notes or in an article, then ask: can I remove it? Say both versions out loud. After a few days, you'll naturally say 'the people I work with' and 'the song you sent me', and your English will sound relaxed and native-like."
+  ],
+  "uses": [
+    {
+      "t": "Object pronoun: can be left out",
+      "d": "When a subject follows the pronoun, it can disappear.",
+      "e": "The pizza (that) we ordered was cold."
+    },
+    {
+      "t": "Subject pronoun: must stay",
+      "d": "When a verb follows the pronoun, keep it.",
+      "e": "The pizza that arrived was cold."
+    },
+    {
+      "t": "Preposition at the end",
+      "d": "With the pronoun omitted, the preposition goes to the end.",
+      "e": "That's the colleague I was talking about."
+    },
+    {
+      "t": "After superlatives and all / everything",
+      "d": "Very common in speech without that.",
+      "e": "It's the best coffee I've ever had."
+    },
+    {
+      "t": "Not in non-defining clauses",
+      "d": "With commas, the pronoun must always stay.",
+      "e": "My laptop, which I bought in May, is already slow."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Noun + (who / which / that) + subject + verb",
+      "e": "The people I met at the conference were inspiring."
+    },
+    {
+      "k": "-",
+      "f": "Noun + subject + don't / didn't + verb",
+      "e": "The course we didn't take was cancelled anyway."
+    },
+    {
+      "k": "?",
+      "f": "Question + noun + subject + verb (+ preposition)?",
+      "e": "Is this the charger you were looking for?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "Full",
+      "Shortened",
+      "Possible?"
+    ],
+    "rows": [
+      [
+        "Object",
+        "the man who I saw",
+        "the man I saw",
+        "yes"
+      ],
+      [
+        "Object + preposition",
+        "the town which I live in",
+        "the town I live in",
+        "yes"
+      ],
+      [
+        "Subject",
+        "the man who called",
+        "the man called",
+        "no"
+      ],
+      [
+        "Possessive",
+        "the man whose car I hit",
+        "the man car I hit",
+        "no"
+      ],
+      [
+        "Non-defining",
+        "Rome, which I love, ...",
+        "Rome, I love, ...",
+        "no"
+      ]
+    ]
+  },
+  "signals": [
+    "the person I ...",
+    "the thing you ...",
+    "everything I ...",
+    "the best ... I've ever",
+    "the place we ...",
+    "the one you ..."
+  ],
+  "examples": {
+    "pos": [
+      "The dress she wore to the wedding was stunning.",
+      "Everything you said makes sense.",
+      "That's the café we always go to.",
+      "The people I work with are really friendly.",
+      "This is the most delicious cake I've ever eaten.",
+      "The advice my teacher gave me changed my life.",
+      "Here's the email you asked for."
+    ],
+    "neg": [
+      "The hotel we booked didn't have a pool.",
+      "I can't find the receipt you gave me.",
+      "The film we watched wasn't as good as the book.",
+      "There's nothing I don't like about this city.",
+      "The job she applied for doesn't pay very well.",
+      "The answer you chose isn't correct.",
+      "The flat they showed us didn't have enough light."
+    ],
+    "q": [
+      "Is this the book you were talking about?",
+      "What's the name of the restaurant we went to last year?",
+      "Did you like the present I sent you?",
+      "Who's the girl you were dancing with?",
+      "Where's the umbrella I lent you?",
+      "Have you finished the essay you started on Monday?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "The woman lives next door is a vet.",
+      "r": "The woman who lives next door is a vet.",
+      "why": "The pronoun is the subject, so it can't be left out."
+    },
+    {
+      "w": "The book I bought it is very long.",
+      "r": "The book I bought is very long.",
+      "why": "Don't add it; the noun is already the object."
+    },
+    {
+      "w": "The flat I live is small.",
+      "r": "The flat I live in is small.",
+      "why": "Keep the preposition at the end."
+    },
+    {
+      "w": "My sister, I love very much, lives in Rome.",
+      "r": "My sister, who I love very much, lives in Rome.",
+      "why": "Non-defining clauses must keep the pronoun."
+    },
+    {
+      "w": "The man car I crashed into was furious.",
+      "r": "The man whose car I crashed into was furious.",
+      "why": "Whose can never be left out."
+    },
+    {
+      "w": "The bus goes to the airport leaves at nine.",
+      "r": "The bus that goes to the airport leaves at nine.",
+      "why": "That is the subject of goes, so it stays."
+    },
+    {
+      "w": "The girl I talked to her is my cousin.",
+      "r": "The girl I talked to is my cousin.",
+      "why": "Don't add her after the preposition."
+    },
+    {
+      "w": "Everything what you said is true.",
+      "r": "Everything you said is true.",
+      "why": "Use no pronoun or that, never what."
+    },
+    {
+      "w": "The film made me cry was French.",
+      "r": "The film that made me cry was French.",
+      "why": "A verb follows, so the subject pronoun must stay."
+    },
+    {
+      "w": "The person I spoke was very helpful.",
+      "r": "The person I spoke to was very helpful.",
+      "why": "Speak to someone: keep the preposition."
+    },
+    {
+      "w": "The house in I grew up has been sold.",
+      "r": "The house I grew up in has been sold.",
+      "why": "Without a pronoun, the preposition goes to the end."
+    },
+    {
+      "w": "That's the best meal I've ever eaten it.",
+      "r": "That's the best meal I've ever eaten.",
+      "why": "Don't repeat the object."
+    },
+    {
+      "w": "The students passed the exam got a certificate.",
+      "r": "The students who passed the exam got a certificate.",
+      "why": "Subject pronoun: it can't be omitted."
+    },
+    {
+      "w": "The music you listening to is too loud.",
+      "r": "The music you're listening to is too loud.",
+      "why": "Keep the full verb: you are listening."
+    },
+    {
+      "w": "The man I met him yesterday is a pilot.",
+      "r": "The man I met yesterday is a pilot.",
+      "why": "No extra object pronoun."
+    },
+    {
+      "w": "The keys I was looking for them were in my pocket.",
+      "r": "The keys I was looking for were in my pocket.",
+      "why": "Don't add them after for."
+    },
+    {
+      "w": "The city I come is famous for silk.",
+      "r": "The city I come from is famous for silk.",
+      "why": "Come from: keep the preposition."
+    },
+    {
+      "w": "Oxford, I studied in, is a beautiful city.",
+      "r": "Oxford, where I studied, is a beautiful city.",
+      "why": "With commas, you need a relative word."
+    },
+    {
+      "w": "The dog bit me belonged to my neighbour.",
+      "r": "The dog that bit me belonged to my neighbour.",
+      "why": "The pronoun is the subject of bit."
+    },
+    {
+      "w": "The colleague I share an office is very tidy.",
+      "r": "The colleague I share an office with is very tidy.",
+      "why": "Share with someone: keep with at the end."
+    }
+  ],
+  "tips": [
+    "Look right! Pronoun + subject (I, you, she...) = you can delete it. Pronoun + verb = keep it.",
+    "No commas allowed: only defining clauses can lose their pronoun.",
+    "Whose never disappears.",
+    "Don't forget the preposition at the end: the people I work WITH, the town I come FROM.",
+    "When in doubt, keep that. It is never wrong in a defining clause."
+  ],
+  "compare": [
+    {
+      "a": "The man (who) I phoned was busy.",
+      "b": "The man who phoned me was busy.",
+      "n": "Object (can omit) versus subject (must keep)."
+    },
+    {
+      "a": "The town in which I live is quiet.",
+      "b": "The town I live in is quiet.",
+      "n": "Formal with the preposition first versus natural speech with it at the end."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "In which sentence can you leave out the relative pronoun?",
+      "o": [
+        "The dog which barked woke me up.",
+        "The phone that broke was cheap.",
+        "The man who called you is here.",
+        "The phone that I bought is great."
+      ],
+      "a": 3,
+      "why": "That is the object of bought."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "The flat I live is tiny.",
+        "The flat I live in it is tiny.",
+        "The flat I live in is tiny.",
+        "The flat in I live is tiny."
+      ],
+      "a": 2,
+      "why": "Keep the preposition at the end."
+    },
+    {
+      "q": "Which sentence is NOT correct?",
+      "o": [
+        "The girl I met was nice.",
+        "The girl who lives here is nice.",
+        "The girl lives here is nice.",
+        "The girl that I met was nice."
+      ],
+      "a": 2,
+      "why": "The subject pronoun can't be omitted."
+    },
+    {
+      "q": "The song ___ on the radio is my favourite.",
+      "o": [
+        "that's playing",
+        "is playing",
+        "playing it",
+        "who's playing"
+      ],
+      "a": 0,
+      "why": "That is the subject, so it must stay."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "The man car I hit was angry.",
+        "The man whose car I hit was angry.",
+        "The man who car I hit was angry.",
+        "The man I hit his car was angry."
+      ],
+      "a": 1,
+      "why": "Whose cannot be left out."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "My mother, who I adore, is a teacher.",
+        "My mother, that I adore, is a teacher.",
+        "My mother, I adore, is a teacher.",
+        "My mother I adore, is a teacher."
+      ],
+      "a": 0,
+      "why": "Non-defining clauses keep the pronoun."
+    },
+    {
+      "q": "Is this the jacket ___?",
+      "o": [
+        "you wanted it",
+        "what you wanted",
+        "that you wanted it",
+        "you wanted"
+      ],
+      "a": 3,
+      "why": "Object pronoun omitted, no extra it."
+    },
+    {
+      "q": "Who's the man ___?",
+      "o": [
+        "you were talking",
+        "you were talking to him",
+        "you were talking to",
+        "to you were talking"
+      ],
+      "a": 2,
+      "why": "Talk to someone; the preposition goes at the end."
+    },
+    {
+      "q": "It's the best film ___.",
+      "o": [
+        "I've ever seen it",
+        "what I've ever seen",
+        "I ever have seen",
+        "I've ever seen"
+      ],
+      "a": 3,
+      "why": "Object pronoun omitted after a superlative."
+    },
+    {
+      "q": "In which sentence must you keep 'that'?",
+      "o": [
+        "The cake that you made was delicious.",
+        "The bus that goes to town is late.",
+        "The shoes that I want are expensive.",
+        "The game that we played was fun."
+      ],
+      "a": 1,
+      "why": "That is the subject of goes."
+    },
+    {
+      "q": "Everything ___ was true.",
+      "o": [
+        "he said",
+        "what he said",
+        "he said it",
+        "said he"
+      ],
+      "a": 0,
+      "why": "Everything + clause, no pronoun needed."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "The city I come is famous for silk.",
+        "The city I come from is famous for silk.",
+        "The city from I come is famous for silk.",
+        "The city I come from it is famous for silk."
+      ],
+      "a": 1,
+      "why": "Come from: preposition at the end."
+    },
+    {
+      "q": "Why can't we omit 'who' in 'the nurse who helped me'?",
+      "o": [
+        "Because it's a person.",
+        "Because there's a comma.",
+        "Because who is the subject of helped.",
+        "Because helped is past tense."
+      ],
+      "a": 2,
+      "why": "Subject pronouns must stay."
+    },
+    {
+      "q": "The people ___ are really kind.",
+      "o": [
+        "I work with them",
+        "I work with",
+        "I work",
+        "with I work"
+      ],
+      "a": 1,
+      "why": "Work with someone; preposition at the end."
+    },
+    {
+      "q": "Which sentence has a pronoun that can be omitted?",
+      "o": [
+        "The film that won was Korean.",
+        "The film that I chose was Korean.",
+        "The film which scared me was Korean.",
+        "Parasite, which I love, is Korean."
+      ],
+      "a": 1,
+      "why": "That is the object of chose in a defining clause."
+    },
+    {
+      "q": "Did you get the message ___?",
+      "o": [
+        "I sent you",
+        "I sent you it",
+        "what I sent you",
+        "sent I you"
+      ],
+      "a": 0,
+      "why": "Object pronoun left out."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "The keys I lost them were in the car.",
+        "The keys what I lost were in the car.",
+        "The keys lost I were in the car.",
+        "The keys I lost were in the car."
+      ],
+      "a": 3,
+      "why": "No extra object pronoun."
+    },
+    {
+      "q": "The colleague ___ is moving to Paris.",
+      "o": [
+        "I share a desk",
+        "with I share a desk",
+        "I share a desk with her",
+        "I share a desk with"
+      ],
+      "a": 3,
+      "why": "Share with someone: with at the end."
+    },
+    {
+      "q": "Which statement is TRUE?",
+      "o": [
+        "You can always omit relative pronouns.",
+        "You can omit whose.",
+        "You can omit object pronouns in defining clauses.",
+        "You can omit pronouns after commas."
+      ],
+      "a": 2,
+      "why": "Only object pronouns in defining clauses."
+    },
+    {
+      "q": "The students ___ got a certificate.",
+      "o": [
+        "who passed the exam",
+        "passed the exam",
+        "passed the exam they",
+        "the exam passed"
+      ],
+      "a": 0,
+      "why": "Who is the subject and must stay."
+    }
+  ],
+  "video": {
+    "hook": "Native speakers make words vanish. Want to learn the disappearing trick, and when it fails?",
+    "story": "A magician says, 'The rabbit that I found...' and POOF! 'That' vanishes: 'The rabbit I found.' The audience claps. Then he tries again: 'The rabbit that ate my hat...' POOF! 'The rabbit ate my hat' – now the sentence means something else and the rabbit is in trouble! The trick only works when a new subject, like I, comes next.",
+    "mnemonic": "If a subject comes next, the pronoun can rest.",
+    "outro": "Object pronouns can vanish; subject pronouns must stay. Watch what comes next!"
+  }
+}

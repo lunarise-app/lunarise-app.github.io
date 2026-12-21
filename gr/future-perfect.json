@@ -1,0 +1,126 @@
+{
+  "id": "future-perfect",
+  "title": "Future Perfect",
+  "level": "B2",
+  "cat": "Future",
+  "summary": "The Future Perfect (will have + past participle) describes an action that will be completed before a particular time in the future: By June I'll have finished my degree.",
+  "teacher": [
+    "Have you ever set yourself a deadline? 'By Friday I need to finish this report.' 'By the time I'm thirty I want to visit twenty countries.' Whenever you look ahead and imagine something already done, you need the Future Perfect. It is the tense of goals, deadlines and progress reports, which is why you hear it so often in business meetings, project plans and IELTS Speaking answers about the future.",
+    "The idea is to jump forward to a point in the future and then look back. From that point, the action is already complete. 'By 2030, scientists will have developed a cure.' Stand in 2030, look back, and the cure exists. The key word is usually by: by Monday, by then, by the time you arrive, by the end of the year. It tells you the deadline, not the moment the action happens.",
+    "The structure is will + have + past participle, the same for every person: 'I will have finished', 'she will have left', 'they will have gone'. In speech we contract it: 'I'll have finished.' The negative is won't have + past participle: 'He won't have arrived yet.' For questions, put will first: 'Will you have finished by six?' Be careful with irregular participles such as written, eaten, flown and spent.",
+    "Now the subtle points. After by the time, when and before, use a present tense, not will: 'By the time you get here, we'll have eaten.' Native speakers also use the Future Perfect to make confident guesses about the past: 'Don't worry, she'll have landed by now.' And with numbers it is perfect for counting achievements: 'By next month, I'll have worked here for ten years.'",
+    "To make it stick, write three of your own goals with by. 'By the end of this month, I'll have read two books in English.' Saying your goals this way is not only good grammar; it is a great motivational habit. Look ahead, look back, and celebrate what you will have achieved. Keep going!"
+  ],
+  "uses": [
+    {"t": "Completion before a future deadline", "d": "An action that will be finished before a certain future time.", "e": "By the end of the year, we'll have opened three new branches."},
+    {"t": "Before another future event", "d": "One future action will be complete when another happens.", "e": "By the time the guests arrive, I'll have cleaned the whole flat."},
+    {"t": "Duration up to a future point", "d": "How long something will have lasted at a future time.", "e": "In May, they'll have been married for twenty-five years."},
+    {"t": "Achievements and totals", "d": "Counting what will be done by a future point.", "e": "By Sunday, I'll have run over 100 kilometres this month."},
+    {"t": "Confident assumptions about now", "d": "A guess that something has probably happened already.", "e": "It's nine o'clock, so the film will have started by now."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Subject + will ('ll) have + past participle", "e": "By Friday, I'll have finished the report."},
+    {"k": "-", "f": "Subject + will not (won't) have + past participle", "e": "We won't have saved enough money by the summer."},
+    {"k": "?", "f": "Will + subject + have + past participle?", "e": "Will you have left the office by six?"}
+  ],
+  "table": {
+    "head": ["", "All persons", "Example"],
+    "rows": [
+      ["+", "will have + past participle", "She'll have graduated by July."],
+      ["-", "won't have + past participle", "They won't have arrived by noon."],
+      ["?", "Will ... have + past participle?", "Will he have finished by then?"],
+      ["Short answer", "Yes, ... will. / No, ... won't.", "Yes, he will. / No, he won't."]
+    ]
+  },
+  "signals": ["by Monday", "by then", "by the time", "by the end of the year", "before", "in two years' time", "by 2030", "by now", "already", "for ten years"],
+  "examples": {
+    "pos": [
+      "By the time you wake up, I'll have landed in Toronto.",
+      "She'll have finished her master's degree by next June.",
+      "By 2035, many countries will have banned petrol cars.",
+      "In December, I'll have worked at this company for five years.",
+      "Don't worry about the dishes; I'll have washed them before you get home.",
+      "By the end of the course, you'll have learnt over 2,000 new words.",
+      "The builders will have repaired the roof by Thursday."
+    ],
+    "neg": [
+      "I won't have finished the presentation by tomorrow morning.",
+      "They won't have received the parcel before the weekend.",
+      "He won't have saved enough money for a car by the summer.",
+      "We won't have eaten by the time the film starts.",
+      "She won't have read the contract before the meeting.",
+      "The council won't have fixed the road by winter.",
+      "You won't have forgotten your English by next year, I promise."
+    ],
+    "q": [
+      "Will you have finished your essay by Friday?",
+      "How many countries will you have visited by the age of forty?",
+      "Will the plane have landed by the time we get to the airport?",
+      "What will you have achieved by the end of this year?",
+      "Will they have built the new stadium before the next World Cup?",
+      "How long will you have lived in London by next summer?"
+    ]
+  },
+  "mistakes": [
+    {"w": "By next week I will finish the project already.", "r": "By next week I will have finished the project.", "why": "Completion before a future deadline needs will have + past participle."},
+    {"w": "By Friday she will has finished.", "r": "By Friday she will have finished.", "why": "After will, always use have, never has."},
+    {"w": "I will have finish the report by noon.", "r": "I will have finished the report by noon.", "why": "Use the past participle after will have."},
+    {"w": "By the time you will arrive, we'll have eaten.", "r": "By the time you arrive, we'll have eaten.", "why": "Use the present simple after by the time."},
+    {"w": "They will have went home by midnight.", "r": "They will have gone home by midnight.", "why": "The past participle of go is gone, not went."},
+    {"w": "Will have you finished by six?", "r": "Will you have finished by six?", "why": "Word order: Will + subject + have + participle."},
+    {"w": "I won't have wrote the email by then.", "r": "I won't have written the email by then.", "why": "The past participle of write is written."},
+    {"w": "Until Monday I'll have finished.", "r": "By Monday I'll have finished.", "why": "Use by for a deadline; until means up to that time continuously."},
+    {"w": "She will have been finished the course by May.", "r": "She will have finished the course by May.", "why": "Don't add been; active Future Perfect is will have + participle."},
+    {"w": "By 2030 I will to have bought a house.", "r": "By 2030 I will have bought a house.", "why": "No to after will."},
+    {"w": "In June I'll have work here for three years.", "r": "In June I'll have worked here for three years.", "why": "Work needs the -ed participle."},
+    {"w": "We don't will have finished by then.", "r": "We won't have finished by then.", "why": "Make the negative with won't."},
+    {"w": "By tomorrow I'll have flew to Madrid.", "r": "By tomorrow I'll have flown to Madrid.", "why": "The past participle of fly is flown."},
+    {"w": "Yes, I will have. (answer to 'Will you have finished?')", "r": "Yes, I will.", "why": "Short answers normally use will or won't alone."},
+    {"w": "Before you call, I'll have spend all my money.", "r": "Before you call, I'll have spent all my money.", "why": "The past participle of spend is spent."},
+    {"w": "By the end of the day I have finished.", "r": "By the end of the day I'll have finished.", "why": "Use will have for a future deadline."},
+    {"w": "By next year they will had moved.", "r": "By next year they will have moved.", "why": "Use have, not had, after will."},
+    {"w": "Will she has arrived by eight?", "r": "Will she have arrived by eight?", "why": "Have stays in the base form after will."},
+    {"w": "By the time we get there, the film will have start.", "r": "By the time we get there, the film will have started.", "why": "Use the past participle started."},
+    {"w": "He'll have ate dinner by the time you call.", "r": "He'll have eaten dinner by the time you call.", "why": "The past participle of eat is eaten."}
+  ],
+  "tips": [
+    "Think 'deadline tense': when you see by + a future time, reach for will have + past participle.",
+    "Travel and look back: stand in the future, turn around, and see the action already finished.",
+    "After by the time, when and before, the verb stays in the present: By the time you arrive...",
+    "Learn your irregular participles (gone, written, eaten, flown); they appear in every Future Perfect sentence.",
+    "Use it for confident guesses about now: She'll have arrived by now."
+  ],
+  "compare": [
+    {"a": "I'll finish the report at five.", "b": "I'll have finished the report by five.", "n": "Future Simple: the action happens at five. Future Perfect: it is complete at some point before five."},
+    {"a": "At ten I'll be writing the essay.", "b": "By ten I'll have written the essay.", "n": "Future Continuous: in progress at ten. Future Perfect: already finished by ten."},
+    {"a": "By May I'll have read ten books.", "b": "By May I'll have been reading for six hours a week.", "n": "Future Perfect counts results; Future Perfect Continuous stresses the ongoing activity."}
+  ],
+  "quiz": [
+    {"q": "By the end of the month, I ___ my driving test.", "o": ["will have passed", "will pass already", "have passed", "will passing"], "a": 0, "why": "Completion before a future deadline: will have + past participle."},
+    {"q": "Which sentence is correct?", "o": ["By June she will has graduated.", "By June she will have graduate.", "By June she will have graduated.", "By June she have graduated."], "a": 2, "why": "Will + have + past participle."},
+    {"q": "By the time you ___, we'll have finished dinner.", "o": ["will arrive", "arrive", "will have arrived", "arriving"], "a": 1, "why": "After by the time, use the present simple."},
+    {"q": "In 2027, I ___ here for a decade.", "o": ["will live", "will have lived", "am living", "have lived"], "a": 1, "why": "Duration up to a future point."},
+    {"q": "___ you have finished the project by Monday?", "o": ["Do", "Have", "Are", "Will"], "a": 3, "why": "Future Perfect questions start with Will."},
+    {"q": "They ___ the bridge by next spring; there are too many delays.", "o": ["won't have built", "don't have built", "won't build already", "haven't built"], "a": 0, "why": "Negative: won't have + past participle."},
+    {"q": "By midnight, he ___ over 500 kilometres.", "o": ["will have drove", "will have driven", "will has driven", "will drive"], "a": 1, "why": "The past participle of drive is driven."},
+    {"q": "It's 10 p.m. The guests ___ home by now.", "o": ["will go", "go", "will be go", "will have gone"], "a": 3, "why": "A confident assumption about what has already happened."},
+    {"q": "Which preposition fits best? 'I'll have finished ___ Friday.'", "o": ["until", "by", "since", "during"], "a": 1, "why": "By marks a deadline."},
+    {"q": "By the time the film ends, the children ___ asleep.", "o": ["will have fallen", "will fall", "fell", "will have fell"], "a": 0, "why": "Will have + fallen (past participle of fall)."},
+    {"q": "Which sentence describes completion before a future time?", "o": ["I'll be cooking at eight.", "I cooked at eight.", "I'll have cooked by eight.", "I cook at eight."], "a": 2, "why": "By eight + will have cooked shows completion."},
+    {"q": "How many books ___ by the end of the year?", "o": ["you will have read", "will you have read", "will you have readed", "have you will read"], "a": 1, "why": "Question order: will + subject + have + participle."},
+    {"q": "Next year, my parents ___ married for forty years.", "o": ["will be", "will have been", "have been", "are being"], "a": 1, "why": "Duration up to a future point: will have been."},
+    {"q": "Which sentence is correct?", "o": ["By 2030 we will have to built it.", "By 2030 we will built it.", "By 2030 we will have build it.", "By 2030 we will have built it."], "a": 3, "why": "Will have + built (past participle)."},
+    {"q": "I ___ the email by the time you read this.", "o": ["will have sent", "will send already", "sent", "will have send"], "a": 0, "why": "Will have + sent."},
+    {"q": "'Will you have finished by six?' 'No, I ___.'", "o": ["haven't", "won't have finish", "won't", "don't"], "a": 2, "why": "Short answers use won't."},
+    {"q": "Before we get to the stadium, the match ___.", "o": ["will have started", "will start already", "starts", "will be start"], "a": 0, "why": "Completion before another future event."},
+    {"q": "Which word is wrong? 'By Monday she will have wrote the article.'", "o": ["By", "will", "have", "wrote"], "a": 3, "why": "The past participle is written, not wrote."},
+    {"q": "By the end of this course, you ___ all the English tenses.", "o": ["will studying", "will have studied", "are studied", "study"], "a": 1, "why": "Completion by the end of the course."},
+    {"q": "The shop ___ by the time we get there, so let's hurry.", "o": ["will close", "closes", "will have closed", "is closing"], "a": 2, "why": "The closing will be complete before we arrive."}
+  ],
+  "video": {
+    "hook": "What if you could stand in the future and look back at everything you've already done?",
+    "story": "Leo buys a magic calendar. He circles 31 December, jumps inside it, and turns around. Behind him he sees a finished marathon, a novel with his name on it, and a perfectly clean flat. 'Wow,' he says, 'by the end of the year, I'll have done all of this!' The Future Perfect is that view backwards from the future.",
+    "mnemonic": "By the deadline, look behind: will have done is on your mind!",
+    "outro": "Will have + past participle: finished before the future deadline."
+  }
+}

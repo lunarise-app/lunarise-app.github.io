@@ -1,0 +1,494 @@
+{
+  "id": "each-every",
+  "title": "Each / every",
+  "level": "B1",
+  "cat": "Articles & determiners",
+  "summary": "Each and every both take a singular noun; each looks at the members of a group one by one, while every looks at the whole group together.",
+  "teacher": [
+    "Imagine a teacher returning exam papers. She walks around the room and gives a paper to each student, one by one, looking at each face. Later she tells the head teacher, 'Every student passed!' Both words refer to all the students, but they paint different pictures. 'Each' is a close-up camera; 'every' is a wide-angle lens. Understanding this lets you choose the word that fits your meaning perfectly.",
+    "Let's start with the grammar they share. Both 'each' and 'every' are followed by a singular countable noun and a singular verb: 'Each room has a balcony.' 'Every child needs love.' This surprises many learners, because the meaning feels plural. Remember: the noun and verb stay singular, even if there are hundreds of them.",
+    "Now the differences. 'Each' can be used for two or more things; 'every' is for three or more. So with your two hands, you say 'a ring on each hand', never 'every hand'. 'Each' focuses on individuals separately: 'Each passenger was checked.' 'Every' is closer in meaning to 'all': 'Every seat was taken.' 'Each' can also stand alone or take 'of': 'each of the rooms', 'They cost five pounds each.' 'Every' can't do this: we say 'every one of them', not 'every of them'.",
+    "'Every' has its own special jobs. We use it for frequency: 'every day', 'every two weeks', 'every other weekend'. We use it with abstract nouns to mean complete: 'You have every right to be angry.' And it combines with 'almost', 'nearly' and 'not': 'Nearly every shop was closed.' Also note: 'everyone' and 'everything' are single words, but 'every one' (two words) means each individual item.",
+    "My advice: when you talk about routines and times, reach for 'every'. When you imagine items one at a time, like checking, giving or counting, choose 'each'. And whatever you choose, keep the noun and verb singular. Practise by describing your week and your home, and you'll master this pair in no time. Well done for getting this far!"
+  ],
+  "uses": [
+    {
+      "t": "Each: individuals one by one",
+      "d": "Focus on separate members of a group.",
+      "e": "The teacher spoke to each student individually."
+    },
+    {
+      "t": "Each: two things",
+      "d": "Every cannot be used for only two.",
+      "e": "She was carrying a bag in each hand."
+    },
+    {
+      "t": "Every: the whole group",
+      "d": "Similar meaning to all, with a singular noun.",
+      "e": "Every flat in the building has a balcony."
+    },
+    {
+      "t": "Every: frequency",
+      "d": "Regular repetition in time.",
+      "e": "The bus leaves every twenty minutes."
+    },
+    {
+      "t": "Each of / each at the end",
+      "d": "Each can take of or come after the noun or number.",
+      "e": "The tickets cost ten pounds each."
+    },
+    {
+      "t": "Every with almost / nearly",
+      "d": "Every combines with these words; each does not.",
+      "e": "Almost every student has a laptop."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Each / Every + singular noun + singular verb; each of + the/my + plural noun",
+      "e": "Every room is cleaned daily."
+    },
+    {
+      "k": "-",
+      "f": "Not every + singular noun; each ... + negative verb",
+      "e": "Not every student enjoys group work."
+    },
+    {
+      "k": "?",
+      "f": "Does each / every + singular noun + verb?",
+      "e": "Does every guest have a key?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "Each",
+      "Every"
+    ],
+    "rows": [
+      [
+        "Number",
+        "2 or more",
+        "3 or more"
+      ],
+      [
+        "Focus",
+        "one by one",
+        "all together"
+      ],
+      [
+        "+ of",
+        "each of the rooms",
+        "every one of the rooms"
+      ],
+      [
+        "Alone",
+        "We paid £5 each.",
+        "not possible"
+      ],
+      [
+        "Frequency",
+        "rare",
+        "every day, every week"
+      ],
+      [
+        "almost / nearly",
+        "not possible",
+        "almost every day"
+      ]
+    ]
+  },
+  "signals": [
+    "every day / week / year",
+    "every other",
+    "each of",
+    "each other",
+    "almost every",
+    "not every",
+    "every single",
+    "every time"
+  ],
+  "examples": {
+    "pos": [
+      "Each player receives a medal at the end of the tournament.",
+      "I call my mother every evening.",
+      "Every seat in the stadium was full.",
+      "Each of the rooms has its own bathroom.",
+      "We have a team meeting every other Monday.",
+      "The apples cost fifty cents each.",
+      "Every time I visit Samarkand, I discover something new."
+    ],
+    "neg": [
+      "Not every hotel offers free breakfast.",
+      "I don't have time to reply to every message.",
+      "Not every child likes vegetables.",
+      "She didn't check each answer before handing in the test.",
+      "We don't need a separate charger for each device.",
+      "Not every email needs an immediate reply.",
+      "He doesn't go to the gym every day."
+    ],
+    "q": [
+      "Does every room have air conditioning?",
+      "How much do the tickets cost each?",
+      "Do you go jogging every morning?",
+      "Did each student get a copy of the timetable?",
+      "Does each of the flats have parking?",
+      "Is every train this crowded?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "Every students has a locker.",
+      "r": "Every student has a locker.",
+      "why": "Every takes a singular noun."
+    },
+    {
+      "w": "Each child have a book.",
+      "r": "Each child has a book.",
+      "why": "Each takes a singular verb."
+    },
+    {
+      "w": "She wore a bracelet on every wrist.",
+      "r": "She wore a bracelet on each wrist.",
+      "why": "For two things, use each."
+    },
+    {
+      "w": "Every of the students passed.",
+      "r": "Each of the students passed.",
+      "why": "Every can't be followed by of; use each of or every one of."
+    },
+    {
+      "w": "I go swimming each other day.",
+      "r": "I go swimming every other day.",
+      "why": "Every other day is the fixed frequency phrase."
+    },
+    {
+      "w": "Almost each person came.",
+      "r": "Almost every person came.",
+      "why": "Almost combines with every, not each."
+    },
+    {
+      "w": "The tickets cost five dollars every.",
+      "r": "The tickets cost five dollars each.",
+      "why": "Only each can come at the end."
+    },
+    {
+      "w": "Each of the students have a password.",
+      "r": "Each of the students has a password.",
+      "why": "Each of takes a singular verb."
+    },
+    {
+      "w": "Every people loves holidays.",
+      "r": "Everyone loves holidays.",
+      "why": "Every needs a singular noun; use everyone."
+    },
+    {
+      "w": "I visit my grandparents every weeks.",
+      "r": "I visit my grandparents every week.",
+      "why": "Every + singular noun."
+    },
+    {
+      "w": "Every one knows the answer.",
+      "r": "Everyone knows the answer.",
+      "why": "Everyone (one word) means all people."
+    },
+    {
+      "w": "The bus comes every 15 minute.",
+      "r": "The bus comes every 15 minutes.",
+      "why": "With a number above one, use a plural noun: every 15 minutes."
+    },
+    {
+      "w": "Every the room was clean.",
+      "r": "Every room was clean.",
+      "why": "Don't use the after every."
+    },
+    {
+      "w": "Each students got a certificate.",
+      "r": "Each student got a certificate.",
+      "why": "Each + singular noun."
+    },
+    {
+      "w": "We each has our own desk.",
+      "r": "We each have our own desk.",
+      "why": "After we each, the verb agrees with we."
+    },
+    {
+      "w": "I check my phone every times it rings.",
+      "r": "I check my phone every time it rings.",
+      "why": "Every time is singular."
+    },
+    {
+      "w": "Every doctors in the hospital work long hours.",
+      "r": "Every doctor in the hospital works long hours.",
+      "why": "Singular noun and verb after every."
+    },
+    {
+      "w": "They gave a gift to every of us.",
+      "r": "They gave a gift to each of us.",
+      "why": "Use each of + pronoun."
+    },
+    {
+      "w": "She has each right to complain.",
+      "r": "She has every right to complain.",
+      "why": "Every + abstract noun means completely: every right."
+    },
+    {
+      "w": "Every two person must share a table.",
+      "r": "Every two people must share a table.",
+      "why": "Every + number takes a plural noun."
+    }
+  ],
+  "tips": [
+    "Each and every: singular noun, singular verb, always.",
+    "Two hands, two sides, two ears? Use each.",
+    "Times and routines love every: every day, every year, every other week.",
+    "Each can say of and can stand alone; every needs 'every one of'.",
+    "Everyone (one word) = all people; every one (two words) = each single item."
+  ],
+  "compare": [
+    {
+      "a": "Each student got a certificate.",
+      "b": "Every student got a certificate.",
+      "n": "Focus on individuals one by one versus the whole group; both are correct."
+    },
+    {
+      "a": "Each of them was tired.",
+      "b": "Every one of them was tired.",
+      "n": "Each of is common; every needs one of."
+    },
+    {
+      "a": "Everyone came.",
+      "b": "Every one of the parcels arrived.",
+      "n": "Everyone = all people; every one = each single item."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "___ student has a library card.",
+      "o": [
+        "Every",
+        "All",
+        "Both",
+        "Many"
+      ],
+      "a": 0,
+      "why": "Every + singular noun."
+    },
+    {
+      "q": "She had a ring on ___ hand.",
+      "o": [
+        "every",
+        "each",
+        "all",
+        "both of"
+      ],
+      "a": 1,
+      "why": "Two hands: each."
+    },
+    {
+      "q": "I go to the gym ___ day.",
+      "o": [
+        "each of",
+        "all",
+        "every",
+        "both"
+      ],
+      "a": 2,
+      "why": "Frequency: every day."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Every of the rooms is clean.",
+        "Each of the rooms is clean.",
+        "Every the room is clean.",
+        "Each of the room is clean."
+      ],
+      "a": 1,
+      "why": "Each of + the + plural noun."
+    },
+    {
+      "q": "The tickets cost twenty pounds ___ .",
+      "o": [
+        "every",
+        "all",
+        "both",
+        "each"
+      ],
+      "a": 3,
+      "why": "Only each can come at the end."
+    },
+    {
+      "q": "Almost ___ house in the street has a garden.",
+      "o": [
+        "each",
+        "every",
+        "all",
+        "both"
+      ],
+      "a": 1,
+      "why": "Almost + every."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Each child have a toy.",
+        "Each children has a toy.",
+        "Each child has a toy.",
+        "Each childs has a toy."
+      ],
+      "a": 2,
+      "why": "Each + singular noun + singular verb."
+    },
+    {
+      "q": "We see our cousins ___ other weekend.",
+      "o": [
+        "every",
+        "each",
+        "all",
+        "both"
+      ],
+      "a": 0,
+      "why": "Every other = alternate."
+    },
+    {
+      "q": "___ of my friends sent me a birthday message.",
+      "o": [
+        "Every",
+        "Each",
+        "Everyone",
+        "Much"
+      ],
+      "a": 1,
+      "why": "Each of + plural noun."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Everyone love music.",
+        "Every people love music.",
+        "Everyone loves music.",
+        "Every peoples loves music."
+      ],
+      "a": 2,
+      "why": "Everyone takes a singular verb."
+    },
+    {
+      "q": "The trains run ___ ten minutes.",
+      "o": [
+        "each",
+        "all",
+        "every",
+        "both"
+      ],
+      "a": 2,
+      "why": "Frequency with a number: every."
+    },
+    {
+      "q": "You have ___ right to be upset.",
+      "o": [
+        "each",
+        "every",
+        "all",
+        "both"
+      ],
+      "a": 1,
+      "why": "Every + abstract noun = complete."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Not each student likes maths.",
+        "Not every students like maths.",
+        "Not every student likes maths.",
+        "Not every student like maths."
+      ],
+      "a": 2,
+      "why": "Not every + singular noun + singular verb."
+    },
+    {
+      "q": "The teacher spoke to ___ student separately.",
+      "o": [
+        "each",
+        "all",
+        "both",
+        "every of"
+      ],
+      "a": 0,
+      "why": "One by one: each."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "We each has a laptop.",
+        "We each have a laptop.",
+        "We every have a laptop.",
+        "We each having a laptop."
+      ],
+      "a": 1,
+      "why": "The verb agrees with we."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Every of these books is signed.",
+        "Every one of these books is signed.",
+        "Every one of these book is signed.",
+        "Every these books is signed."
+      ],
+      "a": 1,
+      "why": "Every needs one before of: every one of + plural noun."
+    },
+    {
+      "q": "Which word can be used for exactly TWO things?",
+      "o": [
+        "every",
+        "all",
+        "everyone",
+        "each"
+      ],
+      "a": 3,
+      "why": "Each works for two; every needs three or more."
+    },
+    {
+      "q": "I've told you a hundred times. ___ time you forget!",
+      "o": [
+        "Each of",
+        "Every",
+        "All",
+        "Both"
+      ],
+      "a": 1,
+      "why": "Every time = whenever."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Every two weeks we have a test.",
+        "Every two week we have a test.",
+        "Each two weeks we have test.",
+        "Every two weeks we has a test."
+      ],
+      "a": 0,
+      "why": "Every + number + plural noun."
+    },
+    {
+      "q": "___ guest received a small gift at the door.",
+      "o": [
+        "All",
+        "Both",
+        "Many",
+        "Each"
+      ],
+      "a": 3,
+      "why": "Each + singular noun guest."
+    }
+  ],
+  "video": {
+    "hook": "Each or every? They both mean 'all', so why does English need two words? Let's zoom in!",
+    "story": "A photographer shoots a football team. First she uses her zoom lens and photographs each player, one by one: number seven, number ten, the goalkeeper. Then she steps back with her wide lens and captures every player in one big team photo. Same players, two cameras. 'Each' is the zoom lens; 'every' is the wide shot.",
+    "mnemonic": "Each zooms in on one by one; every steps back and takes in everyone.",
+    "outro": "Each = one by one. Every = all together. Both take a singular noun."
+  }
+}

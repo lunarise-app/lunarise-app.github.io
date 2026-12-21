@@ -1,0 +1,486 @@
+{
+  "id": "passive-reporting-it-is-said-that",
+  "title": "Passive reporting: it is said that",
+  "level": "C1",
+  "cat": "Passive",
+  "summary": "Passive reporting structures (It is said that... / He is said to...) report opinions, beliefs and rumours impersonally, without saying exactly who holds them.",
+  "teacher": [
+    "Open any serious newspaper and you'll find sentences like 'The minister is believed to be planning his resignation' or 'It is estimated that two million people attended.' Journalists, academics and analysts use these structures because they report information carefully, without naming the source and without claiming it is definitely true. If you want to write like a professional or score highly in IELTS Writing, this is essential C1 grammar.",
+    "The meaning is simple: 'people say', 'experts think', 'it is generally believed'. Instead of 'People say that the castle is haunted', we write 'It is said that the castle is haunted' or 'The castle is said to be haunted.' This creates distance: the writer reports a belief but doesn't personally guarantee it. Common verbs are say, believe, think, know, report, expect, consider, claim, estimate, understand, allege and rumour.",
+    "There are two patterns. Pattern one: It + passive reporting verb + that + clause. 'It is thought that the economy will recover.' Pattern two: Subject + passive reporting verb + to-infinitive. 'The economy is thought to be recovering.' In pattern two, the infinitive shows time. Use 'to + verb' for the same time: 'She is said to live in Paris.' Use 'to be + -ing' for an ongoing action: 'He is believed to be hiding.' Use 'to have + past participle' for an earlier action: 'The thief is thought to have escaped through the window.'",
+    "Now the subtle points. In pattern two, choose the infinitive by comparing the times of the two verbs, not by the tense of the sentence alone: 'He was said to have left' means people said it then, about an even earlier action. The reporting verb itself can be in any tense: 'It was reported', 'It has been claimed'. Some verbs prefer one pattern: 'It is rumoured that...' and 'He is rumoured to...' are both fine, but 'suggest' and 'propose' only work with 'It is suggested that'. And don't mix the patterns: 'It is said to be...' is wrong when you mean a person.",
+    "Try this: take three news headlines from today and rewrite them using both patterns. 'It is reported that prices are rising' and 'Prices are reported to be rising.' At first it feels like a puzzle, but soon it becomes automatic, and your writing will instantly sound more balanced, objective and academic."
+  ],
+  "uses": [
+    {
+      "t": "Reporting general beliefs",
+      "d": "What people in general think or say.",
+      "e": "It is widely believed that green tea improves concentration."
+    },
+    {
+      "t": "News and rumours",
+      "d": "Information from unnamed sources.",
+      "e": "The singer is rumoured to be planning a world tour."
+    },
+    {
+      "t": "Academic caution",
+      "d": "Presenting claims without full certainty.",
+      "e": "Climate change is thought to be accelerating."
+    },
+    {
+      "t": "Reporting earlier events",
+      "d": "Subject + passive verb + to have + past participle.",
+      "e": "The painting is said to have been stolen in 1911."
+    },
+    {
+      "t": "Statistics and estimates",
+      "d": "It is estimated / expected / calculated that...",
+      "e": "It is estimated that half the population uses mobile banking."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "It + is/was + said/believed + that + clause / Subject + is/was + said + to + verb",
+      "e": "The new CEO is said to be very ambitious."
+    },
+    {
+      "k": "-",
+      "f": "It + is not + thought + that ... / Subject + is said + not to + verb",
+      "e": "The company is said not to have paid any tax."
+    },
+    {
+      "k": "?",
+      "f": "Is it + believed + that ...? / Is + subject + thought + to + verb?",
+      "e": "Is the suspect thought to be dangerous?"
+    }
+  ],
+  "table": {
+    "head": [
+      "Time of the action",
+      "It ... that",
+      "Subject + to-infinitive"
+    ],
+    "rows": [
+      [
+        "Same time",
+        "It is said that he lives abroad.",
+        "He is said to live abroad."
+      ],
+      [
+        "In progress",
+        "It is said that he is writing a book.",
+        "He is said to be writing a book."
+      ],
+      [
+        "Earlier",
+        "It is said that he left the country.",
+        "He is said to have left the country."
+      ],
+      [
+        "Earlier, passive",
+        "It is said that the car was stolen.",
+        "The car is said to have been stolen."
+      ],
+      [
+        "Reporting in the past",
+        "It was believed that the Earth was flat.",
+        "The Earth was believed to be flat."
+      ]
+    ]
+  },
+  "signals": [
+    "it is said",
+    "it is believed",
+    "it is thought",
+    "it is reported",
+    "it is estimated",
+    "allegedly",
+    "reportedly",
+    "is rumoured to",
+    "is expected to",
+    "is known to"
+  ],
+  "examples": {
+    "pos": [
+      "It is said that this restaurant serves the best plov in the city.",
+      "The president is expected to announce new measures tomorrow.",
+      "It was reported that several roads had been closed.",
+      "The ancient temple is believed to have been built around 500 BC.",
+      "The actor is rumoured to be leaving the series.",
+      "It is estimated that over a million tourists visit the island each year.",
+      "Regular exercise is known to reduce stress."
+    ],
+    "neg": [
+      "It is not thought that the injury is serious.",
+      "The missing hikers are not believed to be in danger.",
+      "It wasn't expected that so many people would come.",
+      "The company is said not to have informed its customers.",
+      "The fire is not thought to have been started deliberately.",
+      "It is not known exactly when the city was founded.",
+      "The new drug isn't considered to be safe for children yet."
+    ],
+    "q": [
+      "Is it believed that the economy will grow next year?",
+      "Is the volcano thought to be active?",
+      "Was it reported that anyone had been injured?",
+      "Who is the painting believed to have been painted by?",
+      "Is the minister expected to resign?",
+      "How many people are estimated to have attended the festival?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "It is said him to be rich.",
+      "r": "He is said to be rich.",
+      "why": "Use the person as subject + to-infinitive, or It is said that he is rich."
+    },
+    {
+      "w": "He is said that he is rich.",
+      "r": "It is said that he is rich.",
+      "why": "With that, the subject must be it."
+    },
+    {
+      "w": "The thief is believed to escape yesterday.",
+      "r": "The thief is believed to have escaped yesterday.",
+      "why": "An earlier action needs to have + past participle."
+    },
+    {
+      "w": "She is thought to working in Dubai.",
+      "r": "She is thought to be working in Dubai.",
+      "why": "An ongoing action needs to be + -ing."
+    },
+    {
+      "w": "It says that the hotel is haunted.",
+      "r": "It is said that the hotel is haunted.",
+      "why": "The reporting verb must be passive: is said."
+    },
+    {
+      "w": "The castle is said to be built in 1300.",
+      "r": "The castle is said to have been built in 1300.",
+      "why": "A past passive action needs to have been + participle."
+    },
+    {
+      "w": "It is believed the president to resign.",
+      "r": "The president is believed to be resigning.",
+      "why": "Don't mix the patterns; choose one."
+    },
+    {
+      "w": "He is said to has left.",
+      "r": "He is said to have left.",
+      "why": "After to, use the base form have."
+    },
+    {
+      "w": "It is suggested him to rest.",
+      "r": "It is suggested that he should rest.",
+      "why": "Suggest only works with It is suggested that."
+    },
+    {
+      "w": "They are said to be found the treasure.",
+      "r": "They are said to have found the treasure.",
+      "why": "Active earlier action: to have + past participle."
+    },
+    {
+      "w": "It is thinking that prices will rise.",
+      "r": "It is thought that prices will rise.",
+      "why": "Use the past participle thought, not -ing."
+    },
+    {
+      "w": "The singer is rumour to be ill.",
+      "r": "The singer is rumoured to be ill.",
+      "why": "Rumoured must be a past participle."
+    },
+    {
+      "w": "It was believed that the Earth is flat.",
+      "r": "It was believed that the Earth was flat.",
+      "why": "Backshift the verb when the belief is no longer true."
+    },
+    {
+      "w": "He is known speak six languages.",
+      "r": "He is known to speak six languages.",
+      "why": "Use to + base verb after the passive reporting verb."
+    },
+    {
+      "w": "The minister is expected resigning.",
+      "r": "The minister is expected to resign.",
+      "why": "Use the to-infinitive after the passive reporting verb."
+    },
+    {
+      "w": "It is reported two people injured.",
+      "r": "It is reported that two people were injured.",
+      "why": "Add that and a full clause with a passive verb."
+    },
+    {
+      "w": "The suspect is believed being armed.",
+      "r": "The suspect is believed to be armed.",
+      "why": "Use to be, not being."
+    },
+    {
+      "w": "Is thought that the plan will fail.",
+      "r": "It is thought that the plan will fail.",
+      "why": "The dummy subject it is needed."
+    },
+    {
+      "w": "The company is said not having paid tax.",
+      "r": "The company is said not to have paid tax.",
+      "why": "Negative infinitive: not to have + participle."
+    },
+    {
+      "w": "She is considered be the best player.",
+      "r": "She is considered to be the best player.",
+      "why": "Use to before be."
+    }
+  ],
+  "tips": [
+    "Two doors into one room: It is said THAT... or Subject is said TO...",
+    "Same time: to do. Happening now: to be doing. Earlier: to have done.",
+    "Never mix the doors: It is said that he..., or He is said to...",
+    "Use these structures in essays to sound cautious and academic.",
+    "Adverbs like reportedly and allegedly give the same distance in one word."
+  ],
+  "compare": [
+    {
+      "a": "People say he is a genius.",
+      "b": "He is said to be a genius.",
+      "n": "Everyday active versus formal, impersonal passive reporting."
+    },
+    {
+      "a": "She is thought to live in Rome.",
+      "b": "She is thought to have lived in Rome.",
+      "n": "Present situation versus an earlier situation."
+    },
+    {
+      "a": "It is believed that he is hiding.",
+      "b": "He is believed to be hiding.",
+      "n": "Same meaning; the second is shorter and puts the person in focus."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "It ___ that the new airport will open in 2028.",
+      "o": [
+        "says",
+        "is said",
+        "is saying",
+        "said"
+      ],
+      "a": 1,
+      "why": "Passive reporting: It is said that."
+    },
+    {
+      "q": "The suspect is believed ___ the country last night.",
+      "o": [
+        "to have left",
+        "to leave",
+        "leaving",
+        "to be left"
+      ],
+      "a": 0,
+      "why": "An earlier action: to have + past participle."
+    },
+    {
+      "q": "The singer is rumoured ___ a new album at the moment.",
+      "o": [
+        "to record",
+        "recording",
+        "to be recording",
+        "to have record"
+      ],
+      "a": 2,
+      "why": "An action in progress: to be + -ing."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "He is said that he is rich.",
+        "It is said him to be rich.",
+        "It is said to be rich he.",
+        "He is said to be rich."
+      ],
+      "a": 3,
+      "why": "Subject + is said + to-infinitive."
+    },
+    {
+      "q": "The bridge is thought ___ in the 12th century.",
+      "o": [
+        "to build",
+        "to have been built",
+        "to have built",
+        "to be building"
+      ],
+      "a": 1,
+      "why": "An earlier passive action: to have been + participle."
+    },
+    {
+      "q": "___ is estimated that 30% of food is wasted.",
+      "o": [
+        "It",
+        "There",
+        "This",
+        "That"
+      ],
+      "a": 0,
+      "why": "The dummy subject it."
+    },
+    {
+      "q": "Green tea is known ___ antioxidants.",
+      "o": [
+        "containing",
+        "to containing",
+        "to contain",
+        "contain"
+      ],
+      "a": 2,
+      "why": "Same time: to + base verb."
+    },
+    {
+      "q": "Which verb works ONLY with 'It is ... that'?",
+      "o": [
+        "say",
+        "believe",
+        "think",
+        "suggest"
+      ],
+      "a": 3,
+      "why": "Suggest cannot take Subject + to-infinitive here."
+    },
+    {
+      "q": "It was once believed that the Sun ___ around the Earth.",
+      "o": [
+        "went",
+        "goes",
+        "is going",
+        "has gone"
+      ],
+      "a": 0,
+      "why": "A belief that is no longer true: backshift."
+    },
+    {
+      "q": "The company is said ___ its customers about the leak.",
+      "o": [
+        "not to inform",
+        "not to have informed",
+        "to not informing",
+        "not having informed"
+      ],
+      "a": 1,
+      "why": "Negative earlier action: not to have + participle."
+    },
+    {
+      "q": "Is the fire thought ___ deliberately?",
+      "o": [
+        "to start",
+        "to have started",
+        "to have been started",
+        "starting"
+      ],
+      "a": 2,
+      "why": "An earlier passive action: to have been + participle."
+    },
+    {
+      "q": "The minister ___ to announce her resignation today.",
+      "o": [
+        "expects",
+        "is expecting",
+        "expected",
+        "is expected"
+      ],
+      "a": 3,
+      "why": "Passive reporting verb: is expected + to."
+    },
+    {
+      "q": "Which adverb has a similar meaning to 'It is reported that'?",
+      "o": [
+        "reportedly",
+        "hopefully",
+        "certainly",
+        "obviously"
+      ],
+      "a": 0,
+      "why": "Reportedly = according to reports."
+    },
+    {
+      "q": "It ___ that the virus started in bats.",
+      "o": [
+        "has thought",
+        "has been thought",
+        "has been thinking",
+        "is thinking"
+      ],
+      "a": 1,
+      "why": "Present perfect passive: has been thought."
+    },
+    {
+      "q": "The hikers ___ to be safe.",
+      "o": [
+        "are reported",
+        "report",
+        "are reporting",
+        "reported"
+      ],
+      "a": 0,
+      "why": "Subject + are reported + to-infinitive."
+    },
+    {
+      "q": "Which sentence is NOT correct?",
+      "o": [
+        "She is said to be kind.",
+        "It is said that she is kind.",
+        "It is said she to be kind.",
+        "She is believed to be kind."
+      ],
+      "a": 2,
+      "why": "It is said + that + clause, not + object + to."
+    },
+    {
+      "q": "The ancient city is said ___ by an earthquake.",
+      "o": [
+        "to destroy",
+        "to be destroying",
+        "to have destroyed",
+        "to have been destroyed"
+      ],
+      "a": 3,
+      "why": "An earlier passive event: to have been + participle."
+    },
+    {
+      "q": "Mount Everest is known ___ the highest mountain on Earth.",
+      "o": [
+        "to be",
+        "being",
+        "to have been",
+        "be"
+      ],
+      "a": 0,
+      "why": "A permanent fact: to be."
+    },
+    {
+      "q": "It is ___ that the actor has been arrested.",
+      "o": [
+        "alleging",
+        "alleged",
+        "allege",
+        "allegedly"
+      ],
+      "a": 1,
+      "why": "Passive: is + alleged."
+    },
+    {
+      "q": "The CEO is understood ___ negotiating with investors right now.",
+      "o": [
+        "to be",
+        "to have",
+        "being",
+        "to"
+      ],
+      "a": 0,
+      "why": "Ongoing action: to be + -ing."
+    }
+  ],
+  "video": {
+    "hook": "Want to spread a rumour like a professional journalist? There's a grammar for that.",
+    "story": "In a small village, gossip travels fast. 'It is said that the baker is secretly a millionaire.' 'He is believed to have won the lottery.' 'He is rumoured to be building a castle!' Nobody knows who started it. Finally, a reporter asks the baker. He laughs: 'I am known to bake bread. That's all!' Perfect grammar, zero facts.",
+    "mnemonic": "IT ... THAT, or HE ... TO: two doors to say what people know.",
+    "outro": "It is said that you've mastered this. You are believed to be brilliant!"
+  }
+}

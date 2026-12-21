@@ -1,0 +1,487 @@
+{
+  "id": "indefinite-pronouns-someone-anything-nowhere",
+  "title": "Indefinite pronouns: someone, anything, nowhere",
+  "level": "A2",
+  "cat": "Nouns & pronouns",
+  "summary": "Indefinite pronouns like someone, anything, everywhere and nothing talk about people, things and places in a general way, without saying exactly who, what or where.",
+  "teacher": [
+    "Imagine you hear a knock at the door. You don't know who it is, so you say, 'Someone is at the door.' You open the fridge and say, 'There's nothing to eat!' You lose your keys and complain, 'I've looked everywhere!' These words, someone, nothing, everywhere, are indefinite pronouns. They help you talk about people, things and places when you don't know or don't need to say exactly which ones.",
+    "They are built from two parts, which makes them easy to learn. The first part is some-, any-, no- or every-. The second part tells you the type: -one or -body for people, -thing for things, -where for places. So 'someone' is a person, 'anything' is a thing, and 'nowhere' is a place. 'Someone' and 'somebody' mean exactly the same; '-body' is just a little more informal.",
+    "The rules for some- and any- are the same as for 'some' and 'any'. Use some- words in positive sentences and offers: 'I want something to drink.' 'Would you like something to eat?' Use any- words in negatives and most questions: 'I didn't see anyone.' 'Is anything wrong?' Use no- words with a positive verb to mean zero: 'Nobody called.' And every- words mean all: 'Everyone loves holidays.'",
+    "Watch out for two important points. First, all these pronouns take a singular verb: 'Everyone is here', not 'Everyone are here'. Second, never use a no- word with another negative: 'I don't know nothing' is wrong in standard English; say 'I don't know anything' or 'I know nothing'. Also notice how we add adjectives after them: 'something interesting', 'somewhere quiet', 'nothing special'. And 'anyone' in a positive sentence means 'it doesn't matter who': 'Anyone can learn to cook.'",
+    "Here's a fun practice idea: play a guessing game with a friend. 'I'm thinking of something in this room.' 'Is it something you can eat?' 'No, nothing you can eat!' You'll use these words naturally without even noticing. Keep it up; you're building real, everyday English!"
+  ],
+  "uses": [
+    {
+      "t": "Some- words in positive sentences",
+      "d": "An unknown person, thing or place.",
+      "e": "Someone left a bag on the bus."
+    },
+    {
+      "t": "Some- words in offers and requests",
+      "d": "When we expect the answer yes.",
+      "e": "Would you like something to drink?"
+    },
+    {
+      "t": "Any- words in negatives and questions",
+      "d": "Not knowing or zero with a negative verb.",
+      "e": "Did anybody call while I was out?"
+    },
+    {
+      "t": "No- words with a positive verb",
+      "d": "Zero people, things or places.",
+      "e": "There's nowhere to park around here."
+    },
+    {
+      "t": "Every- words",
+      "d": "All people, things or places.",
+      "e": "Everything in this shop is half price."
+    },
+    {
+      "t": "Pronoun + adjective / + to-infinitive",
+      "d": "Adjectives and infinitives come after the pronoun.",
+      "e": "Let's go somewhere warm this winter."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "some- / every- / no- word + singular verb",
+      "e": "Everybody is waiting for you."
+    },
+    {
+      "k": "-",
+      "f": "Negative verb + any- word (or positive verb + no- word)",
+      "e": "I didn't buy anything at the market."
+    },
+    {
+      "k": "?",
+      "f": "Auxiliary + subject + verb + any- word? (offers: some- word)",
+      "e": "Is anyone sitting here?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "People",
+      "Things",
+      "Places"
+    ],
+    "rows": [
+      [
+        "some-",
+        "someone / somebody",
+        "something",
+        "somewhere"
+      ],
+      [
+        "any-",
+        "anyone / anybody",
+        "anything",
+        "anywhere"
+      ],
+      [
+        "no-",
+        "no one / nobody",
+        "nothing",
+        "nowhere"
+      ],
+      [
+        "every-",
+        "everyone / everybody",
+        "everything",
+        "everywhere"
+      ]
+    ]
+  },
+  "signals": [
+    "-one / -body = people",
+    "-thing = things",
+    "-where = places",
+    "else",
+    "special / interesting / new (after the pronoun)",
+    "to + verb"
+  ],
+  "examples": {
+    "pos": [
+      "Someone is knocking on the door.",
+      "I want to go somewhere quiet this weekend.",
+      "Everyone in my class passed the test.",
+      "There's something wrong with my laptop.",
+      "Nobody knows the answer to that question.",
+      "I've looked everywhere for my glasses.",
+      "Anyone can use the library; it's free."
+    ],
+    "neg": [
+      "I don't know anyone in this city yet.",
+      "She didn't say anything about the party.",
+      "We couldn't find anywhere to stay.",
+      "There's nothing interesting on TV tonight.",
+      "Nobody wants to work on Sunday.",
+      "He doesn't want to go anywhere today.",
+      "I haven't told anybody your secret."
+    ],
+    "q": [
+      "Is anyone sitting here?",
+      "Would you like something to eat?",
+      "Did you go anywhere nice on holiday?",
+      "Has anybody seen my phone?",
+      "Is everything OK?",
+      "Do you need anything from the shop?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "I don't know nothing.",
+      "r": "I don't know anything.",
+      "why": "Avoid double negatives: not + any-."
+    },
+    {
+      "w": "Everyone are happy.",
+      "r": "Everyone is happy.",
+      "why": "Indefinite pronouns take a singular verb."
+    },
+    {
+      "w": "Somebody have taken my pen.",
+      "r": "Somebody has taken my pen.",
+      "why": "Singular verb: has."
+    },
+    {
+      "w": "There isn't someone in the office.",
+      "r": "There isn't anyone in the office.",
+      "why": "After a negative verb, use any-."
+    },
+    {
+      "w": "I didn't go somewhere.",
+      "r": "I didn't go anywhere.",
+      "why": "Negative sentences use any-."
+    },
+    {
+      "w": "I didn't see nobody at the station.",
+      "r": "I didn't see anybody at the station.",
+      "why": "Don't use two negatives; didn't + any-."
+    },
+    {
+      "w": "Let's go to somewhere.",
+      "r": "Let's go somewhere.",
+      "why": "No preposition before somewhere."
+    },
+    {
+      "w": "I want interesting something.",
+      "r": "I want something interesting.",
+      "why": "The adjective comes after the pronoun."
+    },
+    {
+      "w": "Nobody didn't come.",
+      "r": "Nobody came.",
+      "why": "Nobody is already negative."
+    },
+    {
+      "w": "There isn't nowhere to sit.",
+      "r": "There's nowhere to sit.",
+      "why": "One negative only."
+    },
+    {
+      "w": "Everybody have a phone now.",
+      "r": "Everybody has a phone now.",
+      "why": "Every- words take a singular verb."
+    },
+    {
+      "w": "I have nothing to do anything.",
+      "r": "I have nothing to do.",
+      "why": "Nothing already means not anything."
+    },
+    {
+      "w": "Someone's at the door. Do you know who are they?",
+      "r": "Someone's at the door. Do you know who it is?",
+      "why": "For an unknown person at the door, use who it is."
+    },
+    {
+      "w": "Is there everything I can do?",
+      "r": "Is there anything I can do?",
+      "why": "Questions use any-."
+    },
+    {
+      "w": "I looked in everywhere.",
+      "r": "I looked everywhere.",
+      "why": "No preposition before everywhere."
+    },
+    {
+      "w": "No one of them helped.",
+      "r": "None of them helped.",
+      "why": "Use none of, not no one of."
+    },
+    {
+      "w": "She said me something nice.",
+      "r": "She said something nice to me.",
+      "why": "Say + something + to + person."
+    },
+    {
+      "w": "Anybody don't like waiting.",
+      "r": "Nobody likes waiting.",
+      "why": "Start with nobody + positive verb."
+    },
+    {
+      "w": "I need some thing to write with.",
+      "r": "I need something to write with.",
+      "why": "Something is one word."
+    },
+    {
+      "w": "Is there anybody here what speaks French?",
+      "r": "Is there anybody here who speaks French?",
+      "why": "Use who for people."
+    }
+  ],
+  "tips": [
+    "-one/-body = people, -thing = things, -where = places.",
+    "Some- for positives and offers, any- for negatives and questions, no- for zero, every- for all.",
+    "Always a singular verb: Everyone is, Somebody has, Nothing works.",
+    "Adjectives go after: something new, somewhere hot, nobody important.",
+    "One negative is enough: I don't know anything = I know nothing."
+  ],
+  "compare": [
+    {
+      "a": "I didn't see anyone.",
+      "b": "I saw no one.",
+      "n": "Same meaning; negative verb + any- versus positive verb + no-."
+    },
+    {
+      "a": "Would you like something?",
+      "b": "Do you have anything?",
+      "n": "An offer (expecting yes) versus a neutral question."
+    },
+    {
+      "a": "Anyone can join.",
+      "b": "Someone joined.",
+      "n": "It doesn't matter who versus one unknown person."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "There's ___ at the door. Can you open it?",
+      "o": [
+        "anyone",
+        "someone",
+        "no one",
+        "everywhere"
+      ],
+      "a": 1,
+      "why": "Positive sentence, unknown person."
+    },
+    {
+      "q": "I didn't buy ___ at the shop.",
+      "o": [
+        "anything",
+        "something",
+        "nothing",
+        "everything"
+      ],
+      "a": 0,
+      "why": "Negative verb + any-."
+    },
+    {
+      "q": "Would you like ___ to eat?",
+      "o": [
+        "anything",
+        "nothing",
+        "something",
+        "anywhere"
+      ],
+      "a": 2,
+      "why": "Offers use some-."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Everyone are here.",
+        "Everyone is here.",
+        "Everyone be here.",
+        "Everyone am here."
+      ],
+      "a": 1,
+      "why": "Singular verb."
+    },
+    {
+      "q": "I've lost my keys. I've looked ___ !",
+      "o": [
+        "anywhere",
+        "nowhere",
+        "somewhere",
+        "everywhere"
+      ],
+      "a": 3,
+      "why": "In all places: everywhere."
+    },
+    {
+      "q": "___ called while you were out. The phone didn't ring.",
+      "o": [
+        "Somebody",
+        "Anybody",
+        "Nobody",
+        "Everybody"
+      ],
+      "a": 2,
+      "why": "Zero people, positive verb."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "I don't know nothing.",
+        "I don't know anything.",
+        "I know anything.",
+        "I don't know something."
+      ],
+      "a": 1,
+      "why": "Negative + any-."
+    },
+    {
+      "q": "Is ___ sitting here?",
+      "o": [
+        "anyone",
+        "no one",
+        "someone's",
+        "anything"
+      ],
+      "a": 0,
+      "why": "Neutral question about a person."
+    },
+    {
+      "q": "Let's go ___ quiet for dinner.",
+      "o": [
+        "anywhere",
+        "somewhere",
+        "nowhere",
+        "anything"
+      ],
+      "a": 1,
+      "why": "Positive suggestion, a place."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "I want new something.",
+        "I want some new thing.",
+        "I want something new.",
+        "I want new anything."
+      ],
+      "a": 2,
+      "why": "Adjective after the pronoun."
+    },
+    {
+      "q": "There's ___ to park here. Let's try another street.",
+      "o": [
+        "anywhere",
+        "somewhere",
+        "everywhere",
+        "nowhere"
+      ],
+      "a": 3,
+      "why": "Zero places, positive verb."
+    },
+    {
+      "q": "___ in my family likes football. We all watch it.",
+      "o": [
+        "Everybody",
+        "Nobody",
+        "Anybody",
+        "Somebody"
+      ],
+      "a": 0,
+      "why": "All people."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Nobody didn't help me.",
+        "Nobody helped me.",
+        "Anybody helped me not.",
+        "Nobody not helped me."
+      ],
+      "a": 1,
+      "why": "Nobody + positive verb."
+    },
+    {
+      "q": "Do you need ___ from the supermarket?",
+      "o": [
+        "nothing",
+        "everywhere",
+        "anything",
+        "nobody"
+      ],
+      "a": 2,
+      "why": "Neutral question about a thing."
+    },
+    {
+      "q": "Which word is about PLACES?",
+      "o": [
+        "someone",
+        "anything",
+        "nobody",
+        "nowhere"
+      ],
+      "a": 3,
+      "why": "-where = places."
+    },
+    {
+      "q": "___ can learn to swim. It's never too late.",
+      "o": [
+        "Anyone",
+        "No one",
+        "Something",
+        "Anywhere"
+      ],
+      "a": 0,
+      "why": "Any- in a positive sentence = it doesn't matter who."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Let's go to somewhere warm.",
+        "Let's go warm somewhere.",
+        "Let's go to warm somewhere.",
+        "Let's go somewhere warm."
+      ],
+      "a": 3,
+      "why": "No preposition; adjective after."
+    },
+    {
+      "q": "Is ___ OK? You look worried.",
+      "o": [
+        "anyone",
+        "everywhere",
+        "everything",
+        "nobody"
+      ],
+      "a": 2,
+      "why": "Is everything OK? is a fixed question about the situation."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Somebody have my bag.",
+        "Somebody has my bag.",
+        "Somebody are having my bag.",
+        "Somebody haves my bag."
+      ],
+      "a": 1,
+      "why": "Singular verb: has."
+    },
+    {
+      "q": "I'm bored. There's ___ to do.",
+      "o": [
+        "anything",
+        "something",
+        "everything",
+        "nothing"
+      ],
+      "a": 3,
+      "why": "Zero things, positive verb."
+    }
+  ],
+  "video": {
+    "hook": "Someone, anything, nowhere, everybody: sixteen words, one simple system. Ready to unlock it?",
+    "story": "Picture four families living on one street: the Somes, the Anys, the Nos and the Everys. Each family has three kids: One (or Body) for people, Thing for objects and Where for places. The Somes are cheerful and say yes; the Anys ask questions and appear with 'not'; the Nos say zero all by themselves; and the Everys invite absolutely everyone.",
+    "mnemonic": "Some says yes, Any asks or says not, No means zero, Every means the lot!",
+    "outro": "Choose the family (some, any, no, every), then the type (one, thing, where). Singular verb always!"
+  }
+}

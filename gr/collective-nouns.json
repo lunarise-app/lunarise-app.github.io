@@ -1,0 +1,491 @@
+{
+  "id": "collective-nouns",
+  "title": "Collective nouns",
+  "level": "B1",
+  "cat": "Nouns & pronouns",
+  "summary": "Collective nouns such as team, family, staff and government name a group; they can take a singular verb (the group as one unit) or, especially in British English, a plural verb (the members).",
+  "teacher": [
+    "Listen to a British football commentator and you might hear, 'England are playing brilliantly tonight.' An American might say, 'The team is playing brilliantly.' Both are correct. Words like team, family, government, staff, class and audience are collective nouns: one word for a group of people. They appear in news, sport, business and everyday life, so knowing how to match them with the right verb and pronoun is essential.",
+    "The main idea is that a collective noun can be seen in two ways. If you think of the group as a single unit, use a singular verb: 'The committee has made its decision.' If you think of the individual members, you can use a plural verb, especially in British English: 'The committee are arguing among themselves.' American English strongly prefers the singular in most cases, so the singular is always a safe choice.",
+    "Consistency is the key rule. Once you choose singular or plural, keep the verb and the pronouns matching. Say 'The family has its own traditions' or 'The family have their own traditions', but avoid 'The family has their own traditions' in careful writing. Some words are always plural, though: 'police', 'people' and 'cattle' always take a plural verb: 'The police are investigating.' And 'staff' often appears with a plural verb when we mean the employees: 'The staff are friendly.'",
+    "Collective nouns also help us describe groups of animals and things, and some of these are fun to learn: a flock of sheep, a herd of cows, a swarm of bees, a bunch of flowers, a crowd of fans. When we use 'a group of', 'a number of' or 'a bunch of' + plural noun, the verb often agrees with the plural noun in everyday speech: 'A group of students are waiting outside.'",
+    "My suggestion: in exams and formal writing, choose singular for organisations and keep it consistent all the way through. In conversation, notice how British speakers often switch to plural when they mean the people. And learn a few animal groups for fun; they make great conversation starters. You're well on your way to sounding like a natural!"
+  ],
+  "uses": [
+    {
+      "t": "Group as one unit: singular",
+      "d": "Focus on the group acting together.",
+      "e": "The government has announced a new tax."
+    },
+    {
+      "t": "Members as individuals: plural (UK)",
+      "d": "Focus on the people inside the group.",
+      "e": "My family are all doctors except me."
+    },
+    {
+      "t": "Always plural nouns",
+      "d": "Police, people and cattle always take plural verbs.",
+      "e": "The police are looking for witnesses."
+    },
+    {
+      "t": "Groups of animals",
+      "d": "Special words for animal groups.",
+      "e": "A flock of birds flew over the lake."
+    },
+    {
+      "t": "Groups of things",
+      "d": "Collective words for objects.",
+      "e": "He gave her a bunch of roses."
+    },
+    {
+      "t": "Sports teams and companies",
+      "d": "In British English, often plural when we mean the players or staff.",
+      "e": "Barcelona are playing really well this season."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Collective noun + singular verb (unit) / plural verb (members, UK)",
+      "e": "The audience was silent."
+    },
+    {
+      "k": "-",
+      "f": "Collective noun + doesn't / don't + base verb",
+      "e": "The committee doesn't agree with the proposal."
+    },
+    {
+      "k": "?",
+      "f": "Is/Are or Does/Do + the + collective noun ...?",
+      "e": "Does the team train on Sundays?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "Singular (unit)",
+      "Plural (members, UK)"
+    ],
+    "rows": [
+      [
+        "team",
+        "The team is top of the league.",
+        "The team are celebrating in the changing room."
+      ],
+      [
+        "family",
+        "My family is large.",
+        "My family are all early risers."
+      ],
+      [
+        "staff",
+        "The staff is small.",
+        "The staff are very friendly."
+      ],
+      [
+        "police",
+        "—",
+        "The police are on their way."
+      ],
+      [
+        "people",
+        "—",
+        "People are kind here."
+      ]
+    ]
+  },
+  "signals": [
+    "team",
+    "family",
+    "staff",
+    "government",
+    "committee",
+    "audience",
+    "class",
+    "crowd",
+    "police",
+    "a flock / herd / swarm of"
+  ],
+  "examples": {
+    "pos": [
+      "Our team has won three matches in a row.",
+      "The audience was clapping long after the concert ended.",
+      "The police are questioning two suspects.",
+      "The class is going on a trip to Shahrisabz.",
+      "A swarm of bees settled on the tree outside.",
+      "The company has opened a new office in Dubai.",
+      "My family are coming to visit next weekend."
+    ],
+    "neg": [
+      "The committee hasn't reached a decision yet.",
+      "The government doesn't plan to raise taxes this year.",
+      "The staff aren't happy about the new schedule.",
+      "The jury didn't believe the witness.",
+      "The police haven't found the stolen car.",
+      "The crowd wasn't as big as the organisers expected.",
+      "The band doesn't play many concerts in winter."
+    ],
+    "q": [
+      "Is your family big or small?",
+      "Has the team chosen a new captain?",
+      "Are the police still outside?",
+      "Does the company offer remote work?",
+      "Where is the class going on its trip?",
+      "Have the staff received their bonuses?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "The police is coming.",
+      "r": "The police are coming.",
+      "why": "Police always takes a plural verb."
+    },
+    {
+      "w": "People is very friendly here.",
+      "r": "People are very friendly here.",
+      "why": "People is plural."
+    },
+    {
+      "w": "The team has lost their best player and is sad.",
+      "r": "The team has lost its best player and is sad.",
+      "why": "Keep singular verb and singular pronoun consistent."
+    },
+    {
+      "w": "The family have its own house.",
+      "r": "The family has its own house.",
+      "why": "Match the verb and the pronoun: has + its."
+    },
+    {
+      "w": "The staffs are very helpful.",
+      "r": "The staff are very helpful.",
+      "why": "Staff (employees) is not normally made plural with -s."
+    },
+    {
+      "w": "A swarm of sheep was in the field.",
+      "r": "A flock of sheep was in the field.",
+      "why": "Bees come in a swarm; sheep come in a flock."
+    },
+    {
+      "w": "The polices arrested him.",
+      "r": "The police arrested him.",
+      "why": "Police has no -s."
+    },
+    {
+      "w": "The government have decided, and it is sure.",
+      "r": "The government has decided, and it is sure.",
+      "why": "Keep singular throughout: has ... it."
+    },
+    {
+      "w": "A bunch of flower is on the table.",
+      "r": "A bunch of flowers is on the table.",
+      "why": "Bunch of needs a plural noun."
+    },
+    {
+      "w": "The cattles are in the barn.",
+      "r": "The cattle are in the barn.",
+      "why": "Cattle is already plural, with no -s."
+    },
+    {
+      "w": "My family is all doctors.",
+      "r": "My family are all doctors.",
+      "why": "All refers to individual members: plural verb."
+    },
+    {
+      "w": "The audience were silent, and it listened carefully.",
+      "r": "The audience was silent and listened carefully.",
+      "why": "Don't mix plural verb with singular it."
+    },
+    {
+      "w": "A swarm of bee attacked us.",
+      "r": "A swarm of bees attacked us.",
+      "why": "Swarm of + plural noun."
+    },
+    {
+      "w": "The crew is putting on their uniforms one by one.",
+      "r": "The crew are putting on their uniforms one by one.",
+      "why": "Individual actions: plural verb with their (UK)."
+    },
+    {
+      "w": "The jury are made up of twelve persons and it is fair.",
+      "r": "The jury is made up of twelve people and it is fair.",
+      "why": "Unit meaning: singular verb, consistent pronoun; people is more natural."
+    },
+    {
+      "w": "Our class have its exam tomorrow.",
+      "r": "Our class has its exam tomorrow.",
+      "why": "Singular verb matches its."
+    },
+    {
+      "w": "The people was waiting outside.",
+      "r": "The people were waiting outside.",
+      "why": "People takes were."
+    },
+    {
+      "w": "The police has their own rules.",
+      "r": "The police have their own rules.",
+      "why": "Police is always plural."
+    },
+    {
+      "w": "A crowd of fan was outside the stadium.",
+      "r": "A crowd of fans was outside the stadium.",
+      "why": "Crowd of + plural noun."
+    },
+    {
+      "w": "The committee have made its choice.",
+      "r": "The committee has made its choice.",
+      "why": "Its needs the singular verb has."
+    }
+  ],
+  "tips": [
+    "Singular is always safe, especially in American English and formal writing.",
+    "Be consistent: has + its, or have + their. Don't mix them.",
+    "Police, people and cattle are always plural: The police are here.",
+    "Think 'one unit' (singular) or 'many people' (plural) before choosing the verb.",
+    "Learn fun groups: a flock of sheep, a herd of cows, a swarm of bees, a pack of wolves."
+  ],
+  "compare": [
+    {
+      "a": "The team is in first place.",
+      "b": "The team are getting changed.",
+      "n": "The team as one unit versus individual players doing separate actions (UK)."
+    },
+    {
+      "a": "The family has a big house.",
+      "b": "The family are arguing about the holiday.",
+      "n": "A unit owning one thing versus members with different opinions."
+    },
+    {
+      "a": "The staff is small.",
+      "b": "The staff are friendly.",
+      "n": "The size of the group versus the people in it."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "The police ___ looking for the driver.",
+      "o": [
+        "is",
+        "are",
+        "was",
+        "has"
+      ],
+      "a": 1,
+      "why": "Police always takes a plural verb."
+    },
+    {
+      "q": "The government ___ announced new rules.",
+      "o": [
+        "has",
+        "is",
+        "are",
+        "were"
+      ],
+      "a": 0,
+      "why": "Government as a unit: singular is safe."
+    },
+    {
+      "q": "Which sentence is consistent?",
+      "o": [
+        "The team has lost their match.",
+        "The team have lost its match.",
+        "The team has lost its match.",
+        "The team have lost it's match."
+      ],
+      "a": 2,
+      "why": "Has + its: consistent singular."
+    },
+    {
+      "q": "People in this town ___ very welcoming.",
+      "o": [
+        "is",
+        "was",
+        "has",
+        "are"
+      ],
+      "a": 3,
+      "why": "People is plural."
+    },
+    {
+      "q": "A ___ of sheep was blocking the road.",
+      "o": [
+        "herd",
+        "flock",
+        "swarm",
+        "pack"
+      ],
+      "a": 1,
+      "why": "Sheep come in a flock."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "The staffs are helpful.",
+        "The staff are helpful.",
+        "The staff is helpfuls.",
+        "The staffs is helpful."
+      ],
+      "a": 1,
+      "why": "Staff has no -s here."
+    },
+    {
+      "q": "My family ___ all very tall.",
+      "o": [
+        "are",
+        "is",
+        "has",
+        "does"
+      ],
+      "a": 0,
+      "why": "All refers to members: plural (UK)."
+    },
+    {
+      "q": "The ___ are grazing in the field.",
+      "o": [
+        "cattles",
+        "cattle's",
+        "cattle",
+        "cattle is"
+      ],
+      "a": 2,
+      "why": "Cattle is plural, no -s."
+    },
+    {
+      "q": "He bought her a ___ of flowers.",
+      "o": [
+        "bunch",
+        "herd",
+        "flock",
+        "crowd"
+      ],
+      "a": 0,
+      "why": "A bunch of flowers."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "The police is here.",
+        "The police are here.",
+        "The polices are here.",
+        "The police's are here."
+      ],
+      "a": 1,
+      "why": "The police are."
+    },
+    {
+      "q": "The audience ___ silent during the speech.",
+      "o": [
+        "have",
+        "being",
+        "was",
+        "has"
+      ],
+      "a": 2,
+      "why": "As one unit: was."
+    },
+    {
+      "q": "A ___ of bees flew into the kitchen.",
+      "o": [
+        "bunch",
+        "herd",
+        "flock",
+        "swarm"
+      ],
+      "a": 3,
+      "why": "Bees come in a swarm."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "The committee have made its decision.",
+        "The committee has made its decision.",
+        "The committee has made their decisions it.",
+        "The committees has made its decision."
+      ],
+      "a": 1,
+      "why": "Singular verb + its."
+    },
+    {
+      "q": "Which noun is ALWAYS plural?",
+      "o": [
+        "team",
+        "family",
+        "police",
+        "class"
+      ],
+      "a": 2,
+      "why": "Police always takes a plural verb."
+    },
+    {
+      "q": "Our class ___ going on a trip to the mountains.",
+      "o": [
+        "is",
+        "are being",
+        "have",
+        "were be"
+      ],
+      "a": 0,
+      "why": "Class as one unit: is."
+    },
+    {
+      "q": "A ___ of wolves was seen near the village.",
+      "o": [
+        "flock",
+        "pack",
+        "bunch",
+        "swarm"
+      ],
+      "a": 1,
+      "why": "Wolves come in a pack."
+    },
+    {
+      "q": "Which sentence is most suitable for formal American English?",
+      "o": [
+        "The company are expanding.",
+        "The company is expanding.",
+        "The company be expanding.",
+        "The companies is expanding."
+      ],
+      "a": 1,
+      "why": "American English prefers the singular."
+    },
+    {
+      "q": "The crew ___ putting on their uniforms (UK, members acting separately).",
+      "o": [
+        "is",
+        "has",
+        "was",
+        "are"
+      ],
+      "a": 3,
+      "why": "Members acting separately: plural with their."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "The people is waiting.",
+        "The people are waiting.",
+        "The peoples is waiting.",
+        "The people was waiting."
+      ],
+      "a": 1,
+      "why": "People + plural verb."
+    },
+    {
+      "q": "Thousands of fans formed a huge ___ outside the stadium.",
+      "o": [
+        "crowd",
+        "herd",
+        "flock",
+        "bunch"
+      ],
+      "a": 0,
+      "why": "People gather in a crowd."
+    }
+  ],
+  "video": {
+    "hook": "Is a football team one thing or eleven people? English says: it depends how you look at it!",
+    "story": "Picture a family photo. From far away, you see one happy family: 'The family is beautiful.' Zoom in and Grandpa's asleep, Mum's laughing and the kids are fighting: 'The family are all doing different things!' Then the police arrive, because police are always a crowd: 'The police are here.' Never 'is'!",
+    "mnemonic": "One big unit? Singular it is. Many members? Plural's the biz. Police? Always 'are' for this!",
+    "outro": "Collective nouns: singular for the unit, plural for the members. Stay consistent!"
+  }
+}

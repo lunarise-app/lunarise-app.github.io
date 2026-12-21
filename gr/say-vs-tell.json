@@ -1,0 +1,127 @@
+{
+  "id": "say-vs-tell",
+  "title": "Say vs tell",
+  "level": "A2",
+  "cat": "Reported speech",
+  "summary": "Say and tell both report words, but tell needs a person after it (tell me), while say does not (say something, say to me).",
+  "teacher": [
+    "Say and tell are two of the most common verbs in English, and you need them every day. 'What did the teacher say?' 'She told us to read chapter five.' When you report a conversation, a message or a phone call, you choose between these two. Many learners mix them up, so let's make the difference crystal clear once and for all.",
+    "The meaning is almost the same: both are about giving information with words. The big difference is grammar. Tell almost always needs a person straight after it: tell me, tell my boss, tell the children. Say focuses on the words, not the listener: say hello, say something, say that you're sorry. If you want to mention the listener with say, you must add to: 'He said to me.'",
+    "Here is how to build them. Tell + person + information: 'She told me the news.' Tell + person + that: 'He told us that he was tired.' Tell + person + to do: 'The doctor told me to rest.' Say + words: 'She said goodbye.' Say + that: 'He said that he was tired.' The past forms are irregular: say becomes said, and tell becomes told.",
+    "There are some fixed expressions you should learn as a group. We say tell the truth, tell a lie, tell a story, tell a joke, tell the time and tell the difference, even without a person. And we say say hello, say sorry, say yes, say no, say please and say thank you. For direct quotes we normally use say: 'I love it,' she said. We don't usually say 'she told' at the end of a quote.",
+    "My simple test is this: look at the word after the verb. If it is a person, choose tell. If it is not a person, choose say. Practise by reporting three things people said to you today, and you'll quickly feel the difference. Easy, right?"
+  ],
+  "uses": [
+    {"t": "Tell + person", "d": "Tell is followed directly by the person who hears the information.", "e": "Please tell Anna about the party."},
+    {"t": "Say + words", "d": "Say is followed by the words or the message, not the person.", "e": "He said a few words at the wedding."},
+    {"t": "Say to + person", "d": "If you mention the listener after say, use to.", "e": "What did she say to you?"},
+    {"t": "Tell + person + to do", "d": "Use tell for instructions and orders.", "e": "My boss told me to finish the report."},
+    {"t": "Fixed expressions with tell", "d": "Tell the truth, a lie, a story, a joke, the time.", "e": "My grandfather tells amazing stories."},
+    {"t": "Fixed expressions with say", "d": "Say hello, goodbye, sorry, yes, no, thank you.", "e": "Don't forget to say thank you."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Subject + told + person (+ that / to do) | Subject + said (+ to person) + (that)", "e": "She told me that the meeting was cancelled."},
+    {"k": "-", "f": "Subject + didn't + tell + person / didn't + say + words", "e": "He didn't say anything about the test."},
+    {"k": "?", "f": "Did + subject + tell + person ...? / What did + subject + say?", "e": "Did you tell your parents about the job?"}
+  ],
+  "table": {
+    "head": ["", "say", "tell"],
+    "rows": [
+      ["Past form", "said", "told"],
+      ["+ person?", "say to someone", "tell someone"],
+      ["+ that", "He said (that) he was busy.", "He told me (that) he was busy."],
+      ["Instruction", "not used", "She told me to wait."],
+      ["Fixed phrases", "hello, sorry, yes, no", "the truth, a lie, a joke, a story"]
+    ]
+  },
+  "signals": ["me", "him", "her", "us", "them", "to me", "that", "hello", "the truth", "a story"],
+  "examples": {
+    "pos": [
+      "My sister told me a funny story about her new job.",
+      "The pilot said that we would land in twenty minutes.",
+      "Can you tell me the way to the station?",
+      "He said sorry for being late.",
+      "The teacher told the students to switch off their phones.",
+      "She said to me that she loved the gift.",
+      "Our guide told us everything about the old city."
+    ],
+    "neg": [
+      "He didn't tell anyone about his plans.",
+      "She didn't say goodbye before she left.",
+      "Don't tell my mum about the broken glass.",
+      "They didn't say anything at the meeting.",
+      "I didn't tell a lie, I promise.",
+      "The doctor didn't say when I could go back to work.",
+      "My friend didn't tell me that the shop was closed."
+    ],
+    "q": [
+      "What did your boss say about the project?",
+      "Did you tell him the good news?",
+      "Can you tell the difference between these two colours?",
+      "What did she say to you after the match?",
+      "Who told you about this café?",
+      "How do you say this word in English?"
+    ]
+  },
+  "mistakes": [
+    {"w": "She said me the answer.", "r": "She told me the answer.", "why": "Use tell when a person follows the verb."},
+    {"w": "He told that he was tired.", "r": "He said that he was tired.", "why": "Tell needs a person; without one, use say."},
+    {"w": "Can you say me your name?", "r": "Can you tell me your name?", "why": "Tell + person, not say + person."},
+    {"w": "She told to me the news.", "r": "She told me the news.", "why": "Don't use to after tell."},
+    {"w": "He said to go home.", "r": "He told us to go home.", "why": "For instructions, use tell + person + to do."},
+    {"w": "Don't say lies!", "r": "Don't tell lies!", "why": "We tell lies, not say lies."},
+    {"w": "My dad said a joke at dinner.", "r": "My dad told a joke at dinner.", "why": "We tell jokes."},
+    {"w": "She told hello to everyone.", "r": "She said hello to everyone.", "why": "We say hello."},
+    {"w": "He telled me a secret.", "r": "He told me a secret.", "why": "The past of tell is told."},
+    {"w": "She sayed goodbye.", "r": "She said goodbye.", "why": "The past of say is said."},
+    {"w": "What did he tell?", "r": "What did he say?", "why": "Without a person, use say."},
+    {"w": "Please say him to call me.", "r": "Please tell him to call me.", "why": "Use tell for instructions to a person."},
+    {"w": "Did she told you?", "r": "Did she tell you?", "why": "After did, use the base form tell."},
+    {"w": "He didn't said anything.", "r": "He didn't say anything.", "why": "After didn't, use the base form say."},
+    {"w": "Tell me what did he say.", "r": "Tell me what he said.", "why": "Indirect questions use normal word order, no did."},
+    {"w": "I said her the truth.", "r": "I told her the truth.", "why": "We tell someone the truth."},
+    {"w": "Can you tell what time it is to me?", "r": "Can you tell me what time it is?", "why": "The person comes straight after tell."},
+    {"w": "He said me sorry.", "r": "He said sorry to me.", "why": "Say + words + to + person."},
+    {"w": "She told: 'I'm ready.'", "r": "She said, 'I'm ready.'", "why": "Use say with direct quotes."},
+    {"w": "The sign tells no parking.", "r": "The sign says no parking.", "why": "Signs, notes and messages say something."}
+  ],
+  "tips": [
+    "Tell has a 'person magnet': tell me, tell him, tell the class.",
+    "If you want to use a person with say, add to: say to me.",
+    "Instructions always use tell: tell someone to do something.",
+    "Learn the fixed pairs: say hello, sorry, yes, no; tell the truth, a lie, a joke, a story.",
+    "Signs, messages and letters say things: The email says the flight is delayed."
+  ],
+  "compare": [
+    {"a": "She said she was busy.", "b": "She told me she was busy.", "n": "Same meaning; tell needs the person (me), say does not."},
+    {"a": "He said to me, 'Wait here.'", "b": "He told me to wait there.", "n": "Say for the exact words; tell + to do for the reported instruction."}
+  ],
+  "quiz": [
+    {"q": "She ___ me a secret.", "o": ["said", "told", "say", "says to"], "a": 1, "why": "Tell + person + information."},
+    {"q": "He ___ that he was hungry.", "o": ["said", "told", "tell", "telled"], "a": 0, "why": "No person follows, so use say."},
+    {"q": "Can you ___ me the time, please?", "o": ["say", "speak", "talk", "tell"], "a": 3, "why": "Tell + person; also 'tell the time'."},
+    {"q": "Don't forget to ___ thank you.", "o": ["tell", "say", "talk", "speak"], "a": 1, "why": "We say thank you."},
+    {"q": "Which sentence is correct?", "o": ["She said me hello.", "She told hello to me.", "She said hello to me.", "She told me hello to."], "a": 2, "why": "Say + words + to + person."},
+    {"q": "My grandma always ___ great stories.", "o": ["tells", "says", "speaks", "talks"], "a": 0, "why": "We tell stories."},
+    {"q": "The teacher ___ us to open our books.", "o": ["said", "says", "spoke", "told"], "a": 3, "why": "Instructions use tell + person + to do."},
+    {"q": "What did you ___ to her?", "o": ["tell", "say", "told", "said"], "a": 1, "why": "Say to + person, and base form after did."},
+    {"q": "Please don't ___ lies.", "o": ["tell", "say", "speak", "said"], "a": 0, "why": "We tell lies."},
+    {"q": "Which sentence is correct?", "o": ["He told to me the plan.", "He said me the plan.", "He told me the plan.", "He said the plan me."], "a": 2, "why": "Tell + person + information, no to."},
+    {"q": "The sign ___ 'No entry'.", "o": ["tells", "speaks", "talks", "says"], "a": 3, "why": "Signs and notes say something."},
+    {"q": "Did he ___ you about the party?", "o": ["told", "tell", "say", "said"], "a": 1, "why": "Tell + person; base form after did."},
+    {"q": "'I'm sorry,' she ___.", "o": ["told", "tell", "said", "telled"], "a": 2, "why": "Use say with direct quotes."},
+    {"q": "Can you ___ the difference between the twins?", "o": ["tell", "say", "speak", "said"], "a": 0, "why": "Fixed phrase: tell the difference."},
+    {"q": "He ___ goodbye and left.", "o": ["told", "tells", "telled", "said"], "a": 3, "why": "We say goodbye."},
+    {"q": "Which sentence is correct?", "o": ["She told that she was late.", "She said that she was late.", "She said me that she was late.", "She told to me that she was late."], "a": 1, "why": "Say + that, with no person."},
+    {"q": "Who ___ you about this restaurant?", "o": ["said", "say", "told", "says"], "a": 2, "why": "A person (you) follows, so use tell."},
+    {"q": "My friend ___ me not to worry.", "o": ["told", "said", "says", "say"], "a": 0, "why": "Tell + person + not to do."},
+    {"q": "I didn't ___ anything.", "o": ["told", "tell", "said", "say"], "a": 3, "why": "No person, so say; base form after didn't."},
+    {"q": "Which sentence is correct?", "o": ["Always say the truth.", "Always tell the truth.", "Always told the truth.", "Always say to the truth."], "a": 1, "why": "Fixed phrase: tell the truth."}
+  ],
+  "video": {
+    "hook": "Say me or tell me? One tiny word decides if you sound like a native or not.",
+    "story": "Tell is a needy friend: he can't go anywhere without a person holding his hand. Tell me, tell her, tell the boss. Say is independent: he walks alone with his words, 'Say hello! Say sorry!' If Say wants company, he must take a little bridge called to: say to me.",
+    "mnemonic": "Tell a person, say a word. Need a person with say? Use to, it's not absurd!",
+    "outro": "Person next? Tell. Words next? Say. Simple as that."
+  }
+}

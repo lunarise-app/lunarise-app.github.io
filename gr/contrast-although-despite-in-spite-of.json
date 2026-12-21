@@ -1,0 +1,127 @@
+{
+  "id": "contrast-although-despite-in-spite-of",
+  "title": "Contrast: although, despite, in spite of",
+  "level": "B1",
+  "cat": "Clauses",
+  "summary": "Although, even though, despite and in spite of show that something happened even when another fact seemed to make it unlikely.",
+  "teacher": [
+    "Life is full of surprises. You go for a run although it is raining. You pass the exam despite having a cold. When one fact seems to say 'no' but the result says 'yes', you need words of contrast. They make your English sound mature and logical, and they are essential for writing essays, giving opinions and telling stories where things do not go as expected.",
+    "All of these words have the same basic meaning: there is a surprising contrast between two ideas. 'Although the flat is small, it feels cosy.' The size might make us expect discomfort, but the result is the opposite. Even though is a stronger version of although, used when you want to stress the surprise: 'Even though he had a map, he got lost.'",
+    "The big difference is grammar. Although and even though are conjunctions, so they are followed by a full clause with a subject and a verb: 'although it was late'. Despite and in spite of are prepositions, so they are followed by a noun, a pronoun or a verb in -ing: 'despite the rain', 'in spite of feeling tired'. If you want a full clause after despite, add 'the fact that': 'despite the fact that it was raining'.",
+    "Watch out for the classic traps. We say 'despite', never 'despite of', but we say 'in spite of', with of. Do not use but in the same sentence as although: 'Although it was cold, but we swam' is wrong. You can put the contrast clause first, with a comma, or second, usually without one: 'We swam although it was cold.' In speech, natives also use though at the end: 'It was cold. We swam, though.'",
+    "Here is a simple exercise: think of three times you did something difficult. Write each one in three ways: with although, with despite + noun and with in spite of + -ing. 'Although I was nervous, I gave the presentation.' 'Despite my nerves, I gave the presentation.' 'In spite of feeling nervous, I gave the presentation.' After a few days, you will choose the right word without thinking. Great work!"
+  ],
+  "uses": [
+    {"t": "Although + clause", "d": "Introduces a surprising contrast with a full subject and verb.", "e": "Although the tickets were expensive, the concert was sold out."},
+    {"t": "Even though + clause", "d": "A stronger, more emphatic version of although.", "e": "Even though she had never cooked before, the dinner was delicious."},
+    {"t": "Despite + noun / -ing", "d": "A preposition of contrast followed by a noun phrase or gerund.", "e": "Despite the delay, we arrived in time for the wedding."},
+    {"t": "In spite of + noun / -ing", "d": "Means the same as despite; note the word of.", "e": "In spite of studying all night, he felt calm in the morning."},
+    {"t": "Despite the fact that + clause", "d": "Lets you use a full clause after despite or in spite of.", "e": "Despite the fact that it was Sunday, the office was busy."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Although / Even though + subject + verb, main clause / Despite / In spite of + noun or -ing, main clause", "e": "Despite the heavy traffic, we got to the airport on time."},
+    {"k": "-", "f": "Although + subject + verb, subject + negative verb / Despite + noun, subject + negative verb", "e": "Although I set an alarm, I didn't wake up on time."},
+    {"k": "?", "f": "Auxiliary + subject + verb + despite / although ...?", "e": "Did you go to work despite feeling ill?"}
+  ],
+  "table": {
+    "head": ["", "Type", "Followed by"],
+    "rows": [
+      ["although", "conjunction", "subject + verb"],
+      ["even though", "conjunction (stronger)", "subject + verb"],
+      ["despite", "preposition", "noun / pronoun / -ing"],
+      ["in spite of", "preposition", "noun / pronoun / -ing"],
+      ["despite the fact that", "preposition + clause", "subject + verb"],
+      ["though (end position)", "adverb, informal", "at the end of a sentence"]
+    ]
+  },
+  "signals": ["although", "even though", "though", "despite", "in spite of", "despite the fact that", "in spite of the fact that"],
+  "examples": {
+    "pos": [
+      "Although it was raining, we went for a walk along the river.",
+      "Even though he's only sixteen, he runs his own online shop.",
+      "Despite the noise, the baby slept peacefully.",
+      "In spite of losing the first match, the team won the tournament.",
+      "She accepted the job despite the long commute.",
+      "We enjoyed the holiday although the hotel was quite basic.",
+      "Despite the fact that the exam was hard, most students passed."
+    ],
+    "neg": [
+      "Although I studied hard, I didn't get the score I wanted.",
+      "Despite the warnings, many tourists didn't wear sun cream.",
+      "In spite of her experience, she wasn't offered the position.",
+      "Even though the restaurant was empty, the food didn't arrive quickly.",
+      "He didn't complain despite waiting for two hours.",
+      "Although the phone is new, the battery doesn't last long.",
+      "We didn't cancel the trip in spite of the bad forecast."
+    ],
+    "q": [
+      "Did you go to the party although you were tired?",
+      "Why did they continue despite the problems?",
+      "Did she finish the marathon in spite of her injury?",
+      "Is he still happy with the car even though it breaks down so often?",
+      "Did the flight leave on time despite the snow?",
+      "How did you stay calm in spite of all the pressure?"
+    ]
+  },
+  "mistakes": [
+    {"w": "Despite of the rain, we played football.", "r": "Despite the rain, we played football.", "why": "Despite is never followed by of."},
+    {"w": "In spite the rain, we played football.", "r": "In spite of the rain, we played football.", "why": "In spite always needs of."},
+    {"w": "Although it was cold, but we went swimming.", "r": "Although it was cold, we went swimming.", "why": "Don't use but together with although."},
+    {"w": "Despite it was late, we kept working.", "r": "Although it was late, we kept working.", "why": "Despite cannot be followed directly by a clause."},
+    {"w": "Although the bad weather, the match continued.", "r": "Despite the bad weather, the match continued.", "why": "Although needs a subject and verb; use despite before a noun."},
+    {"w": "Despite to be tired, she went to the gym.", "r": "Despite being tired, she went to the gym.", "why": "After despite, use -ing, not to + verb."},
+    {"w": "In spite of he was ill, he came to work.", "r": "In spite of being ill, he came to work.", "why": "In spite of takes a noun or -ing, not a clause."},
+    {"w": "Even although she was busy, she helped me.", "r": "Even though she was busy, she helped me.", "why": "The correct form is even though, not even although."},
+    {"w": "Despite the fact it rained, we had fun.", "r": "Despite the fact that it rained, we had fun.", "why": "In careful English, keep that after the fact."},
+    {"w": "Although of his age, he runs every day.", "r": "Despite his age, he runs every day.", "why": "Although is not followed by of or a noun."},
+    {"w": "She passed the test despite she didn't study.", "r": "She passed the test although she didn't study.", "why": "Use although before a clause."},
+    {"w": "Despite have little money, they travelled a lot.", "r": "Despite having little money, they travelled a lot.", "why": "After a preposition, use the -ing form."},
+    {"w": "In spite of the traffic, but we arrived early.", "r": "In spite of the traffic, we arrived early.", "why": "Don't add but after a contrast phrase."},
+    {"w": "Though of the cost, they bought the house.", "r": "Despite the cost, they bought the house.", "why": "Though is a conjunction; use despite before a noun."},
+    {"w": "Even though of the snow, the trains ran.", "r": "Even though it snowed, the trains ran.", "why": "Even though needs a clause, never of + noun."},
+    {"w": "He went out despite of feeling sick.", "r": "He went out despite feeling sick.", "why": "Remove of after despite."},
+    {"w": "Despite the weather was terrible, we had a great time.", "r": "Despite the terrible weather, we had a great time.", "why": "Despite needs a noun phrase, not a clause."},
+    {"w": "Although being rich, he lives simply.", "r": "Despite being rich, he lives simply.", "why": "Although is not normally followed by -ing; use despite."},
+    {"w": "In spite that it was expensive, I bought it.", "r": "In spite of the fact that it was expensive, I bought it.", "why": "The full form is in spite of the fact that."},
+    {"w": "Although I was tired, so I finished my homework.", "r": "Although I was tired, I finished my homework.", "why": "Don't add so to the main clause after although."}
+  ],
+  "tips": [
+    "Although has a verb partner; despite has a noun partner.",
+    "Despite never takes of. In spite always takes of. Think: 'in spite OF it all'.",
+    "If you want a clause after despite, rescue it with 'the fact that'.",
+    "One contrast word per sentence: although and but never travel together."
+  ],
+  "compare": [
+    {"a": "Although it was cold, we went out.", "b": "Despite the cold, we went out.", "n": "Same meaning: although + clause, despite + noun."},
+    {"a": "Although he was tired, he kept driving.", "b": "In spite of being tired, he kept driving.", "n": "In spite of + -ing replaces a clause with the same subject."},
+    {"a": "It was cold, but we went out.", "b": "Although it was cold, we went out.", "n": "But joins two equal clauses; although makes one clause depend on the other."}
+  ],
+  "quiz": [
+    {"q": "___ the rain, we had a lovely picnic.", "o": ["Although", "Despite", "Even though", "In spite"], "a": 1, "why": "Before a noun, use despite."},
+    {"q": "___ she was exhausted, she finished the report.", "o": ["Although", "Despite", "In spite of", "Despite of"], "a": 0, "why": "Before a clause, use although."},
+    {"q": "In spite ___ the delay, the meeting started on time.", "o": ["that", "the", "of", "from"], "a": 2, "why": "In spite always takes of."},
+    {"q": "Which sentence is correct?", "o": ["Despite of the cost, I bought it.", "Although the cost, I bought it.", "In spite the cost, I bought it.", "Despite the cost, I bought it."], "a": 3, "why": "Despite + noun, without of."},
+    {"q": "He went to work despite ___ a fever.", "o": ["have", "having", "to have", "he had"], "a": 1, "why": "After despite, use -ing."},
+    {"q": "___ the fact that he's rich, he drives an old car.", "o": ["Although", "Even though", "Despite", "But"], "a": 2, "why": "Despite the fact that + clause."},
+    {"q": "Which sentence is correct?", "o": ["Although I was hungry, but I didn't eat.", "Although I was hungry, I didn't eat.", "Despite I was hungry, I didn't eat.", "In spite of I was hungry, I didn't eat."], "a": 1, "why": "Although + clause, no but."},
+    {"q": "___ though he trained every day, he didn't win.", "o": ["Even", "Despite", "Although", "In spite"], "a": 0, "why": "Even though is a fixed expression."},
+    {"q": "We enjoyed the trip in spite of ___ lost twice.", "o": ["get", "got", "we got", "getting"], "a": 3, "why": "In spite of + -ing."},
+    {"q": "Which word can complete both: '___ the noise' and '___ being late'?", "o": ["Although", "Even though", "Despite", "Though"], "a": 2, "why": "Despite works with a noun and with -ing."},
+    {"q": "___ his age, my grandfather still swims every morning.", "o": ["Although", "In spite of", "Even though", "Though"], "a": 1, "why": "In spite of + noun phrase."},
+    {"q": "Which sentence is correct?", "o": ["Even though of the rain, they played.", "Despite it rained, they played.", "Even though it rained, they played.", "In spite it rained, they played."], "a": 2, "why": "Even though + clause."},
+    {"q": "The film was a success ___ the poor reviews.", "o": ["despite", "although", "even though", "but"], "a": 0, "why": "Before a noun phrase: despite."},
+    {"q": "___ I don't like crowds, I went to the festival.", "o": ["Despite", "In spite of", "Despite of", "Although"], "a": 3, "why": "Clause follows, so although."},
+    {"q": "Which sentence is correct?", "o": ["In spite of being nervous, she sang beautifully.", "In spite being nervous, she sang beautifully.", "Although being nervous, she sang beautifully.", "Despite of being nervous, she sang beautifully."], "a": 0, "why": "In spite of + -ing."},
+    {"q": "It was a great day. It was cold, ___.", "o": ["although", "though", "despite", "in spite"], "a": 1, "why": "Though can go at the end of a sentence in informal English."},
+    {"q": "She didn't get the job ___ her excellent CV.", "o": ["although", "even though", "despite", "in spite"], "a": 2, "why": "Despite + noun phrase."},
+    {"q": "Which sentence is correct?", "o": ["Despite the fact the bus was late, we arrived on time.", "Despite that the bus was late, we arrived on time.", "Despite of the bus was late, we arrived on time.", "Despite the fact that the bus was late, we arrived on time."], "a": 3, "why": "Despite the fact that + clause."},
+    {"q": "___ working full-time, he completed his degree.", "o": ["Although", "Even though", "Despite", "Though"], "a": 2, "why": "Before -ing, use despite."},
+    {"q": "Although the hotel was cheap, ___ very clean.", "o": ["but it was", "it was", "so it was", "despite it was"], "a": 1, "why": "No but or so in the main clause after although."}
+  ],
+  "video": {
+    "hook": "Have you ever laughed although you were sad? English has four special words for moments like that.",
+    "story": "Picture a tiny cat called Despite. Despite only eats nouns and -ing words: 'Despite the storm', 'despite feeling sleepy'. Its fat cousin, In Spite Of, eats the same food but always carries its 'of' like a collar. Meanwhile, the elegant dog Although only walks with full sentences on a lead: 'Although it was snowing, we played outside.'",
+    "mnemonic": "Despite has no of; in spite needs of; although needs a verb to love.",
+    "outro": "Although + clause, despite or in spite of + noun or -ing. Contrast made easy!"
+  }
+}

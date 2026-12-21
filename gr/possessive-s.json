@@ -1,0 +1,126 @@
+{
+  "id": "possessive-s",
+  "title": "Possessive 's",
+  "level": "A1",
+  "cat": "Basics",
+  "summary": "The possessive 's (and s') is added to a noun to show that something belongs to or is connected with a person or animal: Anna's phone, my parents' house.",
+  "teacher": [
+    "Imagine showing someone your photos: 'This is my sister's wedding. That's my dad's car. And here's our neighbours' dog!' In English, we show who something belongs to by adding a tiny 's to the owner's name. It is short, elegant and used everywhere, from family chats to news headlines like 'the President's speech'. Once you master it, you can talk about anyone's things in a natural way.",
+    "The possessive 's links an owner to what they have or are connected to. 'Sara's bag' means the bag that belongs to Sara. We use it mostly with people and animals: 'my mother's job', 'the cat's toy', 'Tom's idea'. We also use it with time expressions ('today's news', 'a week's holiday') and with places and organisations ('London's parks', 'the company's profits'). Notice the order: the owner comes first, then the thing.",
+    "Here's how to build it. For a singular noun, add 's: 'my brother's room'. For a regular plural noun ending in -s, just add an apostrophe after the s: 'my brothers' room' (more than one brother). For irregular plurals without -s, add 's: 'the children's toys', 'women's rights'. For names ending in -s, both 'James's' and 'James'' are correct, but 'James's' is more common today.",
+    "Some tricky points. Don't use the before a person's name: say 'Anna's car', not 'the Anna's car'. For things, we usually prefer of: 'the end of the film', 'the door of the room' (or a compound noun like 'the room door'), not 'the film's end' in everyday speech. When two people own something together, put 's only on the second name: 'Tom and Kate's flat.' And don't confuse possessive 's with the short form of is or has: 'Ali's tall' means Ali is tall.",
+    "For practice, look around your home and name ten things that belong to people you know: 'my mum's glasses', 'my brother's headphones', 'my parents' car'. Then write about your friends' plans for the weekend. The more you use it, the more natural it becomes. You're doing an excellent job; keep going!"
+  ],
+  "uses": [
+    {"t": "Possession", "d": "To show that something belongs to a person or animal.", "e": "That's my grandfather's watch."},
+    {"t": "Relationships", "d": "To show family and other connections.", "e": "Madina is Jasur's cousin."},
+    {"t": "Plural owners", "d": "Add only an apostrophe to regular plurals ending in -s.", "e": "The students' results are on the website."},
+    {"t": "Time expressions", "d": "With words like today, tomorrow and week.", "e": "Did you read today's news?"},
+    {"t": "Places and shops", "d": "Often without a noun after it for homes and shops.", "e": "I'm staying at my aunt's this weekend."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Owner + 's + thing (singular) / Owner + s' + thing (regular plural)", "e": "My parents' house is near the sea."},
+    {"k": "-", "f": "Subject + auxiliary + not + verb + owner's + thing", "e": "I don't know Nodira's address."},
+    {"k": "?", "f": "Whose + noun ...? / Is this + owner's + thing?", "e": "Is this Kamila's notebook?"}
+  ],
+  "table": {
+    "head": ["", "Owner", "Rule", "Example"],
+    "rows": [
+      ["Singular", "my sister", "add 's", "my sister's room"],
+      ["Regular plural", "my sisters", "add '", "my sisters' room"],
+      ["Irregular plural", "the children", "add 's", "the children's room"],
+      ["Name ending in -s", "James", "add 's (or ')", "James's room"],
+      ["Two owners", "Tom and Kate", "'s on the last name", "Tom and Kate's room"]
+    ]
+  },
+  "signals": ["Whose?", "today's", "tomorrow's", "at my friend's", "my parents'", "the children's"],
+  "examples": {
+    "pos": [
+      "This is my best friend's wedding.",
+      "The dog's bed is next to the sofa.",
+      "My grandparents' village is beautiful in spring.",
+      "The children's party starts at four.",
+      "I love my mum's cooking.",
+      "We're having dinner at Bekzod's tonight.",
+      "Tomorrow's meeting has been cancelled."
+    ],
+    "neg": [
+      "I didn't hear the teacher's question.",
+      "That isn't Laylo's coat; hers is blue.",
+      "We don't have our neighbours' phone number.",
+      "He doesn't like his boss's ideas.",
+      "The women's changing room isn't open yet.",
+      "I can't remember my cousin's birthday.",
+      "This isn't the customer's fault."
+    ],
+    "q": [
+      "Is this your brother's laptop?",
+      "What's your mother's name?",
+      "Have you seen the cat's toy?",
+      "Where is your parents' flat?",
+      "Did you watch last night's match?",
+      "Whose phone is this? Is it Ruslan's?"
+    ]
+  },
+  "mistakes": [
+    {"w": "This is the car of my father.", "r": "This is my father's car.", "why": "With people, English normally uses 's."},
+    {"w": "Anna phone is new.", "r": "Anna's phone is new.", "why": "Add 's to show the owner."},
+    {"w": "The Anna's bag is red.", "r": "Anna's bag is red.", "why": "Don't use the before a name with 's."},
+    {"w": "My parent's house is big. (two parents)", "r": "My parents' house is big.", "why": "For a plural ending in -s, put the apostrophe after the s."},
+    {"w": "The childrens' toys are everywhere.", "r": "The children's toys are everywhere.", "why": "Irregular plurals take 's."},
+    {"w": "My sisters name is Lola.", "r": "My sister's name is Lola.", "why": "Don't forget the apostrophe."},
+    {"w": "Tom's and Kate's flat is small. (shared flat)", "r": "Tom and Kate's flat is small.", "why": "For shared ownership, add 's to the last name only."},
+    {"w": "The students's essays are ready.", "r": "The students' essays are ready.", "why": "Regular plurals take only an apostrophe."},
+    {"w": "The mens' room is upstairs.", "r": "The men's room is upstairs.", "why": "Men is an irregular plural: men's."},
+    {"w": "I've got an appointment at the doctors.", "r": "I've got an appointment at the doctor's.", "why": "At the doctor's means at the doctor's surgery, so it needs 's."},
+    {"w": "My friend's are coming tonight.", "r": "My friends are coming tonight.", "why": "A simple plural doesn't need an apostrophe."},
+    {"w": "The book's of Tom are here.", "r": "Tom's books are here.", "why": "Put 's on the owner, not on the thing."},
+    {"w": "Whose is this bag? It's of Sara.", "r": "Whose is this bag? It's Sara's.", "why": "Use the name + 's to answer Whose?"},
+    {"w": "The womans' bag was stolen.", "r": "The woman's bag was stolen.", "why": "One woman: woman's."},
+    {"w": "Its the cat's bowl.", "r": "It's the cat's bowl.", "why": "It's = it is; then the cat's shows possession."},
+    {"w": "I read the today's newspaper.", "r": "I read today's newspaper.", "why": "Don't use the before a time expression with 's."},
+    {"w": "The teacher's are in a meeting.", "r": "The teachers are in a meeting.", "why": "Plural nouns don't use apostrophes."},
+    {"w": "We stayed at my uncle house.", "r": "We stayed at my uncle's house.", "why": "Add 's to show whose house."},
+    {"w": "It's my brother's-in-law car.", "r": "It's my brother-in-law's car.", "why": "Put 's at the end of the compound noun."},
+    {"w": "My boss name is Mr Green.", "r": "My boss's name is Mr Green.", "why": "Add 's to boss to show possession."}
+  ],
+  "tips": [
+    "Owner first, then the thing: Sara's book, not the book Sara.",
+    "One owner: 's. Many owners ending in -s: s'. Irregular plurals: 's (children's, people's).",
+    "No apostrophe for simple plurals: three cats, not three cat's.",
+    "Use of for things: the end of the film, the top of the page."
+  ],
+  "compare": [
+    {"a": "My brother's friends", "b": "My brothers' friends", "n": "One brother versus more than one brother."},
+    {"a": "Ali's car is red.", "b": "Ali's tall.", "n": "Possessive 's versus the short form of is."},
+    {"a": "My mother's name", "b": "The name of the street", "n": "'s is natural for people; of is usual for things."}
+  ],
+  "quiz": [
+    {"q": "This is ___ bike.", "o": ["Timur's", "Timurs", "Timurs'", "the Timur"], "a": 0, "why": "Singular owner: add 's."},
+    {"q": "My ___ house is big. (I have two sisters.)", "o": ["sister's", "sisters", "sisters'", "sisters's"], "a": 2, "why": "Regular plural ending in -s: add only an apostrophe."},
+    {"q": "The ___ playground is behind the school.", "o": ["childrens'", "children's", "childs'", "childrens"], "a": 1, "why": "Irregular plural: children's."},
+    {"q": "Which sentence is correct?", "o": ["This is the phone of my mother.", "This is the my mother's phone.", "This is my mothers phone.", "This is my mother's phone."], "a": 3, "why": "Owner + 's + thing."},
+    {"q": "Did you see ___ news?", "o": ["today's", "the today's", "todays", "today"], "a": 0, "why": "Time expressions take 's without the."},
+    {"q": "Which sentence is correct? (They share one flat.)", "o": ["Tom's and Kate's flat", "Tom and Kate's flat", "Tom' and Kate' flat", "Toms and Kates flat"], "a": 1, "why": "Shared ownership: 's on the last name only."},
+    {"q": "'Whose bag is this?' 'It's ___.'", "o": ["of Nilufar", "Nilufar", "Nilufar's", "the Nilufar's"], "a": 2, "why": "Name + 's answers Whose?"},
+    {"q": "The ___ toilets are on the left.", "o": ["mens'", "mens", "man's", "men's"], "a": 3, "why": "Men is an irregular plural: men's."},
+    {"q": "Which sentence is correct?", "o": ["My friends are here.", "My friend's are here.", "My friends' are here.", "My friends's are here."], "a": 0, "why": "A simple plural has no apostrophe."},
+    {"q": "We're having lunch at my ___ on Sunday.", "o": ["grandma", "grandmas", "grandma's", "grandmas's"], "a": 2, "why": "At my grandma's means at her house."},
+    {"q": "All the ___ names are on the list.", "o": ["student's", "students'", "students", "students's"], "a": 1, "why": "Many students: students'."},
+    {"q": "In 'Kamol's very clever', the 's means ___.", "o": ["has", "possession", "plural", "is"], "a": 3, "why": "Here 's is the short form of is."},
+    {"q": "Which sentence is correct?", "o": ["The end of the film was sad.", "The film's of end was sad.", "The end film's was sad.", "The films end was sad."], "a": 0, "why": "For things, of is natural: the end of the film."},
+    {"q": "I need a ___ rest.", "o": ["weeks", "week's", "weeks's", "week"], "a": 1, "why": "Time expression: a week's rest."},
+    {"q": "This is my ___ office. (one boss)", "o": ["bosses'", "boss", "boss's", "bosses"], "a": 2, "why": "Singular boss: boss's."},
+    {"q": "The ___ owner is looking for it everywhere.", "o": ["dogs", "dogs's", "dog", "dog's"], "a": 3, "why": "One dog: dog's."},
+    {"q": "Which sentence is correct?", "o": ["My parents' car is old.", "My parent's car is old. (two parents)", "My parents car is old.", "My parentses car is old."], "a": 0, "why": "Two parents: parents'."},
+    {"q": "Have you met ___ new boyfriend?", "o": ["Diana", "Diana's", "the Diana's", "Dianas'"], "a": 1, "why": "Name + 's, no the."},
+    {"q": "The ___ team won the cup.", "o": ["women", "womens'", "women's", "woman'"], "a": 2, "why": "Irregular plural women: women's."},
+    {"q": "Which sentence is correct?", "o": ["It's my brother's-in-law car.", "It's my brothers in law car.", "It's car my brother-in-law.", "It's my brother-in-law's car."], "a": 3, "why": "Add 's at the end of the compound."}
+  ],
+  "video": {
+    "hook": "One tiny flying comma can change who owns a whole house. Ready to see how?",
+    "story": "A little apostrophe is a delivery drone. It flies to Sara and drops an s: now it's Sara's phone. Next it flies to the twins, sees they already have an s, and just lands after it: the twins' bedroom. Then the children call: 'We've got no s!' So the drone brings one: the children's park. Clever drone!",
+    "mnemonic": "One owner: 's. Lots ending in s: just the flying comma!",
+    "outro": "Owner first, apostrophe next, then the thing they own."
+  }
+}

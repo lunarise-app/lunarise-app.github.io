@@ -1,0 +1,128 @@
+{
+  "id": "adjective-infinitive",
+  "title": "Adjective + infinitive",
+  "level": "B1",
+  "cat": "Verb patterns",
+  "summary": "Many adjectives can be followed by to + verb to express feelings, opinions or difficulty: I'm happy to help, it's easy to learn, she was the first to arrive.",
+  "teacher": [
+    "Listen to any polite conversation in English and you'll hear this pattern again and again: 'Nice to meet you.' 'I'm happy to help.' 'It's hard to say.' 'I'm sorry to hear that.' Adjective + infinitive lets you react to news, give opinions and talk about how easy or difficult something is. It's the grammar of good manners and clear opinions.",
+    "There are two main types. The first describes a person's feelings or attitude: happy to, glad to, sorry to, surprised to, afraid to, ready to, willing to. 'I was surprised to see him there.' The second gives an opinion about an action, usually starting with it: it's easy to, it's difficult to, it's important to, it's dangerous to. 'It's important to drink enough water.'",
+    "To build the first type, use subject + be + adjective + to + verb: 'She's keen to learn.' For the second type, use it + be + adjective + to + verb: 'It's impossible to park here.' You can add a person with for or of: 'It's hard for me to wake up early.' Use of with adjectives that describe a person's behaviour: 'It was kind of you to call.' 'It was silly of me to forget.'",
+    "A few useful details. Sometimes we can turn the sentence around: 'It's easy to use this app' becomes 'This app is easy to use.' Notice that there's no 'it' at the end: not 'easy to use it'. Also, after first, last, next and only, we often use the infinitive: 'She was the first woman to win the prize.' And be careful with afraid: 'afraid to do' means you don't dare, while 'afraid of doing' is about fear of something happening.",
+    "Here is a challenge: next time someone tells you news, react with an adjective + infinitive. 'I'm delighted to hear that!' 'I'm sorry to hear that.' You'll sound warmer and more natural immediately, and you'll practise the grammar in real life."
+  ],
+  "uses": [
+    {"t": "Feelings and reactions", "d": "Happy, glad, sorry, surprised, pleased + to express emotion.", "e": "I'm sorry to hear about your grandmother."},
+    {"t": "Willingness and readiness", "d": "Ready, willing, keen, eager, reluctant + to.", "e": "He's always willing to try new things."},
+    {"t": "Opinions with it", "d": "It + be + adjective + to + verb comments on an action.", "e": "It's essential to back up your files."},
+    {"t": "Adding a person with for", "d": "It + be + adjective + for + person + to.", "e": "It's difficult for me to concentrate in noisy places."},
+    {"t": "Judging behaviour with of", "d": "Kind, nice, silly, generous + of + person + to.", "e": "It was generous of you to pay for lunch."},
+    {"t": "First, last, next, only + to", "d": "Ordinal words and only are followed by to.", "e": "She was the only student to get full marks."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Subject + be + adjective + to + verb | It + be + adjective + (for/of someone) + to + verb", "e": "It's easy to make friends at university."},
+    {"k": "-", "f": "Subject + be + not + adjective + to + verb | It + isn't + adjective + to + verb", "e": "It isn't safe to walk here at night."},
+    {"k": "?", "f": "Be + subject + adjective + to + verb? / Is it + adjective + to + verb?", "e": "Is it necessary to book in advance?"}
+  ],
+  "table": {
+    "head": ["", "Pattern", "Adjectives", "Example"],
+    "rows": [
+      ["Feelings", "be + adj + to", "happy, sorry, surprised, glad", "I'm glad to see you."],
+      ["Attitude", "be + adj + to", "ready, willing, keen, reluctant", "She's keen to start."],
+      ["Opinion", "it + be + adj + to", "easy, hard, important, possible", "It's hard to say."],
+      ["For someone", "it + be + adj + for + person + to", "easy, difficult, necessary", "It's easy for him to learn."],
+      ["Behaviour", "it + be + adj + of + person + to", "kind, nice, silly, rude", "It was kind of you to come."],
+      ["Order", "the first/last/only + to", "first, last, next, only", "He was the last to leave."]
+    ]
+  },
+  "signals": ["happy to", "sorry to", "easy to", "hard to", "important to", "kind of you", "for me", "the first to", "ready to", "willing to"],
+  "examples": {
+    "pos": [
+      "Nice to meet you, I've heard a lot about you.",
+      "I was delighted to receive your invitation.",
+      "It's important to read the contract carefully.",
+      "This recipe is quick to prepare.",
+      "It was very kind of you to help my mother.",
+      "She was the first person in her family to go to university.",
+      "We're ready to start whenever you are."
+    ],
+    "neg": [
+      "It isn't easy to find a cheap flat in the city centre.",
+      "He wasn't willing to change his opinion.",
+      "It's not necessary to bring your own towel.",
+      "I'm not afraid to speak in public anymore.",
+      "It wasn't possible for us to finish on time.",
+      "The new software isn't difficult to use.",
+      "It wasn't very clever of him to lie to his boss."
+    ],
+    "q": [
+      "Is it safe to drink the tap water here?",
+      "Are you ready to order?",
+      "Was it difficult for you to learn to drive?",
+      "Is this camera easy to use?",
+      "Who was the last person to leave the office?",
+      "Were you surprised to get the job?"
+    ]
+  },
+  "mistakes": [
+    {"w": "I'm happy for help you.", "r": "I'm happy to help you.", "why": "Use to + verb after the adjective."},
+    {"w": "It's easy learn English with songs.", "r": "It's easy to learn English with songs.", "why": "Adjective + to + verb; don't drop to."},
+    {"w": "This app is easy to use it.", "r": "This app is easy to use.", "why": "Don't repeat the subject as an object at the end."},
+    {"w": "It was kind for you to help.", "r": "It was kind of you to help.", "why": "Use of with adjectives describing behaviour."},
+    {"w": "It's difficult to me to wake up early.", "r": "It's difficult for me to wake up early.", "why": "Use for + person before the infinitive."},
+    {"w": "Is important to drink water.", "r": "It is important to drink water.", "why": "English needs it as a subject."},
+    {"w": "I'm sorry for hear that.", "r": "I'm sorry to hear that.", "why": "Sorry to hear is a fixed reaction."},
+    {"w": "She was the first to arriving.", "r": "She was the first to arrive.", "why": "Use the base verb after to."},
+    {"w": "I'm ready for start.", "r": "I'm ready to start.", "why": "Ready + to + verb."},
+    {"w": "It's dangerous swim here.", "r": "It's dangerous to swim here.", "why": "Add to before the verb."},
+    {"w": "Nice meeting to you.", "r": "Nice to meet you.", "why": "The fixed greeting is Nice to meet you."},
+    {"w": "He's not willing for change.", "r": "He's not willing to change.", "why": "Willing + to + verb."},
+    {"w": "I was surprised seeing her there.", "r": "I was surprised to see her there.", "why": "Surprised + to-infinitive is the standard pattern."},
+    {"w": "It was silly from me to forget.", "r": "It was silly of me to forget.", "why": "Use of + person for behaviour."},
+    {"w": "This question is hard to answering.", "r": "This question is hard to answer.", "why": "To + base verb."},
+    {"w": "He was the only one who to pass.", "r": "He was the only one to pass.", "why": "Only + to-infinitive, without who."},
+    {"w": "It's necessary that to book a table.", "r": "It's necessary to book a table.", "why": "Don't mix that and to."},
+    {"w": "We are glad for see you again.", "r": "We are glad to see you again.", "why": "Glad + to + verb."},
+    {"w": "It's possible for to park here.", "r": "It's possible to park here.", "why": "Never use for to."},
+    {"w": "She is keen learning Arabic.", "r": "She is keen to learn Arabic.", "why": "Keen + to-infinitive (or keen on learning)."}
+  ],
+  "tips": [
+    "Use it as an empty subject: It's important to..., never just Is important to...",
+    "For + person with easy/hard/necessary; of + person with kind/nice/silly.",
+    "Turn it around without adding it: This app is easy to use.",
+    "Learn reaction chunks: Nice to meet you, Sorry to hear that, Glad to help.",
+    "The first, the last, the only + to: the first to finish."
+  ],
+  "compare": [
+    {"a": "It's easy to use this phone.", "b": "This phone is easy to use.", "n": "Same meaning; in the second, don't add it at the end."},
+    {"a": "It was hard for him to apologise.", "b": "It was nice of him to apologise.", "n": "For with difficulty adjectives; of with adjectives about a person's behaviour."}
+  ],
+  "quiz": [
+    {"q": "Nice ___ you.", "o": ["meets", "to meet", "for meet", "meet"], "a": 1, "why": "Fixed phrase: Nice to meet you."},
+    {"q": "It's important ___ regular breaks.", "o": ["to take", "taking to", "take", "for take"], "a": 0, "why": "It + adjective + to + verb."},
+    {"q": "It was kind ___ you to bring flowers.", "o": ["for", "to", "with", "of"], "a": 3, "why": "Behaviour adjectives take of + person."},
+    {"q": "Which sentence is correct?", "o": ["This game is easy to play it.", "This game is easy to play.", "This game is easy play.", "This game is easy for play."], "a": 1, "why": "No it at the end."},
+    {"q": "I'm sorry ___ about your accident.", "o": ["hearing", "for hear", "to hear", "hear"], "a": 2, "why": "Sorry + to-infinitive for reactions."},
+    {"q": "It's difficult ___ me to understand him.", "o": ["of", "to", "with", "for"], "a": 3, "why": "Difficult + for + person."},
+    {"q": "She was the first ___ the finish line.", "o": ["to cross", "crossing", "crossed", "who to cross"], "a": 0, "why": "The first + to-infinitive."},
+    {"q": "___ dangerous to drive in fog.", "o": ["Is", "It's", "This", "There's"], "a": 1, "why": "Use it as the subject."},
+    {"q": "Are you ready ___?", "o": ["for go", "going", "to go", "go"], "a": 2, "why": "Ready + to-infinitive."},
+    {"q": "Which sentence is correct?", "o": ["It was silly for me to say that.", "It was silly of me to say that.", "It was silly me to say that.", "It was silly from me to say that."], "a": 1, "why": "Silly describes behaviour: of + person."},
+    {"q": "I was surprised ___ so many people at the party.", "o": ["seeing", "for see", "see", "to see"], "a": 3, "why": "Surprised + to-infinitive."},
+    {"q": "It isn't necessary ___ a jacket.", "o": ["to wear", "wear", "wearing to", "for wearing"], "a": 0, "why": "It + adjective + to + verb."},
+    {"q": "He was the only student ___ the exam.", "o": ["passing to", "to pass", "who to pass", "pass"], "a": 1, "why": "Only + to-infinitive."},
+    {"q": "This book is hard ___.", "o": ["to put it down", "putting down", "to put down", "put down"], "a": 2, "why": "No object pronoun at the end."},
+    {"q": "We're glad ___ you here.", "o": ["having", "for have", "have", "to have"], "a": 3, "why": "Glad + to-infinitive."},
+    {"q": "Which sentence is correct?", "o": ["Is easy to learn this.", "It's easy learn this.", "It's easy to learn this.", "It's easy for learn this."], "a": 2, "why": "It + be + adjective + to + verb."},
+    {"q": "It was generous ___ them to donate so much.", "o": ["of", "for", "by", "to"], "a": 0, "why": "Generous describes behaviour: of."},
+    {"q": "Is it safe ___ here at night?", "o": ["walk", "to walk", "walking to", "for walk"], "a": 1, "why": "Safe + to-infinitive."},
+    {"q": "She's always willing ___ her colleagues.", "o": ["helping", "help", "for helping", "to help"], "a": 3, "why": "Willing + to-infinitive."},
+    {"q": "Which sentence is correct?", "o": ["It's possible for to change the date.", "It's possible changing the date.", "It's possible change the date.", "It's possible to change the date."], "a": 3, "why": "It + adjective + to + base verb."}
+  ],
+  "video": {
+    "hook": "Nice to meet you! Did you notice the grammar hiding inside your very first English greeting?",
+    "story": "At a wedding, Lola meets everyone. 'Nice to meet you!' 'So glad to be here!' 'Sorry to hear about your flight.' Then her friend Tom spills juice on her dress. 'It was silly of me to carry three glasses!' Lola laughs: 'It's easy to clean.' Every reaction, every excuse: adjective plus to.",
+    "mnemonic": "Feel it, judge it, add a TO: happy to, easy to, kind of you!",
+    "outro": "React and give opinions with adjective + to. For difficulty use for; for behaviour use of."
+  }
+}

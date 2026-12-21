@@ -1,0 +1,128 @@
+{
+  "id": "parallel-structure",
+  "title": "Parallel structure",
+  "level": "B2",
+  "cat": "Advanced & emphasis",
+  "summary": "Parallel structure means using the same grammatical form for items in a list or pair joined by and, or, but, both ... and, either ... or, not only ... but also.",
+  "teacher": [
+    "Read these two sentences: 'I like swimming, hiking and to ride my bike' and 'I like swimming, hiking and cycling.' The second one flows; the first one stumbles. The difference is parallel structure, sometimes called parallelism. It is the principle that items joined together should match in form. It makes your writing clear, rhythmic and professional, and it is something examiners, editors and employers notice, often without even knowing why a sentence feels right.",
+    "The rule is simple: when you join two or more items with and, or, but, or paired words like both ... and, either ... or, neither ... nor and not only ... but also, each item should have the same grammatical shape. Nouns with nouns: 'speed, accuracy and reliability'. -ing forms with -ing forms: 'reading, writing and editing'. To-infinitives with to-infinitives: 'to plan, to organise and to deliver'. Clauses with clauses: 'that the price is high and that the quality is low'.",
+    "To build a parallel sentence, first identify the connecting word. Then look at the first item and copy its form for every item that follows. With paired conjunctions, make sure the words after each part match: 'She is not only talented but also hard-working' (adjective, adjective). 'You can either call me or send an email' (verb, verb). A useful trick is to cover the beginning of the sentence and check that each item makes sense alone with the shared words.",
+    "Now the classic traps. Mixing -ing and to: 'He enjoys cooking and to bake' should be 'cooking and baking'. Mixing nouns and clauses: 'The job requires patience and that you are flexible' should be 'patience and flexibility'. Misplacing paired words: 'She not only speaks French but also Spanish' is weaker than 'She speaks not only French but also Spanish', because the words after not only and but also should match. In comparisons, compare like with like: 'Walking is healthier than to drive' should be 'Walking is healthier than driving.'",
+    "Parallelism is also a powerful style tool. Great speeches use it constantly: 'government of the people, by the people, for the people'. In your CV, start every bullet point with the same form: 'Managed a team... Designed a website... Increased sales...'. In your essays, use it in your thesis statement for instant clarity. Check every list you write this week, and you will be surprised how much sharper your English becomes."
+  ],
+  "uses": [
+    {"t": "Lists with and / or", "d": "All items in a list share the same form.", "e": "The course teaches you how to plan, write and edit a report."},
+    {"t": "Paired conjunctions", "d": "Both ... and, either ... or, neither ... nor, not only ... but also need matching parts.", "e": "The hotel was both comfortable and affordable."},
+    {"t": "Comparisons", "d": "Compare items of the same form with than or as.", "e": "Taking the train is faster than driving."},
+    {"t": "CVs and bullet points", "d": "Start each point with the same verb form.", "e": "Led a team of five, reduced costs by 10% and launched two products."},
+    {"t": "Rhetorical style", "d": "Repeated structures create rhythm and emphasis in speeches and essays.", "e": "We came to learn, we stayed to grow, and we left to lead."}
+  ],
+  "forms": [
+    {"k": "+", "f": "A, B and C (same form) / both A and B / not only A but also B", "e": "My manager is patient, organised and supportive."},
+    {"k": "-", "f": "neither A nor B / not A or B (same form)", "e": "The app is neither cheap nor easy to use."},
+    {"k": "?", "f": "Do you prefer A or B? (same form)", "e": "Do you prefer working from home or working in the office?"}
+  ],
+  "table": {
+    "head": ["", "Not parallel", "Parallel"],
+    "rows": [
+      ["-ing forms", "I enjoy reading and to cook.", "I enjoy reading and cooking."],
+      ["Infinitives", "She wants to travel, study and getting a job.", "She wants to travel, study and get a job."],
+      ["Nouns", "We need speed and to be accurate.", "We need speed and accuracy."],
+      ["Adjectives", "He's smart, funny and has kindness.", "He's smart, funny and kind."],
+      ["Paired words", "Either you call or an email.", "Either call or send an email."],
+      ["Comparisons", "Cycling is cheaper than to take a taxi.", "Cycling is cheaper than taking a taxi."]
+    ]
+  },
+  "signals": ["and", "or", "but", "both ... and", "either ... or", "neither ... nor", "not only ... but also", "rather than", "than", "as well as"],
+  "examples": {
+    "pos": [
+      "The new manager is friendly, efficient and well organised.",
+      "Before the trip, you need to book the hotel, renew your passport and buy travel insurance.",
+      "She enjoys painting, gardening and playing the violin.",
+      "The course is not only practical but also inspiring.",
+      "You can pay either by card or in cash.",
+      "Our goals are to reduce waste, to save energy and to cut costs.",
+      "He spoke clearly, confidently and persuasively."
+    ],
+    "neg": [
+      "The flat is neither spacious nor well located.",
+      "I don't like waking up early or working late.",
+      "The manual was not clear, accurate or up to date.",
+      "She didn't want to argue, complain or cause trouble.",
+      "The film was neither funny nor exciting.",
+      "We won't be changing the date or moving the venue.",
+      "He isn't lazy, just tired and overworked."
+    ],
+    "q": [
+      "Would you rather fly or take the train?",
+      "Is the job challenging, rewarding and well paid?",
+      "Do you prefer reading books or watching films?",
+      "Did the candidate seem confident and well prepared?",
+      "Should we email the client or call her directly?",
+      "Are you going to study medicine or law?"
+    ]
+  },
+  "mistakes": [
+    {"w": "I like swimming, hiking and to ride my bike.", "r": "I like swimming, hiking and riding my bike.", "why": "All items should be -ing forms."},
+    {"w": "She is smart, funny and has a lot of kindness.", "r": "She is smart, funny and kind.", "why": "Keep all items as adjectives."},
+    {"w": "The job requires patience and that you are flexible.", "r": "The job requires patience and flexibility.", "why": "Match noun with noun."},
+    {"w": "He wants to travel, study and getting a job.", "r": "He wants to travel, study and get a job.", "why": "All items should be base verbs after to."},
+    {"w": "She not only speaks French but also Spanish.", "r": "She speaks not only French but also Spanish.", "why": "The words after not only and but also must match."},
+    {"w": "Walking is healthier than to drive.", "r": "Walking is healthier than driving.", "why": "Compare -ing with -ing."},
+    {"w": "You can either call me or an email.", "r": "You can either call me or send me an email.", "why": "Either and or must be followed by the same form."},
+    {"w": "The room was both clean and had comfort.", "r": "The room was both clean and comfortable.", "why": "Both ... and need two adjectives."},
+    {"w": "My duties include answering calls, to manage files and the organisation of meetings.", "r": "My duties include answering calls, managing files and organising meetings.", "why": "Use the same -ing form for each duty."},
+    {"w": "He spoke quickly, nervously and with confidence.", "r": "He spoke quickly, nervously and confidently.", "why": "Keep all items as adverbs."},
+    {"w": "The film was neither funny nor did it excite me.", "r": "The film was neither funny nor exciting.", "why": "Neither ... nor need matching adjectives."},
+    {"w": "I'd rather stay home than going out.", "r": "I'd rather stay home than go out.", "why": "Would rather ... than takes two base verbs."},
+    {"w": "Our aims are to save money and protecting the environment.", "r": "Our aims are to save money and protect the environment.", "why": "Use the base verb after shared to."},
+    {"w": "The manager praised the team for its hard work and because they were punctual.", "r": "The manager praised the team for its hard work and punctuality.", "why": "Match noun with noun after for."},
+    {"w": "Teachers should be patient, knowledgeable and they should be fair.", "r": "Teachers should be patient, knowledgeable and fair.", "why": "Keep the list as three adjectives."},
+    {"w": "She likes to cook, to read and dancing.", "r": "She likes to cook, to read and to dance.", "why": "Keep all items as to-infinitives."},
+    {"w": "The advantages are lower costs, more speed and it is safer.", "r": "The advantages are lower costs, greater speed and improved safety.", "why": "Use noun phrases for every item."},
+    {"w": "Either you apologise or leaving.", "r": "Either you apologise or you leave.", "why": "Either ... or need parallel clauses."},
+    {"w": "Managed a team, budget planning and I designed a website. (CV)", "r": "Managed a team, planned the budget and designed a website.", "why": "Start each CV point with a past-tense verb."},
+    {"w": "Learning online is as effective as to learn in a classroom.", "r": "Learning online is as effective as learning in a classroom.", "why": "Compare like with like: -ing with -ing."}
+  ],
+  "tips": [
+    "Copy the shape of the first item: if item one is -ing, every item is -ing.",
+    "Cover test: read each item alone with the shared start; if one sounds wrong, it isn't parallel.",
+    "For paired words, look at what comes immediately after each half: the two parts must match.",
+    "In CVs, start every bullet with the same verb form: Managed, Designed, Increased.",
+    "Use parallel lists of three in essays and speeches for rhythm and impact."
+  ],
+  "compare": [
+    {"a": "She is not only intelligent but also she works hard.", "b": "She is not only intelligent but also hard-working.", "n": "The second matches adjective with adjective."},
+    {"a": "I prefer cycling to taking the bus.", "b": "I'd rather cycle than take the bus.", "n": "Both are parallel: prefer uses -ing pairs; would rather uses base verbs."},
+    {"a": "He likes to swim and to run.", "b": "He likes to swim and run.", "n": "Both are correct: you can repeat to or share it, but stay consistent."}
+  ],
+  "quiz": [
+    {"q": "I enjoy reading, cooking and ___.", "o": ["to travel", "travelling", "travel", "I travel"], "a": 1, "why": "Match the -ing forms."},
+    {"q": "The room was clean, quiet and ___.", "o": ["comfortable", "comfort", "it was comfortable", "comfortably"], "a": 0, "why": "Match the adjectives."},
+    {"q": "She wants to learn Spanish, visit Peru and ___ salsa.", "o": ["dancing", "dances", "dance", "to dancing"], "a": 2, "why": "Shared to + base verbs."},
+    {"q": "Which sentence is parallel?", "o": ["He is rich, famous and has talent.", "He is rich, fame and talented.", "He is rich, famous and he talents.", "He is rich, famous and talented."], "a": 3, "why": "Three adjectives."},
+    {"q": "You can either take the bus or ___.", "o": ["by taxi", "take a taxi", "taking a taxi", "a taxi taking"], "a": 1, "why": "Either take ... or take: matching verbs."},
+    {"q": "Cycling is cheaper than ___.", "o": ["driving", "to drive", "drive", "you drive it"], "a": 0, "why": "Compare -ing with -ing."},
+    {"q": "Which sentence is correct?", "o": ["She not only plays piano but also violin.", "She plays not only piano but also the violin to play.", "She plays not only the piano but also the violin.", "Not only she plays piano but also violin."], "a": 2, "why": "Not only and but also are followed by matching noun phrases."},
+    {"q": "The film was neither exciting nor ___.", "o": ["it was funny", "fun to it", "with humour", "funny"], "a": 3, "why": "Neither + adjective + nor + adjective."},
+    {"q": "My job involves answering emails, ___ meetings and writing reports.", "o": ["to organise", "organising", "organise", "organisation"], "a": 1, "why": "Match the -ing forms."},
+    {"q": "Which CV line is parallel?", "o": ["Trained staff, cut costs and launched a website.", "Trained staff, cutting costs and a website launch.", "Training staff, cut costs and launched a website.", "I trained staff, costs cutting and launched a website."], "a": 0, "why": "Three past-tense verbs."},
+    {"q": "He spoke slowly, clearly and ___.", "o": ["with patience", "patient", "patiently", "he was patient"], "a": 2, "why": "Three adverbs."},
+    {"q": "The project needs time, money and ___.", "o": ["to be patient", "patiently", "that we are patient", "patience"], "a": 3, "why": "Three nouns."},
+    {"q": "I'd rather walk than ___ a taxi.", "o": ["taking", "take", "to take", "took"], "a": 1, "why": "Would rather + base verb ... than + base verb."},
+    {"q": "Which sentence is NOT parallel?", "o": ["She likes to sing, dance and acting.", "She likes singing, dancing and acting.", "She likes to sing, dance and act.", "She likes to sing, to dance and to act."], "a": 0, "why": "Acting breaks the to-infinitive pattern."},
+    {"q": "The new system is both faster and ___.", "o": ["more reliability", "it is reliable", "more reliable", "reliably"], "a": 2, "why": "Both + comparative adjective + and + comparative adjective."},
+    {"q": "Our aims are to cut waste and ___ energy.", "o": ["saving", "saved", "the saving of", "save"], "a": 3, "why": "Shared to + base verbs."},
+    {"q": "Learning online is as effective as ___ in class.", "o": ["to learn", "learning", "learn", "you learn"], "a": 1, "why": "Compare -ing with -ing."},
+    {"q": "Which sentence is correct?", "o": ["Either you apologise or you leave.", "Either you apologise or leaving.", "Either apologising or you leave.", "Either you apologise or to leave."], "a": 0, "why": "Two matching clauses after either and or."},
+    {"q": "The advantages include lower costs, faster delivery and ___.", "o": ["it is safer", "to be safe", "better safety", "safely"], "a": 2, "why": "Three noun phrases."},
+    {"q": "Do you prefer studying alone or ___ in a group?", "o": ["to study", "study", "studied", "studying"], "a": 3, "why": "Match studying with studying."}
+  ],
+  "video": {
+    "hook": "Why does 'I came, I saw, I conquered' sound so powerful? The secret is a simple pattern.",
+    "story": "Imagine a marching band: trumpet, trumpet, trumpet... and then a kazoo. Everyone stops and stares. That's what 'I like swimming, hiking and to ride' sounds like: two trumpets and a kazoo. Swap the kazoo for another trumpet, 'swimming, hiking and riding', and the band marches perfectly in step again.",
+    "mnemonic": "Match the first, march in line: same form makes the sentence shine!",
+    "outro": "Lists and pairs need twins: same shape, every time."
+  }
+}

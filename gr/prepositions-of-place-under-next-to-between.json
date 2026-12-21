@@ -1,0 +1,504 @@
+{
+  "id": "prepositions-of-place-under-next-to-between",
+  "title": "Prepositions of place: under, next to, between",
+  "level": "A2",
+  "cat": "Basics",
+  "summary": "Prepositions like under, next to, between, behind, in front of, opposite and above describe the exact position of people and things.",
+  "teacher": [
+    "Imagine a friend is visiting your flat for the first time and calls you: 'Where's the bathroom?' or 'Where did you leave the charger?' In, on and at are not enough here. You need more precise words: 'It's next to the kitchen.' 'It's under the bed.' 'The bakery is between the bank and the pharmacy.' These prepositions turn vague answers into clear, helpful directions.",
+    "Let's meet the family. Under means lower than something and often covered by it: the cat is under the table. Above and over mean higher. Next to and beside mean at the side, very close. Between means in the middle of two things. Behind means at the back; in front of means facing the front. Opposite means on the other side, face to face, often across a street. Near means not far away.",
+    "Building sentences is easy. Use there is, there are, or the verb be, then the preposition, then the noun with an article: 'There's a park opposite my house.' 'The shoes are under the bed.' Between needs two things joined by and: 'between the window and the door'. Next to and in front of are chunks of two or three words, so keep them together: 'next to me', 'in front of the cinema'. After a preposition, use object pronouns: 'behind her', 'next to them'.",
+    "A few traps. In front of is not the same as opposite: if a car is in front of the shop, it is right at the shop's front; if a shop is opposite the bank, the street is between them. Near does not take to: 'near the station', not 'near to the station' in most cases, but next to always needs to. Between is for two things; among is for a group: 'among the trees'. Finally, above means higher but not touching; on means touching.",
+    "Here's a fun practice: draw a simple map of your street or your desk and describe it in ten sentences. 'My laptop is between the lamp and my phone.' 'The supermarket is opposite the school.' When you can describe your own world clearly, you can help anyone find their way. Brilliant progress!"
+  ],
+  "uses": [
+    {
+      "t": "Under / below",
+      "d": "Lower than something, often covered by it.",
+      "e": "My slippers are under the bed."
+    },
+    {
+      "t": "Next to / beside",
+      "d": "At the side of something, very close.",
+      "e": "Can I sit next to you?"
+    },
+    {
+      "t": "Between",
+      "d": "In the middle of two people or things.",
+      "e": "The café is between the bank and the post office."
+    },
+    {
+      "t": "Behind / in front of",
+      "d": "At the back of or at the front of something.",
+      "e": "There's a garden behind the house."
+    },
+    {
+      "t": "Opposite",
+      "d": "On the other side, facing something.",
+      "e": "The hotel is opposite the train station."
+    },
+    {
+      "t": "Above / near",
+      "d": "Higher than something; not far from something.",
+      "e": "There's a mirror above the sink."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Subject + be + preposition + noun / There is (are) + noun + preposition + noun",
+      "e": "There's a bus stop opposite our school."
+    },
+    {
+      "k": "-",
+      "f": "Subject + be + not + preposition + noun",
+      "e": "The remote isn't under the cushion."
+    },
+    {
+      "k": "?",
+      "f": "Is / Are + subject + preposition + noun? / Where is ...?",
+      "e": "Is the post office next to the bank?"
+    }
+  ],
+  "table": {
+    "head": [
+      "Preposition",
+      "Meaning",
+      "Example"
+    ],
+    "rows": [
+      [
+        "under",
+        "lower, covered",
+        "under the table"
+      ],
+      [
+        "above",
+        "higher, not touching",
+        "above the door"
+      ],
+      [
+        "next to / beside",
+        "at the side",
+        "next to the window"
+      ],
+      [
+        "between",
+        "in the middle of two",
+        "between the bank and the café"
+      ],
+      [
+        "behind",
+        "at the back",
+        "behind the curtain"
+      ],
+      [
+        "in front of",
+        "at the front",
+        "in front of the cinema"
+      ],
+      [
+        "opposite",
+        "facing, across",
+        "opposite the park"
+      ],
+      [
+        "near",
+        "not far",
+        "near the airport"
+      ]
+    ]
+  },
+  "signals": [
+    "under",
+    "above",
+    "next to",
+    "beside",
+    "between",
+    "behind",
+    "in front of",
+    "opposite",
+    "near"
+  ],
+  "examples": {
+    "pos": [
+      "The dog is sleeping under the kitchen table.",
+      "There's a small supermarket next to my building.",
+      "I sat between my two best friends at the wedding.",
+      "Our car is parked behind the hotel.",
+      "There's a lovely café opposite the museum.",
+      "Please hang the picture above the fireplace.",
+      "My school is near the river."
+    ],
+    "neg": [
+      "Your phone isn't under the sofa; I checked.",
+      "The bank isn't next to the post office any more.",
+      "Don't stand in front of the TV, please!",
+      "The station isn't near our hotel, so we need a taxi.",
+      "There aren't any shops between the school and the park.",
+      "I don't like sitting behind tall people at the cinema.",
+      "The bus stop isn't opposite the library; it's next to it."
+    ],
+    "q": [
+      "Is there a pharmacy near here?",
+      "Who is sitting next to you in class?",
+      "Is the car park behind the shopping centre?",
+      "What's that box under your desk?",
+      "Is the cinema opposite the bank or next to it?",
+      "Can you see the lamp above the table?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "The cat is next the door.",
+      "r": "The cat is next to the door.",
+      "why": "Next always needs to."
+    },
+    {
+      "w": "Sit between Tom with Anna.",
+      "r": "Sit between Tom and Anna.",
+      "why": "Between uses and to join the two things."
+    },
+    {
+      "w": "He is sitting in front me.",
+      "r": "He is sitting in front of me.",
+      "why": "In front always needs of."
+    },
+    {
+      "w": "The bag is under of the chair.",
+      "r": "The bag is under the chair.",
+      "why": "Under doesn't take of."
+    },
+    {
+      "w": "The bank is opposite to the park.",
+      "r": "The bank is opposite the park.",
+      "why": "Opposite doesn't usually need to."
+    },
+    {
+      "w": "Stand behind of the line.",
+      "r": "Stand behind the line.",
+      "why": "Behind doesn't take of."
+    },
+    {
+      "w": "She sat next to I.",
+      "r": "She sat next to me.",
+      "why": "Use an object pronoun after a preposition."
+    },
+    {
+      "w": "The shop is between the bank.",
+      "r": "The shop is between the bank and the café.",
+      "why": "Between needs two things."
+    },
+    {
+      "w": "The house is among the two trees.",
+      "r": "The house is between the two trees.",
+      "why": "Use between for two; among for a group."
+    },
+    {
+      "w": "The lamp is on the table, not touching it.",
+      "r": "The lamp is above the table.",
+      "why": "Above means higher without touching."
+    },
+    {
+      "w": "There's a car in front of the shop, across the street.",
+      "r": "There's a car opposite the shop, across the street.",
+      "why": "Across the street, facing it = opposite."
+    },
+    {
+      "w": "My keys is under the newspaper.",
+      "r": "My keys are under the newspaper.",
+      "why": "Plural subject: are."
+    },
+    {
+      "w": "There is two chairs next to the window.",
+      "r": "There are two chairs next to the window.",
+      "why": "Plural noun: there are."
+    },
+    {
+      "w": "The school is near from my house.",
+      "r": "The school is near my house.",
+      "why": "Near doesn't take from."
+    },
+    {
+      "w": "The picture is besides the window.",
+      "r": "The picture is beside the window.",
+      "why": "Beside = next to; besides = in addition."
+    },
+    {
+      "w": "He was waiting behind from the door.",
+      "r": "He was waiting behind the door.",
+      "why": "Behind doesn't take from."
+    },
+    {
+      "w": "Where is the remote? It's under sofa.",
+      "r": "Where is the remote? It's under the sofa.",
+      "why": "Use an article before a singular noun."
+    },
+    {
+      "w": "She lives opposite from us.",
+      "r": "She lives opposite us.",
+      "why": "Opposite doesn't take from."
+    },
+    {
+      "w": "The cinema is next to of the bank.",
+      "r": "The cinema is next to the bank.",
+      "why": "Next to doesn't take of."
+    },
+    {
+      "w": "I'm standing between they.",
+      "r": "I'm standing between them.",
+      "why": "Use object pronouns after prepositions."
+    }
+  ],
+  "tips": [
+    "Two-word and three-word chunks: next TO, in front OF. Never break them.",
+    "Under, behind, between, opposite and near take nothing extra: no of, no from.",
+    "Between = two things (A and B); among = a group.",
+    "Opposite = face to face across something; in front of = right at the front."
+  ],
+  "compare": [
+    {
+      "a": "The taxi is in front of the hotel.",
+      "b": "The park is opposite the hotel.",
+      "n": "In front of = at its front; opposite = facing it across a space or street."
+    },
+    {
+      "a": "The lamp is above the table.",
+      "b": "The lamp is on the table.",
+      "n": "Above = higher, not touching; on = touching the surface."
+    },
+    {
+      "a": "between the two houses",
+      "b": "among the trees",
+      "n": "Between = two; among = many."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "The cat is hiding ___ the bed. I can only see its tail.",
+      "o": [
+        "under",
+        "between",
+        "among",
+        "next"
+      ],
+      "a": 0,
+      "why": "Under = lower and covered."
+    },
+    {
+      "q": "The pharmacy is ___ the bank and the bakery.",
+      "o": [
+        "next to",
+        "opposite",
+        "between",
+        "behind"
+      ],
+      "a": 2,
+      "why": "Between A and B."
+    },
+    {
+      "q": "Can I sit ___ you?",
+      "o": [
+        "next",
+        "next to",
+        "next of",
+        "next from"
+      ],
+      "a": 1,
+      "why": "Next always takes to."
+    },
+    {
+      "q": "Please don't park ___ the garage door.",
+      "o": [
+        "in front",
+        "in front to",
+        "front of",
+        "in front of"
+      ],
+      "a": 3,
+      "why": "In front of is a three-word chunk."
+    },
+    {
+      "q": "There's a mirror ___ the sink, on the wall.",
+      "o": [
+        "under",
+        "above",
+        "between",
+        "among"
+      ],
+      "a": 1,
+      "why": "Higher and not touching: above."
+    },
+    {
+      "q": "The bank is across the street, ___ the hotel.",
+      "o": [
+        "opposite",
+        "under",
+        "between",
+        "on"
+      ],
+      "a": 0,
+      "why": "Facing across the street: opposite."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "The bin is behind of the door.",
+        "The bin is behind from the door.",
+        "The bin is behind to the door.",
+        "The bin is behind the door."
+      ],
+      "a": 3,
+      "why": "Behind takes no extra word."
+    },
+    {
+      "q": "She is standing between ___.",
+      "o": [
+        "Tom or Sam",
+        "Tom with Sam",
+        "Tom and Sam",
+        "Tom, Sam"
+      ],
+      "a": 2,
+      "why": "Between A and B."
+    },
+    {
+      "q": "Our house is ___ the airport, so it's noisy.",
+      "o": [
+        "near",
+        "near from",
+        "near of",
+        "nearly"
+      ],
+      "a": 0,
+      "why": "Near + noun, no from or of."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Sit next to I.",
+        "Sit next to me.",
+        "Sit next me.",
+        "Sit next to my."
+      ],
+      "a": 1,
+      "why": "Next to + object pronoun."
+    },
+    {
+      "q": "The house is hidden ___ the tall trees in the forest.",
+      "o": [
+        "between",
+        "among",
+        "opposite",
+        "next"
+      ],
+      "a": 1,
+      "why": "Among a group of many things."
+    },
+    {
+      "q": "The garden is ___ the house, so you can't see it from the street.",
+      "o": [
+        "in front of",
+        "opposite",
+        "behind",
+        "above"
+      ],
+      "a": 2,
+      "why": "At the back: behind."
+    },
+    {
+      "q": "The bus stop is ___ the school, right at its front gate.",
+      "o": [
+        "in front of",
+        "opposite",
+        "behind",
+        "under"
+      ],
+      "a": 0,
+      "why": "At the front: in front of."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "There is three cafés near here.",
+        "There are three cafés near here.",
+        "There are three cafés near from here.",
+        "There is three cafés near of here."
+      ],
+      "a": 1,
+      "why": "Plural: there are; near + place."
+    },
+    {
+      "q": "My bag is ___ the chair, on the floor.",
+      "o": [
+        "above",
+        "under",
+        "opposite",
+        "between"
+      ],
+      "a": 1,
+      "why": "Lower, on the floor: under."
+    },
+    {
+      "q": "Which word is NOT a preposition of place?",
+      "o": [
+        "beside",
+        "behind",
+        "besides",
+        "between"
+      ],
+      "a": 2,
+      "why": "Besides means in addition to."
+    },
+    {
+      "q": "The lamp hangs ___ the dining table.",
+      "o": [
+        "under",
+        "next to",
+        "behind",
+        "above"
+      ],
+      "a": 3,
+      "why": "Higher than the table: above."
+    },
+    {
+      "q": "I live ___ my best friend; our flats face each other across the road.",
+      "o": [
+        "opposite",
+        "under",
+        "among",
+        "above"
+      ],
+      "a": 0,
+      "why": "Facing across the road: opposite."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "The keys are under of the paper.",
+        "The keys is under the paper.",
+        "The keys are under the paper.",
+        "The keys are under paper the."
+      ],
+      "a": 2,
+      "why": "Plural are; under + the + noun."
+    },
+    {
+      "q": "There's a small table ___ the sofa, at its side.",
+      "o": [
+        "behind",
+        "opposite",
+        "between",
+        "beside"
+      ],
+      "a": 3,
+      "why": "At the side: beside."
+    }
+  ],
+  "video": {
+    "hook": "Lost your phone again? These little words will help you find anything, anywhere, in seconds.",
+    "story": "Grandma is playing hide-and-seek with her grandson Leo. 'Are you under the table?' No. 'Behind the curtain?' No. 'Between the sofa and the wall?' Giggles! 'Next to the fridge?' Silence. Finally, she looks up: Leo is on top of the wardrobe, right above her head! Every hiding place is a new preposition.",
+    "mnemonic": "Under, behind, between, beside: every word is a place to hide!",
+    "outro": "Next TO, in front OF, between A AND B. Now you can find anything!"
+  }
+}

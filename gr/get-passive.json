@@ -1,0 +1,127 @@
+{
+  "id": "get-passive",
+  "title": "Get passive",
+  "level": "B2",
+  "cat": "Passive",
+  "summary": "The get passive (get + past participle) is an informal alternative to the be passive, used mainly for sudden, unexpected or unwanted events: He got fired.",
+  "teacher": [
+    "Listen to people chatting in a café and you'll hear things like 'My phone got stolen', 'She got promoted!' and 'We nearly got caught in the storm.' In everyday conversation, native speakers often replace 'be' with 'get' to make a passive. It sounds more natural, more dynamic and more emotional. If you only use 'was stolen' and 'was promoted', your spoken English can sound a little like a textbook.",
+    "What's the difference in meaning? The get passive focuses on change and events, often sudden, accidental or unexpected. 'He got hurt' suggests something happened to him, perhaps by accident. It's especially common for bad luck ('got stolen', 'got broken', 'got lost', 'got sacked') and for good news ('got promoted', 'got paid', 'got chosen'). It can also hint that the subject was partly responsible: 'He got arrested' can suggest he did something to cause it.",
+    "Building it is straightforward: get in the correct tense + past participle. Present: 'I get paid on Fridays.' Past: 'My bag got stolen.' Present perfect: 'She's got promoted' (in British English, 'has been promoted' is also common). Future: 'You'll get hurt!' Continuous: 'They're getting married.' Unlike the be passive, negatives and questions use do, does or did: 'I didn't get invited.' 'Did you get paid?' This is a very common learner mistake to avoid.",
+    "Some important limits. The get passive is informal, so avoid it in essays, reports and formal emails. It describes actions and events, not states: you can say 'The window got broken' (an event), but not 'The Mona Lisa gets painted by Leonardo' (a famous fact). Also be careful with fixed expressions that look passive but are really get + adjective: get married, get dressed, get lost, get tired, get used to. These are extremely common and you should use them freely.",
+    "Here's a fun challenge: tell the story of your worst day ever using the get passive. 'First, I got stuck in traffic. Then my coffee got spilled on my laptop. Then I got told off by my boss.' Then tell the story of your best day: 'I got invited, I got upgraded, I got paid!' You'll remember the grammar because you'll remember the drama."
+  ],
+  "uses": [
+    {"t": "Accidents and bad luck", "d": "Unexpected or unwanted events.", "e": "My suitcase got damaged on the flight."},
+    {"t": "Good news and changes", "d": "Promotions, payments, invitations.", "e": "My sister got promoted to team leader."},
+    {"t": "The subject is partly responsible", "d": "Suggests the person caused it.", "e": "He got caught cheating in the exam."},
+    {"t": "Routine payments and processes", "d": "Common, informal everyday events.", "e": "We get paid at the end of every month."},
+    {"t": "Get + participle as fixed expressions", "d": "Get married, dressed, lost, divorced, changed.", "e": "They got married on a beach in Bali."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Subject + get (any tense) + past participle", "e": "Our car got towed away last night."},
+    {"k": "-", "f": "Subject + don't / doesn't / didn't + get + past participle", "e": "I didn't get invited to the party."},
+    {"k": "?", "f": "Do / Does / Did + subject + get + past participle?", "e": "Did anyone get hurt in the accident?"}
+  ],
+  "table": {
+    "head": ["", "Be passive (neutral/formal)", "Get passive (informal)"],
+    "rows": [
+      ["Present", "I am paid weekly.", "I get paid weekly."],
+      ["Past", "My phone was stolen.", "My phone got stolen."],
+      ["Future", "You will be hurt.", "You'll get hurt."],
+      ["Negative", "I wasn't invited.", "I didn't get invited."],
+      ["Question", "Was he fired?", "Did he get fired?"]
+    ]
+  },
+  "signals": ["got stolen", "got hurt", "got fired", "got promoted", "got paid", "got caught", "got married", "got lost", "nearly", "accidentally"],
+  "examples": {
+    "pos": [
+      "My bike got stolen outside the gym yesterday.",
+      "She got selected for the national team.",
+      "We got stuck in a lift for half an hour.",
+      "The kids got soaked walking home in the rain.",
+      "I get paid on the twenty-fifth of every month.",
+      "He got bitten by a dog while he was jogging.",
+      "You'll get burned if you stay in the sun without sun cream."
+    ],
+    "neg": [
+      "Luckily, nobody got injured in the crash.",
+      "I didn't get chosen for the job, unfortunately.",
+      "The parcel didn't get delivered because I wasn't at home.",
+      "Don't worry, your files won't get deleted.",
+      "He never gets invited to the important meetings.",
+      "My message didn't get sent because the signal was weak.",
+      "We didn't get paid for the extra hours."
+    ],
+    "q": [
+      "Did your wallet get stolen?",
+      "How did the window get broken?",
+      "Did you get stopped by the police?",
+      "When do you get paid?",
+      "Has anybody got hurt?",
+      "Did she get promoted in the end?"
+    ]
+  },
+  "mistakes": [
+    {"w": "Was he got fired?", "r": "Did he get fired?", "why": "Get passive questions use did, not was."},
+    {"w": "I wasn't got invited.", "r": "I didn't get invited.", "why": "Get passive negatives use didn't + get."},
+    {"w": "My phone got steal.", "r": "My phone got stolen.", "why": "Use the past participle stolen."},
+    {"w": "My car got wash yesterday.", "r": "My car got washed yesterday.", "why": "Get must be followed by the past participle."},
+    {"w": "He was got hurt.", "r": "He got hurt.", "why": "Don't use was together with got."},
+    {"w": "The Mona Lisa got painted by Leonardo.", "r": "The Mona Lisa was painted by Leonardo.", "why": "Use be for formal historical facts, not get."},
+    {"w": "Did you got paid?", "r": "Did you get paid?", "why": "After did, use the base form get."},
+    {"w": "They get married last year.", "r": "They got married last year.", "why": "Last year needs the past: got."},
+    {"w": "She got promote last month.", "r": "She got promoted last month.", "why": "Use the past participle promoted."},
+    {"w": "The research got carried out by the university.", "r": "The research was carried out by the university.", "why": "Formal, planned actions use the be passive."},
+    {"w": "I'm getting pay tomorrow.", "r": "I'm getting paid tomorrow.", "why": "Paid is the past participle."},
+    {"w": "We got lose in the old town.", "r": "We got lost in the old town.", "why": "The fixed expression is get lost."},
+    {"w": "Don't touch it or you will hurt.", "r": "Don't touch it or you will get hurt.", "why": "Use get hurt for the passive meaning."},
+    {"w": "He didn't got caught.", "r": "He didn't get caught.", "why": "After didn't, use get."},
+    {"w": "The window got broke during the party.", "r": "The window got broken during the party.", "why": "The past participle is broken."},
+    {"w": "Does your salary gets paid weekly?", "r": "Does your salary get paid weekly?", "why": "After does, use the base form get."},
+    {"w": "My luggage got losted.", "r": "My luggage got lost.", "why": "Lost is already the participle."},
+    {"w": "We were got stuck in traffic.", "r": "We got stuck in traffic.", "why": "Use got alone, without were."},
+    {"w": "They're get married in June.", "r": "They're getting married in June.", "why": "Present continuous needs getting."},
+    {"w": "The contract got signed by both governments.", "r": "The contract was signed by both governments.", "why": "Official, formal events use the be passive."}
+  ],
+  "tips": [
+    "Get passive = GET + V3; the tense is in get.",
+    "Questions and negatives use do/does/did: Did you get paid? I didn't get invited.",
+    "Think 'surprise or drama': got stolen, got hurt, got fired, got promoted.",
+    "Keep it for speaking and informal writing; use be in essays.",
+    "Learn the chunks: get married, get dressed, get lost, get stuck, get changed."
+  ],
+  "compare": [
+    {"a": "My bike was stolen.", "b": "My bike got stolen.", "n": "Same meaning; got is more informal and emotional."},
+    {"a": "He was arrested.", "b": "He got arrested.", "n": "Got can suggest he was partly responsible."},
+    {"a": "The room is cleaned daily.", "b": "The room got cleaned in the end.", "n": "Be for neutral routines; get for an event or change."}
+  ],
+  "quiz": [
+    {"q": "My wallet ___ on the bus yesterday.", "o": ["got stole", "got stolen", "was got stolen", "gets stolen"], "a": 1, "why": "Get passive past: got + stolen."},
+    {"q": "___ you get paid last Friday?", "o": ["Did", "Were", "Was", "Have"], "a": 0, "why": "Get passive questions use did."},
+    {"q": "I ___ invited to the wedding.", "o": ["wasn't got", "didn't got", "didn't get", "not got"], "a": 2, "why": "Negative: didn't + get + participle."},
+    {"q": "Be careful with that knife or you'll ___.", "o": ["get hurting", "hurt by", "be hurting", "get hurt"], "a": 3, "why": "Future get passive: will get + participle."},
+    {"q": "Which sentence is the most informal?", "o": ["He was dismissed.", "He got fired.", "He was fired.", "He has been dismissed."], "a": 1, "why": "Got fired is the informal get passive."},
+    {"q": "Which sentence is NOT natural?", "o": ["My bag got lost.", "She got promoted.", "Hamlet got written by Shakespeare.", "We got stuck."], "a": 2, "why": "Formal historical facts use the be passive."},
+    {"q": "They're ___ married next summer.", "o": ["getting", "get", "got", "gotten"], "a": 0, "why": "Future plan: present continuous getting."},
+    {"q": "The kids ___ wet in the rain.", "o": ["got soak", "got soaked", "was soaked by", "got soaking"], "a": 1, "why": "Got + past participle soaked."},
+    {"q": "How ___ the window get broken?", "o": ["was", "has", "is", "did"], "a": 3, "why": "Past get passive question: did."},
+    {"q": "Which sentence suggests he was partly responsible?", "o": ["He got arrested.", "He was arrested.", "The police arrested him.", "He is arrested."], "a": 0, "why": "Get passive often hints at personal responsibility."},
+    {"q": "We ___ paid at the end of every month.", "o": ["gets", "got", "get", "are get"], "a": 2, "why": "Present routine with we: get + paid."},
+    {"q": "Did anyone ___ hurt?", "o": ["got", "get", "gets", "getting"], "a": 1, "why": "After did, use the base form get."},
+    {"q": "Our flight ___ cancelled at the last minute.", "o": ["got", "was got", "did get", "gotten"], "a": 0, "why": "Past simple get passive: got + participle."},
+    {"q": "Which is the get passive of 'Someone hacked my account'?", "o": ["My account hacked.", "My account was got hacked.", "My account get hacked.", "My account got hacked."], "a": 3, "why": "Got + hacked."},
+    {"q": "He nearly got ___ by a car.", "o": ["hit", "hitting", "hitted", "to hit"], "a": 0, "why": "Hit is the past participle of hit."},
+    {"q": "Where is the get passive more appropriate?", "o": ["A university essay", "A chat with friends", "A legal contract", "A scientific report"], "a": 1, "why": "Get passives are informal."},
+    {"q": "My little brother always ___ blamed for everything.", "o": ["get", "is got", "gets", "getting"], "a": 2, "why": "He + gets + participle."},
+    {"q": "I ___ caught in the storm on my way home.", "o": ["got", "was got", "get to", "have get"], "a": 0, "why": "Past event: got caught."},
+    {"q": "She didn't ___ chosen for the team.", "o": ["got", "gets", "getting", "get"], "a": 3, "why": "After didn't, use get."},
+    {"q": "Which sentence is correct?", "o": ["Was your car got repaired?", "Did your car get repaired?", "Did your car got repaired?", "Your car did get repair?"], "a": 1, "why": "Did + subject + get + participle."}
+  ],
+  "video": {
+    "hook": "Things don't just happen. They GET happened! Meet the drama queen of English grammar.",
+    "story": "Unlucky Ollie has the worst Monday ever. He gets stuck in traffic, his coffee gets spilled, his laptop gets stolen and he gets told off by his boss. Then, at five o'clock, a miracle: he gets promoted! Ollie laughs: 'Same verb, totally different day!' The get passive loves drama, good or bad.",
+    "mnemonic": "Got plus V3 equals drama for me!",
+    "outro": "Be is neutral, get is dramatic. And questions? Did you get it? I hope you did!"
+  }
+}

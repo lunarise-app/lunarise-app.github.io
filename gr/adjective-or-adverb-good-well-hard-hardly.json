@@ -1,0 +1,496 @@
+{
+  "id": "adjective-or-adverb-good-well-hard-hardly",
+  "title": "Adjective or adverb: good/well, hard/hardly",
+  "level": "A2",
+  "cat": "Adjectives & adverbs",
+  "summary": "Adjectives describe nouns (a good cook); adverbs describe verbs (she cooks well). Some words are irregular: good becomes well, and hard stays hard, while hardly means almost not.",
+  "teacher": [
+    "Let's start with a sentence that many learners say every day: 'I speak English very good.' It sounds friendly, but it isn't correct. The right sentence is 'I speak English very well.' Today you will learn why. This small difference between adjectives and adverbs is something people notice immediately, so getting it right will make you sound much more confident at work, at school and when you travel.",
+    "Here is the basic idea. An adjective describes a person or a thing: a good teacher, a fast car, a hard exam. An adverb describes an action, so it tells us how someone does something: she teaches well, he drives fast, they work hard. Most adverbs are easy: just add -ly to the adjective. Quick becomes quickly, careful becomes carefully, and slow becomes slowly.",
+    "But some important words are irregular. The adverb of good is well: 'He is a good singer. He sings well.' Hard and fast don't change at all: 'This is hard work. I work hard.' 'She's a fast runner. She runs fast.' Late and early also stay the same: 'The bus was late. It arrived late.' Be careful: there is no word 'goodly' or 'fastly' in modern English.",
+    "Now two big traps. First, hardly is not the adverb of hard! Hardly means 'almost not': 'I hardly slept' means I slept very little. 'I worked hard' means I worked a lot. Second, after verbs like be, look, feel, sound, taste, smell and seem, we use an adjective, not an adverb: 'You look good', 'This soup tastes good', 'I feel happy.' One more thing: well can also be an adjective meaning healthy: 'I'm not well today.'",
+    "Here's your homework, and it's fun. Describe three people you know, first with an adjective, then with an adverb: 'My mum is a good cook. She cooks well.' 'My brother is a fast driver. He drives fast.' Say them aloud. Soon 'good' and 'well' will find their correct places automatically. Well done for learning this!"
+  ],
+  "uses": [
+    {
+      "t": "Adjective + noun",
+      "d": "An adjective describes a person or thing.",
+      "e": "She's a good footballer."
+    },
+    {
+      "t": "Verb + adverb",
+      "d": "An adverb tells us how someone does something.",
+      "e": "She plays football well."
+    },
+    {
+      "t": "Same form: hard, fast, late, early",
+      "d": "These adverbs look exactly like the adjectives.",
+      "e": "My dad works hard and drives fast."
+    },
+    {
+      "t": "Hardly = almost not",
+      "d": "Hardly has a completely different meaning from hard.",
+      "e": "I hardly know my neighbours."
+    },
+    {
+      "t": "Linking verbs + adjective",
+      "d": "After be, look, feel, sound, taste and smell, use an adjective.",
+      "e": "This pizza smells good."
+    },
+    {
+      "t": "Well = healthy",
+      "d": "Well can be an adjective about health.",
+      "e": "My grandmother isn't very well this week."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Subject + verb (+ object) + adverb (well / hard / quickly)",
+      "e": "Lena speaks Italian well."
+    },
+    {
+      "k": "-",
+      "f": "Subject + don't / doesn't / didn't + verb + adverb",
+      "e": "He doesn't drive carefully."
+    },
+    {
+      "k": "?",
+      "f": "Do / Does / Did + subject + verb + adverb? / How + do + subject + verb?",
+      "e": "Did you sleep well last night?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "Adjective",
+      "Adverb"
+    ],
+    "rows": [
+      [
+        "regular",
+        "quick / careful",
+        "quickly / carefully"
+      ],
+      [
+        "irregular",
+        "good",
+        "well"
+      ],
+      [
+        "same form",
+        "hard",
+        "hard"
+      ],
+      [
+        "same form",
+        "fast",
+        "fast"
+      ],
+      [
+        "same form",
+        "late / early",
+        "late / early"
+      ],
+      [
+        "different word",
+        "(hard)",
+        "hardly = almost not"
+      ]
+    ]
+  },
+  "signals": [
+    "well",
+    "good",
+    "hard",
+    "hardly",
+    "fast",
+    "late",
+    "early",
+    "carefully",
+    "quickly",
+    "slowly"
+  ],
+  "examples": {
+    "pos": [
+      "My sister is a good swimmer, and she swims really well.",
+      "We worked hard all weekend to finish the project.",
+      "You look great in that jacket.",
+      "He runs so fast that nobody can catch him.",
+      "I got up early to catch the first bus.",
+      "The children behaved well at the restaurant.",
+      "This coffee tastes good."
+    ],
+    "neg": [
+      "I didn't sleep well because of the noise.",
+      "She doesn't study hard enough for the exam.",
+      "I could hardly hear the teacher at the back of the class.",
+      "He isn't a careful driver; he doesn't drive carefully.",
+      "We don't eat late during the week.",
+      "My phone isn't working well today.",
+      "Tom hardly ever does his homework on time."
+    ],
+    "q": [
+      "Do you speak English well?",
+      "How fast can you type?",
+      "Did you work hard yesterday?",
+      "Are you feeling well today?",
+      "Why did the train arrive late?",
+      "Does your brother cook well?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "I speak English very good.",
+      "r": "I speak English very well.",
+      "why": "To describe how you speak, use the adverb well."
+    },
+    {
+      "w": "She sings good.",
+      "r": "She sings well.",
+      "why": "Sing is a verb, so it needs the adverb well."
+    },
+    {
+      "w": "He works hardly every day.",
+      "r": "He works hard every day.",
+      "why": "The adverb of hard is hard; hardly means almost not."
+    },
+    {
+      "w": "He drives very fastly.",
+      "r": "He drives very fast.",
+      "why": "Fastly doesn't exist; the adverb is fast."
+    },
+    {
+      "w": "This soup tastes well.",
+      "r": "This soup tastes good.",
+      "why": "After taste, use an adjective."
+    },
+    {
+      "w": "You look beautifully today.",
+      "r": "You look beautiful today.",
+      "why": "After look meaning 'seem', use an adjective."
+    },
+    {
+      "w": "She is a well teacher.",
+      "r": "She is a good teacher.",
+      "why": "Before a noun, use the adjective good."
+    },
+    {
+      "w": "I feel badly about the mistake.",
+      "r": "I feel bad about the mistake.",
+      "why": "After feel, use an adjective."
+    },
+    {
+      "w": "He came lately to the meeting.",
+      "r": "He came late to the meeting.",
+      "why": "Late is the adverb; lately means recently."
+    },
+    {
+      "w": "Please speak slow.",
+      "r": "Please speak slowly.",
+      "why": "Speak is a verb, so use the adverb slowly."
+    },
+    {
+      "w": "She did the test very careful.",
+      "r": "She did the test very carefully.",
+      "why": "Add -ly to make the adverb carefully."
+    },
+    {
+      "w": "I tried hardly, but I failed.",
+      "r": "I tried hard, but I failed.",
+      "why": "Tried hard = tried a lot; hardly = almost not."
+    },
+    {
+      "w": "He is a hardly worker.",
+      "r": "He is a hard worker.",
+      "why": "Before a noun, use the adjective hard."
+    },
+    {
+      "w": "The music sounds nicely.",
+      "r": "The music sounds nice.",
+      "why": "After sound, use an adjective."
+    },
+    {
+      "w": "Your English is very well.",
+      "r": "Your English is very good.",
+      "why": "After be, describing a thing, use good."
+    },
+    {
+      "w": "I can play the guitar quite good.",
+      "r": "I can play the guitar quite well.",
+      "why": "Play is a verb, so use well."
+    },
+    {
+      "w": "She arrived earlyly.",
+      "r": "She arrived early.",
+      "why": "Early is already an adverb; don't add -ly."
+    },
+    {
+      "w": "We did good in the exam.",
+      "r": "We did well in the exam.",
+      "why": "In standard English, do well, not do good."
+    },
+    {
+      "w": "He answered the question correct.",
+      "r": "He answered the question correctly.",
+      "why": "To describe answered, use the adverb correctly."
+    },
+    {
+      "w": "I hard ever see him.",
+      "r": "I hardly ever see him.",
+      "why": "Hardly ever means almost never."
+    }
+  ],
+  "tips": [
+    "Ask the question: WHO or WHAT? = adjective (a good cook). HOW? = adverb (cooks well).",
+    "Good is a noun's friend; well is a verb's friend.",
+    "Fast, hard, late and early never change. No -ly!",
+    "Hardly is not hard + ly: it means almost not.",
+    "After be, look, feel, sound, taste, smell: use an adjective. You look good!"
+  ],
+  "compare": [
+    {
+      "a": "She's a good dancer.",
+      "b": "She dances well.",
+      "n": "Adjective describing her versus adverb describing how she dances."
+    },
+    {
+      "a": "I worked hard.",
+      "b": "I hardly worked.",
+      "n": "I worked a lot versus I almost didn't work."
+    },
+    {
+      "a": "I feel good.",
+      "b": "I feel well.",
+      "n": "Good = happy, positive; well = healthy, not ill."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "She speaks Spanish very ___.",
+      "o": [
+        "good",
+        "well",
+        "goodly",
+        "nice"
+      ],
+      "a": 1,
+      "why": "Speak is a verb, so use the adverb well."
+    },
+    {
+      "q": "He's a very ___ cook.",
+      "o": [
+        "well",
+        "goodly",
+        "good",
+        "better well"
+      ],
+      "a": 2,
+      "why": "Before a noun, use the adjective good."
+    },
+    {
+      "q": "I studied ___ for the test, and I passed.",
+      "o": [
+        "hardly",
+        "hardness",
+        "hardest",
+        "hard"
+      ],
+      "a": 3,
+      "why": "Hard = with a lot of effort."
+    },
+    {
+      "q": "I ___ slept last night; I'm so tired.",
+      "o": [
+        "hardly",
+        "hard",
+        "good",
+        "well"
+      ],
+      "a": 0,
+      "why": "Hardly = almost not."
+    },
+    {
+      "q": "This cake tastes ___!",
+      "o": [
+        "well",
+        "nicely",
+        "goodly",
+        "delicious"
+      ],
+      "a": 3,
+      "why": "After taste, use an adjective."
+    },
+    {
+      "q": "He drives very ___.",
+      "o": [
+        "fastly",
+        "fastful",
+        "faster than",
+        "fast"
+      ],
+      "a": 3,
+      "why": "The adverb of fast is fast."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "You look tiredly.",
+        "You look tiring.",
+        "You look tired.",
+        "You tired look."
+      ],
+      "a": 2,
+      "why": "After look, use an adjective."
+    },
+    {
+      "q": "Please drive ___. The road is icy.",
+      "o": [
+        "careful",
+        "care",
+        "carefully",
+        "carefull"
+      ],
+      "a": 2,
+      "why": "Drive is a verb, so use the adverb carefully."
+    },
+    {
+      "q": "I'm not ___ today; I have a cold.",
+      "o": [
+        "well",
+        "hard",
+        "fast",
+        "good"
+      ],
+      "a": 0,
+      "why": "Well = healthy."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "The train arrived lately.",
+        "The train arrived late.",
+        "The train arrived latly.",
+        "The train late arrived."
+      ],
+      "a": 1,
+      "why": "Late is the adverb here; lately means recently."
+    },
+    {
+      "q": "Which word is NOT a real English adverb?",
+      "o": [
+        "fastly",
+        "hard",
+        "well",
+        "early"
+      ],
+      "a": 0,
+      "why": "Fastly doesn't exist; say fast."
+    },
+    {
+      "q": "My grandad can ___ walk without his stick.",
+      "o": [
+        "hard",
+        "hardly",
+        "good",
+        "well hard"
+      ],
+      "a": 1,
+      "why": "Hardly = almost not."
+    },
+    {
+      "q": "She's a ___ worker. She works hard.",
+      "o": [
+        "hardly",
+        "hardly ever",
+        "hardy",
+        "hard"
+      ],
+      "a": 3,
+      "why": "Before a noun, use the adjective hard."
+    },
+    {
+      "q": "Your English is very ___.",
+      "o": [
+        "well",
+        "good",
+        "goodly",
+        "hardly"
+      ],
+      "a": 1,
+      "why": "After be describing a thing, use the adjective good."
+    },
+    {
+      "q": "The children played ___ together all afternoon.",
+      "o": [
+        "happily",
+        "happy",
+        "happiness",
+        "happier"
+      ],
+      "a": 0,
+      "why": "To describe played, use the adverb happily."
+    },
+    {
+      "q": "I get up ___ every day, at 5:30.",
+      "o": [
+        "earlily",
+        "earliest",
+        "early",
+        "earlier than"
+      ],
+      "a": 2,
+      "why": "Early is both an adjective and an adverb."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "We did good in the match.",
+        "We did well in the match.",
+        "We did goodly in the match.",
+        "We did nice in the match."
+      ],
+      "a": 1,
+      "why": "Do well = be successful."
+    },
+    {
+      "q": "That music sounds ___.",
+      "o": [
+        "beautiful",
+        "beautifully",
+        "beauty",
+        "beautifulness"
+      ],
+      "a": 0,
+      "why": "After sound, use an adjective."
+    },
+    {
+      "q": "Which sentence means 'I almost never see him'?",
+      "o": [
+        "I see him hard.",
+        "I see him hardly ever not.",
+        "I see him well.",
+        "I hardly ever see him."
+      ],
+      "a": 3,
+      "why": "Hardly ever = almost never."
+    },
+    {
+      "q": "He answered all the questions ___.",
+      "o": [
+        "correct",
+        "correction",
+        "correctly",
+        "corrects"
+      ],
+      "a": 2,
+      "why": "Answered is a verb, so use an adverb."
+    }
+  ],
+  "video": {
+    "hook": "'I speak English very good.' Sounds fine? It isn't! One little word gives you away.",
+    "story": "Good and Well are twins. Good loves nouns and always stands next to them: a good book, a good friend. Well loves verbs and dances right after them: she sings well, he plays well. One day Good tries to dance after 'speak'. Everyone laughs! Meanwhile, their cousin Hardly says he works hard. Nobody believes him: Hardly almost never works!",
+    "mnemonic": "Good for things, well for doing; hard is effort, hardly's snoozing!",
+    "outro": "A good speaker speaks well. Work hard, and you'll hardly make mistakes!"
+  }
+}

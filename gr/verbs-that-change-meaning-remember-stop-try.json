@@ -1,0 +1,501 @@
+{
+  "id": "verbs-that-change-meaning-remember-stop-try",
+  "title": "Verbs that change meaning: remember, stop, try",
+  "level": "B2",
+  "cat": "Verb patterns",
+  "summary": "Remember, forget, stop, try, regret and go on can take either -ing or a to-infinitive, and the choice changes the meaning of the sentence.",
+  "teacher": [
+    "Here's a situation that shows why this matters. 'I stopped to smoke' and 'I stopped smoking' look almost identical, but one person is taking a cigarette break and the other has quit for good. With a small group of verbs, choosing -ing or to completely changes the message. Get it wrong in a job interview or a medical conversation, and the listener may understand the exact opposite of what you meant.",
+    "The general idea behind the difference is time. The -ing form usually looks back at an action that already happened or was already in progress. The to-infinitive usually looks forward to an action that comes next. 'I remember locking the door' means the locking happened first, then the memory. 'Remember to lock the door' means the memory comes first, then the locking.",
+    "Let's go through the main verbs. Remember or forget + -ing: a memory of the past. Remember or forget + to: a duty you must or mustn't miss. Stop + -ing: end an activity. Stop + to: pause one activity in order to do another. Try + -ing: experiment to see if something works. Try + to: make an effort to do something difficult. Regret + -ing: feel sorry about the past. Regret + to: formal, used to give bad news, as in 'We regret to inform you.'",
+    "Two more for advanced learners. Go on + -ing means continue the same activity: 'She went on talking for an hour.' Go on + to means move to a new activity: 'After university, he went on to become a lawyer.' And note that 'forget + -ing' is most common in the negative: 'I'll never forget seeing the Northern Lights.' Native speakers rarely say 'I forgot doing' in positive sentences.",
+    "To lock this in, make pairs of sentences about your own life: one with -ing about the past, one with to about the future. 'I remember starting school. I must remember to call the school.' Once you feel the time direction, these verbs stop being confusing and become a powerful way to sound precise."
+  ],
+  "uses": [
+    {
+      "t": "Remember / forget + -ing",
+      "d": "A memory of something that already happened.",
+      "e": "I'll never forget meeting my favourite author."
+    },
+    {
+      "t": "Remember / forget + to",
+      "d": "A task you need to do; remembering comes first.",
+      "e": "Did you remember to send the invoice?"
+    },
+    {
+      "t": "Stop + -ing / stop + to",
+      "d": "Stop doing = quit; stop to do = pause in order to do something else.",
+      "e": "We stopped to buy petrol on the motorway."
+    },
+    {
+      "t": "Try + -ing / try + to",
+      "d": "Try doing = experiment; try to do = make an effort.",
+      "e": "If you can't sleep, try drinking warm milk."
+    },
+    {
+      "t": "Regret + -ing / regret + to",
+      "d": "Regret doing = sorry about the past; regret to = formal bad news.",
+      "e": "We regret to inform you that the flight has been cancelled."
+    },
+    {
+      "t": "Go on + -ing / go on + to",
+      "d": "Go on doing = continue; go on to do = move to something new.",
+      "e": "After the introduction, the speaker went on to discuss the results."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Subject + remember/stop/try... + verb-ing (past/experiment) | + to + base verb (future/effort/purpose)",
+      "e": "I remember visiting this museum as a child."
+    },
+    {
+      "k": "-",
+      "f": "Subject + didn't/don't + remember/stop/try... + verb-ing / to + base verb",
+      "e": "He didn't remember to switch off the oven."
+    },
+    {
+      "k": "?",
+      "f": "Did/Do + subject + remember/stop/try... + verb-ing / to + base verb?",
+      "e": "Have you tried restarting the router?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "+ -ing",
+      "+ to-infinitive"
+    ],
+    "rows": [
+      [
+        "remember",
+        "a memory of the past",
+        "a task to do"
+      ],
+      [
+        "forget",
+        "lose a memory (usually never forget)",
+        "fail to do a task"
+      ],
+      [
+        "stop",
+        "quit an activity",
+        "pause in order to do something"
+      ],
+      [
+        "try",
+        "experiment with a solution",
+        "make an effort"
+      ],
+      [
+        "regret",
+        "feel sorry about the past",
+        "formally announce bad news"
+      ],
+      [
+        "go on",
+        "continue the same activity",
+        "move on to something new"
+      ]
+    ]
+  },
+  "signals": [
+    "remember",
+    "forget",
+    "stop",
+    "try",
+    "regret",
+    "go on",
+    "never forget",
+    "in order to",
+    "as a child",
+    "next time"
+  ],
+  "examples": {
+    "pos": [
+      "I remember riding my first bike in my grandparents' village.",
+      "Please remember to water the plants while I'm away.",
+      "My uncle stopped eating sugar after his check-up.",
+      "Halfway up the mountain, we stopped to take some photos.",
+      "Try turning the laptop off and on again.",
+      "She tried to stay calm during the interview.",
+      "He regrets leaving university without a degree."
+    ],
+    "neg": [
+      "I don't remember signing this contract.",
+      "Don't forget to bring your passport.",
+      "The baby didn't stop crying all night.",
+      "He didn't try to understand my point of view.",
+      "I don't regret moving to a new city.",
+      "She never stopped believing in her dream.",
+      "I didn't remember to buy bread, sorry."
+    ],
+    "q": [
+      "Do you remember meeting him at the conference?",
+      "Did you remember to lock the car?",
+      "Why did you stop going to the gym?",
+      "Have you tried using a different browser?",
+      "Did you try to call her before you left?",
+      "Do you regret choosing that course?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "Remember locking the door when you leave.",
+      "r": "Remember to lock the door when you leave.",
+      "why": "A future task needs remember + to."
+    },
+    {
+      "w": "I remember to see that film when I was ten.",
+      "r": "I remember seeing that film when I was ten.",
+      "why": "A memory of the past needs remember + -ing."
+    },
+    {
+      "w": "He stopped to smoke five years ago and feels great.",
+      "r": "He stopped smoking five years ago and feels great.",
+      "why": "Quitting a habit is stop + -ing."
+    },
+    {
+      "w": "We stopped having lunch at a café on the way.",
+      "r": "We stopped to have lunch at a café on the way.",
+      "why": "Pausing a journey to do something is stop + to."
+    },
+    {
+      "w": "The key is stuck. Try turn it the other way.",
+      "r": "The key is stuck. Try turning it the other way.",
+      "why": "Try is never followed by a bare verb; an experiment uses try + -ing."
+    },
+    {
+      "w": "She tried lift the box, but it was too heavy.",
+      "r": "She tried to lift the box, but it was too heavy.",
+      "why": "A difficult effort is try + to."
+    },
+    {
+      "w": "I'll never forget to see the ocean for the first time.",
+      "r": "I'll never forget seeing the ocean for the first time.",
+      "why": "A lasting memory is forget + -ing."
+    },
+    {
+      "w": "Don't forget calling your grandmother tonight.",
+      "r": "Don't forget to call your grandmother tonight.",
+      "why": "A task you must do is forget + to."
+    },
+    {
+      "w": "We regret informing you that your application was unsuccessful.",
+      "r": "We regret to inform you that your application was unsuccessful.",
+      "why": "Formal bad news uses regret + to."
+    },
+    {
+      "w": "I regret to shout at my brother yesterday.",
+      "r": "I regret shouting at my brother yesterday.",
+      "why": "Sorry about a past action is regret + -ing."
+    },
+    {
+      "w": "After the break, she went on to talk about the same topic.",
+      "r": "After the break, she went on talking about the same topic.",
+      "why": "Continuing the same activity is go on + -ing."
+    },
+    {
+      "w": "He studied law and went on becoming a judge.",
+      "r": "He studied law and went on to become a judge.",
+      "why": "Moving to a new stage is go on + to."
+    },
+    {
+      "w": "Did you remember buying milk? The fridge is empty.",
+      "r": "Did you remember to buy milk? The fridge is empty.",
+      "why": "Asking about a task uses remember + to."
+    },
+    {
+      "w": "I stopped to drink coffee because it kept me awake.",
+      "r": "I stopped drinking coffee because it kept me awake.",
+      "why": "Giving up a habit is stop + -ing."
+    },
+    {
+      "w": "If your phone is slow, try delete some apps.",
+      "r": "If your phone is slow, try deleting some apps.",
+      "why": "Suggesting an experiment is try + -ing."
+    },
+    {
+      "w": "I remember to meet you in Tashkent last year.",
+      "r": "I remember meeting you in Tashkent last year.",
+      "why": "Last year signals a past memory: remember + -ing."
+    },
+    {
+      "w": "Please stop to interrupt me.",
+      "r": "Please stop interrupting me.",
+      "why": "Ending an activity is stop + -ing."
+    },
+    {
+      "w": "She forgot posting the letter, so it's still on the table.",
+      "r": "She forgot to post the letter, so it's still on the table.",
+      "why": "Failing to do a task is forget + to."
+    },
+    {
+      "w": "I'm trying remember her name.",
+      "r": "I'm trying to remember her name.",
+      "why": "Making an effort is try + to."
+    },
+    {
+      "w": "He remembered to have met her before.",
+      "r": "He remembered having met her before.",
+      "why": "A memory of the past takes -ing, not to."
+    }
+  ],
+  "tips": [
+    "-ing looks back; to looks forward. Ask: which action happened first?",
+    "Stop to = stop in order to. If you can add 'in order', use to.",
+    "Try -ing = try a solution, like a scientist. Try to = try hard, like an athlete.",
+    "We regret to inform you... is a fixed formal phrase in letters and announcements.",
+    "Never forget + -ing is the natural way to talk about an unforgettable memory."
+  ],
+  "compare": [
+    {
+      "a": "I stopped smoking.",
+      "b": "I stopped to smoke.",
+      "n": "The first person quit; the second paused to have a cigarette."
+    },
+    {
+      "a": "I remember posting the letter.",
+      "b": "I remembered to post the letter.",
+      "n": "A memory of a past action versus not forgetting a task."
+    },
+    {
+      "a": "Try opening the window.",
+      "b": "I tried to open the window, but it was stuck.",
+      "n": "An experiment to solve a problem versus an effort that may fail."
+    },
+    {
+      "a": "He went on talking.",
+      "b": "He went on to talk about prices.",
+      "n": "Continuing the same thing versus moving to a new topic."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Please remember ___ the lights when you leave.",
+      "o": [
+        "switching off",
+        "to switch off",
+        "switch off",
+        "switched off"
+      ],
+      "a": 1,
+      "why": "A future task: remember + to."
+    },
+    {
+      "q": "I remember ___ this song at my sister's wedding.",
+      "o": [
+        "hearing",
+        "to hear",
+        "hear",
+        "heard to"
+      ],
+      "a": 0,
+      "why": "A past memory: remember + -ing."
+    },
+    {
+      "q": "He stopped ___ because it was bad for his health.",
+      "o": [
+        "to smoke",
+        "smoke",
+        "for smoking",
+        "smoking"
+      ],
+      "a": 3,
+      "why": "Quitting a habit: stop + -ing."
+    },
+    {
+      "q": "On the way home, we stopped ___ some bread.",
+      "o": [
+        "buying",
+        "buy",
+        "to buy",
+        "bought"
+      ],
+      "a": 2,
+      "why": "Pause in order to do something: stop + to."
+    },
+    {
+      "q": "The printer isn't working. Try ___ it off and on again.",
+      "o": [
+        "turning",
+        "to turning",
+        "turn",
+        "turned"
+      ],
+      "a": 0,
+      "why": "An experiment to fix a problem: try + -ing."
+    },
+    {
+      "q": "I tried ___ the jar, but the lid was too tight.",
+      "o": [
+        "to opening",
+        "open",
+        "to open",
+        "opened"
+      ],
+      "a": 2,
+      "why": "An effort that failed: try + to."
+    },
+    {
+      "q": "I'll never forget ___ the Eiffel Tower for the first time.",
+      "o": [
+        "to see",
+        "seeing",
+        "see",
+        "seen"
+      ],
+      "a": 1,
+      "why": "An unforgettable memory: forget + -ing."
+    },
+    {
+      "q": "Don't forget ___ your mum on her birthday.",
+      "o": [
+        "calling",
+        "call",
+        "called",
+        "to call"
+      ],
+      "a": 3,
+      "why": "A task: forget + to."
+    },
+    {
+      "q": "We regret ___ you that the event has been cancelled.",
+      "o": [
+        "informing",
+        "to inform",
+        "inform",
+        "informed"
+      ],
+      "a": 1,
+      "why": "Formal bad news: regret + to."
+    },
+    {
+      "q": "I really regret ___ so rude to her.",
+      "o": [
+        "being",
+        "to be",
+        "be",
+        "been"
+      ],
+      "a": 0,
+      "why": "Sorry about the past: regret + -ing."
+    },
+    {
+      "q": "Which sentence means he quit coffee?",
+      "o": [
+        "He stopped to drink coffee.",
+        "He stopped for coffee.",
+        "He stopped drinking coffee.",
+        "He stopped to coffee."
+      ],
+      "a": 2,
+      "why": "Stop + -ing means quit."
+    },
+    {
+      "q": "She studied biology and went on ___ a famous scientist.",
+      "o": [
+        "becoming",
+        "to become",
+        "become",
+        "became"
+      ],
+      "a": 1,
+      "why": "Moving to a new stage: go on + to."
+    },
+    {
+      "q": "Even after the bell rang, the teacher went on ___.",
+      "o": [
+        "to talk",
+        "talk",
+        "talked",
+        "talking"
+      ],
+      "a": 3,
+      "why": "Continuing the same activity: go on + -ing."
+    },
+    {
+      "q": "Did you remember ___ the tickets? I can't find them.",
+      "o": [
+        "to bring",
+        "bringing",
+        "bring",
+        "brought"
+      ],
+      "a": 0,
+      "why": "Asking about a task: remember + to."
+    },
+    {
+      "q": "Which sentence describes a memory?",
+      "o": [
+        "I must remember to visit her.",
+        "Remember to visit her.",
+        "I remember visiting her.",
+        "Don't forget to visit her."
+      ],
+      "a": 2,
+      "why": "Remember + -ing refers to the past."
+    },
+    {
+      "q": "If you have a headache, try ___ more water.",
+      "o": [
+        "drinking",
+        "to drinking",
+        "drink",
+        "drank"
+      ],
+      "a": 0,
+      "why": "Suggesting a possible solution: try + -ing."
+    },
+    {
+      "q": "He was so tired that he couldn't stop ___.",
+      "o": [
+        "to yawn",
+        "yawn",
+        "yawned",
+        "yawning"
+      ],
+      "a": 3,
+      "why": "End an activity: stop + -ing."
+    },
+    {
+      "q": "I'm sorry, I forgot ___ the email. I'll do it now.",
+      "o": [
+        "sending",
+        "send",
+        "to send",
+        "sent"
+      ],
+      "a": 2,
+      "why": "Failing to do a task: forget + to."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "I don't remember to say that.",
+        "I don't remember saying that.",
+        "I don't remember say that.",
+        "I don't remember to saying that."
+      ],
+      "a": 1,
+      "why": "No memory of a past action: remember + -ing."
+    },
+    {
+      "q": "She tried hard ___ her nerves before the exam.",
+      "o": [
+        "controlling",
+        "control",
+        "controlled",
+        "to control"
+      ],
+      "a": 3,
+      "why": "Making an effort: try + to."
+    }
+  ],
+  "video": {
+    "hook": "'I stopped to smoke' or 'I stopped smoking'? One letter difference, one very different life.",
+    "story": "Two brothers drive to Samarkand. Ali stops to smoke at every petrol station. Bek stopped smoking years ago, so he stops to buy juice instead. Ali sighs: 'I remember trying to quit once.' Bek smiles: 'Then remember to try again!'",
+    "mnemonic": "-ing looks back, to looks ahead: past behind you, future in your head.",
+    "outro": "Remember, forget, stop, try: -ing for the past or quitting, to for the next step."
+  }
+}

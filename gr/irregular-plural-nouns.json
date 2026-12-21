@@ -1,0 +1,127 @@
+{
+  "id": "irregular-plural-nouns",
+  "title": "Irregular plural nouns",
+  "level": "A1",
+  "cat": "Basics",
+  "summary": "Irregular plural nouns don't add -s; they change their vowels (man, men), add -en (child, children), stay the same (sheep) or have special forms (person, people).",
+  "teacher": [
+    "Here's a sentence you might say at a family gathering: 'There were so many people: men, women, children, and even our neighbour's two mice escaped!' Notice that none of those plurals end in -s. English has a small group of very common irregular plurals, and because they are everyday words like people, children, teeth and feet, you will need them constantly. Learning them well will make you sound fluent and confident.",
+    "An irregular plural is simply a plural that doesn't follow the add -s rule. These words come from very old English and have kept their ancient forms. There are only a few dozen in daily use, and you can group them to make them easy to remember. Once you know these groups, you will recognise irregular plurals immediately in reading and listening.",
+    "Let's look at the groups. Vowel change: man becomes men, woman becomes women, foot becomes feet, tooth becomes teeth, goose becomes geese, mouse becomes mice. Add -en: child becomes children, ox becomes oxen. No change at all: sheep, fish, deer, aircraft and series are the same in singular and plural: 'one sheep, ten sheep.' Special form: person usually becomes people.",
+    "Now the important details. Don't add an extra -s to an irregular plural: say 'children' and 'people', not 'childrens' or 'peoples' when you mean persons. The possessive form adds 's: 'the children's room', 'women's football.' Words like police and cattle are always plural: 'The police are here.' And some words only exist in the plural: jeans, trousers, scissors, glasses: 'My jeans are new.' Notice also that women is pronounced 'wimmin', a surprise for many learners.",
+    "Try this memory game: make a funny picture in your head for each group, like a man with giant feet, a goose with teeth, or a child holding three mice. Then say the singular and plural together, out loud: man-men, foot-feet, child-children. Ten minutes a day for a week and you'll never forget them. Well done, you're mastering the rebels of English!"
+  ],
+  "uses": [
+    {"t": "Vowel change", "d": "The vowel inside the word changes.", "e": "My feet hurt after the hike."},
+    {"t": "-en plurals", "d": "A few old words add -en.", "e": "The children are at school."},
+    {"t": "Same form", "d": "Some nouns don't change at all.", "e": "We saw three sheep on the road."},
+    {"t": "Special forms", "d": "Person usually becomes people.", "e": "Twenty people came to the meeting."},
+    {"t": "Always plural nouns", "d": "Some nouns are always plural and take a plural verb.", "e": "The police are looking for the thief."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Number / some / many + irregular plural + plural verb", "e": "Two women are waiting for you."},
+    {"k": "-", "f": "Subject + auxiliary + not + verb + irregular plural", "e": "Our dentist says I don't brush my teeth enough."},
+    {"k": "?", "f": "How many + irregular plural ...?", "e": "How many children have they got?"}
+  ],
+  "table": {
+    "head": ["Group", "Singular", "Plural"],
+    "rows": [
+      ["Vowel change", "man / woman", "men / women"],
+      ["Vowel change", "foot / tooth / goose", "feet / teeth / geese"],
+      ["Vowel change", "mouse", "mice"],
+      ["-en", "child", "children"],
+      ["Same form", "sheep / fish / deer", "sheep / fish / deer"],
+      ["Special", "person", "people"]
+    ]
+  },
+  "signals": ["two", "many", "a lot of", "How many", "these", "those", "both"],
+  "examples": {
+    "pos": [
+      "Three men were fixing the road.",
+      "The women in my family are all good cooks.",
+      "Our children love playing in the snow.",
+      "My little brother has lost two teeth this month.",
+      "There are some mice in the old barn.",
+      "We saw hundreds of sheep in the hills.",
+      "A lot of people use this app."
+    ],
+    "neg": [
+      "Not many people came to the lecture.",
+      "The children don't go to school on Saturdays.",
+      "I didn't catch any fish yesterday.",
+      "My new shoes don't fit my feet.",
+      "There aren't any geese on the lake this year.",
+      "Those men aren't from around here.",
+      "The police haven't found the stolen car."
+    ],
+    "q": [
+      "How many people live in your building?",
+      "Are your children at home?",
+      "How often do you brush your teeth?",
+      "Are those mice in the kitchen?",
+      "Why are the women's changing rooms closed?",
+      "How many sheep does the farmer have?"
+    ]
+  },
+  "mistakes": [
+    {"w": "I have two childs.", "r": "I have two children.", "why": "Child has the irregular plural children."},
+    {"w": "There are many mans here.", "r": "There are many men here.", "why": "Man becomes men."},
+    {"w": "Three womans are waiting.", "r": "Three women are waiting.", "why": "Woman becomes women."},
+    {"w": "My foots are cold.", "r": "My feet are cold.", "why": "Foot becomes feet."},
+    {"w": "Brush your tooths.", "r": "Brush your teeth.", "why": "Tooth becomes teeth."},
+    {"w": "We saw five sheeps.", "r": "We saw five sheep.", "why": "Sheep has the same form in the plural."},
+    {"w": "There are three mouses in the house.", "r": "There are three mice in the house.", "why": "Mouse becomes mice."},
+    {"w": "The childrens are playing.", "r": "The children are playing.", "why": "Children is already plural; don't add -s."},
+    {"w": "Many persons came to the party.", "r": "Many people came to the party.", "why": "The normal plural of person is people."},
+    {"w": "The people is very friendly.", "r": "The people are very friendly.", "why": "People is plural and takes are."},
+    {"w": "The police is coming.", "r": "The police are coming.", "why": "Police is always plural."},
+    {"w": "My jeans is too small.", "r": "My jeans are too small.", "why": "Jeans is always plural."},
+    {"w": "We caught three fishes for dinner.", "r": "We caught three fish for dinner.", "why": "For food or a number of fish, use fish."},
+    {"w": "The mens' shoes are on the left.", "r": "The men's shoes are on the left.", "why": "Possessive of men is men's."},
+    {"w": "Two gooses walked across the road.", "r": "Two geese walked across the road.", "why": "Goose becomes geese."},
+    {"w": "That children are noisy.", "r": "Those children are noisy.", "why": "Children is plural, so use those."},
+    {"w": "A women called you.", "r": "A woman called you.", "why": "A + singular: woman."},
+    {"w": "One people is waiting outside.", "r": "One person is waiting outside.", "why": "One + singular: person."},
+    {"w": "My teeths hurt.", "r": "My teeth hurt.", "why": "Teeth is already plural."},
+    {"w": "There are two deers in the forest.", "r": "There are two deer in the forest.", "why": "Deer has the same form in the plural."}
+  ],
+  "tips": [
+    "Learn them in pairs out loud: man-men, foot-feet, child-children, mouse-mice.",
+    "Never add -s to an irregular plural: children, people, teeth are already plural.",
+    "The 'oo to ee' group: foot-feet, tooth-teeth, goose-geese.",
+    "Farm and wild animals often don't change: sheep, deer, fish."
+  ],
+  "compare": [
+    {"a": "One woman is here.", "b": "Two women are here.", "n": "Only the vowel letter changes in writing, but the pronunciation changes a lot."},
+    {"a": "one sheep", "b": "ten sheep", "n": "The noun stays the same; only the verb shows the number."},
+    {"a": "one person", "b": "two people", "n": "People is the everyday plural of person."}
+  ],
+  "quiz": [
+    {"q": "I've got three ___.", "o": ["children", "childs", "childrens", "child"], "a": 0, "why": "Child becomes children."},
+    {"q": "Two ___ are talking outside.", "o": ["mans", "man", "men", "mens"], "a": 2, "why": "Man becomes men."},
+    {"q": "My ___ are sore after running.", "o": ["foots", "feet", "feets", "foot"], "a": 1, "why": "Foot becomes feet."},
+    {"q": "The farmer has fifty ___.", "o": ["sheeps", "sheepes", "shoop", "sheep"], "a": 3, "why": "Sheep doesn't change."},
+    {"q": "Which plural is correct?", "o": ["mice", "mouses", "mices", "mouse"], "a": 0, "why": "Mouse becomes mice."},
+    {"q": "How many ___ came to your party?", "o": ["persons", "peoples", "people", "peoples'"], "a": 2, "why": "The normal plural of person is people."},
+    {"q": "Which sentence is correct?", "o": ["The childrens are asleep.", "The children are asleep.", "The children is asleep.", "The childs are asleep."], "a": 1, "why": "Children is plural: children are."},
+    {"q": "Don't forget to brush your ___.", "o": ["tooths", "teeths", "tooth", "teeth"], "a": 3, "why": "Tooth becomes teeth."},
+    {"q": "Three ___ are waiting at reception.", "o": ["women", "womans", "woman", "womens"], "a": 0, "why": "Woman becomes women."},
+    {"q": "Which sentence is correct?", "o": ["The police is here.", "The police are here.", "The polices are here.", "The police's are here."], "a": 1, "why": "Police is always plural."},
+    {"q": "We saw two ___ in the forest.", "o": ["deers", "deeres", "deer", "dear"], "a": 2, "why": "Deer doesn't change."},
+    {"q": "Which plural is correct?", "o": ["gooses", "geeses", "goose", "geese"], "a": 3, "why": "Goose becomes geese."},
+    {"q": "The ___ toilets are on the first floor.", "o": ["men's", "mens'", "mans'", "mens"], "a": 0, "why": "Possessive of men: men's."},
+    {"q": "These people ___ very friendly.", "o": ["is", "are", "was", "has"], "a": 1, "why": "People is plural: are."},
+    {"q": "Which sentence is correct?", "o": ["A people is outside.", "One people is outside.", "A person is outside.", "A persons is outside."], "a": 2, "why": "One person = singular."},
+    {"q": "My jeans ___ dirty.", "o": ["is", "was", "has", "are"], "a": 3, "why": "Jeans is always plural."},
+    {"q": "Which word is the SAME in singular and plural?", "o": ["fish", "foot", "child", "goose"], "a": 0, "why": "One fish, two fish."},
+    {"q": "There are some ___ in the garage. We need a cat!", "o": ["mouses", "mice", "mices", "mouse"], "a": 1, "why": "Mouse becomes mice."},
+    {"q": "Which sentence is correct?", "o": ["Those child are noisy.", "That children are noisy.", "Those children are noisy.", "Those childrens are noisy."], "a": 2, "why": "Those + children + are."},
+    {"q": "Which plural is NOT correct?", "o": ["men", "teeth", "people", "womans"], "a": 3, "why": "The plural of woman is women."}
+  ],
+  "video": {
+    "hook": "One man, two... mans? No! Meet the rebels of English: the plurals that refuse to add -s.",
+    "story": "At the Rebel Zoo, a goose walks in and her friends follow: now there are geese. A mouse squeaks and suddenly there are mice everywhere. A child arrives with her friends, and they're children. But the sheep? One sheep, a hundred sheep: they're too sleepy to change. The zookeeper smiles: 'In this zoo, -s is not allowed!'",
+    "mnemonic": "Man-men, foot-feet, child-children, mouse-mice: learn the rebels, and English is nice!",
+    "outro": "Some plurals change inside, some add -en, and some don't change at all."
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "id": "have-something-done",
+  "title": "Have something done",
+  "level": "B1",
+  "cat": "Passive",
+  "summary": "Have (or get) + object + past participle means we arrange for someone else to do a job for us: I had my hair cut. It can also describe bad experiences.",
+  "teacher": [
+    "Do you cut your own hair? Do you repair your own car or deliver your own pizza? Probably not! You pay someone else to do it. In English, we describe this with a special structure: 'I had my hair cut', 'I'm having my car repaired', 'We had a pizza delivered.' If you said 'I cut my hair', people would think you did it yourself, with scissors, in front of the mirror. This structure saves you from some very funny misunderstandings.",
+    "So what does it mean? 'Have something done' means you arrange for a professional or another person to do a service for you. The focus is on the service and the result, not on the person who does the work. We also use it for unpleasant things that happen to us, often things we didn't want: 'She had her bag stolen on holiday.' Here, of course, she didn't arrange it! The context makes the meaning clear.",
+    "The word order is the most important part: have + object + past participle. 'I had my car washed.' Not 'I had washed my car', which is the past perfect and means you washed it yourself! The tense is shown by 'have': 'I have my nails done every month' (present), 'I had my eyes tested' (past), 'I'm having my kitchen painted' (continuous), 'I've had my phone fixed' (present perfect), 'I'm going to have my teeth whitened' (future). Negatives and questions use do, does or did: 'Did you have your hair cut?' 'I didn't have the car serviced.'",
+    "A few useful details. In informal English, 'get' often replaces 'have': 'I got my hair cut', 'You should get your eyes checked.' Both are correct. If you want to say who did the job, add 'by': 'We had our wedding photos taken by a professional.' Watch out for irregular past participles: cut, done, made, built, taken. And remember that 'had' can appear twice in the past perfect: 'I had had my car repaired before the trip.'",
+    "Practise with your own life: what services do you pay for? 'I have my hair cut every six weeks. I had my laptop repaired last month. I'm going to have my flat cleaned before my parents visit.' Say these out loud, and next time you're at the hairdresser's or the garage, you'll know exactly how to describe it."
+  ],
+  "uses": [
+    {"t": "Paying for a service", "d": "Someone else does the job for you.", "e": "I had my car serviced before the long drive."},
+    {"t": "Regular services", "d": "Present simple for routines.", "e": "She has her nails done every two weeks."},
+    {"t": "Plans and arrangements", "d": "Future forms for services you've booked.", "e": "We're having new windows fitted next week."},
+    {"t": "Bad experiences", "d": "Something unpleasant happened to you or your possessions.", "e": "He had his phone stolen at the concert."},
+    {"t": "Informal get version", "d": "Get + object + past participle, common in speech.", "e": "You should get that cough checked by a doctor."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Subject + have (any tense) + object + past participle", "e": "I had my eyes tested yesterday."},
+    {"k": "-", "f": "Subject + don't / doesn't / didn't + have + object + past participle", "e": "We didn't have the house painted this year."},
+    {"k": "?", "f": "Do / Does / Did + subject + have + object + past participle?", "e": "Where do you have your hair cut?"}
+  ],
+  "table": {
+    "head": ["Tense", "Example"],
+    "rows": [
+      ["Present simple", "I have my car washed every month."],
+      ["Present continuous", "I'm having my car washed right now."],
+      ["Past simple", "I had my car washed yesterday."],
+      ["Present perfect", "I've just had my car washed."],
+      ["Future (going to)", "I'm going to have my car washed tomorrow."],
+      ["Modal", "You should have your car washed."],
+      ["Informal (get)", "I got my car washed."]
+    ]
+  },
+  "signals": ["hairdresser", "mechanic", "dentist", "repaired", "cut", "cleaned", "delivered", "fixed", "checked", "by a professional"],
+  "examples": {
+    "pos": [
+      "I had my hair cut short for the summer.",
+      "We're having a new kitchen installed next month.",
+      "She has her eyebrows shaped at a salon near her office.",
+      "They've just had their wedding photos printed.",
+      "You should get your bike checked before the race.",
+      "He had his passport photo taken at the post office.",
+      "My parents are going to have solar panels fitted on the roof."
+    ],
+    "neg": [
+      "I didn't have my suit cleaned in time for the interview.",
+      "We don't have our groceries delivered; we prefer going to the market.",
+      "She hasn't had her laptop repaired yet.",
+      "He never has his shirts ironed; he does it himself.",
+      "They didn't get the contract checked by a lawyer, which was a mistake.",
+      "I'm not having my hair dyed again; it damaged it too much.",
+      "We won't have the walls painted until the spring."
+    ],
+    "q": [
+      "Where do you have your hair cut?",
+      "Did you have your car repaired after the accident?",
+      "How often do you have your teeth checked?",
+      "Are you having the cake made by a professional baker?",
+      "Have you had your eyes tested recently?",
+      "Why don't you get your jacket shortened?"
+    ]
+  },
+  "mistakes": [
+    {"w": "I had cut my hair at the hairdresser's.", "r": "I had my hair cut at the hairdresser's.", "why": "Word order: have + object + past participle."},
+    {"w": "I cut my hair yesterday. (at the salon)", "r": "I had my hair cut yesterday.", "why": "If someone else did it, use have + object + participle."},
+    {"w": "She had her car repair.", "r": "She had her car repaired.", "why": "Use the past participle repaired."},
+    {"w": "I'm having repaired my phone.", "r": "I'm having my phone repaired.", "why": "The object comes before the past participle."},
+    {"w": "Did you had your nails done?", "r": "Did you have your nails done?", "why": "After did, use the base form have."},
+    {"w": "We had our house build in 2010.", "r": "We had our house built in 2010.", "why": "Built is the past participle of build."},
+    {"w": "He has his shirts iron every week.", "r": "He has his shirts ironed every week.", "why": "Add -ed for the past participle."},
+    {"w": "I had my bag steal.", "r": "I had my bag stolen.", "why": "Stolen is the past participle of steal."},
+    {"w": "Have you your eyes tested?", "r": "Have you had your eyes tested?", "why": "Use have + had (present perfect) or Do you have...?"},
+    {"w": "I get my car to wash every month.", "r": "I get my car washed every month.", "why": "Get + object + past participle, not to-infinitive."},
+    {"w": "She is having done her nails.", "r": "She is having her nails done.", "why": "Object first, then the participle."},
+    {"w": "I didn't my hair cut last month.", "r": "I didn't have my hair cut last month.", "why": "Don't forget have after didn't."},
+    {"w": "We had the windows clean by a company.", "r": "We had the windows cleaned by a company.", "why": "Use the past participle cleaned."},
+    {"w": "I need to have checked my blood pressure.", "r": "I need to have my blood pressure checked.", "why": "Object before the past participle."},
+    {"w": "They had their photo took by a stranger.", "r": "They had their photo taken by a stranger.", "why": "Taken is the past participle of take."},
+    {"w": "He doesn't has his hair cut often.", "r": "He doesn't have his hair cut often.", "why": "After doesn't, use have."},
+    {"w": "I'm going to have my teeth whiten.", "r": "I'm going to have my teeth whitened.", "why": "Use the past participle whitened."},
+    {"w": "Where did you have done your tattoo?", "r": "Where did you have your tattoo done?", "why": "Word order: have + object + participle."},
+    {"w": "My grandmother had her hip replace last year.", "r": "My grandmother had her hip replaced last year.", "why": "Use replaced, the past participle."},
+    {"w": "You should get checked your eyes.", "r": "You should get your eyes checked.", "why": "Get + object + past participle."}
+  ],
+  "tips": [
+    "Remember the order with the word HOP: Have, Object, Participle.",
+    "Ask yourself: did I do it, or did someone do it for me? If someone else did it, use this structure.",
+    "The tense lives in have; the participle never changes.",
+    "Use get in conversation: I got my phone fixed.",
+    "Bad luck works too: I had my wallet stolen."
+  ],
+  "compare": [
+    {"a": "I cut my hair.", "b": "I had my hair cut.", "n": "I did it myself versus a hairdresser did it for me."},
+    {"a": "I had repaired the car.", "b": "I had the car repaired.", "n": "Past perfect (I did it) versus a service someone did for me."},
+    {"a": "I had my car washed.", "b": "I got my car washed.", "n": "Same meaning; get is more informal."}
+  ],
+  "quiz": [
+    {"q": "I ___ yesterday. The hairdresser was great.", "o": ["cut my hair", "had my hair cut", "had cut my hair", "have cut my hair"], "a": 1, "why": "Someone else did it: have + object + participle."},
+    {"q": "We're having our kitchen ___ next week.", "o": ["painted", "paint", "painting", "to paint"], "a": 0, "why": "Have + object + past participle."},
+    {"q": "Which sentence means a mechanic did the work?", "o": ["I repaired the car.", "I had repaired the car.", "I had the car repaired.", "I was repairing the car."], "a": 2, "why": "Have + object + participle = someone else did it."},
+    {"q": "___ you have your eyes tested last year?", "o": ["Had", "Have", "Were", "Did"], "a": 3, "why": "Past simple question: Did + subject + have."},
+    {"q": "She had her phone ___ on the train.", "o": ["steal", "stolen", "stole", "stealing"], "a": 1, "why": "Bad experience: had + object + stolen."},
+    {"q": "You should get your car ___ before winter.", "o": ["serviced", "service", "to service", "servicing"], "a": 0, "why": "Get + object + past participle."},
+    {"q": "Which word order is correct?", "o": ["I had done my nails.", "I had my done nails.", "I done had my nails.", "I had my nails done."], "a": 3, "why": "Have + object + participle."},
+    {"q": "How often ___ you have your hair cut?", "o": ["are", "have", "do", "did"], "a": 2, "why": "Present routine question: do."},
+    {"q": "They've just had a new boiler ___.", "o": ["install", "installing", "to install", "installed"], "a": 3, "why": "Present perfect + object + participle."},
+    {"q": "I didn't ___ my jacket cleaned in time.", "o": ["have", "had", "having", "has"], "a": 0, "why": "After didn't, use have."},
+    {"q": "We had our wedding cake ___ by a famous baker.", "o": ["make", "made", "making", "maked"], "a": 1, "why": "Made is the past participle."},
+    {"q": "Which sentence is correct?", "o": ["He is having repaired his roof.", "He is having his roof repair.", "He is having his roof repaired.", "He having his roof repaired."], "a": 2, "why": "Is having + object + participle."},
+    {"q": "I'm going to have my photo ___ for my new passport.", "o": ["take", "took", "taking", "taken"], "a": 3, "why": "Taken is the past participle."},
+    {"q": "'Did you paint the house yourself?' 'No, I ___.'", "o": ["had it painted", "painted it", "had painted it", "have painted"], "a": 0, "why": "A professional did it."},
+    {"q": "She ___ her nails done every Saturday.", "o": ["have", "has", "having", "had had"], "a": 1, "why": "Present routine with she: has."},
+    {"q": "Which informal verb can replace have in this structure?", "o": ["make", "do", "get", "let"], "a": 2, "why": "Get + object + participle is the informal version."},
+    {"q": "My grandfather had his knee ___ last spring.", "o": ["operated", "replaced", "replace", "replacing"], "a": 1, "why": "Had + object + past participle replaced."},
+    {"q": "Where did you have your suit ___?", "o": ["make", "makes", "making", "made"], "a": 3, "why": "Past participle after the object."},
+    {"q": "Have you ever ___ your teeth whitened?", "o": ["had", "have", "having", "got to"], "a": 0, "why": "Present perfect: have + had + object + participle."},
+    {"q": "Which sentence describes a bad experience?", "o": ["I had my hair dyed.", "I had my car stolen.", "I had my house cleaned.", "I had my coat shortened."], "a": 1, "why": "Nobody arranges for their car to be stolen."}
+  ],
+  "video": {
+    "hook": "Did you cut your hair? Really? With scissors? In the bathroom? Be careful what you say in English!",
+    "story": "Aziz proudly tells his new colleagues, 'I cut my hair yesterday!' They look at his perfect fade and whisper, 'Wow, he's a genius barber!' Next day, they ask him to cut theirs. Panic! His friend explains: 'You should have said, I HAD my hair cut.' Aziz learns: have, object, participle, and nobody asks you for a haircut.",
+    "mnemonic": "HOP: Have, Object, Participle. Someone else does the job!",
+    "outro": "Have something done: you pay, they work, the grammar does the rest."
+  }
+}

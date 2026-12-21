@@ -1,0 +1,128 @@
+{
+  "id": "preposition-ing",
+  "title": "Preposition + -ing",
+  "level": "B1",
+  "cat": "Verb patterns",
+  "summary": "After a preposition (in, on, at, of, about, before, after, without, by...), a verb always takes the -ing form: I'm interested in learning Korean.",
+  "teacher": [
+    "This rule is short, powerful and incredibly reliable: when a verb comes straight after a preposition, it takes -ing. 'I'm good at cooking.' 'Thanks for helping.' 'She left without saying goodbye.' Once you know this rule, you can fix dozens of mistakes in your writing in seconds, and examiners will notice the improvement.",
+    "Why does this happen? Prepositions like in, on, at, about, of, for, with, without, before, after and by are designed to be followed by nouns. 'I'm interested in music.' When we want to put an action there instead, we need the noun form of the verb, which is the -ing form or gerund. 'I'm interested in playing music.' So -ing is simply the verb dressed as a noun.",
+    "You'll meet this pattern in three main places. After adjective + preposition: good at, interested in, afraid of, tired of, keen on, worried about. After verb + preposition: think about, apologise for, insist on, succeed in, look forward to. And after time and manner prepositions: before leaving, after finishing, without asking, by working hard, instead of complaining. The negative is simply not + -ing: 'Sorry for not calling you back.'",
+    "The famous trap is the word to. Usually to is part of an infinitive: 'I want to go.' But in some expressions to is a preposition, so it needs -ing: look forward to, be used to, get used to, object to, be committed to, when it comes to. 'I look forward to hearing from you' is correct, and 'I look forward to hear from you' is one of the most common errors in emails. A quick test: if you can put a noun after to, it's a preposition, so use -ing.",
+    "Start by checking your last few emails or messages. Find every preposition followed by a verb and make sure it ends in -ing. This single habit will make your English look much more polished, especially in formal writing."
+  ],
+  "uses": [
+    {"t": "After adjective + preposition", "d": "Good at, interested in, afraid of, tired of, worried about + -ing.", "e": "My sister is really good at solving puzzles."},
+    {"t": "After verb + preposition", "d": "Think about, apologise for, succeed in, insist on + -ing.", "e": "We're thinking about moving to a bigger flat."},
+    {"t": "Time: before, after, since", "d": "Show the order of actions.", "e": "Wash your hands before eating."},
+    {"t": "Manner: by, without, instead of", "d": "Show how something is done, or not done.", "e": "He improved his English by watching series."},
+    {"t": "To as a preposition", "d": "Look forward to, be used to, object to + -ing.", "e": "I'm looking forward to seeing you next week."},
+    {"t": "Thanks and apologies", "d": "Thanks for, sorry for + -ing.", "e": "Thanks for inviting me to your party."}
+  ],
+  "forms": [
+    {"k": "+", "f": "... + preposition + verb-ing", "e": "She's interested in starting her own business."},
+    {"k": "-", "f": "... + preposition + not + verb-ing | without + verb-ing", "e": "He left the meeting without saying a word."},
+    {"k": "?", "f": "Question + preposition + verb-ing?", "e": "Are you worried about losing your job?"}
+  ],
+  "table": {
+    "head": ["", "Preposition", "Example"],
+    "rows": [
+      ["Adjective +", "good at, interested in, afraid of", "I'm afraid of flying."],
+      ["Verb +", "think about, succeed in, insist on", "She insisted on paying."],
+      ["Time", "before, after, since", "After finishing, call me."],
+      ["Manner", "by, without, instead of", "He won by training daily."],
+      ["To = preposition", "look forward to, be used to", "I'm used to working late."],
+      ["Thanks / sorry", "thanks for, sorry for", "Sorry for being late."]
+    ]
+  },
+  "signals": ["in", "on", "at", "of", "about", "for", "before", "after", "without", "by", "instead of", "look forward to"],
+  "examples": {
+    "pos": [
+      "I'm tired of waiting for the bus every morning.",
+      "Thanks for helping me move house.",
+      "She read the instructions before using the machine.",
+      "You can save money by cooking at home.",
+      "We're looking forward to visiting Istanbul.",
+      "He apologised for breaking the vase.",
+      "After graduating, she worked in a bank for two years."
+    ],
+    "neg": [
+      "He went out without taking an umbrella.",
+      "I'm sorry for not replying sooner.",
+      "She isn't interested in watching football.",
+      "They aren't used to living in such a cold climate.",
+      "Instead of complaining, why don't you help?",
+      "He's not very good at remembering names.",
+      "We didn't succeed in finding a solution."
+    ],
+    "q": [
+      "Are you interested in joining our team?",
+      "What are you thinking about doing after school?",
+      "How do you feel about working at weekends?",
+      "Is he capable of running the department alone?",
+      "Are you used to getting up so early?",
+      "What's the best way of learning new vocabulary?"
+    ]
+  },
+  "mistakes": [
+    {"w": "I'm interested in learn Spanish.", "r": "I'm interested in learning Spanish.", "why": "After a preposition, use -ing."},
+    {"w": "Thanks for help me.", "r": "Thanks for helping me.", "why": "For is a preposition, so use -ing."},
+    {"w": "I look forward to hear from you.", "r": "I look forward to hearing from you.", "why": "In look forward to, to is a preposition: use -ing."},
+    {"w": "She left without say goodbye.", "r": "She left without saying goodbye.", "why": "Without + -ing."},
+    {"w": "He's good at play the piano.", "r": "He's good at playing the piano.", "why": "Good at + -ing."},
+    {"w": "Before to leave, turn off the lights.", "r": "Before leaving, turn off the lights.", "why": "Before + -ing, never before + to."},
+    {"w": "I'm used to work at night.", "r": "I'm used to working at night.", "why": "Be used to + -ing."},
+    {"w": "She's afraid of fly.", "r": "She's afraid of flying.", "why": "Of + -ing."},
+    {"w": "After finish work, I go to the gym.", "r": "After finishing work, I go to the gym.", "why": "After + -ing."},
+    {"w": "He improved by practise every day.", "r": "He improved by practising every day.", "why": "By + -ing for method."},
+    {"w": "Sorry for to be late.", "r": "Sorry for being late.", "why": "Never use for + to-infinitive here."},
+    {"w": "I'm thinking about to change jobs.", "r": "I'm thinking about changing jobs.", "why": "About + -ing."},
+    {"w": "Instead of watch TV, read a book.", "r": "Instead of watching TV, read a book.", "why": "Instead of + -ing."},
+    {"w": "She insisted on pay the bill.", "r": "She insisted on paying the bill.", "why": "On + -ing."},
+    {"w": "I'm sorry for not to call you.", "r": "I'm sorry for not calling you.", "why": "Negative after a preposition: not + -ing."},
+    {"w": "We succeeded in finish the project.", "r": "We succeeded in finishing the project.", "why": "In + -ing."},
+    {"w": "He's tired of to wait.", "r": "He's tired of waiting.", "why": "Of + -ing, not of + to."},
+    {"w": "I object to work on Sundays.", "r": "I object to working on Sundays.", "why": "Object to: to is a preposition, so use -ing."},
+    {"w": "What about go to the cinema?", "r": "What about going to the cinema?", "why": "What about + -ing."},
+    {"w": "She is keen on learn yoga.", "r": "She is keen on learning yoga.", "why": "Keen on + -ing."}
+  ],
+  "tips": [
+    "Golden rule: preposition + verb = -ing. No exceptions.",
+    "Test for 'to': if a noun fits after it (look forward to the holiday), use -ing.",
+    "Learn email phrases: I look forward to hearing from you. Thank you for contacting us.",
+    "Negative gerund: not goes before the -ing form: for not coming.",
+    "Before and after can also take a full clause: before you leave = before leaving."
+  ],
+  "compare": [
+    {"a": "I want to see you.", "b": "I look forward to seeing you.", "n": "In want to, to is part of the infinitive; in look forward to, to is a preposition."},
+    {"a": "I used to work at night.", "b": "I'm used to working at night.", "n": "Used to + verb = past habit; be used to + -ing = accustomed to."}
+  ],
+  "quiz": [
+    {"q": "I'm interested in ___ photography.", "o": ["learn", "learning", "to learn", "learned"], "a": 1, "why": "After a preposition, use -ing."},
+    {"q": "Thank you for ___ me.", "o": ["inviting", "invite", "to invite", "invited"], "a": 0, "why": "For + -ing."},
+    {"q": "I look forward to ___ from you.", "o": ["hear", "heard", "to hear", "hearing"], "a": 3, "why": "Look forward to + -ing."},
+    {"q": "She left without ___ the door.", "o": ["lock", "to lock", "locking", "locked"], "a": 2, "why": "Without + -ing."},
+    {"q": "Which sentence is correct?", "o": ["He's good at to cook.", "He's good at cook.", "He's good at cooking.", "He's good at cooked."], "a": 2, "why": "Good at + -ing."},
+    {"q": "___ dinner, we went for a walk.", "o": ["After having", "After to have", "After have", "After had"], "a": 0, "why": "After + -ing."},
+    {"q": "You can learn a lot by ___ questions.", "o": ["ask", "asking", "to ask", "asked"], "a": 1, "why": "By + -ing shows method."},
+    {"q": "I'm not used to ___ so much coffee.", "o": ["drink", "drank", "to drink", "drinking"], "a": 3, "why": "Be used to + -ing."},
+    {"q": "Sorry for ___ you.", "o": ["interrupting", "interrupt", "to interrupt", "interrupted"], "a": 0, "why": "Sorry for + -ing."},
+    {"q": "He's afraid of ___ alone.", "o": ["be", "to be", "being", "been"], "a": 2, "why": "Afraid of + -ing."},
+    {"q": "Which sentence is correct?", "o": ["Before to go, call me.", "Before going, call me.", "Before go, call me.", "Before went, call me."], "a": 1, "why": "Before + -ing."},
+    {"q": "Instead of ___, let's take a taxi.", "o": ["walking", "walk", "to walk", "walked"], "a": 0, "why": "Instead of + -ing."},
+    {"q": "She apologised for not ___ earlier.", "o": ["call", "to call", "called", "calling"], "a": 3, "why": "Negative gerund: not + -ing."},
+    {"q": "We're thinking about ___ a dog.", "o": ["get", "getting", "to get", "got"], "a": 1, "why": "About + -ing."},
+    {"q": "Which 'to' is a preposition?", "o": ["I want to travel.", "I need to rest.", "I'm used to waking up early.", "I hope to win."], "a": 2, "why": "Be used to is followed by -ing, so to is a preposition."},
+    {"q": "He insisted on ___ me home.", "o": ["drive", "to drive", "drove", "driving"], "a": 3, "why": "Insist on + -ing."},
+    {"q": "I'm tired of ___ the same food every day.", "o": ["eating", "eat", "to eat", "ate"], "a": 0, "why": "Tired of + -ing."},
+    {"q": "What about ___ a break?", "o": ["take", "to take", "taking", "took"], "a": 2, "why": "What about + -ing."},
+    {"q": "They succeeded in ___ the record.", "o": ["break", "breaking", "to break", "broke"], "a": 1, "why": "Succeed in + -ing."},
+    {"q": "Which sentence is correct?", "o": ["I object to pay extra.", "I object to paid extra.", "I object to paying extra.", "I object for paying extra."], "a": 2, "why": "Object to + -ing."}
+  ],
+  "video": {
+    "hook": "'I look forward to hear from you.' Thousands of emails contain this mistake. Will yours?",
+    "story": "Prepositions are like train stations: in, on, at, of, for, without. Only one type of train is allowed to stop there: the -ing Express. One day 'to hear' arrives at Look Forward To station. The station master blows his whistle: 'Wrong train!' Hear quickly becomes hearing, and the email is delivered perfectly.",
+    "mnemonic": "After a preposition, there's one condition: -ing is the only addition!",
+    "outro": "Preposition plus verb? Always -ing. Even after look forward to."
+  }
+}

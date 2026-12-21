@@ -1,0 +1,126 @@
+{
+  "id": "getting-better-and-better",
+  "title": "Getting better and better",
+  "level": "B2",
+  "cat": "Adjectives & adverbs",
+  "summary": "Repeating a comparative with and (better and better, more and more expensive) shows that something is changing continuously over time.",
+  "teacher": [
+    "Think about the world around you: prices are getting higher and higher, technology is becoming more and more powerful, and, I hope, your English is getting better and better. When you want to describe a trend, a gradual change that keeps going, English has a beautifully simple tool: you repeat the comparative. It's vivid, natural, and perfect for describing graphs, life changes and social trends in IELTS.",
+    "The meaning is continuous change in one direction. 'The weather is getting colder and colder' means it keeps getting colder, day after day. 'More and more people are working from home' means the number keeps growing. It adds a sense of movement and progression that a single comparative doesn't have. Compare 'It's colder' (a fact) with 'It's getting colder and colder' (an ongoing process).",
+    "Building it depends on the adjective. With short adjectives, repeat the -er form: bigger and bigger, faster and faster, worse and worse. With long adjectives, repeat more and then add the adjective once: more and more expensive, never more expensive and more expensive. For decreasing trends, use less and less: less and less popular. With nouns, use more and more or fewer and fewer: 'more and more tourists', 'less and less free time'.",
+    "Notice which verbs naturally go with this structure: get, become, grow and keep are common partners, often in continuous tenses because the change is in progress: 'It's getting darker and darker.' You can use it with adverbs too: 'He ran faster and faster.' A common mistake is to use the superlative ('the best and best') or to repeat the whole long adjective. Also avoid 'more better': better and better is already complete.",
+    "Your challenge: describe three trends in your country or city over the last ten years, using different forms: an -er repetition, a more and more phrase and a less and less phrase. For example: 'Tashkent is getting bigger and bigger, flats are becoming more and more expensive, and people have less and less time.' Every time you practise, you're getting better and better!"
+  ],
+  "uses": [
+    {"t": "Gradual increase", "d": "Something keeps growing or increasing.", "e": "The queue was getting longer and longer."},
+    {"t": "Gradual decrease", "d": "Less and less / fewer and fewer.", "e": "Fewer and fewer people buy printed newspapers."},
+    {"t": "Long adjectives", "d": "More and more + adjective.", "e": "Online shopping is becoming more and more popular."},
+    {"t": "With nouns", "d": "More and more / less and less + noun.", "e": "More and more young people are moving to the capital."},
+    {"t": "With adverbs", "d": "The way an action changes over time.", "e": "The car went faster and faster down the hill."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Subject + get / become + comparative + and + comparative", "e": "Smartphones are getting smaller and smaller."},
+    {"k": "-", "f": "Subject + isn't / aren't + getting + comparative + and + comparative", "e": "The situation isn't getting better and better; it's getting worse."},
+    {"k": "?", "f": "Is / Are + subject + getting + comparative + and + comparative?", "e": "Are flights getting more and more expensive?"}
+  ],
+  "table": {
+    "head": ["Type", "Pattern", "Example"],
+    "rows": [
+      ["Short adjective", "-er and -er", "cheaper and cheaper"],
+      ["Irregular", "better and better / worse and worse", "worse and worse"],
+      ["Long adjective", "more and more + adjective", "more and more difficult"],
+      ["Decrease", "less and less + adjective", "less and less interesting"],
+      ["Countable noun", "more and more / fewer and fewer + noun", "fewer and fewer shops"],
+      ["Uncountable noun", "more and more / less and less + noun", "less and less money"]
+    ]
+  },
+  "signals": ["getting", "becoming", "growing", "more and more", "less and less", "fewer and fewer", "every day", "these days", "nowadays"],
+  "examples": {
+    "pos": [
+      "Your pronunciation is getting better and better.",
+      "The days are getting longer and longer as summer approaches.",
+      "Rent in the city centre is becoming more and more expensive.",
+      "More and more companies are offering remote work.",
+      "The music got louder and louder until we couldn't hear each other.",
+      "As the deadline approached, she became more and more nervous.",
+      "Electric cars are getting cheaper and cheaper."
+    ],
+    "neg": [
+      "Unfortunately, my memory isn't getting any better.",
+      "The traffic isn't getting lighter and lighter; it's the opposite.",
+      "Fewer and fewer students choose to study Latin.",
+      "He's spending less and less time with his family.",
+      "Cinemas are becoming less and less crowded on weekdays.",
+      "The film wasn't getting more and more exciting; it was getting slower.",
+      "Our neighbourhood has fewer and fewer small shops."
+    ],
+    "q": [
+      "Is your English getting better and better?",
+      "Why are prices getting higher and higher?",
+      "Are more and more people learning to code?",
+      "Is the weather getting colder and colder?",
+      "Do you think social media is becoming more and more important?",
+      "Why do I have less and less free time every year?"
+    ]
+  },
+  "mistakes": [
+    {"w": "Prices are getting more high and more high.", "r": "Prices are getting higher and higher.", "why": "Short adjectives repeat the -er form."},
+    {"w": "Life is becoming expensiver and expensiver.", "r": "Life is becoming more and more expensive.", "why": "Long adjectives use more and more + adjective."},
+    {"w": "It's getting more expensive and more expensive.", "r": "It's getting more and more expensive.", "why": "Repeat more, but say the adjective only once."},
+    {"w": "Your English is getting more better and better.", "r": "Your English is getting better and better.", "why": "Better is already comparative; don't add more."},
+    {"w": "The film was getting the worst and worst.", "r": "The film was getting worse and worse.", "why": "Use the comparative, not the superlative."},
+    {"w": "More people and more people are using the app.", "r": "More and more people are using the app.", "why": "Say more and more + noun."},
+    {"w": "Less and less people read books.", "r": "Fewer and fewer people read books.", "why": "People is countable, so use fewer and fewer."},
+    {"w": "The weather is getting cold and cold.", "r": "The weather is getting colder and colder.", "why": "Use the comparative form twice."},
+    {"w": "She is getting tall and taller.", "r": "She is getting taller and taller.", "why": "Both words must be comparatives."},
+    {"w": "It's becoming more and more difficulter.", "r": "It's becoming more and more difficult.", "why": "Don't add -er after more."},
+    {"w": "He drove fast and fast.", "r": "He drove faster and faster.", "why": "Repeat the comparative adverb."},
+    {"w": "Prices get higher and higher now.", "r": "Prices are getting higher and higher now.", "why": "Use the continuous for a change happening now."},
+    {"w": "I have less time and less time.", "r": "I have less and less time.", "why": "Say less and less + noun."},
+    {"w": "The city is getting bigger than bigger.", "r": "The city is getting bigger and bigger.", "why": "Join the comparatives with and."},
+    {"w": "My job is getting more stressful and stressful.", "r": "My job is getting more and more stressful.", "why": "More and more + adjective."},
+    {"w": "The situation is getting badder and badder.", "r": "The situation is getting worse and worse.", "why": "Bad is irregular: worse."},
+    {"w": "It's getting hoter and hoter.", "r": "It's getting hotter and hotter.", "why": "Double t: hotter."},
+    {"w": "Fewer and fewer money is spent on research.", "r": "Less and less money is spent on research.", "why": "Money is uncountable: less and less."},
+    {"w": "The exam questions became most and most difficult.", "r": "The exam questions became more and more difficult.", "why": "Use more, not most."},
+    {"w": "The children got noisier and more noisy.", "r": "The children got noisier and noisier.", "why": "Use the same form twice."}
+  ],
+  "tips": [
+    "Short adjective: copy and paste the -er word (bigger and bigger).",
+    "Long adjective: copy and paste more, not the adjective (more and more popular).",
+    "Pair it with get, become or grow, usually in the continuous: is getting, are becoming.",
+    "Countable nouns: fewer and fewer; uncountable nouns: less and less."
+  ],
+  "compare": [
+    {"a": "It's colder today.", "b": "It's getting colder and colder.", "n": "A single comparative states a difference; the repeated form shows a continuing process."},
+    {"a": "The more you practise, the better you get.", "b": "You're getting better and better.", "n": "The first links two changes; the second describes one continuous change."}
+  ],
+  "quiz": [
+    {"q": "The days are getting ___ in winter.", "o": ["short and short", "shorter and shorter", "more short and short", "shortest and shortest"], "a": 1, "why": "Short adjective: -er and -er."},
+    {"q": "Life in big cities is becoming ___.", "o": ["more and more stressful", "stressfuller and stressfuller", "more stressful and stressful", "most and most stressful"], "a": 0, "why": "Long adjective: more and more + adjective."},
+    {"q": "Which sentence is correct?", "o": ["Your writing is getting more better and better.", "Your writing is getting best and best.", "Your writing is getting better and better.", "Your writing is getting good and better."], "a": 2, "why": "Good → better and better."},
+    {"q": "___ people are shopping online.", "o": ["More people and more", "Most and most", "Much and much", "More and more"], "a": 3, "why": "More and more + noun."},
+    {"q": "___ people buy CDs nowadays.", "o": ["Less and less", "Fewer and fewer", "Little and little", "Few and fewer"], "a": 1, "why": "People is countable: fewer and fewer."},
+    {"q": "The situation was getting ___, so we called the police.", "o": ["worse and worse", "badder and badder", "worst and worst", "more bad and bad"], "a": 0, "why": "Bad → worse and worse."},
+    {"q": "Which sentence is correct?", "o": ["The balloon got big and big.", "The balloon got bigger than bigger.", "The balloon got bigger and bigger.", "The balloon got more big and more big."], "a": 2, "why": "Bigger and bigger."},
+    {"q": "I have ___ free time since I started my new job.", "o": ["fewer and fewer", "less and fewer", "little and little", "less and less"], "a": 3, "why": "Time is uncountable: less and less."},
+    {"q": "The runner went ___ as he approached the finish line.", "o": ["fast and fast", "faster and faster", "fastest and fastest", "more fast and fast"], "a": 1, "why": "Adverb: faster and faster."},
+    {"q": "Which sentence is correct?", "o": ["Grammar is becoming more and more interesting for me.", "Grammar is becoming more interesting and more interesting.", "Grammar is becoming interestinger and interestinger.", "Grammar is becoming more and more interestinger."], "a": 0, "why": "More and more + adjective once."},
+    {"q": "Which verb most naturally goes with this structure for an ongoing trend?", "o": ["is having", "is knowing", "is getting", "is owning"], "a": 2, "why": "Get / become / grow describe change."},
+    {"q": "Prices ___ higher and higher every month.", "o": ["get", "are get", "is getting", "are getting"], "a": 3, "why": "Plural subject + present continuous for a current trend."},
+    {"q": "Which sentence is correct?", "o": ["Less and less money is spent on books.", "Fewer and fewer money is spent on books.", "Less money and less is spent on books.", "Little and less money is spent on books."], "a": 0, "why": "Money is uncountable: less and less."},
+    {"q": "As the exam got closer, I became ___.", "o": ["nervous and nervous", "more nervous and nervous", "more and more nervous", "nervouser and nervouser"], "a": 2, "why": "More and more + long adjective."},
+    {"q": "Which sentence is correct?", "o": ["It's getting hoter and hoter.", "It's getting hotter and hotter.", "It's getting hot and hotter.", "It's getting hottest and hottest."], "a": 1, "why": "Double t: hotter and hotter."},
+    {"q": "The music was getting ___, and the neighbours complained.", "o": ["loud and louder", "louder than louder", "most and most loud", "louder and louder"], "a": 3, "why": "Louder and louder."},
+    {"q": "Social media is becoming ___ important in politics.", "o": ["more and more", "most and most", "much and much", "more important and"], "a": 0, "why": "More and more + adjective."},
+    {"q": "Which sentence shows a continuing change?", "o": ["She's taller than her mum.", "She's the tallest in her class.", "She's getting taller and taller.", "She's as tall as her mum."], "a": 2, "why": "Repeated comparative = ongoing change."},
+    {"q": "Which sentence is correct?", "o": ["The film became less and less exciting.", "The film became less exciting and exciting.", "The film became fewer and fewer exciting.", "The film became least and least exciting."], "a": 0, "why": "Less and less + adjective."},
+    {"q": "Our town has ___ small shops because of the new supermarket.", "o": ["less and less", "little and little", "fewer and fewer", "few and fewer"], "a": 2, "why": "Shops is countable: fewer and fewer."}
+  ],
+  "video": {
+    "hook": "What's happening to prices, your phone screen, and your English? They're all getting ...er and ...er!",
+    "story": "A snowman named Frosty is rolling down a snowy hill. At the top he's small. Then he gets bigger and bigger, faster and faster, and more and more terrifying for the skiers below! Notice his trick: short words like 'big' just roll twice: bigger and bigger. But long words like 'terrifying' are too heavy to roll, so Frosty pushes 'more' twice in front: more and more terrifying.",
+    "mnemonic": "Short words roll twice; long words push more twice.",
+    "outro": "Something keeps changing? Repeat the comparative: better and better, more and more amazing."
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "id": "generic-you-and-one",
+  "title": "Generic you and one",
+  "level": "B2",
+  "cat": "Nouns & pronouns",
+  "summary": "Generic you and one mean 'people in general', not a specific person: 'You never know what might happen' or, more formally, 'One must be careful.'",
+  "teacher": [
+    "Have you ever read a travel guide that says, 'You can buy tickets at the station'? The writer isn't talking to you personally; they mean anyone, everyone, people in general. This is generic you, and it is one of the most natural features of spoken and written English. Learning to use it, along with its formal cousin one, will help you give advice, explain rules and share opinions without sounding stiff.",
+    "The meaning is simple: generic you and one refer to people in general, including the speaker and the listener. 'You should always back up your files' means everybody should. 'One should never judge a book by its cover' means the same idea, but in a much more formal, old-fashioned or even humorous tone. In everyday conversation, emails and most IELTS speaking answers, you is the natural choice.",
+    "Building the structure is straightforward: use you or one as the subject, followed by the normal verb form. Remember that one is third person singular, so it takes -s in the present simple: 'One needs patience.' Keep the pronouns consistent. With you, use your and yourself. With one, the traditional matching forms are one's and oneself: 'One has to look after one's health.' Mixing them, as in 'One should do your best', sounds clumsy.",
+    "So when should you choose which? One belongs to formal writing, speeches, philosophy, and jokes about upper-class manners. In academic essays, many writers avoid both and prefer passive or impersonal structures: 'It is often said that ...' or 'People tend to ...'. Generic you can sometimes be misunderstood as personal, so in sensitive situations, 'people' or 'we' may be clearer. Native speakers also use generic they for authorities: 'They say it'll rain tomorrow.'",
+    "To make this second nature, write five pieces of general advice about your city or your job using you, then rewrite two of them with one and notice how the tone changes. This awareness of register is exactly what separates a B2 speaker from a fluent one. You are building real sophistication now, so keep going!"
+  ],
+  "uses": [
+    {"t": "General truths (informal)", "d": "You = anyone, people in general, in everyday English.", "e": "You can't learn to swim by reading a book."},
+    {"t": "Instructions and advice", "d": "Giving general guidance, as in guides and manuals.", "e": "You need a valid passport to enter the country."},
+    {"t": "Formal generalisations", "d": "One = people in general in a formal or literary style.", "e": "One cannot always predict how markets will react."},
+    {"t": "Humorous or ironic formality", "d": "One can sound posh or old-fashioned, often for effect.", "e": "One simply doesn't wear trainers to the opera, darling."},
+    {"t": "Talking about experiences", "d": "Generic you describes what anyone feels in a situation.", "e": "When you live abroad, you start to see your own culture differently."}
+  ],
+  "forms": [
+    {"k": "+", "f": "You + verb / One + verb (-s); your, yourself / one's, oneself", "e": "One must take responsibility for one's actions."},
+    {"k": "-", "f": "You don't / can't + verb; One doesn't / cannot + verb", "e": "You don't need a car if you live in the centre."},
+    {"k": "?", "f": "Can / Do / Should + you / one + verb?", "e": "Can you really trust online reviews?"}
+  ],
+  "table": {
+    "head": ["", "Informal: you", "Formal: one"],
+    "rows": [
+      ["Subject", "You never know.", "One never knows."],
+      ["Possessive", "your opinion", "one's opinion"],
+      ["Reflexive", "enjoy yourself", "enjoy oneself"],
+      ["Verb (present)", "you need", "one needs"],
+      ["Typical register", "speech, emails, guides", "formal writing, speeches"]
+    ]
+  },
+  "signals": ["you never know", "you can't", "you should", "one must", "one's", "oneself", "people in general", "in general"],
+  "examples": {
+    "pos": [
+      "You have to book well in advance if you want a good seat.",
+      "If you eat too much sugar, your energy crashes later.",
+      "One should always read the small print before signing.",
+      "In this job, you learn something new every day.",
+      "One feels a certain sadness when leaving one's home town.",
+      "You can see the whole city from the top of that hill.",
+      "When you're tired, everything seems more difficult."
+    ],
+    "neg": [
+      "You don't need to be rich to travel well.",
+      "You can't please everyone, so don't try.",
+      "One shouldn't judge people by their appearance.",
+      "You don't often get a chance like this.",
+      "One cannot simply ignore the evidence.",
+      "You mustn't smoke anywhere in the building.",
+      "You never really forget how to ride a bike."
+    ],
+    "q": [
+      "How do you say 'thank you' in Japanese?",
+      "Can you pay by card on the buses here?",
+      "What does one wear to a black-tie dinner?",
+      "Do you need a visa to visit Georgia?",
+      "How can you tell if a website is trustworthy?",
+      "Where does one even begin with such a complex problem?"
+    ]
+  },
+  "mistakes": [
+    {"w": "One should do your best.", "r": "One should do one's best.", "why": "Keep the pronouns consistent: one ... one's."},
+    {"w": "One need patience to learn a language.", "r": "One needs patience to learn a language.", "why": "One is third person singular, so add -s."},
+    {"w": "One must look after himself.", "r": "One must look after oneself.", "why": "The reflexive form of one is oneself."},
+    {"w": "You should always respect ones parents.", "r": "You should always respect your parents.", "why": "With you, use your; also, one's needs an apostrophe."},
+    {"w": "Ones never knows what will happen.", "r": "One never knows what will happen.", "why": "The subject is one, without -s."},
+    {"w": "Man can't live without water.", "r": "You can't live without water.", "why": "In English, generic man sounds dated; use you, people or one."},
+    {"w": "In this country, one drive on the left.", "r": "In this country, you drive on the left.", "why": "Use you in everyday contexts; one would also need drives."},
+    {"w": "One can't help feeling nervous before your exams.", "r": "One can't help feeling nervous before one's exams.", "why": "Don't switch from one to your."},
+    {"w": "You must enjoy oneself on holiday.", "r": "You must enjoy yourself on holiday.", "why": "With you, the reflexive is yourself."},
+    {"w": "When one is tired, they make mistakes.", "r": "When one is tired, one makes mistakes.", "why": "In formal style, repeat one, not they."},
+    {"w": "One have to be careful online.", "r": "One has to be careful online.", "why": "One takes has, not have."},
+    {"w": "Do one need a ticket?", "r": "Does one need a ticket?", "why": "Use does with one in questions."},
+    {"w": "If one works hard, you will succeed.", "r": "If one works hard, one will succeed.", "why": "Don't mix one and you in the same sentence."},
+    {"w": "One's should always be polite.", "r": "One should always be polite.", "why": "One's is possessive; the subject is one."},
+    {"w": "You never knows.", "r": "You never know.", "why": "Generic you still takes the normal you verb form."},
+    {"w": "How one says this word in English?", "r": "How do you say this word in English?", "why": "Questions need an auxiliary; you is more natural here."},
+    {"w": "Somebody can't buy happiness.", "r": "You can't buy happiness.", "why": "For general truths, use generic you, not somebody."},
+    {"w": "One should protect the environment for oneselfs children.", "r": "One should protect the environment for one's children.", "why": "The possessive of one is one's."},
+    {"w": "Everybody should check your answers.", "r": "You should check your answers.", "why": "Keep the subject and possessive consistent."},
+    {"w": "One can to see the sea from here.", "r": "One can see the sea from here.", "why": "After can, use the base verb without to."}
+  ],
+  "tips": [
+    "Default to you in speech and emails; save one for formal writing or a playful posh tone.",
+    "Stay loyal: you, your, yourself or one, one's, oneself. Never mix the two sets.",
+    "One is like he or she: one needs, one has, does one ...?",
+    "In academic essays, people tend to, it is often argued that and passives are often safer than both."
+  ],
+  "compare": [
+    {"a": "You should never give up.", "b": "One should never give up.", "n": "Same meaning; you is neutral and friendly, one is formal or slightly old-fashioned."},
+    {"a": "You look tired.", "b": "When you're tired, you make mistakes.", "n": "The first you is a specific person; the second is generic, meaning anyone."},
+    {"a": "They say the economy will recover.", "b": "One hopes the economy will recover.", "n": "Generic they = unnamed others or experts; one includes the speaker."}
+  ],
+  "quiz": [
+    {"q": "One should always keep ___ promises.", "o": ["your", "one's", "ones", "his own"], "a": 1, "why": "Consistent with one: one's."},
+    {"q": "Which sentence is the most natural in everyday conversation?", "o": ["One can get a taxi outside.", "Man can get a taxi outside.", "You can get a taxi outside.", "Ones can get a taxi outside."], "a": 2, "why": "Generic you is the natural informal choice."},
+    {"q": "One ___ to be careful with personal data online.", "o": ["have", "has", "having", "are having"], "a": 1, "why": "One takes the third person singular form."},
+    {"q": "Which sentence is correct?", "o": ["You must enjoy oneself.", "One must enjoy yourself.", "One must enjoy oneself.", "One must enjoy himself."], "a": 2, "why": "One ... oneself."},
+    {"q": "___ one need a reservation for this restaurant?", "o": ["Does", "Do", "Is", "Has"], "a": 0, "why": "Does with third person singular one."},
+    {"q": "In which sentence is 'you' generic (people in general)?", "o": ["You look great today!", "Did you call me?", "I'll meet you at six.", "You can't change the past."], "a": 3, "why": "You can't change the past applies to everyone."},
+    {"q": "When you travel alone, ___ meet more people.", "o": ["one", "you", "they", "he"], "a": 1, "why": "Stay consistent with you."},
+    {"q": "Which sentence is correct?", "o": ["If one studies hard, you pass.", "If one studies hard, one passes.", "If you study hard, one passes.", "If one study hard, one pass."], "a": 1, "why": "Consistent one + third person -s."},
+    {"q": "Which register suits 'One must never underestimate the power of education'?", "o": ["Formal", "Very informal", "Text-message style", "Slang"], "a": 0, "why": "One is formal."},
+    {"q": "How do ___ spell your surname?", "o": ["one", "you", "ones", "your"], "a": 1, "why": "A direct question to the listener uses you."},
+    {"q": "Which sentence is correct?", "o": ["One can to learn a lot online.", "One cans learn a lot online.", "One can learning a lot online.", "One can learn a lot online."], "a": 3, "why": "Modal + base verb; no -s on can."},
+    {"q": "You never ___ who you'll meet at a conference.", "o": ["know", "knows", "knowing", "to know"], "a": 0, "why": "Generic you takes the normal you verb form."},
+    {"q": "Which word best replaces 'one' in 'One gets used to it' in casual speech?", "o": ["Man", "He", "You", "Someone"], "a": 2, "why": "You is the informal equivalent of generic one."},
+    {"q": "One should not neglect ___ health.", "o": ["one's", "you", "your's", "ones'"], "a": 0, "why": "Possessive of one is one's."},
+    {"q": "Which sentence is correct?", "o": ["Ones never knows.", "One never know.", "One never knows.", "One's never knows."], "a": 2, "why": "One + never + knows."},
+    {"q": "'___ say it's going to be a cold winter.' (unnamed experts)", "o": ["One", "You", "We", "They"], "a": 3, "why": "Generic they refers to unnamed others or authorities."},
+    {"q": "Which sentence mixes pronouns incorrectly?", "o": ["You should be proud of yourself.", "One should be proud of oneself.", "One should be proud of yourself.", "People should be proud of themselves."], "a": 2, "why": "One ... yourself mixes the two sets."},
+    {"q": "When you're learning to drive, ___ need a lot of patience.", "o": ["one", "you", "they", "it"], "a": 1, "why": "Keep you consistent."},
+    {"q": "In an academic essay, which is often the safest choice?", "o": ["You can see that pollution is rising.", "Ones can see pollution rising.", "Man sees pollution rising.", "It is clear that pollution is rising."], "a": 3, "why": "Impersonal structures are common in academic writing."},
+    {"q": "One ___ always choose one's words carefully in a job interview.", "o": ["should", "shoulds", "should to", "is should"], "a": 0, "why": "Modal should + base verb."}
+  ],
+  "video": {
+    "hook": "When a guidebook says 'You can see the castle from here', is it talking to you? Not really!",
+    "story": "Meet two narrators. Dave, in a hoodie, says, 'You never know what life throws at you.' Lord Fennimore, in a top hat, sips tea and says, 'One never knows what life throws at one.' Same message, different outfits. Dave is your friend at the bus stop; Lord Fennimore is giving a speech at a palace dinner.",
+    "mnemonic": "Hoodie says you, top hat says one; mix them up and the sentence is done.",
+    "outro": "Generic you for everyday, formal one for speeches, and never mix the two."
+  }
+}

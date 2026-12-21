@@ -1,0 +1,486 @@
+{
+  "id": "time-and-place-changes-in-reported-speech",
+  "title": "Time and place changes in reported speech",
+  "level": "B1",
+  "cat": "Reported speech",
+  "summary": "When we report speech later or somewhere else, words like today, tomorrow, here and this often change: 'I'll come tomorrow' becomes He said he would come the next day.",
+  "teacher": [
+    "Imagine your friend sent you a voice message last Monday: 'I'll see you here tomorrow.' Now it's Friday and you're telling someone else about it. If you say, 'She said she would see me here tomorrow', it sounds as if she means Saturday, in the place where you are now! That's confusing. To report speech clearly, we sometimes need to change words about time and place, not just tenses.",
+    "Why does this happen? Words like now, today, tomorrow, yesterday, here and this point to the moment and place of speaking. When the time or place of reporting is different, those words point to the wrong thing. So we replace them with words that work from the new point of view. 'Today' becomes 'that day', 'tomorrow' becomes 'the next day' or 'the following day', and 'here' becomes 'there'.",
+    "Here are the most common changes. Now becomes then or at that time. Today becomes that day. Tonight becomes that night. Yesterday becomes the day before or the previous day. Tomorrow becomes the next day or the following day. Last week becomes the week before or the previous week. Next month becomes the following month. Ago becomes before or earlier. Here becomes there. This becomes that, and these becomes those. Often, 'come' becomes 'go' and 'bring' becomes 'take' when the place changes.",
+    "But here's the most important lesson: these changes are not automatic. They depend on logic. If you report something on the same day, 'today' stays 'today': 'She said she'd finish it today.' If you're in the same place, 'here' stays 'here'. Many learners change everything mechanically, and the result can be strange. Always ask yourself: when and where am I reporting this? Also, in natural speech we often use the real date or day name: 'He said he'd call on Monday.'",
+    "Practise by playing detective with your messages. Scroll back through old chats and report what your friends wrote a week ago: 'Aziza said she was going to the cinema that night. Tom told me he had finished the project the day before.' Thinking about the real time and place will train your brain to choose the right words naturally."
+  ],
+  "uses": [
+    {
+      "t": "Time words change",
+      "d": "When reporting on a different day.",
+      "e": "He said he had started his new job the previous week."
+    },
+    {
+      "t": "Place words change",
+      "d": "When reporting from a different place.",
+      "e": "She said she liked working there."
+    },
+    {
+      "t": "Demonstratives change",
+      "d": "This/these often become that/those, or the.",
+      "e": "He said that jacket was too expensive."
+    },
+    {
+      "t": "Verbs of movement change",
+      "d": "Come may become go; bring may become take.",
+      "e": "She said she would take the documents to the office."
+    },
+    {
+      "t": "No change when time and place are the same",
+      "d": "Keep the words if they're still correct.",
+      "e": "Ali just said he's coming here today."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Reporting verb + clause with backshift + changed time/place word",
+      "e": "She said she would call me the next day."
+    },
+    {
+      "k": "-",
+      "f": "Reporting verb + negative clause + changed time/place word",
+      "e": "He told me he hadn't been there the day before."
+    },
+    {
+      "k": "?",
+      "f": "Reported question + changed time/place word",
+      "e": "She asked if I was free that evening."
+    }
+  ],
+  "table": {
+    "head": [
+      "Direct speech",
+      "Reported speech (later / elsewhere)"
+    ],
+    "rows": [
+      [
+        "now",
+        "then / at that time"
+      ],
+      [
+        "today / tonight",
+        "that day / that night"
+      ],
+      [
+        "yesterday",
+        "the day before / the previous day"
+      ],
+      [
+        "tomorrow",
+        "the next day / the following day"
+      ],
+      [
+        "last week / next week",
+        "the week before / the following week"
+      ],
+      [
+        "two days ago",
+        "two days before / earlier"
+      ],
+      [
+        "here",
+        "there"
+      ],
+      [
+        "this / these",
+        "that / those (or the)"
+      ]
+    ]
+  },
+  "signals": [
+    "that day",
+    "the next day",
+    "the following day",
+    "the day before",
+    "the previous week",
+    "then",
+    "there",
+    "those",
+    "earlier"
+  ],
+  "examples": {
+    "pos": [
+      "She said she was meeting her lawyer that afternoon.",
+      "He told me he had arrived in Tashkent the day before.",
+      "The manager said the new system would start the following week.",
+      "Grandma said she had bought that vase forty years before.",
+      "They said they were very happy living there.",
+      "My colleague said she would send the files the next morning.",
+      "He said those shoes were the most comfortable he had ever worn."
+    ],
+    "neg": [
+      "She said she couldn't come to the meeting that day.",
+      "He told us he hadn't slept well the night before.",
+      "The receptionist said the doctor wasn't available then.",
+      "They said they weren't going to stay there much longer.",
+      "My friend said she hadn't seen me at the party the previous weekend.",
+      "He told me he wouldn't be in the office the following Monday.",
+      "She said that restaurant didn't accept card payments."
+    ],
+    "q": [
+      "Did she say she would call you the next day?",
+      "Did he tell you why he had left early the night before?",
+      "What did they say they were doing there?",
+      "Did the teacher say the exam was the following week?",
+      "Did she ask whether you would be free that evening?",
+      "Did he explain why he hadn't come the previous day?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "Last week he said he would call me tomorrow.",
+      "r": "Last week he said he would call me the next day.",
+      "why": "Reported days later, tomorrow becomes the next day."
+    },
+    {
+      "w": "She said she had seen him yesterday. (reported a month later)",
+      "r": "She said she had seen him the day before.",
+      "why": "Yesterday becomes the day before when time has passed."
+    },
+    {
+      "w": "He said he was busy now. (reported last year)",
+      "r": "He said he was busy then.",
+      "why": "Now becomes then when reporting later."
+    },
+    {
+      "w": "She told me she liked living here. (I'm in another city)",
+      "r": "She told me she liked living there.",
+      "why": "Here becomes there when the place is different."
+    },
+    {
+      "w": "He said he bought this car two years ago. (said in 2020)",
+      "r": "He said he had bought that car two years before.",
+      "why": "Ago becomes before; this becomes that."
+    },
+    {
+      "w": "She said she was going to finish it today. (reported a week later)",
+      "r": "She said she was going to finish it that day.",
+      "why": "Today becomes that day."
+    },
+    {
+      "w": "They said they were leaving next week. (reported months later)",
+      "r": "They said they were leaving the following week.",
+      "why": "Next week becomes the following week."
+    },
+    {
+      "w": "He said these were his books. (reported later, elsewhere)",
+      "r": "He said those were his books.",
+      "why": "These often becomes those."
+    },
+    {
+      "w": "She said she had been sick the last week. (reported later)",
+      "r": "She said she had been sick the week before.",
+      "why": "Use the week before or the previous week."
+    },
+    {
+      "w": "He said he will come tomorrow. (reported a week later)",
+      "r": "He said he would come the next day.",
+      "why": "Backshift will and change tomorrow."
+    },
+    {
+      "w": "She said she would come here. (I'm in a different place)",
+      "r": "She said she would go there.",
+      "why": "Come here becomes go there from a new place."
+    },
+    {
+      "w": "This morning my boss said the meeting was the following day.",
+      "r": "This morning my boss said the meeting was tomorrow.",
+      "why": "Reported on the same day, tomorrow stays tomorrow."
+    },
+    {
+      "w": "He said he had finished it the yesterday.",
+      "r": "He said he had finished it the day before.",
+      "why": "There is no the yesterday; use the day before."
+    },
+    {
+      "w": "She said she was leaving the tomorrow.",
+      "r": "She said she was leaving the next day.",
+      "why": "Use the next day or the following day."
+    },
+    {
+      "w": "They said they had moved there two years ago before.",
+      "r": "They said they had moved there two years before.",
+      "why": "Replace ago with before; don't use both."
+    },
+    {
+      "w": "He told me he was tired that now.",
+      "r": "He told me he was tired then.",
+      "why": "Now becomes then, not that now."
+    },
+    {
+      "w": "She said she would bring the cake to the party. (she brought it to my house; I'm reporting at work)",
+      "r": "She said she would take the cake to the party.",
+      "why": "From a new place, bring often becomes take."
+    },
+    {
+      "w": "He said he was going to the gym tonight. (reported days later)",
+      "r": "He said he was going to the gym that night.",
+      "why": "Tonight becomes that night."
+    },
+    {
+      "w": "She said she had met him this morning. (reported the next week)",
+      "r": "She said she had met him that morning.",
+      "why": "This morning becomes that morning."
+    },
+    {
+      "w": "She said she had arrived at the previous day.",
+      "r": "She said she had arrived the previous day.",
+      "why": "No preposition before the previous day."
+    }
+  ],
+  "tips": [
+    "Ask two questions before reporting: When am I reporting? Where am I?",
+    "If the time has changed, move time words: tomorrow → the next day.",
+    "If the place has changed, move place words: here → there, this → that.",
+    "Never change words mechanically; same day and same place = no change.",
+    "In real life, a day name is often clearest: He said he'd call on Monday."
+  ],
+  "compare": [
+    {
+      "a": "(Today) She said she'd call me tomorrow.",
+      "b": "(A week later) She said she'd call me the next day.",
+      "n": "Same day reporting keeps tomorrow; later reporting changes it."
+    },
+    {
+      "a": "(In the same office) He said he loved working here.",
+      "b": "(At home) He said he loved working there.",
+      "n": "Here stays here only if you are in the same place."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Last month she said, 'I'll finish it tomorrow.' → She said she would finish it ___.",
+      "o": [
+        "tomorrow",
+        "the next day",
+        "yesterday",
+        "the day before"
+      ],
+      "a": 1,
+      "why": "Reported later: tomorrow becomes the next day."
+    },
+    {
+      "q": "Reported later, 'yesterday' usually becomes ___.",
+      "o": [
+        "the day before",
+        "the next day",
+        "that day",
+        "today"
+      ],
+      "a": 0,
+      "why": "Yesterday → the day before / the previous day."
+    },
+    {
+      "q": "'I'm busy now.' (reported a year later) → He said he was busy ___.",
+      "o": [
+        "now",
+        "this time",
+        "then",
+        "today"
+      ],
+      "a": 2,
+      "why": "Now becomes then."
+    },
+    {
+      "q": "'I love it here.' (reported from another city) → She said she loved it ___.",
+      "o": [
+        "here",
+        "this place",
+        "where",
+        "there"
+      ],
+      "a": 3,
+      "why": "Here becomes there when the place changes."
+    },
+    {
+      "q": "'I moved to Seoul three years ago.' (reported later) → He said he had moved to Seoul three years ___.",
+      "o": [
+        "ago",
+        "before",
+        "after",
+        "since"
+      ],
+      "a": 1,
+      "why": "Ago becomes before."
+    },
+    {
+      "q": "'These cakes are delicious.' (reported later) → She said ___ cakes were delicious.",
+      "o": [
+        "those",
+        "these",
+        "this",
+        "them"
+      ],
+      "a": 0,
+      "why": "These becomes those."
+    },
+    {
+      "q": "'We're leaving next week.' (reported months later) → They said they were leaving ___.",
+      "o": [
+        "next week",
+        "last week",
+        "the following week",
+        "the week before"
+      ],
+      "a": 2,
+      "why": "Next week becomes the following week."
+    },
+    {
+      "q": "This morning Ali said, 'I'll call you tonight.' Reporting it at lunch, you say: He said he'd call me ___.",
+      "o": [
+        "that night",
+        "the night before",
+        "the next night",
+        "tonight"
+      ],
+      "a": 3,
+      "why": "Same day: tonight doesn't change."
+    },
+    {
+      "q": "'I saw her last week.' (reported a year later) → He said he had seen her ___.",
+      "o": [
+        "last week",
+        "the week before",
+        "the following week",
+        "this week"
+      ],
+      "a": 1,
+      "why": "Last week becomes the week before / the previous week."
+    },
+    {
+      "q": "'Today is my birthday.' (reported later) → She said ___ was her birthday.",
+      "o": [
+        "that day",
+        "today",
+        "the next day",
+        "yesterday"
+      ],
+      "a": 0,
+      "why": "Today becomes that day."
+    },
+    {
+      "q": "Which change is correct when reporting later?",
+      "o": [
+        "tomorrow → yesterday",
+        "here → this",
+        "tonight → that night",
+        "now → today"
+      ],
+      "a": 2,
+      "why": "Tonight becomes that night."
+    },
+    {
+      "q": "'Come here!' (reported from a different place) → He told me to ___.",
+      "o": [
+        "come here",
+        "come there",
+        "go here",
+        "go there"
+      ],
+      "a": 3,
+      "why": "Come here becomes go there from a new viewpoint."
+    },
+    {
+      "q": "Which statement is true?",
+      "o": [
+        "Time words always change in reported speech.",
+        "Time words change only if the time of reporting is different.",
+        "Time words never change.",
+        "Only place words change."
+      ],
+      "a": 1,
+      "why": "Changes depend on logic, not on rules alone."
+    },
+    {
+      "q": "'I'll bring my laptop to the meeting.' (reported elsewhere, later) → She said she would ___ her laptop to the meeting.",
+      "o": [
+        "take",
+        "bring",
+        "brought",
+        "takes"
+      ],
+      "a": 0,
+      "why": "Bring often becomes take from a different place."
+    },
+    {
+      "q": "'This dress is too small.' (reported later) → She said ___ dress was too small.",
+      "o": [
+        "this",
+        "these",
+        "that",
+        "those"
+      ],
+      "a": 2,
+      "why": "This becomes that."
+    },
+    {
+      "q": "'I arrived two days ago.' (reported later) → He said he had arrived two days ___.",
+      "o": [
+        "ago",
+        "next",
+        "after",
+        "earlier"
+      ],
+      "a": 3,
+      "why": "Ago can become earlier or before."
+    },
+    {
+      "q": "Which phrase means the same as 'the following day'?",
+      "o": [
+        "the day before",
+        "the next day",
+        "the previous day",
+        "that day"
+      ],
+      "a": 1,
+      "why": "The following day = the next day."
+    },
+    {
+      "q": "'I'm meeting him tonight.' (reported the next week) → She said she was meeting him ___.",
+      "o": [
+        "that night",
+        "tonight",
+        "last night",
+        "the next night"
+      ],
+      "a": 0,
+      "why": "Tonight becomes that night."
+    },
+    {
+      "q": "Which sentence is NOT correct?",
+      "o": [
+        "He said he'd been there the day before.",
+        "He said he'd go the following week.",
+        "He said he had seen it the yesterday.",
+        "He said he was busy then."
+      ],
+      "a": 2,
+      "why": "There is no 'the yesterday'; use the day before."
+    },
+    {
+      "q": "'I'll see you here next month.' (reported a year later, elsewhere) → He said he would see me ___ the following month.",
+      "o": [
+        "here",
+        "this",
+        "now",
+        "there"
+      ],
+      "a": 3,
+      "why": "Here becomes there when the place changes."
+    }
+  ],
+  "video": {
+    "hook": "Your friend says 'See you tomorrow!' A week later, is it still tomorrow? Time words are time travellers!",
+    "story": "Imagine words carry tiny GPS trackers. 'Here' always points to where the speaker stands. 'Tomorrow' always points to the day after they speak. When you report their words later, the trackers point to the wrong place and time! So you reset them: here becomes there, tomorrow becomes the next day, now becomes then. Same message, correct map.",
+    "mnemonic": "New time, new place? Reset the words: there, then, that, the next day.",
+    "outro": "Before you report, check the clock and the map. Then reset your time and place words."
+  }
+}

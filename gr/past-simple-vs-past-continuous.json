@@ -1,0 +1,490 @@
+{
+  "id": "past-simple-vs-past-continuous",
+  "title": "Past Simple vs Past Continuous",
+  "level": "B1",
+  "cat": "Tenses",
+  "summary": "The Past Simple describes completed past actions and sequences of events; the Past Continuous describes actions in progress, background scenes and actions that were interrupted.",
+  "teacher": [
+    "Every good story mixes two kinds of past action. 'I was walking through the market when someone tapped me on the shoulder.' The first part sets the scene; the second part is the event that changes everything. Native speakers switch between the Past Simple and the Past Continuous without thinking, and mastering this contrast will make your anecdotes, emails and IELTS speaking answers sound vivid, natural and well organised.",
+    "Here's the core difference. The Past Simple presents an action as a complete event, a single point or a finished whole: 'She called me.' 'We lived in Lisbon for three years.' The Past Continuous zooms in on an action in progress, showing it as unfinished at a particular moment: 'She was calling me when the battery died.' Think of the Simple as a photograph of a finished event and the Continuous as a frame taken from the middle of a film.",
+    "The two tenses combine in three classic patterns. First, interruption: a longer action in progress (Continuous) is interrupted by a shorter one (Simple): 'I was having a shower when the doorbell rang.' Second, parallel actions: two longer actions happen at the same time, both in the Continuous: 'While I was revising, my flatmate was playing the guitar.' Third, sequence: completed actions follow one another, all in the Simple: 'He got up, made a coffee and checked his emails.'",
+    "Pay attention to when and while. While usually introduces the longer, continuous action: 'While we were waiting for the bus, it started to snow.' When usually introduces the shorter event: 'We were waiting for the bus when it started to snow.' Also notice how the choice changes meaning. 'When I arrived, they were having dinner' means dinner had already started. 'When I arrived, they had dinner' means dinner came after my arrival. And remember that stative verbs such as know, want and belong stay in the Past Simple: 'I knew something was wrong.'",
+    "Here's a technique professional storytellers use: open with two or three Past Continuous sentences to paint the background, then switch to the Past Simple for the action. 'It was getting dark. People were rushing home. Suddenly, I heard a scream.' Try telling a short story about an unexpected moment in your life using this structure. With practice, you'll control the camera of your narrative like a film director. Great work!"
+  ],
+  "uses": [
+    {
+      "t": "Interrupted action",
+      "d": "A longer action in progress interrupted by a short event.",
+      "e": "I was cycling to work when my tyre burst."
+    },
+    {
+      "t": "Parallel actions",
+      "d": "Two longer actions happening at the same time.",
+      "e": "While my wife was cooking, I was setting the table."
+    },
+    {
+      "t": "Sequence of events",
+      "d": "Completed actions one after another.",
+      "e": "She opened the letter, read it and burst into tears."
+    },
+    {
+      "t": "Background and main events",
+      "d": "Continuous for the scene, Simple for what happened.",
+      "e": "The crowd was cheering when the singer walked on stage."
+    },
+    {
+      "t": "Completed past situations",
+      "d": "Finished situations or states, even long ones.",
+      "e": "My grandparents ran a small hotel for thirty years."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Subject + was/were + verb-ing + when + subject + past simple",
+      "e": "We were having lunch when the fire alarm went off."
+    },
+    {
+      "k": "-",
+      "f": "Subject + wasn't/weren't + verb-ing / didn't + base verb",
+      "e": "I wasn't looking when he took the photo, so I didn't smile."
+    },
+    {
+      "k": "?",
+      "f": "What were you doing when + subject + past simple?",
+      "e": "What were you doing when the earthquake happened?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "Past Simple",
+      "Past Continuous"
+    ],
+    "rows": [
+      [
+        "Shows",
+        "a complete event",
+        "an action in progress"
+      ],
+      [
+        "Form",
+        "worked / went",
+        "was/were working"
+      ],
+      [
+        "Negative",
+        "didn't work",
+        "wasn't working"
+      ],
+      [
+        "Question",
+        "Did you work?",
+        "Were you working?"
+      ],
+      [
+        "In stories",
+        "main events, sequence",
+        "background, scene"
+      ],
+      [
+        "With when/while",
+        "when + short event",
+        "while + long action"
+      ]
+    ]
+  },
+  "signals": [
+    "when",
+    "while",
+    "as",
+    "suddenly",
+    "then",
+    "at that moment",
+    "all evening",
+    "yesterday",
+    "last night",
+    "just as"
+  ],
+  "examples": {
+    "pos": [
+      "I was driving to work when I saw the accident.",
+      "While she was studying abroad, she met her future husband.",
+      "The guests were dancing when the power went off.",
+      "He finished his report, sent it to his boss and went home.",
+      "It was snowing heavily when we landed in Oslo.",
+      "While I was making coffee, my colleague was printing the documents.",
+      "Just as I was leaving the house, the phone rang."
+    ],
+    "neg": [
+      "I didn't hear the alarm because I was listening to music.",
+      "She wasn't wearing a seatbelt when the car stopped suddenly.",
+      "We weren't expecting visitors, so the flat was a mess.",
+      "He didn't notice the mistake while he was checking the figures.",
+      "They weren't paying attention when the teacher explained the task.",
+      "I didn't see you at the station; where were you waiting?",
+      "The children weren't sleeping when their parents came home."
+    ],
+    "q": [
+      "What were you doing when you heard the news?",
+      "Did you see the eclipse yesterday?",
+      "Was it raining when you left the gym?",
+      "Where were you living when you started university?",
+      "What happened while you were waiting for the bus?",
+      "Did anyone call while I was having a shower?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "I watched TV when the phone was ringing.",
+      "r": "I was watching TV when the phone rang.",
+      "why": "The longer action is continuous; the short interruption is simple."
+    },
+    {
+      "w": "While I walked home, I was seeing a fox.",
+      "r": "While I was walking home, I saw a fox.",
+      "why": "While + continuous for the long action; simple for the short event."
+    },
+    {
+      "w": "When she was arriving, we had dinner already.",
+      "r": "When she arrived, we were having dinner.",
+      "why": "Her arrival is a short event; dinner was in progress."
+    },
+    {
+      "w": "He was getting up, was having a shower and was leaving.",
+      "r": "He got up, had a shower and left.",
+      "why": "A sequence of completed actions uses the Past Simple."
+    },
+    {
+      "w": "I was knowing she was lying.",
+      "r": "I knew she was lying.",
+      "why": "Know is stative."
+    },
+    {
+      "w": "Were you see the match last night?",
+      "r": "Did you see the match last night?",
+      "why": "A completed event: Did + base verb."
+    },
+    {
+      "w": "What did you do when the lights went out? (in progress)",
+      "r": "What were you doing when the lights went out?",
+      "why": "Asking about an action already in progress."
+    },
+    {
+      "w": "It rained when we left the house, so we took umbrellas.",
+      "r": "It was raining when we left the house, so we took umbrellas.",
+      "why": "The rain was already in progress: background."
+    },
+    {
+      "w": "While we were eating, the waiter was dropping a plate.",
+      "r": "While we were eating, the waiter dropped a plate.",
+      "why": "Dropping a plate is a short, single event."
+    },
+    {
+      "w": "She was breaking her leg while she skied.",
+      "r": "She broke her leg while she was skiing.",
+      "why": "Long action continuous; short event simple."
+    },
+    {
+      "w": "They lived in Rome when I was visiting them. (temporary stay)",
+      "r": "They were living in Rome when I visited them.",
+      "why": "A temporary situation in progress; the visit was a single event."
+    },
+    {
+      "w": "I was wanting to leave early.",
+      "r": "I wanted to leave early.",
+      "why": "Want is stative."
+    },
+    {
+      "w": "When I was opening the door, I saw a parcel.",
+      "r": "When I opened the door, I saw a parcel.",
+      "why": "Two quick actions in sequence: both Past Simple."
+    },
+    {
+      "w": "The sun shone, people sunbathed and suddenly a storm was starting.",
+      "r": "The sun was shining, people were sunbathing and suddenly a storm started.",
+      "why": "Background in the continuous; the sudden event in the simple."
+    },
+    {
+      "w": "I didn't listening when she said it.",
+      "r": "I wasn't listening when she said it.",
+      "why": "The continuous negative uses wasn't + -ing."
+    },
+    {
+      "w": "While the teacher explained, the students were taking notes.",
+      "r": "While the teacher was explaining, the students were taking notes.",
+      "why": "Parallel long actions are both continuous."
+    },
+    {
+      "w": "What was happen when you arrived?",
+      "r": "What was happening when you arrived?",
+      "why": "Was + -ing in the continuous."
+    },
+    {
+      "w": "I was meeting my wife in 2015.",
+      "r": "I met my wife in 2015.",
+      "why": "A single completed event uses the Past Simple."
+    },
+    {
+      "w": "He fell asleep while he watched the film, and he was waking up at the end.",
+      "r": "He fell asleep while he was watching the film, and he woke up at the end.",
+      "why": "Long action continuous; short events simple."
+    },
+    {
+      "w": "Did you sleeping when I called?",
+      "r": "Were you sleeping when I called?",
+      "why": "Continuous questions use was or were."
+    }
+  ],
+  "tips": [
+    "Film or photo? Middle of the film (in progress) = Continuous; complete snapshot = Simple.",
+    "While + long action, when + short action: While I was jogging, I fell. I was jogging when I fell.",
+    "Story structure: Continuous to set the scene, Simple to make things happen.",
+    "A list of actions, one after another? All Past Simple."
+  ],
+  "compare": [
+    {
+      "a": "When I arrived, they were having dinner.",
+      "b": "When I arrived, they had dinner.",
+      "n": "Dinner already in progress versus dinner starting after I arrived."
+    },
+    {
+      "a": "I read a book last night.",
+      "b": "I was reading a book last night.",
+      "n": "Finished it (complete) versus in the middle of it (maybe unfinished)."
+    },
+    {
+      "a": "While she was cooking, he was cleaning.",
+      "b": "She cooked and then he cleaned.",
+      "n": "Simultaneous long actions versus a sequence."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "I ___ a shower when the phone rang.",
+      "o": [
+        "has",
+        "was having",
+        "have",
+        "were having"
+      ],
+      "a": 1,
+      "why": "The longer action in progress, interrupted."
+    },
+    {
+      "q": "We were walking home when it ___ to rain.",
+      "o": [
+        "was starting",
+        "starts",
+        "started",
+        "were starting"
+      ],
+      "a": 2,
+      "why": "The short interrupting event: Past Simple."
+    },
+    {
+      "q": "While she ___ for her exams, her sister was watching TV.",
+      "o": [
+        "was studying",
+        "studied",
+        "studies",
+        "were studying"
+      ],
+      "a": 0,
+      "why": "Parallel long actions: both continuous."
+    },
+    {
+      "q": "He opened the fridge, ___ the milk and poured a glass.",
+      "o": [
+        "was taking",
+        "takes",
+        "was took",
+        "took"
+      ],
+      "a": 3,
+      "why": "A sequence of completed actions."
+    },
+    {
+      "q": "What ___ when the fire alarm went off?",
+      "o": [
+        "did you do",
+        "were you doing",
+        "you were doing",
+        "was you doing"
+      ],
+      "a": 1,
+      "why": "Asking about an action in progress."
+    },
+    {
+      "q": "I ___ the answer immediately.",
+      "o": [
+        "was knowing",
+        "were knowing",
+        "knew",
+        "knowing"
+      ],
+      "a": 2,
+      "why": "Know is stative."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "While I was jogging, I was seeing a deer.",
+        "While I jogged, I was seeing a deer.",
+        "While I was jogging, I saw a deer.",
+        "While I jog, I was seeing a deer."
+      ],
+      "a": 2,
+      "why": "Long action continuous, short event simple."
+    },
+    {
+      "q": "The sun ___ and the birds were singing.",
+      "o": [
+        "was shining",
+        "shine",
+        "shines",
+        "were shining"
+      ],
+      "a": 0,
+      "why": "Background description: continuous."
+    },
+    {
+      "q": "She ___ her wallet while she was shopping.",
+      "o": [
+        "was losing",
+        "lost",
+        "loses",
+        "were losing"
+      ],
+      "a": 1,
+      "why": "Losing a wallet is a short, single event."
+    },
+    {
+      "q": "When I arrived at the party, everyone ___. (They had started before.)",
+      "o": [
+        "danced",
+        "dances",
+        "was dance",
+        "was dancing"
+      ],
+      "a": 3,
+      "why": "Already in progress when I arrived."
+    },
+    {
+      "q": "I ___ my husband at a friend's wedding in 2018.",
+      "o": [
+        "met",
+        "was meeting",
+        "meet",
+        "were meeting"
+      ],
+      "a": 0,
+      "why": "A single completed event."
+    },
+    {
+      "q": "Which sentence shows a sequence of actions?",
+      "o": [
+        "I was cooking while he was cleaning.",
+        "I got home, had dinner and went to bed.",
+        "I was having dinner when he called.",
+        "While I was sleeping, it was raining."
+      ],
+      "a": 1,
+      "why": "Completed actions one after another."
+    },
+    {
+      "q": "___ you ___ the concert last night?",
+      "o": [
+        "Were / enjoy",
+        "Did / enjoying",
+        "Was / enjoyed",
+        "Did / enjoy"
+      ],
+      "a": 3,
+      "why": "A completed event: Did + base verb."
+    },
+    {
+      "q": "They weren't listening, so they ___ the instructions.",
+      "o": [
+        "weren't understanding",
+        "didn't understand",
+        "don't understand",
+        "wasn't understand"
+      ],
+      "a": 1,
+      "why": "Understand is stative: Past Simple."
+    },
+    {
+      "q": "Just as I ___ the office, my boss called me back.",
+      "o": [
+        "leave",
+        "leaves",
+        "was leaving",
+        "were leaving"
+      ],
+      "a": 2,
+      "why": "Just as + action in progress at that moment."
+    },
+    {
+      "q": "I ___ when you called. Sorry!",
+      "o": [
+        "was driving",
+        "drives",
+        "drive",
+        "were driving"
+      ],
+      "a": 0,
+      "why": "An action in progress at the moment of the call."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "It rained when we left, so we took a taxi.",
+        "It was raining when we were leaving, so we were taking a taxi.",
+        "It was raining when we left, so we took a taxi.",
+        "It were raining when we left, so we took a taxi."
+      ],
+      "a": 2,
+      "why": "Background continuous; events simple."
+    },
+    {
+      "q": "While the kids ___, I finally read my book.",
+      "o": [
+        "slept were",
+        "was sleeping",
+        "sleep",
+        "were sleeping"
+      ],
+      "a": 3,
+      "why": "While + longer action: were sleeping."
+    },
+    {
+      "q": "He ___ off his bike while he was riding down the hill.",
+      "o": [
+        "fell",
+        "falled",
+        "falls",
+        "fall"
+      ],
+      "a": 0,
+      "why": "A short event during a longer action."
+    },
+    {
+      "q": "What ___ while you were waiting?",
+      "o": [
+        "was happen",
+        "happened",
+        "did happen to",
+        "happening"
+      ],
+      "a": 1,
+      "why": "A completed event during the wait."
+    }
+  ],
+  "video": {
+    "hook": "Every great story has a background and a surprise. English has one tense for each. Ready to direct your own movie?",
+    "story": "You're a film director. The camera rolls slowly: 'Rain was falling. A woman was waiting at the bus stop. A dog was barking somewhere.' That's the scene, Past Continuous. Then you shout 'Action!' and something happens: 'A red car stopped. The door opened. She got in.' That's the Past Simple. Scene, then action. That's how every story works.",
+    "mnemonic": "Long scene: was/were + -ing. Sudden action: Past Simple. Cut!",
+    "outro": "Set the scene with the Continuous, then shout 'Action!' with the Simple."
+  }
+}

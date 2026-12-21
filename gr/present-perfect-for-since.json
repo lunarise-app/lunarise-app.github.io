@@ -1,0 +1,127 @@
+{
+  "id": "present-perfect-for-since",
+  "title": "Present Perfect: for, since",
+  "level": "B1",
+  "cat": "Tenses",
+  "summary": "With the Present Perfect, for gives a length of time and since gives a starting point, for situations that began in the past and continue now.",
+  "teacher": [
+    "Questions like 'How long have you lived here?' or 'How long have you worked for this company?' come up constantly: at job interviews, at the doctor's, in visa applications and in friendly small talk. To answer them well you need the Present Perfect together with two small but powerful words: for and since. Get these right and you can describe your whole life story in numbers.",
+    "Here's the meaning. We use the Present Perfect with for and since for situations that started in the past and are still true now. 'I've lived in Tashkent for ten years' means I came ten years ago and I still live here. For tells you the length of the period: for two days, for a month, for ages. Since tells you the starting point: since Monday, since 2015, since I was a child.",
+    "To build it, use have or has + past participle, then for + a period or since + a point in time: 'She has worked here for six months.' 'She has worked here since March.' Both sentences describe the same situation in two different ways. For questions, use How long: 'How long have you known each other?' With state verbs like be, know, have and live, this structure is especially common: 'We've been friends since school.'",
+    "Now the tricky points. Many learners use the Present Simple here, because their own language does: 'I live here since 2010' or 'I know him for years'. In English that's wrong; you need the Present Perfect because the situation stretches from the past to now. Also, since can be followed by a whole clause in the Past Simple: 'I've loved cooking since I moved to Italy.' And remember: 'for' can also be used with the Past Simple for finished periods — 'I lived in Rome for two years' means I don't live there any more.",
+    "Here's a quick exercise. Write five facts about your life with for and five with since: your home, your job or studies, your best friend, your phone, a hobby. Then convert each one: 'for three years' becomes 'since 2023'. That little switch trains your brain to see time as a length or a starting point. After a few days, the right word will come automatically."
+  ],
+  "uses": [
+    {"t": "For + a period of time", "d": "Says how long the situation has lasted.", "e": "I've had this car for eight years."},
+    {"t": "Since + a starting point", "d": "Says when the situation began.", "e": "She's been a vegetarian since 2020."},
+    {"t": "Since + past simple clause", "d": "The starting point can be an event.", "e": "He's lived in London since he graduated."},
+    {"t": "How long questions", "d": "Asking about the duration of a situation up to now.", "e": "How long have you studied English?"},
+    {"t": "Negative periods", "d": "How long something has not happened.", "e": "I haven't seen my cousin for months."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Subject + have/has + past participle + for (period) / since (point)", "e": "They have been married for twenty years."},
+    {"k": "-", "f": "Subject + haven't/hasn't + past participle + for / since", "e": "It hasn't rained since last summer."},
+    {"k": "?", "f": "How long + have/has + subject + past participle?", "e": "How long has your sister worked as a nurse?"}
+  ],
+  "table": {
+    "head": ["", "for + period", "since + starting point"],
+    "rows": [
+      ["Time", "for two hours", "since nine o'clock"],
+      ["Days", "for three days", "since Monday"],
+      ["Months/years", "for six months", "since January / since 2019"],
+      ["Events", "for a long time", "since I left school"],
+      ["Example", "I've known her for ten years.", "I've known her since 2016."]
+    ]
+  },
+  "signals": ["for", "since", "how long", "for ages", "for a long time", "since then", "ever since", "all my life"],
+  "examples": {
+    "pos": [
+      "I've worked at this hospital for five years.",
+      "We've been best friends since primary school.",
+      "She's played the violin since she was six.",
+      "My grandparents have lived in the same house for fifty years.",
+      "He's been in the meeting since ten o'clock.",
+      "They've had their dog for about a year.",
+      "I've wanted to visit Japan ever since I saw that documentary."
+    ],
+    "neg": [
+      "I haven't eaten anything since breakfast.",
+      "We haven't been on holiday for three years.",
+      "She hasn't spoken to her brother since the argument.",
+      "They haven't changed the menu for ages.",
+      "He hasn't driven a car since his accident.",
+      "I haven't checked my email for two days.",
+      "It hasn't snowed here since 2012."
+    ],
+    "q": [
+      "How long have you lived in this neighbourhood?",
+      "Have you known Sara for a long time?",
+      "How long has he been a teacher?",
+      "Has it been cold since Monday?",
+      "How long have they had that old sofa?",
+      "Have you worked here since the company opened?"
+    ]
+  },
+  "mistakes": [
+    {"w": "I live here since 2015.", "r": "I have lived here since 2015.", "why": "Use the Present Perfect for situations continuing up to now."},
+    {"w": "I know him for ten years.", "r": "I have known him for ten years.", "why": "Duration up to now needs the Present Perfect."},
+    {"w": "I've worked here since three years.", "r": "I've worked here for three years.", "why": "Use for with a period of time."},
+    {"w": "She's been ill for Monday.", "r": "She's been ill since Monday.", "why": "Use since with a starting point."},
+    {"w": "We've been married since ten years.", "r": "We've been married for ten years.", "why": "Ten years is a period, so use for."},
+    {"w": "How long do you study English?", "r": "How long have you studied English?", "why": "How long questions about duration to now use the Present Perfect."},
+    {"w": "I have lived here for 2010.", "r": "I have lived here since 2010.", "why": "2010 is a point in time: since."},
+    {"w": "He is working here since May.", "r": "He has worked here since May.", "why": "Don't use the Present Continuous with since for duration."},
+    {"w": "I haven't seen her since two weeks.", "r": "I haven't seen her for two weeks.", "why": "Two weeks is a period: for."},
+    {"w": "I've had this phone since a long time.", "r": "I've had this phone for a long time.", "why": "A long time is a period: for."},
+    {"w": "She has lived in Paris since she has been a child.", "r": "She has lived in Paris since she was a child.", "why": "After since, the event clause uses the Past Simple."},
+    {"w": "They've been here since two hours.", "r": "They've been here for two hours.", "why": "Use for with a length of time."},
+    {"w": "I've known her during five years.", "r": "I've known her for five years.", "why": "Use for, not during, for duration."},
+    {"w": "How long time have you lived here?", "r": "How long have you lived here?", "why": "The question is How long, without time."},
+    {"w": "It's raining since this morning.", "r": "It's been raining since this morning.", "why": "Since needs a perfect tense."},
+    {"w": "We've been friends from 2018.", "r": "We've been friends since 2018.", "why": "Use since, not from, with the Present Perfect."},
+    {"w": "I haven't eaten meat since I've moved here.", "r": "I haven't eaten meat since I moved here.", "why": "The since clause describes a past event: Past Simple."},
+    {"w": "Since how long do you work here?", "r": "How long have you worked here?", "why": "Ask How long + Present Perfect."},
+    {"w": "He has been a doctor for 2010.", "r": "He has been a doctor since 2010.", "why": "A year is a starting point: since."},
+    {"w": "I am waiting for you for an hour!", "r": "I have been waiting for you for an hour!", "why": "Duration up to now needs a perfect tense."}
+  ],
+  "tips": [
+    "For = how long (a length on a ruler). Since = when it started (a point on a calendar).",
+    "Test it: if you can add 'ago' to make it sensible (three years ago), you need for.",
+    "Never use the Present Simple with for/since for situations up to now: I've lived, not I live.",
+    "After since + event, use the Past Simple: since I left school, since we met.",
+    "Convert to check: for 5 years = since 2021 (if now is 2026)."
+  ],
+  "compare": [
+    {"a": "I've lived in Rome for two years.", "b": "I lived in Rome for two years.", "n": "I still live there versus I don't live there now."},
+    {"a": "She's worked here for six months.", "b": "She's worked here since June.", "n": "Same situation: a length of time versus the starting point."},
+    {"a": "I've known him since 2019.", "b": "I met him in 2019.", "n": "A continuing state up to now versus a single past event."}
+  ],
+  "quiz": [
+    {"q": "I've lived here ___ 2014.", "o": ["for", "since", "from", "during"], "a": 1, "why": "2014 is a starting point: since."},
+    {"q": "We've been friends ___ ten years.", "o": ["since", "ago", "for", "from"], "a": 2, "why": "Ten years is a period: for."},
+    {"q": "How long ___ you known your neighbours?", "o": ["have", "do", "are", "did"], "a": 0, "why": "How long + have + past participle."},
+    {"q": "Which sentence is correct?", "o": ["I know her since 2020.", "I am knowing her since 2020.", "I knew her since 2020.", "I've known her since 2020."], "a": 3, "why": "Present Perfect with since for a continuing state."},
+    {"q": "She hasn't called me ___ last week.", "o": ["for", "since", "ago", "until"], "a": 1, "why": "Last week is a starting point: since."},
+    {"q": "I haven't been to the cinema ___ ages.", "o": ["since", "ago", "from", "for"], "a": 3, "why": "Ages is a period: for."},
+    {"q": "He's been a vegetarian since he ___ a teenager.", "o": ["was", "has been", "is", "had been"], "a": 0, "why": "The since clause uses the Past Simple."},
+    {"q": "Which word fits? 'They've worked together ___ the company started.'", "o": ["for", "since", "during", "ago"], "a": 1, "why": "Since + clause describing the starting event."},
+    {"q": "Which sentence means she still lives in Berlin?", "o": ["She lived in Berlin for five years.", "She lives in Berlin five years.", "She has lived in Berlin for five years.", "She was living in Berlin for five years."], "a": 2, "why": "Present Perfect + for = still true now."},
+    {"q": "We ___ any rain since April.", "o": ["didn't have", "haven't had", "don't have", "aren't having"], "a": 1, "why": "Negative duration up to now: haven't had."},
+    {"q": "Which goes with 'for'?", "o": ["Monday", "2005", "my birthday", "three weeks"], "a": 3, "why": "Three weeks is a period."},
+    {"q": "Which goes with 'since'?", "o": ["six months", "a long time", "Christmas", "two hours"], "a": 2, "why": "Christmas is a point in time."},
+    {"q": "My dad ___ at the same company for thirty years.", "o": ["has worked", "works", "is working", "work"], "a": 0, "why": "Duration up to now: has worked."},
+    {"q": "Which question is correct?", "o": ["How long time do you live here?", "Since when you live here?", "How long have you lived here?", "How long you have lived here?"], "a": 2, "why": "How long + have + subject + past participle."},
+    {"q": "I've had this jacket ___ I was at university.", "o": ["since", "for", "from", "ago"], "a": 0, "why": "Since + clause (starting point)."},
+    {"q": "Which sentence is NOT correct?", "o": ["I've been here since noon.", "I've been here for an hour.", "I've been here since an hour.", "I've been here since lunch."], "a": 2, "why": "An hour is a period: for."},
+    {"q": "It's 2026. 'I've studied English since 2022' = 'I've studied English ___.'", "o": ["since four years", "four years ago", "for four years", "during four years"], "a": 2, "why": "From 2022 to 2026 is a period of four years."},
+    {"q": "She ___ her best friend since kindergarten.", "o": ["knows", "has known", "is knowing", "knew"], "a": 1, "why": "State continuing up to now: has known."},
+    {"q": "They haven't visited us ___ they moved to Canada.", "o": ["for", "during", "ago", "since"], "a": 3, "why": "Since + Past Simple clause."},
+    {"q": "I lived in Bukhara ___ two years, then I moved to Tashkent.", "o": ["since", "for", "from", "ago"], "a": 1, "why": "For a finished period, Past Simple + for."}
+  ],
+  "video": {
+    "hook": "Stopwatch or calendar? Your answer decides whether you say for or since.",
+    "story": "Meet two time-travelling twins. For carries a stopwatch everywhere: 'for ten minutes, for three years'. Since carries a calendar and points at one day: 'since Monday, since 2019'. One day they visit Grandma, who says: 'I've lived in this house for sixty years — since 1966!' The twins high-five. Same story, two different tools.",
+    "mnemonic": "For counts how long; since points where it started. Both need have or has.",
+    "outro": "For = length of time. Since = starting point. Both with the Present Perfect."
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "id": "present-perfect-vs-past-simple",
+  "title": "Present Perfect vs Past Simple",
+  "level": "B1",
+  "cat": "Tenses",
+  "summary": "The Past Simple describes finished actions at a specific past time; the Present Perfect connects past actions to now, without a finished time.",
+  "teacher": [
+    "If there is one choice that tells an examiner your English is really developing, it's this one: Present Perfect or Past Simple? Both talk about the past, so learners often mix them. But native speakers feel a clear difference. 'I've lost my wallet' is an urgent problem right now. 'I lost my wallet in 2019' is just a story. Understanding that feeling will make your speaking and writing far more precise.",
+    "Here is the central idea. The Past Simple is about the past as a finished place: the action happened at a specific time, and that time is over — yesterday, last week, in 2010, when I was a child. The Present Perfect looks at the past from now: the time is not stated, or it's unfinished (today, this year), or the action has a result or importance now. Ask yourself: is my focus on when it happened, or on its connection to now?",
+    "Let's build both side by side. Past Simple: subject + past form (worked, went), with did for negatives and questions: 'I didn't go', 'Did you go?' Present Perfect: subject + have/has + past participle: 'I've gone', 'I haven't gone', 'Have you gone?' A very natural pattern is to open with the Present Perfect and then continue with the Past Simple: 'I've been to Morocco.' 'Really? When did you go?' 'I went last spring.'",
+    "Now, the trickiest areas. Time words are your best signals: yesterday, ago, last, in + year and when-questions take the Past Simple; ever, never, yet, already, so far, since and for (to now) take the Present Perfect. Watch out for 'this morning': at 10 a.m. you might say 'I've had two coffees this morning', but at 4 p.m. that morning is finished, so you'd say 'I had two coffees this morning.' Also, people who are dead have finished lives: 'Shakespeare wrote 39 plays', not 'has written'.",
+    "My advice: whenever you tell someone your news, try the two-step pattern. Headline in the Present Perfect, details in the Past Simple. 'I've passed my driving test! I took it on Tuesday and I only made one small mistake.' Journalists do exactly the same, so read a few news articles and underline both tenses. You'll see the pattern everywhere, and soon you'll use it without thinking."
+  ],
+  "uses": [
+    {"t": "Past Simple: finished time", "d": "The action happened at a specific, finished time.", "e": "We moved to Tashkent in 2018."},
+    {"t": "Present Perfect: no time given", "d": "Experience or news where the time is not important.", "e": "I've met the President."},
+    {"t": "Present Perfect: unfinished time", "d": "Periods that include now: today, this week, this year.", "e": "I've had three meetings this week."},
+    {"t": "Present Perfect: result now", "d": "A past action with a visible present result.", "e": "Someone has eaten my sandwich!"},
+    {"t": "Headline + details", "d": "News in Present Perfect, then details in Past Simple.", "e": "There's been an accident on the motorway. It happened at about six."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Past Simple: subject + V2 | Present Perfect: subject + have/has + V3", "e": "I saw that film last year. / I've seen that film."},
+    {"k": "-", "f": "didn't + base verb | haven't/hasn't + V3", "e": "She didn't call yesterday. / She hasn't called yet."},
+    {"k": "?", "f": "Did + subject + base verb? | Have/Has + subject + V3?", "e": "Did you go out last night? / Have you ever been to Rome?"}
+  ],
+  "table": {
+    "head": ["", "Past Simple", "Present Perfect"],
+    "rows": [
+      ["Time", "finished: yesterday, last year, ago, in 2010", "unfinished or not stated: today, ever, yet, since"],
+      ["Focus", "when it happened", "connection to now"],
+      ["Question word", "When...?", "Have you ever...?"],
+      ["Example", "I lost my keys last week.", "I've lost my keys (and can't get in)."],
+      ["Life", "Einstein worked in Berlin.", "My dad has worked in three countries."]
+    ]
+  },
+  "signals": ["yesterday", "ago", "last week", "in 2015", "when", "ever", "never", "yet", "already", "so far"],
+  "examples": {
+    "pos": [
+      "I've finished the report. I sent it to the manager an hour ago.",
+      "She has visited Japan three times.",
+      "We bought this house in 2016.",
+      "Look! It has stopped raining.",
+      "My grandfather built this table when he was thirty.",
+      "I've drunk two litres of water today.",
+      "They got married last summer."
+    ],
+    "neg": [
+      "I haven't seen the new Batman film yet.",
+      "We didn't go anywhere last weekend.",
+      "He hasn't been to the gym this month.",
+      "She didn't answer when I called her yesterday.",
+      "They haven't decided on a date for the wedding.",
+      "I didn't know the answer in the exam.",
+      "My parents have never travelled abroad."
+    ],
+    "q": [
+      "Have you ever lost your passport?",
+      "When did you start your new job?",
+      "Has anyone seen my glasses?",
+      "Where did you go on holiday last year?",
+      "Have you finished your homework yet?",
+      "Did you enjoy the concert on Saturday?"
+    ]
+  },
+  "mistakes": [
+    {"w": "I have seen him yesterday.", "r": "I saw him yesterday.", "why": "Yesterday is finished time: Past Simple."},
+    {"w": "When have you arrived?", "r": "When did you arrive?", "why": "When asks for a specific time: Past Simple."},
+    {"w": "I lived here since 2010.", "r": "I have lived here since 2010.", "why": "Since + situation to now needs the Present Perfect."},
+    {"w": "Did you ever go to China?", "r": "Have you ever been to China?", "why": "Life experience questions use the Present Perfect (British English)."},
+    {"w": "We have moved here two years ago.", "r": "We moved here two years ago.", "why": "Ago always takes the Past Simple."},
+    {"w": "Shakespeare has written many plays.", "r": "Shakespeare wrote many plays.", "why": "His life is finished, so use the Past Simple."},
+    {"w": "I have been to Paris in 2019.", "r": "I went to Paris in 2019.", "why": "In + year is finished time."},
+    {"w": "I didn't finish my homework yet.", "r": "I haven't finished my homework yet.", "why": "Yet goes with the Present Perfect in British English."},
+    {"w": "Look! Someone broke the window. (seeing it now, no time)", "r": "Look! Someone has broken the window.", "why": "A present result with no time stated: Present Perfect."},
+    {"w": "Last night I have watched a great film.", "r": "Last night I watched a great film.", "why": "Last night is finished time."},
+    {"w": "I know her for five years.", "r": "I have known her for five years.", "why": "Duration up to now needs the Present Perfect."},
+    {"w": "Have you seen the match on Sunday?", "r": "Did you see the match on Sunday?", "why": "On Sunday is a finished time."},
+    {"w": "She has left the company in March.", "r": "She left the company in March.", "why": "In March is a specific finished time."},
+    {"w": "I've been to Spain. I've gone there in 2021.", "r": "I've been to Spain. I went there in 2021.", "why": "Details with a time use the Past Simple."},
+    {"w": "How long did you know your husband? (you are still married)", "r": "How long have you known your husband?", "why": "The situation continues now: Present Perfect."},
+    {"w": "When I was a child I have broken my arm.", "r": "When I was a child I broke my arm.", "why": "When I was a child is finished time."},
+    {"w": "Have you went to the bank?", "r": "Have you been to the bank?", "why": "Present Perfect needs the past participle."},
+    {"w": "I have finished it just now an hour ago.", "r": "I finished it an hour ago.", "why": "Ago requires the Past Simple."},
+    {"w": "This year I travelled a lot so far.", "r": "This year I've travelled a lot so far.", "why": "So far and this year (unfinished) need the Present Perfect."},
+    {"w": "My grandmother has been born in 1950.", "r": "My grandmother was born in 1950.", "why": "Birth is a finished event with a date."}
+  ],
+  "tips": [
+    "Ask: can I name a finished time? Yes = Past Simple. No, or it connects to now = Present Perfect.",
+    "Ago, yesterday, last, in 2010, when? = Past Simple, always.",
+    "Ever, never, yet, already, so far, since = Present Perfect (British English).",
+    "News pattern: headline in Present Perfect, details in Past Simple.",
+    "Dead people and finished periods of life take the Past Simple."
+  ],
+  "compare": [
+    {"a": "I've lost my phone.", "b": "I lost my phone last month.", "n": "I don't have it now (present result) versus a finished event with a time."},
+    {"a": "Have you seen Ali today?", "b": "Did you see Ali this morning? (it's now evening)", "n": "Today is unfinished; this morning is over."},
+    {"a": "He has worked here for ten years.", "b": "He worked here for ten years.", "n": "He still works here versus he no longer works here."},
+    {"a": "I've had a wonderful day.", "b": "I had a wonderful day yesterday.", "n": "The day is still going or just ending versus a finished day."}
+  ],
+  "quiz": [
+    {"q": "I ___ my keys. I can't get into the house.", "o": ["lost", "have lost", "lose", "had lose"], "a": 1, "why": "A present result: Present Perfect."},
+    {"q": "We ___ to Antalya last summer.", "o": ["have gone", "have been", "went", "go"], "a": 2, "why": "Last summer is finished time: Past Simple."},
+    {"q": "___ you ever ___ a snake?", "o": ["Did / touch", "Have / touched", "Do / touch", "Has / touched"], "a": 1, "why": "Ever + experience: Have you ever + V3."},
+    {"q": "When ___ you graduate?", "o": ["did", "have", "has", "are"], "a": 0, "why": "When asks for a specific time: Past Simple."},
+    {"q": "Which sentence is correct?", "o": ["I have met her two days ago.", "I met her two days ago.", "I've meet her two days ago.", "I meet her two days ago."], "a": 1, "why": "Ago takes the Past Simple."},
+    {"q": "Picasso ___ thousands of works of art.", "o": ["has created", "creates", "has create", "created"], "a": 3, "why": "Picasso is dead: his life is finished."},
+    {"q": "I ___ three cups of tea today, and it's only noon.", "o": ["drank", "have drunk", "drink", "had drunk"], "a": 1, "why": "Today is unfinished: Present Perfect."},
+    {"q": "She ___ here since January.", "o": ["has worked", "worked", "works", "is working"], "a": 0, "why": "Since + continuing situation: Present Perfect."},
+    {"q": "'Have you seen the new museum?' 'Yes, I ___ it last weekend.'", "o": ["have visited", "visit", "visited", "have visit"], "a": 2, "why": "Details with a finished time: Past Simple."},
+    {"q": "Which sentence is NOT correct?", "o": ["I've been to Paris.", "I went to Paris in 2020.", "I've been to Paris in 2020.", "Have you been to Paris?"], "a": 2, "why": "In 2020 is finished time; use went."},
+    {"q": "My grandparents ___ in 1965.", "o": ["have married", "got married", "have got married", "marry"], "a": 1, "why": "A specific year: Past Simple."},
+    {"q": "I ___ my homework yet.", "o": ["didn't finish", "don't finish", "haven't finished", "not finished"], "a": 2, "why": "Yet goes with the Present Perfect."},
+    {"q": "Breaking news: the Prime Minister ___ .", "o": ["has resigned yesterday", "has resigned", "resigns last week", "have resigned"], "a": 1, "why": "News headline without time: Present Perfect."},
+    {"q": "It's 5 p.m. 'I ___ a big breakfast this morning.'", "o": ["had", "have had", "have", "am having"], "a": 0, "why": "The morning is now finished: Past Simple."},
+    {"q": "How long ___ your husband? (you are still married)", "o": ["did you know", "do you know", "are you knowing", "have you known"], "a": 3, "why": "A state that continues now: Present Perfect."},
+    {"q": "I ___ my leg when I was ten.", "o": ["broke", "have broken", "break", "have broke"], "a": 0, "why": "When I was ten is finished time."},
+    {"q": "Which pair is correct? 'I ___ a new job! I ___ it on Monday.'", "o": ["got / have started", "have got / started", "have got / have started", "get / start"], "a": 1, "why": "Headline in Present Perfect, detail with time in Past Simple."},
+    {"q": "So far this year, we ___ four new clients.", "o": ["got", "get", "have got", "had got"], "a": 2, "why": "So far / this year: Present Perfect."},
+    {"q": "He ___ for that company for ten years, but now he works for himself.", "o": ["has worked", "worked", "works", "is working"], "a": 1, "why": "A finished period: he no longer works there."},
+    {"q": "Which question is correct?", "o": ["Did you finish yet?", "Have you seen the match last night?", "When have you seen it?", "Have you ever tried yoga?"], "a": 3, "why": "Ever + experience: Present Perfect."}
+  ],
+  "video": {
+    "hook": "Two sentences, same action, totally different feeling: 'I've lost my keys' and 'I lost my keys.' Why?",
+    "story": "Imagine a photo album and a mirror. The Past Simple is the album: 'I broke my arm in 2015.' Closed, finished, it has a date. The Present Perfect is the mirror: 'I've broken my arm!' — and you can see the cast right now. If you can stick a date on it, it goes in the album. If you see it in the mirror, it's Present Perfect.",
+    "mnemonic": "Got a date? Past Simple's great. Linked to now? Have/has shows how.",
+    "outro": "Finished time? Past Simple. Connection to now? Present Perfect."
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "id": "advanced-grammar-for-ielts-7",
+  "title": "Advanced grammar for IELTS 7+",
+  "level": "C2",
+  "cat": "Advanced & emphasis",
+  "summary": "A toolkit of complex structures (inversion, cleft sentences, mixed conditionals, participle clauses, reporting passives and relative clauses) that shows examiners a wide, accurate range of grammar.",
+  "teacher": [
+    "To score 7 or higher for Grammatical Range and Accuracy in IELTS, the band descriptors ask for 'a variety of complex structures' used 'flexibly', with frequent error-free sentences. In plain terms, examiners want to see that you can do more than write simple, safe sentences, but they also want those complex sentences to be correct. This lesson gives you a compact toolkit of high-impact structures that work naturally in both Writing and Speaking, without sounding memorised.",
+    "Here are the six power tools. First, negative inversion: 'Not only does pollution harm health, but it also damages the economy.' Second, cleft sentences for focus: 'What concerns me most is the cost.' Third, mixed conditionals: 'If governments had invested earlier, we would not be facing this crisis now.' Fourth, participle clauses: 'Having considered both views, I believe...' Fifth, reporting passives: 'It is often argued that...', 'Technology is thought to have...'. Sixth, non-defining relative clauses: 'Public transport, which is cheaper and greener, should be expanded.'",
+    "Let's look at how to build the trickiest ones. Negative inversion: negative adverbial + auxiliary + subject + verb: 'Rarely do we see such rapid change.' Mixed conditional: if + past perfect, would + base verb now. Participle clause: the subject of the participle must be the same as the main clause: 'Living in a big city, I understand the problem of traffic.' Reporting passive: It is + past participle + that, or subject + is + past participle + to-infinitive: 'Exercise is known to reduce stress.'",
+    "The biggest danger is forcing structures where they do not belong. An essay crammed with inversions sounds unnatural, and one wrong inversion can cost you more than a correct simple sentence. Aim for two or three complex structures per paragraph, mixed with clear simple sentences. Watch the classic errors: forgetting the auxiliary in inversion ('Not only it harms...'), dangling participles ('Walking home, the rain started'), and commas with relative clauses ('which' needs a comma when the information is extra).",
+    "Here is a practical plan. Choose one structure each day. Write three sentences about common IELTS topics: education, environment, technology, health, work. Then use it once in a speaking practice answer. After two weeks, these structures will appear naturally when you need them. Remember: accuracy first, range second. Band 7 is not about showing off; it is about showing control. You can absolutely get there."
+  ],
+  "uses": [
+    {"t": "Negative inversion", "d": "Emphasise a point after not only, rarely, never, seldom, under no circumstances.", "e": "Seldom have cities faced such serious housing shortages."},
+    {"t": "Cleft sentences", "d": "Focus attention with What ... is ... or It is ... that ...", "e": "It is the cost of living that worries young people most."},
+    {"t": "Mixed conditionals", "d": "Link a past cause to a present result, or vice versa.", "e": "If I had learned to code at school, I would have more career options now."},
+    {"t": "Participle clauses", "d": "Combine ideas concisely with -ing, -ed or having + past participle.", "e": "Having analysed the data, the researchers published their findings."},
+    {"t": "Reporting passives", "d": "Present opinions objectively: It is believed that / X is said to ...", "e": "Remote work is said to improve work-life balance."},
+    {"t": "Non-defining relative clauses", "d": "Add extra information with which, who or whose between commas.", "e": "Singapore, which has an excellent transport system, has very little traffic."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Not only + auxiliary + subject + verb, but ... also ...; What + clause + is + ...; Having + past participle, subject + verb", "e": "Not only does tourism create jobs, but it also funds local services."},
+    {"k": "-", "f": "Under no circumstances / At no time + auxiliary + subject + verb; If + past perfect, subject + would not + base verb", "e": "Under no circumstances should children be left alone online."},
+    {"k": "?", "f": "Is it + adjective + that ...? / What is it that ...? / Is X thought to + base verb?", "e": "What is it that makes some cities more liveable than others?"}
+  ],
+  "table": {
+    "head": ["", "Simple version", "Band 7+ version"],
+    "rows": [
+      ["Inversion", "Pollution harms health and the economy.", "Not only does pollution harm health, but it also damages the economy."],
+      ["Cleft", "The cost worries me.", "What worries me is the cost."],
+      ["Mixed conditional", "They didn't invest, so we have problems.", "Had they invested, we wouldn't have these problems now."],
+      ["Participle clause", "I read the report and then I changed my mind.", "Having read the report, I changed my mind."],
+      ["Reporting passive", "People say coffee is healthy.", "Coffee is said to be healthy."],
+      ["Relative clause", "Oslo is expensive. It is very safe.", "Oslo, which is very safe, is also expensive."]
+    ]
+  },
+  "signals": ["not only", "rarely", "seldom", "under no circumstances", "what ... is", "it is ... that", "had ...", "having", "it is believed that", "which"],
+  "examples": {
+    "pos": [
+      "Not only does online learning save time, but it also reduces costs.",
+      "What young people need most is affordable housing.",
+      "Had the city invested in cycle lanes, traffic would be lighter today.",
+      "Having grown up in a small village, I appreciate a quiet lifestyle.",
+      "It is widely believed that technology has made people less patient.",
+      "Electric cars, which produce no exhaust emissions, are becoming increasingly popular.",
+      "Rarely do governments manage to balance growth and sustainability."
+    ],
+    "neg": [
+      "At no time should safety be sacrificed for profit.",
+      "If I hadn't moved abroad, I wouldn't speak English so fluently now.",
+      "It is not money that makes people happy, but meaningful relationships.",
+      "Not having been told about the changes, many staff felt frustrated.",
+      "What we should not do is ignore the views of local residents.",
+      "The policy is not thought to have had any significant effect.",
+      "Never before has the gap between rich and poor been so wide."
+    ],
+    "q": [
+      "Is it really technology that is to blame for poor concentration?",
+      "What is it that motivates people to volunteer?",
+      "Would cities be cleaner now if cars had been banned years ago?",
+      "Is social media thought to affect teenagers' self-esteem?",
+      "Why is it that some countries recycle far more than others?",
+      "Had you known about the risks, would you have invested?"
+    ]
+  },
+  "mistakes": [
+    {"w": "Not only pollution harms health, but it also damages crops.", "r": "Not only does pollution harm health, but it also damages crops.", "why": "After not only at the start, invert with an auxiliary."},
+    {"w": "Rarely we see such generosity.", "r": "Rarely do we see such generosity.", "why": "Negative adverbs at the start need auxiliary + subject."},
+    {"w": "Walking to work, the rain started.", "r": "Walking to work, I got caught in the rain.", "why": "The participle's subject must be the main subject."},
+    {"w": "If I would have studied harder, I would be a doctor now.", "r": "If I had studied harder, I would be a doctor now.", "why": "Use past perfect in the if-clause, not would have."},
+    {"w": "What I need it is more time.", "r": "What I need is more time.", "why": "Don't add it in a what-cleft."},
+    {"w": "It is believed that coffee to be healthy.", "r": "Coffee is believed to be healthy. / It is believed that coffee is healthy.", "why": "Use either It ... that + clause or subject + to-infinitive."},
+    {"w": "London which is very expensive attracts many tourists.", "r": "London, which is very expensive, attracts many tourists.", "why": "Non-defining relative clauses need commas."},
+    {"w": "Having finish the essay, I submitted it.", "r": "Having finished the essay, I submitted it.", "why": "Having + past participle."},
+    {"w": "Under no circumstances you should share your password.", "r": "Under no circumstances should you share your password.", "why": "Invert after under no circumstances."},
+    {"w": "It is the government who should to act.", "r": "It is the government that should act.", "why": "No to after should; that is preferred for institutions."},
+    {"w": "Never I have seen such a beautiful city.", "r": "Never have I seen such a beautiful city.", "why": "Invert: have + I."},
+    {"w": "Technology is said that it improves productivity.", "r": "Technology is said to improve productivity.", "why": "Subject + is said + to-infinitive."},
+    {"w": "Had I knew, I would have helped.", "r": "Had I known, I would have helped.", "why": "Had + past participle."},
+    {"w": "Being a cheap option, many students choose buses.", "r": "Being a cheap option, buses are popular with students.", "why": "The participle must describe the main subject."},
+    {"w": "My brother, that lives in Dubai, is an engineer.", "r": "My brother, who lives in Dubai, is an engineer.", "why": "That is not used in non-defining relative clauses."},
+    {"w": "Not only it is cheap, but also it is fast.", "r": "Not only is it cheap, but it is also fast.", "why": "Invert after not only; place also after the auxiliary."},
+    {"w": "What makes me angry are the noise.", "r": "What makes me angry is the noise.", "why": "A singular complement takes is."},
+    {"w": "If she had taken the job, she would live in Paris since 2020.", "r": "If she had taken the job, she would have been living in Paris since 2020.", "why": "Since + duration needs a perfect continuous form."},
+    {"w": "Only after the meeting I realised my mistake.", "r": "Only after the meeting did I realise my mistake.", "why": "Only after + time phrase triggers inversion."},
+    {"w": "Exercise is known reducing stress.", "r": "Exercise is known to reduce stress.", "why": "Reporting passive + to-infinitive."}
+  ],
+  "tips": [
+    "Accuracy beats range: one correct complex sentence is worth more than three broken ones.",
+    "Aim for two or three complex structures per paragraph, mixed with clear simple sentences.",
+    "Inversion = question word order: Not only DOES it..., Rarely HAVE we..., Under no circumstances SHOULD you...",
+    "Before writing a participle clause, check that the subject in your head is the subject of the main clause.",
+    "Learn three ready frames for introductions: It is widely argued that..., What is often overlooked is..., Not only does X..., but it also..."
+  ],
+  "compare": [
+    {"a": "If I had saved money, I would have bought a car.", "b": "If I had saved money, I would own a car now.", "n": "Third conditional (past result) versus mixed conditional (present result)."},
+    {"a": "Students who work part-time get lower grades.", "b": "Students, who work part-time, get lower grades.", "n": "Without commas: only some students; with commas: all students work part-time."},
+    {"a": "People believe that diet affects mood.", "b": "Diet is believed to affect mood.", "n": "Active, personal statement versus objective reporting passive."}
+  ],
+  "quiz": [
+    {"q": "Not only ___ save money, but it also protects the planet.", "o": ["recycling does", "does recycling", "recycling", "is recycling"], "a": 1, "why": "Inversion: auxiliary + subject after not only."},
+    {"q": "___ the report, the manager called a meeting.", "o": ["Having read", "Have read", "Had reading", "To have reading"], "a": 0, "why": "Having + past participle for an earlier action."},
+    {"q": "What concerns scientists most ___ the speed of change.", "o": ["are", "it is", "is", "being"], "a": 2, "why": "What-cleft + is + singular complement."},
+    {"q": "If I had chosen engineering, I ___ more money now.", "o": ["would have earned", "will earn", "had earned", "would earn"], "a": 3, "why": "Mixed conditional: past condition, present result."},
+    {"q": "Coffee is thought ___ memory.", "o": ["improving", "to improve", "that improves", "improve"], "a": 1, "why": "Reporting passive + to-infinitive."},
+    {"q": "Which sentence is correct?", "o": ["Rarely do politicians admit mistakes.", "Rarely politicians admit mistakes.", "Rarely politicians do admit mistakes.", "Rarely admit politicians mistakes."], "a": 0, "why": "Rarely + auxiliary + subject + verb."},
+    {"q": "Under no circumstances ___ use your phone during the exam.", "o": ["you should", "you must", "should you", "should"], "a": 2, "why": "Negative inversion: should + you."},
+    {"q": "Tokyo, ___ is the world's largest city, has an efficient metro.", "o": ["that", "where", "who", "which"], "a": 3, "why": "Non-defining relative clause about a thing: which."},
+    {"q": "Which sentence has a dangling participle?", "o": ["Living abroad, I learned to cook.", "Driving to work, the traffic was terrible.", "Having finished, she left.", "Tired, he went to bed."], "a": 1, "why": "The traffic was not driving to work."},
+    {"q": "It ___ widely believed that exercise improves mood.", "o": ["is", "has", "does", "being"], "a": 0, "why": "It is + past participle + that."},
+    {"q": "___ I known about the strike, I would have taken a taxi.", "o": ["If", "Should", "Had", "Were"], "a": 2, "why": "Inverted third conditional: Had + subject + past participle."},
+    {"q": "It is not technology ___ is the problem, but how we use it.", "o": ["what", "who", "which it", "that"], "a": 3, "why": "It-cleft: It is ... that."},
+    {"q": "Which is a correct non-defining relative clause?", "o": ["My boss that is Canadian is kind.", "My boss, who is Canadian, is kind.", "My boss who, is Canadian is kind.", "My boss, that is Canadian, is kind."], "a": 1, "why": "Commas plus who; that is not allowed."},
+    {"q": "Never before ___ so many people worked from home.", "o": ["have", "did", "had been", "has"], "a": 0, "why": "Never before + have + subject + past participle."},
+    {"q": "The minister is reported ___ last night.", "o": ["to resign", "resigning", "to have resigned", "that resigned"], "a": 2, "why": "Past action: to have + past participle."},
+    {"q": "Which is the strongest IELTS opening sentence?", "o": ["Pollution is bad.", "Many people think pollution is bad.", "Pollution is very very bad for us.", "It is widely acknowledged that pollution poses a serious threat to public health."], "a": 3, "why": "It uses a reporting passive and precise vocabulary."},
+    {"q": "Only when the results arrived ___ the scale of the problem.", "o": ["we understood", "did we understand", "we did understand", "understood we"], "a": 1, "why": "Only when + clause triggers inversion in the main clause."},
+    {"q": "___ by the noise, she moved to a quieter flat.", "o": ["Disturbed", "Disturbing", "Having disturbing", "To disturb"], "a": 0, "why": "Passive participle clause: she was disturbed."},
+    {"q": "If she weren't so shy, she ___ the job interview last week.", "o": ["will pass", "would pass", "would have passed", "had passed"], "a": 2, "why": "Mixed conditional: present condition, past result."},
+    {"q": "Which sentence is correct?", "o": ["What I find interesting it is history.", "What I find interesting are history.", "What I find interesting history is.", "What I find interesting is history."], "a": 3, "why": "What-cleft + is + complement, no extra it."}
+  ],
+  "video": {
+    "hook": "Band 6 writes 'Pollution is bad.' Band 8 writes 'Not only does pollution...' Ready to upgrade?",
+    "story": "Think of grammar as a toolbox. Band 6 candidates bring only a hammer: simple sentences, bang, bang, bang. Band 7+ candidates open the box: a screwdriver for inversion, pliers for participle clauses, a spirit level for cleft sentences. But here's the twist: the examiner doesn't reward the biggest box; they reward the builder whose shelf doesn't fall down.",
+    "mnemonic": "Invert, cleft, mix, participle, report, relate: six tools to make your band great!",
+    "outro": "Range impresses, accuracy wins: use complex grammar with control."
+  }
+}

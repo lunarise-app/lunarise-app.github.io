@@ -1,0 +1,488 @@
+{
+  "id": "zero-article",
+  "title": "Zero article",
+  "level": "A2",
+  "cat": "Articles & determiners",
+  "summary": "The zero article means using no article at all before a noun, usually for general ideas, plural or uncountable things in general, names, languages, meals and many fixed phrases.",
+  "teacher": [
+    "Here is a secret that surprises many learners: sometimes the best article is no article at all. When you say 'I love coffee' or 'Children need sleep', you don't use 'a' or 'the'. This empty space is called the zero article. Many languages handle this differently, so learners often add an extra 'the' where English speakers don't. Fix this and your English will immediately sound cleaner.",
+    "What does the zero article mean? Mostly, it means 'in general'. 'Dogs are loyal' is about all dogs, everywhere. 'Water is important' is about water as a substance. Compare this with 'The dogs next door are noisy', where we mean specific dogs. So when you talk about a whole category, a plural noun or an uncountable noun with no article is the natural choice.",
+    "How do you build it? Simply put the noun on its own. This works with plural countable nouns (books, cars, teachers) and uncountable nouns (music, money, information). It does not work with a singular countable noun on its own: you can't say 'I have car'. A singular countable noun needs 'a', 'the', 'my' or another determiner. That single rule prevents many mistakes.",
+    "Now the fixed uses. We usually use no article with people's names (Maria), most countries and cities (Japan, London), languages (Arabic), school subjects (maths), meals (lunch), sports (tennis), days and months (on Monday, in May), and transport after 'by' (by bus, by train). We also say 'go to bed', 'at home', 'at work' and 'go to school' when we mean the normal purpose of the place.",
+    "My advice is to listen for the silence. When you hear native speakers say 'Kids love games' or 'I'll see you after work', notice that there is nothing before the noun. Try writing five sentences about things you like in general, with no article at all. Little by little, you'll stop adding that extra 'the', and your English will flow."
+  ],
+  "uses": [
+    {
+      "t": "Plural nouns in general",
+      "d": "Talking about a whole group, not specific members.",
+      "e": "Teachers work very hard."
+    },
+    {
+      "t": "Uncountable nouns in general",
+      "d": "Substances and abstract ideas in a general sense.",
+      "e": "Money can't buy happiness."
+    },
+    {
+      "t": "Names, cities and most countries",
+      "d": "Proper nouns usually have no article.",
+      "e": "Aziz lives in Samarkand."
+    },
+    {
+      "t": "Languages, subjects, sports",
+      "d": "These are normally used without an article.",
+      "e": "She teaches chemistry and plays volleyball."
+    },
+    {
+      "t": "Meals, days, months",
+      "d": "Times and meals in general take no article.",
+      "e": "We have lunch at one on Fridays."
+    },
+    {
+      "t": "Fixed phrases",
+      "d": "Expressions like by bus, at home, go to bed.",
+      "e": "I usually go to work by metro."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Subject + verb + plural / uncountable noun (no article)",
+      "e": "I drink tea every morning."
+    },
+    {
+      "k": "-",
+      "f": "Subject + don't/doesn't + verb + plural / uncountable noun",
+      "e": "My son doesn't like vegetables."
+    },
+    {
+      "k": "?",
+      "f": "Do/Does + subject + verb + plural / uncountable noun?",
+      "e": "Do you play football at weekends?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "Zero article",
+      "With the"
+    ],
+    "rows": [
+      [
+        "General vs specific",
+        "Flowers need water.",
+        "The flowers in my garden need water."
+      ],
+      [
+        "Meals",
+        "We had dinner at eight.",
+        "The dinner at the wedding was amazing."
+      ],
+      [
+        "Places with purpose",
+        "He is at school.",
+        "Mum went to the school to meet the teacher."
+      ],
+      [
+        "Transport",
+        "I came by bus.",
+        "I took the bus at 7:15."
+      ],
+      [
+        "Languages",
+        "She speaks Korean.",
+        "the Korean language"
+      ]
+    ]
+  },
+  "signals": [
+    "in general",
+    "by (bus/car/train)",
+    "at home / at work",
+    "go to bed",
+    "on Monday",
+    "in July",
+    "for breakfast / lunch / dinner",
+    "most people"
+  ],
+  "examples": {
+    "pos": [
+      "Bananas are full of energy.",
+      "My cousin studies medicine in Bukhara.",
+      "Most people check social media every day.",
+      "We usually have breakfast at seven.",
+      "He goes to work by bike when the weather is good.",
+      "Exercise is good for both body and mind.",
+      "I was born in October."
+    ],
+    "neg": [
+      "Cats don't like cold water.",
+      "I don't eat meat on weekdays.",
+      "She doesn't watch television during the week.",
+      "We didn't have dinner until ten last night.",
+      "Students don't pay for public transport here.",
+      "He isn't at home at the moment.",
+      "Children shouldn't drink energy drinks."
+    ],
+    "q": [
+      "Do you like jazz?",
+      "Does your brother speak Turkish?",
+      "What time do you go to bed?",
+      "Is chess popular in your country?",
+      "How do you usually get to university, by bus or by car?",
+      "Did you have lunch at work today?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "The life is too short.",
+      "r": "Life is too short.",
+      "why": "Life in general takes no article."
+    },
+    {
+      "w": "I like the animals.",
+      "r": "I like animals.",
+      "why": "Plural nouns in general need no article."
+    },
+    {
+      "w": "She speaks the French fluently.",
+      "r": "She speaks French fluently.",
+      "why": "Languages take no article."
+    },
+    {
+      "w": "We have the lunch at noon.",
+      "r": "We have lunch at noon.",
+      "why": "Meals in general take no article."
+    },
+    {
+      "w": "He plays the football every Sunday.",
+      "r": "He plays football every Sunday.",
+      "why": "Sports take no article."
+    },
+    {
+      "w": "I came here by the taxi.",
+      "r": "I came here by taxi.",
+      "why": "By + transport takes no article."
+    },
+    {
+      "w": "I have car.",
+      "r": "I have a car.",
+      "why": "A singular countable noun can't stand alone."
+    },
+    {
+      "w": "She is doctor.",
+      "r": "She is a doctor.",
+      "why": "Jobs are singular countable nouns, so they need a or an."
+    },
+    {
+      "w": "My favourite subject is the history.",
+      "r": "My favourite subject is history.",
+      "why": "School subjects take no article."
+    },
+    {
+      "w": "I'm going to the bed now.",
+      "r": "I'm going to bed now.",
+      "why": "Go to bed is a fixed phrase."
+    },
+    {
+      "w": "He is at the home today.",
+      "r": "He is at home today.",
+      "why": "At home takes no article."
+    },
+    {
+      "w": "I'll see you on the Monday.",
+      "r": "I'll see you on Monday.",
+      "why": "Days of the week take no article."
+    },
+    {
+      "w": "The money isn't everything.",
+      "r": "Money isn't everything.",
+      "why": "Money in general takes no article."
+    },
+    {
+      "w": "My birthday is in the June.",
+      "r": "My birthday is in June.",
+      "why": "Months take no article."
+    },
+    {
+      "w": "I live in the Tashkent.",
+      "r": "I live in Tashkent.",
+      "why": "Cities take no article."
+    },
+    {
+      "w": "The children need love and attention in general.",
+      "r": "Children need love and attention in general.",
+      "why": "All children in general: no article."
+    },
+    {
+      "w": "She goes to the work at eight.",
+      "r": "She goes to work at eight.",
+      "why": "Go to work takes no article."
+    },
+    {
+      "w": "The coffee keeps me awake.",
+      "r": "Coffee keeps me awake.",
+      "why": "Coffee as a substance in general takes no article."
+    },
+    {
+      "w": "I visited France and the Italy.",
+      "r": "I visited France and Italy.",
+      "why": "Most country names take no article."
+    },
+    {
+      "w": "Is a music important to you?",
+      "r": "Is music important to you?",
+      "why": "Music is uncountable; it never takes a."
+    }
+  ],
+  "tips": [
+    "General plural or uncountable noun? Leave the article out: Dogs bark. Sugar is sweet.",
+    "A singular countable noun is never alone: a car, the car, my car, never just car.",
+    "Learn the 'no-article family': names, languages, meals, sports, days, months, by bus, at home.",
+    "If you can add 'in general' to the sentence, you probably need zero article."
+  ],
+  "compare": [
+    {
+      "a": "Students work hard.",
+      "b": "The students in my group work hard.",
+      "n": "All students in general versus a specific group."
+    },
+    {
+      "a": "He's in hospital.",
+      "b": "He's in the hospital visiting a friend.",
+      "n": "As a patient (purpose) versus just the building (British English)."
+    },
+    {
+      "a": "I had lunch at noon.",
+      "b": "The lunch was excellent.",
+      "n": "A meal in general versus one particular meal."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "___ is very important for good health.",
+      "o": [
+        "The sleep",
+        "A sleep",
+        "Sleep",
+        "Sleeps"
+      ],
+      "a": 2,
+      "why": "Sleep in general: no article."
+    },
+    {
+      "q": "My sister teaches ___ at a secondary school.",
+      "o": [
+        "maths",
+        "the maths",
+        "a maths",
+        "an maths"
+      ],
+      "a": 0,
+      "why": "School subjects take no article."
+    },
+    {
+      "q": "We usually travel ___ .",
+      "o": [
+        "by the train",
+        "by a train",
+        "by train",
+        "by trains"
+      ],
+      "a": 2,
+      "why": "By + transport has no article."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "I have dog.",
+        "I have a dog.",
+        "I have the dog in general.",
+        "I have dogs a."
+      ],
+      "a": 1,
+      "why": "A singular countable noun needs an article."
+    },
+    {
+      "q": "___ are usually afraid of the dark.",
+      "o": [
+        "The small children in general",
+        "A small children",
+        "Small children",
+        "Small child"
+      ],
+      "a": 2,
+      "why": "General plural: no article."
+    },
+    {
+      "q": "What time do you have ___ ?",
+      "o": [
+        "the dinner",
+        "dinner",
+        "a dinner",
+        "dinners"
+      ],
+      "a": 1,
+      "why": "Meals take no article."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "She speaks Japanese.",
+        "She speaks the Japanese.",
+        "She speaks a Japanese.",
+        "She speaks Japaneses."
+      ],
+      "a": 0,
+      "why": "Languages take no article."
+    },
+    {
+      "q": "I'm tired. I'm going to ___ .",
+      "o": [
+        "the bed",
+        "a bed",
+        "beds",
+        "bed"
+      ],
+      "a": 3,
+      "why": "Go to bed is a fixed phrase."
+    },
+    {
+      "q": "He plays ___ on Saturdays.",
+      "o": [
+        "the tennis",
+        "tennis",
+        "a tennis",
+        "tennises"
+      ],
+      "a": 1,
+      "why": "Sports take no article."
+    },
+    {
+      "q": "___ in my garden are dying.",
+      "o": [
+        "Flowers",
+        "The flowers",
+        "A flowers",
+        "Flower"
+      ],
+      "a": 1,
+      "why": "In my garden makes them specific, so use the."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "I was born in the May.",
+        "I was born in a May.",
+        "I was born in May.",
+        "I was born at May."
+      ],
+      "a": 2,
+      "why": "Months take no article."
+    },
+    {
+      "q": "My dad is at ___ right now, so call him later.",
+      "o": [
+        "a work",
+        "the work",
+        "works",
+        "work"
+      ],
+      "a": 3,
+      "why": "At work is a fixed phrase."
+    },
+    {
+      "q": "___ can't buy happiness.",
+      "o": [
+        "Money",
+        "The money",
+        "A money",
+        "Moneys"
+      ],
+      "a": 0,
+      "why": "Money in general: no article."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "We live in the Canada.",
+        "We live in Canada.",
+        "We live in a Canada.",
+        "We live at Canada."
+      ],
+      "a": 1,
+      "why": "Most countries take no article."
+    },
+    {
+      "q": "I don't drink ___ after six o'clock.",
+      "o": [
+        "the coffee in general",
+        "a coffee in general",
+        "coffees",
+        "coffee"
+      ],
+      "a": 3,
+      "why": "Coffee in general: no article."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "See you on the Friday!",
+        "See you on a Friday!",
+        "See you on Friday!",
+        "See you in Friday!"
+      ],
+      "a": 2,
+      "why": "Days take no article and use on."
+    },
+    {
+      "q": "___ is my favourite kind of music.",
+      "o": [
+        "The jazz",
+        "Jazz",
+        "A jazz",
+        "Jazzes"
+      ],
+      "a": 1,
+      "why": "Music styles in general take no article."
+    },
+    {
+      "q": "Which noun can NOT stand alone without an article?",
+      "o": [
+        "water",
+        "bread",
+        "information",
+        "apple"
+      ],
+      "a": 3,
+      "why": "Apple is singular countable, so it needs a determiner."
+    },
+    {
+      "q": "Is your son still at ___ ?",
+      "o": [
+        "school",
+        "the school",
+        "a school",
+        "schools"
+      ],
+      "a": 0,
+      "why": "At school (as a student) takes no article."
+    },
+    {
+      "q": "___ are more expensive than they used to be.",
+      "o": [
+        "The houses in general",
+        "A houses",
+        "House",
+        "Houses"
+      ],
+      "a": 3,
+      "why": "Houses in general: plural with no article."
+    }
+  ],
+  "video": {
+    "hook": "What if I told you the best article in English is sometimes... nothing at all?",
+    "story": "Meet Mr The, a very eager little word. He jumps in front of every noun: 'the life', 'the money', 'the football'. But each time, the nouns push him away and say, 'Sorry, we're talking about the whole world here, not one special thing!' Poor Mr The learns his lesson: when it's general, he waits quietly outside.",
+    "mnemonic": "General and wide? Leave 'the' outside!",
+    "outro": "Talking in general? Plural or uncountable noun, and no article. Silence is golden."
+  }
+}

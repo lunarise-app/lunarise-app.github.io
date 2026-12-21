@@ -1,0 +1,481 @@
+{
+  "id": "some-any",
+  "title": "Some / any",
+  "level": "A2",
+  "cat": "Articles & determiners",
+  "summary": "Some and any talk about an unspecified amount of something: some is mainly for positive sentences and offers, any for negatives and most questions.",
+  "teacher": [
+    "Imagine you open your fridge before cooking dinner. You might say, 'There's some cheese, but there aren't any eggs.' Then you call your flatmate: 'Have we got any milk?' In thirty seconds you have used 'some' and 'any' three times. These two words help you talk about amounts when the exact number isn't important, and they appear in shops, kitchens, offices and classrooms every day.",
+    "What do they mean? Both mean 'an amount of' or 'a number of', but we don't say exactly how much. We use them with uncountable nouns (some water, any money) and plural countable nouns (some apples, any questions). We don't normally use them with a singular countable noun: we say 'a sandwich', not 'some sandwich', when we mean one.",
+    "Here is the basic rule. Use 'some' in positive sentences: 'I've got some good news.' Use 'any' in negative sentences: 'We don't have any bread.' Use 'any' in most questions: 'Are there any tickets left?' This simple pattern covers most of the situations you will meet at this level.",
+    "Now the special cases. Use 'some' in questions when you offer or request something, because you expect the answer 'yes': 'Would you like some tea?', 'Can I have some water, please?' Use 'any' in positive sentences when it means 'it doesn't matter which': 'Take any seat you like.' And remember 'no' = 'not any': 'There's no sugar' means 'There isn't any sugar'.",
+    "My tip is to play a kitchen game. Open your fridge or cupboard and describe it in English: 'There's some rice. There isn't any butter. Are there any onions?' Do this a few times and the pattern will become automatic. You're doing really well, so keep practising with real objects around you."
+  ],
+  "uses": [
+    {
+      "t": "Some in positive sentences",
+      "d": "An amount that isn't exact.",
+      "e": "I bought some vegetables at the market."
+    },
+    {
+      "t": "Any in negative sentences",
+      "d": "Zero amount after not.",
+      "e": "There aren't any seats left on the train."
+    },
+    {
+      "t": "Any in normal questions",
+      "d": "When we don't know the answer.",
+      "e": "Do you have any brothers or sisters?"
+    },
+    {
+      "t": "Some in offers and requests",
+      "d": "When we expect or hope for 'yes'.",
+      "e": "Would you like some cake?"
+    },
+    {
+      "t": "Any meaning 'it doesn't matter which'",
+      "d": "Used in positive sentences for free choice.",
+      "e": "You can call me any time."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Subject + verb + some + plural / uncountable noun",
+      "e": "We need some eggs for the recipe."
+    },
+    {
+      "k": "-",
+      "f": "Subject + negative verb + any + plural / uncountable noun",
+      "e": "I don't have any cash on me."
+    },
+    {
+      "k": "?",
+      "f": "Auxiliary + subject + verb + any + noun? (offers: some)",
+      "e": "Is there any coffee left?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "Some",
+      "Any"
+    ],
+    "rows": [
+      [
+        "Positive",
+        "I have some friends in London.",
+        "(choice) Ask any student."
+      ],
+      [
+        "Negative",
+        "—",
+        "I don't have any friends there."
+      ],
+      [
+        "Question",
+        "(offer) Would you like some juice?",
+        "Have you got any friends there?"
+      ],
+      [
+        "Uncountable",
+        "some water",
+        "any water"
+      ],
+      [
+        "Plural",
+        "some books",
+        "any books"
+      ]
+    ]
+  },
+  "signals": [
+    "There is / There are",
+    "Would you like ...?",
+    "Can I have ...?",
+    "not",
+    "Have you got ...?",
+    "Is there / Are there ...?"
+  ],
+  "examples": {
+    "pos": [
+      "I've got some photos from the trip to show you.",
+      "There are some interesting courses at the library this month.",
+      "She gave me some good advice about my CV.",
+      "We need to buy some bread on the way home.",
+      "Some of my classmates are coming to the party.",
+      "You can choose any colour you like.",
+      "I put some sugar in your tea."
+    ],
+    "neg": [
+      "There isn't any milk in the fridge.",
+      "I don't have any plans for the weekend.",
+      "He didn't make any mistakes in the test.",
+      "We haven't got any homework tonight.",
+      "They didn't give us any information about the delay.",
+      "She doesn't need any help with the project.",
+      "There weren't any taxis at the station."
+    ],
+    "q": [
+      "Do you have any questions?",
+      "Are there any good restaurants near here?",
+      "Would you like some water?",
+      "Did you buy any souvenirs in Istanbul?",
+      "Can I have some more rice, please?",
+      "Is there any news about the job?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "I don't have some money.",
+      "r": "I don't have any money.",
+      "why": "Use any in negative sentences."
+    },
+    {
+      "w": "There are any apples on the table.",
+      "r": "There are some apples on the table.",
+      "why": "Use some in positive sentences."
+    },
+    {
+      "w": "Would you like any coffee?",
+      "r": "Would you like some coffee?",
+      "why": "Offers use some."
+    },
+    {
+      "w": "Have you got some brothers?",
+      "r": "Have you got any brothers?",
+      "why": "Normal questions use any."
+    },
+    {
+      "w": "I'd like some sandwich, please.",
+      "r": "I'd like a sandwich, please.",
+      "why": "One singular countable item takes a, not some."
+    },
+    {
+      "w": "There isn't no milk.",
+      "r": "There isn't any milk.",
+      "why": "Don't use two negatives; use not + any."
+    },
+    {
+      "w": "Can I have any water, please?",
+      "r": "Can I have some water, please?",
+      "why": "Requests use some."
+    },
+    {
+      "w": "She didn't buy some vegetables.",
+      "r": "She didn't buy any vegetables.",
+      "why": "After didn't, use any."
+    },
+    {
+      "w": "We have any time before the film.",
+      "r": "We have some time before the film.",
+      "why": "Positive sentence: some."
+    },
+    {
+      "w": "Are there some messages for me?",
+      "r": "Are there any messages for me?",
+      "why": "A real question where you don't know: any."
+    },
+    {
+      "w": "I need some informations.",
+      "r": "I need some information.",
+      "why": "Information is uncountable: no -s."
+    },
+    {
+      "w": "He hasn't got some friends here.",
+      "r": "He hasn't got any friends here.",
+      "why": "Negative sentence: any."
+    },
+    {
+      "w": "There are some milk in the jug.",
+      "r": "There is some milk in the jug.",
+      "why": "Uncountable nouns take is."
+    },
+    {
+      "w": "Is there any eggs?",
+      "r": "Are there any eggs?",
+      "why": "Plural eggs needs are."
+    },
+    {
+      "w": "I don't want nothing to eat.",
+      "r": "I don't want anything to eat.",
+      "why": "Not + any-word; avoid double negatives."
+    },
+    {
+      "w": "I've got some brother and two sisters.",
+      "r": "I've got a brother and two sisters.",
+      "why": "One singular countable noun takes a, not some."
+    },
+    {
+      "w": "There aren't some chairs in the room.",
+      "r": "There aren't any chairs in the room.",
+      "why": "Negative: any."
+    },
+    {
+      "w": "I've got any good news for you!",
+      "r": "I've got some good news for you!",
+      "why": "Positive: some."
+    },
+    {
+      "w": "Did you have some problems finding us?",
+      "r": "Did you have any problems finding us?",
+      "why": "A neutral question: any."
+    },
+    {
+      "w": "We didn't see any animal at the zoo.",
+      "r": "We didn't see any animals at the zoo.",
+      "why": "Use any with a plural countable noun."
+    }
+  ],
+  "tips": [
+    "Some = yes world (positive, offers, requests). Any = no world (negatives) and question world.",
+    "Would you like...? and Can I have...? always take some.",
+    "Use a/an, not some, for one singular countable thing: a sandwich, an orange.",
+    "No = not any: There's no time = There isn't any time."
+  ],
+  "compare": [
+    {
+      "a": "Would you like some tea?",
+      "b": "Do you have any tea?",
+      "n": "An offer (expecting yes) versus a real question."
+    },
+    {
+      "a": "There isn't any sugar.",
+      "b": "There's no sugar.",
+      "n": "Same meaning; no is a little stronger and more direct."
+    },
+    {
+      "a": "Take some sweets.",
+      "b": "Take any sweet you like.",
+      "n": "An amount versus free choice of which one."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "There's ___ juice in the fridge.",
+      "o": [
+        "some",
+        "any",
+        "a",
+        "an"
+      ],
+      "a": 0,
+      "why": "Positive sentence: some."
+    },
+    {
+      "q": "We don't have ___ bread.",
+      "o": [
+        "some",
+        "a",
+        "any",
+        "an"
+      ],
+      "a": 2,
+      "why": "Negative sentence: any."
+    },
+    {
+      "q": "Would you like ___ biscuits?",
+      "o": [
+        "any",
+        "some",
+        "a",
+        "an"
+      ],
+      "a": 1,
+      "why": "Offers use some."
+    },
+    {
+      "q": "Are there ___ good films on TV tonight?",
+      "o": [
+        "a",
+        "an",
+        "some",
+        "any"
+      ],
+      "a": 3,
+      "why": "A real question: any."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "I haven't got some money.",
+        "I haven't got any money.",
+        "I haven't got a money.",
+        "I haven't got no money."
+      ],
+      "a": 1,
+      "why": "Negative + any."
+    },
+    {
+      "q": "Can I have ___ water, please?",
+      "o": [
+        "any",
+        "a",
+        "some",
+        "an"
+      ],
+      "a": 2,
+      "why": "Requests use some."
+    },
+    {
+      "q": "She didn't make ___ mistakes.",
+      "o": [
+        "any",
+        "some",
+        "a",
+        "no"
+      ],
+      "a": 0,
+      "why": "After didn't, use any."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "There is some apples.",
+        "There are some apples.",
+        "There are any apples.",
+        "There is any apples."
+      ],
+      "a": 1,
+      "why": "Plural apples: are + some."
+    },
+    {
+      "q": "I'd like ___ orange, please.",
+      "o": [
+        "some",
+        "any",
+        "an",
+        "a"
+      ],
+      "a": 2,
+      "why": "One singular countable item: an."
+    },
+    {
+      "q": "You can sit in ___ chair you like.",
+      "o": [
+        "some",
+        "a",
+        "an",
+        "any"
+      ],
+      "a": 3,
+      "why": "Any = it doesn't matter which."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Is there any milk?",
+        "Are there any milk?",
+        "Is there some milks?",
+        "Are there a milk?"
+      ],
+      "a": 0,
+      "why": "Milk is uncountable: is there any."
+    },
+    {
+      "q": "I've got ___ great news!",
+      "o": [
+        "any",
+        "some",
+        "a",
+        "an"
+      ],
+      "a": 1,
+      "why": "Positive sentence; news is uncountable."
+    },
+    {
+      "q": "There aren't ___ buses after midnight.",
+      "o": [
+        "some",
+        "a",
+        "any",
+        "no"
+      ],
+      "a": 2,
+      "why": "Not + any."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "We need any eggs.",
+        "We need some egg.",
+        "We need a eggs.",
+        "We need some eggs."
+      ],
+      "a": 3,
+      "why": "Positive + plural: some eggs."
+    },
+    {
+      "q": "Did you buy ___ souvenirs?",
+      "o": [
+        "any",
+        "a",
+        "an",
+        "no"
+      ],
+      "a": 0,
+      "why": "A neutral question: any."
+    },
+    {
+      "q": "There's ___ sugar left at all. We need to buy more.",
+      "o": [
+        "any",
+        "no",
+        "some",
+        "a"
+      ],
+      "a": 1,
+      "why": "No = not any; we need more."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "I don't want nothing.",
+        "I don't want any.",
+        "I don't want some.",
+        "I want not any."
+      ],
+      "a": 1,
+      "why": "Negative + any; no double negative."
+    },
+    {
+      "q": "Have you got ___ pets?",
+      "o": [
+        "some",
+        "a",
+        "an",
+        "any"
+      ],
+      "a": 3,
+      "why": "A real question: any."
+    },
+    {
+      "q": "Which is an offer?",
+      "o": [
+        "Do you have any coffee?",
+        "There isn't any coffee.",
+        "Would you like some coffee?",
+        "We haven't got any coffee."
+      ],
+      "a": 2,
+      "why": "Would you like + some = offer."
+    },
+    {
+      "q": "He gave me ___ useful information.",
+      "o": [
+        "some",
+        "any",
+        "an",
+        "a"
+      ],
+      "a": 0,
+      "why": "Positive sentence, uncountable noun: some."
+    }
+  ],
+  "video": {
+    "hook": "Your fridge is talking to you. Can you understand it with just two little words, some and any?",
+    "story": "Meet two shop assistants. Sunny Some always smiles and says yes: 'We have some bread! Would you like some cake?' Grumpy Any only appears when things are missing or uncertain: 'We don't have any eggs. Do you have any coupons?' Sunny lives in happy sentences and offers. Grumpy lives in negatives and questions.",
+    "mnemonic": "Some says 'Yes, please!' Any asks or says 'No cheese!'",
+    "outro": "Some for positives and offers. Any for negatives and questions. Simple as that!"
+  }
+}

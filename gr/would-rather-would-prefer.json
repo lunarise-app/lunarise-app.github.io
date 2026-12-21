@@ -1,0 +1,483 @@
+{
+  "id": "would-rather-would-prefer",
+  "title": "Would rather / would prefer",
+  "level": "B1",
+  "cat": "Modals",
+  "summary": "Would rather and would prefer express what we want more than something else in a particular situation: I'd rather walk; I'd prefer to stay in.",
+  "teacher": [
+    "Imagine a colleague asks, 'Shall we get a taxi or take the bus?' You could just say 'Bus', but a polite, natural speaker says, 'I'd rather take the bus' or 'I'd prefer to take the bus.' These two expressions are the friendly, grown-up way to share your choices. You will use them in restaurants, in meetings, when planning trips and whenever someone offers you options.",
+    "Both expressions mean 'I want this more than that, in this situation.' They are about a specific choice now or in the future, not a general taste. Compare 'I prefer tea' (a general preference, always true) with 'I'd prefer tea, please' (what I want right now). The 'would' makes the sentence softer and more polite, which is why waiters and hosts hear it all day.",
+    "Now the structure, because the two expressions behave differently. Would rather is followed by the bare infinitive, with no 'to': 'I'd rather stay at home.' To mention the other option, use 'than': 'I'd rather walk than drive.' Would prefer is followed by 'to' + infinitive or by a noun: 'I'd prefer to stay at home' or 'I'd prefer a window seat.' For the other option we say 'rather than': 'I'd prefer to walk rather than drive.' The negatives are 'I'd rather not go' and 'I'd prefer not to go.'",
+    "Here is the tricky part that impresses examiners. When you want ANOTHER person to do something, would rather takes a subject + past simple: 'I'd rather you didn't smoke here.' The meaning is present, but the verb is past. Would prefer uses an object + to-infinitive: 'I'd prefer you not to smoke here.' In everyday speech, natives almost always use the short form 'I'd', and 'I'd rather not' on its own is a very common polite way to refuse.",
+    "My advice: practise with simple everyday choices. Tonight, ask yourself questions like 'Would I rather cook or order food?' and answer in full sentences. Remember the two key differences: no 'to' after rather, and 'to' after prefer. Get those right and you will sound polite, confident and very natural."
+  ],
+  "uses": [
+    {
+      "t": "Choosing between options",
+      "d": "Say which option you want more in a specific situation.",
+      "e": "I'd rather take the train than fly."
+    },
+    {
+      "t": "Polite requests and offers",
+      "d": "Answer offers politely in shops, restaurants and at home.",
+      "e": "I'd prefer a glass of water, thanks."
+    },
+    {
+      "t": "Polite refusals",
+      "d": "Say no gently without giving a long reason.",
+      "e": "Thanks for the invitation, but I'd rather not."
+    },
+    {
+      "t": "Wanting someone else to act",
+      "d": "Would rather + subject + past simple for another person's action.",
+      "e": "I'd rather you called me before you come over."
+    },
+    {
+      "t": "Asking about preferences",
+      "d": "Offer someone a choice in a polite way.",
+      "e": "Would you prefer to meet on Monday or Tuesday?"
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Subject + would ('d) rather + base verb (than ...) / Subject + would prefer + to-infinitive or noun",
+      "e": "I'd rather stay in tonight. / I'd prefer to stay in tonight."
+    },
+    {
+      "k": "-",
+      "f": "Subject + would rather not + base verb / Subject + would prefer not + to-infinitive",
+      "e": "She'd rather not talk about it. / She'd prefer not to talk about it."
+    },
+    {
+      "k": "?",
+      "f": "Would + subject + rather + base verb? / Would + subject + prefer + to-infinitive or noun?",
+      "e": "Would you rather watch a film or go out?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "would rather",
+      "would prefer"
+    ],
+    "rows": [
+      [
+        "+ verb",
+        "I'd rather go.",
+        "I'd prefer to go."
+      ],
+      [
+        "- verb",
+        "I'd rather not go.",
+        "I'd prefer not to go."
+      ],
+      [
+        "+ noun",
+        "I'd rather have tea.",
+        "I'd prefer tea."
+      ],
+      [
+        "other option",
+        "... rather walk than drive",
+        "... prefer to walk rather than drive"
+      ],
+      [
+        "another person",
+        "I'd rather you stayed.",
+        "I'd prefer you to stay."
+      ]
+    ]
+  },
+  "signals": [
+    "than",
+    "rather than",
+    "instead",
+    "or",
+    "I'd rather not",
+    "if you don't mind",
+    "to be honest"
+  ],
+  "examples": {
+    "pos": [
+      "I'd rather work from home on Fridays.",
+      "We'd prefer to book a hotel near the beach.",
+      "She'd rather send an email than make a phone call.",
+      "I'd prefer an aisle seat, please.",
+      "My parents would rather live in the countryside than in the city.",
+      "I'd rather you told me the truth.",
+      "He'd prefer to start the meeting a bit later."
+    ],
+    "neg": [
+      "I'd rather not discuss my salary.",
+      "They'd prefer not to travel at night.",
+      "She'd rather not eat anything spicy before the exam.",
+      "We'd prefer not to share our personal data with the app.",
+      "I'd rather you didn't post that photo online.",
+      "He'd rather not drive in this heavy rain.",
+      "I'd prefer you not to call me after ten o'clock."
+    ],
+    "q": [
+      "Would you rather have pizza or pasta tonight?",
+      "Would you prefer to sit inside or outside?",
+      "Where would you rather go on holiday this summer?",
+      "Would your team prefer an online meeting?",
+      "Would you rather I picked you up from the station?",
+      "Which hotel would you prefer to stay in?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "I'd rather to stay at home.",
+      "r": "I'd rather stay at home.",
+      "why": "Would rather is followed by the bare infinitive, without to."
+    },
+    {
+      "w": "I'd prefer stay at home.",
+      "r": "I'd prefer to stay at home.",
+      "why": "Would prefer needs to + infinitive."
+    },
+    {
+      "w": "I'd rather walk that drive.",
+      "r": "I'd rather walk than drive.",
+      "why": "Use than, not that, to compare the two options."
+    },
+    {
+      "w": "I'd rather don't go.",
+      "r": "I'd rather not go.",
+      "why": "The negative is rather not + base verb."
+    },
+    {
+      "w": "I'd prefer to not go.",
+      "r": "I'd prefer not to go.",
+      "why": "Not goes before to in the standard negative."
+    },
+    {
+      "w": "I'd rather you don't smoke here.",
+      "r": "I'd rather you didn't smoke here.",
+      "why": "With another subject, would rather takes the past simple."
+    },
+    {
+      "w": "I'd prefer that you to stay.",
+      "r": "I'd prefer you to stay.",
+      "why": "Use object + to-infinitive after would prefer, without that."
+    },
+    {
+      "w": "I'd rather going by train.",
+      "r": "I'd rather go by train.",
+      "why": "Use the base verb, not the -ing form, after would rather."
+    },
+    {
+      "w": "I'd prefer going by train than by car.",
+      "r": "I'd prefer to go by train rather than by car.",
+      "why": "Would prefer + to-infinitive uses rather than for the other option."
+    },
+    {
+      "w": "Would you rather to have tea or coffee?",
+      "r": "Would you rather have tea or coffee?",
+      "why": "No to after rather in questions either."
+    },
+    {
+      "w": "Do you rather walk or take a taxi?",
+      "r": "Would you rather walk or take a taxi?",
+      "why": "Rather needs would, not do."
+    },
+    {
+      "w": "I rather stay here.",
+      "r": "I'd rather stay here.",
+      "why": "Don't forget would ('d) before rather."
+    },
+    {
+      "w": "She'd rather to not come.",
+      "r": "She'd rather not come.",
+      "why": "Rather not + base verb, with no to."
+    },
+    {
+      "w": "I'd prefer you calling me later.",
+      "r": "I'd prefer you to call me later.",
+      "why": "Would prefer + object + to-infinitive, not -ing."
+    },
+    {
+      "w": "I'd rather you will come early tomorrow.",
+      "r": "I'd rather you came early tomorrow.",
+      "why": "Use the past simple, even for future meaning."
+    },
+    {
+      "w": "I'd prefer a coffee than a tea.",
+      "r": "I'd prefer a coffee rather than a tea.",
+      "why": "After would prefer, use rather than before the second option."
+    },
+    {
+      "w": "He'd rather staying in bed.",
+      "r": "He'd rather stay in bed.",
+      "why": "Would rather + base verb."
+    },
+    {
+      "w": "Would you prefer meet at six?",
+      "r": "Would you prefer to meet at six?",
+      "why": "Would prefer needs to before the verb."
+    },
+    {
+      "w": "I'd rather not to answer that.",
+      "r": "I'd rather not answer that.",
+      "why": "No to after rather not."
+    },
+    {
+      "w": "We'd rather you stay with us.",
+      "r": "We'd rather you stayed with us.",
+      "why": "Would rather + another subject uses the past simple."
+    }
+  ],
+  "tips": [
+    "Rather is rude to 'to': it never takes it. Prefer is polite to 'to': it always invites it.",
+    "Pair them with their partners: rather ... than; prefer ... rather than.",
+    "For other people, use rather + past: I'd rather you left. The verb looks past, but the meaning is now.",
+    "Use 'I'd rather not' on its own as a short, polite way to refuse.",
+    "In speech, always contract: I'd, you'd, she'd. It sounds far more natural."
+  ],
+  "compare": [
+    {
+      "a": "I prefer tea.",
+      "b": "I'd prefer tea, please.",
+      "n": "Prefer = a general taste; would prefer = what I want in this situation."
+    },
+    {
+      "a": "I'd rather go home.",
+      "b": "I'd rather you went home.",
+      "n": "Same subject: base verb; another subject: past simple."
+    },
+    {
+      "a": "I'd rather walk than take the bus.",
+      "b": "I'd prefer to walk rather than take the bus.",
+      "n": "Same meaning, different structure: rather + base verb vs prefer + to."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "I'd rather ___ at home tonight.",
+      "o": [
+        "to stay",
+        "staying",
+        "stay",
+        "stayed"
+      ],
+      "a": 2,
+      "why": "Would rather + base verb."
+    },
+    {
+      "q": "I'd prefer ___ a taxi.",
+      "o": [
+        "to take",
+        "take",
+        "taking",
+        "took"
+      ],
+      "a": 0,
+      "why": "Would prefer + to-infinitive."
+    },
+    {
+      "q": "She'd rather walk ___ drive.",
+      "o": [
+        "that",
+        "then",
+        "as",
+        "than"
+      ],
+      "a": 3,
+      "why": "Would rather ... than."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "I'd rather don't go.",
+        "I'd rather not go.",
+        "I'd rather not to go.",
+        "I'd not rather go."
+      ],
+      "a": 1,
+      "why": "The negative is would rather not + base verb."
+    },
+    {
+      "q": "I'd rather you ___ your shoes off inside.",
+      "o": [
+        "take",
+        "will take",
+        "taking",
+        "took"
+      ],
+      "a": 3,
+      "why": "Would rather + another subject + past simple."
+    },
+    {
+      "q": "We'd prefer ___ to the meeting.",
+      "o": [
+        "not to go",
+        "to not going",
+        "don't go",
+        "not go"
+      ],
+      "a": 0,
+      "why": "Would prefer not + to-infinitive."
+    },
+    {
+      "q": "Would you rather ___ fish or chicken?",
+      "o": [
+        "to have",
+        "have",
+        "having",
+        "had"
+      ],
+      "a": 1,
+      "why": "No to after rather in questions."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "I'd prefer you to wait here.",
+        "I'd prefer you wait here to.",
+        "I'd prefer that you to wait here.",
+        "I'd prefer you waiting here to."
+      ],
+      "a": 0,
+      "why": "Would prefer + object + to-infinitive."
+    },
+    {
+      "q": "'Do you want to come to the party?' 'Thanks, but I'd rather ___.'",
+      "o": [
+        "no",
+        "don't",
+        "not",
+        "not to"
+      ],
+      "a": 2,
+      "why": "I'd rather not is a short polite refusal."
+    },
+    {
+      "q": "I'd prefer to cycle ___ take the car.",
+      "o": [
+        "than",
+        "rather than",
+        "that",
+        "instead"
+      ],
+      "a": 1,
+      "why": "Would prefer to ... rather than ..."
+    },
+    {
+      "q": "Which sentence describes a choice right now, not a general taste?",
+      "o": [
+        "I prefer cats.",
+        "I like coffee.",
+        "I'd prefer coffee, please.",
+        "I love jazz."
+      ],
+      "a": 2,
+      "why": "Would prefer is for a specific situation."
+    },
+    {
+      "q": "My boss would rather we ___ the report by Friday.",
+      "o": [
+        "finish",
+        "finished",
+        "will finish",
+        "to finish"
+      ],
+      "a": 1,
+      "why": "Past simple after would rather + another subject."
+    },
+    {
+      "q": "He ___ rather watch football than tennis.",
+      "o": [
+        "does",
+        "is",
+        "would",
+        "will"
+      ],
+      "a": 2,
+      "why": "The expression is would rather."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "I'd rather going out.",
+        "I'd prefer go out.",
+        "I'd rather to go out.",
+        "I'd prefer to go out."
+      ],
+      "a": 3,
+      "why": "Would prefer + to-infinitive."
+    },
+    {
+      "q": "I'd rather you ___ tell anyone about this.",
+      "o": [
+        "didn't",
+        "don't",
+        "not",
+        "won't"
+      ],
+      "a": 0,
+      "why": "Negative past simple after would rather + subject."
+    },
+    {
+      "q": "Would you prefer ___ window seat?",
+      "o": [
+        "to",
+        "a",
+        "than",
+        "rather"
+      ],
+      "a": 1,
+      "why": "Would prefer can be followed by a noun."
+    },
+    {
+      "q": "Which word completes both? 'I'd ___ stay.' 'Would you ___ leave now?'",
+      "o": [
+        "prefer",
+        "like",
+        "want",
+        "rather"
+      ],
+      "a": 3,
+      "why": "Only rather takes a bare infinitive in both."
+    },
+    {
+      "q": "They'd prefer ___ their holiday in June.",
+      "o": [
+        "take",
+        "to take",
+        "taking",
+        "took"
+      ],
+      "a": 1,
+      "why": "Would prefer + to-infinitive."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "I'd rather you come tomorrow.",
+        "I'd rather you will come tomorrow.",
+        "I'd rather you came tomorrow.",
+        "I'd rather you to come tomorrow."
+      ],
+      "a": 2,
+      "why": "Past simple form with present or future meaning."
+    },
+    {
+      "q": "'Shall we eat out?' 'I'd ___ cook at home, actually.'",
+      "o": [
+        "prefer",
+        "rather",
+        "like",
+        "better"
+      ],
+      "a": 1,
+      "why": "I'd rather + base verb cook."
+    }
+  ],
+  "video": {
+    "hook": "Pizza or sushi? Beach or mountains? How do you choose politely in English without sounding like a robot?",
+    "story": "Two cats sit at a fancy café. Rather the cat hates the letter 'to' and flicks it off the table: 'I'd rather stay.' Prefer the cat loves 'to' and hugs it: 'I'd prefer to stay.' When the waiter asks Rather if the dog can join, Rather sighs, 'I'd rather he didn't.' Past tense, present mood: very classy cat.",
+    "mnemonic": "Rather says no to 'to'; Prefer needs 'to' to go.",
+    "outro": "I'd rather + verb, I'd prefer + to + verb. Choose politely, sound natural."
+  }
+}

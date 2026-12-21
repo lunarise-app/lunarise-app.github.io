@@ -1,0 +1,124 @@
+{
+  "id": "subject-pronouns",
+  "title": "Subject pronouns",
+  "level": "A1",
+  "cat": "Basics",
+  "summary": "Subject pronouns (I, you, he, she, it, we, they) replace a noun as the person or thing that does the action of the verb.",
+  "teacher": [
+    "Imagine telling a story about your friend Malika without pronouns: 'Malika woke up late. Malika ran to the bus. Malika missed it.' It sounds strange, doesn't it? Subject pronouns save us from repeating names: 'Malika woke up late. She ran to the bus. She missed it.' They are among the first and most frequent words in English, and they make your speech smooth and natural.",
+    "A subject pronoun takes the place of the subject, which is the person or thing doing the action, usually before the verb. English has seven: I (the speaker), you (the listener, one or many), he (a man or boy), she (a woman or girl), it (a thing, an animal or an idea), we (I and other people) and they (more than one person or thing). They can also be used for one person whose gender we don't know.",
+    "Using them is a two-step process. First, decide who or what you are talking about. Second, put the right pronoun before the verb: 'My laptop is old. It is very slow.' 'My parents live in Namangan. They are teachers.' In English, I is always a capital letter, wherever it appears in the sentence. And unlike some languages, English almost always needs the subject; you cannot simply drop it.",
+    "Now the tricky points. Use it for weather, time and distance: 'It's raining', 'It's six o'clock', 'It's two kilometres.' Use they for a person when you don't know or don't want to say their gender: 'Someone called. They left a message.' Pets can be he or she if you know them well. Don't repeat the subject: say 'My brother is a doctor', not 'My brother he is a doctor.' And in polite English, we put ourselves last: 'My friend and I', not 'I and my friend.'",
+    "Here's a simple exercise: write six sentences about the people and things in your life, then replace every name with the right pronoun. Read them aloud and listen to how smooth they sound. Once these seven little words feel automatic, every other part of English grammar becomes easier. You're making great progress!"
+  ],
+  "uses": [
+    {"t": "Replacing a name", "d": "To avoid repeating a person's name.", "e": "Tom is my neighbour. He works at the airport."},
+    {"t": "Talking about things", "d": "It and they replace objects, animals and ideas.", "e": "I love this jacket. It is so warm."},
+    {"t": "Including yourself", "d": "We means the speaker plus other people.", "e": "My classmates and I are nervous. We have an exam today."},
+    {"t": "Empty it", "d": "It as a subject for weather, time, distance and dates.", "e": "It's freezing outside."},
+    {"t": "Singular they", "d": "They for one person of unknown or unstated gender.", "e": "If a customer calls, tell them they can email us."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Subject pronoun + verb + rest of the sentence", "e": "She speaks Russian and English."},
+    {"k": "-", "f": "Subject pronoun + auxiliary + not + verb", "e": "They don't live here any more."},
+    {"k": "?", "f": "Auxiliary / be + subject pronoun + verb?", "e": "Are we late?"}
+  ],
+  "table": {
+    "head": ["", "Singular", "Plural"],
+    "rows": [
+      ["1st person", "I", "we"],
+      ["2nd person", "you", "you"],
+      ["3rd person", "he / she / it (they)", "they"]
+    ]
+  },
+  "signals": ["I", "you", "he", "she", "it", "we", "they"],
+  "examples": {
+    "pos": [
+      "I live with my grandparents.",
+      "My sister is a designer. She works from home.",
+      "We usually have lunch in the canteen.",
+      "This app is great. It helps me learn new words.",
+      "My cousins are visiting. They arrive tomorrow.",
+      "It's half past seven.",
+      "You speak English very well."
+    ],
+    "neg": [
+      "I don't eat meat.",
+      "He isn't at home right now.",
+      "It doesn't work without a password.",
+      "We aren't ready yet.",
+      "They don't understand the rules.",
+      "She can't come to the party.",
+      "You don't need a ticket for children."
+    ],
+    "q": [
+      "Do you like spicy food?",
+      "Is she your new manager?",
+      "Where do they live?",
+      "Does it have a camera?",
+      "Are we in the right queue?",
+      "Can he swim?"
+    ]
+  },
+  "mistakes": [
+    {"w": "Me am a student.", "r": "I am a student.", "why": "Use the subject pronoun I before the verb."},
+    {"w": "Him works in a bank.", "r": "He works in a bank.", "why": "Him is an object pronoun; the subject is he."},
+    {"w": "My mother she is a nurse.", "r": "My mother is a nurse.", "why": "Don't repeat the subject with a pronoun."},
+    {"w": "i like music.", "r": "I like music.", "why": "The pronoun I is always a capital letter."},
+    {"w": "Is raining today.", "r": "It's raining today.", "why": "English needs it as the subject for weather."},
+    {"w": "Us are friends.", "r": "We are friends.", "why": "The subject form is we, not us."},
+    {"w": "Them are very kind.", "r": "They are very kind.", "why": "The subject form is they, not them."},
+    {"w": "My phone is old. She is very slow.", "r": "My phone is old. It is very slow.", "why": "Use it for things."},
+    {"w": "Me and my friend went to the cinema.", "r": "My friend and I went to the cinema.", "why": "Use I as a subject and put yourself last."},
+    {"w": "Her is my best friend.", "r": "She is my best friend.", "why": "The subject form is she."},
+    {"w": "My parents are kind. He are teachers.", "r": "My parents are kind. They are teachers.", "why": "Use they for more than one person."},
+    {"w": "Is five o'clock.", "r": "It's five o'clock.", "why": "Time needs it as the subject."},
+    {"w": "Are very tired.", "r": "We are very tired.", "why": "English sentences need a subject pronoun."},
+    {"w": "The children they are playing.", "r": "The children are playing.", "why": "Don't use a noun and a pronoun for the same subject."},
+    {"w": "I and Sara are classmates.", "r": "Sara and I are classmates.", "why": "Politely, put I last."},
+    {"w": "This book is great. They are about space.", "r": "This book is great. It is about space.", "why": "One book is it, not they."},
+    {"w": "Do like you coffee?", "r": "Do you like coffee?", "why": "In questions, the subject pronoun goes after the auxiliary."},
+    {"w": "Where lives he?", "r": "Where does he live?", "why": "Use does + subject + verb in questions."},
+    {"w": "My sister is a doctor. He works at night.", "r": "My sister is a doctor. She works at night.", "why": "Use she for a woman or girl."},
+    {"w": "The weather is nice. Is sunny.", "r": "The weather is nice. It's sunny.", "why": "Use it as the subject for weather."}
+  ],
+  "tips": [
+    "Subject pronouns come before the verb; object pronouns (me, him, us) come after it.",
+    "I is always capital, even in the middle of a sentence.",
+    "Never leave the subject out: It's cold, not Is cold.",
+    "Say 'my friend and I' as a subject: be polite and put yourself last."
+  ],
+  "compare": [
+    {"a": "She called me.", "b": "I called her.", "n": "She and I are subjects; me and her are objects."},
+    {"a": "It's a great idea.", "b": "They're great ideas.", "n": "It for one thing, they for more than one."},
+    {"a": "Someone left their bag. They'll come back for it.", "b": "Sara left her bag. She'll come back for it.", "n": "Singular they when we don't know the person; she when we do."}
+  ],
+  "quiz": [
+    {"q": "My brother is a chef. ___ cooks amazing food.", "o": ["He", "Him", "His", "It"], "a": 0, "why": "He replaces my brother as the subject."},
+    {"q": "___ am from Tashkent.", "o": ["Me", "My", "I", "Mine"], "a": 2, "why": "I is the subject pronoun before am."},
+    {"q": "This laptop is new. ___ is very fast.", "o": ["She", "It", "He", "They"], "a": 1, "why": "Use it for things."},
+    {"q": "My friends and I love football. ___ play every Sunday.", "o": ["They", "Us", "Our", "We"], "a": 3, "why": "My friends and I = we."},
+    {"q": "Which sentence is correct?", "o": ["Is very hot today.", "It's very hot today.", "Its very hot today.", "Very hot today it."], "a": 1, "why": "Weather needs the subject it."},
+    {"q": "___ are my favourite shoes.", "o": ["They", "Them", "It", "Their"], "a": 0, "why": "Plural subject: they."},
+    {"q": "Which sentence is correct?", "o": ["Me and Ali are cousins.", "Ali and me are cousins.", "I and Ali are cousins.", "Ali and I are cousins."], "a": 3, "why": "Use I as a subject and put yourself last."},
+    {"q": "Is Anna at work? No, ___ is at home.", "o": ["her", "she", "it", "hers"], "a": 1, "why": "She is the subject form."},
+    {"q": "___ is ten minutes to the station.", "o": ["This", "There", "It", "He"], "a": 2, "why": "Distance and time use it as the subject."},
+    {"q": "Which sentence is correct?", "o": ["My dad he drives a taxi.", "My dad drives a taxi.", "Him drives a taxi.", "My dad him drives a taxi."], "a": 1, "why": "Don't repeat the subject."},
+    {"q": "Excuse me, are ___ the new teacher?", "o": ["you", "your", "yours", "yourself"], "a": 0, "why": "You is the subject pronoun after are."},
+    {"q": "Someone called for you, but ___ didn't leave a name.", "o": ["it", "them", "their", "they"], "a": 3, "why": "Singular they for a person of unknown gender."},
+    {"q": "Which sentence is correct?", "o": ["Us are late!", "We are late!", "Our are late!", "Ours are late!"], "a": 1, "why": "We is the subject form."},
+    {"q": "The children are tired. ___ want to go to bed.", "o": ["Them", "It", "They", "Their"], "a": 2, "why": "Plural people: they."},
+    {"q": "'Where's Sam?' '___ 's in the kitchen.'", "o": ["He", "Him", "His", "Her"], "a": 0, "why": "He is the subject form for a man."},
+    {"q": "Which word is NOT a subject pronoun?", "o": ["she", "we", "they", "them"], "a": 3, "why": "Them is an object pronoun."},
+    {"q": "Do ___ want a cup of tea, Grandma?", "o": ["your", "yours", "you", "yourself"], "a": 2, "why": "You is the subject in the question."},
+    {"q": "Which sentence is correct?", "o": ["Love this song.", "I love this song.", "Me love this song.", "My love this song."], "a": 1, "why": "The sentence needs the subject pronoun I."},
+    {"q": "My grandmother is eighty, but ___ still goes swimming.", "o": ["she", "her", "it", "he"], "a": 0, "why": "She replaces my grandmother."},
+    {"q": "The meeting is long. ___ starts at nine and finishes at one.", "o": ["They", "He", "She", "It"], "a": 3, "why": "One thing (a meeting) is it."}
+  ],
+  "video": {
+    "hook": "What do you call seven tiny words that appear in almost every English sentence? Superheroes.",
+    "story": "Meet the Pronoun Squad. I is the leader, always standing tall in capitals. You talks to everyone. He and She take turns. It does the weather report every morning: 'It's sunny!' We is a big group hug, and They are the cool kids across the street. Whenever a name gets tired of being repeated, the Squad jumps in and saves the sentence.",
+    "mnemonic": "I, you, he, she, it, we, they: subjects lead the way!",
+    "outro": "Before the verb, choose your hero: I, you, he, she, it, we or they."
+  }
+}

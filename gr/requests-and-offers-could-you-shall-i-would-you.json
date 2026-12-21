@@ -1,0 +1,491 @@
+{
+  "id": "requests-and-offers-could-you-shall-i-would-you",
+  "title": "Requests and offers: could you, shall I, would you",
+  "level": "A2",
+  "cat": "Modals",
+  "summary": "We use Can/Could/Would you...? to ask people to do things, and Shall I...?, Can I...? or Would you like...? to offer help or things politely.",
+  "teacher": [
+    "Being polite in English is not about long, complicated sentences. It's about choosing the right small words. Compare 'Give me the salt' with 'Could you pass the salt, please?' The second one sounds warm and respectful, and people will be much happier to help you. In shops, offices, hotels and homes, requests and offers are everywhere, so this lesson will make your everyday English much more pleasant.",
+    "There are two directions. A request means you want someone else to do something: 'Could you help me with this box?' An offer means you want to do something for someone, or give them something: 'Shall I carry that?' or 'Would you like a cup of tea?' For requests, we use Can you (informal), Could you (polite) and Would you (polite, sometimes a little formal). For offers, we use Shall I, Can I, I'll and Would you like.",
+    "The form is simple: modal + you/I + base verb. 'Could you open the door?' 'Shall I open the door?' 'Would you open the door, please?' With Would you like, use a noun or to + verb: 'Would you like some water?' 'Would you like to join us?' Be careful: Would you mind is followed by -ing: 'Would you mind closing the window?' And remember, the answer to 'Would you mind...?' is 'No, not at all' when you agree!",
+    "Here are some natural answers. To agree to a request: 'Sure', 'Of course', 'No problem', 'Yes, certainly.' To refuse politely: 'I'm sorry, I can't right now' or 'I'm afraid I'm busy.' To accept an offer: 'Yes, please, that would be great.' To refuse an offer: 'No, thanks, I'm fine.' Adding please at the end or after the subject makes everything softer: 'Could you please send me the file?'",
+    "Let's practise in three places: a restaurant, the office and a friend's house. Make one request and one offer in each. 'Could you bring the bill, please?' 'Shall I order for both of us?' Say them aloud with a smile; your tone matters as much as your grammar. With these phrases, people will love helping you. Would you like to try the quiz now?"
+  ],
+  "uses": [
+    {
+      "t": "Informal requests (Can you...?)",
+      "d": "Asking friends and family to do something.",
+      "e": "Can you pick me up from the station?"
+    },
+    {
+      "t": "Polite requests (Could you / Would you...?)",
+      "d": "Asking politely, for example at work or with strangers.",
+      "e": "Could you send me the report by Friday, please?"
+    },
+    {
+      "t": "Very polite requests (Would you mind + -ing?)",
+      "d": "A careful, polite way to ask for something.",
+      "e": "Would you mind turning the music down a little?"
+    },
+    {
+      "t": "Offers of help (Shall I / Can I...? / I'll...)",
+      "d": "Offering to do something for someone.",
+      "e": "Shall I help you with your homework?"
+    },
+    {
+      "t": "Offering things (Would you like...?)",
+      "d": "Offering food, drinks or invitations.",
+      "e": "Would you like a biscuit with your tea?"
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "I'll + base verb (offer) / Yes, sure. / Of course. (answers)",
+      "e": "Your bag looks heavy. I'll carry it for you."
+    },
+    {
+      "k": "-",
+      "f": "I'm sorry, I can't + base verb / No, thanks. (refusing)",
+      "e": "I'm sorry, I can't help you right now; I'm in a meeting."
+    },
+    {
+      "k": "?",
+      "f": "Can / Could / Would you + base verb? | Shall / Can I + base verb? | Would you like + noun / to + verb?",
+      "e": "Could you lend me your umbrella?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "Structure",
+      "Example",
+      "Answer"
+    ],
+    "rows": [
+      [
+        "Request (informal)",
+        "Can you + verb?",
+        "Can you close the door?",
+        "Sure."
+      ],
+      [
+        "Request (polite)",
+        "Could / Would you + verb?",
+        "Could you call me back?",
+        "Of course."
+      ],
+      [
+        "Request (very polite)",
+        "Would you mind + -ing?",
+        "Would you mind waiting?",
+        "No, not at all."
+      ],
+      [
+        "Offer to do",
+        "Shall I / Can I + verb?",
+        "Shall I open the window?",
+        "Yes, please."
+      ],
+      [
+        "Offer a thing",
+        "Would you like + noun?",
+        "Would you like some tea?",
+        "No, thanks."
+      ]
+    ]
+  },
+  "signals": [
+    "please",
+    "Sure",
+    "Of course",
+    "No problem",
+    "Yes, please",
+    "No, thanks",
+    "I'm afraid",
+    "Not at all",
+    "Certainly"
+  ],
+  "examples": {
+    "pos": [
+      "I'll get the door for you.",
+      "Sure, I can give you a lift to the airport.",
+      "Of course, I'll send you the link straight away.",
+      "Yes, please, a glass of water would be lovely.",
+      "No problem, I'll take a photo of you both.",
+      "I'll help you set up the projector.",
+      "Certainly, I'll check that for you."
+    ],
+    "neg": [
+      "I'm sorry, I can't lend you my car this weekend.",
+      "No, thanks, I don't need any help.",
+      "I'm afraid I can't stay late tonight.",
+      "Sorry, I can't hear you; could you speak up?",
+      "No, thank you, I'm not hungry.",
+      "I'm sorry, but I can't share that information.",
+      "Thanks, but I don't want anything to drink."
+    ],
+    "q": [
+      "Could you pass me the salt, please?",
+      "Would you like some more cake?",
+      "Shall I call you a taxi?",
+      "Would you mind closing the window?",
+      "Can you help me move this table?",
+      "Would you like to join us for lunch?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "Could you to help me?",
+      "r": "Could you help me?",
+      "why": "No to after could."
+    },
+    {
+      "w": "Would you mind to open the window?",
+      "r": "Would you mind opening the window?",
+      "why": "Would you mind is followed by -ing."
+    },
+    {
+      "w": "Would you mind closing the door? - Yes, of course. (meaning OK)",
+      "r": "Would you mind closing the door? - No, not at all.",
+      "why": "Answer 'No' to agree: you don't mind doing it."
+    },
+    {
+      "w": "Would you like a coffee? - Yes, I would like.",
+      "r": "Would you like a coffee? - Yes, please.",
+      "why": "Accept offers with Yes, please or Yes, I would."
+    },
+    {
+      "w": "Do you like a cup of tea? (offering now)",
+      "r": "Would you like a cup of tea?",
+      "why": "Offer with Would you like, not Do you like."
+    },
+    {
+      "w": "Would you like join us?",
+      "r": "Would you like to join us?",
+      "why": "Would you like + to + verb."
+    },
+    {
+      "w": "I carry your bag? (as an offer)",
+      "r": "Shall I carry your bag?",
+      "why": "Offers need Shall I or Can I in question form."
+    },
+    {
+      "w": "Can you opening the door?",
+      "r": "Can you open the door?",
+      "why": "Use the base verb after can."
+    },
+    {
+      "w": "Can you to give me a hand?",
+      "r": "Can you give me a hand?",
+      "why": "No to after can."
+    },
+    {
+      "w": "Will I help you?",
+      "r": "Shall I help you?",
+      "why": "Offer help with Shall I, not Will I."
+    },
+    {
+      "w": "Would you passing the menu?",
+      "r": "Would you pass the menu?",
+      "why": "Use the base verb after would you."
+    },
+    {
+      "w": "Would you can help me?",
+      "r": "Could you help me?",
+      "why": "Don't put two modal verbs together."
+    },
+    {
+      "w": "Would you like that I help you?",
+      "r": "Would you like me to help you?",
+      "why": "Use would like + object + to + verb."
+    },
+    {
+      "w": "Shall you call me later?",
+      "r": "Could you call me later?",
+      "why": "Use could or would you for requests, not shall you."
+    },
+    {
+      "w": "I will to help you.",
+      "r": "I'll help you.",
+      "why": "No to after will."
+    },
+    {
+      "w": "Could you please to repeat that?",
+      "r": "Could you please repeat that?",
+      "why": "No to after could you please."
+    },
+    {
+      "w": "Would you like some water? - No, I wouldn't like.",
+      "r": "Would you like some water? - No, thanks.",
+      "why": "Refuse offers with No, thanks or No, thank you."
+    },
+    {
+      "w": "Can I helping you?",
+      "r": "Can I help you?",
+      "why": "Use the base verb after can."
+    },
+    {
+      "w": "Would you mind if I open the window? - Yes, please.",
+      "r": "Would you mind if I open the window? - No, go ahead.",
+      "why": "To agree, say no: you don't mind."
+    },
+    {
+      "w": "You can help me, please?",
+      "r": "Can you help me, please?",
+      "why": "Questions put can before you."
+    }
+  ],
+  "tips": [
+    "Request = YOU do it: Could you...? Offer = I do it: Shall I...?",
+    "Would you like + noun or to + verb; Would you mind + -ing.",
+    "Answer 'Would you mind...?' with 'No, not at all' when you are happy to help.",
+    "Accept offers with 'Yes, please'; refuse with 'No, thanks'.",
+    "Could and would sound more polite than can; please makes everything softer."
+  ],
+  "compare": [
+    {
+      "a": "Could you open the window?",
+      "b": "Shall I open the window?",
+      "n": "Could you = a request (you do it); Shall I = an offer (I'll do it)."
+    },
+    {
+      "a": "Would you like some coffee?",
+      "b": "Do you like coffee?",
+      "n": "Would you like = an offer now; Do you like = asking about general preferences."
+    },
+    {
+      "a": "Would you open the door?",
+      "b": "Would you mind opening the door?",
+      "n": "Both are polite; would you mind + -ing is even more careful."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "___ you pass me the bread, please?",
+      "o": [
+        "Could",
+        "Shall",
+        "May",
+        "Do"
+      ],
+      "a": 0,
+      "why": "Could you...? is a polite request."
+    },
+    {
+      "q": "The bags look heavy. ___ I carry one for you?",
+      "o": [
+        "Would",
+        "Do",
+        "Shall",
+        "Could you"
+      ],
+      "a": 2,
+      "why": "Shall I...? offers help."
+    },
+    {
+      "q": "Would you mind ___ the door?",
+      "o": [
+        "to close",
+        "close",
+        "closed",
+        "closing"
+      ],
+      "a": 3,
+      "why": "Would you mind + -ing."
+    },
+    {
+      "q": "'Would you like some tea?' '___'",
+      "o": [
+        "Yes, I like.",
+        "Yes, please.",
+        "Yes, I would like.",
+        "Yes, I do."
+      ],
+      "a": 1,
+      "why": "Accept an offer with Yes, please."
+    },
+    {
+      "q": "Would you like ___ us for dinner on Saturday?",
+      "o": [
+        "to join",
+        "join",
+        "joining",
+        "joined"
+      ],
+      "a": 0,
+      "why": "Would you like + to + verb."
+    },
+    {
+      "q": "'Would you mind waiting a moment?' '___'",
+      "o": [
+        "Yes, I would.",
+        "Yes, of course.",
+        "No, not at all.",
+        "Yes, I mind."
+      ],
+      "a": 2,
+      "why": "No, not at all = I'm happy to wait."
+    },
+    {
+      "q": "Which sentence is an offer?",
+      "o": [
+        "Could you help me?",
+        "Can you call me?",
+        "Would you open the door?",
+        "Can I get you a drink?"
+      ],
+      "a": 3,
+      "why": "Can I get you...? offers something."
+    },
+    {
+      "q": "Which sentence is a request?",
+      "o": [
+        "Shall I help you?",
+        "Could you help me?",
+        "I'll help you.",
+        "Would you like some help?"
+      ],
+      "a": 1,
+      "why": "Could you...? asks someone to do something."
+    },
+    {
+      "q": "Which is the most polite request?",
+      "o": [
+        "Open the window.",
+        "Can you open the window?",
+        "Would you mind opening the window?",
+        "You open the window?"
+      ],
+      "a": 2,
+      "why": "Would you mind + -ing is very polite."
+    },
+    {
+      "q": "'Would you like some cake?' '___ I'm on a diet.'",
+      "o": [
+        "No, thanks.",
+        "No, I wouldn't like.",
+        "No, I don't.",
+        "No, please."
+      ],
+      "a": 0,
+      "why": "Refuse an offer politely with No, thanks."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Could you to call me later?",
+        "Could you calling me later?",
+        "Could you call me later?",
+        "Could you calls me later?"
+      ],
+      "a": 2,
+      "why": "Could you + base verb."
+    },
+    {
+      "q": "Someone drops their papers. You say: '___ help you pick them up.'",
+      "o": [
+        "I'll",
+        "Shall",
+        "Would",
+        "I'm"
+      ],
+      "a": 0,
+      "why": "I'll + verb is a quick, natural offer."
+    },
+    {
+      "q": "Which word is wrong? 'Would you like join our team?'",
+      "o": [
+        "Would",
+        "like",
+        "our",
+        "join"
+      ],
+      "a": 3,
+      "why": "Would you like needs to + verb: to join."
+    },
+    {
+      "q": "Would you like me ___ you a taxi?",
+      "o": [
+        "call",
+        "to call",
+        "calling",
+        "that I call"
+      ],
+      "a": 1,
+      "why": "Would you like me + to + verb."
+    },
+    {
+      "q": "Which offer is natural?",
+      "o": [
+        "Will I open the window?",
+        "Shall I open the window?",
+        "Do I open the window?",
+        "I open the window?"
+      ],
+      "a": 1,
+      "why": "Offer with Shall I...?"
+    },
+    {
+      "q": "At a café you ask: '___ I have a cappuccino, please?'",
+      "o": [
+        "Could",
+        "Would",
+        "Will",
+        "Do"
+      ],
+      "a": 0,
+      "why": "Could I have...? is a polite request for something."
+    },
+    {
+      "q": "You want to offer your guest a drink. You say:",
+      "o": [
+        "Do you like a drink?",
+        "Would you like a drink?",
+        "Shall you have a drink?",
+        "Can you a drink?"
+      ],
+      "a": 1,
+      "why": "Would you like + noun is the polite offer."
+    },
+    {
+      "q": "'Can you help me with this form?' '___'",
+      "o": [
+        "Yes, I can't.",
+        "No, please.",
+        "Not at all.",
+        "Sure, no problem."
+      ],
+      "a": 3,
+      "why": "Sure, no problem agrees to a request."
+    },
+    {
+      "q": "Which request is the most informal?",
+      "o": [
+        "Can you lend me a pen?",
+        "Would you mind lending me a pen?",
+        "Could you possibly lend me a pen?",
+        "Would you be so kind as to lend me a pen?"
+      ],
+      "a": 0,
+      "why": "Can you...? is the informal request."
+    },
+    {
+      "q": "Would you mind ___ me your notes?",
+      "o": [
+        "send",
+        "to send",
+        "sending",
+        "sent"
+      ],
+      "a": 2,
+      "why": "Would you mind + -ing."
+    }
+  ],
+  "video": {
+    "hook": "Two tiny words can turn a rude command into a warm, polite request. Want to know the trick?",
+    "story": "A robot waiter called Rudy keeps shouting, 'Give me money! Sit down!' Nobody tips him. Then he installs a politeness upgrade. Now he says, 'Could you take a seat, please? Shall I bring you some water? Would you like to see the dessert menu?' Customers love him, and he becomes Employee of the Month. Same robot, new words.",
+    "mnemonic": "Could you? You do it. Shall I? I'll do it. Would you like? Here's something nice!",
+    "outro": "Could you = request. Shall I = offer. Would you like = offering something."
+  }
+}

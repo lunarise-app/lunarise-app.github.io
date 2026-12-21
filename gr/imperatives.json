@@ -1,0 +1,125 @@
+{
+  "id": "imperatives",
+  "title": "Imperatives",
+  "level": "A1",
+  "cat": "Basics",
+  "summary": "The imperative is the base form of a verb used without a subject to give instructions, orders, advice, warnings and invitations: Sit down. Don't worry.",
+  "teacher": [
+    "Every day you hear and read imperatives, even if you don't know their name. 'Turn left at the lights.' 'Add two eggs.' 'Don't touch!' 'Have a nice day!' Recipes, road signs, apps, teachers and parents all speak in imperatives. Learning them means you can follow instructions, give directions, help a friend and understand every 'Click here' on the internet.",
+    "An imperative tells someone to do or not to do something. We use it for instructions ('Press the green button'), directions ('Go straight on'), advice ('Drink more water'), warnings ('Be careful!'), invitations and offers ('Come in and sit down') and good wishes ('Enjoy your meal'). The subject is always you, but we normally don't say it, because it is obvious who we are talking to.",
+    "Building an imperative is the easiest thing in English grammar. For the positive, use the base form of the verb: 'Open the window.' 'Be quiet.' For the negative, put don't (do not) before the verb: 'Don't open the window.' 'Don't be late.' That's all: no -s, no to, no subject. The verb is the same whether you speak to one person or to a whole room.",
+    "Now, how do natives use it politely? An imperative alone can sound like an order, so we add please, a friendly tone or words like just: 'Please take a seat', 'Just give me a second.' For a strong, warm invitation, natives even add do: 'Do come to our party!' Notice also 'Don't be', not 'Don't to be' or 'Not be'. For yourself and others together, English uses Let's, which you can learn in the next lesson.",
+    "Here's a fun challenge: write the recipe for your favourite dish or the directions from your home to the nearest shop using only imperatives. 'Boil the water. Add the pasta. Don't forget the salt!' You'll see how quickly and clearly you can give instructions. So go on, try it now, and enjoy it!"
+  ],
+  "uses": [
+    {"t": "Instructions", "d": "To explain how to do something step by step.", "e": "Mix the flour and the sugar in a large bowl."},
+    {"t": "Directions", "d": "To tell someone how to get somewhere.", "e": "Take the second street on the right."},
+    {"t": "Advice", "d": "To suggest what someone should do.", "e": "Get some rest before your exam."},
+    {"t": "Warnings and rules", "d": "To prevent danger or show what is not allowed.", "e": "Don't touch the wires!"},
+    {"t": "Invitations and offers", "d": "To welcome someone or offer something.", "e": "Come in and make yourself at home."},
+    {"t": "Good wishes", "d": "Fixed phrases for friendly wishes.", "e": "Have a safe flight!"}
+  ],
+  "forms": [
+    {"k": "+", "f": "Base verb + rest of the sentence (no subject)", "e": "Close the door, please."},
+    {"k": "-", "f": "Don't (Do not) + base verb + rest of the sentence", "e": "Don't forget your keys."},
+    {"k": "?", "f": "Imperative + question tag (will you? / won't you? / can you?)", "e": "Pass me the salt, will you?"}
+  ],
+  "table": {
+    "head": ["", "Positive", "Negative"],
+    "rows": [
+      ["Normal verb", "Wait here.", "Don't wait here."],
+      ["Be", "Be careful.", "Don't be late."],
+      ["Polite", "Please sit down.", "Please don't smoke here."],
+      ["Emphatic", "Do sit down!", "Never do that again!"]
+    ]
+  },
+  "signals": ["please", "don't", "never", "always", "just", "first", "then", "now"],
+  "examples": {
+    "pos": [
+      "Turn off your phones before the film starts.",
+      "Please fill in this form.",
+      "Be kind to yourself.",
+      "Click the link and enter your password.",
+      "Always wash your hands before you eat.",
+      "Call me when you arrive.",
+      "Enjoy your holiday!"
+    ],
+    "neg": [
+      "Don't worry about the test.",
+      "Don't be rude to the waiter.",
+      "Please don't park in front of the gate.",
+      "Never share your bank details online.",
+      "Don't leave your bag on the seat.",
+      "Don't eat too much sugar.",
+      "Don't forget to text me."
+    ],
+    "q": [
+      "Help me with this box, will you?",
+      "Open the window, could you?",
+      "Don't tell anyone, will you?",
+      "Give me a hand, can you?",
+      "Have another piece of cake, won't you?",
+      "Close the door behind you, would you?"
+    ]
+  },
+  "mistakes": [
+    {"w": "You sit down, please.", "r": "Sit down, please.", "why": "Imperatives normally have no subject."},
+    {"w": "Not touch the screen.", "r": "Don't touch the screen.", "why": "Make negatives with don't + verb."},
+    {"w": "Don't to forget your umbrella.", "r": "Don't forget your umbrella.", "why": "Don't is followed by the base verb, without to."},
+    {"w": "To open the window, please.", "r": "Open the window, please.", "why": "Imperatives start with the base verb, not to."},
+    {"w": "Don't being late.", "r": "Don't be late.", "why": "Use the base form be after don't."},
+    {"w": "Be not afraid.", "r": "Don't be afraid.", "why": "Even be uses don't in the negative."},
+    {"w": "Turns left at the corner.", "r": "Turn left at the corner.", "why": "Imperatives never take -s."},
+    {"w": "Opening your books, please.", "r": "Open your books, please.", "why": "Use the base verb, not -ing."},
+    {"w": "Please you be quiet.", "r": "Please be quiet.", "why": "Don't add you after please in an imperative."},
+    {"w": "Doesn't touch it!", "r": "Don't touch it!", "why": "The imperative negative is always don't."},
+    {"w": "No run in the corridor.", "r": "Don't run in the corridor.", "why": "Use don't, not no, before a verb."},
+    {"w": "Please to wait here.", "r": "Please wait here.", "why": "After please, use the base verb."},
+    {"w": "Don't never do that again.", "r": "Never do that again.", "why": "Never is already negative; don't use two negatives."},
+    {"w": "Took the bus number 5.", "r": "Take bus number 5.", "why": "Imperatives use the base form, not the past."},
+    {"w": "Don't to be shy.", "r": "Don't be shy.", "why": "No to after don't."},
+    {"w": "Be quietly!", "r": "Be quiet!", "why": "After be, use an adjective, not an adverb."},
+    {"w": "Waits for me!", "r": "Wait for me!", "why": "No -s in imperatives."},
+    {"w": "Do not forgetting your ticket.", "r": "Do not forget your ticket.", "why": "Do not + base verb."},
+    {"w": "Mix the eggs and adding the milk.", "r": "Mix the eggs and add the milk.", "why": "Both verbs in a list of instructions are imperatives."},
+    {"w": "Don't be touch my phone.", "r": "Don't touch my phone.", "why": "Use don't be only before adjectives; otherwise don't + verb."}
+  ],
+  "tips": [
+    "Imperative = verb first, no subject: Go! Stop! Listen!",
+    "Negative = Don't + verb, even with be: Don't be sad.",
+    "Add please, just or a question tag (will you?) to sound polite and friendly.",
+    "Read recipes and app buttons in English: they are full of imperatives you can copy."
+  ],
+  "compare": [
+    {"a": "Close the door.", "b": "Could you close the door, please?", "n": "The imperative is direct; the question is much more polite."},
+    {"a": "Don't go.", "b": "Let's not go.", "n": "Don't tells someone else; Let's not includes the speaker."}
+  ],
+  "quiz": [
+    {"q": "___ your seatbelt, please.", "o": ["Fasten", "Fastens", "To fasten", "Fastening"], "a": 0, "why": "Imperatives use the base verb."},
+    {"q": "___ late for your interview!", "o": ["Not be", "Don't to be", "Don't be", "Be not"], "a": 2, "why": "Negative imperative: don't + be."},
+    {"q": "Which sentence is an imperative?", "o": ["She opens the box.", "Open the box.", "He is opening the box.", "They opened the box."], "a": 1, "why": "It starts with the base verb and has no subject."},
+    {"q": "___ the red button. It's dangerous!", "o": ["No press", "Not press", "Doesn't press", "Don't press"], "a": 3, "why": "Negative imperative: don't + verb."},
+    {"q": "Please ___ quiet in the library.", "o": ["be", "are", "being", "to be"], "a": 0, "why": "The imperative of be is be."},
+    {"q": "First, ___ the oven to 180 degrees.", "o": ["heats", "heating", "heat", "to heat"], "a": 2, "why": "Recipe instructions use the base verb."},
+    {"q": "Which sentence is correct?", "o": ["Don't to worry.", "Not worry.", "Don't worrying.", "Don't worry."], "a": 3, "why": "Don't + base verb."},
+    {"q": "___ your homework before you go out.", "o": ["Finish", "Finishes", "You finishing", "To finish"], "a": 0, "why": "Base verb, no subject."},
+    {"q": "Which is the most polite?", "o": ["Give me the file.", "Could you give me the file, please?", "You give me the file.", "Give the file!"], "a": 1, "why": "A question with could and please is the most polite."},
+    {"q": "___ a great weekend!", "o": ["Having", "Has", "Have", "To have"], "a": 2, "why": "Good wishes use the imperative have."},
+    {"q": "___ use your phone while driving.", "o": ["Never", "Don't never", "Not never", "No"], "a": 0, "why": "Never + base verb works as a strong negative imperative."},
+    {"q": "Which sentence is correct?", "o": ["Be carefully!", "Be careful!", "Are careful!", "Being careful!"], "a": 1, "why": "Be + adjective."},
+    {"q": "Turn left and then ___ straight on.", "o": ["going", "goes", "to go", "go"], "a": 3, "why": "Both verbs are imperatives."},
+    {"q": "Pass me that book, ___?", "o": ["do you", "are you", "will you", "don't you"], "a": 2, "why": "A common question tag after an imperative is will you?"},
+    {"q": "___ afraid to ask questions.", "o": ["Don't be", "Not be", "Don't being", "No be"], "a": 0, "why": "Don't + be + adjective."},
+    {"q": "Which sentence is an instruction?", "o": ["You are tired.", "I like tea.", "Add some salt.", "She cooks well."], "a": 2, "why": "Add some salt is an imperative instruction."},
+    {"q": "___ the door for me, please.", "o": ["Holds", "Holding", "To hold", "Hold"], "a": 3, "why": "Base verb for a request."},
+    {"q": "___ your passport at home!", "o": ["Leave not", "Not leave", "Don't leaving", "Don't leave"], "a": 3, "why": "A warning uses don't + base verb."},
+    {"q": "___ come to dinner on Saturday! We'd love to see you.", "o": ["Do", "Does", "Are", "Don't"], "a": 0, "why": "Do + imperative makes a warm, emphatic invitation."},
+    {"q": "Which sentence has a mistake?", "o": ["Sit down.", "You sit down here, please.", "Please sit down.", "Sit down, will you?"], "a": 1, "why": "Imperatives normally have no subject."}
+  ],
+  "video": {
+    "hook": "Stop! Look! Listen! You just heard three perfect English sentences, each with only one word.",
+    "story": "A tiny robot chef only understands imperatives. 'Please could you maybe cut the onion?' The robot freezes. 'Cut the onion!' Chop, chop, chop! 'Don't cry!' The robot stops crying. 'Add salt!' Perfect soup. The robot doesn't need you, he, or she. He just needs the verb at the front.",
+    "mnemonic": "Verb at the front, don't for no: that's how imperatives go!",
+    "outro": "Start with the verb, add don't to stop it, and please to be polite."
+  }
+}

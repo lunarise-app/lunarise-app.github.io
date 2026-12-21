@@ -1,0 +1,500 @@
+{
+  "id": "question-tags",
+  "title": "Question tags",
+  "level": "B1",
+  "cat": "Questions",
+  "summary": "Question tags are short questions added to the end of a statement, such as isn't it? or did you?, to check information or invite agreement.",
+  "teacher": [
+    "Listen to any British conversation and you will hear these little questions everywhere: 'Lovely day, isn't it?' 'You're coming tonight, aren't you?' Question tags make your English warm and interactive. They invite the other person to reply, they soften what you say, and they sound wonderfully natural. Learn them, and people will feel you are really talking with them, not at them.",
+    "A question tag has two jobs. Sometimes you are not sure and you want to check: 'The meeting starts at ten, doesn't it?' with rising intonation, like a real question. Other times you are sure and just want agreement: 'That was a great film, wasn't it?' with falling intonation, like a friendly comment. The same words can do both jobs; your voice tells the listener which one you mean.",
+    "The basic rule is opposites: a positive statement takes a negative tag, and a negative statement takes a positive tag. 'You live here, don't you?' 'You don't live here, do you?' The tag uses the same auxiliary as the statement: be, have, can, will and so on. If there is no auxiliary, use do, does or did. Then add a pronoun matching the subject: 'Your mum works in a hospital, doesn't she?'",
+    "Now the special cases. 'I am' takes 'aren't I?': 'I'm late, aren't I?' Imperatives often take 'will you?': 'Close the door, will you?' 'Let's' takes 'shall we?': 'Let's go, shall we?' Words like never, nobody and hardly are negative, so they take a positive tag: 'He never calls, does he?' With nobody or everyone, use they: 'Everyone enjoyed it, didn't they?' And 'there is' becomes 'isn't there?'",
+    "To master tags, practise with your own life. Make five statements about a friend and add a tag to each: 'You've been to Turkey, haven't you?' Then say them aloud twice: once with a rising voice to check, once with a falling voice to agree. It feels like a small thing, but this is one of the fastest ways to sound fluent and friendly. You're doing well, aren't you?"
+  ],
+  "uses": [
+    {
+      "t": "Checking information",
+      "d": "Rising intonation: you are not sure and want confirmation.",
+      "e": "The train leaves at six, doesn't it?"
+    },
+    {
+      "t": "Asking for agreement",
+      "d": "Falling intonation: you expect the listener to agree.",
+      "e": "That concert was amazing, wasn't it?"
+    },
+    {
+      "t": "Polite requests",
+      "d": "A negative statement with a positive tag makes a soft request.",
+      "e": "You couldn't lend me your charger, could you?"
+    },
+    {
+      "t": "Imperatives and suggestions",
+      "d": "Will you? after orders; shall we? after let's.",
+      "e": "Let's order a pizza, shall we?"
+    },
+    {
+      "t": "Starting small talk",
+      "d": "Tags invite the other person into the conversation.",
+      "e": "It's really busy in here today, isn't it?"
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Positive statement + negative auxiliary + pronoun?",
+      "e": "You speak French, don't you?"
+    },
+    {
+      "k": "-",
+      "f": "Negative statement + positive auxiliary + pronoun?",
+      "e": "She hasn't finished yet, has she?"
+    },
+    {
+      "k": "?",
+      "f": "Statement, + tag? (auxiliary from the statement, or do / does / did)",
+      "e": "They arrived yesterday, didn't they?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "Statement",
+      "Tag"
+    ],
+    "rows": [
+      [
+        "be",
+        "He's tired,",
+        "isn't he?"
+      ],
+      [
+        "present simple",
+        "You like jazz,",
+        "don't you?"
+      ],
+      [
+        "past simple",
+        "She called,",
+        "didn't she?"
+      ],
+      [
+        "present perfect",
+        "They haven't left,",
+        "have they?"
+      ],
+      [
+        "modal",
+        "We can park here,",
+        "can't we?"
+      ],
+      [
+        "I am",
+        "I'm right,",
+        "aren't I?"
+      ],
+      [
+        "let's",
+        "Let's start,",
+        "shall we?"
+      ],
+      [
+        "there is",
+        "There's a problem,",
+        "isn't there?"
+      ]
+    ]
+  },
+  "signals": [
+    "isn't it?",
+    "aren't you?",
+    "don't you?",
+    "doesn't he?",
+    "didn't they?",
+    "haven't you?",
+    "can't we?",
+    "won't you?",
+    "shall we?",
+    "aren't I?"
+  ],
+  "examples": {
+    "pos": [
+      "You're coming to the barbecue, aren't you?",
+      "Your sister lives in Manchester, doesn't she?",
+      "We met at the conference last year, didn't we?",
+      "You've already seen this film, haven't you?",
+      "They can speak Korean, can't they?",
+      "It'll be sunny tomorrow, won't it?",
+      "There's a pharmacy near the station, isn't there?"
+    ],
+    "neg": [
+      "You don't eat seafood, do you?",
+      "He didn't forget my birthday, did he?",
+      "It isn't too late to apply, is it?",
+      "They haven't sold the house yet, have they?",
+      "She can't drive, can she?",
+      "You won't tell anyone, will you?",
+      "Nobody called while I was out, did they?"
+    ],
+    "q": [
+      "I'm on the list, aren't I?",
+      "Let's take a short break, shall we?",
+      "Pass me the salt, will you?",
+      "He never replies to emails, does he?",
+      "Everyone enjoyed the trip, didn't they?",
+      "You couldn't help me with this box, could you?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "You like coffee, isn't it?",
+      "r": "You like coffee, don't you?",
+      "why": "Match the auxiliary: present simple uses do."
+    },
+    {
+      "w": "She is a doctor, doesn't she?",
+      "r": "She is a doctor, isn't she?",
+      "why": "With be, the tag uses be."
+    },
+    {
+      "w": "They went home, don't they?",
+      "r": "They went home, didn't they?",
+      "why": "A past simple statement takes did."
+    },
+    {
+      "w": "He doesn't smoke, doesn't he?",
+      "r": "He doesn't smoke, does he?",
+      "why": "A negative statement takes a positive tag."
+    },
+    {
+      "w": "I'm late, amn't I?",
+      "r": "I'm late, aren't I?",
+      "why": "The standard tag for I am is aren't I."
+    },
+    {
+      "w": "Your brother is a pilot, isn't your brother?",
+      "r": "Your brother is a pilot, isn't he?",
+      "why": "Use a pronoun in the tag, not the noun."
+    },
+    {
+      "w": "Let's go to the park, don't we?",
+      "r": "Let's go to the park, shall we?",
+      "why": "Let's takes shall we."
+    },
+    {
+      "w": "He never helps, doesn't he?",
+      "r": "He never helps, does he?",
+      "why": "Never makes the sentence negative, so use a positive tag."
+    },
+    {
+      "w": "You've finished, didn't you?",
+      "r": "You've finished, haven't you?",
+      "why": "Present perfect uses have in the tag."
+    },
+    {
+      "w": "There is a bank here, isn't it?",
+      "r": "There is a bank here, isn't there?",
+      "why": "With there is, repeat there in the tag."
+    },
+    {
+      "w": "Everyone was happy, wasn't he?",
+      "r": "Everyone was happy, weren't they?",
+      "why": "Everyone takes they in the tag."
+    },
+    {
+      "w": "She can swim, doesn't she?",
+      "r": "She can swim, can't she?",
+      "why": "Repeat the modal can."
+    },
+    {
+      "w": "You will come, will you?",
+      "r": "You will come, won't you?",
+      "why": "Positive statement, negative tag."
+    },
+    {
+      "w": "It isn't cold, isn't it?",
+      "r": "It isn't cold, is it?",
+      "why": "Negative statement takes a positive tag."
+    },
+    {
+      "w": "Nothing happened, didn't it?",
+      "r": "Nothing happened, did it?",
+      "why": "Nothing is negative, so use a positive tag."
+    },
+    {
+      "w": "They had breakfast together, hadn't they?",
+      "r": "They had breakfast together, didn't they?",
+      "why": "When had is a main verb (meaning ate), the tag uses did."
+    },
+    {
+      "w": "You should rest, shouldn't you not?",
+      "r": "You should rest, shouldn't you?",
+      "why": "A tag has one auxiliary and one pronoun only."
+    },
+    {
+      "w": "This is your bag, isn't this?",
+      "r": "This is your bag, isn't it?",
+      "why": "This and that become it in the tag."
+    },
+    {
+      "w": "Nobody knows the answer, don't they?",
+      "r": "Nobody knows the answer, do they?",
+      "why": "Nobody is negative: positive tag with they."
+    },
+    {
+      "w": "He'd already left, wouldn't he?",
+      "r": "He'd already left, hadn't he?",
+      "why": "Here 'd means had (past perfect), so use had."
+    }
+  ],
+  "tips": [
+    "Think of a seesaw: positive goes down to negative, negative goes up to positive.",
+    "Copy the helper from the statement; if there isn't one, borrow do, does or did.",
+    "Always use a pronoun in the tag: Maria → she, the car → it, everyone → they.",
+    "Your voice changes the meaning: rise to check, fall to agree."
+  ],
+  "compare": [
+    {
+      "a": "You're from Kazan, aren't you? (rising)",
+      "b": "You're from Kazan, aren't you? (falling)",
+      "n": "Rising: real question. Falling: you expect agreement."
+    },
+    {
+      "a": "You've got a car, haven't you?",
+      "b": "You have a car, don't you?",
+      "n": "Have got takes have in the tag; have alone takes do."
+    },
+    {
+      "a": "He'd better leave, hadn't he?",
+      "b": "He'd like to leave, wouldn't he?",
+      "n": "'d better = had; 'd like = would."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "You're a student, ___?",
+      "o": [
+        "isn't it",
+        "aren't you",
+        "don't you",
+        "are you"
+      ],
+      "a": 1,
+      "why": "Positive be statement: aren't you?"
+    },
+    {
+      "q": "She doesn't eat meat, ___?",
+      "o": [
+        "does she",
+        "doesn't she",
+        "is she",
+        "did she"
+      ],
+      "a": 0,
+      "why": "Negative statement: positive tag with does."
+    },
+    {
+      "q": "They visited Rome last year, ___?",
+      "o": [
+        "don't they",
+        "weren't they",
+        "didn't they",
+        "haven't they"
+      ],
+      "a": 2,
+      "why": "Past simple: didn't they?"
+    },
+    {
+      "q": "I'm right, ___?",
+      "o": [
+        "am I",
+        "amn't I",
+        "isn't it",
+        "aren't I"
+      ],
+      "a": 3,
+      "why": "I am takes aren't I."
+    },
+    {
+      "q": "Let's watch a film, ___?",
+      "o": [
+        "shall we",
+        "will we",
+        "don't we",
+        "let we"
+      ],
+      "a": 0,
+      "why": "Let's takes shall we."
+    },
+    {
+      "q": "You've met my husband, ___?",
+      "o": [
+        "didn't you",
+        "haven't you",
+        "don't you",
+        "aren't you"
+      ],
+      "a": 1,
+      "why": "Present perfect: have."
+    },
+    {
+      "q": "He can't swim, ___?",
+      "o": [
+        "can't he",
+        "does he",
+        "can he",
+        "is he"
+      ],
+      "a": 2,
+      "why": "Negative modal: positive tag can he."
+    },
+    {
+      "q": "Nobody called, ___?",
+      "o": [
+        "didn't they",
+        "did he",
+        "didn't he",
+        "did they"
+      ],
+      "a": 3,
+      "why": "Nobody is negative; use did they."
+    },
+    {
+      "q": "There's some milk in the fridge, ___?",
+      "o": [
+        "isn't there",
+        "isn't it",
+        "is there",
+        "hasn't it"
+      ],
+      "a": 0,
+      "why": "There is → isn't there."
+    },
+    {
+      "q": "Close the window, ___?",
+      "o": [
+        "do you",
+        "will you",
+        "don't you",
+        "are you"
+      ],
+      "a": 1,
+      "why": "Imperatives often take will you."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "He never complains, doesn't he?",
+        "He never complains, isn't he?",
+        "He never complains, does he?",
+        "He never complains, never he?"
+      ],
+      "a": 2,
+      "why": "Never is negative, so the tag is positive."
+    },
+    {
+      "q": "It won't rain today, ___?",
+      "o": [
+        "won't it",
+        "does it",
+        "isn't it",
+        "will it"
+      ],
+      "a": 3,
+      "why": "Negative will: positive tag will it."
+    },
+    {
+      "q": "Everybody loved the cake, ___?",
+      "o": [
+        "didn't they",
+        "didn't he",
+        "wasn't it",
+        "did they"
+      ],
+      "a": 0,
+      "why": "Everybody → they; positive statement, negative tag."
+    },
+    {
+      "q": "Your parents had a lovely holiday last month, ___?",
+      "o": [
+        "hadn't they",
+        "didn't they",
+        "weren't they",
+        "haven't they"
+      ],
+      "a": 1,
+      "why": "Had is a main verb here (past simple), so the tag uses did."
+    },
+    {
+      "q": "This is your phone, ___?",
+      "o": [
+        "isn't this",
+        "isn't that",
+        "isn't it",
+        "is it"
+      ],
+      "a": 2,
+      "why": "This becomes it in the tag."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "She is coming, doesn't she?",
+        "She is coming, is she not she?",
+        "She is coming, isn't it?",
+        "She is coming, isn't she?"
+      ],
+      "a": 3,
+      "why": "Present continuous with be: isn't she?"
+    },
+    {
+      "q": "You could help me, ___?",
+      "o": [
+        "couldn't you",
+        "could you",
+        "can't you",
+        "didn't you"
+      ],
+      "a": 0,
+      "why": "Positive could: couldn't you?"
+    },
+    {
+      "q": "You won't forget, ___?",
+      "o": [
+        "won't you",
+        "will you",
+        "do you",
+        "don't you"
+      ],
+      "a": 1,
+      "why": "Negative will: positive will you."
+    },
+    {
+      "q": "He'd already left when you arrived, ___?",
+      "o": [
+        "wouldn't he",
+        "didn't he",
+        "hadn't he",
+        "hasn't he"
+      ],
+      "a": 2,
+      "why": "'d here is had (past perfect)."
+    },
+    {
+      "q": "Which tag shows you expect agreement?",
+      "o": [
+        "Rising intonation",
+        "A positive tag after a positive statement",
+        "Whispering the tag",
+        "Falling intonation"
+      ],
+      "a": 3,
+      "why": "Falling intonation means you are sure and want agreement."
+    }
+  ],
+  "video": {
+    "hook": "English people end half their sentences with a tiny question. Ever wondered why? Let's find out, shall we?",
+    "story": "Picture a mirror at the end of every sentence. When a happy, positive sentence looks into it, it sees a grumpy negative face: 'You're Mia, aren't you?' When a sad, negative sentence looks in, it sees a smile: 'You aren't tired, are you?' The mirror also copies the helper verb, but it can never copy a name, only a pronoun.",
+    "mnemonic": "Plus gets minus, minus gets plus; copy the helper and don't make a fuss.",
+    "outro": "Opposite polarity, same helper, a pronoun at the end. Easy, isn't it?"
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "id": "present-perfect-already-yet-just",
+  "title": "Present Perfect: already, yet, just",
+  "level": "B1",
+  "cat": "Tenses",
+  "summary": "Already, yet and just are used with the Present Perfect to talk about recent actions and expectations: I've just arrived, I've already eaten, Have you finished yet?",
+  "teacher": [
+    "Think about a typical working day. Your manager sends a message: 'Have you sent the report yet?' You reply: 'Yes, I've already sent it — I've just checked, and it's in your inbox.' In two lines you've used all three words in this lesson. Already, yet and just help you talk about what is done and what isn't, and they're essential for work, study and everyday planning.",
+    "Let's take them one by one. Just means 'a very short time ago': 'The train has just left' — you missed it by seconds. Already means 'sooner than expected' or 'before now': 'I've already paid' — no need to pay again. Yet means 'up to now', and we use it in negatives and questions when we expect something to happen: 'The parcel hasn't arrived yet' — but I'm still waiting for it. 'Have you decided yet?'",
+    "Word order is the key to using them correctly. Just and already usually go between have/has and the past participle: 'She has just called', 'We've already booked.' Yet usually goes at the very end of the sentence: 'I haven't finished yet', 'Has he replied yet?' Already can also go at the end for emphasis or surprise: 'Have you finished already? That was fast!'",
+    "Now for some finer points. Already in a question shows surprise: 'Have you eaten already?' means 'Wow, that was quick.' Yet in a question is neutral: 'Have you eaten yet?' is just checking. 'Not yet' is a perfect short answer on its own. You'll also notice that Americans often use the Past Simple with these words: 'I just ate' or 'Did you finish yet?' In British English, the Present Perfect is standard, so that's what we'll practise here.",
+    "A useful habit: tonight, look at your to-do list and talk about it. 'I've already answered my emails. I've just finished my homework. I haven't called my grandmother yet.' Three words, one tense, and suddenly you can report progress like a professional. Practise this in your next meeting or study group — you'll notice how often people use it."
+  ],
+  "uses": [
+    {"t": "Just: a moment ago", "d": "An action that happened very recently.", "e": "I've just seen your message."},
+    {"t": "Already: sooner than expected", "d": "An action has happened, perhaps earlier than someone thought.", "e": "We've already finished the project."},
+    {"t": "Yet in negatives", "d": "Something expected has not happened up to now.", "e": "The results haven't come out yet."},
+    {"t": "Yet in questions", "d": "Asking if something expected has happened.", "e": "Have you booked the tickets yet?"},
+    {"t": "Already in questions", "d": "Shows surprise that something happened so soon.", "e": "Has the film started already?"}
+  ],
+  "forms": [
+    {"k": "+", "f": "Subject + have/has + just / already + past participle", "e": "He has already left the office."},
+    {"k": "-", "f": "Subject + haven't/hasn't + past participle + yet", "e": "I haven't packed my suitcase yet."},
+    {"k": "?", "f": "Have/Has + subject + past participle + yet? (already? for surprise)", "e": "Has the plumber arrived yet?"}
+  ],
+  "table": {
+    "head": ["", "Meaning", "Position", "Example"],
+    "rows": [
+      ["just", "a very short time ago", "between have and V3", "I've just woken up."],
+      ["already", "before now / sooner than expected", "between have and V3 (or end)", "She's already gone."],
+      ["yet (negative)", "up to now (still expected)", "end of sentence", "It hasn't stopped yet."],
+      ["yet (question)", "up to now?", "end of sentence", "Have you eaten yet?"],
+      ["not yet", "short answer", "alone", "'Done?' 'Not yet.'"]
+    ]
+  },
+  "signals": ["just", "already", "yet", "not yet", "still", "so far", "a moment ago", "by now"],
+  "examples": {
+    "pos": [
+      "I've just finished my last exam!",
+      "The guests have already arrived.",
+      "She has just landed in Istanbul.",
+      "We've already seen this episode.",
+      "My son has just learned to ride a bike.",
+      "They've already sold all the tickets for the concert.",
+      "The kettle has just boiled."
+    ],
+    "neg": [
+      "I haven't read the email yet.",
+      "The doctor hasn't called back yet.",
+      "We haven't chosen a name for the baby yet.",
+      "He hasn't paid me back yet.",
+      "They haven't fixed the lift yet.",
+      "She hasn't decided which university to apply to yet.",
+      "The shop hasn't opened yet."
+    ],
+    "q": [
+      "Have you finished your essay yet?",
+      "Has the taxi arrived yet?",
+      "Have you already eaten?",
+      "Has your brother found a flat yet?",
+      "Have they announced the winner yet?",
+      "Has she already left?"
+    ]
+  },
+  "mistakes": [
+    {"w": "I have finished yet my homework.", "r": "I have already finished my homework.", "why": "In positive sentences use already; yet is for negatives and questions."},
+    {"w": "I haven't yet finished it.", "r": "I haven't finished it yet.", "why": "In everyday English, yet usually goes at the end."},
+    {"w": "I have finished just.", "r": "I have just finished.", "why": "Just goes between have and the past participle."},
+    {"w": "She has gone already home.", "r": "She has already gone home.", "why": "Already goes before the past participle (or at the very end)."},
+    {"w": "Have you yet eaten?", "r": "Have you eaten yet?", "why": "Yet goes at the end of the question."},
+    {"w": "I just have seen him.", "r": "I have just seen him.", "why": "Just comes after have."},
+    {"w": "The film has started yet.", "r": "The film has already started.", "why": "Yet is not used in positive statements."},
+    {"w": "I have already sent it yesterday.", "r": "I sent it yesterday.", "why": "Yesterday is finished time: Past Simple."},
+    {"w": "Did you finish yet? (British English)", "r": "Have you finished yet?", "why": "British English uses the Present Perfect with yet."},
+    {"w": "He hasn't arrive yet.", "r": "He hasn't arrived yet.", "why": "Use the past participle arrived."},
+    {"w": "I've just went to the bank.", "r": "I've just been to the bank.", "why": "Use the past participle been (or gone), not went."},
+    {"w": "She has already ate.", "r": "She has already eaten.", "why": "Eat - ate - eaten."},
+    {"w": "They have already not finished.", "r": "They haven't finished yet.", "why": "For negatives use haven't ... yet."},
+    {"w": "Has already she left?", "r": "Has she already left?", "why": "Already goes after the subject in questions."},
+    {"w": "I have just now finished it ten minutes ago.", "r": "I finished it ten minutes ago.", "why": "Ago is finished time: Past Simple, without just."},
+    {"w": "We haven't still decided.", "r": "We still haven't decided.", "why": "Still goes before haven't; or say 'haven't decided yet'."},
+    {"w": "Has he called you already yet?", "r": "Has he called you yet?", "why": "Don't use already and yet together."},
+    {"w": "I've yet done it.", "r": "I've already done it.", "why": "Positive meaning needs already."},
+    {"w": "The train has just leave.", "r": "The train has just left.", "why": "Leave - left - left."},
+    {"w": "Have you seen yet the new film?", "r": "Have you seen the new film yet?", "why": "Yet goes after the object, at the end."}
+  ],
+  "tips": [
+    "Just and already sit in the middle (have + just/already + V3); yet waits at the end.",
+    "Yet = 'I'm still waiting for it'. Use it in negatives and questions only.",
+    "Already in a question = surprise: 'You've finished already?!'",
+    "'Not yet' is a complete, natural answer.",
+    "Don't mix these words with finished time like yesterday or ago."
+  ],
+  "compare": [
+    {"a": "Have you eaten yet?", "b": "Have you eaten already?", "n": "A neutral question versus surprise that it happened so soon."},
+    {"a": "I haven't finished yet.", "b": "I still haven't finished.", "n": "Both mean not finished; still adds impatience or the idea that it's taking too long."},
+    {"a": "She's just left.", "b": "She left an hour ago.", "n": "A very recent action connected to now versus a finished time in the past."}
+  ],
+  "quiz": [
+    {"q": "I've ___ seen your message — I'll reply now.", "o": ["yet", "just", "still", "ever"], "a": 1, "why": "Just = a moment ago."},
+    {"q": "Have you done your homework ___?", "o": ["just", "already yet", "yet", "never"], "a": 2, "why": "Yet goes at the end of a neutral question."},
+    {"q": "Which sentence is correct?", "o": ["I haven't finished yet.", "I have finished yet.", "I haven't yet finished it yet.", "I yet haven't finished."], "a": 0, "why": "Haven't + V3 + yet at the end."},
+    {"q": "Don't buy milk — I've ___ bought some.", "o": ["yet", "ever", "still", "already"], "a": 3, "why": "Already = before now."},
+    {"q": "Where does 'just' go? 'She (A) has (B) called (C) me (D).'", "o": ["A", "B", "C", "D"], "a": 1, "why": "Just goes between has and the past participle."},
+    {"q": "'Has the parcel arrived?' 'No, not ___.'", "o": ["yet", "already", "just", "ever"], "a": 0, "why": "Not yet = it hasn't happened so far."},
+    {"q": "Which question shows surprise?", "o": ["Have you finished yet?", "Did you finish?", "Have you finished already?", "Will you finish?"], "a": 2, "why": "Already in a question expresses surprise."},
+    {"q": "Which sentence is NOT correct?", "o": ["We've already met.", "He's just arrived.", "They haven't left yet.", "I've finished yet."], "a": 3, "why": "Yet is not used in positive statements."},
+    {"q": "The bus has just ___.", "o": ["leave", "left", "leaving", "leaved"], "a": 1, "why": "Leave - left - left."},
+    {"q": "I ___ the report yesterday.", "o": ["have already sent", "have just sent", "sent", "have sent yet"], "a": 2, "why": "Yesterday requires the Past Simple."},
+    {"q": "Has she ___ decided? That was quick!", "o": ["yet", "already", "ever yet", "just yet"], "a": 1, "why": "Already can go before the participle in a question (surprise)."},
+    {"q": "We ___ chosen a hotel yet.", "o": ["haven't", "have", "hasn't", "didn't"], "a": 0, "why": "We + haven't + V3 + yet."},
+    {"q": "Which sentence is correct?", "o": ["Have you yet seen it?", "Have yet you seen it?", "Have you seen yet it?", "Have you seen it yet?"], "a": 3, "why": "Yet goes after the object, at the end."},
+    {"q": "'Is Tom here?' 'No, he's ___ gone home. You missed him by a minute.'", "o": ["yet", "just", "ever", "still"], "a": 1, "why": "Just = a very short time ago."},
+    {"q": "My parents have ___ booked their flights, so the dates can't change.", "o": ["already", "yet", "ever", "never yet"], "a": 0, "why": "Already = the action is done."},
+    {"q": "Which word can replace 'up to now' in a negative? 'I haven't paid ___.'", "o": ["just", "already", "yet", "ago"], "a": 2, "why": "Yet = up to now, in negatives."},
+    {"q": "She has already ___ the dishes.", "o": ["wash", "washing", "washes", "washed"], "a": 3, "why": "Has + past participle: washed."},
+    {"q": "Which sentence is correct?", "o": ["He just has called.", "He has called just.", "He has just called.", "Just he has called."], "a": 2, "why": "Have/has + just + V3."},
+    {"q": "We still ___ heard from the bank.", "o": ["haven't", "have", "didn't", "don't"], "a": 0, "why": "Still + haven't + V3 shows impatience."},
+    {"q": "'Have you met the new manager ___?' 'Yes, I've ___ met her — she seems nice.'", "o": ["already / yet", "yet / just", "just / yet", "yet / yet"], "a": 1, "why": "Yet in the question; just in the positive answer."}
+  ],
+  "video": {
+    "hook": "Three tiny words decide whether you're early, right on time, or still waiting. Ready?",
+    "story": "Three friends wait for a pizza. Jay, the impatient one, asks every minute: 'Has it come yet?' Ana answers: 'Not yet!' The doorbell rings. Ana: 'It's just arrived!' They open the box... and their dog, Already, has already eaten half of it. Yet waits at the end, just arrives in the middle, and Already is always one step ahead.",
+    "mnemonic": "Just and already sit in the middle; yet waits at the end of the riddle.",
+    "outro": "Just = a moment ago. Already = done sooner. Yet = still waiting, at the end."
+  }
+}

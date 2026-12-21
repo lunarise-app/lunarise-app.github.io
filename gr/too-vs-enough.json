@@ -1,0 +1,126 @@
+{
+  "id": "too-vs-enough",
+  "title": "Too vs enough",
+  "level": "A2",
+  "cat": "Adjectives & adverbs",
+  "summary": "Too means more than is good or possible (too hot to drink), and enough means the right amount or as much as needed (old enough to drive).",
+  "teacher": [
+    "Imagine you're shopping for shoes. They're too small. The next pair? Not big enough. And the last pair is perfect, but it's too expensive! Every day we talk about things that are not right: too much, too little, not enough. These two little words, too and enough, help you complain, explain problems and give reasons in shops, restaurants, at work and at school.",
+    "The meanings are opposite sides of the same coin. Too means 'more than you want or need', and it is usually negative: 'This coffee is too sweet' means it's a problem. Enough means 'the right amount' or 'as much as necessary': 'The room is big enough for four people' means it's fine. Not enough means 'less than you need': 'The room isn't big enough' is a problem.",
+    "Now the word order, which is the most important part. Too goes before an adjective or adverb: too hot, too quickly. Enough goes after an adjective or adverb: hot enough, quickly enough. But with nouns, enough goes before the noun: enough money, enough time. For nouns with too, use too much (uncountable) or too many (countable): too much sugar, too many people.",
+    "You can add a person and an action. Too + adjective + for + person + to + verb: 'This box is too heavy for me to carry.' Adjective + enough + to + verb: 'She's old enough to vote.' A very common mistake is using too when you mean very. 'This cake is too delicious' sounds like a problem! For a positive meaning, say 'very delicious' or 'so delicious'. Remember: too almost always means there's a problem.",
+    "Here's a fun task: look around your room and find three things that are too something and three that are not something enough. 'My desk is too small. My chair isn't comfortable enough. I don't have enough shelves.' Say them aloud. You'll master both words in no time, and that's more than enough for today. Well done!"
+  ],
+  "uses": [
+    {"t": "Too + adjective / adverb", "d": "More than is good; a problem.", "e": "This soup is too salty."},
+    {"t": "Adjective / adverb + enough", "d": "The right amount; as much as needed.", "e": "Is the water warm enough for swimming?"},
+    {"t": "Enough + noun", "d": "Enough comes before nouns.", "e": "We don't have enough chairs for everyone."},
+    {"t": "Too much / too many + noun", "d": "An excessive amount or number.", "e": "There's too much traffic in the city centre."},
+    {"t": "With to + infinitive", "d": "Too / enough + (for someone) + to + verb shows the result.", "e": "He's too young to drive."}
+  ],
+  "forms": [
+    {"k": "+", "f": "too + adjective (+ to + verb); adjective + enough (+ to + verb); enough + noun", "e": "She's tall enough to reach the top shelf."},
+    {"k": "-", "f": "not + adjective + enough; not + enough + noun", "e": "The room isn't big enough for a party."},
+    {"k": "?", "f": "Is it + too + adjective / adjective + enough? Do you have enough + noun?", "e": "Do we have enough time to get a coffee?"}
+  ],
+  "table": {
+    "head": ["Pattern", "Position", "Example"],
+    "rows": [
+      ["too + adjective", "before", "too expensive"],
+      ["too + adverb", "before", "too slowly"],
+      ["adjective + enough", "after", "cheap enough"],
+      ["adverb + enough", "after", "fast enough"],
+      ["enough + noun", "before the noun", "enough money"],
+      ["too much / too many + noun", "before the noun", "too much noise, too many cars"]
+    ]
+  },
+  "signals": ["too", "too much", "too many", "enough", "not enough", "for me", "to + verb"],
+  "examples": {
+    "pos": [
+      "This jacket is too big for me.",
+      "You're old enough to make your own decisions.",
+      "We have enough food for the whole weekend.",
+      "There are too many people in this small room.",
+      "The tea is too hot to drink right now.",
+      "He spoke clearly enough for everyone to understand.",
+      "I ate too much at dinner."
+    ],
+    "neg": [
+      "I'm not tall enough to play basketball professionally.",
+      "We don't have enough money for a new car.",
+      "The bus wasn't fast enough, so I was late.",
+      "Your essay isn't long enough; it needs 250 words.",
+      "There isn't enough milk for my coffee.",
+      "She didn't study hard enough for the exam.",
+      "It isn't too late to change your mind."
+    ],
+    "q": [
+      "Is the room warm enough for you?",
+      "Do you have enough time to help me?",
+      "Is this box too heavy to carry?",
+      "Are there too many students in your class?",
+      "Am I speaking loudly enough?",
+      "Did you get enough sleep last night?"
+    ]
+  },
+  "mistakes": [
+    {"w": "He isn't enough old to drive.", "r": "He isn't old enough to drive.", "why": "Enough goes after an adjective."},
+    {"w": "We don't have money enough.", "r": "We don't have enough money.", "why": "Enough usually goes before a noun."},
+    {"w": "This bag is enough heavy.", "r": "This bag is heavy enough.", "why": "Adjective + enough."},
+    {"w": "The shoes are big too.", "r": "The shoes are too big.", "why": "Too goes before the adjective."},
+    {"w": "There are too much people here.", "r": "There are too many people here.", "why": "People is countable: too many."},
+    {"w": "I drank too many coffee.", "r": "I drank too much coffee.", "why": "Coffee is uncountable: too much."},
+    {"w": "This cake is too delicious!", "r": "This cake is very delicious!", "why": "Too suggests a problem; use very or so for positive emphasis."},
+    {"w": "It's too hot for drink.", "r": "It's too hot to drink.", "why": "Use to + verb, not for + verb."},
+    {"w": "The box is too heavy for me carry.", "r": "The box is too heavy for me to carry.", "why": "Too + adjective + for + person + to + verb."},
+    {"w": "She is enough clever to pass.", "r": "She is clever enough to pass.", "why": "Enough follows the adjective."},
+    {"w": "He doesn't run enough fast.", "r": "He doesn't run fast enough.", "why": "Enough follows the adverb."},
+    {"w": "I'm too much tired to go out.", "r": "I'm too tired to go out.", "why": "Use too, not too much, before an adjective."},
+    {"w": "There isn't enough of chairs.", "r": "There aren't enough chairs.", "why": "Enough + noun, no of; plural verb for chairs."},
+    {"w": "The film was too long that I fell asleep.", "r": "The film was so long that I fell asleep.", "why": "Use so ... that for results, not too ... that."},
+    {"w": "I'm old enough for to vote.", "r": "I'm old enough to vote.", "why": "Enough + to + verb, without for."},
+    {"w": "The water isn't enough warm for swimming.", "r": "The water isn't warm enough for swimming.", "why": "Adjective + enough."},
+    {"w": "She spoke too fastly.", "r": "She spoke too fast.", "why": "The adverb is fast, not fastly."},
+    {"w": "We have too many homework.", "r": "We have too much homework.", "why": "Homework is uncountable: too much."},
+    {"w": "Is it enough big for us?", "r": "Is it big enough for us?", "why": "Adjective + enough in questions too."},
+    {"w": "He's too young for drive a car.", "r": "He's too young to drive a car.", "why": "Too + adjective + to + verb."}
+  ],
+  "tips": [
+    "Too goes TOwards the front: too big. Enough waits at the END: big enough.",
+    "But with nouns, enough jumps in front: enough time, enough money.",
+    "Too = a problem. Don't say 'too beautiful' to pay a compliment; say 'so beautiful'.",
+    "Too much + uncountable, too many + countable."
+  ],
+  "compare": [
+    {"a": "The coat is too small.", "b": "The coat isn't big enough.", "n": "Same idea from two sides: too + opposite adjective = not + adjective + enough."},
+    {"a": "It's very hot, but I can drink it.", "b": "It's too hot to drink.", "n": "Very = a lot, but OK; too = so much that it's impossible or a problem."}
+  ],
+  "quiz": [
+    {"q": "I can't wear these jeans; they're ___ small.", "o": ["enough", "too", "too much", "very much"], "a": 1, "why": "Too + adjective = a problem."},
+    {"q": "Is your coffee hot ___?", "o": ["enough", "too", "too much", "very"], "a": 0, "why": "Adjective + enough."},
+    {"q": "Which sentence is correct?", "o": ["We don't have time enough.", "We don't have enough of time.", "We don't have enough time.", "We don't have too time."], "a": 2, "why": "Enough + noun."},
+    {"q": "There are ___ cars in the city centre.", "o": ["too much", "enough of", "too", "too many"], "a": 3, "why": "Countable plural: too many."},
+    {"q": "He's not ___ to watch that film; he's only ten.", "o": ["enough old", "old enough", "too old", "old too"], "a": 1, "why": "Adjective + enough."},
+    {"q": "I put ___ salt in the soup, and now nobody can eat it.", "o": ["too much", "too many", "enough", "too"], "a": 0, "why": "Uncountable salt, a problem: too much."},
+    {"q": "Which sentence is correct?", "o": ["This box is too heavy for me carry.", "This box is too heavy to me to carry.", "This box is too heavy for me to carry.", "This box is too heavy for carry."], "a": 2, "why": "Too + adjective + for + person + to + verb."},
+    {"q": "She didn't run ___ to catch the bus.", "o": ["enough fast", "too fast", "fast too", "fast enough"], "a": 3, "why": "Adverb + enough."},
+    {"q": "Which sentence is a compliment?", "o": ["Your dress is too tight.", "Your dress is so beautiful!", "Your dress is too short.", "Your dress isn't long enough."], "a": 1, "why": "Too suggests a problem; so is positive."},
+    {"q": "The tea is too hot ___.", "o": ["to drink", "for drink", "for drinking it", "drinking"], "a": 0, "why": "Too + adjective + to + verb."},
+    {"q": "Which sentence is correct?", "o": ["He is enough tall to be a model.", "He is tall too to be a model.", "He is tall enough to be a model.", "He is too much tall to be a model."], "a": 2, "why": "Adjective + enough + to + verb."},
+    {"q": "I have ___ homework tonight. I'll be up until midnight!", "o": ["too many", "enough", "too", "too much"], "a": 3, "why": "Homework is uncountable: too much."},
+    {"q": "Are there ___ chairs for everyone?", "o": ["too", "enough", "too much", "very"], "a": 1, "why": "Enough + plural noun."},
+    {"q": "Which sentence is correct?", "o": ["I'm too tired to go out tonight.", "I'm too much tired to go out tonight.", "I'm tired too to go out tonight.", "I'm enough tired to go out tonight."], "a": 0, "why": "Too + adjective + to + verb."},
+    {"q": "The room isn't ___ for twenty people.", "o": ["big too", "enough big", "big enough", "too big"], "a": 2, "why": "Not + adjective + enough."},
+    {"q": "She speaks ___ quickly; I can't understand her.", "o": ["enough", "very much", "too much", "too"], "a": 3, "why": "Too + adverb = a problem."},
+    {"q": "Which sentence is correct?", "o": ["There's too many noise here.", "There's too much noise here.", "There's noise too much here.", "There's enough of noise here."], "a": 1, "why": "Noise is uncountable: too much."},
+    {"q": "It's never ___ late to learn something new.", "o": ["too", "enough", "too much", "very"], "a": 0, "why": "Fixed expression: never too late."},
+    {"q": "Which sentence is correct?", "o": ["Is the water enough warm?", "Is the water too warm enough?", "Is the water warm enough?", "Is enough the water warm?"], "a": 2, "why": "Adjective + enough in questions."},
+    {"q": "We didn't buy the flat because it was ___ expensive.", "o": ["enough", "too much", "very much", "too"], "a": 3, "why": "Too + adjective = the reason we couldn't."}
+  ],
+  "video": {
+    "hook": "Too hot? Not hot enough? Goldilocks had this exact grammar problem!",
+    "story": "Goldilocks tastes the first bowl of porridge: 'Too hot!' She tastes the second: 'Not warm enough!' The third? 'Just right — warm enough!' Notice: 'too' always rushes in front of the adjective, like an impatient bear. 'Enough' politely waits behind it. But when there's a noun, enough steps forward: 'Is there enough porridge?'",
+    "mnemonic": "Too goes first, enough comes last; with nouns, enough jumps in fast.",
+    "outro": "Too = more than you want; enough = just what you need. Goldilocks would be proud!"
+  }
+}

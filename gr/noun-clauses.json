@@ -1,0 +1,497 @@
+{
+  "id": "noun-clauses",
+  "title": "Noun clauses",
+  "level": "C1",
+  "cat": "Clauses",
+  "summary": "A noun clause is a whole clause that does the job of a noun, acting as subject, object or complement: what she said, that he resigned, whether it will work.",
+  "teacher": [
+    "Sophisticated English often packs an entire idea into the slot where a single noun would normally sit. Instead of 'His resignation surprised everyone', you can say 'That he resigned so suddenly surprised everyone', or more naturally, 'What surprised everyone was how suddenly he resigned.' These are noun clauses, and they are the engine behind nuanced argument, academic writing and persuasive speaking. At C1 level, controlling them is what separates competent English from genuinely articulate English.",
+    "A noun clause can occupy any position a noun can. As a subject: 'What you need is a holiday.' As an object: 'I can't believe that you've never seen snow.' As a complement after be: 'The problem is that nobody reads the instructions.' After an adjective: 'I'm convinced that this will work.' And after a preposition: 'It depends on how much it costs.' In each case, try replacing the clause with 'it' or 'something', and the sentence still makes sense.",
+    "There are three families. That-clauses report facts, beliefs and claims: 'She claims that the data is wrong.' Wh-clauses, introduced by what, who, where, when, why, how and so on, embed information: 'Nobody knows where the keys are.' Whether or if clauses embed yes/no questions: 'I wonder whether it's worth the risk.' Crucially, every noun clause uses statement word order, so it's 'where the keys are', never 'where are the keys'.",
+    "Now the subtleties that natives handle instinctively. A that-clause as a subject sounds very formal, so we usually move it to the end with 'it': 'It is clear that we need more time.' After prepositions, you cannot use that; use 'the fact that' instead: 'despite the fact that it rained'. What means 'the thing that', so 'what I want' is correct but 'the thing what I want' is not. And after verbs of demand or suggestion, formal English uses the base form: 'The board insisted that he resign immediately.'",
+    "To internalise this, practise the cleft pattern with 'what': turn 'I need sleep' into 'What I need is sleep', and 'She loves the freedom' into 'What she loves is the freedom.' It's an instant upgrade for speaking exams and presentations. Then look for 'the fact that' and 'it is ... that' in quality journalism. You'll soon be shaping sentences with real precision and style."
+  ],
+  "uses": [
+    {
+      "t": "Subject",
+      "d": "The clause is what the sentence is about.",
+      "e": "What matters most is your health."
+    },
+    {
+      "t": "Object of a verb",
+      "d": "The clause follows verbs of thinking, saying and knowing.",
+      "e": "I doubt whether the train will be on time."
+    },
+    {
+      "t": "Complement after be",
+      "d": "The clause explains or defines the subject.",
+      "e": "The truth is that we ran out of money."
+    },
+    {
+      "t": "After adjectives",
+      "d": "Common after sure, aware, afraid, convinced, surprised.",
+      "e": "Are you aware that the deadline has changed?"
+    },
+    {
+      "t": "After prepositions",
+      "d": "Only wh-clauses, whether-clauses or 'the fact that'.",
+      "e": "We argued about who should pay the bill."
+    },
+    {
+      "t": "Extraposition with it",
+      "d": "A long that-clause subject moves to the end with it.",
+      "e": "It's surprising that so few people voted."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "that / wh-word / whether + subject + verb (statement word order), used as subject, object or complement",
+      "e": "Nobody understands why the project failed."
+    },
+    {
+      "k": "-",
+      "f": "Main clause + that / wh-word + subject + negative verb, or negative main clause + noun clause",
+      "e": "I don't know what time the concert starts."
+    },
+    {
+      "k": "?",
+      "f": "Question + noun clause in statement word order",
+      "e": "Do you know whether the museum is open on Sundays?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "Introduced by",
+      "Typical use",
+      "Example"
+    ],
+    "rows": [
+      [
+        "That-clause",
+        "that (often omitted after verbs)",
+        "facts, opinions, reports",
+        "I think (that) she's right."
+      ],
+      [
+        "Wh-clause",
+        "what, who, where, when, why, how",
+        "embedded information",
+        "Tell me what happened."
+      ],
+      [
+        "Yes/no clause",
+        "whether / if",
+        "embedded yes/no question",
+        "I'm not sure whether it's true."
+      ],
+      [
+        "After a preposition",
+        "the fact that / wh-word",
+        "never plain that",
+        "despite the fact that it was late"
+      ],
+      [
+        "Extraposed subject",
+        "It + be + adjective + that",
+        "formal statements",
+        "It is essential that everyone attends."
+      ]
+    ]
+  },
+  "signals": [
+    "what",
+    "that",
+    "whether",
+    "the fact that",
+    "it is clear that",
+    "how",
+    "why",
+    "whoever",
+    "it seems that",
+    "the problem is that"
+  ],
+  "examples": {
+    "pos": [
+      "What impressed me most was her patience.",
+      "It's obvious that he has been practising.",
+      "I can't remember where I parked the car.",
+      "The main issue is that the software is out of date.",
+      "She was delighted that her proposal had been accepted.",
+      "How we spend our free time says a lot about us.",
+      "The committee recommended that the policy be reviewed annually."
+    ],
+    "neg": [
+      "I don't know why she turned down the offer.",
+      "It isn't clear whether the meeting will go ahead.",
+      "That he lied to us doesn't surprise me at all.",
+      "What you said wasn't very helpful.",
+      "Nobody was aware that the system had crashed.",
+      "The problem isn't that we lack ideas; it's that we lack time.",
+      "I'm not convinced that this strategy will work."
+    ],
+    "q": [
+      "Do you know what time the last bus leaves?",
+      "Have you decided whether you'll accept the job?",
+      "Is it true that they're opening a new branch?",
+      "Can you explain why the results are so different?",
+      "Does it matter who finishes first?",
+      "Are you sure that you locked the door?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "I don't know where is the station.",
+      "r": "I don't know where the station is.",
+      "why": "Noun clauses use statement word order."
+    },
+    {
+      "w": "What he said it was rude.",
+      "r": "What he said was rude.",
+      "why": "The clause is the subject; don't add it."
+    },
+    {
+      "w": "The thing what I need is coffee.",
+      "r": "What I need is coffee.",
+      "why": "What already means 'the thing that'."
+    },
+    {
+      "w": "He was worried about that he might fail.",
+      "r": "He was worried that he might fail.",
+      "why": "That-clauses can't follow a preposition."
+    },
+    {
+      "w": "Despite that it rained, we went out.",
+      "r": "Despite the fact that it rained, we went out.",
+      "why": "After a preposition, use the fact that."
+    },
+    {
+      "w": "Can you tell me what time does the film start?",
+      "r": "Can you tell me what time the film starts?",
+      "why": "No auxiliary inversion inside a noun clause."
+    },
+    {
+      "w": "Is clear that we need more staff.",
+      "r": "It is clear that we need more staff.",
+      "why": "Use dummy it with an extraposed clause."
+    },
+    {
+      "w": "I wonder if or not she will come.",
+      "r": "I wonder whether or not she will come.",
+      "why": "Use whether or not, not if or not, directly together."
+    },
+    {
+      "w": "The reason is because he was ill.",
+      "r": "The reason is that he was ill.",
+      "why": "After the reason is, use a that-clause."
+    },
+    {
+      "w": "What does he want is unclear.",
+      "r": "What he wants is unclear.",
+      "why": "A subject clause uses statement order, without does."
+    },
+    {
+      "w": "That she is talented everyone knows it.",
+      "r": "Everyone knows that she is talented.",
+      "why": "Don't repeat the object with it."
+    },
+    {
+      "w": "They insisted that he to pay immediately.",
+      "r": "They insisted that he pay immediately.",
+      "why": "After insist that, use the base form without to."
+    },
+    {
+      "w": "It depends on that the weather is good.",
+      "r": "It depends on whether the weather is good.",
+      "why": "After a preposition, use whether, not that."
+    },
+    {
+      "w": "Whether he will come or not, is unclear.",
+      "r": "Whether he will come or not is unclear.",
+      "why": "Don't separate a subject clause from its verb with a comma."
+    },
+    {
+      "w": "I'm not sure that if it's true.",
+      "r": "I'm not sure if it's true.",
+      "why": "Use one connector only."
+    },
+    {
+      "w": "Who will win are a mystery.",
+      "r": "Who will win is a mystery.",
+      "why": "A noun clause subject takes a singular verb."
+    },
+    {
+      "w": "I know what do you mean.",
+      "r": "I know what you mean.",
+      "why": "No do-support inside a noun clause."
+    },
+    {
+      "w": "It's essential that every student to bring ID.",
+      "r": "It's essential that every student bring ID.",
+      "why": "After essential that, use a finite verb (formal: base form), not to."
+    },
+    {
+      "w": "She asked me where did I live.",
+      "r": "She asked me where I lived.",
+      "why": "Reported questions are noun clauses: statement order."
+    },
+    {
+      "w": "That is surprising he left so early.",
+      "r": "It is surprising that he left so early.",
+      "why": "Use it, not that, as the dummy subject."
+    }
+  ],
+  "tips": [
+    "Replace the clause with 'it' or 'something'. If the sentence still works, you've found a noun clause.",
+    "Statement order inside, always: where the station is, what you mean.",
+    "Never put plain 'that' after a preposition: use 'the fact that' or a wh-word.",
+    "Long that-clause as subject? Move it to the end with 'It': It is clear that...",
+    "Upgrade your speaking with 'What I love is...', 'What worries me is...'."
+  ],
+  "compare": [
+    {
+      "a": "That he won surprised us.",
+      "b": "It surprised us that he won.",
+      "n": "Same meaning; the it-version is far more natural."
+    },
+    {
+      "a": "I know that he's coming.",
+      "b": "I know what he's bringing.",
+      "n": "That introduces a fact; what introduces embedded information (the thing that)."
+    },
+    {
+      "a": "Tell me if you're free.",
+      "b": "Tell me whether you're free.",
+      "n": "If can be ambiguous (also conditional); whether is clearer and more formal."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "___ she said made everyone laugh.",
+      "o": [
+        "Which",
+        "That what",
+        "What",
+        "The thing what"
+      ],
+      "a": 2,
+      "why": "What = the thing that, as the subject."
+    },
+    {
+      "q": "I don't know where ___.",
+      "o": [
+        "is the hotel",
+        "the hotel is",
+        "does the hotel be",
+        "is it the hotel"
+      ],
+      "a": 1,
+      "why": "Statement word order inside a noun clause."
+    },
+    {
+      "q": "___ is clear that we need a new plan.",
+      "o": [
+        "That",
+        "What",
+        "This",
+        "It"
+      ],
+      "a": 3,
+      "why": "Dummy it with an extraposed that-clause."
+    },
+    {
+      "q": "We went out despite ___ it was raining.",
+      "o": [
+        "that",
+        "the fact that",
+        "of that",
+        "what"
+      ],
+      "a": 1,
+      "why": "After a preposition, use the fact that."
+    },
+    {
+      "q": "It depends on ___ we have enough money.",
+      "o": [
+        "that",
+        "whether",
+        "if that",
+        "what that"
+      ],
+      "a": 1,
+      "why": "After a preposition, use whether."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Can you tell me what time does it start?",
+        "Can you tell me what time starts it?",
+        "Can you tell me what time it starts?",
+        "Can you tell me it starts what time?"
+      ],
+      "a": 2,
+      "why": "Embedded question: statement order."
+    },
+    {
+      "q": "The problem is ___ nobody reads the instructions.",
+      "o": [
+        "that",
+        "because",
+        "what",
+        "why that"
+      ],
+      "a": 0,
+      "why": "Be + that-clause as complement."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "What I need is rest.",
+        "What I need it is rest.",
+        "The thing what I need is rest.",
+        "That I need is rest."
+      ],
+      "a": 0,
+      "why": "What + clause + is."
+    },
+    {
+      "q": "The doctor insisted that he ___ smoking.",
+      "o": [
+        "stopping",
+        "to stop",
+        "stopped to",
+        "stop"
+      ],
+      "a": 3,
+      "why": "Formal subjunctive: base form."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Who will win it is anyone's guess.",
+        "Who will win are anyone's guess.",
+        "Who will win is anyone's guess.",
+        "Who will win, is anyone's guess."
+      ],
+      "a": 2,
+      "why": "Noun clause subject + singular verb, no comma."
+    },
+    {
+      "q": "I'm not sure ___ it's a good idea.",
+      "o": [
+        "that if",
+        "whether",
+        "what",
+        "about that"
+      ],
+      "a": 1,
+      "why": "Whether introduces an embedded yes/no question."
+    },
+    {
+      "q": "Which sentence contains a noun clause?",
+      "o": [
+        "The man who called is here.",
+        "I left because I was tired.",
+        "If it rains, we'll stay in.",
+        "I believe that he's honest."
+      ],
+      "a": 3,
+      "why": "That he's honest is the object of believe."
+    },
+    {
+      "q": "___ we spend our money shows what we value.",
+      "o": [
+        "How",
+        "That how",
+        "What how",
+        "Which"
+      ],
+      "a": 0,
+      "why": "How-clause as the subject."
+    },
+    {
+      "q": "I wonder ___ or not they'll accept our offer.",
+      "o": [
+        "whether",
+        "that",
+        "if",
+        "what"
+      ],
+      "a": 0,
+      "why": "Whether or not is the correct pattern."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "That is obvious he's tired.",
+        "Is obvious that he's tired.",
+        "It is obvious that he's tired.",
+        "Obvious is that he's tired."
+      ],
+      "a": 2,
+      "why": "It + be + adjective + that-clause."
+    },
+    {
+      "q": "She asked me where ___.",
+      "o": [
+        "did I work",
+        "I worked",
+        "do I work",
+        "worked I"
+      ],
+      "a": 1,
+      "why": "Reported questions use statement order."
+    },
+    {
+      "q": "___ you think doesn't change the facts.",
+      "o": [
+        "That",
+        "Which",
+        "It",
+        "What"
+      ],
+      "a": 3,
+      "why": "What + clause as the subject."
+    },
+    {
+      "q": "It is essential that every passenger ___ a valid ticket.",
+      "o": [
+        "have",
+        "has to having",
+        "having",
+        "to have"
+      ],
+      "a": 0,
+      "why": "Formal subjunctive after essential that: base form have."
+    },
+    {
+      "q": "The reason for the delay is ___ the pilot was ill.",
+      "o": [
+        "because",
+        "why",
+        "that",
+        "for"
+      ],
+      "a": 2,
+      "why": "The reason is that ..."
+    },
+    {
+      "q": "We had a long discussion about ___ should lead the team.",
+      "o": [
+        "the fact who",
+        "that",
+        "that who",
+        "who"
+      ],
+      "a": 3,
+      "why": "Wh-clause after a preposition."
+    }
+  ],
+  "video": {
+    "hook": "What if a whole sentence could pretend to be a single noun? In English, it can!",
+    "story": "Imagine a theatre where the role of 'Noun' is usually played by simple actors like 'coffee' or 'the plan'. One night, a whole clause walks on stage in costume: 'What I really need'. The audience gasps, but it plays the part perfectly: 'What I really need is coffee.' Its only rule backstage: never flip your words like a question. Stay in statement order.",
+    "mnemonic": "Dress a clause as a noun: keep statement order, and use the fact that after a preposition.",
+    "outro": "Noun clauses: whole ideas in a noun's place. What you need now is practice!"
+  }
+}

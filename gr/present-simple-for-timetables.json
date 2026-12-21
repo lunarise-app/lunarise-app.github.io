@@ -1,0 +1,480 @@
+{
+  "id": "present-simple-for-timetables",
+  "title": "Present Simple for timetables",
+  "level": "B1",
+  "cat": "Future",
+  "summary": "The Present Simple can describe future events that follow an official timetable or fixed schedule: The train leaves at 7:15 tomorrow. The course starts on Monday.",
+  "teacher": [
+    "You're at an airport, checking the departures board. The announcement says, 'The flight to Istanbul departs at 14:20 from gate 7.' It's about the future, yet the verb is in the Present Simple. Why? Because this event follows a timetable that nobody in the conversation controls. Trains, flights, classes, films, opening hours, exams — when the future is printed on a schedule, English treats it as a fact, and facts live in the Present Simple.",
+    "So what's the meaning? We use the Present Simple for future events that are fixed by an official timetable, programme or calendar: 'The museum opens at ten tomorrow.' 'Term starts on 5 September.' 'The concert begins at eight.' The feeling is impersonal and certain. Compare 'I'm meeting Sara at eight' — that's a personal arrangement, so we use the Present Continuous instead. Timetable future is about the schedule, not about people's plans.",
+    "Building it is easy because it's simply the Present Simple you already know. Add -s for he, she and it: 'The bus leaves', 'The film starts'. Use don't or doesn't for negatives: 'The shop doesn't open until noon on Sunday.' Use do or does for questions: 'What time does the train arrive?' 'When do the exams start?' Typical verbs are leave, arrive, depart, start, begin, finish, end, open, close and take off.",
+    "A few subtle points. You can also use this form for people when their actions are part of an official schedule: 'I leave on the 6:40 train tomorrow' or 'We fly to Baku at dawn' — your plan is tied to the timetable. But for personal choices and arrangements, the Present Continuous is more natural. And after time words like when, as soon as, before and after, the Present Simple is used for the future in all situations: 'Call me when the train arrives.'",
+    "Here's a practical exercise: open a real timetable — your local bus, a cinema website, a flight booking — and read out five future events with the Present Simple. 'The last bus leaves at 23:45. The film starts at 19:30.' Then ask a classmate questions: 'What time does the museum close tomorrow?' You'll find this usage incredibly handy for travel, study and work."
+  ],
+  "uses": [
+    {
+      "t": "Transport timetables",
+      "d": "Trains, buses, flights and ferries.",
+      "e": "The last train to Samarkand leaves at 21:10."
+    },
+    {
+      "t": "Opening and closing times",
+      "d": "Shops, museums, banks and offices.",
+      "e": "The bank closes at four tomorrow."
+    },
+    {
+      "t": "Courses, classes and terms",
+      "d": "Fixed educational schedules.",
+      "e": "The new semester begins on 2 September."
+    },
+    {
+      "t": "Events and programmes",
+      "d": "Films, concerts, matches and conferences.",
+      "e": "The match kicks off at 7:45 tonight."
+    },
+    {
+      "t": "Calendar facts",
+      "d": "Fixed dates and future facts.",
+      "e": "Tomorrow is Friday, and Ramadan starts next week."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Subject + base verb (-s/-es with he, she, it) + future time",
+      "e": "The film starts at 8 p.m."
+    },
+    {
+      "k": "-",
+      "f": "Subject + don't / doesn't + base verb + future time",
+      "e": "The museum doesn't open on Monday."
+    },
+    {
+      "k": "?",
+      "f": "(What time / When) + do / does + subject + base verb?",
+      "e": "What time does the plane land?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "Timetable (Present Simple)",
+      "Personal arrangement (Present Continuous)"
+    ],
+    "rows": [
+      [
+        "Who decides?",
+        "an official schedule",
+        "you and other people"
+      ],
+      [
+        "Example",
+        "The train leaves at 6.",
+        "I'm meeting Ali at 6."
+      ],
+      [
+        "Question",
+        "When does the course start?",
+        "What are you doing on Friday?"
+      ],
+      [
+        "Common verbs",
+        "leave, arrive, start, open, close",
+        "meet, have, see, go, come"
+      ]
+    ]
+  },
+  "signals": [
+    "at 7:30",
+    "tomorrow",
+    "on Monday",
+    "next week",
+    "tonight",
+    "timetable",
+    "schedule",
+    "from 9 to 5",
+    "every hour"
+  ],
+  "examples": {
+    "pos": [
+      "Our flight leaves at 6:15 tomorrow morning.",
+      "The conference starts on 12 May.",
+      "The supermarket opens at eight on Sundays.",
+      "Hurry up! The film begins in ten minutes.",
+      "The next bus arrives at 10:42.",
+      "Your yoga class finishes at seven tonight.",
+      "The summer holidays start next Friday."
+    ],
+    "neg": [
+      "The library doesn't open until ten tomorrow.",
+      "The train doesn't stop at this station on Sundays.",
+      "The exam doesn't start until two o'clock.",
+      "The shops don't close early on Christmas Eve this year.",
+      "Classes don't begin until the second week of September.",
+      "The ferry doesn't run in bad weather.",
+      "The concert doesn't finish before midnight."
+    ],
+    "q": [
+      "What time does the train to Bukhara leave?",
+      "When does the new term start?",
+      "Does the museum open on Mondays?",
+      "What time do the shops close tomorrow?",
+      "When does your flight land?",
+      "How long does the course last?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "The train will leaves at 7:30.",
+      "r": "The train leaves at 7:30.",
+      "why": "Timetables use the Present Simple; and will takes no -s."
+    },
+    {
+      "w": "The film start at eight.",
+      "r": "The film starts at eight.",
+      "why": "The film = it: add -s."
+    },
+    {
+      "w": "What time the bus leaves?",
+      "r": "What time does the bus leave?",
+      "why": "Questions need does + base verb."
+    },
+    {
+      "w": "What time does the shop closes?",
+      "r": "What time does the shop close?",
+      "why": "After does, use the base verb."
+    },
+    {
+      "w": "The museum don't open on Mondays.",
+      "r": "The museum doesn't open on Mondays.",
+      "why": "The museum = it: doesn't."
+    },
+    {
+      "w": "The course is starting on 3 October according to the brochure.",
+      "r": "The course starts on 3 October according to the brochure.",
+      "why": "An official schedule is best in the Present Simple."
+    },
+    {
+      "w": "I meet my friends at six tonight. (personal arrangement)",
+      "r": "I'm meeting my friends at six tonight.",
+      "why": "Personal arrangements use the Present Continuous."
+    },
+    {
+      "w": "The plane arrive at noon.",
+      "r": "The plane arrives at noon.",
+      "why": "Singular subject: arrives."
+    },
+    {
+      "w": "When does the classes start?",
+      "r": "When do the classes start?",
+      "why": "Plural subject: do."
+    },
+    {
+      "w": "The flight is departs at 9.",
+      "r": "The flight departs at 9.",
+      "why": "Don't add is before a Present Simple verb."
+    },
+    {
+      "w": "Tomorrow will be Tuesday, so the gym is opening late.",
+      "r": "Tomorrow is Tuesday, so the gym opens late.",
+      "why": "Calendar facts and fixed schedules use the Present Simple."
+    },
+    {
+      "w": "Call me when the train will arrive.",
+      "r": "Call me when the train arrives.",
+      "why": "After when, use the Present Simple for the future."
+    },
+    {
+      "w": "The bank doesn't opens on Sunday.",
+      "r": "The bank doesn't open on Sunday.",
+      "why": "After doesn't, use the base verb."
+    },
+    {
+      "w": "Does the shops open early?",
+      "r": "Do the shops open early?",
+      "why": "Plural subject: do."
+    },
+    {
+      "w": "The match begin at 7:45.",
+      "r": "The match begins at 7:45.",
+      "why": "Third person singular: begins."
+    },
+    {
+      "w": "What time leaves the train?",
+      "r": "What time does the train leave?",
+      "why": "Questions need do/does + subject + base verb."
+    },
+    {
+      "w": "The concert finishs at eleven.",
+      "r": "The concert finishes at eleven.",
+      "why": "Verbs ending in -sh take -es."
+    },
+    {
+      "w": "The term is going to start on Monday, says the timetable.",
+      "r": "The term starts on Monday, says the timetable.",
+      "why": "Official schedules use the Present Simple."
+    },
+    {
+      "w": "The ferry not run tomorrow.",
+      "r": "The ferry doesn't run tomorrow.",
+      "why": "Negative: doesn't + base verb."
+    },
+    {
+      "w": "It's raining tomorrow, so the match starts later. (weather forecast)",
+      "r": "It's going to rain tomorrow, so the match starts later.",
+      "why": "Weather isn't on a timetable; use going to or will."
+    }
+  ],
+  "tips": [
+    "If it's printed on a timetable, board or ticket, use the Present Simple.",
+    "Typical timetable verbs: leave, arrive, depart, start, begin, finish, open, close, take off, land.",
+    "Your plan with friends = Present Continuous; the train's plan = Present Simple.",
+    "Don't forget the he-she-it -s: the bus leaves, the class starts.",
+    "Questions: What time does ... leave? When do ... start?"
+  ],
+  "compare": [
+    {
+      "a": "The train leaves at 8.",
+      "b": "I'm catching the 8 o'clock train.",
+      "n": "The official timetable versus my personal arrangement."
+    },
+    {
+      "a": "The course starts on Monday.",
+      "b": "I'm going to start a course one day.",
+      "n": "A fixed schedule versus a personal intention."
+    },
+    {
+      "a": "The shop closes at six.",
+      "b": "I think the shop will close soon — it's empty.",
+      "n": "Fixed opening hours versus an opinion-based prediction."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Hurry! The train ___ in five minutes.",
+      "o": [
+        "will leaves",
+        "leaves",
+        "is leave",
+        "leaving"
+      ],
+      "a": 1,
+      "why": "Timetable future: Present Simple."
+    },
+    {
+      "q": "What time ___ the film start?",
+      "o": [
+        "does",
+        "do",
+        "is",
+        "will to"
+      ],
+      "a": 0,
+      "why": "The film = it: does."
+    },
+    {
+      "q": "The museum ___ on Mondays.",
+      "o": [
+        "don't open",
+        "not opens",
+        "doesn't opens",
+        "doesn't open"
+      ],
+      "a": 3,
+      "why": "Doesn't + base verb."
+    },
+    {
+      "q": "Which sentence describes a timetable?",
+      "o": [
+        "I'm meeting Ali tomorrow.",
+        "I'm going to call her.",
+        "The ferry departs at 6 a.m.",
+        "I'll help you."
+      ],
+      "a": 2,
+      "why": "An official schedule: Present Simple."
+    },
+    {
+      "q": "The new semester ___ on 1 September.",
+      "o": [
+        "begin",
+        "begins",
+        "is begin",
+        "beginning"
+      ],
+      "a": 1,
+      "why": "Singular subject + -s."
+    },
+    {
+      "q": "When ___ the shops close tonight?",
+      "o": [
+        "do",
+        "does",
+        "are",
+        "is"
+      ],
+      "a": 0,
+      "why": "Plural subject: do."
+    },
+    {
+      "q": "Which sentence is a PERSONAL arrangement?",
+      "o": [
+        "The bus leaves at 9.",
+        "The bank opens at 10.",
+        "The class starts at 8.",
+        "I'm having dinner with my aunt at 8."
+      ],
+      "a": 3,
+      "why": "Personal arrangement: Present Continuous."
+    },
+    {
+      "q": "Call me as soon as your plane ___.",
+      "o": [
+        "will land",
+        "lands",
+        "landing",
+        "is land"
+      ],
+      "a": 1,
+      "why": "After as soon as, use the Present Simple."
+    },
+    {
+      "q": "Which sentence is NOT correct?",
+      "o": [
+        "The flight arrives at noon.",
+        "The flight doesn't arrive until noon.",
+        "Does the flight arrive at noon?",
+        "The flight will arrives at noon."
+      ],
+      "a": 3,
+      "why": "Will + base verb, never will arrives."
+    },
+    {
+      "q": "The concert ___ at 10:30 tonight.",
+      "o": [
+        "finish",
+        "finishs",
+        "finishes",
+        "finishing"
+      ],
+      "a": 2,
+      "why": "Verbs ending in -sh take -es."
+    },
+    {
+      "q": "What time ___ the next bus arrive?",
+      "o": [
+        "is",
+        "do",
+        "does",
+        "has"
+      ],
+      "a": 2,
+      "why": "The next bus = it: does + base verb."
+    },
+    {
+      "q": "Tomorrow ___ Saturday, so the office is closed.",
+      "o": [
+        "will to be",
+        "is",
+        "be",
+        "being"
+      ],
+      "a": 1,
+      "why": "Calendar fact: Present Simple."
+    },
+    {
+      "q": "Which verb is typical for timetables?",
+      "o": [
+        "love",
+        "believe",
+        "depart",
+        "know"
+      ],
+      "a": 2,
+      "why": "Depart is a typical schedule verb."
+    },
+    {
+      "q": "The exam ___ until 2 p.m.",
+      "o": [
+        "doesn't start",
+        "isn't start",
+        "don't start",
+        "not starts"
+      ],
+      "a": 0,
+      "why": "Negative: doesn't + base verb."
+    },
+    {
+      "q": "Which question is correct?",
+      "o": [
+        "When starts the course?",
+        "When the course starts?",
+        "When does the course starts?",
+        "When does the course start?"
+      ],
+      "a": 3,
+      "why": "When + does + subject + base verb."
+    },
+    {
+      "q": "The match ___ off at 7:45 tonight.",
+      "o": [
+        "kick",
+        "kicks",
+        "kicking",
+        "is kick"
+      ],
+      "a": 1,
+      "why": "Timetable future with -s."
+    },
+    {
+      "q": "'Do the trains run on Sundays?' 'Yes, they ___.'",
+      "o": [
+        "are",
+        "run do",
+        "do",
+        "does"
+      ],
+      "a": 2,
+      "why": "Short answer: Yes, they do."
+    },
+    {
+      "q": "Which sentence uses the Present Simple for a timetable correctly?",
+      "o": [
+        "The gym open at 6 tomorrow.",
+        "The gym opens at 6 tomorrow.",
+        "The gym will opens at 6 tomorrow.",
+        "The gym opening at 6 tomorrow."
+      ],
+      "a": 1,
+      "why": "Singular subject + opens."
+    },
+    {
+      "q": "Our yoga class ___ an hour and a half.",
+      "o": [
+        "last",
+        "lasts",
+        "lasting",
+        "is last"
+      ],
+      "a": 1,
+      "why": "Singular subject: lasts."
+    },
+    {
+      "q": "Which sentence is about the weather and should NOT use the timetable form?",
+      "o": [
+        "It rains tomorrow at 3.",
+        "The bus comes at 3.",
+        "The lesson ends at 3.",
+        "The shop closes at 3."
+      ],
+      "a": 0,
+      "why": "Weather isn't scheduled; say It's going to rain."
+    }
+  ],
+  "video": {
+    "hook": "Why does an airport say 'The flight departs at 14:20' — not 'will depart'? Let's crack the timetable code.",
+    "story": "Meet Captain Clock, the strictest pilot in the world. He never says 'I think' or 'maybe'. He reads only from his timetable: 'The plane takes off at nine. It lands at noon. The café closes at six.' A passenger asks, 'Will we be late?' Captain Clock taps his watch: 'Timetables don't guess. They state facts.' The plane takes off at exactly 9:00.",
+    "mnemonic": "If the timetable says so, Present Simple's the way to go.",
+    "outro": "Trains, films, classes and opening hours: the future on a timetable uses the Present Simple."
+  }
+}

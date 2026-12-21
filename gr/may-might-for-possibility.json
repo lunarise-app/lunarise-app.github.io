@@ -1,0 +1,126 @@
+{
+  "id": "may-might-for-possibility",
+  "title": "May / might for possibility",
+  "level": "A2",
+  "cat": "Modals",
+  "summary": "May and might + base verb say that something is possible now or in the future, but we are not sure: It might rain later. She may be at home.",
+  "teacher": [
+    "Life is full of 'maybe'. Maybe it will rain this afternoon, maybe your friend is still at work, maybe you'll change jobs next year. When you are not sure, English gives you two very useful words: may and might. 'It might rain later.' 'I may be a bit late.' These small words make you sound careful and honest, and they are perfect for plans, the weather and guesses about people.",
+    "The meaning is possibility: something is possible, but not certain. 'She might be in the library' means perhaps she is there, perhaps not. We use may and might for the present ('He may be busy right now') and for the future ('We might go to Spain in the summer'). In everyday speech they mean almost the same; might is a little more common in conversation, and may sounds slightly more formal or a little more likely.",
+    "The form is very simple. May or might + base verb, the same for everyone: 'I might', 'she might', 'they may'. There is no -s, no to and no did. For the negative, add not: 'I may not come', 'He might not know.' Be careful: we don't usually shorten may not to mayn't, and mightn't is rare and very British. For possibility questions we don't often use may; we say 'Do you think it will rain?' or 'Might it be...?' in formal English.",
+    "Here are some natural tricks. Native speakers often add well to show it's quite likely: 'It may well snow tonight.' For an action in progress, use might be + -ing: 'Don't call now; she might be sleeping.' Remember that maybe is one word and an adverb, while may be is two words, the modal plus the verb be: 'Maybe he's ill' and 'He may be ill' mean the same. Also, may not means 'perhaps not', while can't means 'impossible'.",
+    "Let's practise: look at your plans for this weekend and say them with might: 'I might visit my cousin. I might not go to the gym.' Then guess what three friends are doing right now: 'Aziz might be cooking.' It's fun, and it trains your brain to use these forms naturally. You might be surprised how quickly it sticks!"
+  ],
+  "uses": [
+    {"t": "Possibility in the future", "d": "Something could happen, but we aren't sure.", "e": "We might move to a bigger flat next year."},
+    {"t": "Possibility in the present", "d": "A guess about a situation now.", "e": "Jamie isn't answering; he may be in a meeting."},
+    {"t": "Uncertain plans", "d": "Plans we haven't decided yet.", "e": "I might stay at home tonight and watch a film."},
+    {"t": "Negative possibility", "d": "Perhaps something will not happen or is not true.", "e": "The shop may not be open on a bank holiday."},
+    {"t": "Action in progress now", "d": "Might/may be + -ing for something possibly happening at this moment.", "e": "Be quiet; the baby might be sleeping."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Subject + may / might + base verb", "e": "It might snow this weekend."},
+    {"k": "-", "f": "Subject + may not / might not + base verb", "e": "I may not have time to call you."},
+    {"k": "?", "f": "Do you think + subject + might/will + verb? (Might + subject + base verb? is formal)", "e": "Do you think she might come to the party?"}
+  ],
+  "table": {
+    "head": ["", "Positive", "Negative"],
+    "rows": [
+      ["may", "She may come.", "She may not come."],
+      ["might", "She might come.", "She might not come."],
+      ["continuous", "She might be working.", "She might not be working."],
+      ["certainty level", "about 50%", "about 50% not"]
+    ]
+  },
+  "signals": ["perhaps", "maybe", "possibly", "I'm not sure", "later", "tonight", "next year", "this weekend", "may well"],
+  "examples": {
+    "pos": [
+      "Take a jacket; it might get cold later.",
+      "My parents may visit us in December.",
+      "I might apply for a job in Dubai.",
+      "The meeting might finish early today.",
+      "Don't disturb him; he might be revising for his exam.",
+      "Prices may rise again next month.",
+      "She might know the answer; ask her."
+    ],
+    "neg": [
+      "I might not come to class tomorrow because I've got a doctor's appointment.",
+      "The trains may not run on Sunday.",
+      "He might not like spicy food, so let's order something mild.",
+      "We may not have enough chairs for everyone.",
+      "The museum might not be open on Mondays.",
+      "They might not have received my email.",
+      "The new phone may not be available in every country."
+    ],
+    "q": [
+      "Do you think it might rain this afternoon?",
+      "Might there be a problem with the delivery?",
+      "Who do you think might win the election?",
+      "Do you think they might cancel the concert?",
+      "Might it be better to leave earlier?",
+      "Where might I find more information about the course?"
+    ]
+  },
+  "mistakes": [
+    {"w": "It might rains tomorrow.", "r": "It might rain tomorrow.", "why": "Use the base verb after might, without -s."},
+    {"w": "She may to come later.", "r": "She may come later.", "why": "No to after may."},
+    {"w": "I might not to go.", "r": "I might not go.", "why": "No to after might not."},
+    {"w": "He mights be at home.", "r": "He might be at home.", "why": "Modal verbs never take -s."},
+    {"w": "I don't might come.", "r": "I might not come.", "why": "Make the negative with might not, not don't might."},
+    {"w": "May be he is ill.", "r": "Maybe he is ill.", "why": "Maybe (one word) is the adverb at the start of a sentence."},
+    {"w": "He maybe at work now.", "r": "He may be at work now.", "why": "Here we need the modal may + the verb be (two words)."},
+    {"w": "We might going to the beach.", "r": "We might go to the beach.", "why": "Use the base verb after might."},
+    {"w": "It may will rain tonight.", "r": "It may rain tonight.", "why": "Don't use two modals together."},
+    {"w": "She might is in the kitchen.", "r": "She might be in the kitchen.", "why": "After might, use be, not is."},
+    {"w": "Do you might come tonight?", "r": "Do you think you might come tonight?", "why": "Don't use do with might; ask with Do you think...?"},
+    {"w": "I might went to the party.", "r": "I might go to the party.", "why": "Use the base verb, not the past form."},
+    {"w": "They mayn't be at home.", "r": "They may not be at home.", "why": "Don't contract may not in modern English."},
+    {"w": "It might not snowing tonight.", "r": "It might not snow tonight.", "why": "Use the base verb after might not."},
+    {"w": "Maybe she might come.", "r": "She might come.", "why": "Maybe and might both show possibility; one is enough."},
+    {"w": "Be careful, the floor might wet.", "r": "Be careful, the floor might be wet.", "why": "Add be before an adjective."},
+    {"w": "He might be work now.", "r": "He might be working now.", "why": "Use might be + -ing for an action in progress."},
+    {"w": "Does she might know?", "r": "Do you think she might know?", "why": "Might doesn't take does; use Do you think...?"},
+    {"w": "We may to buy a new car.", "r": "We may buy a new car.", "why": "No to after may."},
+    {"w": "It might not rains.", "r": "It might not rain.", "why": "Base verb, no -s, after might not."}
+  ],
+  "tips": [
+    "May/might + base verb: no to, no -s, no -ed.",
+    "Maybe (one word) starts a sentence; may be (two words) goes after the subject: Maybe she's tired = She may be tired.",
+    "Use might be + -ing to guess what someone is doing right now.",
+    "Add well for stronger possibility: It may well rain.",
+    "For questions, the natural way is Do you think ... might ...?"
+  ],
+  "compare": [
+    {"a": "It will rain tomorrow.", "b": "It might rain tomorrow.", "n": "Will = I'm sure; might = it's possible but I'm not sure."},
+    {"a": "He may not be at home.", "b": "He can't be at home.", "n": "May not = perhaps he isn't; can't = I'm sure he isn't."},
+    {"a": "Maybe she's busy.", "b": "She may be busy.", "n": "Same meaning: maybe is an adverb (one word); may be is modal + verb (two words)."}
+  ],
+  "quiz": [
+    {"q": "Take an umbrella. It ___ rain later.", "o": ["might", "might to", "mights", "might rains"], "a": 0, "why": "Might + base verb for future possibility."},
+    {"q": "Which sentence is correct?", "o": ["She may comes tonight.", "She may to come tonight.", "She may come tonight.", "She mays come tonight."], "a": 2, "why": "May + base verb."},
+    {"q": "I ___ go to the party; I'm feeling tired.", "o": ["don't might", "might not", "not might", "mightn't to"], "a": 1, "why": "Negative: might not + base verb."},
+    {"q": "___ he's stuck in traffic.", "o": ["May be", "Might", "May", "Maybe"], "a": 3, "why": "Maybe (one word) is the adverb at the start."},
+    {"q": "He ___ at the gym; he usually goes on Tuesdays.", "o": ["maybe", "may be", "may", "might is"], "a": 1, "why": "Modal may + verb be: two words."},
+    {"q": "Don't call her now. She ___ dinner.", "o": ["might be having", "might having", "might has", "might to have"], "a": 0, "why": "Might be + -ing for an action in progress."},
+    {"q": "Which sentence shows the least certainty?", "o": ["It will snow.", "It is snowing.", "It snows every winter.", "It might snow."], "a": 3, "why": "Might shows possibility, not certainty."},
+    {"q": "We ___ visit Japan next year, but we haven't decided.", "o": ["will", "may", "are", "must"], "a": 1, "why": "Uncertain plans: may."},
+    {"q": "The shop ___ be open on Sunday; let's check online.", "o": ["may not", "doesn't may", "mayn't to", "not may"], "a": 0, "why": "Negative possibility: may not."},
+    {"q": "Which sentence is correct?", "o": ["I might went to Paris.", "I might going to Paris.", "I might to go to Paris.", "I might go to Paris."], "a": 3, "why": "Might + base verb."},
+    {"q": "___ you think they might be late?", "o": ["Might", "Do", "May", "Are"], "a": 1, "why": "Natural question: Do you think ... might ...?"},
+    {"q": "She isn't answering. She ___ be in the shower.", "o": ["might", "mights", "might to", "is might"], "a": 0, "why": "A guess about the present: might be."},
+    {"q": "It ___ well rain this afternoon; the sky is very grey.", "o": ["will", "may", "must", "can"], "a": 1, "why": "May well = quite possibly."},
+    {"q": "Which word is wrong? 'He might is at home.'", "o": ["He", "might", "is", "home"], "a": 2, "why": "After might, use be, not is."},
+    {"q": "They ___ have got my message yet.", "o": ["might not", "don't might", "not might", "mightn't to"], "a": 0, "why": "Might not + base verb."},
+    {"q": "Which pair has the same meaning?", "o": ["It will rain / It might rain", "Maybe he's ill / He may be ill", "She can't be here / She may be here", "I must go / I might go"], "a": 1, "why": "Maybe + is = may + be."},
+    {"q": "I'm not sure, but the answer ___ be B.", "o": ["will", "must", "might", "is"], "a": 2, "why": "Not sure: might."},
+    {"q": "Which sentence is correct?", "o": ["It might not snows.", "It might not snow.", "It not might snow.", "It doesn't might snow."], "a": 1, "why": "Might not + base verb."},
+    {"q": "Be careful! The dog ___ bite.", "o": ["mights", "might to", "might bites", "may"], "a": 3, "why": "May + base verb: possibility."},
+    {"q": "Prices ___ go up again next year, according to experts.", "o": ["may to", "mays", "may", "maybe"], "a": 2, "why": "May + base verb for future possibility."}
+  ],
+  "video": {
+    "hook": "Is it going to rain? Will your friend come? If your honest answer is 'I'm not sure', you need this.",
+    "story": "Meet Mia the weather girl, who is never sure about anything. 'Tomorrow it might rain... it may be sunny... there might be a rainbow... or a dragon.' Her boss shouts, 'Mia, be certain!' She smiles: 'I might be certain tomorrow.' Mia's two magic words, may and might, keep every door open.",
+    "mnemonic": "Might and may, the 'maybe' way: no -s, no to, just base, OK?",
+    "outro": "May or might + base verb = maybe. Possible, but not sure."
+  }
+}

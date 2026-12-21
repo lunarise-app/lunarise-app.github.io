@@ -1,0 +1,127 @@
+{
+  "id": "will-vs-going-to",
+  "title": "Will vs going to",
+  "level": "B1",
+  "cat": "Future",
+  "summary": "Will is for decisions made now, offers, promises and opinion-based predictions; be going to is for plans decided earlier and predictions based on present evidence.",
+  "teacher": [
+    "Imagine two friends talking. One says, 'I'm going to buy a car this year — I've been saving for months.' The other suddenly remembers something: 'Oh, I'll lend you my magazine about cars!' Both sentences are about the future, but they feel completely different. One is a plan that already exists in someone's head; the other is a decision born in that very second. Choosing between will and going to is all about when the decision was made and what your prediction is based on.",
+    "Let's start with decisions. If you decide at the moment of speaking, use will: 'The phone's ringing. I'll get it.' If you decided before, use going to: 'I'm going to call my mum tonight — I promised her yesterday.' Offers, promises and spontaneous reactions are naturally will: 'I'll carry that for you.' 'I'll never forget this.' Intentions, resolutions and plans are naturally going to: 'I'm going to start running in the mornings.'",
+    "Now predictions. Both forms can predict the future, but the reason is different. Will is for predictions based on opinion, belief, experience or guesswork, often with I think, I'm sure, probably: 'I think the new manager will be popular.' Going to is for predictions based on evidence you can see or know right now: 'He's driving far too fast. He's going to crash!' If you can point to the evidence, going to is usually the better choice.",
+    "A few subtle points. In many contexts both are possible, and the difference is small: 'Prices will rise next year' and 'Prices are going to rise next year' are both fine, but the second suggests the signs are already visible. For fixed arrangements with times and other people, the Present Continuous is often the most natural: 'I'm meeting Ali at six.' And for official facts or formal writing, will is common: 'The ceremony will take place at noon.'",
+    "My tip for practice: imagine you're organising a party. Write two lists. List one, the plans you've already made: 'We're going to invite twenty people. My cousin is going to bring a cake.' List two, spontaneous reactions when problems happen: 'There's no music! I'll bring my speaker.' 'Oh no, it's raining — I'll get some umbrellas.' Acting out real situations like this is the fastest way to feel the difference."
+  ],
+  "uses": [
+    {"t": "Will: instant decisions", "d": "Decisions made at the moment of speaking.", "e": "We've run out of milk. I'll go and buy some."},
+    {"t": "Going to: prior plans", "d": "Intentions decided before speaking.", "e": "I'm going to take a gap year before university."},
+    {"t": "Will: offers and promises", "d": "Spontaneous offers, promises, threats and refusals.", "e": "I'll pay you back tomorrow, I promise."},
+    {"t": "Will: opinion-based predictions", "d": "Predictions based on beliefs or experience.", "e": "I'm sure you'll enjoy the trip."},
+    {"t": "Going to: evidence-based predictions", "d": "Predictions based on what we can see or know now.", "e": "That glass is too close to the edge. It's going to fall."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Subject + will ('ll) + base verb | Subject + am/is/are + going to + base verb", "e": "I'll answer it. / I'm going to answer all my emails this afternoon."},
+    {"k": "-", "f": "Subject + won't + base verb | Subject + am not/isn't/aren't + going to + base verb", "e": "It won't happen again. / She isn't going to apply for the job."},
+    {"k": "?", "f": "Will + subject + base verb? | Am/Is/Are + subject + going to + base verb?", "e": "Will you help me? / Are you going to tell her?"}
+  ],
+  "table": {
+    "head": ["", "will", "be going to"],
+    "rows": [
+      ["Decision", "made now", "made before"],
+      ["Prediction", "opinion: I think, probably", "evidence: Look!"],
+      ["Offers/promises", "Yes: I'll help.", "Not usual"],
+      ["Example (decision)", "OK, I'll take the blue one.", "I'm going to buy the blue one tomorrow."],
+      ["Example (prediction)", "I think she'll win.", "She's ten metres ahead. She's going to win!"]
+    ]
+  },
+  "signals": ["I think", "probably", "I'm sure", "perhaps", "look!", "watch out!", "I've decided", "I've already", "I promise"],
+  "examples": {
+    "pos": [
+      "It's hot in here. I'll open the window.",
+      "I've saved enough money, so I'm going to buy a bike.",
+      "I think robots will replace many jobs.",
+      "Watch out! That ladder is going to fall!",
+      "Don't worry about the dishes. I'll do them.",
+      "We're going to redecorate the living room next month.",
+      "You look pale. You're going to faint — sit down!"
+    ],
+    "neg": [
+      "I won't say a word to anyone.",
+      "We aren't going to renew our contract — we've decided to move.",
+      "I don't think she'll accept the offer.",
+      "He isn't going to pass if he doesn't start studying.",
+      "Relax, it won't take long.",
+      "They aren't going to finish on time; they're only halfway through.",
+      "I won't be able to come to the party, sorry."
+    ],
+    "q": [
+      "Will you lend me your charger for a minute?",
+      "What are you going to study at university?",
+      "Do you think it will be sunny tomorrow?",
+      "Are you going to tell your parents about the job?",
+      "Shall I make some tea, or will you?",
+      "Is the plane going to land on time?"
+    ]
+  },
+  "mistakes": [
+    {"w": "The phone's ringing. I'm going to answer it.", "r": "The phone's ringing. I'll answer it.", "why": "A decision made at the moment needs will."},
+    {"w": "I will visit my aunt this weekend — I bought the train ticket last week.", "r": "I'm going to visit my aunt this weekend — I bought the train ticket last week.", "why": "A plan decided before needs going to."},
+    {"w": "Look at those clouds! It will rain.", "r": "Look at those clouds! It's going to rain.", "why": "Prediction based on visible evidence: going to."},
+    {"w": "That bag looks heavy. I'm going to help you.", "r": "That bag looks heavy. I'll help you.", "why": "Spontaneous offers use will."},
+    {"w": "I promise I'm going to call you.", "r": "I promise I'll call you.", "why": "Promises are usually made with will."},
+    {"w": "I will to start a new job next month.", "r": "I'm going to start a new job next month.", "why": "No to after will; a planned event is better with going to."},
+    {"w": "She going to study law.", "r": "She's going to study law.", "why": "Going to needs be: she's."},
+    {"w": "I'm going to buying a flat.", "r": "I'm going to buy a flat.", "why": "Base verb after going to."},
+    {"w": "Will you going to come?", "r": "Are you going to come?", "why": "Don't mix will and going to."},
+    {"w": "I think he is going to be a great president one day. (pure opinion, no evidence)", "r": "I think he will be a great president one day.", "why": "Opinion-based predictions with I think usually take will."},
+    {"w": "Careful! You will spill your coffee! (it's tipping now)", "r": "Careful! You're going to spill your coffee!", "why": "Evidence that it's about to happen: going to."},
+    {"w": "I've decided. I'll quit my job. (decided last week)", "r": "I've decided. I'm going to quit my job.", "why": "I've decided signals a prior decision: going to."},
+    {"w": "I'm not going to never smoke again.", "r": "I'm never going to smoke again.", "why": "Avoid the double negative."},
+    {"w": "We will going to travel.", "r": "We're going to travel.", "why": "Use one structure, not both."},
+    {"w": "What you will do tomorrow?", "r": "What will you do tomorrow?", "why": "Question: will + subject + verb."},
+    {"w": "I think it doesn't will rain.", "r": "I don't think it will rain.", "why": "Make think negative; will takes no do."},
+    {"w": "Are you going help me?", "r": "Are you going to help me?", "why": "Don't forget to."},
+    {"w": "Wait, I'm going to open the door for you! (deciding now)", "r": "Wait, I'll open the door for you!", "why": "Instant offer: will."},
+    {"w": "He wills be angry.", "r": "He will be angry.", "why": "Will never takes -s."},
+    {"w": "I'll be careful, I'm going to promise.", "r": "I'll be careful, I promise.", "why": "Promise is in the present: I promise."}
+  ],
+  "tips": [
+    "Ask: when did I decide? Right now = will. Before = going to.",
+    "Ask: why do I think so? Opinion = will. Evidence I can see = going to.",
+    "Offers, promises and 'I'll get it!' moments are almost always will.",
+    "Words like 'I've decided' or 'I've booked' point to going to.",
+    "When both feel possible, both usually are — don't panic!"
+  ],
+  "compare": [
+    {"a": "I'm going to have the fish.", "b": "Hmm... I'll have the fish.", "n": "Decided before arriving (I read the menu online) versus deciding while ordering."},
+    {"a": "I think it'll be a great match.", "b": "Look at the score! It's going to be a great match.", "n": "Opinion versus evidence."},
+    {"a": "I'm going to help my brother with his homework tonight.", "b": "You don't understand it? I'll help you.", "n": "A plan versus a spontaneous offer."}
+  ],
+  "quiz": [
+    {"q": "'There's no bread.' 'Oh, I ___ some.'", "o": ["'m going to buy", "'ll buy", "buy", "bought"], "a": 1, "why": "A decision made at the moment of speaking."},
+    {"q": "I ___ a new phone. I've been saving for months.", "o": ["'m going to buy", "'ll buy", "buy", "bought"], "a": 0, "why": "A plan decided before."},
+    {"q": "Look at that man on the roof! He ___!", "o": ["will fall", "falls", "is going to fall", "fell"], "a": 2, "why": "Prediction with present evidence."},
+    {"q": "I think the film ___ a huge success.", "o": ["is going be", "goes to be", "will to be", "will be"], "a": 3, "why": "Opinion-based prediction with I think."},
+    {"q": "Which sentence is an offer?", "o": ["I'm going to cook tonight.", "I'll cook tonight if you like.", "It's going to be cold.", "Are you going to cook?"], "a": 1, "why": "Spontaneous offers use will."},
+    {"q": "I promise I ___ late again.", "o": ["won't be", "'m not going to being", "don't be", "not will be"], "a": 0, "why": "Promises use will/won't."},
+    {"q": "We've booked the flights. We ___ to Egypt in May.", "o": ["will go", "go will", "are going to go", "going to go"], "a": 2, "why": "A prior plan with evidence (booked)."},
+    {"q": "'I'm cold.' 'I ___ the heating on.'", "o": ["'m going to turn", "'ll turn", "turned", "am turn"], "a": 1, "why": "Instant decision / offer."},
+    {"q": "Which sentence is NOT correct?", "o": ["I'll help you.", "It's going to rain.", "Will you going to come?", "Are you going to come?"], "a": 2, "why": "Don't mix will and going to."},
+    {"q": "Careful! You ___ that glass!", "o": ["'re going to break", "'ll to break", "break", "broke"], "a": 0, "why": "Evidence of what's about to happen."},
+    {"q": "I've decided. I ___ a gym membership.", "o": ["'ll get", "get", "got", "'m going to get"], "a": 3, "why": "I've decided = prior decision: going to."},
+    {"q": "'Which colour do you want?' 'Hmm... I ___ the red one.'", "o": ["'ll take", "'m going to take", "take", "taking"], "a": 0, "why": "Deciding while speaking."},
+    {"q": "I'm sure you ___ the exam.", "o": ["are passing", "'ll pass", "pass", "passed"], "a": 1, "why": "Opinion with I'm sure: will."},
+    {"q": "She's three months pregnant. She ___ a baby in the spring.", "o": ["will to have", "has", "'s going to have", "had"], "a": 2, "why": "Prediction based on present evidence."},
+    {"q": "Which word suggests a decision made BEFORE?", "o": ["Suddenly", "Oh!", "Wait", "already planned"], "a": 3, "why": "A prior plan points to going to."},
+    {"q": "Don't touch that — it's hot! You ___ yourself!", "o": ["burn", "'re going to burn", "'ll to burn", "burnt"], "a": 1, "why": "Immediate evidence-based prediction."},
+    {"q": "'Will you marry me?' 'Yes, I ___!'", "o": ["will", "am going", "do", "going to"], "a": 0, "why": "Short answer to a will question."},
+    {"q": "Which question asks about plans?", "o": ["Will you open the door?", "Will it be sunny?", "Will you help me?", "What are you going to do this weekend?"], "a": 3, "why": "Going to asks about intentions."},
+    {"q": "I don't think the bus ___ on time.", "o": ["come", "will come", "going to come", "comes to"], "a": 1, "why": "Opinion with I don't think: will."},
+    {"q": "My sister ___ engineering at university. She's already been accepted.", "o": ["will to study", "studies to", "is going to study", "study"], "a": 2, "why": "A prior plan with evidence."}
+  ],
+  "video": {
+    "hook": "Two futures walk into a café. One has a plan in his pocket; the other decides everything on the spot.",
+    "story": "Mr Going-To arrives with a notebook: 'I'm going to order a salad — I planned it this morning.' Mr Will arrives with no plan at all. The waiter offers cake. 'Ooh, I'll have that!' Suddenly the waiter wobbles with a tray of drinks. Mr Going-To points: 'He's going to drop it!' Crash. Mr Will jumps up: 'I'll help!'",
+    "mnemonic": "Planned before? Going to's the door. Decided now? Will shows how.",
+    "outro": "Will = now decisions, offers, opinions. Going to = plans and visible evidence."
+  }
+}

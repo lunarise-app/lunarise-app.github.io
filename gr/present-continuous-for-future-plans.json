@@ -1,0 +1,126 @@
+{
+  "id": "present-continuous-for-future-plans",
+  "title": "Present Continuous for future plans",
+  "level": "A2",
+  "cat": "Future",
+  "summary": "The Present Continuous (am/is/are + -ing) can describe fixed future arrangements, usually with a time and other people involved: I'm meeting Sara at six tomorrow.",
+  "teacher": [
+    "Open your calendar app and look at next week. Dentist on Tuesday at ten. Dinner with friends on Friday. Flight to Istanbul on Sunday. When you talk about these arrangements, native speakers don't usually say 'will'. They say, 'I'm seeing the dentist on Tuesday', 'We're having dinner with friends on Friday', 'I'm flying to Istanbul on Sunday.' Yes — the Present Continuous, the same tense you use for 'now', also talks about the future!",
+    "So what's the meaning? We use the Present Continuous for personal arrangements that are already fixed: you have agreed with someone, booked a ticket or written it in your diary. Think of it as 'the calendar future'. 'I'm playing tennis with Mark tomorrow' means Mark and I have arranged it. Compare 'I'm going to play tennis more often', which is just an intention — no date, no partner, nothing booked.",
+    "The form is exactly the same as the normal Present Continuous: am, is or are + verb-ing. 'I'm leaving', 'She's coming', 'They're getting married.' Negatives add not: 'We aren't going away this summer.' Questions start with am, is or are: 'What are you doing this weekend?' That last question is one of the most common in English — it means 'What plans do you have?', not 'What are you doing right now?'",
+    "How do listeners know it's the future and not now? Usually a future time expression makes it clear: tonight, tomorrow, on Monday, next week, at the weekend. Without one, the context helps. Note that we don't usually use this form for things we can't arrange, like the weather: say 'It's going to rain tomorrow', not 'It's raining tomorrow'. And verbs of movement are especially common: 'I'm going to the cinema tonight', 'She's coming round later', 'We're flying back on Thursday.'",
+    "Here's a simple routine: every Sunday evening, describe your week ahead out loud using the Present Continuous. 'On Monday I'm meeting my study group. On Wednesday I'm having lunch with my cousin.' Then ask a friend, 'What are you doing at the weekend?' It's friendly, natural and practical, and it will make your invitations and planning conversations sound truly native."
+  ],
+  "uses": [
+    {"t": "Fixed personal arrangements", "d": "Plans agreed with other people or booked in advance.", "e": "I'm meeting my manager at three o'clock."},
+    {"t": "Travel plans", "d": "Journeys that are booked or organised.", "e": "We're flying to Dubai on Saturday morning."},
+    {"t": "Social events", "d": "Parties, dinners and visits that are arranged.", "e": "My parents are coming for dinner tonight."},
+    {"t": "Asking about plans", "d": "Questions about someone's arrangements.", "e": "What are you doing on Friday evening?"},
+    {"t": "Declining invitations", "d": "Explaining that you already have an arrangement.", "e": "Sorry, I can't. I'm working late on Thursday."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Subject + am / is / are + verb-ing + future time", "e": "She's starting her new job next Monday."},
+    {"k": "-", "f": "Subject + am not / isn't / aren't + verb-ing + future time", "e": "We aren't going on holiday this year."},
+    {"k": "?", "f": "(Wh-) + am / is / are + subject + verb-ing + future time?", "e": "What time are you leaving tomorrow?"}
+  ],
+  "table": {
+    "head": ["", "Now", "Future arrangement"],
+    "rows": [
+      ["Example", "I'm working at the moment.", "I'm working on Saturday."],
+      ["Time words", "now, at the moment, today", "tomorrow, tonight, next week, on Friday"],
+      ["Question", "What are you doing? (now)", "What are you doing tonight? (plan)"],
+      ["Not used for", "-", "weather or things you can't arrange"]
+    ]
+  },
+  "signals": ["tonight", "tomorrow", "this weekend", "on Monday", "next week", "at 7 p.m.", "this evening", "next month", "later"],
+  "examples": {
+    "pos": [
+      "I'm having lunch with my sister tomorrow.",
+      "We're moving to a new flat next month.",
+      "Ali is picking me up from the airport at nine.",
+      "They're getting married in June.",
+      "I'm seeing the doctor on Thursday afternoon.",
+      "My cousins are staying with us this weekend.",
+      "She's giving a presentation at the conference next week."
+    ],
+    "neg": [
+      "I'm not going to the party on Saturday.",
+      "We aren't eating out tonight; we're cooking at home.",
+      "He isn't coming to the meeting tomorrow.",
+      "They aren't travelling anywhere this summer.",
+      "I'm not working next Monday — it's a holiday.",
+      "She isn't taking the exam in June after all.",
+      "My parents aren't visiting us this year."
+    ],
+    "q": [
+      "What are you doing this weekend?",
+      "Are you coming to the football match tomorrow?",
+      "When is your brother arriving?",
+      "Who are you meeting for lunch?",
+      "Is she flying or taking the train to Paris?",
+      "Where are you staying in London?"
+    ]
+  },
+  "mistakes": [
+    {"w": "I meet my friends tonight. (an arrangement)", "r": "I'm meeting my friends tonight.", "why": "Personal arrangements use the Present Continuous."},
+    {"w": "What do you do this weekend?", "r": "What are you doing this weekend?", "why": "Asking about plans uses the Present Continuous."},
+    {"w": "I seeing the dentist tomorrow.", "r": "I'm seeing the dentist tomorrow.", "why": "Don't forget am/is/are."},
+    {"w": "She is come to the party on Friday.", "r": "She is coming to the party on Friday.", "why": "Use verb-ing after is."},
+    {"w": "It's snowing tomorrow.", "r": "It's going to snow tomorrow.", "why": "We can't arrange the weather."},
+    {"w": "We are fly to Rome next week.", "r": "We are flying to Rome next week.", "why": "Use the -ing form."},
+    {"w": "Are you go to the cinema tonight?", "r": "Are you going to the cinema tonight?", "why": "Are + subject + verb-ing."},
+    {"w": "He don't coming tomorrow.", "r": "He isn't coming tomorrow.", "why": "The negative uses be + not."},
+    {"w": "I will meet Sara at six — we arranged it yesterday.", "r": "I'm meeting Sara at six — we arranged it yesterday.", "why": "A fixed arrangement sounds most natural in the Present Continuous."},
+    {"w": "They is getting married in May.", "r": "They are getting married in May.", "why": "They takes are."},
+    {"w": "Where you are staying in Tokyo?", "r": "Where are you staying in Tokyo?", "why": "Question word + are + subject."},
+    {"w": "I'm haveing a party on Saturday.", "r": "I'm having a party on Saturday.", "why": "Drop the final -e before -ing."},
+    {"w": "We're stoping in Paris on the way.", "r": "We're stopping in Paris on the way.", "why": "Double the final consonant: stop - stopping."},
+    {"w": "Sorry, I can't come. I work late on Friday. (one-off arrangement)", "r": "Sorry, I can't come. I'm working late on Friday.", "why": "A one-off arrangement: Present Continuous."},
+    {"w": "Is he leave tomorrow?", "r": "Is he leaving tomorrow?", "why": "Is + subject + verb-ing."},
+    {"w": "I'm knowing the results next week.", "r": "I'll know the results next week.", "why": "Know is a state verb; it can't be arranged."},
+    {"w": "My boss is visiting us yesterday.", "r": "My boss visited us yesterday.", "why": "Yesterday is past: use the Past Simple."},
+    {"w": "Are you doing anything at tonight?", "r": "Are you doing anything tonight?", "why": "No preposition before tonight."},
+    {"w": "We're meet the clients on Monday.", "r": "We're meeting the clients on Monday.", "why": "Use the -ing form."},
+    {"w": "What time does your sister arriving?", "r": "What time is your sister arriving?", "why": "Don't mix does with -ing; use is."}
+  ],
+  "tips": [
+    "Think 'calendar future': if it's in your diary with a time or a person, use the Present Continuous.",
+    "Add a future time word (tonight, on Friday) so listeners know you mean the future.",
+    "'What are you doing tonight?' = 'What are your plans?' — a key social question.",
+    "Weather and things you can't arrange? Use going to or will instead.",
+    "Perfect for polite refusals: 'Sorry, I'm visiting my grandparents that day.'"
+  ],
+  "compare": [
+    {"a": "I'm playing football tomorrow at five.", "b": "I'm going to play football more often.", "n": "A fixed arrangement versus a general intention."},
+    {"a": "I'm working now.", "b": "I'm working on Saturday.", "n": "The same form: the time expression shows now or future."},
+    {"a": "I'm meeting Tom tonight.", "b": "Oh, I'll call Tom now.", "n": "An arrangement made earlier versus a decision made at the moment."}
+  ],
+  "quiz": [
+    {"q": "I ___ my grandparents this Sunday.", "o": ["visit", "'m visiting", "visited", "will to visit"], "a": 1, "why": "A fixed arrangement: Present Continuous."},
+    {"q": "What ___ you doing tonight?", "o": ["do", "are", "will", "is"], "a": 1, "why": "Asking about plans: are you doing."},
+    {"q": "We ___ to Antalya on Friday. The tickets are booked.", "o": ["are flying", "fly will", "flying", "flies"], "a": 0, "why": "Booked travel: Present Continuous."},
+    {"q": "Which sentence is NOT natural?", "o": ["I'm meeting Ali at six.", "She's coming tomorrow.", "It's raining tomorrow.", "They're leaving on Monday."], "a": 2, "why": "We can't arrange the weather."},
+    {"q": "She ___ to the party — she has to work.", "o": ["doesn't coming", "not coming", "isn't come", "isn't coming"], "a": 3, "why": "Negative: isn't + -ing."},
+    {"q": "___ your parents coming to the wedding?", "o": ["Are", "Do", "Is", "Will"], "a": 0, "why": "Parents = they: Are + subject + -ing."},
+    {"q": "Which sentence talks about the FUTURE?", "o": ["I'm cooking right now.", "I'm cooking dinner for ten people on Saturday.", "Look! I'm cooking.", "I'm cooking at the moment."], "a": 1, "why": "On Saturday shows a future arrangement."},
+    {"q": "When ___ your brother arriving?", "o": ["does", "do", "is", "are"], "a": 2, "why": "Brother = he: is."},
+    {"q": "'Can you come on Thursday?' 'Sorry, I ___ my mum to the hospital.'", "o": ["'m taking", "take", "took", "'ve taken"], "a": 0, "why": "A prior arrangement used to decline."},
+    {"q": "Which is the correct spelling?", "o": ["haveing", "stoping", "getting", "comming"], "a": 2, "why": "Get doubles the t: getting."},
+    {"q": "They ___ married next spring.", "o": ["get", "are getting", "is getting", "getting"], "a": 1, "why": "Arranged event: are getting."},
+    {"q": "I ___ the results next week.", "o": ["'m knowing", "know", "knowing", "'ll know"], "a": 3, "why": "Know is a state verb; you can't arrange it."},
+    {"q": "Which question asks about someone's plans?", "o": ["What are you doing this weekend?", "What do you do?", "What did you do?", "What have you done?"], "a": 0, "why": "Present Continuous + future time = plans."},
+    {"q": "My boss ___ us in the office tomorrow at ten.", "o": ["meets", "is meeting", "meeting", "are meeting"], "a": 1, "why": "He/she + is + -ing for an arrangement."},
+    {"q": "We aren't ___ out tonight. We're too tired.", "o": ["go", "goes", "going", "went"], "a": 2, "why": "Aren't + verb-ing."},
+    {"q": "Which sentence is a general intention, NOT an arrangement?", "o": ["I'm seeing Kate at 8.", "I'm flying to Baku on Monday.", "I'm going to read more books.", "I'm having lunch with Tom tomorrow."], "a": 2, "why": "An intention without time or partner: going to."},
+    {"q": "Where ___ you staying in Rome?", "o": ["do", "are", "is", "will"], "a": 1, "why": "Are + you + -ing."},
+    {"q": "Which sentence is correct?", "o": ["Is she leave tomorrow?", "Does she leaving tomorrow?", "She leaving tomorrow?", "Is she leaving tomorrow?"], "a": 3, "why": "Is + subject + verb-ing."},
+    {"q": "My friends ___ round for a barbecue later.", "o": ["are coming", "is coming", "comes", "coming"], "a": 0, "why": "Plural subject: are + -ing."},
+    {"q": "'Are you working tomorrow?' 'No, I ___.'", "o": ["don't", "won't", "'m not", "isn't"], "a": 2, "why": "Short answer with be: No, I'm not."}
+  ],
+  "video": {
+    "hook": "Show me your calendar and I'll show you a secret future tense hiding in plain sight.",
+    "story": "Lena opens her phone calendar. Each entry lights up and speaks: 'Tuesday: I'm seeing the dentist!' 'Friday: We're having pizza with Sam!' 'Sunday: I'm flying to Rome!' Then a cloud floats by and says, 'Tomorrow I'm raining!' The calendar beeps angrily: 'Not allowed! You're not in my diary!' Only arranged plans get the -ing.",
+    "mnemonic": "In your diary, booked and planned? Am, is, are plus -ing — just as planned!",
+    "outro": "Present Continuous + a future time = your calendar plans. What are you doing this weekend?"
+  }
+}

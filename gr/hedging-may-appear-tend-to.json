@@ -1,0 +1,129 @@
+{
+  "id": "hedging-may-appear-tend-to",
+  "title": "Hedging: may, appear, tend to",
+  "level": "C1",
+  "cat": "Advanced & emphasis",
+  "summary": "Hedging uses cautious language such as may, might, appear, seem, tend to and likely to soften claims, show uncertainty and sound balanced and academic.",
+  "teacher": [
+    "Imagine two essays. One says, 'Social media destroys young people's mental health.' The other says, 'Heavy social media use may contribute to anxiety among some teenagers.' Which writer sounds more intelligent and trustworthy? Almost every examiner and professor would choose the second. That careful, measured style is called hedging, and it is essential in academic writing, business emails and any discussion where you want to sound reasonable rather than extreme.",
+    "Hedging means showing the true strength of your claim. Very few things in life are 100% certain, so careful writers avoid absolute statements. Instead of 'This proves', they write 'This suggests'. Instead of 'Students are lazy', they write 'Some students tend to leave work until the last minute.' Hedging does not make you weak; it makes you accurate. It also protects you: if someone finds an exception, your claim is still true.",
+    "There are several tools, and you can combine them. Modal verbs: may, might, could ('This may explain the drop in sales'). Lexical verbs: appear, seem, tend to, suggest, indicate ('Prices appear to be stabilising'). Adjectives and adverbs: likely, possible, probably, perhaps, generally, relatively ('It is likely that...', 'Results are generally positive'). Quantifiers: some, many, a number of ('Many experts believe...'). And impersonal frames: 'It could be argued that...', 'There is some evidence that...'.",
+    "Now the grammar details. After may, might and could, use the base verb: 'may cause', never 'may causes'. After appear, seem and tend, use to + base verb: 'tends to increase', and for the past or perfect, 'appears to have improved'. Likely is an adjective, so you need be: 'Prices are likely to rise', not 'Prices likely rise.' And be careful not to over-hedge: 'It might possibly perhaps be suggested that...' sounds nervous, not academic. One or two hedges per claim is enough.",
+    "Here is my practical advice. Look at your next essay and find every strong claim with words like always, never, all, prove or definitely. Ask yourself, 'Is this really true in every case?' If not, add a hedge. In IELTS Writing Task 2, examiners reward this balance under lexical resource and coherence. Hedging is a sign of a mature thinker, and soon it will feel completely natural to you."
+  ],
+  "uses": [
+    {"t": "Modal verbs", "d": "May, might and could show that something is possible, not certain.", "e": "Remote work may reduce office costs for small companies."},
+    {"t": "Appear and seem", "d": "Present what the evidence shows without claiming certainty.", "e": "The new treatment appears to be effective."},
+    {"t": "Tend to", "d": "Describe a general pattern with exceptions.", "e": "Older drivers tend to be more cautious."},
+    {"t": "Likely / unlikely", "d": "Express probability with be + likely + to-infinitive.", "e": "House prices are unlikely to fall this year."},
+    {"t": "Cautious reporting verbs", "d": "Suggest and indicate soften findings instead of prove.", "e": "The data suggest that sleep improves exam performance."},
+    {"t": "Softening quantifiers and adverbs", "d": "Words like some, many, generally and relatively limit the claim.", "e": "Online courses are generally cheaper than classroom ones."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Subject + may / might / could + base verb; Subject + appear(s) / seem(s) / tend(s) + to + base verb", "e": "Young people tend to change jobs more often than their parents did."},
+    {"k": "-", "f": "Subject + may not / might not + base verb; Subject + do(es) not appear / seem / tend + to + base verb", "e": "The policy does not appear to have reduced traffic."},
+    {"k": "?", "f": "Could / Might + subject + base verb? Does + subject + appear / tend + to + base verb?", "e": "Could stress be a factor in the rise of sleep problems?"}
+  ],
+  "table": {
+    "head": ["", "Strong claim (risky)", "Hedged claim (academic)"],
+    "rows": [
+      ["Modal", "Exercise cures depression.", "Exercise may help to reduce depression."],
+      ["appear / seem", "The plan is working.", "The plan appears to be working."],
+      ["tend to", "Men drive faster.", "Men tend to drive faster."],
+      ["likely", "Prices will rise.", "Prices are likely to rise."],
+      ["reporting verb", "This proves the theory.", "This suggests that the theory is correct."],
+      ["quantifier", "Teenagers hate reading.", "Some teenagers seem to dislike reading."]
+    ]
+  },
+  "signals": ["may", "might", "could", "appear to", "seem to", "tend to", "likely", "possibly", "generally", "suggest"],
+  "examples": {
+    "pos": [
+      "Rising rents may force young families to leave the city centre.",
+      "The new timetable appears to have reduced delays.",
+      "Children who read for pleasure tend to have a wider vocabulary.",
+      "Electric cars are likely to become cheaper over the next decade.",
+      "The findings suggest that short breaks improve concentration.",
+      "It could be argued that tourism does more harm than good in small villages.",
+      "Many employees seem to prefer a mix of office and home working."
+    ],
+    "neg": [
+      "Higher fines may not be enough to change drivers' behaviour.",
+      "The vaccine does not appear to cause serious side effects.",
+      "Students do not tend to read the terms and conditions.",
+      "The economy is unlikely to recover before next spring.",
+      "There seems to be no clear link between salary and happiness.",
+      "This method might not work for larger groups.",
+      "The results do not necessarily mean that the diet is effective."
+    ],
+    "q": [
+      "Could poor sleep explain the drop in productivity?",
+      "Does online learning appear to suit independent learners better?",
+      "Is the housing shortage likely to get worse?",
+      "Why do teenagers tend to stay up late?",
+      "Might there be another explanation for these results?",
+      "Do smaller classes seem to improve exam results?"
+    ]
+  },
+  "mistakes": [
+    {"w": "This may causes problems for farmers.", "r": "This may cause problems for farmers.", "why": "After a modal, use the base verb."},
+    {"w": "Prices tend increase in winter.", "r": "Prices tend to increase in winter.", "why": "Tend is followed by to + base verb."},
+    {"w": "The plan appears working.", "r": "The plan appears to be working.", "why": "Appear needs to + base verb."},
+    {"w": "Prices likely rise next year.", "r": "Prices are likely to rise next year.", "why": "Likely is an adjective: be likely to."},
+    {"w": "This research proves that coffee is healthy.", "r": "This research suggests that coffee may be healthy.", "why": "Prove is too strong for most findings; hedge it."},
+    {"w": "The policy seems to has failed.", "r": "The policy seems to have failed.", "why": "After to, use have, not has."},
+    {"w": "It might possibly perhaps be true.", "r": "It might be true.", "why": "Avoid stacking hedges; one is enough."},
+    {"w": "Hotel prices tends to rise in summer.", "r": "Hotel prices tend to rise in summer.", "why": "A plural subject takes tend, not tends."},
+    {"w": "All young people are addicted to their phones.", "r": "Many young people appear to be addicted to their phones.", "why": "Avoid absolute generalisations in academic writing."},
+    {"w": "The results are seem positive.", "r": "The results seem positive.", "why": "Seem is a full verb; don't add are."},
+    {"w": "It is likely what prices will fall.", "r": "It is likely that prices will fall.", "why": "Use that after It is likely."},
+    {"w": "The drug doesn't appears to work.", "r": "The drug doesn't appear to work.", "why": "After doesn't, use the base verb appear."},
+    {"w": "Prices may to rise this year.", "r": "Prices may rise this year.", "why": "Modals are not followed by to."},
+    {"w": "He appears that he is tired.", "r": "He appears to be tired. / It appears that he is tired.", "why": "Use subject + appear to, or It appears that."},
+    {"w": "Unemployment is probable to rise.", "r": "Unemployment is likely to rise.", "why": "Probable doesn't take a to-infinitive after a personal subject."},
+    {"w": "Women tend to living longer than men.", "r": "Women tend to live longer than men.", "why": "Tend to + base verb, not -ing."},
+    {"w": "Could stress causes headaches?", "r": "Could stress cause headaches?", "why": "In modal questions, the verb stays in base form."},
+    {"w": "The figures suggest us that sales are falling.", "r": "The figures suggest that sales are falling.", "why": "Suggest doesn't take a personal object before that."},
+    {"w": "This definitely may help.", "r": "This may well help.", "why": "Don't mix certainty and uncertainty; may well adds mild confidence."},
+    {"w": "The economy seems improving.", "r": "The economy seems to be improving.", "why": "Seem + to be + -ing for ongoing change."}
+  ],
+  "tips": [
+    "Hunt the absolutes: always, never, all, prove and definitely are red flags in academic writing.",
+    "Grammar chunks to memorise: may + base verb, tend to + base verb, appear to have + past participle, be likely to + base verb.",
+    "Swap prove for suggest, indicate or point to.",
+    "One hedge per claim is accurate; three hedges sound nervous.",
+    "Mix tools for variety: a modal in one sentence, tend to in the next, It is likely that in the third."
+  ],
+  "compare": [
+    {"a": "Social media causes loneliness.", "b": "Social media may contribute to loneliness in some users.", "n": "The second limits the claim and is far more defensible."},
+    {"a": "He seems tired.", "b": "He seems to have been tired.", "n": "Present impression versus an impression about the past."},
+    {"a": "It is likely that prices will rise.", "b": "Prices are likely to rise.", "n": "Same meaning: impersonal frame versus personal subject + likely to."}
+  ],
+  "quiz": [
+    {"q": "Regular exercise ___ the risk of heart disease.", "o": ["may reduces", "may reduce", "may to reduce", "may reducing"], "a": 1, "why": "May + base verb."},
+    {"q": "People in cities ___ walk faster than people in villages.", "o": ["tend to", "tend", "are tend to", "tending"], "a": 0, "why": "Tend to + base verb for general patterns."},
+    {"q": "The new law ___ to have reduced crime.", "o": ["appear", "is appearing", "appears", "appearing"], "a": 2, "why": "Singular subject: appears to have + past participle."},
+    {"q": "Fuel prices are ___ to rise this winter.", "o": ["probably", "possible", "maybe", "likely"], "a": 3, "why": "Be likely to + base verb."},
+    {"q": "Which sentence is the most appropriately hedged?", "o": ["Video games make children violent.", "Video games may make some children more aggressive.", "Video games always make children violent.", "Video games definitely cause violence."], "a": 1, "why": "It uses a modal and a limiting quantifier."},
+    {"q": "The results ___ that the treatment is effective.", "o": ["suggest", "prove us", "suggest us", "are suggest"], "a": 0, "why": "Suggest that is a cautious reporting pattern."},
+    {"q": "There ___ to be a problem with the server.", "o": ["seem", "is seeming", "seems", "seemed it"], "a": 2, "why": "There seems to be is a common hedge."},
+    {"q": "Which is correct?", "o": ["It is likely what he'll resign.", "It is likely he resigning.", "It likely that he'll resign.", "It is likely that he'll resign."], "a": 3, "why": "It is likely that + clause."},
+    {"q": "The economy does not ___ to be recovering.", "o": ["appears", "appear", "appearing", "appeared"], "a": 1, "why": "After does not, use the base verb."},
+    {"q": "Which word is NOT a hedging device?", "o": ["certainly", "perhaps", "tend to", "may"], "a": 0, "why": "Certainly expresses certainty, not caution."},
+    {"q": "Students who sleep well ___ to get better grades.", "o": ["tends", "are tend", "tend", "tending"], "a": 2, "why": "Plural subject: tend to."},
+    {"q": "___ stress be the reason for his poor performance?", "o": ["Does", "Is", "Has", "Could"], "a": 3, "why": "Could + subject + base verb forms a hedged question."},
+    {"q": "Which is correct?", "o": ["He appears that he is lost.", "He appears to be lost.", "He appears being lost.", "He appears lost to be."], "a": 1, "why": "Subject + appears + to be."},
+    {"q": "Which sentence is over-hedged?", "o": ["It may perhaps possibly be somewhat true.", "It may be true.", "It seems to be true.", "It is likely to be true."], "a": 0, "why": "Too many hedges make writing unclear."},
+    {"q": "The company ___ have made a mistake in its forecast.", "o": ["might to", "mights", "might", "might has"], "a": 2, "why": "Might + have + past participle for past possibility."},
+    {"q": "Replace 'This proves' with a hedge: 'This ___ that diet matters.'", "o": ["shows certainly", "is proving", "proved", "indicates"], "a": 3, "why": "Indicates is a cautious reporting verb."},
+    {"q": "Which is correct?", "o": ["Prices are likely rise.", "Prices are likely to rise.", "Prices likely to rise.", "Prices are likely rising to."], "a": 1, "why": "Be + likely + to + base verb."},
+    {"q": "Online courses are ___ cheaper than face-to-face ones.", "o": ["generally", "general", "generalise", "generality"], "a": 0, "why": "The adverb generally softens the claim."},
+    {"q": "The policy seems ___ failed.", "o": ["to has", "having", "to have", "has"], "a": 2, "why": "Seem + to have + past participle for the past."},
+    {"q": "Which sentence uses hedging correctly?", "o": ["Women tends to live longer.", "Women tend living longer.", "Women are tend to live longer.", "Women tend to live longer."], "a": 3, "why": "Plural subject + tend to + base verb."}
+  ],
+  "video": {
+    "hook": "Why do the smartest people say 'may' and 'tend to' so often? Because certainty is a trap.",
+    "story": "Professor Bold declares, 'All cats hate water!' A student holds up a video of a cat happily swimming. Professor Bold is ruined. Next door, Professor Careful says, 'Most cats tend to avoid water.' The student shows the same video. Professor Careful smiles: 'Exactly. Tend to.' One swimming cat cannot defeat a well-hedged claim.",
+    "mnemonic": "May, seem, tend, appear: keep your claims safe and clear!",
+    "outro": "Don't claim too much: may, appear, tend to and likely make you sound wise."
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "id": "would-rather-past",
+  "title": "Would rather + past",
+  "level": "B2",
+  "cat": "Conditionals",
+  "summary": "Would rather + subject + past tense expresses what we prefer another person to do (or had done), politely and indirectly: I'd rather you stayed.",
+  "teacher": [
+    "Imagine your flatmate is about to invite ten friends round on the night before your big exam. You don't want to sound rude, so instead of 'Don't do it!' you say, 'I'd rather you didn't have a party tonight.' That small sentence is polite, clear and very British. Learning would rather + past gives you a soft but powerful way to say what you want other people to do.",
+    "Let's look at the meaning. 'Would rather' means 'would prefer'. When the preference is about your own action, you simply use the base verb: 'I'd rather stay in tonight.' But when you want someone else to do something, you add a new subject and put the verb in the past simple: 'I'd rather you stayed in tonight.' The past form here does not mean past time. It means 'unreal' or 'not happening yet', and the time is actually now or the future.",
+    "Building it is a three-step process. First, the person who has the preference: 'I'd rather'. Second, the other person: 'you', 'he', 'my boss'. Third, the verb in the past simple: 'I'd rather my boss called me first.' For the negative, put 'didn't' before the verb: 'I'd rather you didn't tell anyone.' For questions, invert would: 'Would you rather I came tomorrow?' And if you regret something that already happened, step one tense further back into the past perfect: 'I'd rather you had told me earlier.'",
+    "There are a few traps. Never use 'would' twice: 'I'd rather you would come' is wrong. Don't use 'to': 'I'd rather you to wait' is wrong too. With 'be', formal English often uses 'were' for all persons: 'I'd rather he were here', although 'was' is common in conversation. Remember the contrast: same subject means base verb, different subject means past tense. Natives also say 'I'd sooner you...' with exactly the same pattern, and 'I'd rather not' as a polite refusal on its own.",
+    "My advice is to practise it in real requests. Next time you feel like saying 'Please don't...', try 'I'd rather you didn't...' instead. You'll sound calmer, more mature and more natural. It's a little phrase with a lot of diplomacy inside it, and once you start noticing it in films and series, you'll hear it everywhere."
+  ],
+  "uses": [
+    {"t": "Preference about someone else's action now or later", "d": "Subject + would rather + another subject + past simple.", "e": "I'd rather you sent me the report by email."},
+    {"t": "Polite request or refusal", "d": "A soft way to ask someone not to do something.", "e": "I'd rather you didn't smoke in the car."},
+    {"t": "Regret about the past", "d": "Would rather + subject + past perfect for something that already happened.", "e": "I'd rather you had asked me before you booked the tickets."},
+    {"t": "Asking about preferences", "d": "Would you rather + subject + past simple to offer choices politely.", "e": "Would you rather I picked you up from the station?"},
+    {"t": "Own preference (contrast)", "d": "When the subject is the same, use the base verb, not the past.", "e": "I'd rather walk than take a taxi."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Subject + would rather ('d rather) + subject + past simple", "e": "I'd rather we met on Friday."},
+    {"k": "-", "f": "Subject + would rather + subject + didn't + base verb", "e": "She'd rather her son didn't play video games all night."},
+    {"k": "?", "f": "Would + subject + rather + subject + past simple?", "e": "Would you rather I called you later?"}
+  ],
+  "table": {
+    "head": ["", "Same subject", "Different subject (now/future)", "Different subject (past)"],
+    "rows": [
+      ["+", "I'd rather go.", "I'd rather you went.", "I'd rather you had gone."],
+      ["-", "I'd rather not go.", "I'd rather you didn't go.", "I'd rather you hadn't gone."],
+      ["?", "Would you rather go?", "Would you rather I went?", "Would you rather I had gone?"]
+    ]
+  },
+  "signals": ["I'd rather", "would rather", "I'd sooner", "would you rather", "than", "instead", "tonight", "next time"],
+  "examples": {
+    "pos": [
+      "I'd rather you paid me in cash, if that's okay.",
+      "My manager would rather we finished the project before the holidays.",
+      "We'd rather the kids went to bed early tonight.",
+      "She'd rather her parents stayed in a hotel than on her sofa.",
+      "I'd rather you had told me the truth from the beginning.",
+      "He'd rather his team worked from the office on Mondays.",
+      "I'd sooner you drove, because I'm really tired."
+    ],
+    "neg": [
+      "I'd rather you didn't post that photo online.",
+      "My grandmother would rather we didn't arrive after dark.",
+      "We'd rather the landlord didn't increase the rent again.",
+      "I'd rather you hadn't mentioned my salary in the meeting.",
+      "She'd rather her colleagues didn't call her at weekends.",
+      "They'd rather the airline hadn't cancelled their flight.",
+      "I'd rather not discuss it right now, thanks."
+    ],
+    "q": [
+      "Would you rather I booked a table for seven or eight?",
+      "Would your boss rather you worked from home?",
+      "Would you rather we postponed the trip?",
+      "Would she rather I hadn't invited her ex?",
+      "Where would you rather we met?",
+      "Would they rather I sent the documents by post?"
+    ]
+  },
+  "mistakes": [
+    {"w": "I'd rather you come tomorrow.", "r": "I'd rather you came tomorrow.", "why": "With a different subject, use the past simple, even for the future."},
+    {"w": "I'd rather you would stay.", "r": "I'd rather you stayed.", "why": "Don't repeat would after the second subject."},
+    {"w": "I'd rather you to wait here.", "r": "I'd rather you waited here.", "why": "No to-infinitive after would rather + subject."},
+    {"w": "I'd rather you don't tell her.", "r": "I'd rather you didn't tell her.", "why": "The negative uses didn't, not don't."},
+    {"w": "I'd rather to stay at home.", "r": "I'd rather stay at home.", "why": "With the same subject, use the bare infinitive without to."},
+    {"w": "I'd rather stayed at home.", "r": "I'd rather stay at home.", "why": "No past tense when the subject is the same."},
+    {"w": "I'd rather you told me yesterday.", "r": "I'd rather you had told me yesterday.", "why": "For a past regret, use the past perfect."},
+    {"w": "I'd rather you didn't told anyone.", "r": "I'd rather you didn't tell anyone.", "why": "After didn't, use the base verb."},
+    {"w": "Would you rather I come at six?", "r": "Would you rather I came at six?", "why": "The second clause needs the past simple."},
+    {"w": "I'd rather not you smoke here.", "r": "I'd rather you didn't smoke here.", "why": "Put the negative on the second verb: you didn't smoke."},
+    {"w": "She'd rather that he is here.", "r": "She'd rather he were here.", "why": "Use the unreal past (were/was), not the present."},
+    {"w": "I rather you stayed.", "r": "I'd rather you stayed.", "why": "Would ('d) is needed before rather."},
+    {"w": "I'd rather you wouldn't call so late.", "r": "I'd rather you didn't call so late.", "why": "Use didn't, not wouldn't, in the second clause."},
+    {"w": "I'd rather that you will join us.", "r": "I'd rather you joined us.", "why": "No will after would rather; use the past simple."},
+    {"w": "I'd rather you hadn't go.", "r": "I'd rather you hadn't gone.", "why": "Past perfect needs the past participle."},
+    {"w": "He'd rather his wife drives.", "r": "He'd rather his wife drove.", "why": "Use the past simple, not the present, after the new subject."},
+    {"w": "Would you rather I am the driver?", "r": "Would you rather I were the driver?", "why": "Be takes were (or was) in this unreal structure."},
+    {"w": "I'd rather you sended it today.", "r": "I'd rather you sent it today.", "why": "Send is irregular: the past is sent."},
+    {"w": "I'd rather you to not shout.", "r": "I'd rather you didn't shout.", "why": "Use didn't + base verb, never to not."},
+    {"w": "My parents had rather I studied law.", "r": "My parents would rather I studied law.", "why": "The expression is would rather, not had rather."}
+  ],
+  "tips": [
+    "Two different people? Jump one step into the past: I'd rather you went.",
+    "Same person? Stay simple with the base verb: I'd rather go.",
+    "Past regret? Jump two steps back: I'd rather you had gone.",
+    "Swap 'Please don't...' for 'I'd rather you didn't...' to sound polite and natural.",
+    "Never put would or to after the second subject."
+  ],
+  "compare": [
+    {"a": "I'd rather stay at home.", "b": "I'd rather you stayed at home.", "n": "Same subject takes the base verb; a different subject takes the past simple."},
+    {"a": "I'd rather you didn't tell him.", "b": "I'd rather you hadn't told him.", "n": "Past simple = now or future; past perfect = a regret about the past."},
+    {"a": "I'd rather you called me.", "b": "I'd prefer you to call me.", "n": "Would rather + past simple and would prefer + object + to-infinitive mean the same."}
+  ],
+  "quiz": [
+    {"q": "I'd rather you ___ me tomorrow morning.", "o": ["phone", "phoned", "will phone", "to phone"], "a": 1, "why": "Different subject: use the past simple for the future."},
+    {"q": "I'd rather ___ at home tonight.", "o": ["stay", "stayed", "to stay", "staying"], "a": 0, "why": "Same subject: use the base verb."},
+    {"q": "She'd rather you ___ her secret to anyone.", "o": ["don't tell", "not tell", "won't tell", "didn't tell"], "a": 3, "why": "The negative uses didn't + base verb."},
+    {"q": "I'd rather you ___ me before you sold the car. Now it's too late.", "o": ["asked", "ask", "had asked", "would ask"], "a": 2, "why": "A regret about the past needs the past perfect."},
+    {"q": "Which sentence is correct?", "o": ["I'd rather you would wait.", "I'd rather you waited.", "I'd rather you to wait.", "I'd rather you wait."], "a": 1, "why": "Would rather + subject + past simple."},
+    {"q": "Would you rather I ___ the train?", "o": ["took", "take", "will take", "taking"], "a": 0, "why": "Different subject in a question: past simple."},
+    {"q": "My dad would rather I ___ a doctor.", "o": ["become", "will become", "to become", "became"], "a": 3, "why": "Different subject, so the past simple."},
+    {"q": "Which sentence is correct?", "o": ["I'd rather not you came.", "I'd rather you not came.", "I'd rather you didn't come.", "I'd rather you don't came."], "a": 2, "why": "Negative: subject + didn't + base verb."},
+    {"q": "I'd rather he ___ here right now.", "o": ["is", "were", "be", "will be"], "a": 1, "why": "Be takes were in this unreal structure."},
+    {"q": "We'd rather ___ the bus than walk in the rain.", "o": ["take", "took", "taking", "had taken"], "a": 0, "why": "Same subject (we): base verb."},
+    {"q": "'Shall I open the window?' 'I'd rather you ___. It's cold.'", "o": ["don't", "won't", "didn't", "hadn't"], "a": 2, "why": "Short form: I'd rather you didn't."},
+    {"q": "Which sentence talks about the past?", "o": ["I'd rather you left.", "I'd rather you hadn't left.", "I'd rather leave.", "I'd rather you didn't leave."], "a": 1, "why": "The past perfect shows regret about the past."},
+    {"q": "I'd rather you ___ the meeting to next week.", "o": ["move", "will move", "moving", "moved"], "a": 3, "why": "Past simple after a new subject."},
+    {"q": "Which word can replace 'rather' with the same structure?", "o": ["better", "sooner", "prefer", "like"], "a": 1, "why": "I'd sooner you went follows the same pattern."},
+    {"q": "I'd rather you ___ shouted at me yesterday.", "o": ["hadn't", "didn't", "don't", "wouldn't"], "a": 0, "why": "Yesterday is past: hadn't + past participle."},
+    {"q": "They'd rather we ___ the party at their house.", "o": ["have", "will have", "had", "having"], "a": 2, "why": "Different subject: past simple had."},
+    {"q": "Which sentence is correct?", "o": ["I'd rather to go by plane.", "I'd rather going by plane.", "I'd rather went by plane.", "I'd rather go by plane."], "a": 3, "why": "Same subject: bare infinitive."},
+    {"q": "Would you rather we ___ about it later?", "o": ["talked", "talk", "will talk", "to talk"], "a": 0, "why": "Past simple after the second subject."},
+    {"q": "I'd rather you ___ so much money on that phone last month.", "o": ["didn't spend", "hadn't spent", "don't spend", "wouldn't spend"], "a": 1, "why": "Last month = past regret, so past perfect."},
+    {"q": "She'd rather her children ___ less time online.", "o": ["spend", "will spend", "spending", "spent"], "a": 3, "why": "Different subject: past simple spent."}
+  ],
+  "video": {
+    "hook": "Want to tell someone what to do without sounding bossy? Three words: I'd rather you...",
+    "story": "Grandma Rose never says 'No!' When her grandson grabs the last cake, she smiles and says, 'I'd rather you shared it.' When he calls at midnight: 'I'd rather you didn't.' And when he crashed her car last summer: 'I'd rather you had asked first.' One step back for now, two steps back for yesterday. Polite, powerful, and the cake was shared.",
+    "mnemonic": "Me? Base verb. You? Step back. Yesterday? Step back twice.",
+    "outro": "I'd rather you remembered this: different person, past tense. Polite English made easy."
+  }
+}

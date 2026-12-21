@@ -1,0 +1,491 @@
+{
+  "id": "future-simple-will",
+  "title": "Future Simple: will",
+  "level": "A2",
+  "cat": "Future",
+  "summary": "Will + base verb is used for predictions, instant decisions, promises, offers and future facts: I think it will rain. I'll help you.",
+  "teacher": [
+    "Your phone is ringing, your hands are full, and your friend says, 'Don't worry, I'll get it!' That little 'I'll' is the Future Simple with will. It's the future of quick decisions, kind offers, promises and predictions. You'll use it every day — when you order food ('I'll have the soup'), when you make promises ('I'll call you tonight') and when you guess about the future ('You'll love this film').",
+    "So what does will mean? It's mainly used for things we decide or believe at the moment of speaking, not for plans made before. Predictions based on opinion: 'I think Brazil will win.' Instant decisions: 'It's cold. I'll close the window.' Offers and promises: 'I'll carry that for you.' 'I won't tell anyone.' Future facts: 'The sun will rise at 6:12 tomorrow.' And requests: 'Will you help me?'",
+    "The form is one of the easiest in English. Will never changes, and it is followed by the base verb: 'I will go', 'she will go', 'they will go'. No -s, no -ed, no to. In speech we usually contract it: I'll, you'll, he'll, we'll, it'll. The negative is will not, or the short form won't: 'It won't take long.' For questions, put will first: 'Will you be at home tonight?'",
+    "Here are the traps. Don't add to after will: 'I will to call' is wrong. Don't use will for plans you already made — 'I'm meeting Sara tomorrow' or 'I'm going to visit my aunt' are better. After time words like when, if, before and as soon as, use the present, not will: 'I'll call you when I arrive', not 'when I will arrive'. And use think, probably, definitely and maybe to soften or strengthen your predictions: 'It'll probably snow', 'I don't think he'll come.'",
+    "Practise by making three promises to yourself for next week, three predictions about your future, and three offers you could make to friends. Say them aloud with the short form I'll. 'I'll go to bed earlier. I think I'll travel to Japan one day. I'll help you move house!' Will is short, friendly and powerful — and it makes you sound helpful and confident."
+  ],
+  "uses": [
+    {
+      "t": "Predictions (opinion)",
+      "d": "What we think or believe will happen, often with think, probably, I'm sure.",
+      "e": "I think electric cars will be much cheaper in ten years."
+    },
+    {
+      "t": "Instant decisions",
+      "d": "Decisions made at the moment of speaking.",
+      "e": "The phone's ringing. I'll answer it."
+    },
+    {
+      "t": "Offers",
+      "d": "Offering to do something for someone.",
+      "e": "Those bags look heavy. I'll help you."
+    },
+    {
+      "t": "Promises",
+      "d": "Saying you will (or won't) do something for sure.",
+      "e": "I promise I won't be late again."
+    },
+    {
+      "t": "Future facts",
+      "d": "Things that are certain to happen.",
+      "e": "Next year I'll be thirty."
+    },
+    {
+      "t": "Requests",
+      "d": "Asking someone to do something.",
+      "e": "Will you send me the photos, please?"
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Subject + will ('ll) + base verb",
+      "e": "I'll call you after the meeting."
+    },
+    {
+      "k": "-",
+      "f": "Subject + will not (won't) + base verb",
+      "e": "Don't worry, it won't hurt."
+    },
+    {
+      "k": "?",
+      "f": "Will + subject + base verb?",
+      "e": "Will you be at the party on Saturday?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "All persons",
+      "Example"
+    ],
+    "rows": [
+      [
+        "+",
+        "will ('ll) + base verb",
+        "She'll love it."
+      ],
+      [
+        "-",
+        "won't + base verb",
+        "They won't come."
+      ],
+      [
+        "?",
+        "Will + subject + base verb?",
+        "Will he pass?"
+      ],
+      [
+        "Short answer",
+        "Yes, I will. / No, I won't.",
+        "Yes, he will."
+      ],
+      [
+        "Softeners",
+        "probably / I think / maybe",
+        "It'll probably rain."
+      ]
+    ]
+  },
+  "signals": [
+    "tomorrow",
+    "next week",
+    "soon",
+    "one day",
+    "in the future",
+    "I think",
+    "probably",
+    "I'm sure",
+    "perhaps",
+    "definitely"
+  ],
+  "examples": {
+    "pos": [
+      "I'll have a cappuccino and a croissant, please.",
+      "Don't worry, I'm sure you'll pass the exam.",
+      "I think robots will do most household jobs in the future.",
+      "It's dark in here. I'll turn on the light.",
+      "My sister will be twenty-five next month.",
+      "We'll send you the tickets by email.",
+      "You'll love this restaurant — the food is amazing."
+    ],
+    "neg": [
+      "I won't tell anyone your secret, I promise.",
+      "It won't take more than ten minutes.",
+      "I don't think it'll rain this afternoon.",
+      "She won't be at work tomorrow because she's ill.",
+      "This old car won't start again.",
+      "They probably won't finish the project on time.",
+      "We won't forget your kindness."
+    ],
+    "q": [
+      "Will you help me with my homework?",
+      "What time will you be home?",
+      "Do you think prices will go up next year?",
+      "Will it be cold in Moscow in March?",
+      "Who will look after the kids while we're away?",
+      "Will you marry me?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "I will to call you tomorrow.",
+      "r": "I will call you tomorrow.",
+      "why": "Will is followed by the base verb, without to."
+    },
+    {
+      "w": "She wills come later.",
+      "r": "She will come later.",
+      "why": "Will never takes -s."
+    },
+    {
+      "w": "He will goes to London.",
+      "r": "He will go to London.",
+      "why": "Use the base verb after will."
+    },
+    {
+      "w": "I'll call you when I will arrive.",
+      "r": "I'll call you when I arrive.",
+      "why": "After when, use the present for the future."
+    },
+    {
+      "w": "If it will rain, we'll stay at home.",
+      "r": "If it rains, we'll stay at home.",
+      "why": "After if, use the present simple."
+    },
+    {
+      "w": "Will you to help me?",
+      "r": "Will you help me?",
+      "why": "No to after will."
+    },
+    {
+      "w": "I don't will be late.",
+      "r": "I won't be late.",
+      "why": "The negative is won't (will not)."
+    },
+    {
+      "w": "I willn't forget.",
+      "r": "I won't forget.",
+      "why": "The contraction of will not is won't."
+    },
+    {
+      "w": "You will come to the party?",
+      "r": "Will you come to the party?",
+      "why": "Questions put will before the subject."
+    },
+    {
+      "w": "I think it won't rain.",
+      "r": "I don't think it will rain.",
+      "why": "Natives usually make think negative, not will."
+    },
+    {
+      "w": "The phone is ringing. I'm going to answer it. (instant decision)",
+      "r": "The phone is ringing. I'll answer it.",
+      "why": "Instant decisions use will."
+    },
+    {
+      "w": "I will meeting my friends tonight.",
+      "r": "I will meet my friends tonight.",
+      "why": "Will + base verb, not -ing."
+    },
+    {
+      "w": "It will probably to snow.",
+      "r": "It will probably snow.",
+      "why": "No to after will."
+    },
+    {
+      "w": "I'll be there as soon as I will finish work.",
+      "r": "I'll be there as soon as I finish work.",
+      "why": "After as soon as, use the present."
+    },
+    {
+      "w": "Will she comes with us?",
+      "r": "Will she come with us?",
+      "why": "Base verb after will."
+    },
+    {
+      "w": "Probably it will rain.",
+      "r": "It will probably rain.",
+      "why": "Probably goes after will in positive sentences."
+    },
+    {
+      "w": "I'll have twenty years old next year.",
+      "r": "I'll be twenty years old next year.",
+      "why": "Age uses be in English."
+    },
+    {
+      "w": "I am will help you.",
+      "r": "I will help you.",
+      "why": "Don't add am before will."
+    },
+    {
+      "w": "She won't probably come.",
+      "r": "She probably won't come.",
+      "why": "Probably goes before won't."
+    },
+    {
+      "w": "What you will do tomorrow?",
+      "r": "What will you do tomorrow?",
+      "why": "Question word + will + subject + verb."
+    }
+  ],
+  "tips": [
+    "Will is a lazy verb: it never changes and never takes to, -s or -ing after it.",
+    "Instant decision = will: 'I'll have the pasta.' Plan made before = going to or present continuous.",
+    "After if, when, as soon as, before, after: no will — use the present.",
+    "Position: It'll probably rain. / It probably won't rain.",
+    "Say I don't think he'll come rather than I think he won't come — it sounds more natural."
+  ],
+  "compare": [
+    {
+      "a": "I'll help you with your bags.",
+      "b": "I'm going to help my brother move house on Saturday.",
+      "n": "Instant offer versus a plan made before."
+    },
+    {
+      "a": "I think it will rain tomorrow.",
+      "b": "Look at those black clouds! It's going to rain.",
+      "n": "Opinion-based prediction versus prediction based on present evidence."
+    },
+    {
+      "a": "I'll call you when I get home.",
+      "b": "I'll call you when I will get home.",
+      "n": "Correct versus wrong: after when, use the present."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "I'm thirsty. I think I ___ a glass of water.",
+      "o": [
+        "will to have",
+        "has",
+        "having",
+        "'ll have"
+      ],
+      "a": 3,
+      "why": "Instant decision: will + base verb."
+    },
+    {
+      "q": "Don't worry, I ___ tell anyone.",
+      "o": [
+        "won't",
+        "willn't",
+        "don't will",
+        "am not"
+      ],
+      "a": 0,
+      "why": "Promise in the negative: won't."
+    },
+    {
+      "q": "___ you open the window, please?",
+      "o": [
+        "Are",
+        "Do",
+        "Will",
+        "Have"
+      ],
+      "a": 2,
+      "why": "Request: Will you...?"
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "She will comes tomorrow.",
+        "She wills come tomorrow.",
+        "She will to come tomorrow.",
+        "She will come tomorrow."
+      ],
+      "a": 3,
+      "why": "Will + base verb."
+    },
+    {
+      "q": "I'll call you when I ___ at the hotel.",
+      "o": [
+        "will arrive",
+        "am going to arrive",
+        "arrived",
+        "arrive"
+      ],
+      "a": 3,
+      "why": "After when, use the present for the future."
+    },
+    {
+      "q": "In ten years, I think people ___ in flying cars.",
+      "o": [
+        "travel",
+        "travelled",
+        "will travel",
+        "are travel"
+      ],
+      "a": 2,
+      "why": "Opinion-based prediction: will."
+    },
+    {
+      "q": "Which sentence is more natural?",
+      "o": [
+        "I don't think he'll come.",
+        "I think he won't come not.",
+        "I not think he will come.",
+        "I think he don't come."
+      ],
+      "a": 0,
+      "why": "Natives make think negative."
+    },
+    {
+      "q": "It ___ rain this weekend.",
+      "o": [
+        "will probably to",
+        "probably will to",
+        "probably wills",
+        "will probably"
+      ],
+      "a": 3,
+      "why": "will + probably + base verb."
+    },
+    {
+      "q": "'Will you be at home tonight?' 'Yes, I ___.'",
+      "o": [
+        "do",
+        "will",
+        "am",
+        "willing"
+      ],
+      "a": 1,
+      "why": "Short answer: Yes, I will."
+    },
+    {
+      "q": "This bag is heavy! — Wait, I ___ you.",
+      "o": [
+        "help",
+        "'ll help",
+        "helped",
+        "am helping"
+      ],
+      "a": 1,
+      "why": "Offer at the moment of speaking."
+    },
+    {
+      "q": "If you study hard, you ___ the exam.",
+      "o": [
+        "will pass",
+        "pass will",
+        "will passing",
+        "passes"
+      ],
+      "a": 0,
+      "why": "First conditional result: will + base verb."
+    },
+    {
+      "q": "Which sentence is NOT correct?",
+      "o": [
+        "I'll be there soon.",
+        "It won't take long.",
+        "Will she like it?",
+        "I will to send it."
+      ],
+      "a": 3,
+      "why": "No to after will."
+    },
+    {
+      "q": "Next month my grandfather ___ eighty.",
+      "o": [
+        "will have",
+        "will be",
+        "will has",
+        "is having"
+      ],
+      "a": 1,
+      "why": "Age: will be."
+    },
+    {
+      "q": "What time ___ the meeting finish?",
+      "o": [
+        "will",
+        "is",
+        "does will",
+        "will to"
+      ],
+      "a": 0,
+      "why": "Question: will + subject + base verb."
+    },
+    {
+      "q": "She ___ come to the party — she's ill.",
+      "o": [
+        "will probably not to",
+        "won't probably",
+        "probably won't",
+        "doesn't will"
+      ],
+      "a": 2,
+      "why": "Probably goes before won't."
+    },
+    {
+      "q": "Which sentence shows a promise?",
+      "o": [
+        "It'll be sunny.",
+        "I'll pay you back on Friday, I promise.",
+        "Will you sit down?",
+        "Prices will rise."
+      ],
+      "a": 1,
+      "why": "I promise + will."
+    },
+    {
+      "q": "I'm sure you ___ this book. It's brilliant!",
+      "o": [
+        "enjoy will",
+        "are enjoying",
+        "will enjoying",
+        "will enjoy"
+      ],
+      "a": 3,
+      "why": "Prediction with I'm sure: will + base verb."
+    },
+    {
+      "q": "The contraction of 'will not' is:",
+      "o": [
+        "willn't",
+        "won't",
+        "wont'",
+        "wiln't"
+      ],
+      "a": 1,
+      "why": "Will not = won't."
+    },
+    {
+      "q": "Waiter: 'What would you like?' Customer: 'I ___ the chicken, please.'",
+      "o": [
+        "'ll have",
+        "have had",
+        "am having had",
+        "will to have"
+      ],
+      "a": 0,
+      "why": "Decision at the moment of ordering."
+    },
+    {
+      "q": "As soon as I ___ the results, I'll let you know.",
+      "o": [
+        "will get",
+        "get",
+        "will have got",
+        "got"
+      ],
+      "a": 1,
+      "why": "After as soon as, use the present."
+    }
+  ],
+  "video": {
+    "hook": "One tiny word can make you a hero, a fortune-teller and a good friend — all in one sentence. Ready?",
+    "story": "Meet Willy, the superhero of the future. A phone rings: 'I'll get it!' A grandma drops her shopping: 'I'll help!' A kid asks, 'Will it snow?' Willy says, 'I think it will!' But Willy has one weakness: the word 'to'. If someone says 'I will to...', he loses his powers. Will + base verb, nothing in between!",
+    "mnemonic": "Will + base verb, short and sweet — no to, no -s, the rule's complete!",
+    "outro": "Will: predictions, instant decisions, offers and promises. I'll see you in the next lesson!"
+  }
+}

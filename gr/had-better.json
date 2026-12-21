@@ -1,0 +1,480 @@
+{
+  "id": "had-better",
+  "title": "Had better",
+  "level": "B1",
+  "cat": "Modals",
+  "summary": "Had better ('d better) + base verb gives strong advice or a warning about a specific situation now or soon, suggesting something bad will happen otherwise.",
+  "teacher": [
+    "Picture this: it's 8:40, your train leaves at 8:50, and you're still looking for your keys. Your flatmate says, 'You'd better hurry!' That is had better: strong, urgent advice about a real situation right now. It carries a hidden warning: if you don't do it, there will be a problem. You'll hear it constantly in films, at work and at home, and using it correctly makes your English sound truly natural.",
+    "So how is it different from should? Should is general, friendly advice: 'You should exercise more.' Had better is for one particular situation, and it suggests a negative consequence: 'You'd better take an umbrella; it's going to pour.' Often the consequence follows with or or otherwise: 'We'd better leave now, or we'll miss the start.' Because it's strong, it can sound like a threat when used with you, so be careful with your boss!",
+    "Here's the surprising part: even though it contains had, it is not about the past. It talks about now or the near future. The form is had better + base verb, the same for every person: 'I'd better go', 'she'd better call'. In speech, we almost always contract it to 'd better. The negative is had better not + base verb: 'You'd better not be late again.' Never say 'hadn't better' in normal English.",
+    "Some extra details. Questions with had better are rare; we usually say 'Should I...?' or 'Do you think I'd better...?' instead. In very relaxed speech, people sometimes drop had completely: 'You better watch out!' That's fine in songs and chat, but write 'you'd better' in exams. Also remember there is no to: 'You'd better to go' is a very common mistake. And 'had better' is never 'have better' or 'has better'.",
+    "Let's practise with real-life emergencies: your phone battery is at 2%, it's starting to snow, your exam is tomorrow and you haven't studied. What had you better do? 'I'd better charge my phone.' 'We'd better drive slowly.' Say them aloud with a little urgency in your voice. You'd better keep practising, because you're getting really good at this!"
+  ],
+  "uses": [
+    {
+      "t": "Urgent advice in a specific situation",
+      "d": "Strong advice about something happening now or soon.",
+      "e": "It's getting dark; we'd better head home."
+    },
+    {
+      "t": "Warning about consequences",
+      "d": "Suggests something bad will happen if you don't follow the advice.",
+      "e": "You'd better save your work, or you might lose it."
+    },
+    {
+      "t": "Advice to yourself",
+      "d": "Telling yourself what to do now.",
+      "e": "I'd better reply to this email before the meeting."
+    },
+    {
+      "t": "Negative warning",
+      "d": "Had better not warns against doing something.",
+      "e": "You'd better not eat that; it's been in the fridge for a week."
+    },
+    {
+      "t": "Threat or strong instruction",
+      "d": "With you, it can sound like a threat or strict order.",
+      "e": "You'd better be home by eleven, young man!"
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Subject + had ('d) better + base verb",
+      "e": "We'd better book a table; it's Friday night."
+    },
+    {
+      "k": "-",
+      "f": "Subject + had ('d) better not + base verb",
+      "e": "You'd better not forget her birthday again."
+    },
+    {
+      "k": "?",
+      "f": "Had + subject + better + base verb? (rare; usually: Do you think I'd better...? / Hadn't we better...?)",
+      "e": "Hadn't we better tell the teacher?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "Form",
+      "Example"
+    ],
+    "rows": [
+      [
+        "+",
+        "'d better + base verb",
+        "I'd better go now."
+      ],
+      [
+        "-",
+        "'d better not + base verb",
+        "You'd better not touch that."
+      ],
+      [
+        "Full form",
+        "had better",
+        "We had better leave."
+      ],
+      [
+        "Common error",
+        "had better to / hadn't better",
+        "Not: You'd better to go."
+      ]
+    ]
+  },
+  "signals": [
+    "or",
+    "otherwise",
+    "now",
+    "right now",
+    "before",
+    "it's late",
+    "hurry",
+    "or else",
+    "tonight"
+  ],
+  "examples": {
+    "pos": [
+      "You'd better take a jacket; it's freezing outside.",
+      "I'd better go to bed; I've got an early flight.",
+      "We'd better leave now, or we'll get stuck in traffic.",
+      "She'd better call her mum; she's been worried all day.",
+      "You'd better check the address before you set off.",
+      "They'd better hurry up if they want to catch the last bus.",
+      "I'd better charge my phone before the battery dies."
+    ],
+    "neg": [
+      "You'd better not drive; you look exhausted.",
+      "We'd better not make any noise; the baby's asleep.",
+      "He'd better not be late for the interview.",
+      "I'd better not have another coffee, or I won't sleep tonight.",
+      "You'd better not tell Dad about the broken vase.",
+      "They'd better not cancel the concert again.",
+      "She'd better not forget her passport this time."
+    ],
+    "q": [
+      "Hadn't we better call a taxi?",
+      "Do you think I'd better tell my boss?",
+      "Hadn't you better start your homework?",
+      "Do you think we'd better take the earlier train?",
+      "Had I better bring my laptop to the meeting?",
+      "Hadn't they better check the forecast before they go sailing?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "You'd better to go now.",
+      "r": "You'd better go now.",
+      "why": "No to after had better."
+    },
+    {
+      "w": "You have better leave.",
+      "r": "You'd better leave.",
+      "why": "The form is always had better, never have better."
+    },
+    {
+      "w": "She has better call the doctor.",
+      "r": "She'd better call the doctor.",
+      "why": "Use had better for every person."
+    },
+    {
+      "w": "You hadn't better be late.",
+      "r": "You'd better not be late.",
+      "why": "The negative is had better not."
+    },
+    {
+      "w": "You'd better not to touch it.",
+      "r": "You'd better not touch it.",
+      "why": "No to after had better not."
+    },
+    {
+      "w": "We'd better leaving now.",
+      "r": "We'd better leave now.",
+      "why": "Use the base verb after had better."
+    },
+    {
+      "w": "I'd better went home.",
+      "r": "I'd better go home.",
+      "why": "Had better is followed by the base form, not the past."
+    },
+    {
+      "w": "You'd better not forgot your keys.",
+      "r": "You'd better not forget your keys.",
+      "why": "Use the base verb after had better not."
+    },
+    {
+      "w": "He'd better studies harder.",
+      "r": "He'd better study harder.",
+      "why": "No -s on the verb after had better."
+    },
+    {
+      "w": "Better you go now; it's late.",
+      "r": "You'd better go now; it's late.",
+      "why": "The subject comes first: subject + 'd better + base verb."
+    },
+    {
+      "w": "You better to hurry.",
+      "r": "You'd better hurry.",
+      "why": "Use 'd better + base verb, with no to."
+    },
+    {
+      "w": "We had batter leave.",
+      "r": "We had better leave.",
+      "why": "The word is better, not batter."
+    },
+    {
+      "w": "You'd not better go.",
+      "r": "You'd better not go.",
+      "why": "Not comes after better."
+    },
+    {
+      "w": "It's late. I'd better to call a taxi.",
+      "r": "It's late. I'd better call a taxi.",
+      "why": "No to after had better."
+    },
+    {
+      "w": "Yesterday I had better leave early.",
+      "r": "Yesterday I had to leave early.",
+      "why": "Had better isn't for the past; use had to for past obligation."
+    },
+    {
+      "w": "They'd better are careful.",
+      "r": "They'd better be careful.",
+      "why": "Use the base verb be after had better."
+    },
+    {
+      "w": "Do I had better go?",
+      "r": "Do you think I'd better go?",
+      "why": "Don't use do with had better; ask with Do you think...?"
+    },
+    {
+      "w": "You'd better don't say that.",
+      "r": "You'd better not say that.",
+      "why": "Make the negative with not, not don't."
+    },
+    {
+      "w": "She'd better to apologise.",
+      "r": "She'd better apologise.",
+      "why": "No to after had better."
+    },
+    {
+      "w": "We'd better taking the bus.",
+      "r": "We'd better take the bus.",
+      "why": "Use the base verb, not -ing."
+    }
+  ],
+  "tips": [
+    "Had better looks past but is NOT past: it's about now and the near future.",
+    "'d better + base verb. No to, no -s, no -ing.",
+    "Negative: 'd better NOT + verb. Never hadn't better or 'd better don't.",
+    "Imagine an 'or else' at the end: You'd better hurry (or else you'll miss the train).",
+    "Use should for general advice and had better for a specific urgent situation."
+  ],
+  "compare": [
+    {
+      "a": "You should eat more vegetables.",
+      "b": "You'd better eat something now, or you'll faint.",
+      "n": "Should = general advice; had better = urgent advice with a warning."
+    },
+    {
+      "a": "I had to leave early.",
+      "b": "I'd better leave early.",
+      "n": "Had to = a past obligation; had better = advice for now or soon."
+    },
+    {
+      "a": "You'd better not be late.",
+      "b": "You don't have to be early.",
+      "n": "Had better not = a warning against something; don't have to = not necessary."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "It's starting to rain. We ___ go inside.",
+      "o": [
+        "had better",
+        "had better to",
+        "have better",
+        "has better"
+      ],
+      "a": 0,
+      "why": "Had better + base verb for urgent advice."
+    },
+    {
+      "q": "You'd better ___ the oven; something is burning!",
+      "o": [
+        "to check",
+        "checking",
+        "check",
+        "checked"
+      ],
+      "a": 2,
+      "why": "Had better + base verb."
+    },
+    {
+      "q": "Which is the correct negative?",
+      "o": [
+        "You hadn't better go.",
+        "You'd better not go.",
+        "You'd not better go.",
+        "You'd better don't go."
+      ],
+      "a": 1,
+      "why": "Had better not + base verb."
+    },
+    {
+      "q": "Had better refers to ___.",
+      "o": [
+        "the past only",
+        "finished actions",
+        "general truths",
+        "now or the near future"
+      ],
+      "a": 3,
+      "why": "Despite had, it's about the present and near future."
+    },
+    {
+      "q": "I ___ call my parents; they haven't heard from me in days.",
+      "o": [
+        "'d better",
+        "have better",
+        "'d better to",
+        "better to"
+      ],
+      "a": 0,
+      "why": "'d better + base verb."
+    },
+    {
+      "q": "You'd better hurry, ___ you'll miss the flight.",
+      "o": [
+        "but",
+        "or",
+        "so",
+        "because"
+      ],
+      "a": 1,
+      "why": "Or introduces the bad consequence."
+    },
+    {
+      "q": "Which sentence is general advice, not urgent?",
+      "o": [
+        "You'd better run!",
+        "We'd better leave now.",
+        "You should read more books.",
+        "I'd better answer the phone."
+      ],
+      "a": 2,
+      "why": "Should is for general advice."
+    },
+    {
+      "q": "He ___ be late again, or he'll lose his job.",
+      "o": [
+        "'d better not",
+        "hadn't better",
+        "'d not better",
+        "'d better don't"
+      ],
+      "a": 0,
+      "why": "Negative: had better not."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "She has better leave.",
+        "She'd better to leave.",
+        "She'd better leaves.",
+        "She'd better leave."
+      ],
+      "a": 3,
+      "why": "'d better + base verb, same for all persons."
+    },
+    {
+      "q": "The 'd in 'You'd better' stands for ___.",
+      "o": [
+        "would",
+        "had",
+        "did",
+        "could"
+      ],
+      "a": 1,
+      "why": "You'd better = you had better."
+    },
+    {
+      "q": "We'd better ___ quiet; Grandpa is sleeping.",
+      "o": [
+        "are",
+        "being",
+        "be",
+        "to be"
+      ],
+      "a": 2,
+      "why": "Base verb be after had better."
+    },
+    {
+      "q": "Which word is wrong? 'You'd better not to tell her.'",
+      "o": [
+        "better",
+        "not",
+        "tell",
+        "to"
+      ],
+      "a": 3,
+      "why": "No to after had better not."
+    },
+    {
+      "q": "My phone is on 1%. I'd better ___ it.",
+      "o": [
+        "charge",
+        "charging",
+        "to charge",
+        "charged"
+      ],
+      "a": 0,
+      "why": "Base verb after 'd better."
+    },
+    {
+      "q": "___ we better tell someone?",
+      "o": [
+        "Haven't",
+        "Hadn't",
+        "Don't",
+        "Didn't"
+      ],
+      "a": 1,
+      "why": "The rare question form uses Hadn't we better...?"
+    },
+    {
+      "q": "Yesterday the trains were cancelled, so I ___ take a taxi.",
+      "o": [
+        "had better",
+        "'d better",
+        "had to",
+        "have better"
+      ],
+      "a": 2,
+      "why": "Past obligation: had to, not had better."
+    },
+    {
+      "q": "You ___ touch that dog; it bites.",
+      "o": [
+        "'d better",
+        "'d better not",
+        "had better to",
+        "'d not better"
+      ],
+      "a": 1,
+      "why": "A negative warning: had better not."
+    },
+    {
+      "q": "Which sentence sounds like a threat?",
+      "o": [
+        "You should try it.",
+        "Maybe you could rest.",
+        "I think you should go.",
+        "You'd better pay me back by Friday!"
+      ],
+      "a": 3,
+      "why": "Had better with you can sound like a threat."
+    },
+    {
+      "q": "They'd better ___ the tickets soon; they're selling fast.",
+      "o": [
+        "buy",
+        "buying",
+        "to buy",
+        "bought"
+      ],
+      "a": 0,
+      "why": "Base verb after 'd better."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "We had better went.",
+        "We had better going.",
+        "We had better go.",
+        "We have better go."
+      ],
+      "a": 2,
+      "why": "Had better + base verb."
+    },
+    {
+      "q": "It's midnight. You ___ go home; your parents will be worried.",
+      "o": [
+        "'d better to",
+        "had better not",
+        "'d better",
+        "has better"
+      ],
+      "a": 2,
+      "why": "Urgent advice: 'd better + base verb."
+    }
+  ],
+  "video": {
+    "hook": "It has 'had' in it, but it's all about right now. What is this strange little phrase?",
+    "story": "Picture a bomb-disposal expert in an action film. The timer shows ten seconds. Her partner whispers, 'You'd better cut the blue wire... and you'd better not touch the red one!' Nobody says 'You should consider cutting the blue wire.' There's no time! Had better is the phrase for ticking clocks: urgent advice, with a hidden 'or else' at the end.",
+    "mnemonic": "You'd better do it, or else! No 'to', no past, just the base!",
+    "outro": "'d better + base verb = urgent advice now. 'd better not = a warning."
+  }
+}

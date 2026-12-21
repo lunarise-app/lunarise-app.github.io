@@ -1,0 +1,127 @@
+{
+  "id": "present-perfect-ever-never",
+  "title": "Present Perfect: ever, never",
+  "level": "A2",
+  "cat": "Tenses",
+  "summary": "Ever and never with the Present Perfect talk about life experiences: Have you ever tried sushi? I've never been to Canada.",
+  "teacher": [
+    "Some of the best conversations start with one simple question: 'Have you ever...?' Have you ever met a famous person? Have you ever lost your passport? Have you ever eaten something really strange? These questions open the door to stories, and they are perfect for making friends, for job interviews and for speaking exams. The two little words that make them work are ever and never.",
+    "Let's look at the meaning. Ever means 'at any time in your life up to now'. We use it mostly in questions: 'Have you ever been to India?' Never means 'at no time in your life up to now': 'I've never seen a whale.' The exact time is not important here. We are not asking when, only whether this experience is part of your life so far. That's why the Present Perfect is the right tense.",
+    "Here's how to build it. For questions: Have or Has + subject + ever + past participle: 'Has your brother ever broken a bone?' For negative experiences: subject + have or has + never + past participle: 'She has never flown in a plane.' Notice the position: ever and never sit between have and the past participle. Short answers are simple: 'Yes, I have' or 'No, I haven't' — or, for emphasis, 'No, never!'",
+    "Now some tricky points. Never is already negative, so don't add not: 'I haven't never' is wrong. Usually we don't use ever in positive sentences; we say 'I've been to Rome', not 'I've ever been to Rome'. But ever does appear after superlatives: 'This is the best pizza I've ever eaten.' And when someone answers 'Yes, I have', the conversation usually continues in the Past Simple with details: 'When did you go? Who did you go with?'",
+    "Try this tonight: write ten 'Have you ever...?' questions about travel, food, sport and funny situations, then answer them honestly with 'Yes, I have' or 'No, I've never...'. Better still, ask a classmate and follow up with a Past Simple question. That's exactly how natives chat, and it's one of the fastest ways to sound fluent and friendly."
+  ],
+  "uses": [
+    {"t": "Asking about experiences", "d": "Ever in questions means at any time in your life.", "e": "Have you ever seen the Northern Lights?"},
+    {"t": "Saying you have no experience", "d": "Never means at no time up to now.", "e": "I've never driven a car."},
+    {"t": "After superlatives", "d": "Ever often follows the best, the worst, the most + noun.", "e": "That was the funniest film I've ever watched."},
+    {"t": "The first time", "d": "It's the first time + Present Perfect, often with ever.", "e": "It's the first time I've ever travelled alone."},
+    {"t": "Negative questions for surprise", "d": "Have you never...? shows surprise.", "e": "Have you never heard of this band? They're famous!"}
+  ],
+  "forms": [
+    {"k": "+", "f": "Subject + have / has + past participle (ever only after superlatives)", "e": "This is the hardest exam I've ever taken."},
+    {"k": "-", "f": "Subject + have / has + never + past participle", "e": "My grandmother has never used a computer."},
+    {"k": "?", "f": "Have / Has + subject + ever + past participle?", "e": "Have you ever won a competition?"}
+  ],
+  "table": {
+    "head": ["", "Structure", "Example"],
+    "rows": [
+      ["Question", "Have/Has + subject + ever + V3?", "Has she ever been to Japan?"],
+      ["Negative", "have/has + never + V3", "She has never been to Japan."],
+      ["Short answers", "Yes, I have. / No, I haven't. / No, never.", "Yes, she has."],
+      ["Superlative", "the + superlative + noun + I've ever + V3", "the best coffee I've ever had"],
+      ["Follow-up", "Past Simple for details", "When did you go?"]
+    ]
+  },
+  "signals": ["ever", "never", "before", "in your life", "the best ... ever", "the first time", "once", "twice", "many times"],
+  "examples": {
+    "pos": [
+      "I've been to Turkey twice.",
+      "This is the most beautiful beach I've ever seen.",
+      "She has met a lot of famous people in her job.",
+      "It's the first time I've ever cooked for twelve people.",
+      "We've tried every restaurant in this street.",
+      "He's run three marathons.",
+      "That was the worst flight I've ever had."
+    ],
+    "neg": [
+      "I've never been on a cruise.",
+      "My dad has never learned to swim.",
+      "We've never had a pet.",
+      "She has never spoken in public.",
+      "They've never seen snow.",
+      "I haven't been to that museum before.",
+      "He has never lost a game of chess."
+    ],
+    "q": [
+      "Have you ever broken a bone?",
+      "Has your mum ever visited you at work?",
+      "Have they ever been late for a meeting?",
+      "Have you ever slept in a tent?",
+      "Has he ever won anything?",
+      "What's the strangest thing you've ever eaten?"
+    ]
+  },
+  "mistakes": [
+    {"w": "I haven't never been to Spain.", "r": "I have never been to Spain.", "why": "Never is already negative; don't add not."},
+    {"w": "Did you ever be to Dubai?", "r": "Have you ever been to Dubai?", "why": "Life experience questions use the Present Perfect."},
+    {"w": "Have you ever went to Paris?", "r": "Have you ever been to Paris?", "why": "Use the past participle; for visits we often say been to."},
+    {"w": "I've ever eaten snails.", "r": "I've eaten snails.", "why": "Don't use ever in positive statements."},
+    {"w": "Have ever you tried yoga?", "r": "Have you ever tried yoga?", "why": "Ever goes after the subject, before the past participle."},
+    {"w": "I have been never to Africa.", "r": "I have never been to Africa.", "why": "Never goes between have and the past participle."},
+    {"w": "She never has seen the sea.", "r": "She has never seen the sea.", "why": "Never goes after has."},
+    {"w": "Have you ever see a ghost?", "r": "Have you ever seen a ghost?", "why": "Use the past participle seen."},
+    {"w": "Has you ever met him?", "r": "Have you ever met him?", "why": "You takes have."},
+    {"w": "This is the best cake I ever ate.", "r": "This is the best cake I've ever eaten.", "why": "After superlatives use the Present Perfect with ever (in British English)."},
+    {"w": "It's the first time I see the ocean.", "r": "It's the first time I've seen the ocean.", "why": "It's the first time is followed by the Present Perfect."},
+    {"w": "Yes, I have ever.", "r": "Yes, I have.", "why": "Short answers don't repeat ever."},
+    {"w": "No, I haven't never.", "r": "No, I haven't.", "why": "Use haven't or never, not both."},
+    {"w": "I've never went skiing.", "r": "I've never been skiing.", "why": "Use the past participle: been or gone, not went."},
+    {"w": "Have you ever been to London last year?", "r": "Did you go to London last year?", "why": "A finished time (last year) needs the Past Simple."},
+    {"w": "He has never drove a lorry.", "r": "He has never driven a lorry.", "why": "Drive - drove - driven."},
+    {"w": "Have you ever ate octopus?", "r": "Have you ever eaten octopus?", "why": "Eat - ate - eaten."},
+    {"w": "I have never not seen it.", "r": "I have never seen it.", "why": "Never already makes the sentence negative."},
+    {"w": "Have you ever been in Paris? Yes, I have been there in 2020.", "r": "Have you ever been to Paris? Yes, I went there in 2020.", "why": "Use been to for visits, and Past Simple for a specific year."},
+    {"w": "She has ever won a prize.", "r": "She has won a prize.", "why": "Ever is not used in positive statements like this."}
+  ],
+  "tips": [
+    "Ever lives in questions; never lives in negatives. Both sit between have/has and the past participle.",
+    "Never + not = a double negative. Choose one: I've never or I haven't.",
+    "Been to = went and came back. Gone to = went and is still there.",
+    "After 'Yes, I have', switch to the Past Simple for the story: When? Where? Who with?",
+    "Superlative + I've ever: the best, the worst, the most amazing ... I've ever seen."
+  ],
+  "compare": [
+    {"a": "Have you ever been to Rome?", "b": "Did you go to Rome last summer?", "n": "Any time in your life versus a specific finished time."},
+    {"a": "She has been to Japan.", "b": "She has gone to Japan.", "n": "Been = visited and returned; gone = she is still there."},
+    {"a": "I've never eaten sushi.", "b": "I didn't eat sushi at the party.", "n": "No experience in your whole life versus not on one specific occasion."}
+  ],
+  "quiz": [
+    {"q": "Have you ___ been to Australia?", "o": ["never", "ever", "yet", "already"], "a": 1, "why": "Ever is used in experience questions."},
+    {"q": "I've ___ ridden a motorbike.", "o": ["ever", "yet", "never", "not"], "a": 2, "why": "Never = at no time in my life."},
+    {"q": "Which sentence is correct?", "o": ["I haven't never seen it.", "I have never seen it.", "I have never saw it.", "I never have seen it."], "a": 1, "why": "Have + never + past participle."},
+    {"q": "This is the best book I've ___ read.", "o": ["ever", "never", "yet", "already"], "a": 0, "why": "Superlative + I've ever."},
+    {"q": "'Have you ever met a celebrity?' 'Yes, I ___.'", "o": ["did", "met", "have", "ever"], "a": 2, "why": "Short answer: Yes, I have."},
+    {"q": "Has she ever ___ in a hot-air balloon?", "o": ["flew", "fly", "flying", "flown"], "a": 3, "why": "Has + past participle: flown."},
+    {"q": "Which question is correct?", "o": ["Have ever you been to Iran?", "Did you ever been to Iran?", "Have you ever been to Iran?", "You have ever been to Iran?"], "a": 2, "why": "Have + subject + ever + past participle."},
+    {"q": "It's the first time I ___ this dish.", "o": ["have tried", "try", "tried", "am trying"], "a": 0, "why": "It's the first time + Present Perfect."},
+    {"q": "My brother has gone to Canada. This means he is:", "o": ["back home now", "in Canada now", "never going to Canada", "planning to go"], "a": 1, "why": "Gone = he went and hasn't come back."},
+    {"q": "Which sentence is NOT correct?", "o": ["I've never been skiing.", "Have you ever been skiing?", "She's been skiing twice.", "I've ever been skiing."], "a": 3, "why": "Ever is not used in positive statements."},
+    {"q": "'Have you ever been to Samarkand?' 'Yes. I ___ there last spring.'", "o": ["have gone", "went", "have been", "go"], "a": 1, "why": "Details with a specific time use the Past Simple."},
+    {"q": "They ___ never seen a kangaroo.", "o": ["has", "did", "have", "are"], "a": 2, "why": "They + have."},
+    {"q": "That's the scariest film I have ever ___.", "o": ["watch", "watched", "watching", "watches"], "a": 1, "why": "Watched is the past participle of watch."},
+    {"q": "Which sentence shows surprise?", "o": ["Have you never used email?", "You used email.", "I use email.", "Did you use email?"], "a": 0, "why": "Have you never...? expresses surprise."},
+    {"q": "I ___ been to a football match in my life.", "o": ["have ever", "haven't ever", "has never", "didn't ever"], "a": 1, "why": "Haven't ever = have never; I takes have."},
+    {"q": "Have you ever ___ a famous painting in real life?", "o": ["saw", "see", "seeing", "seen"], "a": 3, "why": "See - saw - seen."},
+    {"q": "Which word goes in the gap? 'She has ___ forgotten my birthday — not once!'", "o": ["never", "ever", "yet", "still"], "a": 0, "why": "Never = at no time."},
+    {"q": "Which is the most natural reply to 'Have you ever been to Egypt?'", "o": ["Yes, I have ever.", "No, I haven't never.", "No, never.", "Yes, I did."], "a": 2, "why": "'No, never' is a natural short reply."},
+    {"q": "Has your father ever ___ a car?", "o": ["drove", "drived", "drives", "driven"], "a": 3, "why": "Drive - drove - driven."},
+    {"q": "We've never ___ such a big storm.", "o": ["had", "have", "having", "has"], "a": 0, "why": "Have - had - had: the past participle is had."}
+  ],
+  "video": {
+    "hook": "Three words that can start a hundred conversations: Have you ever...?",
+    "story": "Lola and Max play a game called 'Ever or Never'. 'Have you ever eaten a bug?' 'Never!' 'Have you ever fallen asleep in class?' Max goes red: 'Yes, I have.' 'When?' 'Last Monday, in maths.' Notice the switch: ever and never for the experience, then the Past Simple when the story gets a date.",
+    "mnemonic": "Ever asks, never denies; both sit between have and the past participle.",
+    "outro": "Have you ever...? I've never... Then tell the story in the Past Simple!"
+  }
+}

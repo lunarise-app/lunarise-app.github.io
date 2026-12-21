@@ -1,0 +1,127 @@
+{
+  "id": "inverted-conditionals-should-were-had",
+  "title": "Inverted conditionals: should, were, had",
+  "level": "C1",
+  "cat": "Conditionals",
+  "summary": "In formal English we can drop 'if' and put should, were or had before the subject: Should you need help, Were I you, Had we known.",
+  "teacher": [
+    "Picture a formal email from a hotel: 'Should you require any further assistance, please do not hesitate to contact us.' Or a historian on television: 'Had the weather been calmer, the invasion might have failed.' These sentences are conditionals, but there is no 'if' in sight. This is inversion, and it is one of the quickest ways to make your writing and speaking sound polished, confident and genuinely advanced.",
+    "The meaning does not change at all. 'Should you need help' means 'If you need help', usually with a sense of 'if by chance'. 'Were I in your position' means 'If I were in your position', a second conditional about an unreal present. 'Had they left earlier' means 'If they had left earlier', a third conditional about an unreal past. Only three auxiliaries work this way: should, were and had. You simply remove 'if' and swap the subject and the auxiliary.",
+    "Let's build each one. First conditional: Should + subject + base verb, then the main clause: 'Should the flight be delayed, we will rebook you.' Second conditional: Were + subject + to-infinitive or complement: 'Were she to resign, the company would struggle' or 'Were I richer, I would travel more.' Third conditional: Had + subject + past participle: 'Had I known, I would have helped.' The main clause stays exactly as in a normal conditional.",
+    "Now the fine print. Negatives never contract here: you say 'Had I not seen it', never 'Hadn't I seen it', and 'Were it not for', never 'Weren't it for'. With 'were', the form is 'were' for every person, even I, he and she. You cannot invert other verbs: 'Did you need' or 'Knew I' are impossible. And the inverted clause usually comes first, followed by a comma, although it can come second in more formal prose. In casual chat, natives rarely use it, so save it for emails, essays, presentations and IELTS Writing Task 2.",
+    "Here is a simple challenge: take three ordinary 'if' sentences you wrote this week and flip them. 'If you have questions' becomes 'Should you have any questions'. You will be surprised how much more elegant your English instantly looks. Examiners and employers notice this kind of control, and now you have it."
+  ],
+  "uses": [
+    {"t": "Should = first conditional (if by chance)", "d": "Formal, often polite, for possible future events.", "e": "Should you have any questions, please contact our support team."},
+    {"t": "Were = second conditional", "d": "For unreal or unlikely present and future situations.", "e": "Were I in charge, I would change the whole system."},
+    {"t": "Were + to-infinitive", "d": "For a hypothetical future action, often unlikely.", "e": "Were the government to raise taxes, prices would rise too."},
+    {"t": "Had = third conditional", "d": "For unreal past situations and regrets.", "e": "Had we left five minutes earlier, we would have caught the train."},
+    {"t": "Mixed conditional with had", "d": "An unreal past condition with a present result.", "e": "Had I accepted that job, I would be living in Dubai now."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Should / Were / Had + subject + verb..., main clause", "e": "Had I known about the traffic, I would have taken the metro."},
+    {"k": "-", "f": "Should / Were / Had + subject + not + verb... (no contraction)", "e": "Had she not called me, I would have missed the interview."},
+    {"k": "?", "f": "Question in the main clause + inverted condition", "e": "Should the price go up, would you still buy it?"}
+  ],
+  "table": {
+    "head": ["", "Normal conditional", "Inverted (formal)"],
+    "rows": [
+      ["1st", "If you need anything, call me.", "Should you need anything, call me."],
+      ["2nd", "If I were you, I'd apply.", "Were I you, I'd apply."],
+      ["2nd + to", "If he were to quit, we'd struggle.", "Were he to quit, we'd struggle."],
+      ["3rd", "If I had known, I'd have come.", "Had I known, I'd have come."],
+      ["Negative", "If it hadn't rained, ...", "Had it not rained, ..."]
+    ]
+  },
+  "signals": ["Should you...", "Were I...", "Were it not for", "Had I known", "Had it not been for", "please do not hesitate", "otherwise"],
+  "examples": {
+    "pos": [
+      "Should you wish to cancel your order, simply reply to this email.",
+      "Were I a few years younger, I would retrain as a pilot.",
+      "Had the referee seen the foul, he would have given a penalty.",
+      "Were the company to move abroad, hundreds of jobs would be lost.",
+      "Should the meeting finish early, we can grab lunch together.",
+      "Had I saved more money, I would be travelling around Asia now.",
+      "Were she more patient, she would make an excellent teacher."
+    ],
+    "neg": [
+      "Had it not been for your advice, I would have made a terrible mistake.",
+      "Were it not for the scholarship, he couldn't afford university.",
+      "Should the item not arrive within five days, please let us know.",
+      "Had they not invested in technology, the firm would have collapsed.",
+      "Were I not so busy, I would happily join the committee.",
+      "Had she not missed the bus, she wouldn't have met her future husband.",
+      "Should you not receive a confirmation code, check your spam folder."
+    ],
+    "q": [
+      "Should the client refuse the offer, what will we do next?",
+      "Had you known the truth, would you have stayed?",
+      "Were you offered the position, would you accept it?",
+      "Had the tickets been cheaper, would more fans have come?",
+      "Should it rain on Saturday, will the concert still go ahead?",
+      "Were money no object, where would you live?"
+    ]
+  },
+  "mistakes": [
+    {"w": "Hadn't I seen the sign, I would have got lost.", "r": "Had I not seen the sign, I would have got lost.", "why": "Inverted negatives are never contracted: Had I not."},
+    {"w": "Was I rich, I would buy a boat.", "r": "Were I rich, I would buy a boat.", "why": "Inversion always uses were, never was."},
+    {"w": "Did I know, I would tell you.", "r": "Were I to know, I would tell you.", "why": "Only should, were and had can invert in conditionals."},
+    {"w": "If had I known, I would have come.", "r": "Had I known, I would have come.", "why": "Drop if when you invert."},
+    {"w": "Should you needed help, call me.", "r": "Should you need help, call me.", "why": "Should is followed by the base verb."},
+    {"w": "Had I know about it, I would have come.", "r": "Had I known about it, I would have come.", "why": "Had needs the past participle known."},
+    {"w": "Weren't it for you, I'd be lost.", "r": "Were it not for you, I'd be lost.", "why": "No contraction in inverted negatives."},
+    {"w": "Were he quit, we would struggle.", "r": "Were he to quit, we would struggle.", "why": "Were + subject needs to + verb for actions."},
+    {"w": "Had we left earlier, we will catch the train.", "r": "Had we left earlier, we would have caught the train.", "why": "A third conditional result needs would have + participle."},
+    {"w": "Should you will need anything, ask.", "r": "Should you need anything, ask.", "why": "No will after should."},
+    {"w": "Had I been knowing, I would have helped.", "r": "Had I known, I would have helped.", "why": "Use the simple past participle, not a continuous form, with know."},
+    {"w": "You should need any help, call reception.", "r": "Should you need any help, call reception.", "why": "Should must come before the subject."},
+    {"w": "Were I you, I will apologise.", "r": "Were I you, I would apologise.", "why": "A second conditional needs would in the main clause."},
+    {"w": "Had not I studied, I would have failed.", "r": "Had I not studied, I would have failed.", "why": "Not goes after the subject: Had I not."},
+    {"w": "Should not you agree, let me know.", "r": "Should you not agree, let me know.", "why": "Word order: Should + subject + not."},
+    {"w": "Were they to knew, they would be furious.", "r": "Were they to know, they would be furious.", "why": "After to, use the base verb."},
+    {"w": "Had it not for the rain, we'd have won.", "r": "Had it not been for the rain, we'd have won.", "why": "The fixed phrase is Had it not been for."},
+    {"w": "Should he arrives late, start without him.", "r": "Should he arrive late, start without him.", "why": "Should takes the base verb without -s."},
+    {"w": "Would I have known, I would have come.", "r": "Had I known, I would have come.", "why": "Inversion in third conditionals uses had, not would."},
+    {"w": "Were I to be you, I'd take the job.", "r": "Were I you, I'd take the job.", "why": "With a complement, use Were I you, without to be."}
+  ],
+  "tips": [
+    "Only three keys open the inversion door: Should, Were, Had.",
+    "Delete if, swap subject and auxiliary, keep the rest the same.",
+    "Negatives: put not after the subject and never contract (Had I not, Were it not).",
+    "Use it in formal emails: 'Should you have any questions...' is a perfect closing line.",
+    "Were + subject + to + verb is great for unlikely future events in essays."
+  ],
+  "compare": [
+    {"a": "If you need help, call us.", "b": "Should you need help, call us.", "n": "Same meaning; the inverted version is more formal and suggests 'if by chance'."},
+    {"a": "If I had known, I would have come.", "b": "Had I known, I would have come.", "n": "Identical third conditional meaning; inversion sounds more literary."},
+    {"a": "Were I rich, I'd travel.", "b": "Were I to win the lottery, I'd travel.", "n": "Were + complement for a state; were + to-infinitive for a hypothetical action."}
+  ],
+  "quiz": [
+    {"q": "___ you require further information, please contact us.", "o": ["Should", "Would", "Did", "Had"], "a": 0, "why": "Should + subject + base verb is an inverted first conditional."},
+    {"q": "___ I known about the strike, I would have driven.", "o": ["Were", "Should", "Had", "Did"], "a": 2, "why": "Third conditional: Had + subject + past participle."},
+    {"q": "___ I in your shoes, I would accept the offer.", "o": ["Had", "Was", "Should", "Were"], "a": 3, "why": "Second conditional inversion uses Were for all persons."},
+    {"q": "Which sentence is correct?", "o": ["Hadn't she helped, we'd have failed.", "Had she not helped, we'd have failed.", "Had not she helped, we'd have failed.", "She had not helped, we'd have failed."], "a": 1, "why": "No contraction; not comes after the subject."},
+    {"q": "Were the bank ___ interest rates, borrowing would become expensive.", "o": ["to raise", "raise", "raised", "raising"], "a": 0, "why": "Were + subject + to-infinitive for a hypothetical action."},
+    {"q": "___ it not been for the GPS, we would have got lost.", "o": ["Were", "Should", "Would", "Had"], "a": 3, "why": "Fixed phrase: Had it not been for."},
+    {"q": "Should the package ___ damaged, contact the seller.", "o": ["arrives", "arrive", "arrived", "will arrive"], "a": 1, "why": "Should is followed by the base verb."},
+    {"q": "Had we booked earlier, we ___ a cheaper flight.", "o": ["will get", "would get", "would have got", "had got"], "a": 2, "why": "Third conditional result: would have + participle."},
+    {"q": "___ it not for her support, I couldn't continue.", "o": ["Were", "Had", "Should", "Was"], "a": 0, "why": "Present unreal: Were it not for."},
+    {"q": "Which sentence is NOT possible?", "o": ["Had I seen him, I'd have said hello.", "Should you see him, say hello.", "Saw I him, I would say hello.", "Were I to see him, I'd say hello."], "a": 2, "why": "Ordinary past verbs like saw cannot invert."},
+    {"q": "Were I you, I ___ more careful with that email.", "o": ["will be", "would be", "would have been", "am"], "a": 1, "why": "Second conditional result: would + base verb."},
+    {"q": "Had I taken that job in London, I ___ there now.", "o": ["would live", "will live", "had lived", "would be living"], "a": 3, "why": "Mixed conditional: past condition, present result (continuous for now)."},
+    {"q": "Which is the inverted form of 'If you should change your mind'?", "o": ["Should you change your mind", "Would you change your mind", "Had you changed your mind", "Were you change your mind"], "a": 0, "why": "If + should becomes Should + subject."},
+    {"q": "___ the government to ban cars, cities would be quieter.", "o": ["Had", "Should", "Were", "Would"], "a": 2, "why": "Were + subject + to-infinitive."},
+    {"q": "Should you ___ any problems, call this number.", "o": ["experienced", "experience", "experiencing", "to experience"], "a": 1, "why": "Base verb after should."},
+    {"q": "Which sentence is correct?", "o": ["Was I taller, I'd play basketball.", "Were I taller, I'd play basketball.", "Would I be taller, I'd play basketball.", "Had I taller, I'd play basketball."], "a": 1, "why": "Were I + complement for an unreal present."},
+    {"q": "Had the team ___ harder, they would have won.", "o": ["trained", "train", "training", "to train"], "a": 0, "why": "Had + past participle."},
+    {"q": "___ I not been so tired, I would have gone out.", "o": ["Were", "Should", "Did", "Had"], "a": 3, "why": "Had I not been = If I hadn't been."},
+    {"q": "Which inverted condition matches 'If it weren't for the internet'?", "o": ["Had it not for the internet", "Weren't it for the internet", "Were it not for the internet", "Should it not for the internet"], "a": 2, "why": "Were it not for, without contraction."},
+    {"q": "Should the weather ___ bad, the match will be postponed.", "o": ["is", "be", "was", "being"], "a": 1, "why": "Should + base verb be."}
+  ],
+  "video": {
+    "hook": "What if I told you 'if' is optional? Formal English has three secret keys to unlock conditionals.",
+    "story": "A butler named Mr Hastings refuses to say 'if'. He thinks it's too common. 'Should Madam need tea, ring the bell.' 'Were I a wealthy man, I would retire.' 'Had I known the Duke was coming, I would have polished the silver.' His three golden keys, Should, Were and Had, open every door without a single 'if'.",
+    "mnemonic": "Should, Were, Had: drop the 'if', flip the pair, and look elegant everywhere.",
+    "outro": "Should you forget, remember the butler: Should, Were, Had, no 'if' required."
+  }
+}

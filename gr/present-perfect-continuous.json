@@ -1,0 +1,126 @@
+{
+  "id": "present-perfect-continuous",
+  "title": "Present Perfect Continuous",
+  "level": "B1",
+  "cat": "Tenses",
+  "summary": "The Present Perfect Continuous (have/has been + -ing) describes an activity that started in the past and is still going on, or has just stopped with visible effects.",
+  "teacher": [
+    "Imagine your friend arrives at a café, red-faced and out of breath. You ask, 'Have you been running?' Or you've waited forty minutes for a bus and you finally say, 'I've been standing here for ages!' In both situations, you're talking about an activity that has continued over time up to now. That's the special job of the Present Perfect Continuous, and it's one of the most expressive tenses in English.",
+    "What does it mean? It focuses on the activity itself and its duration. It has two main uses. First, an activity that started in the past and is still happening: 'I've been learning Spanish for two years' — and I'm still learning. Second, an activity that has recently stopped, but we can see the results: 'Your eyes are red. Have you been crying?' The crying has stopped, but the evidence is still there.",
+    "The form has three parts: have or has + been + verb-ing. 'I have been working', 'She has been working.' In speech we contract: I've been, she's been. For the negative, put not after have: 'I haven't been sleeping well.' For questions, move have or has to the front: 'Have you been waiting long?' The most common question is 'How long have you been...?' — 'How long have you been studying English?'",
+    "Now the tricky part. We normally don't use this tense with state verbs such as know, like, love, believe, own, understand or want. So we say 'I've known her for years', not 'I've been knowing her.' Also, if you mention how many or how much you have completed, use the Present Perfect Simple instead: 'I've been writing emails all morning' (activity), but 'I've written twenty emails' (result). And finally, this tense often sounds a little emotional — tired, annoyed or impressed: 'Who's been using my laptop?'",
+    "Here's my challenge for you: describe your life right now with five 'I've been...' sentences. 'I've been working on a new project. I've been going to the gym. I haven't been sleeping enough.' It's a wonderful way to update a friend you haven't seen for a while. And every time you see someone looking tired, wet or covered in paint, ask yourself what they've been doing!"
+  ],
+  "uses": [
+    {"t": "Activity continuing up to now", "d": "Started in the past and still happening, often with for, since or how long.", "e": "We've been waiting for the doctor for an hour."},
+    {"t": "Recent activity with visible results", "d": "The activity has just stopped, but we can see or feel the effects.", "e": "The ground is wet. It's been raining."},
+    {"t": "Temporary recent habits", "d": "Repeated actions over a recent period.", "e": "I've been going to bed really late recently."},
+    {"t": "Complaints and emotion", "d": "Showing irritation or surprise about an ongoing activity.", "e": "Someone's been eating my biscuits!"},
+    {"t": "How long questions", "d": "Asking about the duration of an activity.", "e": "How long have you been playing the piano?"}
+  ],
+  "forms": [
+    {"k": "+", "f": "Subject + have / has + been + verb-ing", "e": "She has been studying all afternoon."},
+    {"k": "-", "f": "Subject + haven't / hasn't + been + verb-ing", "e": "I haven't been feeling well lately."},
+    {"k": "?", "f": "Have / Has + subject + been + verb-ing?", "e": "Have you been waiting long?"}
+  ],
+  "table": {
+    "head": ["", "I / you / we / they", "he / she / it"],
+    "rows": [
+      ["+", "have ('ve) been working", "has ('s) been working"],
+      ["-", "haven't been working", "hasn't been working"],
+      ["?", "Have ... been working?", "Has ... been working?"],
+      ["Short answer", "Yes, I have. / No, I haven't.", "Yes, she has. / No, she hasn't."]
+    ]
+  },
+  "signals": ["for", "since", "how long", "all day", "all morning", "lately", "recently", "for ages", "the whole week"],
+  "examples": {
+    "pos": [
+      "I've been learning to cook Indian food.",
+      "My neighbours have been building an extension since March.",
+      "She's been working at the hospital for twelve years.",
+      "You're covered in paint! What have you been doing?",
+      "We've been planning this trip for months.",
+      "It's been snowing all night.",
+      "He's been playing video games since he got home."
+    ],
+    "neg": [
+      "I haven't been sleeping very well recently.",
+      "She hasn't been eating properly since she started her new job.",
+      "We haven't been going out much this winter.",
+      "They haven't been paying attention in class.",
+      "He hasn't been answering his phone all day.",
+      "The heating hasn't been working properly.",
+      "I haven't been feeling myself lately."
+    ],
+    "q": [
+      "How long have you been living in Samarkand?",
+      "Have you been crying?",
+      "What have you been doing all weekend?",
+      "Has she been exercising regularly?",
+      "How long has it been raining?",
+      "Who has been using my toothbrush?"
+    ]
+  },
+  "mistakes": [
+    {"w": "I've been knowing him for years.", "r": "I've known him for years.", "why": "Know is a state verb; use the Present Perfect Simple."},
+    {"w": "I am waiting here for two hours.", "r": "I have been waiting here for two hours.", "why": "Duration up to now needs the Present Perfect Continuous."},
+    {"w": "She has been work here since 2019.", "r": "She has been working here since 2019.", "why": "After been, use verb-ing."},
+    {"w": "I have being studying all day.", "r": "I have been studying all day.", "why": "Use been, not being."},
+    {"w": "He have been running.", "r": "He has been running.", "why": "He takes has."},
+    {"w": "How long are you learning English?", "r": "How long have you been learning English?", "why": "How long + activity to now: Present Perfect Continuous."},
+    {"w": "I've been writing five emails this morning.", "r": "I've written five emails this morning.", "why": "With a number of completed things, use the Present Perfect Simple."},
+    {"w": "Have you been wait long?", "r": "Have you been waiting long?", "why": "Use the -ing form after been."},
+    {"w": "It's raining since this morning.", "r": "It's been raining since this morning.", "why": "Since + activity up to now: has been + -ing."},
+    {"w": "I've been liking this song for weeks.", "r": "I've liked this song for weeks.", "why": "Like is a state verb."},
+    {"w": "She's been owning that car since 2010.", "r": "She's owned that car since 2010.", "why": "Own is a state verb."},
+    {"w": "Been you working hard?", "r": "Have you been working hard?", "why": "Questions start with have or has."},
+    {"w": "We have been lived here for ten years.", "r": "We have been living here for ten years.", "why": "Been + -ing, not a past participle."},
+    {"w": "I haven't been sleep well.", "r": "I haven't been sleeping well.", "why": "Use verb-ing after been."},
+    {"w": "They've been playing tennis yesterday.", "r": "They played tennis yesterday.", "why": "Yesterday is finished time: Past Simple."},
+    {"w": "He's been believing in ghosts since he was a kid.", "r": "He's believed in ghosts since he was a kid.", "why": "Believe is a state verb."},
+    {"w": "I've been waiting you for an hour.", "r": "I've been waiting for you for an hour.", "why": "The verb is wait for."},
+    {"w": "My eyes are tired because I've read all day. (focus on activity)", "r": "My eyes are tired because I've been reading all day.", "why": "To explain a present effect, focus on the activity."},
+    {"w": "Has been she working late?", "r": "Has she been working late?", "why": "Word order: Has + subject + been + -ing."},
+    {"w": "I've been understanding the problem now.", "r": "I understand the problem now.", "why": "Understand is a state verb, and this is about now."}
+  ],
+  "tips": [
+    "Three-part engine: have/has + been + -ing. Miss one part and the engine stops.",
+    "See evidence? Wet streets, red eyes, paint on clothes: 'What have you been doing?'",
+    "Counting results (three books, 20 emails)? Switch to the Present Perfect Simple.",
+    "State verbs like know, like, own, believe, want don't take -ing here.",
+    "'How long have you been...?' is the perfect question to show interest in someone's life."
+  ],
+  "compare": [
+    {"a": "I've been painting the kitchen.", "b": "I've painted the kitchen.", "n": "Focus on the activity (maybe not finished) versus focus on the finished result."},
+    {"a": "She's been working here for a year.", "b": "She's known me for a year.", "n": "Action verbs take the continuous form; state verbs stay simple."},
+    {"a": "I'm waiting for the bus.", "b": "I've been waiting for the bus for twenty minutes.", "n": "Right now versus duration from the past up to now."}
+  ],
+  "quiz": [
+    {"q": "I ___ for you for over an hour!", "o": ["wait", "have been waiting", "am waiting", "waited"], "a": 1, "why": "Duration up to now: Present Perfect Continuous."},
+    {"q": "She ___ been studying since 8 a.m.", "o": ["have", "is", "has", "was"], "a": 2, "why": "She + has + been + -ing."},
+    {"q": "Your hands are dirty. What have you been ___?", "o": ["doing", "do", "done", "did"], "a": 0, "why": "Been + verb-ing."},
+    {"q": "Which sentence is correct?", "o": ["I've been knowing her since school.", "I know her since school.", "I'm knowing her since school.", "I've known her since school."], "a": 3, "why": "Know is a state verb: Present Perfect Simple."},
+    {"q": "How long ___ you been learning the guitar?", "o": ["did", "are", "have", "were"], "a": 2, "why": "How long + have + subject + been + -ing."},
+    {"q": "The streets are wet. It ___.", "o": ["has been raining", "rains", "is rain", "has rain"], "a": 0, "why": "Visible result of a recent activity."},
+    {"q": "I've ___ three chapters of the book today.", "o": ["been reading", "read", "reading", "being read"], "a": 1, "why": "A number of completed things: Present Perfect Simple."},
+    {"q": "Which sentence is NOT correct?", "o": ["We've been travelling a lot.", "He's been working late.", "She's been wanting a dog for years.", "They've been arguing again."], "a": 2, "why": "Want is a state verb; use She's wanted."},
+    {"q": "He hasn't ___ well lately.", "o": ["been sleep", "been sleeping", "being sleeping", "slept been"], "a": 1, "why": "Hasn't + been + -ing."},
+    {"q": "'Have you been crying?' 'No, I ___. I've been chopping onions!'", "o": ["didn't", "don't", "wasn't", "haven't"], "a": 3, "why": "Short answer: No, I haven't."},
+    {"q": "We ___ this project since January.", "o": ["have been doing", "are doing", "do", "did"], "a": 0, "why": "Activity from the past up to now."},
+    {"q": "Who ___ my laptop? The battery is empty!", "o": ["uses", "is using", "has been using", "used to use"], "a": 2, "why": "Complaint about a recent activity with a visible result."},
+    {"q": "Which word completes it? 'I have ___ working all day.'", "o": ["being", "be", "was", "been"], "a": 3, "why": "Have + been + -ing."},
+    {"q": "She's tired because she ___ all night.", "o": ["has been driving", "drives", "is driving", "has drive"], "a": 0, "why": "Recent activity explains a present effect."},
+    {"q": "Which question is correct?", "o": ["How long are you working here?", "How long have you been working here?", "How long you have been working here?", "How long do you work here?"], "a": 1, "why": "How long + have + subject + been + -ing."},
+    {"q": "They ___ that house since 2015.", "o": ["have been owning", "are owning", "have owned", "own been"], "a": 2, "why": "Own is a state verb: Present Perfect Simple."},
+    {"q": "I ___ much exercise recently.", "o": ["haven't been doing", "didn't been doing", "am not doing since", "don't have done"], "a": 0, "why": "Negative: haven't + been + -ing."},
+    {"q": "It ___ all day. Take an umbrella!", "o": ["rained", "has been raining", "rains", "is raining since"], "a": 1, "why": "Activity continuing up to now."},
+    {"q": "Which sentence focuses on the ACTIVITY, not the result?", "o": ["I've cleaned the car.", "I've cleaned two rooms.", "I cleaned the car yesterday.", "I've been cleaning the car."], "a": 3, "why": "The continuous form focuses on the activity."},
+    {"q": "My brother ___ for a new job for three months.", "o": ["looks", "has been looking", "is looking", "has looking"], "a": 1, "why": "Duration up to now with an action verb."}
+  ],
+  "video": {
+    "hook": "Wet hair, red eyes, paint on your jeans... English has a tense just for detectives. Let's investigate!",
+    "story": "Detective Holmes walks into the kitchen. Flour on the floor, a warm oven, a smiling kid with sugar on his nose. 'Aha! Someone has been baking!' The kid says, 'I've been making cookies for two hours!' Holmes counts the plate: 'And you've eaten six already.' Been + -ing for the activity, the simple form for the countable result.",
+    "mnemonic": "Have been + ing: the activity is still the thing!",
+    "outro": "Present Perfect Continuous: have/has been + -ing for activities up to now and their fresh evidence."
+  }
+}

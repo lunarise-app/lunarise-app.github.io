@@ -1,0 +1,125 @@
+{
+  "id": "already-still-yet",
+  "title": "Already, still, yet",
+  "level": "B1",
+  "cat": "Adjectives & adverbs",
+  "summary": "Already means something happened sooner than expected, still means something continues, and yet asks or says whether an expected event has happened.",
+  "teacher": [
+    "Picture a busy morning at work. Your boss asks, 'Have you sent the report yet?' You proudly reply, 'Yes, I've already sent it!' Then you add, 'But I'm still waiting for the sales figures.' In just three sentences you've used three tiny words that carry a lot of meaning about time and expectations. They are essential for emails, project updates, travel and daily conversation.",
+    "Let's take them one by one. Already means 'before now' or 'sooner than expected': 'The film has already started!' Still means that a situation continues and hasn't stopped, sometimes longer than we expected: 'He's still asleep at noon.' Yet is about something we expect to happen; it hasn't happened up to now, or we ask whether it has: 'Has the parcel arrived yet?' 'No, not yet.'",
+    "Now the positions. Already usually goes in mid position, after the auxiliary: 'I've already eaten.' It can also go at the end for emphasis or surprise: 'Are you leaving already?' Still also goes in mid position, before the main verb or after be: 'She still lives with her parents', 'I'm still hungry.' In negative sentences, still goes before the auxiliary: 'He still hasn't called.' Yet usually goes at the very end of negatives and questions: 'I haven't decided yet.'",
+    "Here are the tricky points. Yet is normally used in negatives and questions, not in positive statements; for positives, use already. 'Still hasn't' and 'not yet' are similar, but still hasn't sounds more impatient or annoyed: 'He still hasn't paid me back!' These words are very common with the present perfect, but in American English you'll often hear them with the past simple: 'Did you eat yet?' Both are understood everywhere.",
+    "For practice, make a quick to-do list for this week and report on it: two things you've already done, two you haven't done yet, and one you're still doing. For example: 'I've already paid the bills, I haven't booked the tickets yet, and I'm still writing my essay.' It's a perfect, real-life exercise. Have you started yet? I'm sure you already have!"
+  ],
+  "uses": [
+    {"t": "Already: sooner than expected", "d": "Something has happened before now, often earlier than expected.", "e": "I've already finished my homework."},
+    {"t": "Already in questions: surprise", "d": "Shows surprise that something happened so soon.", "e": "Have you already read the whole book?"},
+    {"t": "Still: continuing situations", "d": "Something continues and hasn't stopped.", "e": "It's still raining, so take an umbrella."},
+    {"t": "Still + negative: impatience", "d": "Something expected has not happened, and we're annoyed.", "e": "The plumber still hasn't arrived."},
+    {"t": "Yet: expected events", "d": "In negatives and questions, about something we expect to happen.", "e": "Has the meeting started yet?"}
+  ],
+  "forms": [
+    {"k": "+", "f": "Subject + have + already + past participle; subject + still + verb / be + still", "e": "We've already booked the hotel, but we're still looking for flights."},
+    {"k": "-", "f": "Subject + haven't + past participle + yet; subject + still + haven't + past participle", "e": "I haven't called her yet, and she still hasn't called me."},
+    {"k": "?", "f": "Have + subject + past participle + yet? / Are + subject + still + ...?", "e": "Have you finished yet? Are you still working?"}
+  ],
+  "table": {
+    "head": ["Word", "Typical sentence type", "Position", "Example"],
+    "rows": [
+      ["already", "positive, questions (surprise)", "mid (after have) or end", "I've already paid."],
+      ["still", "positive, questions", "before main verb / after be", "She's still at work."],
+      ["still", "negative", "before the auxiliary", "He still hasn't replied."],
+      ["yet", "negative, questions", "end", "Have you eaten yet?"]
+    ]
+  },
+  "signals": ["already", "still", "yet", "not yet", "so far", "by now"],
+  "examples": {
+    "pos": [
+      "The taxi is already here!",
+      "I've already seen this episode twice.",
+      "My grandfather still works on his farm every day.",
+      "She's still angry about what happened.",
+      "We've already spent half of our budget.",
+      "Twenty years later, they're still best friends.",
+      "It's only March, but the shops are already selling summer clothes."
+    ],
+    "neg": [
+      "I haven't finished my essay yet.",
+      "The results haven't been published yet.",
+      "He still hasn't replied to my message.",
+      "We haven't decided where to go on holiday yet.",
+      "She still doesn't understand the new system.",
+      "The bus hasn't come yet.",
+      "I still can't believe we won!"
+    ],
+    "q": [
+      "Have you booked your flight yet?",
+      "Are you still living in the same flat?",
+      "Has the film already started?",
+      "Is it still raining outside?",
+      "Have they arrived yet?",
+      "Are you leaving already?"
+    ]
+  },
+  "mistakes": [
+    {"w": "I have finished yet my homework.", "r": "I have already finished my homework.", "why": "In positive statements use already, not yet."},
+    {"w": "I haven't already finished.", "r": "I haven't finished yet.", "why": "In negatives, use yet at the end."},
+    {"w": "Have you yet eaten?", "r": "Have you eaten yet?", "why": "Yet goes at the end of the question."},
+    {"w": "He hasn't still called me.", "r": "He still hasn't called me.", "why": "In negatives, still goes before the auxiliary."},
+    {"w": "She lives still with her parents.", "r": "She still lives with her parents.", "why": "Still goes before the main verb."},
+    {"w": "I still am tired.", "r": "I'm still tired.", "why": "Still goes after be."},
+    {"w": "The train has left yet.", "r": "The train has already left.", "why": "Positive statement: already."},
+    {"w": "I already have seen that film.", "r": "I've already seen that film.", "why": "Already usually goes after have."},
+    {"w": "Is it raining yet? It started an hour ago.", "r": "Is it still raining? It started an hour ago.", "why": "For a continuing situation, use still."},
+    {"w": "We didn't decide yet, but we are deciding still.", "r": "We haven't decided yet; we're still thinking about it.", "why": "Use the present perfect with yet in British English, and still before -ing."},
+    {"w": "They have yet arrived.", "r": "They have already arrived.", "why": "Yet doesn't go in positive mid position here; use already."},
+    {"w": "My brother doesn't still have a job.", "r": "My brother still doesn't have a job.", "why": "Still comes before doesn't."},
+    {"w": "Have you already finished yet?", "r": "Have you finished yet?", "why": "Don't use already and yet together."},
+    {"w": "I'm not ready already.", "r": "I'm not ready yet.", "why": "In negatives, use yet."},
+    {"w": "It's yet dark outside.", "r": "It's still dark outside.", "why": "A continuing situation needs still."},
+    {"w": "She has already not replied.", "r": "She still hasn't replied.", "why": "Use still hasn't or hasn't ... yet."},
+    {"w": "Do you work still at the bank?", "r": "Do you still work at the bank?", "why": "Still goes before the main verb in questions."},
+    {"w": "I haven't yet received the parcel yet.", "r": "I haven't received the parcel yet.", "why": "Don't repeat yet."},
+    {"w": "The concert already has started.", "r": "The concert has already started.", "why": "Already goes after has."},
+    {"w": "Not already.", "r": "Not yet.", "why": "The short negative answer is not yet."}
+  ],
+  "tips": [
+    "Already = done, maybe early. Still = continuing. Yet = waiting for it.",
+    "Yet lives at the end of negatives and questions.",
+    "Still jumps in front of a negative auxiliary: still hasn't, still doesn't, still can't.",
+    "Already and still sit in the middle: I've already ..., I'm still ..., I still ..."
+  ],
+  "compare": [
+    {"a": "He hasn't called yet.", "b": "He still hasn't called.", "n": "Both mean no call so far; still hasn't sounds more impatient."},
+    {"a": "Have you finished yet?", "b": "Have you finished already?", "n": "Yet is a neutral question; already expresses surprise that it happened so quickly."},
+    {"a": "I still work there.", "b": "I've already finished there.", "n": "Still = the situation continues now; already = it was completed before now."}
+  ],
+  "quiz": [
+    {"q": "Have you done your homework ___?", "o": ["already", "yet", "still", "just"], "a": 1, "why": "Neutral question about an expected action: yet."},
+    {"q": "I can't come; I'm ___ at work.", "o": ["still", "yet", "already", "ever"], "a": 0, "why": "A continuing situation: still."},
+    {"q": "Which sentence is correct?", "o": ["I have finished yet.", "I yet have finished.", "I've already finished.", "I've finished still."], "a": 2, "why": "Positive statement: already."},
+    {"q": "He ___ hasn't paid me back. It's been three months!", "o": ["yet", "already", "ever", "still"], "a": 3, "why": "Impatience: still + negative."},
+    {"q": "Which sentence is correct?", "o": ["She hasn't still answered.", "She still hasn't answered.", "She hasn't answered still.", "Still she has not answer."], "a": 1, "why": "Still goes before the negative auxiliary."},
+    {"q": "'Are you ready?' 'Not ___. Give me five minutes.'", "o": ["yet", "still", "already", "ever"], "a": 0, "why": "Short answer: not yet."},
+    {"q": "Wow, you're ___ here! You're early.", "o": ["yet", "still", "already", "ever"], "a": 2, "why": "Sooner than expected: already."},
+    {"q": "Which sentence is correct?", "o": ["Do you live still in Bukhara?", "Do you still live in Bukhara?", "Do you live in Bukhara yet?", "Still do you live in Bukhara?"], "a": 1, "why": "Still before the main verb."},
+    {"q": "The film hasn't started ___.", "o": ["already", "still", "ever", "yet"], "a": 3, "why": "Negative + yet at the end."},
+    {"q": "Which sentence is correct?", "o": ["I'm still hungry.", "I still am hungry.", "I'm hungry still yet.", "I'm yet hungry."], "a": 0, "why": "Still after be."},
+    {"q": "We've ___ visited that museum, so let's go somewhere else.", "o": ["yet", "already", "still", "never yet"], "a": 1, "why": "Positive, earlier action: already."},
+    {"q": "Which sentence is correct?", "o": ["Has the post arrived already yet?", "Has yet the post arrived?", "Has the post arrived yet?", "Has the post yet arrived yet?"], "a": 2, "why": "Yet at the end of the question."},
+    {"q": "It's ten o'clock and he's ___ in bed!", "o": ["yet", "already", "ever", "still"], "a": 3, "why": "Continuing situation: still."},
+    {"q": "Which sentence is correct?", "o": ["I haven't decided yet.", "I haven't already decided.", "I haven't decided still.", "I haven't yet decided yet."], "a": 0, "why": "Negative + yet at the end."},
+    {"q": "Which sentence expresses surprise that something happened so soon?", "o": ["Have you eaten yet?", "Have you eaten already?", "Are you still eating?", "You haven't eaten yet."], "a": 1, "why": "Already in questions shows surprise."},
+    {"q": "My parents ___ live in the house where I was born.", "o": ["yet", "already", "still", "ever"], "a": 2, "why": "Continuing situation: still."},
+    {"q": "Which sentence is correct?", "o": ["The bus has yet left.", "The bus already has left yet.", "The bus has left still.", "The bus has already left."], "a": 3, "why": "Already after has."},
+    {"q": "'Has Tom called?' 'No, he ___ hasn't. I'm getting worried.'", "o": ["still", "yet", "already", "ever"], "a": 0, "why": "Still hasn't = impatient negative."},
+    {"q": "Which sentence is correct?", "o": ["She doesn't still eat meat.", "She still doesn't eat meat.", "She doesn't eat meat still yet.", "Still she doesn't eat meat yet."], "a": 1, "why": "Still before doesn't."},
+    {"q": "I've ___ told you three times! Please listen.", "o": ["yet", "still", "already", "ever"], "a": 2, "why": "Positive, completed action: already."}
+  ],
+  "video": {
+    "hook": "Three tiny words, one train station. Can you guess which word fits each passenger?",
+    "story": "At the station, Ana arrives and the train has ALREADY left. Ouch, too early for the train, too late for Ana! Ben is STILL sitting on the bench, waiting since breakfast. Carla keeps checking her phone: 'Has it come YET?' Not yet. Already is the train that left early, still is the passenger who never moves, and yet is the question everyone keeps asking.",
+    "mnemonic": "Already: it's gone! Still: going on! Yet: has it come?",
+    "outro": "Already = done, still = continuing, yet = waiting at the end of negatives and questions."
+  }
+}

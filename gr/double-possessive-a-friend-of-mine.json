@@ -1,0 +1,128 @@
+{
+  "id": "double-possessive-a-friend-of-mine",
+  "title": "Double possessive: a friend of mine",
+  "level": "B2",
+  "cat": "Nouns & pronouns",
+  "summary": "The double possessive (a friend of mine, a colleague of Sarah's) combines 'of' with a possessive pronoun or 's to mean one of several people or things that belong to someone.",
+  "teacher": [
+    "Suppose you want to tell someone about a person you know, but you have many friends. If you say 'my friend', it can sound as if you have only one, or as if the listener should know which one. So native speakers say, 'A friend of mine is opening a café.' This structure, called the double possessive, is short, natural and extremely common in conversation, storytelling and emails.",
+    "What does it mean? 'A friend of mine' means 'one of my friends'. It introduces a person or thing that belongs to someone, without saying exactly which one. You can use it with other determiners too: 'a cousin of hers', 'two colleagues of ours', 'some relatives of Ahmed's', 'this idea of yours'. It's called 'double' because possession appears twice: in 'of' and in 'mine' or 's.",
+    "The structure is: a/an/some/two/this/that + noun + of + possessive pronoun (mine, yours, his, hers, ours, theirs) or noun + 's. So we say 'a friend of mine', not 'a friend of me', and 'a friend of my brother's' or simply 'a friend of my brother'. With names and nouns, both 'of Tom's' and 'of Tom' are heard; the version with 's is the classic double possessive and is especially common with people.",
+    "There are a couple of subtle points. With 'this' or 'that', the double possessive often adds emotion, either affection or annoyance: 'That dog of yours is adorable!' or 'This habit of his drives me crazy.' Compare 'a picture of Picasso' (a picture showing Picasso) with 'a picture of Picasso's' (one painted or owned by him). And we don't usually say 'the friend of mine' unless a clause follows: 'the friend of mine who lives in Rome'.",
+    "Try using it today: talk about a friend of yours, a colleague of your mother's, or a favourite habit of your own. It's a small structure, but it gives your speech a relaxed, native rhythm and lets you add warmth or irony with very little effort. Keep going; you're sounding more fluent every day!"
+  ],
+  "uses": [
+    {"t": "One of several", "d": "Introduces one of many people or things that belong to someone.", "e": "A colleague of mine is moving to Canada."},
+    {"t": "With names and nouns + 's", "d": "Classic form with a person's name.", "e": "She's a cousin of Dilnoza's."},
+    {"t": "With numbers and some", "d": "More than one, still not specific.", "e": "Two neighbours of ours have electric cars."},
+    {"t": "This / that + emotion", "d": "Adds affection, surprise or irritation.", "e": "That cat of yours keeps sleeping in my garden!"},
+    {"t": "Distinguishing meaning", "d": "Of + 's means owned or created by, not showing.", "e": "This is a painting of Matisse's, not a portrait of him."}
+  ],
+  "forms": [
+    {"k": "+", "f": "a/an/some/this + noun + of + mine/yours/his/hers/ours/theirs (or name's)", "e": "An old classmate of mine is now a pilot."},
+    {"k": "-", "f": "Negative verb + a/any + noun + of + possessive", "e": "He isn't a friend of ours; we've never met him."},
+    {"k": "?", "f": "Is he/she a ... of yours? / Is this ... of yours?", "e": "Is that tall man a relative of yours?"}
+  ],
+  "table": {
+    "head": ["", "Possessive pronoun", "Example"],
+    "rows": [
+      ["I", "mine", "a friend of mine"],
+      ["you", "yours", "a neighbour of yours"],
+      ["he / she", "his / hers", "a student of his / hers"],
+      ["we", "ours", "a relative of ours"],
+      ["they", "theirs", "a colleague of theirs"],
+      ["name", "name's", "a cousin of Jamshid's"]
+    ]
+  },
+  "signals": ["a friend of", "a colleague of", "this ... of yours", "that ... of his", "mine / yours / hers / ours / theirs"],
+  "examples": {
+    "pos": [
+      "A friend of mine works for a tech start-up in Tashkent.",
+      "I borrowed this book from a classmate of hers.",
+      "Some friends of ours are coming for dinner tonight.",
+      "That brother of yours is really funny.",
+      "She's a former student of Professor Karimov's.",
+      "A cousin of my husband's is getting married next week.",
+      "This jacket of mine is ten years old but still looks great."
+    ],
+    "neg": [
+      "He's not a friend of mine; I only know him from work.",
+      "That isn't a car of theirs; they borrowed it.",
+      "She doesn't like that boyfriend of her sister's.",
+      "I don't know any relatives of his.",
+      "Nobody had heard of this plan of yours before today.",
+      "It wasn't an idea of mine, I promise.",
+      "They aren't neighbours of ours any more."
+    ],
+    "q": [
+      "Is she a friend of yours?",
+      "Is that laptop of yours still working?",
+      "Is he a colleague of Kamola's?",
+      "Did a friend of yours recommend this place?",
+      "Are those cousins of theirs coming too?",
+      "Who is that friend of your brother's?"
+    ]
+  },
+  "mistakes": [
+    {"w": "He's a friend of me.", "r": "He's a friend of mine.", "why": "Use the possessive pronoun mine, not me."},
+    {"w": "She is a colleague of my.", "r": "She is a colleague of mine.", "why": "After of, use mine, not my."},
+    {"w": "A friend of her is a doctor.", "r": "A friend of hers is a doctor.", "why": "Use the possessive pronoun hers."},
+    {"w": "They're friends of us.", "r": "They're friends of ours.", "why": "Use ours, not us."},
+    {"w": "Is this pen of you?", "r": "Is this pen yours?", "why": "Use yours to show possession."},
+    {"w": "A my friend lives in Paris.", "r": "A friend of mine lives in Paris.", "why": "A and my can't go together; use a friend of mine."},
+    {"w": "The friend of mine is coming.", "r": "A friend of mine is coming.", "why": "Use a, unless a defining clause follows."},
+    {"w": "He's a cousin of Alis.", "r": "He's a cousin of Ali's.", "why": "Use an apostrophe: Ali's."},
+    {"w": "That dog of you is so cute!", "r": "That dog of yours is so cute!", "why": "Use the possessive pronoun yours."},
+    {"w": "Two colleagues of them came.", "r": "Two colleagues of theirs came.", "why": "Use theirs, not them."},
+    {"w": "A neighbour of our moved away.", "r": "A neighbour of ours moved away.", "why": "Use ours after of."},
+    {"w": "She's one friend of mine of school.", "r": "She's a friend of mine from school.", "why": "Use a friend of mine + from."},
+    {"w": "This idea of your is brilliant.", "r": "This idea of yours is brilliant.", "why": "Possessive pronoun: yours."},
+    {"w": "A this friend of mine called.", "r": "This friend of mine called.", "why": "Use one determiner: a or this, not both."},
+    {"w": "He is a student of his's.", "r": "He is a student of his.", "why": "His is already possessive; don't add 's."},
+    {"w": "A friend of my brother's's is here.", "r": "A friend of my brother's is here.", "why": "Only one 's."},
+    {"w": "Some friends of mines are visiting.", "r": "Some friends of mine are visiting.", "why": "Mine never takes -s."},
+    {"w": "A relative of hers' is a lawyer.", "r": "A relative of hers is a lawyer.", "why": "Hers has no apostrophe."},
+    {"w": "That habit of him annoys me.", "r": "That habit of his annoys me.", "why": "Use his, the possessive pronoun."},
+    {"w": "My a friend gave me this.", "r": "A friend of mine gave me this.", "why": "Use the double possessive instead of combining my and a."}
+  ],
+  "tips": [
+    "a friend of mine = one of my friends. Use it to introduce someone new.",
+    "After of, use mine, yours, his, hers, ours, theirs, never me, you, him or her.",
+    "Possessive pronouns never have apostrophes: hers, ours, yours, theirs.",
+    "This/that + noun + of yours often adds emotion: That phone of yours is always ringing!",
+    "You can't say 'a my friend'; the double possessive is the solution."
+  ],
+  "compare": [
+    {"a": "My friend is a nurse.", "b": "A friend of mine is a nurse.", "n": "A known or only friend versus one of several friends."},
+    {"a": "a picture of Picasso", "b": "a picture of Picasso's", "n": "A picture showing Picasso versus one painted or owned by Picasso."},
+    {"a": "That car of yours is fast.", "b": "Your car is fast.", "n": "The first adds emotion (admiration or annoyance); the second is neutral."}
+  ],
+  "quiz": [
+    {"q": "Sardor is a friend of ___ .", "o": ["me", "my", "mine", "I"], "a": 2, "why": "Use the possessive pronoun mine."},
+    {"q": "Is that woman a colleague of ___ ?", "o": ["yours", "you", "your", "yours'"], "a": 0, "why": "Possessive pronoun yours."},
+    {"q": "Which sentence is correct?", "o": ["A my cousin lives in Seoul.", "A cousin of my lives in Seoul.", "A cousin of me lives in Seoul.", "A cousin of mine lives in Seoul."], "a": 3, "why": "a + noun + of + mine."},
+    {"q": "Some friends of ___ are coming to the party.", "o": ["us", "ours", "our", "ours'"], "a": 1, "why": "Possessive pronoun ours."},
+    {"q": "He's an old classmate of ___ .", "o": ["Nodira's", "Nodiras", "Nodira", "Nodiras'"], "a": 0, "why": "Name + 's."},
+    {"q": "That dog of ___ barks all night!", "o": ["their", "them", "they", "theirs"], "a": 3, "why": "Possessive pronoun theirs."},
+    {"q": "Which sentence means 'one of her friends'?", "o": ["Her friend called.", "A friend of hers called.", "Her the friend called.", "The friend her called."], "a": 1, "why": "A friend of hers = one of her friends."},
+    {"q": "A neighbour of ___ gave us some apples.", "o": ["we", "us", "ours", "our"], "a": 2, "why": "Possessive pronoun ours."},
+    {"q": "Which sentence is correct?", "o": ["Some friends of mines live here.", "Some friends of mine live here.", "Some friend of mine live here.", "Some friends of my live here."], "a": 1, "why": "Mine has no -s; friends is plural."},
+    {"q": "This idea of ___ is brilliant!", "o": ["you", "your", "yours'", "yours"], "a": 3, "why": "Possessive pronoun yours."},
+    {"q": "Which phrase means a painting created by Monet?", "o": ["a painting of Monet", "a painting for Monet", "a painting of Monet's", "a Monet painting of him"], "a": 2, "why": "Of + 's = owned or created by."},
+    {"q": "She's a student of ___ ; he taught her for years.", "o": ["his", "him", "he", "his's"], "a": 0, "why": "Possessive pronoun his."},
+    {"q": "Which sentence is correct?", "o": ["A relative of hers' is a judge.", "A relative of her is a judge.", "A relative of hers is a judge.", "A relative of she is a judge."], "a": 2, "why": "Hers, without an apostrophe."},
+    {"q": "Two colleagues of ___ won awards.", "o": ["them", "theirs", "their", "they"], "a": 1, "why": "Possessive pronoun theirs."},
+    {"q": "Which sentence is correct?", "o": ["That jacket of him is nice.", "That jacket of his is nice.", "That his jacket is nice.", "That jacket of he is nice."], "a": 1, "why": "This/that + noun + of + his."},
+    {"q": "Which sentence is correct?", "o": ["The friend of mine who lives in Rome is visiting.", "A the friend of mine is visiting.", "The friend of me is visiting.", "Friend of mine the is visiting."], "a": 0, "why": "The is possible with a defining clause."},
+    {"q": "'Who's Bekzod?' 'Oh, he's a cousin of my ___ .'", "o": ["husband", "husbands'", "husband's'", "husband's"], "a": 3, "why": "Noun + 's in the double possessive."},
+    {"q": "Which sentence adds a feeling of annoyance?", "o": ["Your brother is loud.", "My brother is here.", "That brother of yours is so loud!", "A brother is loud."], "a": 2, "why": "That + noun + of yours often adds emotion."},
+    {"q": "Which sentence is correct?", "o": ["It wasn't an idea of mine.", "It wasn't an idea of me.", "It wasn't a my idea.", "It wasn't an idea of my."], "a": 0, "why": "an idea of mine."},
+    {"q": "Is this umbrella ___ ? I found it by the door.", "o": ["of you", "your", "yours", "of your"], "a": 2, "why": "Possessive pronoun yours stands alone."}
+  ],
+  "video": {
+    "hook": "You've got lots of friends, right? So why do you keep saying 'my friend' like you only have one?",
+    "story": "Picture a giant bowl of sweets with your name on it: all your friends inside. When you pick one out and tell a story, you say, 'A friend of mine went skydiving!' That's one sweet from your bowl. And when your neighbour's noisy parrot screams at 6 a.m., you say through gritted teeth, 'That parrot of yours!'",
+    "mnemonic": "One from my bunch? A friend of mine, every time!",
+    "outro": "A friend of mine = one of my friends. After of, use mine, yours, his, hers, ours, theirs."
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "id": "result-so-that-such-that",
+  "title": "Result: so ... that, such ... that",
+  "level": "B2",
+  "cat": "Clauses",
+  "summary": "So ... that and such ... that connect a strong quality to its result: It was so hot that we stayed inside; it was such a hot day that we stayed inside.",
+  "teacher": [
+    "Have you ever wanted to say that something was extreme and then explain what happened because of it? 'The film was so boring that I fell asleep.' 'She gave such a moving speech that half the room cried.' These structures turn ordinary descriptions into small dramatic stories, which is exactly what makes speaking and writing memorable. In IELTS Speaking, they are a quick way to show range and natural emphasis.",
+    "The meaning is cause and result. The first part shows a high degree of something, and the that-clause shows the consequence. Both so and such intensify, a bit like very, but they also promise that a result is coming. 'The traffic was so heavy that we missed the opening.' The listener hears 'so heavy' and waits for the result, which keeps them engaged.",
+    "The key is what comes after each word. So goes with an adjective or adverb: 'so tired', 'so quickly'. Such goes with a noun phrase: 'such a long queue', 'such beautiful weather', 'such kind people'. Remember the article: with a singular countable noun, use such a or such an. Then add that + full clause: 'He drove so fast that the police stopped him.' 'It was such an easy test that everyone passed.'",
+    "Now the finer points. With quantities, use so + many, much, few or little: 'There were so many people that we couldn't move.' But with a lot of, use such: 'such a lot of homework'. You can also say 'so + adjective + a + noun' in a more formal style: 'It was so difficult a decision that she waited a week.' In conversation, natives often drop that: 'I was so hungry I ate two burgers.' That is perfectly natural.",
+    "To practise, think of three memorable moments in your life: the best meal, the worst journey, the funniest teacher. Describe each one twice, once with so and once with such. 'The trip was so exhausting that...' and 'It was such an exhausting trip that...'. You will soon feel the difference automatically, and your stories will sound vivid and fluent. Keep it up!"
+  ],
+  "uses": [
+    {"t": "So + adjective + that", "d": "Shows a strong quality and its result.", "e": "The soup was so salty that nobody finished it."},
+    {"t": "So + adverb + that", "d": "Shows how an action was done and what followed.", "e": "She spoke so quickly that I missed half of her presentation."},
+    {"t": "Such + (a/an) + adjective + noun + that", "d": "Shows a strong quality of a noun and its result.", "e": "It was such a cold night that the lake froze."},
+    {"t": "So many / so much / so few / so little + noun + that", "d": "Shows a large or small quantity and its result.", "e": "I had so much work that I cancelled my weekend plans."},
+    {"t": "Dropping that in speech", "d": "In informal English that is often left out.", "e": "We were so tired we went straight to bed."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Subject + verb + so + adjective/adverb + that + clause / such + (a/an) + adjective + noun + that + clause", "e": "The hotel was so comfortable that we extended our stay."},
+    {"k": "-", "f": "... so + adjective + that + subject + negative verb / not so + adjective + that ...", "e": "The instructions were so confusing that we couldn't build the shelf."},
+    {"k": "?", "f": "Was it so + adjective + that ...? / Was it such a + noun + that ...?", "e": "Was the exam so difficult that nobody finished it?"}
+  ],
+  "table": {
+    "head": ["", "Followed by", "Example"],
+    "rows": [
+      ["so", "adjective", "so noisy that"],
+      ["so", "adverb", "so slowly that"],
+      ["so", "many / much / few / little + noun", "so many messages that"],
+      ["such a / an", "(adjective) + singular countable noun", "such a funny film that"],
+      ["such", "(adjective) + plural / uncountable noun", "such strong coffee that"],
+      ["such", "a lot of + noun", "such a lot of noise that"]
+    ]
+  },
+  "signals": ["so", "such", "such a", "such an", "so many", "so much", "so few", "so little", "that"],
+  "examples": {
+    "pos": [
+      "The concert was so loud that my ears were ringing for hours.",
+      "She explained the problem so clearly that everyone understood at once.",
+      "It was such a beautiful morning that we decided to walk to work.",
+      "They are such friendly neighbours that we often have dinner together.",
+      "There were so many applicants that the company extended the interviews.",
+      "He made such a lot of mistakes that the teacher asked him to rewrite the essay.",
+      "The view from the top was so amazing that I took a hundred photos."
+    ],
+    "neg": [
+      "The room was so dark that we couldn't see the furniture.",
+      "It was such a long meeting that nobody had energy for questions.",
+      "He spoke so softly that I didn't catch his name.",
+      "There was so little time that we didn't finish the project.",
+      "The task wasn't so difficult that you needed help.",
+      "It was such heavy rain that the match didn't go ahead.",
+      "The app was so slow that I never used it again."
+    ],
+    "q": [
+      "Was the film so frightening that you left early?",
+      "Was it such a good deal that you couldn't say no?",
+      "Is the course so popular that it's already full?",
+      "Did he speak so fast that you missed the instructions?",
+      "Were there so many people that you couldn't get in?",
+      "Why was it such a stressful week?"
+    ]
+  },
+  "mistakes": [
+    {"w": "It was so a good film that I watched it twice.", "r": "It was such a good film that I watched it twice.", "why": "Before a + adjective + noun, use such, not so."},
+    {"w": "She is such kind that everyone likes her.", "r": "She is so kind that everyone likes her.", "why": "Before an adjective alone, use so."},
+    {"w": "It was such hot day that we went swimming.", "r": "It was such a hot day that we went swimming.", "why": "A singular countable noun needs a or an after such."},
+    {"w": "There were such many people that we left.", "r": "There were so many people that we left.", "why": "Use so with many, much, few and little."},
+    {"w": "He has so a lot of friends that he's never lonely.", "r": "He has such a lot of friends that he's never lonely.", "why": "A lot of takes such, not so."},
+    {"w": "The weather was so bad, that we stayed home.", "r": "The weather was so bad that we stayed home.", "why": "Do not put a comma before that in this structure."},
+    {"w": "It was a such boring lecture that I fell asleep.", "r": "It was such a boring lecture that I fell asleep.", "why": "Such comes before the article: such a."},
+    {"w": "They were such good friends so they travelled together.", "r": "They were such good friends that they travelled together.", "why": "The result clause starts with that, not so."},
+    {"w": "I was very tired that I fell asleep on the bus.", "r": "I was so tired that I fell asleep on the bus.", "why": "Very cannot introduce a result clause; use so."},
+    {"w": "It was such an expensive that I didn't buy it.", "r": "It was so expensive that I didn't buy it.", "why": "No noun follows, so use so + adjective."},
+    {"w": "She drove such fast that she got a fine.", "r": "She drove so fast that she got a fine.", "why": "Use so before an adverb."},
+    {"w": "We had so much fun day that we forgot the time.", "r": "We had such a fun day that we forgot the time.", "why": "A + adjective + noun takes such."},
+    {"w": "It was so delicious food that I asked for more.", "r": "It was such delicious food that I asked for more.", "why": "Adjective + uncountable noun takes such."},
+    {"w": "There was so few information that we were confused.", "r": "There was so little information that we were confused.", "why": "Information is uncountable, so use little, not few."},
+    {"w": "He was such tired that he couldn't speak.", "r": "He was so tired that he couldn't speak.", "why": "Tired is an adjective with no noun: use so."},
+    {"w": "It was such an interesting book what I read it in a day.", "r": "It was such an interesting book that I read it in a day.", "why": "The result clause is introduced by that, not what."},
+    {"w": "The music was so loud that we can't hear each other last night.", "r": "The music was so loud that we couldn't hear each other last night.", "why": "Keep the past tense in the result clause."},
+    {"w": "They are so nice people that I visit them often.", "r": "They are such nice people that I visit them often.", "why": "Adjective + plural noun takes such."},
+    {"w": "I had so many homework that I stayed up late.", "r": "I had so much homework that I stayed up late.", "why": "Homework is uncountable: so much, not so many."},
+    {"w": "It was such a surprise so I couldn't speak.", "r": "It was such a surprise that I couldn't speak.", "why": "Use that, not so, to introduce the result."}
+  ],
+  "tips": [
+    "Look right: an adjective or adverb alone? So. A noun is coming? Such.",
+    "Such a / such an always comes in that order: never 'a such'.",
+    "Quantity words many, much, few and little pair with so; a lot of pairs with such.",
+    "In speech you can drop that, but never replace it with so or what."
+  ],
+  "compare": [
+    {"a": "The game was so exciting that we screamed.", "b": "It was such an exciting game that we screamed.", "n": "Same meaning: so + adjective, such + a + adjective + noun."},
+    {"a": "It was so hot that we stayed inside.", "b": "It was too hot to go outside.", "n": "So ... that gives a result clause; too ... to says something was impossible."},
+    {"a": "She was very tired, so she went to bed.", "b": "She was so tired that she went to bed at eight.", "n": "Very ... so is two linked ideas; so ... that is one structure stressing degree."}
+  ],
+  "quiz": [
+    {"q": "It was ___ a long journey that we slept in the car.", "o": ["so", "such", "very", "too"], "a": 1, "why": "Such + a + adjective + noun."},
+    {"q": "The coffee was ___ strong that I couldn't drink it.", "o": ["so", "such", "such a", "very"], "a": 0, "why": "So + adjective alone."},
+    {"q": "There were ___ many cars that we couldn't park.", "o": ["such", "such a", "so", "too much"], "a": 2, "why": "So + many."},
+    {"q": "Which sentence is correct?", "o": ["It was a such nice day that we had a picnic.", "It was so nice day that we had a picnic.", "It was such nice day that we had a picnic.", "It was such a nice day that we had a picnic."], "a": 3, "why": "Such + a + adjective + singular noun."},
+    {"q": "He ran ___ fast that nobody could catch him.", "o": ["such", "so", "such a", "very"], "a": 1, "why": "So + adverb."},
+    {"q": "They are ___ talented musicians that they play all over the world.", "o": ["such", "so", "such a", "so a"], "a": 0, "why": "Such + adjective + plural noun, no article."},
+    {"q": "I had ___ little sleep that I could hardly think.", "o": ["such", "so", "such a", "very"], "a": 1, "why": "So + little."},
+    {"q": "It was such ___ honest answer that we trusted him.", "o": ["a", "the", "an", "so"], "a": 2, "why": "Honest starts with a vowel sound: such an."},
+    {"q": "Which sentence is correct?", "o": ["There was such a lot of noise that I left.", "There was so a lot of noise that I left.", "There was so lot of noise that I left.", "There was such lot noise that I left."], "a": 0, "why": "Such + a lot of."},
+    {"q": "The questions were so hard ___ half the class failed.", "o": ["what", "so", "which", "that"], "a": 3, "why": "That introduces the result clause."},
+    {"q": "She has ___ much experience that she trains new staff.", "o": ["such", "so", "such a", "too"], "a": 1, "why": "So + much."},
+    {"q": "Which sentence is correct?", "o": ["It was so delicious food that I took a photo.", "It was such delicious food that I took a photo.", "It was such a delicious food that I took a photo.", "It was so a delicious food that I took a photo."], "a": 1, "why": "Food is uncountable: such + adjective + noun, no article."},
+    {"q": "The film was ___ boring that I fell asleep.", "o": ["such", "such a", "so", "a such"], "a": 2, "why": "So + adjective."},
+    {"q": "We were so late that we ___ the beginning of the show yesterday.", "o": ["miss", "missed", "will miss", "are missing"], "a": 1, "why": "Past result: missed."},
+    {"q": "It was ___ awful weather that the flight was cancelled.", "o": ["such", "so", "such an", "so an"], "a": 0, "why": "Weather is uncountable: such + adjective + noun."},
+    {"q": "Which sentence is correct?", "o": ["She was very nervous that she forgot her lines.", "She was such nervous that she forgot her lines.", "She was nervous so that she forgot her lines.", "She was so nervous that she forgot her lines."], "a": 3, "why": "So + adjective + that + result."},
+    {"q": "There were ___ few tickets left that we bought them immediately.", "o": ["such", "so", "such a", "very"], "a": 1, "why": "So + few."},
+    {"q": "He told ___ funny story that we couldn't stop laughing.", "o": ["so a", "such", "a such", "such a"], "a": 3, "why": "Such + a + adjective + singular noun."},
+    {"q": "Which sentence uses the formal 'so + adjective + a + noun' pattern correctly?", "o": ["It was so difficult a choice that she waited a week.", "It was so a difficult choice that she waited a week.", "It was a so difficult choice that she waited a week.", "It was difficult so a choice that she waited a week."], "a": 0, "why": "Formal pattern: so + adjective + a + noun."},
+    {"q": "The music was so loud ___ the neighbours complained.", "o": ["so", "that", "such", "as"], "a": 1, "why": "That introduces the result."}
+  ],
+  "video": {
+    "hook": "Was your last weekend so good that you didn't want Monday to come? Let's learn to say it like a native!",
+    "story": "Imagine two twins: So and Such. So is a minimalist; he only carries a single word, an adjective or adverb: 'so cold'. Such is a traveller with a big suitcase full of nouns: 'such a cold winter'. Both twins always end their journey at the same station: That, where the result is waiting.",
+    "mnemonic": "So travels light, Such packs a noun; both take the train to That town.",
+    "outro": "So + adjective, such + noun, then that + the result."
+  }
+}

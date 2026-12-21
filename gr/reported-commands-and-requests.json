@@ -1,0 +1,483 @@
+{
+  "id": "reported-commands-and-requests",
+  "title": "Reported commands and requests",
+  "level": "B1",
+  "cat": "Reported speech",
+  "summary": "We report commands and requests with tell / ask + person + (not) to + verb: 'Sit down!' becomes He told me to sit down; 'Please wait' becomes She asked me to wait.",
+  "teacher": [
+    "Every day, people tell us what to do. Your boss says, 'Send me the report.' Your doctor says, 'Don't eat too much sugar.' Your friend says, 'Please help me move on Saturday.' And later, when you tell someone else about it, you say: 'My boss told me to send the report. The doctor told me not to eat too much sugar. My friend asked me to help her.' This is one of the easiest and most useful parts of reported speech.",
+    "The meaning depends on the verb. 'Tell' reports orders, instructions and strong advice: 'The police officer told us to move.' 'Ask' reports polite requests: 'She asked me to close the window.' Both describe what one person wanted another to do. Other useful verbs are order (very strong), advise (advice), remind (memory), warn (danger), beg (desperate) and invite (polite offer). They all follow the same pattern.",
+    "The pattern is beautifully simple: tell / ask + person + to + base verb. 'Turn off your phone!' → The teacher told us to turn off our phones. 'Could you lend me a pen?' → He asked me to lend him a pen. For negative commands, put 'not' before 'to': 'Don't be late!' → She told me not to be late. There's no tense change to worry about, because the infinitive never changes. You only need to change pronouns and possessives: 'your phones' becomes 'our phones'.",
+    "Here are the traps. Don't use 'say' with this pattern: 'She said me to wait' is wrong. You can say 'She said (that) I should wait', but 'told me to wait' is much more natural. Don't forget the person: 'He told to leave' is wrong; 'He told me to leave' is right. Put 'not' in the right place: 'not to go', never 'to not go' in careful English or 'don't to go'. And for requests about objects, use 'ask for': 'He asked for the bill.'",
+    "Here's a simple, real-life exercise: think of three instructions you received this week and three requests. 'My manager told me to update the spreadsheet. My sister asked me to pick up her parcel. The pharmacist told me not to take the pills on an empty stomach.' It takes two minutes, and soon this pattern will be completely automatic."
+  ],
+  "uses": [
+    {
+      "t": "Orders and instructions",
+      "d": "Tell / order + person + to + verb.",
+      "e": "The officer told the driver to show his licence."
+    },
+    {
+      "t": "Polite requests",
+      "d": "Ask + person + to + verb.",
+      "e": "My neighbour asked me to feed her cat."
+    },
+    {
+      "t": "Negative commands",
+      "d": "Tell / ask + person + not to + verb.",
+      "e": "The guide told us not to touch the paintings."
+    },
+    {
+      "t": "Advice, warnings and reminders",
+      "d": "Advise, warn, remind + person + (not) to + verb.",
+      "e": "Mum reminded me to take my passport."
+    },
+    {
+      "t": "Asking for things",
+      "d": "Ask for + noun.",
+      "e": "The customer asked for a glass of water."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Subject + told / asked + person + to + base verb",
+      "e": "She asked me to call her back."
+    },
+    {
+      "k": "-",
+      "f": "Subject + told / asked + person + not to + base verb",
+      "e": "He told us not to worry."
+    },
+    {
+      "k": "?",
+      "f": "What / Did + subject + tell / ask + person + to do?",
+      "e": "What did the teacher tell you to do?"
+    }
+  ],
+  "table": {
+    "head": [
+      "Direct",
+      "Reported"
+    ],
+    "rows": [
+      [
+        "'Close the door.'",
+        "He told me to close the door."
+      ],
+      [
+        "'Please close the door.'",
+        "He asked me to close the door."
+      ],
+      [
+        "'Don't close the door.'",
+        "He told me not to close the door."
+      ],
+      [
+        "'Could you help me?'",
+        "She asked me to help her."
+      ],
+      [
+        "'Remember your keys.'",
+        "She reminded me to take my keys."
+      ],
+      [
+        "'Don't touch the wire!'",
+        "He warned me not to touch the wire."
+      ]
+    ]
+  },
+  "signals": [
+    "told",
+    "asked",
+    "ordered",
+    "advised",
+    "warned",
+    "reminded",
+    "begged",
+    "invited",
+    "not to"
+  ],
+  "examples": {
+    "pos": [
+      "The teacher told us to open our books at page forty.",
+      "My flatmate asked me to buy some milk on the way home.",
+      "The doctor advised me to drink more water.",
+      "The coach told the players to warm up properly.",
+      "Lena invited us to come to her birthday party.",
+      "The manager asked everyone to switch off their cameras.",
+      "My dad reminded me to lock the front door."
+    ],
+    "neg": [
+      "The pilot told the passengers not to leave their seats.",
+      "She asked me not to tell anyone about her new job.",
+      "The lifeguard warned the children not to swim too far.",
+      "My boss told me not to worry about the mistake.",
+      "The landlord asked us not to make noise after eleven.",
+      "Our teacher told us not to use our phones in the exam.",
+      "The vet advised me not to give the dog chocolate."
+    ],
+    "q": [
+      "What did the doctor tell you to do?",
+      "Did she ask you to help her with the move?",
+      "Who told you not to park here?",
+      "Did your teacher tell you to rewrite the essay?",
+      "What did your manager ask you to prepare?",
+      "Did they remind you to bring your ID?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "She told me close the window.",
+      "r": "She told me to close the window.",
+      "why": "Tell + person + to + verb."
+    },
+    {
+      "w": "He said me to wait.",
+      "r": "He told me to wait.",
+      "why": "Say doesn't take person + to-infinitive."
+    },
+    {
+      "w": "The teacher told to us to sit down.",
+      "r": "The teacher told us to sit down.",
+      "why": "No to before the person after tell."
+    },
+    {
+      "w": "She told me don't be late.",
+      "r": "She told me not to be late.",
+      "why": "Negative commands become not to + verb."
+    },
+    {
+      "w": "He asked me to not tell anyone.",
+      "r": "He asked me not to tell anyone.",
+      "why": "Standard order: not to + verb."
+    },
+    {
+      "w": "My mum told to clean my room.",
+      "r": "My mum told me to clean my room.",
+      "why": "Tell needs a person."
+    },
+    {
+      "w": "She asked me that I help her.",
+      "r": "She asked me to help her.",
+      "why": "Use ask + person + to-infinitive."
+    },
+    {
+      "w": "The doctor told me to eating less salt.",
+      "r": "The doctor told me to eat less salt.",
+      "why": "After to, use the base verb."
+    },
+    {
+      "w": "He told me not touching the wire.",
+      "r": "He told me not to touch the wire.",
+      "why": "Use not to + base verb."
+    },
+    {
+      "w": "She asked me to helped her.",
+      "r": "She asked me to help her.",
+      "why": "Use the base verb after to."
+    },
+    {
+      "w": "The customer asked the bill.",
+      "r": "The customer asked for the bill.",
+      "why": "Use ask for + thing."
+    },
+    {
+      "w": "The police ordered them stop.",
+      "r": "The police ordered them to stop.",
+      "why": "Order + person + to + verb."
+    },
+    {
+      "w": "He told us to don't run.",
+      "r": "He told us not to run.",
+      "why": "Negative: not to, never to don't."
+    },
+    {
+      "w": "She asked to me to call her.",
+      "r": "She asked me to call her.",
+      "why": "Ask takes the person directly."
+    },
+    {
+      "w": "The guide told us we must to stay together.",
+      "r": "The guide told us to stay together.",
+      "why": "Use the simple pattern tell + person + to."
+    },
+    {
+      "w": "My friend told me to sending the photos.",
+      "r": "My friend told me to send the photos.",
+      "why": "Base verb after to."
+    },
+    {
+      "w": "He warned me to not be careless.",
+      "r": "He warned me not to be careless.",
+      "why": "Not goes before to."
+    },
+    {
+      "w": "She reminded me call the bank.",
+      "r": "She reminded me to call the bank.",
+      "why": "Remind + person + to + verb."
+    },
+    {
+      "w": "The teacher told me to bring your book.",
+      "r": "The teacher told me to bring my book.",
+      "why": "Change possessives to match the new speaker."
+    },
+    {
+      "w": "They advised us take a taxi.",
+      "r": "They advised us to take a taxi.",
+      "why": "Advise + person + to + verb."
+    }
+  ],
+  "tips": [
+    "One formula for everything: VERB + PERSON + (NOT) TO + VERB.",
+    "Order = tell. Polite request = ask. Both need a person.",
+    "Negative? Just add NOT before TO: told me not to go.",
+    "No backshift needed: the infinitive never changes.",
+    "Change your and my to match the new speaker."
+  ],
+  "compare": [
+    {
+      "a": "He told me to leave.",
+      "b": "He asked me to leave.",
+      "n": "An order versus a polite request."
+    },
+    {
+      "a": "She told me to wait.",
+      "b": "She told me she was waiting.",
+      "n": "A reported command (to-infinitive) versus a reported statement (clause)."
+    },
+    {
+      "a": "He asked me to bring water.",
+      "b": "He asked for water.",
+      "n": "Asking someone to do something versus asking for a thing."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "'Sit down!' → The teacher told us ___ down.",
+      "o": [
+        "sit",
+        "to sit",
+        "sitting",
+        "that we sit"
+      ],
+      "a": 1,
+      "why": "Tell + person + to + verb."
+    },
+    {
+      "q": "'Please help me.' → She ___ me to help her.",
+      "o": [
+        "asked",
+        "said",
+        "spoke",
+        "talked"
+      ],
+      "a": 0,
+      "why": "Ask reports polite requests."
+    },
+    {
+      "q": "'Don't be late!' → Mum told me ___ late.",
+      "o": [
+        "don't be",
+        "to not being",
+        "not to be",
+        "not be"
+      ],
+      "a": 2,
+      "why": "Negative command: not to + verb."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "He said me to wait.",
+        "He told to me to wait.",
+        "He told me wait.",
+        "He told me to wait."
+      ],
+      "a": 3,
+      "why": "Tell + person + to + verb."
+    },
+    {
+      "q": "'Could you open the window?' → He asked me ___ the window.",
+      "o": [
+        "opening",
+        "to open",
+        "open",
+        "that I opened"
+      ],
+      "a": 1,
+      "why": "Ask + person + to + verb."
+    },
+    {
+      "q": "'Don't touch the dog!' → She warned us ___ the dog.",
+      "o": [
+        "not to touch",
+        "to not touching",
+        "don't touch",
+        "not touch"
+      ],
+      "a": 0,
+      "why": "Warn + person + not to + verb."
+    },
+    {
+      "q": "'Remember to call Grandma.' → Dad ___ me to call Grandma.",
+      "o": [
+        "said",
+        "spoke",
+        "reminded",
+        "remembered"
+      ],
+      "a": 2,
+      "why": "Remind + person + to + verb."
+    },
+    {
+      "q": "'Bring your notebooks.' → The teacher told us to bring ___ notebooks.",
+      "o": [
+        "your",
+        "their",
+        "his",
+        "our"
+      ],
+      "a": 3,
+      "why": "Your becomes our from the speaker's view."
+    },
+    {
+      "q": "Which verb reports a polite request?",
+      "o": [
+        "order",
+        "ask",
+        "warn",
+        "command"
+      ],
+      "a": 1,
+      "why": "Ask = polite request."
+    },
+    {
+      "q": "The customer asked ___ the menu.",
+      "o": [
+        "for",
+        "to",
+        "about to",
+        "at"
+      ],
+      "a": 0,
+      "why": "Ask for + thing."
+    },
+    {
+      "q": "'You should see a doctor.' → She advised me ___ a doctor.",
+      "o": [
+        "seeing",
+        "see",
+        "to see",
+        "that see"
+      ],
+      "a": 2,
+      "why": "Advise + person + to + verb."
+    },
+    {
+      "q": "Which sentence is NOT correct?",
+      "o": [
+        "She asked me not to call.",
+        "She told me not to call.",
+        "She warned me not to call.",
+        "She told me to don't call."
+      ],
+      "a": 3,
+      "why": "Never to don't; use not to."
+    },
+    {
+      "q": "'Stop the car!' → The police officer ___ the driver to stop.",
+      "o": [
+        "said",
+        "ordered",
+        "spoke",
+        "asked for"
+      ],
+      "a": 1,
+      "why": "Order = a strong command."
+    },
+    {
+      "q": "'Please don't tell anyone.' → He asked me ___ anyone.",
+      "o": [
+        "not to tell",
+        "to not telling",
+        "don't tell",
+        "not telling"
+      ],
+      "a": 0,
+      "why": "Ask + person + not to + verb."
+    },
+    {
+      "q": "What did the doctor tell you ___?",
+      "o": [
+        "doing",
+        "do",
+        "to do",
+        "did"
+      ],
+      "a": 2,
+      "why": "Tell + person + to-infinitive in the question."
+    },
+    {
+      "q": "'Come to my party!' → She ___ us to come to her party.",
+      "o": [
+        "told for",
+        "said",
+        "asked for",
+        "invited"
+      ],
+      "a": 3,
+      "why": "Invite + person + to + verb."
+    },
+    {
+      "q": "Do reported commands need tense backshift?",
+      "o": [
+        "Yes, always.",
+        "No, the to-infinitive doesn't change.",
+        "Only with ask.",
+        "Only in negatives."
+      ],
+      "a": 1,
+      "why": "The infinitive form never changes."
+    },
+    {
+      "q": "The manager told ___ to finish early.",
+      "o": [
+        "us",
+        "to us",
+        "we",
+        "for us"
+      ],
+      "a": 0,
+      "why": "Tell + object pronoun."
+    },
+    {
+      "q": "'Turn off the lights, please.' → Mum asked me ___ the lights.",
+      "o": [
+        "turn off",
+        "turning off",
+        "to turn off",
+        "turned off"
+      ],
+      "a": 2,
+      "why": "Ask + person + to + verb."
+    },
+    {
+      "q": "'Don't swim here!' → The lifeguard told us ___ there.",
+      "o": [
+        "don't swim",
+        "to not swimming",
+        "not swim",
+        "not to swim"
+      ],
+      "a": 3,
+      "why": "Not to + base verb; here becomes there."
+    }
+  ],
+  "video": {
+    "hook": "Your boss gives orders, your friend makes requests. How do you report both with one simple formula?",
+    "story": "Captain Pirate Pete shouts commands all day: 'Raise the sail! Don't drop the treasure!' His parrot repeats everything to the crew in reported speech: 'The captain told you to raise the sail. He told you not to drop the treasure.' One day Pete whispers, 'Please bring me tea.' The parrot announces: 'He asked you to bring him tea.' Smart parrot!",
+    "mnemonic": "Tell or ask, person, NOT, TO: that's the parrot's formula for you.",
+    "outro": "Told me to, asked me to, told me not to. Easy, isn't it?"
+  }
+}
