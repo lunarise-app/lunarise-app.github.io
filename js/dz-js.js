@@ -69,16 +69,26 @@ function parseG(d) {
     return { main: deEnt(main), rm: deEnt(rm), alts: alts, det: typeof d[2] === 'string' ? d[2] : '' };
 }
 /* translation: Google (two routes), then Luna (AI). No crowd-sourced fallback: it gave wrong single-word translations. */
+/* translation cache: memory + on-device (last 600), shared in-flight requests, and a short pause for a route that keeps failing */
+const TRK = 'lr_trc1', pend = {}, down = { a: 0, b: 0 };
+let disk = null;
+function dget(k) { try { if (!disk) disk = JSON.parse(localStorage.getItem(TRK) || '{}'); } catch (e) { disk = {}; } return disk[k]; }
+let dT = 0;
+function dput(k, v) { try { if (!disk) dget(k); disk[k] = v; clearTimeout(dT); dT = setTimeout(() => { try { const ks = Object.keys(disk); if (ks.length > 600) ks.slice(0, ks.length - 600).forEach((x) => delete disk[x]); localStorage.setItem(TRK, JSON.stringify(disk)); } catch (e) { } }, 800); } catch (e) { } }
 function gt(q, sl, tl, ms, noAI) {
     const k = sl + '|' + tl + '|' + q; if (mem[k]) return Promise.resolve(mem[k]);
-    return J('https://translate.googleapis.com/translate_a/single?client=gtx&sl=' + encodeURIComponent(sl) + '&tl=' + encodeURIComponent(tl) + '&dt=t&dt=bd&dt=rm&q=' + encodeURIComponent(q), ms || 7000)
-        .then((d) => { const r = parseG(d); if (!r) throw new Error('empty'); return (mem[k] = r); })
-        .catch(() => J('https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=' + encodeURIComponent(sl) + '&tl=' + encodeURIComponent(tl) + '&q=' + encodeURIComponent(q), ms || 7000)
-            .then((d) => { let t = Array.isArray(d) ? d[0] : ''; if (Array.isArray(t)) t = t[0]; if (!t || typeof t !== 'string') throw new Error('empty'); return (mem[k] = { main: deEnt(t).trim(), rm: '', alts: [], det: '' }); }))
-        .catch((e) => {
-            if (noAI) throw e;
-            return aiTr(q, sl, tl).then((t) => { if (!t) throw new Error('fail'); return (mem[k] = { main: t, rm: '', alts: [], det: '', ai: 1 }); });
-        });
+    const dk = dget(k); if (dk && dk.main) return Promise.resolve((mem[k] = dk));
+    const pk = k + (noAI ? '|n' : ''); if (pend[pk]) return pend[pk];
+    const now = Date.now(), keep = (r) => { mem[k] = r; if (!r.ai) dput(k, r); return r; };
+    const A = () => now < down.a ? Promise.reject(new Error('paused')) : J('https://translate.googleapis.com/translate_a/single?client=gtx&sl=' + encodeURIComponent(sl) + '&tl=' + encodeURIComponent(tl) + '&dt=t&dt=bd&dt=rm&q=' + encodeURIComponent(q), ms || 7000)
+        .then((d) => { const r = parseG(d); if (!r) throw new Error('empty'); return keep(r); }, (e) => { if (!/empty/.test(e.message)) down.a = Date.now() + 120000; throw e; });
+    const B = () => now < down.b ? Promise.reject(new Error('paused')) : J('https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=' + encodeURIComponent(sl) + '&tl=' + encodeURIComponent(tl) + '&q=' + encodeURIComponent(q), ms || 7000)
+        .then((d) => { let t = Array.isArray(d) ? d[0] : ''; if (Array.isArray(t)) t = t[0]; if (!t || typeof t !== 'string') throw new Error('empty'); return keep({ main: deEnt(t).trim(), rm: '', alts: [], det: '' }); }, (e) => { if (!/empty/.test(e.message)) down.b = Date.now() + 120000; throw e; });
+    const pr = A().catch(B).catch((e) => {
+        if (noAI) throw e;
+        return aiTr(q, sl, tl).then((t) => { if (!t) throw new Error('fail'); return keep({ main: t, rm: '', alts: [], det: '', ai: 1 }); });
+    });
+    pend[pk] = pr; const done = () => { delete pend[pk]; }; pr.then(done, done); return pr;
 }
 function parseDict(d) {
     if (!Array.isArray(d) || !d[0]) return null; let us = null, uk = null, any = null, ipa = '';
