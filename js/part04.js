@@ -8283,7 +8283,7 @@ Respond ONLY with minified JSON: {"title":string,"topic":string (1-2 English wor
 
         function renderProfile() {
             const u = state.user, st = pfStats(), ex = pfExtra(), pr = u.prefs, $ = id => document.getElementById(id);
-            $('pf-avatar').src = u.avatar; $('pf-name').textContent = u.name;
+            $('pf-avatar').src = u.avatar; $('pf-name').textContent = u.name || u.firstName || 'Learner';
             $('pf-bio').textContent = u.bio || 'Tap ✏️ to add a short bio'; $('pf-bio').style.opacity = u.bio ? 1 : 0.55;
             $('pf-title').textContent = PF_TITLES[Math.min(st.lvl - 1, PF_TITLES.length - 1)]; $('pf-lvl-chip').textContent = 'Lv ' + st.lvl;
             $('pf-target-badge').textContent = u.target; $('pf-plan-badge').textContent = u.isPro ? 'PRO member' : 'Free plan';
