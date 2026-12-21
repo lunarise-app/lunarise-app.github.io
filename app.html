@@ -14312,7 +14312,7 @@ if (typeof module !== 'undefined') module.exports = LunaChess;
                 <div class="pf-card">
                     <div class="pf-sec">Study</div>
                     <div class="pf-row"><div><b>Daily goal</b><small>Words to look up each day</small></div><div class="flex items-center gap-3"><button class="pf-btn" onclick="pfGoalStep(-1)" aria-label="Less"><i class="fa-solid fa-minus"></i></button><b id="pf-goal-set" class="text-white text-lg w-8 text-center">5</b><button class="pf-btn" onclick="pfGoalStep(1)" aria-label="More"><i class="fa-solid fa-plus"></i></button></div></div>
-                    <div class="pf-row"><div><b>Translation language</b><small>Used everywhere in the app</small></div><div id="pf-lang-btn" class="pf-lpb"></div></div></div>
+                    <div class="pf-row"><div><b>Translation language</b><small>Used everywhere in the app</small></div><div id="pf-lang-btn" class="pf-lpb"></div></div>
                     <div class="pf-row"><div><b>Pronunciation accent</b></div><div class="flex gap-2"><button class="pf-opt" data-acc="en-US" onclick="pfSetAccent('en-US')">🇺🇸 US</button><button class="pf-opt" data-acc="en-GB" onclick="pfSetAccent('en-GB')">🇬🇧 UK</button></div></div>
                     <div class="pf-row"><div><b>Speech speed</b><small id="pf-rate-v">1.0×</small></div><div class="flex items-center gap-2"><input id="pf-rate" class="pf-range" type="range" min="0.6" max="1.3" step="0.1" oninput="pfRate(this.value)"><button class="pf-btn" onclick="speakText('Hello, welcome to LunaRise!')" aria-label="Test voice"><i class="fa-solid fa-volume-high"></i></button></div></div>
                     <div class="pf-row"><div><b>Auto-pronounce</b><small>Say each word aloud after a lookup</small></div><button id="pf-sw-autoSpeak" class="pf-switch" role="switch" aria-label="Auto-pronounce" onclick="pfToggle('autoSpeak')"><i></i></button></div>
@@ -16566,7 +16566,7 @@ var t=setInterval(function(){n++;if(n>120){clearInterval(t);return}
  var i=document.getElementById('promo-input');if(typeof window.openSubscriptionModal!=='function'||!i||document.querySelector('.onb-open,#onboarding:not(.hidden)'))return;
  clearInterval(t);try{window.openSubscriptionModal()}catch(e){}i.value=code;try{window.promoSay&&promoSay('Code '+code+' is ready. Tap Redeem.')}catch(e){}
  try{history.replaceState(null,'',location.pathname+location.search.replace(/([?&])promo=[^&]*&?/,'$1').replace(/[?&]$/,'')+location.hash)}catch(e){}
-},500)}catch(e){}})();</script><script id="dp-js" src="js/dp-js.js?v=ececeedd2c" data-dp-data="c0b3b2efe8" data-dp-app="8fc89e24d9" data-dp-eng="287eed7b80"></script><script id="lr-tg">/* Telegram Mini App: when the site is opened inside Telegram it fills the screen, matches the theme and remembers the invite code */
+},500)}catch(e){}})();</script><script id="dp-js" src="js/dp-js.js?v=429f6e4eb9" data-dp-data="c0b3b2efe8" data-dp-app="8fc89e24d9" data-dp-eng="287eed7b80"></script><script id="lr-tg">/* Telegram Mini App: when the site is opened inside Telegram it fills the screen, matches the theme and remembers the invite code */
 (function(){'use strict';var h=location.hash||'',q=location.search||'';
 if(!/tgWebApp/i.test(h+q)&&!(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData))return;
 document.documentElement.classList.add('tg-app');
@@ -17049,6 +17049,37 @@ html body #view-profile .pf-panel .pf-card{border-radius:24px!important}
 /* the side menu is solid, so nothing on the page shows through it */
 html body .pf-drawer{background:linear-gradient(180deg,rgba(24,28,62,.98),rgba(8,10,26,.99))!important}
 html.light body .pf-drawer,body.light .pf-drawer{background:linear-gradient(180deg,#ffffff,#f4f6fc)!important}
+/* side menu v2: compact tiles, no Daily Task */
+html body #pf-dmenu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+html body #pf-dmenu>*{order:5}
+html body #pf-dmenu>.pf-duser{order:0;grid-column:1/-1;margin:0;padding:14px;border-radius:22px}
+html body #pf-dmenu>.pf-duser img{width:48px;height:48px}
+html body #pf-dmenu>.pf-duser b{font-size:16px}
+html body #pf-dmenu>#pf-dpro{order:1;grid-column:1/-1;margin:0!important;padding:10px 12px;min-height:0;flex-direction:row;align-items:center}
+html body #pf-dmenu>#pf-dpro .pf-mi-ic{width:34px;height:34px;border-radius:11px;font-size:14px!important}
+html body #pf-dmenu>#pf-dpro .pf-mi-go{display:block;color:#fcd34d}
+html body #pf-dmenu>#dp-card,html body #pf-dmenu>.pf-dsep{display:none!important}
+html body #pf-dmenu>.pf-mi{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:8px;min-height:0;padding:12px 13px;border-radius:20px;background:rgba(255,255,255,.045);border:1px solid rgba(148,163,184,.14);transition:transform .15s,background .2s}
+html body #pf-dmenu>.pf-mi:active{transform:scale(.97);background:rgba(255,255,255,.09)}
+html body #pf-dmenu>.pf-mi .pf-mi-ic{width:38px;height:38px;border-radius:12px}
+html body #pf-dmenu>.pf-mi .pf-mi-t{width:100%}
+html body #pf-dmenu>.pf-mi .pf-mi-t b{font-size:14.5px;line-height:1.2}
+html body #pf-dmenu>.pf-mi .pf-mi-t small{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #pf-dmenu>.pf-mi:not(#pf-dpro) .pf-mi-go{display:none}
+html body #pf-dmenu>.pf-mi[onclick*="pfShareCard"],html body #pf-dmenu>.pf-mi[onclick*="pfSignOut"]{order:9;min-height:0;flex-direction:row;align-items:center;justify-content:center;gap:8px;padding:11px;border-radius:16px;background:transparent}
+html body #pf-dmenu>.pf-mi[onclick*="pfShareCard"] .pf-mi-ic,html body #pf-dmenu>.pf-mi[onclick*="pfSignOut"] .pf-mi-ic{width:auto;height:auto;background:none;border:0;font-size:14px!important}
+html body #pf-dmenu>.pf-mi[onclick*="pfShareCard"] .pf-mi-t,html body #pf-dmenu>.pf-mi[onclick*="pfSignOut"] .pf-mi-t{width:auto;flex:none}
+html body #pf-dmenu>.pf-mi[onclick*="pfShareCard"] small,html body #pf-dmenu>.pf-mi[onclick*="pfSignOut"] small{display:none}
+html body #pf-dmenu>.pf-mi[onclick*="pfShareCard"] b{font-size:13.5px}
+html body #pf-dmenu>.pf-mi[onclick*="pfSignOut"]{border-color:rgba(251,113,133,.3)}
+html body #pf-dmenu>.pf-mi[onclick*="pfSignOut"] b{color:#fda4af;font-size:13.5px}
+html.light body #pf-dmenu>.pf-mi,body.light #pf-dmenu>.pf-mi{background:#fff;border-color:rgba(15,23,42,.08);box-shadow:0 4px 14px -8px rgba(15,23,42,.18)}
+html.light body #pf-dmenu>.pf-mi[onclick*="pfShareCard"],html.light body #pf-dmenu>.pf-mi[onclick*="pfSignOut"],body.light #pf-dmenu>.pf-mi[onclick*="pfShareCard"],body.light #pf-dmenu>.pf-mi[onclick*="pfSignOut"]{background:transparent;box-shadow:none}
+html.light body #pf-dmenu>.pf-mi[onclick*="pfSignOut"] b,body.light #pf-dmenu>.pf-mi[onclick*="pfSignOut"] b{color:#e11d48}
+html body #pf-dmenu>#lu3-pf{order:2;grid-column:1/-1;min-height:0;flex-direction:row;align-items:center;padding:10px 12px}
+html body #pf-dmenu>#lu3-pf .pf-mi-ic{width:34px;height:34px;border-radius:11px}
+html body #pf-dmenu>#lu3-pf .pf-mi-t{flex:1;width:auto}
+#pf-dmenu.hidden,#pf-dmenu[hidden]{display:none!important}
 </style>
 </body>
 </html>

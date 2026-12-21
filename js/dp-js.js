@@ -198,7 +198,7 @@
 
     /* ---------- Home card ---------- */
     /* the Daily Task card lives in the menu dashboard (the ☰ drawer), not on the Hub */
-    function host() { return D.getElementById('pf-dmenu'); }
+    function host() { var o = D.getElementById('dp-card'); if (o) o.remove(); return null; }   /* the Daily Task card was removed from the menu at the learner's request */
     function ensureCard() {
         var v = host(); if (!v) return null;
         var c = $('dp-card');
