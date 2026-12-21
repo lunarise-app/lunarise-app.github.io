@@ -12887,7 +12887,9 @@ html.th-space #view-movies .mv-c{transition:transform .2s var(--ds-ease)}html.th
 <script id="lr-space" src="js/lr-space.js?v=a1b9a11f84"></script>
 <script id="ds-js" src="js/ds-js.js?v=6e9b45646f" defer></script>
 
-<style id="lr-hdr-pro">html[data-dev=tablet] body>header{display:none!important}#pf-dmenu .pf-dpro{margin:2px 0 12px;border-radius:18px;background:linear-gradient(120deg,rgba(252,211,77,.18),rgba(139,92,246,.2));border:1px solid rgba(252,211,77,.4)}#pf-dmenu .pf-dpro b{color:#fde68a}input[placeholder^="Search people"]:focus,input[placeholder^="Search people"]:focus-visible{outline:none!important}:has(>input[placeholder^="Search people"]):focus-within{outline:none!important}</style>
+<style id="lr-hdr-pro">html[data-dev=tablet] body>header{display:none!important}
+html body>nav#dv-rail{top:10px!important;bottom:auto!important;height:calc(100vh - 20px)!important;height:calc(100svh - 20px)!important;max-height:none!important}
+#hb-quick{display:none!important}#pf-dmenu .pf-dpro{margin:2px 0 12px;border-radius:18px;background:linear-gradient(120deg,rgba(252,211,77,.18),rgba(139,92,246,.2));border:1px solid rgba(252,211,77,.4)}#pf-dmenu .pf-dpro b{color:#fde68a}input[placeholder^="Search people"]:focus,input[placeholder^="Search people"]:focus-visible{outline:none!important}:has(>input[placeholder^="Search people"]):focus-within{outline:none!important}</style>
     <header class="sticky top-0 z-40 glass border-b border-slate-800 px-4 lg:px-8 py-3">
         <div class="max-w-7xl mx-auto flex items-center justify-between">
             <div class="flex items-center space-x-3 cursor-pointer" onclick="navigateTo('dashboard')">
@@ -16542,6 +16544,7 @@ var GROUPS=[
 {h:'Learn',l:[
  {v:'certificates',t:'Exams',s:'IELTS & CEFR full practice',i:'fa-award',g:'#f59e0b,#ef4444'},
  {f:'LRDP.open()',t:'Daily Task',s:'Quest map · 500 tasks',i:'fa-map-location-dot',g:'#6366f1,#22d3ee'},
+ {f:"try{LAB.apps.path()}catch(e){navigateTo('certificates')}",t:'Today\u2019s plan',s:'Your 90-day path',i:'fa-route',g:'#22d3ee,#6366f1'},
  {v:'reading',t:'Reading Lab',s:'Passages with exam questions',i:'fa-book-open-reader',g:'#f43f5e,#fb923c'},
  {v:'grammar',t:'Grammar',s:'120+ topics with quizzes',i:'fa-layer-group',g:'#8b5cf6,#6366f1'},
  {f:'ML.open()',t:'Moon Library',s:'Real books, tap any word',i:'fa-book',g:'#0ea5e9,#6366f1'}]},
