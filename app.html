@@ -12887,6 +12887,7 @@ html.th-space #view-movies .mv-c{transition:transform .2s var(--ds-ease)}html.th
 <script id="lr-space" src="js/lr-space.js?v=a1b9a11f84"></script>
 <script id="ds-js" src="js/ds-js.js?v=6e9b45646f" defer></script>
 
+<style id="lr-hdr-pro">html[data-dev=tablet] body>header{display:none!important}#pf-dmenu .pf-dpro{margin:2px 0 12px;border-radius:18px;background:linear-gradient(120deg,rgba(252,211,77,.18),rgba(139,92,246,.2));border:1px solid rgba(252,211,77,.4)}#pf-dmenu .pf-dpro b{color:#fde68a}input[placeholder^="Search people"]:focus,input[placeholder^="Search people"]:focus-visible{outline:none!important}:has(>input[placeholder^="Search people"]):focus-within{outline:none!important}</style>
     <header class="sticky top-0 z-40 glass border-b border-slate-800 px-4 lg:px-8 py-3">
         <div class="max-w-7xl mx-auto flex items-center justify-between">
             <div class="flex items-center space-x-3 cursor-pointer" onclick="navigateTo('dashboard')">
@@ -12919,10 +12920,6 @@ html.th-space #view-movies .mv-c{transition:transform .2s var(--ds-ease)}html.th
                     </div>
                 </div>
 
-                <button onclick="openSubscriptionModal()" class="gradient-btn text-white px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-lg shadow-indigo-500/20">
-                    <i class="fa-solid fa-crown text-amber-300"></i>
-                    <span class="hidden xl:inline">Upgrade</span>
-                </button>
             </div>
         </div>
     </header>
@@ -14136,6 +14133,7 @@ if (typeof module !== 'undefined') module.exports = LunaChess;
   <div class="pf-dbody">
     <div id="pf-dmenu" class="pf-dmenu">
       <div class="pf-duser"><img id="pf-dav" alt=""><div><b id="pf-dname"></b><small id="pf-dsub"></small></div></div>
+<button type="button" id="pf-dpro" class="pf-mi pf-dpro" onclick="pfDrawer(false);openSubscriptionModal()"><span class="pf-mi-ic" style="--c:#fcd34d"><i class="fa-solid fa-crown"></i></span><span class="pf-mi-t"><b>Pro mode</b><small>Unlimited AI, mocks and speaking</small></span><i class="fa-solid fa-chevron-right pf-mi-go"></i></button>
 <button type="button" class="pf-mi" onclick="pfTab('skills')"><span class="pf-mi-ic" style="--c:#818cf8"><i class="fa-solid fa-chart-line"></i></span><span class="pf-mi-t"><b>Skills</b><small>Radar &amp; exam skills</small></span><i class="fa-solid fa-chevron-right pf-mi-go"></i></button>
 <button type="button" class="pf-mi" onclick="pfTab('badges')"><span class="pf-mi-ic" style="--c:#fbbf24"><i class="fa-solid fa-medal"></i></span><span class="pf-mi-t"><b>Badges</b><small>Achievements you unlocked</small></span><i class="fa-solid fa-chevron-right pf-mi-go"></i></button>
 <button type="button" class="pf-mi" onclick="pfTab('activity')"><span class="pf-mi-ic" style="--c:#34d399"><i class="fa-solid fa-calendar-days"></i></span><span class="pf-mi-t"><b>Activity</b><small>Heatmap, insights, history</small></span><i class="fa-solid fa-chevron-right pf-mi-go"></i></button>
@@ -14143,7 +14141,6 @@ if (typeof module !== 'undefined') module.exports = LunaChess;
 <button type="button" class="pf-mi" onclick="pfTab('settings')"><span class="pf-mi-ic" style="--c:#38bdf8"><i class="fa-solid fa-sliders"></i></span><span class="pf-mi-t"><b>Settings</b><small>Goal, language, speed, data</small></span><i class="fa-solid fa-chevron-right pf-mi-go"></i></button><!--th:menu--><button type="button" class="pf-mi" onclick="pfTab('background')"><span class="pf-mi-ic" style="--c:#34d399"><i class="fa-solid fa-mountain-sun"></i></span><span class="pf-mi-t"><b>Background</b><small>Seven worlds, light or dark, own icons</small></span><i class="fa-solid fa-chevron-right pf-mi-go"></i></button><!--/th:menu-->
       <div class="pf-dsep"></div>
 <button type="button" class="pf-mi" onclick="pfDrawer(false);pfShareCard()"><span class="pf-mi-ic" style="--c:#a78bfa"><i class="fa-solid fa-image"></i></span><span class="pf-mi-t"><b>Share card</b><small>Make a picture of your stats</small></span><i class="fa-solid fa-chevron-right pf-mi-go"></i></button>
-<button type="button" id="pf-dpro" class="pf-mi" onclick="pfDrawer(false);openSubscriptionModal()"><span class="pf-mi-ic" style="--c:#fcd34d"><i class="fa-solid fa-crown"></i></span><span class="pf-mi-t"><b>Go PRO</b><small>Unlock everything</small></span><i class="fa-solid fa-chevron-right pf-mi-go"></i></button>
 <button type="button" class="pf-mi" onclick="pfSignOut()"><span class="pf-mi-ic" style="--c:#fb7185"><i class="fa-solid fa-right-from-bracket"></i></span><span class="pf-mi-t"><b>Sign out</b><small></small></span><i class="fa-solid fa-chevron-right pf-mi-go"></i></button>
     </div>
     <div id="pf-dpanels">
@@ -16466,7 +16463,7 @@ var t=setInterval(function(){n++;if(n>120){clearInterval(t);return}
  var i=document.getElementById('promo-input');if(typeof window.openSubscriptionModal!=='function'||!i||document.querySelector('.onb-open,#onboarding:not(.hidden)'))return;
  clearInterval(t);try{window.openSubscriptionModal()}catch(e){}i.value=code;try{window.promoSay&&promoSay('Code '+code+' is ready. Tap Redeem.')}catch(e){}
  try{history.replaceState(null,'',location.pathname+location.search.replace(/([?&])promo=[^&]*&?/,'$1').replace(/[?&]$/,'')+location.hash)}catch(e){}
-},500)}catch(e){}})();</script><script id="dp-js" src="js/dp-js.js?v=38f14a12b1" data-dp-data="c0b3b2efe8" data-dp-app="8fc89e24d9" data-dp-eng="287eed7b80"></script><script id="lr-tg">/* Telegram Mini App: when the site is opened inside Telegram it fills the screen, matches the theme and remembers the invite code */
+},500)}catch(e){}})();</script><script id="dp-js" src="js/dp-js.js?v=ececeedd2c" data-dp-data="c0b3b2efe8" data-dp-app="8fc89e24d9" data-dp-eng="287eed7b80"></script><script id="lr-tg">/* Telegram Mini App: when the site is opened inside Telegram it fills the screen, matches the theme and remembers the invite code */
 (function(){'use strict';var h=location.hash||'',q=location.search||'';
 if(!/tgWebApp/i.test(h+q)&&!(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData))return;
 document.documentElement.classList.add('tg-app');
