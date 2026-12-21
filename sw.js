@@ -2,7 +2,7 @@
    and the page itself kept for offline use (this also lets the browser offer "Install app").
    A call alert rings (sound + vibration) every few seconds until the call is answered, ends or times out.
    A reminder is one friendly notification; it is skipped if LunaRise is already open on screen. */
-const VERSION = 'lr-sw-266';
+const VERSION = 'lr-sw-267';
 const PAGES = 'lr-pages-1';
 const ICON = './icon-192.png?v=7';
 const BADGE = './badge-96.png?v=7';   // the small white moon in the phone's status bar
@@ -85,7 +85,13 @@ self.addEventListener('fetch', (e) => {
                     /* the saved copy opens at once; a quick answer from the internet still wins */
                     res = await Promise.race([net.catch(() => null), sleep(600).then(() => 'slow')]);
                     if (res === 'slow' || !res) {
-                        e.waitUntil(net.then(r => { if (r && r.ok && r.type === 'basic') return caches.open(PAGES).then(c => c.put(keyOf(url.pathname), r.clone())); }).catch(() => { }));
+                        e.waitUntil(net.then(async r => {
+                            if (!(r && r.ok && r.type === 'basic')) return;
+                            await caches.open(PAGES).then(c => c.put(keyOf(url.pathname), r.clone()));
+                            /* the saved copy was older than the site: tell the page so it can switch to the new version */
+                            const a = hit.headers.get('etag') || hit.headers.get('last-modified'), b = r.headers.get('etag') || r.headers.get('last-modified');
+                            if (a && b && a !== b) { const cl = await self.clients.matchAll({ type: 'window' }); cl.forEach(c => c.postMessage({ type: 'lr-new-page' })); }
+                        }).catch(() => { }));
                         return hit;
                     }
                 }

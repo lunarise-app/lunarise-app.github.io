@@ -480,7 +480,7 @@ function status(d){var t=L.today(),n=stepsFor(d);if(todayDone(d))return{k:'done'
 function refresh(){var el=D.getElementById('lc-card');if(el&&el.querySelector('.dl')||el&&!el.querySelector('.lc-in'))el.innerHTML=card()}
 
 D.addEventListener('click',function(e){var x=e.target.closest&&e.target.closest('[data-dl]');if(!x)return;var k=x.dataset.dl;
- if(k==='start')start();else if(k==='skills')skills();else if(k==='bonus'||k==='dcall'){try{LRDAILY.open()}catch(e){}}else if(k==='dc'){if(moreOK())try{LRDAILY.open(x.dataset.id)}catch(e){}}else if(k==='prefs')prefs(function(){});else if(k==='lang'){langPick()}else if(k==='extra'){var d1=S(),wk1=SKILLS.slice().sort(function(a,b){return d1.sk[a]-d1.sk[b]})[0];start(wk1)}else if(k==='film'){try{BON.movies.run()}catch(e){}}
+ if(k==='start')start();else if(k==='skills')skills();else if(k==='prefs')prefs(function(){});else if(k==='lang'){langPick()}else if(k==='extra'){var d1=S(),wk1=SKILLS.slice().sort(function(a,b){return d1.sk[a]-d1.sk[b]})[0];start(wk1)}else if(k==='film'){try{BON.movies.run()}catch(e){}}
  else if(k==='hello'){var d=S(),pk=d.pack&&d.pack.day===L.today()?d.pack:null,t=pk&&pk.hello?pk.hello:'Hello! Ready to grow your English today? Let\'s start.';try{if(window.LC&&LC.say)LC.say(t);else L.say(t,'en-US')}catch(e){L.say(t,'en-US')}}});
 window.DL={addXP:addXP,coreDone:function(){return status(S()).k==='done'},on:function(){return true},card:card,start:function(q){start(q)},open:function(){start()},skills:skills,refresh:refresh,feed:feed,state:function(){return S()},levels:function(){var d=S();return SKILLS.reduce(function(o,k){o[k]=cefr(d.sk[k]);return o},{})}};
 function wrapFeed(){var _pf=window.pfFeed;if(typeof _pf==='function'&&!_pf.__dl){var w=function(k,x){try{feed(k,x)}catch(e){}return _pf.apply(this,arguments)};w.__dl=1;window.pfFeed=w}}
@@ -743,13 +743,6 @@ function finish(){var C=CUR;if(!C)return;if(C.ses.kind==='check')return checkFin
 var PHD={'Warm-up':'Bring back what you learned before','Learn':'Meet 4 new words inside real sentences','Practise':'Listen, fill the gaps, build sentences','Use it':'Type what you hear, then say and write it','Lock in':'Recall the words from memory','Mission':'One small real-life task'};
 function phDesc(g,d){if(g.ph==='Warm-up')return g.types.indexOf('recall')>=0?'Bring back words from earlier days':'Fix a mistake from your Error Bank';return PHD[g.ph]||''}
 
-function dcInfo(){var r={n:0,done:0,list:[]};try{var q=window.LRDAILY;if(q&&q.list){r.list=q.list();r.n=r.list.length;r.done=r.list.filter(function(x){return x.done}).length}}catch(e){}return r}
-function moreOK(){if(status(S()).k==='done')return true;L.toast('Finish today\'s path first. Then more tasks unlock.');return false}
-function moreHTML(d,st){return '';var I=dcInfo();if(!I.n)return '';
- if(st.k!=='done')return '<div class="dl5-more lock"><i class="dl5-ic">🔒</i><div><b>More tasks</b><small>Unlock after today\'s path · '+I.n+' optional tasks</small></div></div>';
- var nx=I.list.filter(function(x){return !x.done}).slice(0,3);
- if(!nx.length)return '<div class="dl5-more all"><i class="dl5-ic">🏆</i><div><b>Every task is done</b><small>You finished all '+I.n+' extra tasks today</small></div></div>';
- return '<div class="dl5-more"><div class="dl5-mh"><b>More tasks</b><small>'+I.done+'/'+I.n+' done · optional</small></div>'+nx.map(function(x){return '<button type="button" class="dl5-t" data-dl="dc" data-id="'+x.id+'"><span class="dl5-ic">'+x.ic+'</span><span class="dl5-tx"><b>'+esc(x.en)+'</b><small>'+esc(x.sk)+'</small></span><em>+'+x.p+' XP</em></button>'}).join('')+'<button type="button" class="dl-lk dl5-all" data-dl="dcall">See all '+I.n+' tasks</button></div>'}
 function addXP(n){try{var d=S();d.xp=(d.xp||0)+n;save();refresh()}catch(e){}}
 function card(){var d=S(),st=status(d),u=U(),nm=String(u.name||'').split(' ')[0],t=L.today(),ls=liveStreak(d),lo=lgO(),mn=minOf(d,t),goal=minutes(d),gp=Math.min(1,mn/goal),weak=SKILLS.slice().sort(function(a,b){return d.sk[a]-d.sk[b]})[0],due=srsDue(d).length;
  var ses=d.ses&&d.ses.day===t&&d.ses.steps&&!d.ses.quick&&d.ses.kind!=='check'?d.ses:null,first=(!d.placed&&st.k==='new');

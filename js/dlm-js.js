@@ -44,7 +44,6 @@ var GO = {
     dc: function () { nav('dictionary'); },
     sw: function () { showSavedWords(); },
     wf: function () { WF.open(); },
-    dp: function () { LRDP.open(); },
     lab: function () { LAB.apps.home(); },
     rl: function () { nav('reading'); }
 };
@@ -83,7 +82,6 @@ function mk(id) {
         case 'dc': return Object.assign(m, { cat: 'Dictionary', ic: '🔎', c: '#f59e0b,#f97316', t: 'Word hunt', s: pick(DICT, r), min: 4, xp: 15 });
         case 'sw': return Object.assign(m, { cat: 'My words', ic: '⭐', c: '#fb923c,#ec4899', t: 'Review your saved words', s: 'Flip the flashcards and mark the ones you know', min: 5, xp: 20 });
         case 'wf': return Object.assign(m, { cat: 'Word Forge', ic: '🔨', c: '#38bdf8,#6366f1', t: 'Word Forge', s: 'Learn your own word list with smart practice', min: 6, xp: 20 });
-        case 'dp': return Object.assign(m, { cat: 'Daily Task', ic: '🗺️', c: '#6366f1,#22d3ee', t: 'Daily Task quest map', s: 'Play today’s path of mini-tasks and win coins', min: 10, xp: 25 });
         case 'lab': return Object.assign(m, { cat: 'English Lab', ic: '🧪', c: '#3b82f6,#06b6d4', t: 'Fix your old mistakes', s: 'Your Error Bank brings back what you got wrong', min: 5, xp: 20 });
         case 'rl': return Object.assign(m, { cat: 'Reading Lab', ic: '📰', c: '#f43f5e,#fb923c', t: 'Reading Lab passage', s: 'Read one passage and answer its questions', min: 10, xp: 25 });
         case 'gz': return Object.assign(m, { cat: 'Game', ic: '🕹️', c: '#8b5cf6,#d946ef', t: 'Game Zone', s: 'Pick any English game and beat your best score', min: 6, xp: 15 });
@@ -104,7 +102,7 @@ function slots(r, ex) {
         [pick(['k:dash', 'k:typer', 'k:swipe', 'k:voyage', 'lf', 'ch', 'gz'], r), pick(['k:dash', 'k:typer', 'k:swipe', 'k:voyage'], r)],
         [pick(['mv', 'mu', 'ml', 'mv', 'mn'], r), pick(['mu', 'ml', 'rl'], r)],
         [pick(['tu', 'cl', 'sf', 'sm', 'tu'], r), pick(['sm', 'sf', 'cl'], r)],
-        [pick(['dc', 'sw', 'wf', 'dp', 'lab'], r), pick(['dp', 'lab', 'sw'], r)]
+        [pick(['dc', 'sw', 'wf', 'lab'], r), pick(['lab', 'sw', 'wf'], r)]
     ];
 }
 function S() {
@@ -115,6 +113,7 @@ function S() {
         d = u.dlm = { day: t, list: main, extra: extra.filter(function (x) { return main.indexOf(x) < 0; }), done: {}, go: {}, more: 0, sw: 0, bonus: 0, tot: (d && d.tot) || 0, streak: d ? (d.all === yday() ? d.streak || 0 : 0) : 0, all: d && d.all };
         save();
     }
+    ['list', 'extra'].forEach(function (k) { if (d[k] && d[k].indexOf('dp') >= 0) { d[k] = d[k].map(function (x) { return x !== 'dp' ? x : (d.list.concat(d.extra).indexOf('wf') < 0 ? 'wf' : d.list.concat(d.extra).indexOf('sw') < 0 ? 'sw' : 'dc'); }); if (d.done) delete d.done.dp; if (d.go) delete d.go.dp; save(); } });
     return d;
 }
 function yday() { var x = new Date(); x.setDate(x.getDate() - 1); var o = x.getTimezoneOffset() * 6e4; return new Date(x.getTime() - o).toISOString().slice(0, 10); }
