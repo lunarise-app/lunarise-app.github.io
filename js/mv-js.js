@@ -106,7 +106,7 @@
     /* free films: the public-domain "feature_films" collection of the Internet Archive, matched to TMDB for the poster */
     async function freeList() {
         if (S.free) return S.free;
-        try { const c = JSON.parse(sessionStorage.getItem('mv:free') || 'null'); if (c && Date.now() - c.t < 6 * 36e5) return (S.free = c.d); } catch (e) { }
+        try { const c = JSON.parse(localStorage.getItem('mv:free2') || 'null'); if (c && c.d && c.d.length && Date.now() - c.t < 72 * 36e5) return (S.free = c.d); } catch (e) { }   /* kept for 3 days on the device: the row opens at once on the next visit */
         const q = 'collection:(feature_films) AND mediatype:(movies) AND (language:(English) OR language:(eng))';
         const u = 'https://archive.org/advancedsearch.php?q=' + encodeURIComponent(q) + '&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=year&sort%5B%5D=downloads+desc&rows=40&page=1&output=json';
         const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 12000); let docs = [];
@@ -123,7 +123,7 @@
             }
         };
         await Promise.all([work(), work(), work(), work()]);
-        S.free = out; try { sessionStorage.setItem('mv:free', JSON.stringify({ t: Date.now(), d: out })); } catch (e) { }
+        S.free = out; if (out.length) try { localStorage.setItem('mv:free2', JSON.stringify({ t: Date.now(), d: out })); } catch (e) { }
         return out;
     }
     async function freeFor(m) {
