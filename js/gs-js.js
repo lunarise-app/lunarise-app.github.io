@@ -161,7 +161,7 @@
                 '<button type="button" class="gs-lang" data-a="lang" aria-label="Translation language"><span id="gs-flag"></span><i class="fa-solid fa-chevron-down"></i></button></header>' +
                 '<main id="gs-main" class="gs-main" tabindex="-1"></main><div id="gs-sheet" class="gs-sheet" hidden></div>';
             D.body.appendChild(EL); D.documentElement.classList.add('gs-lock');
-            EL.addEventListener('click', onClick); EL.addEventListener('input', onInput); EL.addEventListener('keydown', onKeyIn);
+            EL.addEventListener('click', onClick); EL.addEventListener('input', onInput); EL.addEventListener('keydown', onKeyIn); EL.addEventListener('keydown', vKey);
             D.addEventListener('keydown', onKey); addEventListener('popstate', onPop);
             try { history.pushState({ gs: 1 }, ''); } catch (e) { }
             requestAnimationFrame(() => requestAnimationFrame(() => EL && EL.classList.add('on')));
@@ -387,96 +387,283 @@
         go('run', {});
     }
 
-    /* ----- the video lesson: animated scenes + the voice + captions, built from the topic ----- */
-    const sForm = (f) => String(f).replace(/\s\+\s/g, ', then ').replace(/\s*\/\s*/g, ' or ').replace(/\(|\)/g, '').replace(/\bS\b/g, 'subject').replace(/\bV1\b/g, 'the base verb').replace(/\bV2\b/g, 'the past form').replace(/\bV3\b/g, 'the past participle');
-    function vScenes(t) {
-        const E = t.examples, v = t.video || {}, sc = [];
-        sc.push({ k: 'intro', ttl: 'Intro', html: '<div class="gsv-intro"><span class="gsv-s gsv-badge" data-st="0">' + esc(t.level) + ' · ' + esc(t.cat) + '</span><h2 class="gsv-s gsv-big" data-st="0">' + esc(t.title) + '</h2><p class="gsv-s gsv-hook" data-st="1">' + esc(v.hook) + '</p></div>', lines: [{ t: t.title + '.', s: 0 }, { t: v.hook, s: 1 }] });
+    /* ----- the video lesson -----
+       Every topic has its own lesson film: a story, the big idea (a timeline for tenses), when to use it, the formula,
+       a sentence changing shape (+ / − / ?), real examples, the classic mistakes, a memory trick and a quick check.
+       The voice is a real recorded teacher (gr/a/<id>.mp3, timed by gr/v/<id>.json); without it the device voice reads it. */
+    const VSAY = (t) => String(t).replace(/_{2,}/g, ' blank ').replace(/…/g, '...').replace(/—/g, ', ').replace(/\//g, ' or ').replace(/\s+/g, ' ').trim();
+    function vTimeline(title) {
+        const s = String(title).toLowerCase();
+        if (s.includes('future perfect continuous')) return { k: 'span', from: .5, to: .85, lab: 'until then, still going' };
+        if (s.includes('future perfect')) return { k: 'done', at: .82, lab: 'finished before a future point' };
+        if (s.includes('future continuous')) return { k: 'wave', from: .66, to: .86, lab: 'in progress at a future time' };
+        if (s.includes('past perfect continuous')) return { k: 'span', from: .08, to: .3, lab: 'going on up to a past point' };
+        if (s.includes('past perfect')) return { k: 'two', a: .12, b: .3, lab: 'the earlier past' };
+        if (s.includes('present perfect continuous') || s.includes('present perfect simple vs continuous')) return { k: 'span', from: .2, to: .5, lab: 'started before, still going now' };
+        if (s.includes('present perfect')) return { k: 'arc', from: .22, to: .5, lab: 'past action, result now' };
+        if (s.includes('past continuous')) return { k: 'wave', from: .12, to: .32, lab: 'in progress in the past' };
+        if (s.includes('used to') || s.includes('would for past')) return { k: 'dots', from: .06, to: .34, lab: 'repeated in the past, not now' };
+        if (s.includes('past simple') || s.includes('narrative')) return { k: 'point', at: .22, lab: 'finished in the past' };
+        if (s.includes('present continuous') && s.includes('future')) return { k: 'point', at: .75, lab: 'a fixed plan' };
+        if (s.includes('present continuous')) return { k: 'wave', from: .44, to: .56, lab: 'happening around now' };
+        if (s.includes('present simple') && s.includes('timetable')) return { k: 'dots', from: .6, to: .92, lab: 'a timetable' };
+        if (s.includes('present simple')) return { k: 'dots', from: .08, to: .92, lab: 'always, usually, every day' };
+        if (s.includes('going to') || s.includes('will') || s.includes('future') || s.includes('about to')) return { k: 'point', at: .78, lab: 'the future' };
+        return null;
+    }
+    /* the same script the recording was made from: line for line, in the same order */
+    function vScript(t) {
+        const v = t.video || {}, E = t.examples, S = [];
+        const sc = (k, d, lines, ttl) => S.push({ k, d, lines, ttl });
+        sc('intro', {}, [{ t: "Hello! I'm Luna, and today we're learning " + String(t.title).replace(/\//g, ' or ') + '.', s: 0 }, { t: v.hook, s: 1 }], 'Intro');
         const st = sentences(v.story);
-        sc.push({ k: 'story', ttl: 'Story', html: '<div class="gsv-story"><span class="gsv-s gsv-tag" data-st="0"><i class="fa-solid fa-book-open"></i> A little story</span>' + st.map((s, i) => '<p class="gsv-s" data-st="' + (i + 1) + '">' + esc(s) + '</p>').join('') + '</div>', lines: [{ t: 'Let me tell you a little story.', s: 0 }].concat(st.map((s, i) => ({ t: s, s: i + 1 }))) });
-        const us = t.uses.slice(0, 4);
-        sc.push({ k: 'uses', ttl: 'When', html: '<div class="gsv-uses"><span class="gsv-s gsv-tag" data-st="0"><i class="fa-solid fa-compass"></i> When do we use it?</span>' + us.map((u, i) => '<div class="gsv-s gsv-use" data-st="' + (i + 1) + '"><b>' + (i + 1) + '</b><div><strong>' + esc(u.t) + '</strong><em>' + esc(u.e) + '</em></div></div>').join('') + '</div>', lines: [{ t: 'So, when do we use it?', s: 0 }].concat(us.map((u, i) => ({ t: u.t + '. For example: ' + u.e, s: i + 1 }))) });
-        sc.push({ k: 'form', ttl: 'Formula', html: '<div class="gsv-form"><span class="gsv-s gsv-tag" data-st="0"><i class="fa-solid fa-square-root-variable"></i> The formula</span>' + t.forms.map((f, i) => { const k = FK[f.k] || FK['+']; return '<div class="gsv-s gsv-frow" data-st="' + (i + 1) + '" style="--k:' + k[1] + '"><span class="gsv-fk"><i class="fa-solid ' + k[2] + '"></i></span><div><div class="gsv-chips">' + String(f.f).split(/\s\+\s/).map((p, j) => '<span style="--j:' + j + '">' + esc(p) + '</span>').join('<i>+</i>') + '</div><em>' + esc(f.e) + '</em></div></div>'; }).join('') + '</div>', lines: [{ t: 'Now, the formula.', s: 0 }].concat(t.forms.map((f, i) => ({ t: (FK[f.k] || FK['+'])[0] + ': ' + sForm(f.f) + '. For example: ' + f.e, s: i + 1 }))) });
-        const ex = [E.pos[0], E.pos[1], E.neg[0], E.q[0]];
-        sc.push({ k: 'ex', ttl: 'Examples', html: '<div class="gsv-ex"><span class="gsv-s gsv-tag" data-st="0"><i class="fa-solid fa-list"></i> Real examples</span>' + ex.map((x, i) => '<div class="gsv-s gsv-exr" data-st="' + (i + 1) + '" style="--k:' + (i < 2 ? '#22c55e' : i < 3 ? '#f43f5e' : '#38bdf8') + '"><b>' + (i < 2 ? '+' : i < 3 ? '−' : '?') + '</b>' + esc(x) + '</div>').join('') + '</div>', lines: [{ t: 'Listen to some real examples.', s: 0 }].concat(ex.map((x, i) => ({ t: x, s: i + 1 }))) });
-        const mk = t.mistakes.slice(0, 3);
-        sc.push({ k: 'mk', ttl: 'Mistakes', html: '<div class="gsv-mk"><span class="gsv-s gsv-tag" data-st="0"><i class="fa-solid fa-triangle-exclamation"></i> Don’t make these mistakes</span>' + mk.map((m, i) => '<div class="gsv-mkr"><div class="gsv-s gsv-w" data-st="' + (2 * i + 1) + '"><i class="fa-solid fa-xmark"></i><s>' + esc(m.w) + '</s></div><div class="gsv-s gsv-r" data-st="' + (2 * i + 2) + '"><i class="fa-solid fa-check"></i>' + esc(m.r) + '</div></div>').join('') + '</div>', lines: [{ t: 'Careful! These are the mistakes learners make most often.', s: 0 }].concat([].concat.apply([], mk.map((m, i) => [{ t: 'Not: ' + m.w, s: 2 * i + 1 }, { t: 'But: ' + m.r + ' ' + m.why, s: 2 * i + 2 }]))) });
-        sc.push({ k: 'mn', ttl: 'Trick', html: '<div class="gsv-mn"><span class="gsv-s gsv-tag" data-st="0"><i class="fa-solid fa-brain"></i> The trick to remember it</span><div class="gsv-s gsv-mnb" data-st="1">' + esc(v.mnemonic) + '</div></div>', lines: [{ t: 'Here is a trick to remember it forever.', s: 0 }, { t: v.mnemonic, s: 1 }] });
+        sc('story', { s: st }, [{ t: 'Let me tell you a little story.', s: 0 }].concat(st.map((x, i) => ({ t: x, s: i + 1 }))), 'Story');
+        sc('idea', { tl: (t.cat === 'Tenses' || t.cat === 'Future') ? vTimeline(t.title) : null }, [{ t: 'So here is the big idea.', s: 0 }, { t: t.summary, s: 1 }], 'Big idea');
+        const us = t.uses.slice(0, 4), ORD = ['First', 'Second', 'Third', 'Fourth'];
+        sc('uses', { u: us }, [{ t: 'When do we use it?', s: 0 }].concat(us.map((u, i) => ({ t: ORD[i] + ': ' + u.t + '. For example: ' + u.e, s: i + 1 }))), 'When');
+        const NM = { '+': 'the positive', '-': 'the negative', '?': 'the question' };
+        sc('form', { f: t.forms }, [{ t: 'Now, the formula. Watch how the sentence is built.', s: 0 }].concat(t.forms.map((x, i) => ({ t: 'Here is ' + (NM[x.k] || 'the positive') + ' form. For example: ' + x.e, s: i + 1 }))), 'Formula');
+        const tr = [E.pos[0], E.neg[0], E.q[0]];
+        sc('morph', { x: tr }, [{ t: 'Listen to how one idea changes shape.', s: 0 }, { t: 'Positive. ' + tr[0], s: 1 }, { t: 'Negative. ' + tr[1], s: 2 }, { t: 'And a question. ' + tr[2], s: 3 }], '+ − ?');
+        const ex = [E.pos[1], E.pos[2], E.neg[1], E.q[1]];
+        sc('ex', { x: ex }, [{ t: 'Here are some more real examples. Say them with me.', s: 0 }].concat(ex.map((x, i) => ({ t: x, s: i + 1 }))), 'Examples');
+        const mk = t.mistakes.slice(0, 3), ml = [{ t: 'Careful now! These are the mistakes learners make most often.', s: 0 }];
+        mk.forEach((m, i) => { ml.push({ t: 'Not: ' + m.w, s: 2 * i + 1 }); ml.push({ t: 'We say: ' + m.r + ' ' + m.why, s: 2 * i + 2 }); });
+        sc('mk', { m: mk }, ml, 'Mistakes');
+        sc('mn', {}, [{ t: 'Here is a little trick to remember it forever.', s: 0 }, { t: v.mnemonic, s: 1 }], 'Trick');
         const q = t.quiz[0];
-        sc.push({ k: 'qz', ttl: 'Check', html: '<div class="gsv-qz"><span class="gsv-s gsv-tag" data-st="0"><i class="fa-solid fa-circle-question"></i> Quick check</span><p class="gsv-s gsv-q" data-st="0">' + esc(q.q.replace(/_{2,}/g, '_____')) + '</p><div class="gsv-s gsv-opts" data-st="1">' + q.o.map((o, i) => '<span class="' + (i === q.a ? 'ok' : '') + '"><b>' + 'ABCD'[i] + '</b>' + esc(o) + '</span>').join('') + '</div><div class="gsv-s gsv-cd" data-st="2"><i>3</i></div><p class="gsv-s gsv-why" data-st="3">' + esc(q.why) + '</p></div>', lines: [{ t: 'Quick check! ' + q.q.replace(/_{2,}/g, 'blank'), s: 0 }, { t: 'Is it ' + q.o.map((o, i) => 'ABCD'[i] + ', ' + o).join('; ') + '?', s: 1 }, { t: '', s: 2, cd: 1 }, { t: 'The answer is ' + 'ABCD'[q.a] + ': ' + q.o[q.a] + '. ' + q.why, s: 3, rev: 1 }] });
-        sc.push({ k: 'out', ttl: 'Recap', html: '<div class="gsv-out"><span class="gsv-s gsv-star" data-st="0"><i class="fa-solid fa-star"></i></span><p class="gsv-s gsv-big2" data-st="0">' + esc(v.outro) + '</p><div class="gsv-s gsv-endb" data-st="1"><button type="button" class="gs-btn gs-pri" data-a="tab" data-t="quiz"><i class="fa-solid fa-circle-check"></i> Take the quiz</button><button type="button" class="gs-btn" data-a="vreplay"><i class="fa-solid fa-rotate-left"></i> Watch again</button></div></div>', lines: [{ t: v.outro, s: 0 }, { t: 'Now take the quiz. You can do it!', s: 1 }] });
-        return sc;
+        sc('qz', { q }, [{ t: 'Quick check! ' + q.q, s: 0 }, { t: 'Is it ' + q.o.map((o, i) => 'ABCD'[i] + ', ' + o).join('; ') + '?', s: 1 }, { t: '', s: 2, cd: 3 }, { t: 'The answer is ' + 'ABCD'[q.a] + ': ' + q.o[q.a] + '. ' + q.why, s: 3, rev: 1 }], 'Check');
+        sc('out', {}, [{ t: v.outro, s: 0 }, { t: "Now try the quiz. You've got this!", s: 1 }], 'Recap');
+        return S;
     }
-    function vEstimate(t) { try { let w = 0; vScenes(t).forEach((s) => s.lines.forEach((l) => { w += words(l.t) + 2; })); return w / 2.5 + 9 * 1.2; } catch (e) { return 150; } }
+    function vEstimate(t) { try { let w = 0; vScript(t).forEach((s) => s.lines.forEach((l) => { w += words(l.t) + 2; })); return w / 2.6 + 20; } catch (e) { return 150; } }
+
+    /* ---- scene pictures ---- */
+    const vs = (st, cls, inner, tag) => '<' + (tag || 'div') + ' class="vs ' + (cls || '') + '" data-st="' + st + '">' + inner + '</' + (tag || 'div') + '>';
+    function tlSvg(tl) {
+        const X = (p) => (30 + 540 * p).toFixed(1), Y = 86; let m = '';
+        if (tl.k === 'point') m = '<circle class="tl-pt" cx="' + X(tl.at) + '" cy="' + Y + '" r="11"/><circle class="tl-pulse" cx="' + X(tl.at) + '" cy="' + Y + '" r="11"/>';
+        else if (tl.k === 'two') m = '<circle class="tl-pt b" cx="' + X(tl.a) + '" cy="' + Y + '" r="10"/><text x="' + X(tl.a) + '" y="' + (Y - 20) + '">1st</text><circle class="tl-pt" cx="' + X(tl.b) + '" cy="' + Y + '" r="10"/><text x="' + X(tl.b) + '" y="' + (Y - 20) + '">2nd</text><path class="tl-draw" d="M' + X(tl.a) + ' ' + (Y - 34) + ' Q' + ((+X(tl.a) + +X(tl.b)) / 2) + ' ' + (Y - 62) + ' ' + X(tl.b) + ' ' + (Y - 34) + '"/>';
+        else if (tl.k === 'arc') m = '<circle class="tl-pt" cx="' + X(tl.from) + '" cy="' + Y + '" r="10"/><path class="tl-draw arrow" d="M' + X(tl.from) + ' ' + (Y - 12) + ' Q' + ((+X(tl.from) + +X(tl.to)) / 2) + ' ' + (Y - 78) + ' ' + X(tl.to) + ' ' + (Y - 14) + '"/><circle class="tl-pulse" cx="' + X(tl.to) + '" cy="' + Y + '" r="9"/>';
+        else if (tl.k === 'span') m = '<rect class="tl-bar" x="' + X(tl.from) + '" y="' + (Y - 7) + '" width="' + (X(tl.to) - X(tl.from)) + '" height="14" rx="7"/><circle class="tl-pt" cx="' + X(tl.to) + '" cy="' + Y + '" r="9"/>';
+        else if (tl.k === 'wave') { let d = 'M' + X(tl.from) + ' ' + Y; const a = +X(tl.from), b = +X(tl.to); for (let x = a; x <= b; x += 4) d += ' L' + x.toFixed(1) + ' ' + (Y + Math.sin((x - a) / 7) * 9).toFixed(1); m = '<path class="tl-draw wave" d="' + d + '"/>'; }
+        else if (tl.k === 'dots') { const a = +X(tl.from), b = +X(tl.to), n = 7; for (let i = 0; i < n; i++) m += '<circle class="tl-dot" style="--i:' + i + '" cx="' + (a + (b - a) * i / (n - 1)).toFixed(1) + '" cy="' + Y + '" r="7"/>'; }
+        else if (tl.k === 'done') m = '<line class="tl-fut" x1="' + X(.9) + '" y1="' + (Y - 40) + '" x2="' + X(.9) + '" y2="' + (Y + 26) + '"/><circle class="tl-pt" cx="' + X(tl.at) + '" cy="' + Y + '" r="11"/><path class="tl-chk" d="M' + (X(tl.at) - 5) + ' ' + Y + ' l4 4 l7 -8"/>';
+        return '<svg class="tl" viewBox="0 0 600 150" aria-hidden="true"><defs><linearGradient id="tlg" x1="0" x2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs>' +
+            '<line class="tl-ax" x1="20" y1="' + Y + '" x2="580" y2="' + Y + '"/><path class="tl-ax" d="M570 ' + (Y - 7) + ' L582 ' + Y + ' L570 ' + (Y + 7) + '"/>' +
+            '<line class="tl-now" x1="300" y1="' + (Y - 44) + '" x2="300" y2="' + (Y + 30) + '"/><text class="tl-lb" x="90" y="' + (Y + 42) + '">PAST</text><text class="tl-lb now" x="300" y="' + (Y + 50) + '">NOW</text><text class="tl-lb" x="510" y="' + (Y + 42) + '">FUTURE</text>' +
+            '<g class="tl-m">' + m + '</g></svg><div class="tl-cap">' + esc(tl.lab) + '</div>';
+    }
+    function vSceneHtml(s, t) {
+        const d = s.d, c = cm(t.cat);
+        switch (s.k) {
+            case 'intro': return '<div class="v-intro"><div class="v-orb"><i class="fa-solid ' + c.i + '"></i><b></b><b></b></div>' +
+                vs(0, 'v-chip', esc(t.level) + ' · ' + esc(t.cat), 'span') +
+                vs(0, 'v-title', String(t.title).split(' ').map((w, i) => '<span style="--i:' + i + '">' + esc(w) + '</span>').join(' '), 'h2') +
+                vs(1, 'v-hook', esc(t.video.hook), 'p') + '</div>';
+            case 'story': return '<div class="v-story">' + vs(0, 'v-tag', '<i class="fa-solid fa-book-open"></i> A little story', 'span') + '<div class="v-page">' + d.s.map((x, i) => vs(i + 1, 'v-sent', esc(x), 'p')).join('') + '</div></div>';
+            case 'idea': return '<div class="v-idea">' + vs(0, 'v-tag', '<i class="fa-solid fa-lightbulb"></i> The big idea', 'span') + (d.tl ? vs(0, 'v-tl', tlSvg(d.tl)) : vs(0, 'v-bigi', '<i class="fa-solid ' + c.i + '"></i>')) + vs(1, 'v-sum', esc(t.summary), 'p') + '</div>';
+            case 'uses': return '<div class="v-uses">' + vs(0, 'v-tag', '<i class="fa-solid fa-compass"></i> When do we use it?', 'span') + d.u.map((u, i) => vs(i + 1, 'v-use', '<b>' + (i + 1) + '</b><div><strong>' + esc(u.t) + '</strong><em>' + esc(u.e) + '</em></div>')).join('') + '</div>';
+            case 'form': return '<div class="v-form">' + vs(0, 'v-tag', '<i class="fa-solid fa-square-root-variable"></i> The formula', 'span') + d.f.map((f, i) => { const k = FK[f.k] || FK['+']; return vs(i + 1, 'v-frow" style="--k:' + k[1], '<span class="v-fk"><i class="fa-solid ' + k[2] + '"></i></span><div><div class="v-chips">' + String(f.f).split(/\s\+\s/).map((p, j) => '<span style="--j:' + j + '">' + esc(p) + '</span>').join('<i>+</i>') + '</div><em>' + esc(f.e) + '</em></div>'); }).join('') + '</div>';
+            case 'morph': return '<div class="v-morph">' + vs(0, 'v-tag', '<i class="fa-solid fa-shuffle"></i> One idea, three shapes', 'span') + '<div class="v-mos" data-solo="1">' + d.x.map((x, i) => vs(i + 1, 'v-mo k' + i, '<span class="v-mok">' + ['+', '−', '?'][i] + '</span><p>' + esc(x) + '</p><small>' + ['Positive', 'Negative', 'Question'][i] + '</small>')).join('') + '</div><div class="v-mdots">' + d.x.map((x, i) => vs(i + 1, 'k' + i, '', 'i')).join('') + '</div></div>';
+            case 'ex': return '<div class="v-ex">' + vs(0, 'v-tag', '<i class="fa-solid fa-list"></i> Say them with me', 'span') + d.x.map((x, i) => vs(i + 1, 'v-exr" style="--k:' + (i < 2 ? '#22c55e' : i < 3 ? '#f43f5e' : '#38bdf8'), '<b>' + (i < 2 ? '+' : i < 3 ? '−' : '?') + '</b><span>' + esc(x) + '</span><i class="fa-solid fa-volume-high"></i>')).join('') + '</div>';
+            case 'mk': return '<div class="v-mk">' + vs(0, 'v-tag', '<i class="fa-solid fa-triangle-exclamation"></i> Don’t fall into these traps', 'span') + d.m.map((m, i) => '<div class="v-mkr">' + vs(2 * i + 1, 'v-w', '<i class="fa-solid fa-xmark"></i><s>' + esc(m.w) + '</s>') + vs(2 * i + 2, 'v-r', '<i class="fa-solid fa-check"></i><span>' + esc(m.r) + '</span>') + '</div>').join('') + '</div>';
+            case 'mn': return '<div class="v-mn">' + vs(0, 'v-brain', '<i class="fa-solid fa-brain"></i><b></b><b></b><b></b>') + vs(0, 'v-tag c', '<i class="fa-solid fa-wand-magic-sparkles"></i> The trick to remember it', 'span') + vs(1, 'v-mnb', esc(t.video.mnemonic)) + '</div>';
+            case 'qz': return '<div class="v-qz">' + vs(0, 'v-tag', '<i class="fa-solid fa-circle-question"></i> Quick check', 'span') + vs(0, 'v-q', esc(d.q.q.replace(/_{2,}/g, '_____')), 'p') + vs(1, 'v-opts', d.q.o.map((o, i) => '<span class="' + (i === d.q.a ? 'ok' : '') + '"><b>' + 'ABCD'[i] + '</b>' + esc(o) + '</span>').join('')) +
+                vs(2, 'v-cd', '<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19"/><circle class="p" cx="22" cy="22" r="19"/></svg><i>3</i>') + vs(3, 'v-why', esc(d.q.why), 'p') + '</div>';
+            case 'out': return '<div class="v-out">' + vs(0, 'v-star', '<i class="fa-solid fa-star"></i>') + vs(0, 'v-big2', esc(t.video.outro), 'p') + vs(1, 'v-endb', '<button type="button" class="gs-btn gs-pri" data-a="tab" data-t="quiz"><i class="fa-solid fa-circle-check"></i> Take the quiz</button><button type="button" class="gs-btn" data-a="vreplay"><i class="fa-solid fa-rotate-left"></i> Watch again</button>') + '</div>';
+        }
+        return '';
+    }
+
+    /* ---- the player ---- */
     let VP = null, VTOK = 0;
+    const RATES = [0.85, 1, 1.15, 1.3];
+    const mmss = (s) => { s = Math.max(0, Math.round(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
     T.video = (t) => {
-        VP = { t, sc: vScenes(t), i: 0, l: 0, on: false, tok: ++VTOK, cc: LSg('gs_cc', true), mute: false, tr: {} };
-        return '<div class="gsv" id="gsv" style="--c:' + cm(t.cat).c + '"><div class="gsv-stage" id="gsv-stage"><div class="gsv-bgx" aria-hidden="true"><i></i><i></i><i></i><b></b></div><div class="gsv-scene" id="gsv-scene" aria-live="off"></div>' +
-            '<div class="gsv-cap" id="gsv-cap" aria-live="polite"><span></span><small></small></div>' +
-            '<button type="button" class="gsv-big-play" data-a="vplay" aria-label="Play the video lesson"><i class="fa-solid fa-play"></i></button>' +
-            '<div class="gsv-bar"><button type="button" class="gsv-b" data-a="vplay" aria-label="Play or pause" id="gsv-pp"><i class="fa-solid fa-play"></i></button><button type="button" class="gsv-b" data-a="vprev" aria-label="Previous scene"><i class="fa-solid fa-backward-step"></i></button><button type="button" class="gsv-b" data-a="vnext" aria-label="Next scene"><i class="fa-solid fa-forward-step"></i></button>' +
-            '<div class="gsv-prog" id="gsv-prog">' + VP.sc.map((s, i) => '<button type="button" data-a="vgo" data-i="' + i + '" aria-label="Scene ' + (i + 1) + ': ' + s.ttl + '"><i></i></button>').join('') + '</div>' +
-            '<button type="button" class="gsv-b gsv-t" data-a="vspeed" aria-label="Speed" id="gsv-sp">' + SP.rate + '×</button><button type="button" class="gsv-b' + (VP.cc ? ' on' : '') + '" data-a="vcc" aria-label="Captions" id="gsv-cc"><i class="fa-solid fa-closed-captioning"></i></button><button type="button" class="gsv-b" data-a="vfs" aria-label="Full screen"><i class="fa-solid fa-expand"></i></button></div></div>' +
-            '<div class="gsv-scn" id="gsv-scn">' + VP.sc.map((s, i) => '<button type="button" data-a="vgo" data-i="' + i + '"><b>' + (i + 1) + '</b>' + s.ttl + '</button>').join('') + '</div>' +
-            (SP.ok ? '' : '<p class="gs-muted">Your device has no voice for reading aloud, so the video plays with captions only.</p>') + '</div>';
+        const sc = vScript(t), flat = [];
+        sc.forEach((s, si) => s.lines.forEach((l, li) => flat.push({ si, li, l })));
+        if (RATES.indexOf(SP.rate) < 0) SP.rate = 1;
+        VP = { t, sc, flat, cues: null, dur: 0, audio: null, mode: 'tts', cur: -1, scene: -1, on: false, tok: ++VTOK, cc: LSg('gs_cc', true), tr: {}, capI: -1, raf: 0, ended: false };
+        return '<div class="gsv" id="gsv" style="--c:' + cm(t.cat).c + '"><div class="gsv-stage' + (VP.cc ? ' cc' : '') + '" id="gsv-stage">' +
+            '<div class="gsv-bg" aria-hidden="true"><i></i><i></i><i></i><u></u></div>' +
+            '<div class="gsv-top"><span class="gsv-brand"><i class="fa-solid fa-moon"></i> LunaRise Grammar</span><span class="gsv-lvl">' + esc(t.level) + '</span></div>' +
+            '<div class="gsv-scene" id="gsv-scene"></div>' +
+            '<div class="gsv-luna" id="gsv-luna" aria-hidden="true"><span><i class="fa-solid fa-chalkboard-user"></i></span><b></b><b></b></div>' +
+            '<div class="gsv-cap" id="gsv-cap" aria-live="polite" hidden><span></span><small></small></div>' +
+            '<button type="button" class="gsv-big" data-a="vplay" aria-label="Play the video lesson"><i class="fa-solid fa-play"></i><small id="gsv-len">' + Math.max(2, Math.round(vEstimate(t) / 60)) + ' min</small></button>' +
+            '<div class="gsv-bar"><div class="gsv-seek" id="gsv-seek" data-a="vseek" role="slider" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><div class="gsv-track">' + sc.map(() => '<i></i>').join('') + '</div><b id="gsv-fill"></b><u id="gsv-knob"></u></div>' +
+            '<div class="gsv-ctl"><button type="button" class="gsv-b" data-a="vplay" aria-label="Play or pause" id="gsv-pp"><i class="fa-solid fa-play"></i></button><button type="button" class="gsv-b" data-a="vprev" aria-label="Previous scene"><i class="fa-solid fa-backward-step"></i></button><button type="button" class="gsv-b" data-a="vnext" aria-label="Next scene"><i class="fa-solid fa-forward-step"></i></button>' +
+            '<span class="gsv-time" id="gsv-time">0:00</span><span class="gsv-sn" id="gsv-sn"></span>' +
+            '<button type="button" class="gsv-b gsv-t" data-a="vspeed" aria-label="Speed">' + SP.rate + '×</button><button type="button" class="gsv-b' + (VP.cc ? ' on' : '') + '" data-a="vcc" aria-label="Captions" aria-pressed="' + !!VP.cc + '"><i class="fa-solid fa-closed-captioning"></i></button>' + ((D.fullscreenEnabled || D.webkitFullscreenEnabled) ? '<button type="button" class="gsv-b" data-a="vfs" aria-label="Full screen"><i class="fa-solid fa-expand"></i></button>' : '') + '</div></div></div>' +
+            '<div class="gsv-scn" id="gsv-scn">' + sc.map((s, i) => '<button type="button" data-a="vgo" data-i="' + i + '"><b>' + (i + 1) + '</b>' + esc(s.ttl) + '</button>').join('') + '</div>' +
+            '<p class="gsv-note" id="gsv-note">' + (SP.ok ? '' : 'Captions only: this device has no English voice.') + '</p></div>';
     };
-    TA.video = () => { if (!VP) return; vShow(0, true); vTrPrefetch(); };
+    TA.video = () => {
+        if (!VP) return; const P0 = VP;
+        vScene(0, true); vTrPrefetch();
+        fetch('gr/v/' + encodeURIComponent(P0.t.id) + '.json?v=' + DV).then((r) => r.ok ? r.json() : null).then((j) => {
+            if (VP !== P0 || P0.dead || P0.on || !EL || !$('#gsv', EL) || !j || !Array.isArray(j.c) || j.c.length !== P0.flat.length) return;
+            const a = new Audio(); a.preload = 'auto'; a.src = 'gr/a/' + encodeURIComponent(P0.t.id) + '.mp3?v=' + DV;
+            try { a.preservesPitch = true; a.playbackRate = SP.rate; } catch (e) { }
+            a.addEventListener('ended', () => { if (VP === P0) vEnd(); });
+            a.addEventListener('error', () => { if (VP !== P0 || P0.dead || P0.mode !== 'audio') return; const was = P0.on; if (was) vPause(); P0.mode = 'tts'; P0.audio = null; P0.next = Math.max(0, P0.cur); vTime(0); if (was) vPlay(); });
+            a.addEventListener('pause', () => { if (VP === P0 && P0.on && !a.ended) vPause(); });
+            a.addEventListener('waiting', () => { const s = $('#gsv-stage', EL); if (s && VP === P0) s.classList.add('wait'); });
+            a.addEventListener('playing', () => { const s = $('#gsv-stage', EL); if (s && VP === P0) s.classList.remove('wait'); });
+            P0.cues = j.c; P0.dur = j.d || j.c[j.c.length - 1][1]; P0.audio = a; P0.mode = 'audio';
+            if (P0.cur > 0) { const at = j.c[P0.cur][0] + .01; a.addEventListener('loadedmetadata', () => { try { a.currentTime = at; } catch (e) { } }, { once: true }); }
+            const l = $('#gsv-len', EL); if (l) l.textContent = mmss(P0.dur);
+            const n = $('#gsv-note', EL); if (n) n.textContent = '';
+            vTime(0);
+        }).catch(() => { });
+    };
     function vTrPrefetch() {
-        const l = LG(S.lang); if (!l || !VP) return; const all = [];
-        VP.sc.forEach((s) => s.lines.forEach((x) => { if (x.t) all.push(x.t); }));
-        trBatch(all, l.c).then((r) => { if (!VP) return; all.forEach((t, i) => { if (r[i]) VP.tr[t] = r[i]; }); });
+        const l = LG(S.lang); if (!l || !VP) return; const P0 = VP, all = [];
+        P0.flat.forEach((f) => { if (f.l.t) all.push(f.l.t); });
+        trBatch(all, l.c).then((r) => { if (VP !== P0) return; all.forEach((t, i) => { if (r[i]) P0.tr[t] = r[i]; }); P0.capI = -1; });
     }
-    function vShow(i, still) {
-        if (!VP || !EL) return; VP.i = Math.max(0, Math.min(VP.sc.length - 1, i));
-        const s = VP.sc[VP.i], box = $('#gsv-scene', EL); if (!box) return;
-        box.className = 'gsv-scene gsv-k-' + s.k; box.innerHTML = s.html;
-        if (still) $$('.gsv-s', box).forEach((e) => e.classList.add('on'));
-        fitScene();
-        $$('#gsv-prog button', EL).forEach((b, k) => { b.classList.toggle('done', k < VP.i); b.classList.toggle('cur', k === VP.i); const f = b.querySelector('i'); if (f) f.style.width = k < VP.i ? '100%' : '0%'; });
-        $$('#gsv-scn button', EL).forEach((b, k) => b.classList.toggle('on', k === VP.i));
-        cap('', '');
+    /* draw a scene; with `all` every part is shown at once (a still frame) */
+    function vScene(i, all) {
+        if (!VP || !EL) return; const box = $('#gsv-scene', EL); if (!box) return;
+        VP.scene = i; VP.step = -1; const s = VP.sc[i];
+                const nw = D.createElement('div'); nw.className = 'gsv-sc v-k-' + s.k; nw.innerHTML = vSceneHtml(s, VP.t);
+        $$(':scope > .gsv-sc:not(.out)', box).forEach((o) => { if (REDUCED) { o.remove(); return; } o.classList.add('out'); setTimeout(() => o.remove(), 450); });
+        box.appendChild(nw);
+        if (all) vStep(99);
+        fitScene(nw);
+        $$('#gsv-scn button', EL).forEach((b, k) => b.classList.toggle('on', k === i));
+        const sn = $('#gsv-sn', EL); if (sn) sn.textContent = (i + 1) + '/' + VP.sc.length + ' · ' + s.ttl;
+        const scn = $('#gsv-scn button.on', EL); if (scn && scn.scrollIntoView && VP.on) try { scn.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); } catch (e) { }
     }
-    /* a long scene is shrunk to fit the frame, never cut off */
-    function fitScene() {
-        const box = $('#gsv-scene', EL), inner = box && box.firstElementChild; if (!inner) return;
-        inner.style.transform = ''; inner.style.width = '';
-        const cs = getComputedStyle(box), avail = box.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    function vStep(n) {
+        if (!VP || !EL) return; const box = $('#gsv-scene .gsv-sc:not(.out)', EL); if (!box) return;
+        VP.step = n;
+        $$('.vs', box).forEach((e) => { const st = +e.dataset.st; e.classList.toggle('on', st <= n); e.classList.toggle('cur', st === n); });
+        $$('[data-solo]', box).forEach((g) => { const its = $$(':scope > .vs', g); let top = null; its.forEach((e) => { if (+e.dataset.st <= n) top = e; }); its.forEach((e) => e.classList.toggle('show', e === top)); });
+    }
+    function fitScene(sc) {
+        const box = $('#gsv-scene', EL); sc = sc || (box && box.querySelector('.gsv-sc:not(.out)')); const inner = sc && sc.firstElementChild; if (!inner) return;
+        inner.style.transform = '';
+        const cs = getComputedStyle(sc), avail = sc.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
         const h = inner.scrollHeight; if (h <= avail || avail <= 0) return;
-        const k = Math.max(.55, avail / h); inner.style.transformOrigin = '50% 50%'; inner.style.transform = 'scale(' + k.toFixed(3) + ')';
+        inner.style.transform = 'scale(' + Math.max(.55, avail / h).toFixed(3) + ')';
     }
     addEventListener('resize', () => { if (VP && EL) fitScene(); });
-    function cap(t, tr) { const c = $('#gsv-cap', EL); if (!c) return; c.hidden = !VP || !VP.cc || !t; c.querySelector('span').textContent = t || ''; c.querySelector('small').textContent = tr || ''; }
-    function stepOn(n) { $$('#gsv-scene .gsv-s', EL).forEach((e) => { if (+e.dataset.st <= n) e.classList.add('on'); }); }
-    async function vRun() {
-        if (!VP) return; const tok = VP.tok = ++VTOK; VP.on = true; ppIcon();
-        const stg = $('#gsv-stage', EL); if (stg) stg.classList.add('playing');
-        while (VP && tok === VP.tok && VP.i < VP.sc.length) {
-            const s = VP.sc[VP.i]; if (VP.l === 0) vShow(VP.i);
-            const bar = $$('#gsv-prog button', EL)[VP.i];
-            while (VP && tok === VP.tok && VP.l < s.lines.length) {
-                const ln = s.lines[VP.l]; stepOn(ln.s);
-                if (bar) { const f = bar.querySelector('i'); if (f) f.style.width = Math.round((VP.l + 1) / s.lines.length * 100) + '%'; }
-                if (ln.cd) { const cd = $('#gsv-scene .gsv-cd i', EL); for (let k = 3; k > 0 && VP && tok === VP.tok; k--) { if (cd) cd.textContent = k; buzz(4); await sleep(900); } if (!VP || tok !== VP.tok) return; VP.l++; continue; }
-                if (ln.rev) { const o = $('#gsv-scene .gsv-opts', EL); if (o) o.classList.add('rev'); const c = $('#gsv-scene .gsv-cd', EL); if (c) c.classList.remove('on'); }
-                cap(ln.t, VP.tr[ln.t] || '');
-                for (const x of sentences(ln.t)) { if (!VP || tok !== VP.tok) break; await say(x, SP.rate, VP.mute); }
-                if (VP && tok === VP.tok) await sleep(320);
-                if (!VP || tok !== VP.tok) return;
-                VP.l++;
-            }
-            if (!VP || tok !== VP.tok) return;
-            await sleep(700);
-            if (!VP || tok !== VP.tok) return;
-            if (VP.i >= VP.sc.length - 1) { VP.on = false; ppIcon(); cap('', ''); const b = $$('#gsv-prog button', EL)[VP.i]; if (b) b.classList.add('done'); if (stg) stg.classList.remove('playing'); return; }
-            VP.i++; VP.l = 0;
+    /* captions, word by word in time with the voice */
+    function vCap(idx, p) {
+        const c = $('#gsv-cap', EL); if (!c || !VP) return; const f = VP.flat[idx], t = f && f.l.t;
+        c.hidden = !VP.cc || !t; if (c.hidden) { VP.capI = -1; return; }
+        if (VP.capI !== idx) {
+            VP.capI = idx;
+            c.querySelector('span').innerHTML = String(t).split(/\s+/).map((w) => '<i>' + esc(w) + '</i>').join(' ');
+            c.querySelector('small').textContent = VP.tr[t] || '';
+            const l = LG(S.lang); const sm = c.querySelector('small'); sm.dir = l && l.rtl ? 'rtl' : 'auto';
         }
+        const ws = c.querySelectorAll('span i'); if (!ws.length) return;
+        if (p == null) { ws.forEach((w) => w.classList.add('on')); return; }
+        const tot = t.length; let acc = 0;
+        ws.forEach((w) => { acc += w.textContent.length + 1; w.classList.toggle('on', acc / tot <= p + .04); });
     }
-    function ppIcon() { const p = $('#gsv-pp i', EL); if (p) p.className = 'fa-solid ' + (VP && VP.on ? 'fa-pause' : 'fa-play'); const s = $('#gsv-stage', EL); if (s) s.classList.toggle('on', !!(VP && VP.on)); }
-    function vPause() { if (!VP) return; VP.tok = ++VTOK; VP.on = false; hush(); ppIcon(); }
-    function vStop() { if (VP) { VP.tok = ++VTOK; VP.on = false; } hush(); if (D.fullscreenElement && EL && EL.contains(D.fullscreenElement)) try { D.exitFullscreen(); } catch (e) { } }
-    function vGo(i) { if (!VP) return; const was = VP.on; vPause(); VP.i = Math.max(0, Math.min(VP.sc.length - 1, i)); VP.l = 0; vShow(VP.i); if (was) vRun(); else { vShow(VP.i, true); } }
+    function vTime(tm) {
+        if (!VP || !EL) return;
+        const fill = $('#gsv-fill', EL), knob = $('#gsv-knob', EL), tl = $('#gsv-time', EL), sk = $('#gsv-seek', EL);
+        let frac;
+        if (VP.mode === 'audio' && VP.dur) { frac = Math.min(1, tm / VP.dur); if (tl) tl.textContent = mmss(tm) + ' / ' + mmss(VP.dur); }
+        else { frac = VP.cur < 0 ? 0 : (VP.cur + 1) / VP.flat.length; if (tl) tl.textContent = (VP.scene + 1) + ' / ' + VP.sc.length; }
+        if (fill) fill.style.width = (frac * 100).toFixed(2) + '%'; if (knob) knob.style.left = (frac * 100).toFixed(2) + '%';
+        if (sk) sk.setAttribute('aria-valuenow', Math.round(frac * 100));
+    }
+    /* show the moment of the lesson for line `idx` (at audio time `tm`, or null in device-voice mode) */
+    function vShow(idx, tm) {
+        if (!VP || !EL || idx < 0) return;
+        const f = VP.flat[idx]; if (!f) return;
+        if (f.si !== VP.scene) vScene(f.si);
+        if (VP.step !== f.l.s || VP.cur !== idx) vStep(f.l.s);
+        VP.cur = idx;
+        const box = $('#gsv-scene .gsv-sc:not(.out)', EL);
+        let p = null;
+        if (tm != null && VP.cues) { const c = VP.cues[idx]; p = Math.max(0, Math.min(1, (tm - c[0]) / Math.max(.2, c[1] - c[0]))); }
+        if (f.l.cd && box) { const i = box.querySelector('.v-cd i'), pr = box.querySelector('.v-cd'); const left = tm != null && VP.cues ? VP.cues[idx][1] - tm : f.l.cd * (1 - (VP.cdp || 0)); if (i) i.textContent = Math.max(1, Math.ceil(left)); if (pr) pr.style.setProperty('--p', Math.max(0, Math.min(1, left / f.l.cd)).toFixed(3)); }
+        if (box) { const o = box.querySelector('.v-opts'); if (o) { const r = !!f.l.rev; if (r && !o.classList.contains('rev')) burstIn(); o.classList.toggle('rev', r); } }
+        vCap(idx, f.l.cd ? null : p);
+        vTime(tm != null ? tm : 0);
+        { const st = $('#gsv-stage', EL); if (st) st.classList.toggle('end', f.si === VP.sc.length - 1 && f.l.s === 1); }
+    }
+    function burstIn() {
+        if (REDUCED || !EL) return; const st = $('#gsv-stage', EL); if (!st) return;
+        const b = D.createElement('div'); b.className = 'gs-burst in'; b.setAttribute('aria-hidden', 'true');
+        b.innerHTML = Array.from({ length: 22 }, (_, i) => '<i style="--x:' + (Math.random() * 2 - 1).toFixed(2) + ';--y:' + (Math.random() * -1 - .2).toFixed(2) + ';--d:' + (i * 15) + 'ms;--h:' + Math.floor(Math.random() * 360) + '"></i>').join('');
+        st.appendChild(b); setTimeout(() => b.remove(), 1600);
+    }
+    function cueAt(tm) { const c = VP.cues; let lo = 0, hi = c.length - 1, r = 0; while (lo <= hi) { const m = (lo + hi) >> 1; if (c[m][0] <= tm + .01) { r = m; lo = m + 1; } else hi = m - 1; } return r; }
+    /* the voice drives the picture: each frame reads the audio clock */
+    function vLoop() {
+        if (!VP || !VP.on || VP.mode !== 'audio' || !EL) return;
+        const tm = VP.audio.currentTime; vShow(cueAt(tm), tm); vLevel();
+        VP.raf = requestAnimationFrame(vLoop);
+    }
+    /* Luna's ring breathes with the voice */
+    let AC = null;
+    function vMeter(a) {
+        try {
+            if (!AC) AC = new (W.AudioContext || W.webkitAudioContext)();
+            if (AC.state !== 'running') { AC.resume().catch(() => { }); return; }
+            if (!a.__an) { const src = AC.createMediaElementSource(a), an = AC.createAnalyser(); an.fftSize = 256; src.connect(an); an.connect(AC.destination); a.__an = an; a.__buf = new Uint8Array(an.fftSize); }
+        } catch (e) { }
+    }
+    function vLevel() {
+        const a = VP && VP.audio, l = $('#gsv-luna', EL); if (!l) return;
+        let v = 0; if (a && a.__an && !a.paused) { a.__an.getByteTimeDomainData(a.__buf); let s = 0; for (let i = 0; i < a.__buf.length; i += 4) { const x = (a.__buf[i] - 128) / 128; s += x * x; } v = Math.min(1, Math.sqrt(s / (a.__buf.length / 4)) * 4); }
+        l.style.setProperty('--lv', v.toFixed(3));
+    }
+    function ppIcon() { const p = $('#gsv-pp i', EL); if (p) p.className = 'fa-solid ' + (VP && VP.on ? 'fa-pause' : 'fa-play'); const s = $('#gsv-stage', EL); if (s) { s.classList.toggle('on', !!(VP && VP.on)); s.classList.toggle('talk', !!(VP && VP.on)); } }
+    function vPlay() {
+        if (!VP) return; const st = $('#gsv-stage', EL); if (st) { if (!st.classList.contains('started')) try { st.scrollIntoView({ block: 'nearest', behavior: REDUCED ? 'auto' : 'smooth' }); } catch (e) { } st.classList.add('started'); setTimeout(() => fitScene(), 30); st.classList.remove('end'); }
+        if (VP.ended) { VP.ended = false; vSeekLine(0); }
+        if (VP.mode === 'audio' && VP.audio) {
+            hush(); vMeter(VP.audio);
+            if (VP.cur < 0) vShow(0, 0);
+            const pr = VP.audio.play(); VP.on = true; VP.tok = ++VTOK; ppIcon(); cancelAnimationFrame(VP.raf); VP.raf = requestAnimationFrame(vLoop);
+            const P0 = VP;
+            if (pr && pr.catch) pr.catch((er) => { if (VP !== P0 || P0.dead || !P0.on || !er || (er.name !== 'NotAllowedError' && er.name !== 'NotSupportedError')) return; P0.mode = 'tts'; P0.audio = null; P0.on = false; vPlay(); });
+            return;
+        }
+        vRunTts();
+    }
+    function vPause() { if (!VP) return; VP.tok = ++VTOK; VP.on = false; if (VP.audio) try { VP.audio.pause(); } catch (e) { } hush(); cancelAnimationFrame(VP.raf); ppIcon(); }
+    function vStop() { if (VP) { VP.dead = true; vPause(); if (VP.audio) { try { VP.audio.removeAttribute('src'); VP.audio.load(); } catch (e) { } } } hush(); if (D.fullscreenElement && EL && EL.contains(D.fullscreenElement)) try { D.exitFullscreen(); } catch (e) { } }
+    function vEnd() { if (!VP) return; VP.on = false; VP.ended = true; cancelAnimationFrame(VP.raf); ppIcon(); vShow(VP.flat.length - 1, VP.dur); vCap(-1); const c = $('#gsv-cap', EL); if (c) c.hidden = true; const st = $('#gsv-stage', EL); if (st) st.classList.add('end'); vTime(VP.dur || 0); }
+    function vSeekLine(idx) {
+        if (!VP) return; idx = Math.max(0, Math.min(VP.flat.length - 1, idx)); VP.ended = false;
+        const st = $('#gsv-stage', EL); if (st) { st.classList.add('started'); st.classList.remove('end'); }
+        if (VP.mode === 'audio' && VP.audio) { const tm = VP.cues[idx][0] + .01; try { VP.audio.currentTime = tm; } catch (e) { } VP.cur = -1; vShow(idx, tm); return; }
+        const was = VP.on; vPause(); VP.cur = idx - 1; vShow(idx, null); VP.cur = idx; VP.next = idx; if (was) vRunTts(idx);
+    }
+    function vGo(si) { if (!VP) return; si = Math.max(0, Math.min(VP.sc.length - 1, si)); const idx = VP.flat.findIndex((f) => f.si === si); vSeekLine(idx); }
+    /* device voice: line by line */
+    async function vRunTts(from) {
+        if (!VP) return; const tok = VP.tok = ++VTOK; VP.on = true; ppIcon();
+        let i = from != null ? from : (VP.next != null ? VP.next : Math.max(0, VP.cur));
+        while (VP && tok === VP.tok && i < VP.flat.length) {
+            VP.next = i; const f = VP.flat[i]; vShow(i, null);
+            if (f.l.cd) { for (let k = 0; k < f.l.cd * 10 && VP && tok === VP.tok; k++) { VP.cdp = k / (f.l.cd * 10); vShow(i, null); await sleep(100); } VP.cdp = 0; }
+            else { const t0 = Date.now(); for (const x of sentences(VSAY(f.l.t))) { if (!VP || tok !== VP.tok) return; await say(x, SP.rate); }
+                /* no voice on this device: the captions still need time to be read */
+                const need = words(f.l.t) / 2.6 * 1000 / (SP.rate || 1) - (Date.now() - t0); if (need > 400 && VP && tok === VP.tok) await sleep(need);
+                if (VP && tok === VP.tok) await sleep(f.li === VP.sc[f.si].lines.length - 1 ? 700 : 300); }
+            if (!VP || tok !== VP.tok) return;
+            i++; VP.next = i;
+        }
+        if (VP && tok === VP.tok) { VP.next = 0; vEnd(); }
+    }
 
     /* ---------- events ---------- */
+    function vKey(e) {
+        if (!VP || !e.target || e.target.id !== 'gsv-seek') return; const k = e.key; let i = VP.cur < 0 ? 0 : VP.cur;
+        if (k === 'ArrowRight') i++; else if (k === 'ArrowLeft') i--; else if (k === 'Home') i = 0; else if (k === 'End') i = VP.flat.length - 1; else return;
+        e.preventDefault(); vSeekLine(i);
+    }
     function onInput(e) { if (e.target.id === 'gs-q') search(e.target.value); }
     function onKeyIn(e) { if (e.target.id === 'gs-q' && e.key === 'Enter') { const f = $('#gs-res .gs-row', EL); if (f) f.click(); } }
     function sheet(html) { const s = $('#gs-sheet', EL); if (!s) return; s.innerHTML = html; s.hidden = !html; if (html) { const b = s.querySelector('.on') || s.querySelector('button'); if (b) b.focus(); } }
@@ -524,14 +711,20 @@
             case 'test': go('test', {}); break;
             case 'tset': { const k = b.dataset.k; VIEW.a[k] = k === 'n' ? +b.dataset.v : b.dataset.v; paint(false); break; }
             case 'tstart': startMix(); break;
-            case 'vplay': if (!VP) break; if (VP.on) vPause(); else { if (VP.i >= VP.sc.length - 1 && VP.l >= VP.sc[VP.i].lines.length) { VP.i = 0; VP.l = 0; } vRun(); } break;
-            case 'vreplay': if (!VP) break; vPause(); VP.i = 0; VP.l = 0; vRun(); break;
-            case 'vprev': vGo(VP ? VP.i - 1 : 0); break;
-            case 'vnext': vGo(VP ? VP.i + 1 : 0); break;
+            case 'vplay': if (!VP) break; if (VP.on) vPause(); else vPlay(); break;
+            case 'vreplay': if (!VP) break; vSeekLine(0); if (!VP.on) vPlay(); break;
+            case 'vprev': if (VP) vGo((VP.scene < 0 ? 0 : VP.scene) - 1); break;
+            case 'vnext': if (VP) vGo((VP.scene < 0 ? 0 : VP.scene) + 1); break;
             case 'vgo': vGo(+b.dataset.i); break;
-            case 'vcc': if (!VP) break; VP.cc = !VP.cc; LSs('gs_cc', VP.cc); b.classList.toggle('on', VP.cc); if (!VP.cc) cap('', ''); break;
-            case 'vspeed': { const r = [0.8, 1, 1.15, 1.3], k = (r.indexOf(SP.rate) + 1) % r.length; SP.rate = r[k]; LSs('gs_rate', SP.rate); b.textContent = SP.rate + '×'; break; }
-            case 'vfs': { const s = $('#gsv-stage', EL); try { if (D.fullscreenElement) D.exitFullscreen(); else if (s.requestFullscreen) s.requestFullscreen(); else if (s.webkitRequestFullscreen) s.webkitRequestFullscreen(); } catch (x) { } break; }
+            case 'vseek': {
+                if (!VP) break; const r = b.getBoundingClientRect(); const fr = Math.max(0, Math.min(1, (e.clientX - r.left) / Math.max(1, r.width)));
+                if (VP.mode === 'audio' && VP.audio && VP.dur) { const tm = fr * VP.dur; try { VP.audio.currentTime = tm; } catch (x) { } VP.ended = false; const st = $('#gsv-stage', EL); if (st) { st.classList.add('started'); st.classList.remove('end'); } vShow(cueAt(tm), tm); }
+                else vSeekLine(Math.floor(fr * VP.flat.length));
+                break;
+            }
+            case 'vcc': if (!VP) break; VP.cc = !VP.cc; LSs('gs_cc', VP.cc); b.classList.toggle('on', VP.cc); b.setAttribute('aria-pressed', VP.cc); { const st = $('#gsv-stage', EL); if (st) { st.classList.toggle('cc', VP.cc); setTimeout(() => fitScene(), 50); } } VP.capI = -1; if (!VP.cc) { const c = $('#gsv-cap', EL); if (c) c.hidden = true; } else if (VP.cur >= 0) vCap(VP.cur, null); break;
+            case 'vspeed': { const k = (RATES.indexOf(SP.rate) + 1) % RATES.length; SP.rate = RATES[k]; LSs('gs_rate', SP.rate); b.textContent = SP.rate + '×'; b.setAttribute('aria-label', 'Speed ' + SP.rate + '×'); if (VP && VP.audio) try { VP.audio.playbackRate = SP.rate; } catch (x) { } break; }
+            case 'vfs': { const s = $('#gsv-stage', EL); try { const fe = D.fullscreenElement || D.webkitFullscreenElement; let pr = null; if (fe) pr = D.exitFullscreen ? D.exitFullscreen() : D.webkitExitFullscreen && D.webkitExitFullscreen(); else if (s.requestFullscreen) pr = s.requestFullscreen(); else if (s.webkitRequestFullscreen) s.webkitRequestFullscreen(); if (pr && pr.catch) pr.catch(() => { }); } catch (x) { } setTimeout(() => fitScene(), 300); break; }
         }
     }
 
@@ -800,86 +993,199 @@ html.gs-lock,html.gs-lock body{overflow:hidden!important}
 @keyframes gsB{from{transform:translate(0,0) rotate(0)}to{transform:translate(calc(var(--x)*46vw),calc(var(--y)*-1*50vh + 30vh)) rotate(720deg);opacity:0}}
 /* video */
 .gsv{margin-top:6px}
-.gsv-stage{position:relative;aspect-ratio:16/10;border-radius:22px;overflow:hidden;background:#0b0820;border:1px solid rgba(255,255,255,.12);box-shadow:0 24px 60px -24px rgba(0,0,0,.9);isolation:isolate}
-@media(max-width:520px){.gsv-stage{aspect-ratio:4/5}}
-.gsv-stage:fullscreen{aspect-ratio:auto;border-radius:0;width:100vw;height:100vh}
-.gsv-bgx{position:absolute;inset:0;z-index:0;background:radial-gradient(90% 70% at 20% 10%,color-mix(in srgb,var(--c) 55%,transparent),transparent 60%),radial-gradient(80% 60% at 90% 90%,rgba(236,72,153,.35),transparent 60%),linear-gradient(160deg,#130f35,#07061a)}
-.gsv-bgx i{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.5;animation:gvTw 4s ease-in-out infinite}
-.gsv-bgx i:nth-child(1){left:12%;top:20%}.gsv-bgx i:nth-child(2){left:78%;top:14%;animation-delay:1.2s}.gsv-bgx i:nth-child(3){left:64%;top:70%;animation-delay:2.1s}
-.gsv-bgx b{position:absolute;width:70%;aspect-ratio:1;right:-25%;bottom:-35%;border-radius:50%;border:1px solid rgba(255,255,255,.12);animation:gvSpin 40s linear infinite}
-.gsv-bgx b::after{content:"";position:absolute;width:14px;height:14px;border-radius:50%;background:var(--c);top:12%;left:12%;box-shadow:0 0 20px var(--c)}
-@keyframes gvTw{50%{opacity:.1;transform:scale(.5)}}
-@keyframes gvSpin{to{transform:rotate(360deg)}}
-.gsv-scene{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:center;padding:6% 7% 70px}
-.gsv-s{opacity:0;transform:translateY(14px) scale(.98);transition:opacity .55s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
-.gsv-s.on{opacity:1;transform:none}
-.gsv-tag{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.12);font-weight:800;font-size:clamp(11px,2.4vw,14px);margin-bottom:14px;letter-spacing:.02em}
-.gsv-intro{text-align:center;display:flex;flex-direction:column;align-items:center}
-.gsv-badge{padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.14);font-weight:800;font-size:clamp(11px,2.4vw,14px);letter-spacing:.06em;text-transform:uppercase}
-.gsv-big{margin:14px 0 10px;font-size:clamp(28px,7.5vw,58px);font-weight:900;line-height:1.05;letter-spacing:-.03em;background:linear-gradient(120deg,#fff,color-mix(in srgb,var(--c) 60%,#fff));-webkit-background-clip:text;background-clip:text;color:transparent}
-.gsv-hook{font-size:clamp(15px,3.6vw,22px);line-height:1.45;color:#e9e6ff;max-width:30em;margin:0}
-.gsv-story p{font-size:clamp(15px,3.7vw,23px);line-height:1.5;margin:0 0 10px;color:#fff;font-weight:600}
-.gsv-use{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.08);margin-bottom:8px}
-.gsv-use>b{width:30px;height:30px;flex:none;border-radius:10px;display:grid;place-items:center;background:var(--c);color:#0b0820}
-.gsv-use strong{display:block;font-size:clamp(14px,3.2vw,19px)}
-.gsv-use em{font-style:normal;color:#d4d0f5;font-size:clamp(13px,2.9vw,17px)}
-.gsv-frow{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
-.gsv-fk{width:34px;height:34px;flex:none;border-radius:11px;display:grid;place-items:center;background:var(--k);color:#06101a}
-.gsv-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.gsv-chips span{padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.12);font-weight:800;font-size:clamp(12px,2.9vw,17px)}
-.gsv-frow.on .gsv-chips span{animation:gvPop .5s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--j)*120ms)}
-@keyframes gvPop{from{transform:scale(.4);opacity:0}}
-.gsv-chips i{font-style:normal;color:var(--k);font-weight:900}
-.gsv-frow em{display:block;font-style:normal;margin-top:6px;color:#d4d0f5;font-size:clamp(13px,2.9vw,17px)}
-.gsv-exr{display:flex;gap:12px;align-items:center;padding:11px 14px;border-radius:15px;background:rgba(255,255,255,.08);border-left:4px solid var(--k);margin-bottom:9px;font-size:clamp(15px,3.4vw,21px);font-weight:700}
-.gsv-exr b{color:var(--k);font-size:1.2em}
-.gsv-mkr{margin-bottom:12px}
-.gsv-w,.gsv-r{display:flex;gap:10px;align-items:center;font-size:clamp(14px,3.3vw,20px);padding:6px 0}
-.gsv-w{color:#fda4af}.gsv-w i{color:#f43f5e}
-.gsv-w.on s{animation:gvStrike .6s ease both}
-@keyframes gvStrike{from{text-decoration-color:transparent}to{text-decoration-color:#f43f5e}}
-.gsv-w s{text-decoration-thickness:3px}
-.gsv-r{color:#bbf7d0;font-weight:800}.gsv-r i{color:#22c55e}
-.gsv-mn{text-align:center;display:flex;flex-direction:column;align-items:center}
-.gsv-mnb{font-size:clamp(20px,5vw,36px);font-weight:900;line-height:1.3;padding:18px 22px;border-radius:22px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 45%,transparent),rgba(236,72,153,.3));border:1px solid rgba(255,255,255,.2);box-shadow:0 0 50px -10px var(--c)}
-.gsv-q{font-size:clamp(17px,4vw,26px);font-weight:800;margin:0 0 14px}
-.gsv-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.gsv-opts span{display:flex;gap:8px;align-items:center;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.09);font-weight:700;font-size:clamp(13px,3vw,18px);transition:background .4s,opacity .4s,transform .4s}
-.gsv-opts span b{width:26px;height:26px;flex:none;border-radius:8px;display:grid;place-items:center;background:rgba(255,255,255,.14);font-size:12px}
-.gsv-opts.rev span{opacity:.4}
-.gsv-opts.rev span.ok{opacity:1;background:rgba(34,197,94,.3);transform:scale(1.04);box-shadow:0 0 0 2px #22c55e}
-.gsv-cd{position:absolute;right:7%;top:8%;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);font-size:28px;font-weight:900}
-.gsv-cd i{font-style:normal}
-.gsv-why{margin:14px 0 0;color:#d4d0f5;font-size:clamp(13px,3vw,18px)}
-.gsv-out{text-align:center;display:flex;flex-direction:column;align-items:center}
-.gsv-star{width:70px;height:70px;border-radius:50%;display:grid;place-items:center;font-size:30px;color:#facc15;background:rgba(250,204,21,.14);margin-bottom:14px}
-.gsv-big2{font-size:clamp(18px,4.6vw,30px);font-weight:900;line-height:1.35;margin:0 0 18px;max-width:22em}
-.gsv-endb{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-.gsv-cap{position:absolute;left:5%;right:5%;bottom:64px;z-index:3;text-align:center;pointer-events:none}
-.gsv-cap span{display:inline;padding:4px 10px;border-radius:9px;background:rgba(0,0,0,.66);font-size:clamp(13px,3vw,17px);line-height:1.7;-webkit-box-decoration-break:clone;box-decoration-break:clone;font-weight:600}
-.gsv-cap small{display:block;margin-top:4px;color:#a7f3d0;font-size:clamp(12px,2.7vw,15px);text-shadow:0 1px 4px #000}
+.gsv-stage{position:relative;aspect-ratio:16/10;border-radius:24px;overflow:hidden;background:#07061a;border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 70px -30px rgba(0,0,0,.95),0 0 0 1px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.08);isolation:isolate;color:#fff;-webkit-user-select:none;user-select:none}
+@media(max-width:560px){.gsv-stage{aspect-ratio:4/5}}
+.gsv-stage:fullscreen{aspect-ratio:auto;border-radius:0;width:100vw;height:100vh;border:0}
+.gsv-bg{position:absolute;inset:0;z-index:0;overflow:hidden;background:radial-gradient(120% 90% at 50% 120%,color-mix(in srgb,var(--c) 30%,transparent),transparent 60%),linear-gradient(160deg,#120f33,#06051a 70%)}
+.gsv-bg i{position:absolute;border-radius:50%;filter:blur(40px);opacity:.55;animation:gvFloat 16s ease-in-out infinite alternate}
+.gsv-bg i:nth-child(1){width:60%;aspect-ratio:1;left:-15%;top:-25%;background:color-mix(in srgb,var(--c) 70%,#6d28d9)}
+.gsv-bg i:nth-child(2){width:50%;aspect-ratio:1;right:-18%;top:20%;background:#db2777;opacity:.32;animation-duration:21s;animation-delay:-6s}
+.gsv-bg i:nth-child(3){width:45%;aspect-ratio:1;left:25%;bottom:-35%;background:#0891b2;opacity:.3;animation-duration:25s;animation-delay:-11s}
+.gsv-bg u{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.55) 1px,transparent 1.4px);background-size:46px 46px;opacity:.12;-webkit-mask:radial-gradient(70% 60% at 50% 45%,#000,transparent);mask:radial-gradient(70% 60% at 50% 45%,#000,transparent);animation:gvDrift 60s linear infinite}
+@keyframes gvFloat{to{transform:translate(8%,10%) scale(1.15)}}
+@keyframes gvDrift{to{background-position:460px 230px}}
+.gsv-top{position:absolute;left:0;right:0;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:12px 14px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.7);pointer-events:none}
+.gsv-brand i{color:#fde68a;margin-right:4px}
+.gsv-lvl{padding:3px 8px;border-radius:7px;background:rgba(255,255,255,.12)}
+.gsv-scene{position:absolute;inset:0;z-index:1}
+.gsv-sc{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:44px 7% 150px;animation:gvIn .6s cubic-bezier(.2,.8,.2,1) both}
+.gsv-sc.out{animation:gvOut .45s ease both;pointer-events:none}
+@keyframes gvIn{from{opacity:0;transform:translateY(22px) scale(.97);filter:blur(6px)}}
+@keyframes gvOut{to{opacity:0;transform:translateY(-16px) scale(1.03);filter:blur(6px)}}
+.gsv-sc>div{transform-origin:50% 50%}
+.vs{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .7s cubic-bezier(.2,.8,.2,1),background .4s,box-shadow .4s,filter .4s}
+.vs.on{opacity:1;transform:none}
+.v-tag{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);font-weight:800;font-size:clamp(11px,2.3vw,14px);margin-bottom:14px;backdrop-filter:blur(8px)}
+.v-tag i{color:var(--c)}
+.v-tag.c{align-self:center}
+/* intro */
+.v-intro{display:flex;flex-direction:column;align-items:center;text-align:center}
+.v-orb{position:relative;width:clamp(64px,15vw,96px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:clamp(26px,6vw,40px);background:radial-gradient(circle at 30% 30%,color-mix(in srgb,var(--c) 80%,#fff),var(--c) 60%,color-mix(in srgb,var(--c) 50%,#000));box-shadow:0 0 60px -6px var(--c);margin-bottom:16px;animation:gvBob 4s ease-in-out infinite}
+.v-orb b{position:absolute;inset:-12px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--c) 60%,transparent);animation:gvRing 3s ease-out infinite}
+.v-orb b+b{animation-delay:1.5s}
+@keyframes gvBob{50%{transform:translateY(-6px)}}
+@keyframes gvRing{from{transform:scale(.8);opacity:.9}to{transform:scale(1.5);opacity:0}}
+.v-chip{padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.12);font-weight:800;font-size:clamp(11px,2.3vw,13px);letter-spacing:.08em;text-transform:uppercase}
+.v-title{margin:12px 0 10px;font-size:clamp(28px,7.4vw,56px);font-weight:900;line-height:1.05;letter-spacing:-.03em}
+.v-title span{display:inline-block;background:linear-gradient(120deg,#fff 30%,color-mix(in srgb,var(--c) 55%,#fff));-webkit-background-clip:text;background-clip:text;color:transparent}
+.v-title.on span{animation:gvWord .7s cubic-bezier(.2,.9,.3,1.3) both;animation-delay:calc(var(--i)*90ms)}
+@keyframes gvWord{from{opacity:0;transform:translateY(.5em) rotate(4deg)}}
+.v-hook{font-size:clamp(15px,3.5vw,22px);line-height:1.45;color:#e9e6ff;max-width:30em;margin:0}
+/* story */
+.v-page{position:relative;padding:18px 20px;border-radius:22px;background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+.v-sent{margin:0 0 8px;font-size:clamp(15px,3.5vw,22px);line-height:1.5;font-weight:600;color:rgba(255,255,255,.55)}
+.v-sent:last-child{margin:0}
+.v-sent.cur{color:#fff;text-shadow:0 0 24px color-mix(in srgb,var(--c) 50%,transparent)}
+/* idea */
+.v-idea{display:flex;flex-direction:column}
+.v-tl{width:100%;margin-bottom:8px}
+.tl{width:100%;height:auto;overflow:visible}
+.tl text{fill:#fff;font:800 15px system-ui,sans-serif;text-anchor:middle}
+.tl-ax{stroke:rgba(255,255,255,.5);stroke-width:3;fill:none;stroke-linecap:round}
+.tl-now{stroke:#fde68a;stroke-width:2.5;stroke-dasharray:6 6}
+.tl-lb{fill:rgba(255,255,255,.65)!important;font-size:13px!important;letter-spacing:.12em}
+.tl-lb.now{fill:#fde68a!important}
+.tl-pt{fill:url(#tlg);stroke:#fff;stroke-width:3}
+.tl-pt.b{opacity:.7}
+.tl-pulse{fill:none;stroke:#22d3ee;stroke-width:3;transform-box:fill-box;transform-origin:center;animation:gvRing 1.8s ease-out infinite}
+.tl-draw{fill:none;stroke:url(#tlg);stroke-width:4;stroke-linecap:round;stroke-dasharray:800;stroke-dashoffset:800}
+.v-tl.on .tl-draw{animation:gvDraw 1.6s .3s ease forwards}
+.tl-bar{fill:url(#tlg);transform-box:fill-box;transform-origin:left;transform:scaleX(0)}
+.v-tl.on .tl-bar{animation:gvGrow 1.4s .3s cubic-bezier(.2,.8,.2,1) forwards}
+.tl-dot{fill:url(#tlg);opacity:0}
+.v-tl.on .tl-dot{animation:gvPop .5s cubic-bezier(.3,1.6,.5,1) forwards;animation-delay:calc(.3s + var(--i)*.15s)}
+.tl-fut{stroke:#f472b6;stroke-width:2.5;stroke-dasharray:5 5}
+.tl-chk{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.v-tl.on .tl-m{animation:gvPop .6s .2s both}
+@keyframes gvDraw{to{stroke-dashoffset:0}}
+@keyframes gvGrow{to{transform:scaleX(1)}}
+@keyframes gvPop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
+.tl-cap{text-align:center;font-weight:800;color:#a5f3fc;font-size:clamp(12px,2.6vw,15px);margin-top:-2px}
+.v-bigi{align-self:center;width:clamp(70px,16vw,110px);aspect-ratio:1;border-radius:28px;display:grid;place-items:center;font-size:clamp(30px,7vw,48px);background:linear-gradient(135deg,color-mix(in srgb,var(--c) 60%,transparent),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.2);margin-bottom:16px;box-shadow:0 0 60px -10px var(--c)}
+.v-sum{margin:0;font-size:clamp(16px,3.8vw,25px);line-height:1.45;font-weight:800;text-align:center;padding:14px 16px;border-radius:20px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.1)}
+/* uses */
+.v-use{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);margin-bottom:8px}
+.v-use>b{width:30px;height:30px;flex:none;border-radius:10px;display:grid;place-items:center;background:var(--c);color:#0b0820;font-weight:900}
+.v-use strong{display:block;font-size:clamp(14px,3.1vw,19px)}
+.v-use em{font-style:normal;color:#d4d0f5;font-size:clamp(13px,2.8vw,17px)}
+.v-use.cur,.v-exr.cur,.v-frow.cur{background:color-mix(in srgb,var(--c) 22%,rgba(255,255,255,.06));border-color:color-mix(in srgb,var(--c) 60%,transparent);box-shadow:0 10px 30px -14px var(--c);transform:scale(1.02)}
+/* formula */
+.v-frow{display:flex;gap:12px;align-items:flex-start;margin-bottom:10px;padding:10px;border-radius:16px;border:1px solid transparent}
+.v-fk{width:34px;height:34px;flex:none;border-radius:11px;display:grid;place-items:center;background:var(--k);color:#06101a;box-shadow:0 0 22px -4px var(--k)}
+.v-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.v-chips span{padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.12);font-weight:800;font-size:clamp(12px,2.8vw,17px)}
+.v-frow.on .v-chips span{animation:gvFly .55s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--j)*140ms)}
+@keyframes gvFly{from{opacity:0;transform:translateX(-24px) scale(.6)}}
+.v-chips i{font-style:normal;color:var(--k);font-weight:900}
+.v-frow em{display:block;font-style:normal;margin-top:6px;color:#d4d0f5;font-size:clamp(13px,2.8vw,17px)}
+/* morph */
+.v-morph{display:flex;flex-direction:column;align-items:center}
+.v-mos{position:relative;width:100%;min-height:clamp(150px,30vw,210px);perspective:900px}
+.v-mo{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;border-radius:24px;opacity:0!important;transform:rotateX(70deg) scale(.9)!important;transition:opacity .5s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.v-mo.show{opacity:1!important;transform:none!important}
+.v-mo.k0{background:linear-gradient(150deg,rgba(34,197,94,.3),rgba(34,197,94,.06));border:1px solid rgba(34,197,94,.55)}
+.v-mo.k1{background:linear-gradient(150deg,rgba(244,63,94,.3),rgba(244,63,94,.06));border:1px solid rgba(244,63,94,.55)}
+.v-mo.k2{background:linear-gradient(150deg,rgba(56,189,248,.3),rgba(56,189,248,.06));border:1px solid rgba(56,189,248,.55)}
+.v-mok{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:26px;font-weight:900;background:rgba(255,255,255,.16);margin-bottom:10px}
+.v-mo p{margin:0;font-size:clamp(18px,4.4vw,30px);font-weight:800;line-height:1.3}
+.v-mo small{margin-top:8px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.v-mdots{display:flex;gap:8px;margin-top:14px}
+.v-mdots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.2);opacity:1;transform:none}
+.v-mdots i.k0.on{background:#22c55e}.v-mdots i.k1.on{background:#f43f5e}.v-mdots i.k2.on{background:#38bdf8}
+/* examples */
+.v-exr{display:flex;gap:12px;align-items:center;padding:11px 14px;border-radius:15px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);border-left:4px solid var(--k);margin-bottom:9px;font-size:clamp(15px,3.3vw,21px);font-weight:700}
+.v-exr b{color:var(--k);font-size:1.2em;width:18px;text-align:center}
+.v-exr span{flex:1}
+.v-exr>i{opacity:0;color:var(--c);transition:opacity .3s}
+.v-exr.cur>i{opacity:1;animation:gvBeat .8s ease-in-out infinite}
+@keyframes gvBeat{50%{transform:scale(1.25)}}
+/* mistakes */
+.v-mkr{margin-bottom:12px}
+.v-w,.v-r{display:flex;gap:10px;align-items:center;font-size:clamp(14px,3.2vw,20px);padding:6px 12px;border-radius:12px}
+.v-w{color:#fda4af}.v-w i{color:#f43f5e}
+.v-w s{text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:transparent;transition:text-decoration-color .6s .5s}
+.v-w.on s{text-decoration-color:#f43f5e}
+.v-w.cur{animation:gvShake .5s .2s}
+@keyframes gvShake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.v-r{color:#bbf7d0;font-weight:800}.v-r i{color:#22c55e}
+.v-r.cur{background:rgba(34,197,94,.14);box-shadow:0 0 0 1px rgba(34,197,94,.45)}
+/* trick */
+.v-mn{display:flex;flex-direction:column;align-items:center;text-align:center}
+.v-brain{position:relative;width:70px;height:70px;border-radius:50%;display:grid;place-items:center;font-size:30px;color:#f0abfc;background:rgba(240,171,252,.14);margin-bottom:12px}
+.v-brain b{position:absolute;width:6px;height:6px;border-radius:50%;background:#fde68a;animation:gvSpark 2.4s ease-in-out infinite}
+.v-brain b:nth-of-type(1){top:-4px;left:30px}.v-brain b:nth-of-type(2){right:-6px;top:24px;animation-delay:.8s}.v-brain b:nth-of-type(3){left:-6px;bottom:10px;animation-delay:1.6s}
+@keyframes gvSpark{50%{transform:scale(2);opacity:.2}}
+.v-mnb{font-size:clamp(20px,4.8vw,34px);font-weight:900;line-height:1.3;padding:18px 22px;border-radius:24px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 45%,transparent),rgba(236,72,153,.3));border:1px solid rgba(255,255,255,.22);box-shadow:0 0 60px -12px var(--c)}
+.v-mnb.on{animation:gvGlow 3s ease-in-out infinite}
+@keyframes gvGlow{50%{box-shadow:0 0 80px -6px var(--c)}}
+/* quick check */
+.v-q{font-size:clamp(17px,4vw,26px);font-weight:800;margin:0 0 14px}
+.v-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.v-opts span{display:flex;gap:8px;align-items:center;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.1);font-weight:700;font-size:clamp(13px,2.9vw,18px);transition:background .4s,opacity .4s,transform .4s,box-shadow .4s}
+.v-opts span b{width:26px;height:26px;flex:none;border-radius:8px;display:grid;place-items:center;background:rgba(255,255,255,.14);font-size:12px}
+.v-opts.rev span{opacity:.35}
+.v-opts.rev span.ok{opacity:1;background:rgba(34,197,94,.3);transform:scale(1.05);box-shadow:0 0 0 2px #22c55e,0 12px 30px -10px #22c55e}
+.v-cd{position:absolute;right:7%;top:46px;width:64px;height:64px;display:grid;place-items:center}
+.v-cd svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.v-cd circle{fill:rgba(0,0,0,.3);stroke:rgba(255,255,255,.15);stroke-width:4}
+.v-cd circle.p{fill:none;stroke:#fde68a;stroke-dasharray:119.4;stroke-dashoffset:calc(119.4 * (1 - var(--p,1)));transition:stroke-dashoffset .2s linear}
+.v-cd i{position:relative;font-style:normal;font-size:28px;font-weight:900}
+.v-cd.on:not(.cur){opacity:0}
+.v-why{margin:14px 0 0;color:#d4d0f5;font-size:clamp(13px,2.9vw,18px)}
+/* recap */
+.v-out{display:flex;flex-direction:column;align-items:center;text-align:center}
+.v-star{width:74px;height:74px;border-radius:50%;display:grid;place-items:center;font-size:32px;color:#facc15;background:rgba(250,204,21,.14);margin-bottom:14px;box-shadow:0 0 50px -8px #facc15}
+.v-star.on{animation:gvSpinIn 1s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes gvSpinIn{from{transform:rotate(-180deg) scale(.2)}}
+.v-big2{font-size:clamp(18px,4.4vw,30px);font-weight:900;line-height:1.35;margin:0 0 18px;max-width:22em}
+.v-endb{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+/* Luna, captions, controls */
+.gsv-luna{position:absolute;left:14px;bottom:78px;z-index:3;width:40px;height:40px;opacity:0;transition:opacity .4s;pointer-events:none}
+.gsv-stage.started .gsv-luna{opacity:1}
+.gsv-luna span{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;font-size:16px;background:linear-gradient(135deg,#a78bfa,#ec4899);box-shadow:0 0 0 calc(2px + var(--lv,0)*9px) rgba(167,139,250,.35),0 6px 18px rgba(0,0,0,.4);transition:box-shadow .08s}
+.gsv-luna b{position:absolute;inset:-6px;border-radius:50%;border:1.5px solid rgba(236,72,153,.6);opacity:0}
+.gsv-stage.talk .gsv-luna b{animation:gvRing 2s ease-out infinite}
+.gsv-stage.talk .gsv-luna b+b{animation-delay:1s}
+.gsv-cap{position:absolute;left:64px;right:5%;bottom:76px;z-index:3;text-align:center;pointer-events:none}
+.gsv-cap span{display:inline;padding:4px 10px;border-radius:10px;background:rgba(5,4,20,.72);font-size:clamp(13px,2.9vw,17px);line-height:1.75;-webkit-box-decoration-break:clone;box-decoration-break:clone;font-weight:600;backdrop-filter:blur(6px)}
+.gsv-cap span i{font-style:normal;color:rgba(255,255,255,.55);transition:color .15s}
+.gsv-cap span i.on{color:#fff}
+.gsv-cap small{display:block;margin-top:4px;color:#a7f3d0;font-size:clamp(12px,2.6vw,15px);text-shadow:0 1px 4px #000}
 .gsv-cap small:empty{display:none}
-.gsv-big-play{position:absolute;z-index:4;left:50%;top:44%;transform:translate(-50%,-50%);width:78px;height:78px;border-radius:50%!important;background:linear-gradient(135deg,#f43f5e,#8b5cf6)!important;font-size:28px;display:grid;place-items:center;box-shadow:0 0 0 12px rgba(255,255,255,.1),0 14px 40px rgba(0,0,0,.6);transition:opacity .3s,transform .3s}
-.gsv-big-play i{margin-left:4px}
-.gsv-stage.on .gsv-big-play,.gsv-stage.playing .gsv-big-play{opacity:0;pointer-events:none;transform:translate(-50%,-50%) scale(.8)}
-.gsv-stage:not(.playing) .gsv-scene{filter:saturate(.9)}
-.gsv-bar{position:absolute;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;gap:4px;padding:8px 10px;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.gsv-big{position:absolute;z-index:4;left:50%;top:46%;transform:translate(-50%,-50%);width:86px;height:86px;border-radius:50%!important;background:linear-gradient(135deg,#f43f5e,#8b5cf6)!important;font-size:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 0 0 12px rgba(255,255,255,.1),0 0 0 24px rgba(255,255,255,.05),0 16px 44px rgba(0,0,0,.6);transition:opacity .3s,transform .3s;animation:gvBreath 2.4s ease-in-out infinite}
+.gsv-big i{margin-left:4px}
+.gsv-big small{font-size:10px;font-weight:800;letter-spacing:.06em;opacity:.85}
+@keyframes gvBreath{50%{box-shadow:0 0 0 16px rgba(255,255,255,.12),0 0 0 32px rgba(255,255,255,.04),0 16px 44px rgba(0,0,0,.6)}}
+.gsv-stage.started .gsv-big{opacity:0;pointer-events:none;transform:translate(-50%,-50%) scale(.7)}
+.gsv-stage.started:not(.on):not(.end) .gsv-big{opacity:.92;pointer-events:auto;transform:translate(-50%,-50%) scale(.85)}
+.gsv-stage:not(.started) .gsv-sc{filter:brightness(.75)}
+@media(min-width:700px){.gsv-sc{padding-bottom:128px}}
+.gsv-stage:not(.started) .gsv-sc,.gsv-stage:not(.cc) .gsv-sc{padding-bottom:96px}
+.gsv-stage.wait .gsv-luna span{animation:gvBeat .8s infinite}
+.gsv-bar{position:absolute;left:0;right:0;bottom:0;z-index:5;padding:18px 10px 8px;background:linear-gradient(transparent,rgba(3,2,14,.88))}
+.gsv-seek{position:relative;height:20px;cursor:pointer;margin:0 6px;touch-action:none}
+.gsv-track{position:absolute;left:0;right:0;top:8px;height:4px;display:flex;gap:3px}
+.gsv-track i{flex:1;border-radius:3px;background:rgba(255,255,255,.22)}
+#gsv-fill{position:absolute;left:0;top:8px;height:4px;border-radius:3px;background:linear-gradient(90deg,#22d3ee,var(--c),#f472b6);width:0;pointer-events:none}
+#gsv-knob{position:absolute;top:4px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#fff;box-shadow:0 0 10px var(--c);left:0;pointer-events:none}
+.gsv-ctl{display:flex;align-items:center;gap:2px}
 .gsv-b{width:38px;height:38px;flex:none;border-radius:11px!important;display:grid;place-items:center;color:#fff;font-size:14px}
+.gsv-b:active{transform:scale(.9)}
 .gsv-b.gsv-t{width:auto;padding:0 8px!important;font-weight:800;font-size:12.5px}
 .gsv-b.on{color:#a7f3d0}
-.gsv-prog{flex:1;display:flex;gap:3px;align-items:center;min-width:0}
-.gsv-prog button{flex:1;height:22px;display:flex;align-items:center;padding:0!important}
-.gsv-prog button::before{content:"";position:absolute}
-.gsv-prog button{position:relative}
-.gsv-prog button::after{content:"";position:absolute;left:0;right:0;top:9px;height:4px;border-radius:3px;background:rgba(255,255,255,.22)}
-.gsv-prog button i{position:absolute;left:0;top:9px;height:4px;border-radius:3px;background:#fff;z-index:1;width:0;transition:width .5s}
-.gsv-prog button.done i{width:100%!important}
+.gsv-time{font-size:12px;font-weight:700;color:rgba(255,255,255,.8);margin-left:4px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gsv-sn{flex:1;min-width:0;font-size:12px;color:rgba(255,255,255,.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 8px}
+@media(max-width:420px){.gsv-sn{display:none}.gsv-time{flex:1}}
+@media(max-width:340px){.gsv-b{width:32px}.gsv-time{font-size:11px}}
 .gsv-scn{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:10px;padding-bottom:4px}
 .gsv-scn::-webkit-scrollbar{display:none}
 .gsv-scn button{flex:none;display:flex;gap:6px;align-items:center;height:34px;padding:0 11px!important;border-radius:11px!important;background:rgba(255,255,255,.05)!important;border:1px solid rgba(255,255,255,.08)!important;font-size:12.5px;font-weight:750;color:#c4c7e4}
 .gsv-scn button b{font-size:11px;color:#8f93b8}
 .gsv-scn button.on{background:rgba(167,139,250,.2)!important;border-color:#a78bfa!important;color:#fff}
-@media(prefers-reduced-motion:reduce){#gs *{animation:none!important;transition:none!important}.gsv-s{opacity:1;transform:none}}
+.gsv-note{color:#a9acd0;font-size:13px;margin:6px 0 0}
+.gsv-note:empty{display:none}
+.gs-burst.in{top:45%}
+@media(prefers-reduced-motion:reduce){#gs *{animation:none!important;transition:none!important}.vs{transition:none;transform:none}.v-mo{transition:none}}
 @media(min-width:900px){.gs-wrap{padding-top:22px}.gs-tools{gap:12px}}
 `;
         D.head.appendChild(s);
