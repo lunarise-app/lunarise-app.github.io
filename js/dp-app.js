@@ -337,7 +337,7 @@
             '<div class="dp-est" id="dp-est"></div>' +
             '<button class="dp-btn big" data-a="go-time">Build my path</button><p class="dp-fine">The timer runs while the app is open. When time is up, you rest until tomorrow.</p></div>';
         var cr = $('dp-cr');
-        function est(m) { $('dp-cv').textContent = m + ' min'; var n = nTasks(m); $('dp-est').innerHTML = '<span>🗺️ <b>' + n + '</b> tasks</span><span>🎁 <b>' + Math.floor((n - 1) / 3) + '</b> chests</span><span>⚡ up to <b>' + n * 45 + '</b> XP</span>'; Array.prototype.forEach.call(D.querySelectorAll('.dp-time'), function (b) { b.classList.toggle('on', +b.dataset.m === m); }); }
+        function est(m) { $('dp-cv').textContent = m + ' min'; var n = nTasks(m); $('dp-est').innerHTML = '<span>🗺️ <b>' + n + '</b> tasks</span><span>🎁 <b>' + Math.floor((n - 1) / 3) + '</b> chest' + (Math.floor((n - 1) / 3) === 1 ? '' : 's') + '</span><span>⚡ up to <b>' + n * 45 + '</b> XP</span>'; Array.prototype.forEach.call(D.querySelectorAll('.dp-time'), function (b) { b.classList.toggle('on', +b.dataset.m === m); }); }
         cr.oninput = function () { est(+cr.value); }; est(last);
     }
 
