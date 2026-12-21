@@ -1490,7 +1490,7 @@
             try { if (typeof shStopAll === 'function') shStopAll(); } catch (e) { } try { if (typeof luxStop === 'function') luxStop(); } catch (e) { } try { if (typeof rdStop === 'function') rdStop(); } catch (e) { }
         }
         function certReset() { cert.set = 0; cert.qi = 0; cert.ans = {}; cert.checked = false; cert.recText = ''; }
-        function certTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+        function certTop() { try { window.LRGL && LRGL.busy(700); } catch (e) { } window.scrollTo(0, 0); }   // jump, not glide: a smooth scroll over freshly drawn cards stutters on tablets
         function certGo(exam) { certStopAll(); cert.exam = exam; cert.skill = null; certReset(); renderCert(); certTop(); }
         function certSkill(skill) {
             certStopAll(); cert.skill = skill; cert.vxOpen = skill === 'speaking'; certReset(); if (skill === 'listening') lx.stage = 'menu'; if (skill === 'reading') rd.stage = 'menu'; if (skill === 'reading') rd.stage = 'menu'; renderCert(); certTop();
