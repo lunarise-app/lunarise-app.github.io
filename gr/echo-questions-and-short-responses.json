@@ -1,0 +1,494 @@
+{
+  "id": "echo-questions-and-short-responses",
+  "title": "Echo questions and short responses",
+  "level": "B2",
+  "cat": "Questions",
+  "summary": "Echo questions (Did you? Is she? You did what?) and short responses (Yes, I have. I hope so. I'm afraid not.) show interest, surprise or a quick answer without repeating the whole sentence.",
+  "teacher": [
+    "Good listeners do not just stay silent; they react. When a friend says, 'I've just got engaged!', a native speaker rarely says 'That is interesting information.' They say, 'Have you? That's wonderful!' These tiny reactions, called echo questions and short responses, are the secret glue of English conversation. They show you are listening, they keep the other person talking, and they make you sound relaxed and fluent.",
+    "Echo questions repeat the auxiliary and pronoun from what the other person said, as a question. They mean 'Really?' and show interest or surprise. 'I'm moving to Canada.' 'Are you?' 'She doesn't eat chocolate.' 'Doesn't she?' There is also a second type, used when you didn't hear or can't believe something: you repeat part of the sentence and replace the surprising part with a wh- word. 'I paid five hundred pounds for it.' 'You paid how much?'",
+    "Building them is simple. Find the helper verb: be, have, do, can, will and so on. If there isn't one, use do, does or did. Keep the same polarity as the statement: positive stays positive, negative stays negative. 'I can't swim.' 'Can't you?' Then use the right pronoun: 'Tom has left.' 'Has he?' Short answers follow the same logic: 'Have you finished?' 'Yes, I have.' 'No, I haven't.'",
+    "There are also short responses with so and not after verbs like think, hope, expect, suppose and be afraid. 'Will it rain?' 'I hope not.' 'Is she coming?' 'I think so.' 'Did we win?' 'I'm afraid not.' Notice the negative patterns: we say 'I don't think so' more often than 'I think not', but 'I hope not', not 'I don't hope so'. Intonation matters too: a rising echo question sounds interested, while a falling one can sound doubtful or even sarcastic.",
+    "Your homework is fun: in your next English conversation, or even while watching a series, react to five statements with echo questions. 'Did he? Really?' 'Is it? I had no idea!' Also use 'I hope so' and 'I'm afraid not' instead of long answers. You'll notice people talk to you more, and you'll feel more like a native speaker. You will? Excellent!"
+  ],
+  "uses": [
+    {
+      "t": "Showing interest",
+      "d": "An echo question with rising intonation means 'Really? Tell me more.'",
+      "e": "'I've started learning Japanese.' 'Have you? How's it going?'"
+    },
+    {
+      "t": "Showing surprise or disbelief",
+      "d": "Repeat the sentence with a wh- word in place of the surprising part.",
+      "e": "'He bought a horse.' 'He bought a what?'"
+    },
+    {
+      "t": "Short answers",
+      "d": "Answer yes/no questions with Yes/No + subject + auxiliary.",
+      "e": "'Can you drive?' 'Yes, I can.'"
+    },
+    {
+      "t": "Responses with so / not",
+      "d": "After think, hope, expect, suppose and be afraid.",
+      "e": "'Is the shop still open?' 'I think so.'"
+    },
+    {
+      "t": "Agreeing or confirming",
+      "d": "Short statements with a stressed auxiliary confirm something.",
+      "e": "'You look tired.' 'I am. I worked all night.'"
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Positive statement → positive echo: auxiliary + pronoun?",
+      "e": "'I've won a prize.' 'Have you? Congratulations!'"
+    },
+    {
+      "k": "-",
+      "f": "Negative statement → negative echo: auxiliary + n't + pronoun? / I hope not. / I'm afraid not.",
+      "e": "'Sam isn't coming.' 'Isn't he? Why not?'"
+    },
+    {
+      "k": "?",
+      "f": "Disbelief echo: Subject + verb + wh- word? (e.g. You did what?)",
+      "e": "'We're leaving at four a.m.' 'We're leaving when?'"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "Statement / Question",
+      "Response"
+    ],
+    "rows": [
+      [
+        "Echo (be)",
+        "I'm a vegan.",
+        "Are you?"
+      ],
+      [
+        "Echo (do)",
+        "She hates coffee.",
+        "Does she?"
+      ],
+      [
+        "Echo (did)",
+        "We didn't win.",
+        "Didn't you?"
+      ],
+      [
+        "Short answer",
+        "Have you eaten?",
+        "Yes, I have. / No, I haven't."
+      ],
+      [
+        "think so",
+        "Is it far?",
+        "I think so. / I don't think so."
+      ],
+      [
+        "hope",
+        "Will it snow?",
+        "I hope so. / I hope not."
+      ],
+      [
+        "be afraid",
+        "Is there any cake left?",
+        "I'm afraid not."
+      ]
+    ]
+  },
+  "signals": [
+    "Are you?",
+    "Did you?",
+    "Have you?",
+    "Really?",
+    "I think so",
+    "I hope not",
+    "I'm afraid not",
+    "I suppose so",
+    "You did what?"
+  ],
+  "examples": {
+    "pos": [
+      "'I've just passed my driving test.' 'Have you? Well done!'",
+      "'My cousin works for NASA.' 'Does she? That's amazing.'",
+      "'Will the shop be open on Sunday?' 'I think so.'",
+      "'Are you coming to the party?' 'Yes, I am.'",
+      "'They're getting married in June.' 'Are they? How lovely!'",
+      "'Do you think we'll finish on time?' 'I hope so.'",
+      "'I was in Paris last week.' 'Were you? I didn't know that.'"
+    ],
+    "neg": [
+      "'I don't drink tea.' 'Don't you? I thought everyone in England did.'",
+      "'Is there any milk left?' 'I'm afraid not.'",
+      "'Will it rain during the match?' 'I hope not.'",
+      "'Can you come on Friday?' 'No, I can't, sorry.'",
+      "'He hasn't called me back.' 'Hasn't he? That's strange.'",
+      "'Is the train delayed?' 'I don't think so.'",
+      "'We didn't get the contract.' 'Didn't we? What a shame.'"
+    ],
+    "q": [
+      "A: I'm moving to Australia. B: Are you? When?",
+      "A: She paid three thousand dollars for that bag. B: She paid how much?",
+      "A: I met the president yesterday. B: You met who?",
+      "A: The meeting's been cancelled. B: Has it? Why?",
+      "A: I've quit my job. B: You've done what?",
+      "A: My parents can't use a smartphone. B: Can't they? Not even for calls?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "'I live in Rome.' 'Do I?'",
+      "r": "'I live in Rome.' 'Do you?'",
+      "why": "Change the pronoun to refer to the speaker: you."
+    },
+    {
+      "w": "'She's a doctor.' 'Does she?'",
+      "r": "'She's a doctor.' 'Is she?'",
+      "why": "Echo the same auxiliary: be."
+    },
+    {
+      "w": "'I went to Spain.' 'Do you?'",
+      "r": "'I went to Spain.' 'Did you?'",
+      "why": "Past statement: echo with did."
+    },
+    {
+      "w": "'He can't swim.' 'Can he?'",
+      "r": "'He can't swim.' 'Can't he?'",
+      "why": "Echo questions keep the same polarity."
+    },
+    {
+      "w": "'Will it rain?' 'I don't hope so.'",
+      "r": "'Will it rain?' 'I hope not.'",
+      "why": "With hope, the negative is I hope not."
+    },
+    {
+      "w": "'Is he coming?' 'I think yes.'",
+      "r": "'Is he coming?' 'I think so.'",
+      "why": "Use so after think, not yes."
+    },
+    {
+      "w": "'Have you finished?' 'Yes, I finished.'",
+      "r": "'Have you finished?' 'Yes, I have.'",
+      "why": "Short answers repeat the auxiliary."
+    },
+    {
+      "w": "'Are you tired?' 'Yes, I'm.'",
+      "r": "'Are you tired?' 'Yes, I am.'",
+      "why": "Don't contract in a positive short answer."
+    },
+    {
+      "w": "'Is there any bread?' 'I'm afraid no.'",
+      "r": "'Is there any bread?' 'I'm afraid not.'",
+      "why": "The fixed phrase is I'm afraid not."
+    },
+    {
+      "w": "'My brother is a pilot.' 'Is your brother?'",
+      "r": "'My brother is a pilot.' 'Is he?'",
+      "why": "Use a pronoun in echo questions."
+    },
+    {
+      "w": "'I've bought a boat.' 'You've bought what thing?'",
+      "r": "'I've bought a boat.' 'You've bought a what?'",
+      "why": "Replace the surprising word with a / what alone."
+    },
+    {
+      "w": "'Do you like jazz?' 'Yes, I like.'",
+      "r": "'Do you like jazz?' 'Yes, I do.'",
+      "why": "Short answers use the auxiliary, not the main verb alone."
+    },
+    {
+      "w": "'They've moved house.' 'Did they?'",
+      "r": "'They've moved house.' 'Have they?'",
+      "why": "Present perfect statement: echo with have."
+    },
+    {
+      "w": "'Is the museum free?' 'I suppose yes.'",
+      "r": "'Is the museum free?' 'I suppose so.'",
+      "why": "Suppose is followed by so."
+    },
+    {
+      "w": "'Can you help?' 'No, I can.'",
+      "r": "'Can you help?' 'No, I can't.'",
+      "why": "No must be followed by a negative auxiliary."
+    },
+    {
+      "w": "'I don't like cats.' 'Do you?'",
+      "r": "'I don't like cats.' 'Don't you?'",
+      "why": "Negative statement takes a negative echo."
+    },
+    {
+      "w": "'Will you be there?' 'I expect.'",
+      "r": "'Will you be there?' 'I expect so.'",
+      "why": "Expect needs so in a short response."
+    },
+    {
+      "w": "'Your sister had a baby last week.' 'Had she?'",
+      "r": "'Your sister had a baby last week.' 'Did she?'",
+      "why": "Had is a main verb here (gave birth), so echo with did."
+    },
+    {
+      "w": "'Was the film good?' 'Yes, it is.'",
+      "r": "'Was the film good?' 'Yes, it was.'",
+      "why": "Keep the same tense as the question."
+    },
+    {
+      "w": "'Did they win?' 'I think not so.'",
+      "r": "'Did they win?' 'I don't think so.'",
+      "why": "The natural negative is I don't think so."
+    }
+  ],
+  "tips": [
+    "Echo = copy the helper, change the pronoun, keep the polarity, add a question mark.",
+    "Use 'I hope not' and 'I'm afraid not', but 'I don't think so'.",
+    "Rising intonation = interested; falling intonation = doubtful.",
+    "To show disbelief, repeat the sentence and swap the shocking bit for what, who, where or how much."
+  ],
+  "compare": [
+    {
+      "a": "'I'm leaving tomorrow.' 'Are you?'",
+      "b": "'I'm leaving tomorrow.' 'You're leaving when?'",
+      "n": "The first shows interest; the second shows surprise about one detail."
+    },
+    {
+      "a": "'Is it serious?' 'I hope not.'",
+      "b": "'Is it serious?' 'I'm afraid so.'",
+      "n": "Hope not = you wish it isn't; afraid so = it is, unfortunately."
+    },
+    {
+      "a": "'Did you win?' 'Yes, I did.'",
+      "b": "'You won?' 'I did!'",
+      "n": "A short answer versus an emphatic confirmation."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "'I've just bought a new car.' '___ That's great!'",
+      "o": [
+        "Did you?",
+        "Have you?",
+        "Do you?",
+        "Are you?"
+      ],
+      "a": 1,
+      "why": "Present perfect: echo with have."
+    },
+    {
+      "q": "'She doesn't like football.' '___'",
+      "o": [
+        "Doesn't she?",
+        "Does she not like?",
+        "Does she?",
+        "Isn't she?"
+      ],
+      "a": 0,
+      "why": "Negative statement: negative echo."
+    },
+    {
+      "q": "'Will it snow tomorrow?' (You don't want snow.) '___'",
+      "o": [
+        "I don't hope so.",
+        "I hope no.",
+        "I hope not.",
+        "I'm hoping not so."
+      ],
+      "a": 2,
+      "why": "With hope, the negative is I hope not."
+    },
+    {
+      "q": "'Is the bank open?' (You believe it is.) '___'",
+      "o": [
+        "I think yes.",
+        "I think it.",
+        "I think so yes.",
+        "I think so."
+      ],
+      "a": 3,
+      "why": "Think + so."
+    },
+    {
+      "q": "'Have you read the report?' '___'",
+      "o": [
+        "Yes, I have.",
+        "Yes, I read.",
+        "Yes, I've.",
+        "Yes, I did have."
+      ],
+      "a": 0,
+      "why": "Short answer: Yes + I + have."
+    },
+    {
+      "q": "'We went to Iceland last month.' '___'",
+      "o": [
+        "Do you?",
+        "Did you?",
+        "Went you?",
+        "Have you?"
+      ],
+      "a": 1,
+      "why": "Past simple: echo with did."
+    },
+    {
+      "q": "'Is there any coffee left?' (Unfortunately, there isn't.) '___'",
+      "o": [
+        "I'm afraid no.",
+        "I'm afraid not so.",
+        "I'm afraid not.",
+        "I'm not afraid."
+      ],
+      "a": 2,
+      "why": "The fixed phrase is I'm afraid not."
+    },
+    {
+      "q": "'He spent ten thousand on a watch.' '___'",
+      "o": [
+        "He spent how much thing?",
+        "How much he spent?",
+        "Did he spent?",
+        "He spent how much?"
+      ],
+      "a": 3,
+      "why": "Disbelief echo: repeat and replace with how much."
+    },
+    {
+      "q": "'My parents are visiting.' '___'",
+      "o": [
+        "Are they?",
+        "Are your parents?",
+        "Do they?",
+        "Is it?"
+      ],
+      "a": 0,
+      "why": "Be + pronoun they."
+    },
+    {
+      "q": "'Can you swim?' (You can't.) '___'",
+      "o": [
+        "No, I can.",
+        "No, I can't.",
+        "Yes, I can't.",
+        "No, I don't."
+      ],
+      "a": 1,
+      "why": "No + negative auxiliary."
+    },
+    {
+      "q": "'Is the test difficult?' (Unfortunately, yes.) '___'",
+      "o": [
+        "I hope so.",
+        "I'm afraid not.",
+        "I'm afraid so.",
+        "I think not so."
+      ],
+      "a": 2,
+      "why": "I'm afraid so = yes, unfortunately."
+    },
+    {
+      "q": "'Lucy owns two horses.' '___'",
+      "o": [
+        "Has she?",
+        "Is she?",
+        "Did she?",
+        "Does she?"
+      ],
+      "a": 3,
+      "why": "Present simple main verb: echo with does."
+    },
+    {
+      "q": "'They won't be late.' '___'",
+      "o": [
+        "Won't they?",
+        "Will they?",
+        "Don't they?",
+        "Aren't they?"
+      ],
+      "a": 0,
+      "why": "Negative will: Won't they?"
+    },
+    {
+      "q": "'Are you hungry?' '___'",
+      "o": [
+        "Yes, I'm.",
+        "Yes, I am.",
+        "Yes, am I.",
+        "Yes, I do."
+      ],
+      "a": 1,
+      "why": "Positive short answers aren't contracted."
+    },
+    {
+      "q": "'Did the team win?' (You believe they didn't.) '___'",
+      "o": [
+        "I think not so.",
+        "I don't think.",
+        "I don't think so.",
+        "I not think so."
+      ],
+      "a": 2,
+      "why": "The natural negative is I don't think so."
+    },
+    {
+      "q": "'I met Leonardo DiCaprio!' '___'",
+      "o": [
+        "Did you met who?",
+        "Who you met?",
+        "You did meet who?",
+        "You met who?"
+      ],
+      "a": 3,
+      "why": "Disbelief echo: You met who?"
+    },
+    {
+      "q": "Which echo question sounds interested?",
+      "o": [
+        "Rising: 'Have you?'",
+        "Falling: 'Have you.'",
+        "Silent",
+        "Whispered 'No.'"
+      ],
+      "a": 0,
+      "why": "Rising intonation shows real interest."
+    },
+    {
+      "q": "'Was the hotel nice?' '___'",
+      "o": [
+        "Yes, it is.",
+        "Yes, it was.",
+        "Yes, it did.",
+        "Yes, was it."
+      ],
+      "a": 1,
+      "why": "Keep the tense: was."
+    },
+    {
+      "q": "'Will you be at the conference?' (Probably yes.) '___'",
+      "o": [
+        "I expect.",
+        "I expect yes.",
+        "I expect so.",
+        "I expect it."
+      ],
+      "a": 2,
+      "why": "Expect + so."
+    },
+    {
+      "q": "'I can't find my passport.' '___ Where did you last see it?'",
+      "o": [
+        "Can you?",
+        "Do you?",
+        "Can't I?",
+        "Can't you?"
+      ],
+      "a": 3,
+      "why": "Negative statement, pronoun changes to you."
+    }
+  ],
+  "video": {
+    "hook": "Want to sound like a native in just two words? 'Have you?' 'Did she?' Let's learn the magic of echoes!",
+    "story": "Imagine a parrot named Echo. Its owner says, 'I've won the lottery!' Echo squawks, 'Have you?' The owner says, 'I don't believe it!' Echo squawks, 'Don't you?' Echo never repeats the whole sentence, just the helper and the pronoun, and it always keeps the same mood. That's why everyone thinks Echo is the best listener in town.",
+    "mnemonic": "Copy the helper, flip the pronoun, keep the mood.",
+    "outro": "Echo to show interest, short answers to save time. Really? Yes, really!"
+  }
+}

@@ -1,0 +1,486 @@
+{
+  "id": "inversion-with-so-and-such",
+  "title": "Inversion with so and such",
+  "level": "C1",
+  "cat": "Advanced & emphasis",
+  "summary": "In formal English, so + adjective/adverb or such + be can start a sentence with inversion to stress an extreme degree and its result: So strong was the wind that trees fell.",
+  "teacher": [
+    "You already know 'The wind was so strong that trees fell' and 'The demand was such that tickets sold out in minutes.' Now imagine a news presenter or a novelist describing the same events: 'So strong was the wind that trees fell across the motorway.' 'Such was the demand that tickets sold out in minutes.' The facts are identical, but the effect is far more dramatic. This is inversion with so and such, a powerful C1 tool for formal writing and storytelling.",
+    "The meaning is the same as the ordinary so ... that and such ... that structures: there is an extreme degree of something, and a result follows. What changes is the focus. By moving so + adjective or such to the very front, you put the spotlight on how extreme the situation was before you reveal the result. It is common in newspapers, literature, speeches and academic texts.",
+    "There are two main patterns. Pattern one: So + adjective + be + subject + that-clause. 'So popular was the exhibition that it was extended for a month.' With an adverb or a main verb, use an auxiliary: So + adverb + auxiliary + subject + verb + that-clause. 'So quickly did the fire spread that the building was lost.' Pattern two: Such + be + subject + that-clause. 'Such was her talent that she won a scholarship at fifteen.' Here such means 'so great'.",
+    "Be careful with the details. With such inversion, the subject is usually a noun phrase like the demand, his anger, the impact, her influence, and the verb be agrees with it: 'Such were the risks that...' when the subject is plural. Don't add a or an after such in this pattern: 'Such was the noise', not 'Such a was the noise'. With so, don't forget the inversion: 'So tired I was that...' is wrong. And remember the register: this is formal and literary, not for chatting with friends.",
+    "Practise by taking three dramatic moments, such as a storm, a concert or an exam, and describing each one twice: first in normal order, then with so- or such-inversion. Read the inverted version aloud as if you were narrating a documentary. Such is the power of this structure that even simple stories start to sound impressive. Well done for reaching this level!"
+  ],
+  "uses": [
+    {
+      "t": "So + adjective + be + subject",
+      "d": "Emphasises the degree of a quality before the result.",
+      "e": "So expensive was the restaurant that we only ordered starters."
+    },
+    {
+      "t": "So + adverb + auxiliary + subject + verb",
+      "d": "Emphasises how an action was done.",
+      "e": "So fast did she speak that nobody could take notes."
+    },
+    {
+      "t": "So + much / many / little / few + noun",
+      "d": "Emphasises quantity.",
+      "e": "So many complaints did they receive that the product was withdrawn."
+    },
+    {
+      "t": "Such + be + noun phrase",
+      "d": "Such means 'so great' and puts the focus on the scale.",
+      "e": "Such was the excitement that nobody could sleep."
+    },
+    {
+      "t": "Fixed expressions",
+      "d": "Short fixed phrases like Such is life.",
+      "e": "We missed the last train. Oh well, such is life."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "So + adjective + be + subject + that ... / Such + be + subject + that ...",
+      "e": "So beautiful was the sunset that everyone stopped to watch."
+    },
+    {
+      "k": "-",
+      "f": "So + adjective + be + subject + that + negative clause",
+      "e": "So heavy was the traffic that we didn't reach the airport in time."
+    },
+    {
+      "k": "?",
+      "f": "Inversion is used in statements; questions usually embed it: Is it true that so/such ...?",
+      "e": "Is it true that such was the pressure that he resigned?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "Normal order",
+      "Inversion"
+    ],
+    "rows": [
+      [
+        "so + adjective",
+        "The film was so long that I slept.",
+        "So long was the film that I slept."
+      ],
+      [
+        "so + adverb",
+        "He ran so fast that he won.",
+        "So fast did he run that he won."
+      ],
+      [
+        "so + many",
+        "So many people came that ...",
+        "So many people came that ... (subject: no inversion)"
+      ],
+      [
+        "so + many (object)",
+        "They sold so many tickets that ...",
+        "So many tickets did they sell that ..."
+      ],
+      [
+        "such (singular)",
+        "The noise was such that ...",
+        "Such was the noise that ..."
+      ],
+      [
+        "such (plural)",
+        "The risks were such that ...",
+        "Such were the risks that ..."
+      ]
+    ]
+  },
+  "signals": [
+    "So + adjective + was",
+    "So + adverb + did",
+    "Such was",
+    "Such were",
+    "Such is",
+    "that"
+  ],
+  "examples": {
+    "pos": [
+      "So delicious was the soup that I asked for the recipe.",
+      "So loudly did the crowd cheer that the players couldn't hear the whistle.",
+      "Such was the demand for tickets that the website crashed.",
+      "So convincing was his argument that the committee changed its decision.",
+      "Such were the delays that the airline offered everyone a free meal.",
+      "So hard had it rained that the river burst its banks.",
+      "Such is her reputation that clients wait months to work with her."
+    ],
+    "neg": [
+      "So thick was the fog that the pilot couldn't see the runway.",
+      "Such was the noise that nobody heard the alarm.",
+      "So quietly did she leave that no one noticed she had gone.",
+      "So complicated were the instructions that we never managed to build the wardrobe.",
+      "Such was his anger that he didn't speak to anyone for days.",
+      "So little time did we have that we couldn't visit the museum.",
+      "So tiny was the print that my grandfather couldn't read it."
+    ],
+    "q": [
+      "Is it true that such was the impact of the book that it changed the law?",
+      "Did the article say that so popular was the show that it ran for ten years?",
+      "Is it true that so strong was the earthquake that it was felt in three countries?",
+      "Was the project cancelled because such were the costs that nobody would fund it?",
+      "Was it really the case that so low was the turnout that the result was invalid?",
+      "Do you agree that such is the power of social media that it shapes elections?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "So tired I was that I fell asleep at my desk.",
+      "r": "So tired was I that I fell asleep at my desk.",
+      "why": "After so + adjective at the front, invert be and the subject."
+    },
+    {
+      "w": "Such a was the noise that we left.",
+      "r": "Such was the noise that we left.",
+      "why": "In such-inversion, no article follows such."
+    },
+    {
+      "w": "So quickly he ran that he broke the record.",
+      "r": "So quickly did he run that he broke the record.",
+      "why": "With an adverb and a main verb, add did."
+    },
+    {
+      "w": "Such was the risks that the bank refused the loan.",
+      "r": "Such were the risks that the bank refused the loan.",
+      "why": "Be agrees with the plural subject risks."
+    },
+    {
+      "w": "So beautiful was the view so we stayed for hours.",
+      "r": "So beautiful was the view that we stayed for hours.",
+      "why": "The result clause starts with that, not so."
+    },
+    {
+      "w": "So fast did he ran that he won.",
+      "r": "So fast did he run that he won.",
+      "why": "After did, use the base verb."
+    },
+    {
+      "w": "Such was her talent which she won a scholarship.",
+      "r": "Such was her talent that she won a scholarship.",
+      "why": "Use that, not which, to introduce the result."
+    },
+    {
+      "w": "So was the film boring that I left.",
+      "r": "So boring was the film that I left.",
+      "why": "The adjective goes straight after so."
+    },
+    {
+      "w": "Such the demand was that prices rose.",
+      "r": "Such was the demand that prices rose.",
+      "why": "Put be directly after such."
+    },
+    {
+      "w": "So many mistakes he made that he failed.",
+      "r": "So many mistakes did he make that he failed.",
+      "why": "So many + object noun at the front needs did + subject."
+    },
+    {
+      "w": "So expensive the tickets were that we stayed home.",
+      "r": "So expensive were the tickets that we stayed home.",
+      "why": "Invert were and the subject."
+    },
+    {
+      "w": "Such was so great his influence that everyone listened.",
+      "r": "Such was his influence that everyone listened.",
+      "why": "Such already means 'so great'; don't add so great."
+    },
+    {
+      "w": "So heavy was the rain that the match is cancelled.",
+      "r": "So heavy was the rain that the match was cancelled.",
+      "why": "Keep the tenses consistent in the result clause."
+    },
+    {
+      "w": "So strongly did they protested that the plan was dropped.",
+      "r": "So strongly did they protest that the plan was dropped.",
+      "why": "Did + base verb."
+    },
+    {
+      "w": "Such was the crowds that the doors were closed.",
+      "r": "Such were the crowds that the doors were closed.",
+      "why": "Plural subject crowds needs were."
+    },
+    {
+      "w": "So little money they had that they sold the car.",
+      "r": "So little money did they have that they sold the car.",
+      "why": "Fronted object with so little needs did + subject."
+    },
+    {
+      "w": "So surprised were I that I couldn't speak.",
+      "r": "So surprised was I that I couldn't speak.",
+      "why": "I takes was."
+    },
+    {
+      "w": "Such is life that.",
+      "r": "Such is life.",
+      "why": "Such is life is a complete fixed phrase."
+    },
+    {
+      "w": "So well she sings that she was invited to the festival.",
+      "r": "So well does she sing that she was invited to the festival.",
+      "why": "Present simple: add does and invert."
+    },
+    {
+      "w": "So was cold the water that nobody swam.",
+      "r": "So cold was the water that nobody swam.",
+      "why": "So + adjective + be + subject."
+    }
+  ],
+  "tips": [
+    "So + adjective → be → subject: So cold was the night ...",
+    "So + adverb → did/does → subject → base verb: So fast did he drive ...",
+    "Such + be + noun: no article, and be agrees with the noun (was / were).",
+    "Always finish with that + result; this structure promises a consequence."
+  ],
+  "compare": [
+    {
+      "a": "The storm was so violent that roofs blew off.",
+      "b": "So violent was the storm that roofs blew off.",
+      "n": "Same meaning; inversion is formal and dramatic."
+    },
+    {
+      "a": "It was such a shock that she fainted.",
+      "b": "Such was the shock that she fainted.",
+      "n": "Normal such a + noun versus formal inverted such + be + noun."
+    },
+    {
+      "a": "So many people came that we ran out of chairs.",
+      "b": "So many chairs did we need that we borrowed some.",
+      "n": "If so many + noun is the subject, no inversion; if it's the object, invert."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "So cold ___ that the lake froze.",
+      "o": [
+        "the winter was",
+        "was the winter",
+        "did the winter",
+        "the winter did"
+      ],
+      "a": 1,
+      "why": "So + adjective + be + subject."
+    },
+    {
+      "q": "___ was the noise that we couldn't sleep.",
+      "o": [
+        "Such",
+        "So",
+        "Such a",
+        "So much"
+      ],
+      "a": 0,
+      "why": "Such + be + noun phrase."
+    },
+    {
+      "q": "So quickly ___ that we missed the start.",
+      "o": [
+        "the show began",
+        "began the show",
+        "did the show begin",
+        "did the show began"
+      ],
+      "a": 2,
+      "why": "So + adverb + did + subject + base verb."
+    },
+    {
+      "q": "Such ___ the risks that the plan was abandoned.",
+      "o": [
+        "was",
+        "is",
+        "be",
+        "were"
+      ],
+      "a": 3,
+      "why": "Plural subject risks: were."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "So exhausted was she that she slept for twelve hours.",
+        "So exhausted she was that she slept for twelve hours.",
+        "So was exhausted she that she slept for twelve hours.",
+        "Such exhausted was she that she slept for twelve hours."
+      ],
+      "a": 0,
+      "why": "So + adjective + be + subject."
+    },
+    {
+      "q": "So delicious was the cake ___ everyone wanted a second slice.",
+      "o": [
+        "so",
+        "that",
+        "which",
+        "as"
+      ],
+      "a": 1,
+      "why": "The result clause starts with that."
+    },
+    {
+      "q": "Such was ___ that hundreds of fans waited outside.",
+      "o": [
+        "a popularity",
+        "so popular",
+        "his popularity",
+        "popular"
+      ],
+      "a": 2,
+      "why": "Such + be + noun phrase (no article)."
+    },
+    {
+      "q": "So many emails ___ that she turned off her phone.",
+      "o": [
+        "she received",
+        "received she",
+        "she did receive",
+        "did she receive"
+      ],
+      "a": 3,
+      "why": "Fronted object with so many: did + subject + verb."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Such was the heat that the roads melted.",
+        "Such a was the heat that the roads melted.",
+        "Such the heat was that the roads melted.",
+        "So was the heat that the roads melted."
+      ],
+      "a": 0,
+      "why": "Such + was + the heat."
+    },
+    {
+      "q": "So well ___ the piano that she won a prize.",
+      "o": [
+        "she plays",
+        "does she play",
+        "she does play",
+        "plays she"
+      ],
+      "a": 1,
+      "why": "So + adverb + does + subject + base verb."
+    },
+    {
+      "q": "So surprised ___ that I dropped my coffee.",
+      "o": [
+        "I was",
+        "did I",
+        "was I",
+        "I did"
+      ],
+      "a": 2,
+      "why": "So + adjective + was + I."
+    },
+    {
+      "q": "Which sentence does NOT need inversion?",
+      "o": [
+        "So hot ___ the room that we opened the windows.",
+        "So fast ___ he talk that I got lost.",
+        "Such ___ his charm that everyone liked him.",
+        "So many people ___ that we needed more chairs."
+      ],
+      "a": 3,
+      "why": "So many people is the subject, so no inversion."
+    },
+    {
+      "q": "So heavy was the snow that the schools ___ closed.",
+      "o": [
+        "were",
+        "are being",
+        "will be",
+        "is"
+      ],
+      "a": 0,
+      "why": "Keep the past tense in the result clause."
+    },
+    {
+      "q": "Which beginning correctly rewrites 'Her influence was so great that everyone listened'?",
+      "o": [
+        "Such a was her influence",
+        "Such was her influence",
+        "So was her influence",
+        "Such her influence was"
+      ],
+      "a": 1,
+      "why": "Such was + noun phrase means 'so great was'."
+    },
+    {
+      "q": "So little ___ that he had to borrow money.",
+      "o": [
+        "he earned",
+        "earned he",
+        "did he earn",
+        "he did earn"
+      ],
+      "a": 2,
+      "why": "So little at the front + did + subject + base verb."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "So strongly did they protested that the law changed.",
+        "So strongly they protested that the law changed.",
+        "So strongly protested they that the law changed.",
+        "So strongly did they protest that the law changed."
+      ],
+      "a": 3,
+      "why": "Did + base verb."
+    },
+    {
+      "q": "'We missed the bus, but ___ is life.'",
+      "o": [
+        "such",
+        "so",
+        "such a",
+        "that"
+      ],
+      "a": 0,
+      "why": "Such is life is a fixed expression."
+    },
+    {
+      "q": "So complicated ___ that nobody understood them.",
+      "o": [
+        "was the rules",
+        "were the rules",
+        "the rules were",
+        "did the rules"
+      ],
+      "a": 1,
+      "why": "Plural subject: were the rules."
+    },
+    {
+      "q": "Which version is the most formal?",
+      "o": [
+        "The queue was really long, so we left.",
+        "The queue was so long that we left.",
+        "So long was the queue that we left.",
+        "It was such a long queue that we left."
+      ],
+      "a": 2,
+      "why": "Inversion is the most formal."
+    },
+    {
+      "q": "Such ___ the impact of the film that it won five awards.",
+      "o": [
+        "were",
+        "did",
+        "is being",
+        "was"
+      ],
+      "a": 3,
+      "why": "Singular subject impact: was."
+    }
+  ],
+  "video": {
+    "hook": "So amazing is this structure that it makes every story sound like a blockbuster. Ready?",
+    "story": "A tiny village bakery makes one cake. So delicious is the cake that people drive from three cities away. Such is the queue that the police direct traffic. So quickly do the slices disappear that the baker now wears roller skates. Notice how each sentence starts with the 'wow' and saves the result for last.",
+    "mnemonic": "Wow first, then flip, then that: So big was it that ...",
+    "outro": "So + adjective + be + subject, or such + be + noun, then that + result."
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "id": "yes-no-questions-and-short-answers",
+  "title": "Yes/No questions and short answers",
+  "level": "A1",
+  "cat": "Basics",
+  "summary": "Yes/No questions start with an auxiliary verb (be, do, can, have) and expect a short answer like 'Yes, I am' or 'No, she doesn't'.",
+  "teacher": [
+    "Imagine you are at a hotel reception. The receptionist asks, 'Do you have a booking?' You do not need a long speech. You only need two or three words: 'Yes, I do.' Yes/No questions and short answers are the fastest way to have a real conversation in English, and you will use them hundreds of times every day, at work, in shops and with friends.",
+    "A Yes/No question is a question you can answer with yes or no. It does not start with a question word like what or where. Instead, it starts with a helper verb: am, is, are, do, does, can, have or has. 'Are you tired?' 'Does she work here?' 'Can you swim?' The helper verb jumps to the front, before the subject. That small jump turns a statement into a question.",
+    "Here is how to build one. If the sentence has the verb be, move be to the front: 'You are ready' becomes 'Are you ready?' If it has can, move can: 'He can drive' becomes 'Can he drive?' If there is no helper verb, add do or does: 'They live here' becomes 'Do they live here?' For the short answer, repeat the helper verb: 'Yes, they do.' 'No, he can't.'",
+    "Now the tricky points. In a positive short answer, never use a contraction: say 'Yes, I am', not 'Yes, I'm'. In a negative short answer, contractions are normal: 'No, I'm not', 'No, it isn't'. Use a pronoun, not the noun: 'Is your brother at home?' 'Yes, he is.' Also, do not repeat the main verb: answer 'Yes, I do', not 'Yes, I like'. Native speakers often add a little extra information after the short answer to sound friendly.",
+    "Here is a challenge for today: ask a friend or classmate five Yes/No questions, and answer five with short answers. Notice how polite and natural it sounds when you say 'Yes, I do' instead of just 'Yes'. Small words, big effect. You are already sounding more like a native speaker!"
+  ],
+  "uses": [
+    {"t": "Checking information", "d": "To confirm a fact quickly.", "e": "Is the meeting at three o'clock?"},
+    {"t": "Asking about habits", "d": "With do or does for routines.", "e": "Do you drink coffee in the morning?"},
+    {"t": "Asking about ability", "d": "With can for skills.", "e": "Can you speak Spanish?"},
+    {"t": "Polite short replies", "d": "Answering with the helper verb sounds natural and polite.", "e": "Yes, I can. / No, I can't."},
+    {"t": "Asking about possession", "d": "With do/does + have.", "e": "Do you have a pen I can borrow?"}
+  ],
+  "forms": [
+    {"k": "+", "f": "Yes, + pronoun + auxiliary (no contraction)", "e": "Yes, she is."},
+    {"k": "-", "f": "No, + pronoun + auxiliary + not (usually contracted)", "e": "No, they don't."},
+    {"k": "?", "f": "Auxiliary (am/is/are/do/does/can/have) + subject + rest?", "e": "Is your flat near the station?"}
+  ],
+  "table": {
+    "head": ["Question", "Yes answer", "No answer"],
+    "rows": [
+      ["Are you a student?", "Yes, I am.", "No, I'm not."],
+      ["Is it cold?", "Yes, it is.", "No, it isn't."],
+      ["Do they work here?", "Yes, they do.", "No, they don't."],
+      ["Does he drive?", "Yes, he does.", "No, he doesn't."],
+      ["Can you cook?", "Yes, I can.", "No, I can't."],
+      ["Have you got a car?", "Yes, I have.", "No, I haven't."]
+    ]
+  },
+  "signals": ["Are you...?", "Is it...?", "Do you...?", "Does she...?", "Can you...?", "Have you got...?"],
+  "examples": {
+    "pos": [
+      "'Are you from Brazil?' 'Yes, I am.'",
+      "'Does your sister play the guitar?' 'Yes, she does.'",
+      "'Can you open the window, please?' 'Yes, I can.'",
+      "'Is the shop open on Sundays?' 'Yes, it is.'",
+      "'Do your parents speak English?' 'Yes, they do.'",
+      "'Have you got a laptop?' 'Yes, I have.'",
+      "'Are we late for the film?' 'Yes, we are, so let's hurry.'"
+    ],
+    "neg": [
+      "'Is your phone new?' 'No, it isn't.'",
+      "'Do you eat meat?' 'No, I don't.'",
+      "'Can your brother swim?' 'No, he can't.'",
+      "'Are the children asleep?' 'No, they aren't.'",
+      "'Does this train stop in Leeds?' 'No, it doesn't.'",
+      "'Am I in the right room?' 'No, you aren't.'",
+      "'Has she got a cat?' 'No, she hasn't.'"
+    ],
+    "q": [
+      "Are you busy right now?",
+      "Do you live near the university?",
+      "Does your teacher give a lot of homework?",
+      "Can you send me the file today?",
+      "Is there a pharmacy near here?",
+      "Have you got any brothers or sisters?"
+    ]
+  },
+  "mistakes": [
+    {"w": "You are hungry?", "r": "Are you hungry?", "why": "Put the verb be before the subject in questions."},
+    {"w": "You like pizza?", "r": "Do you like pizza?", "why": "Add do when there is no helper verb."},
+    {"w": "Does she likes music?", "r": "Does she like music?", "why": "After does, use the base verb."},
+    {"w": "Do he work here?", "r": "Does he work here?", "why": "Use does with he, she and it."},
+    {"w": "'Are you ready?' 'Yes, I'm.'", "r": "'Are you ready?' 'Yes, I am.'", "why": "No contractions in positive short answers."},
+    {"w": "'Do you like it?' 'Yes, I like.'", "r": "'Do you like it?' 'Yes, I do.'", "why": "Short answers repeat the helper verb, not the main verb."},
+    {"w": "'Is Tom at home?' 'Yes, Tom is.'", "r": "'Is Tom at home?' 'Yes, he is.'", "why": "Use a pronoun in short answers."},
+    {"w": "'Can you drive?' 'No, I don't.'", "r": "'Can you drive?' 'No, I can't.'", "why": "Answer with the same helper verb as the question."},
+    {"w": "'Does it work?' 'Yes, it works.'", "r": "'Does it work?' 'Yes, it does.'", "why": "The short answer uses does, not the main verb."},
+    {"w": "Are you work today?", "r": "Do you work today?", "why": "Use do, not be, with a normal main verb."},
+    {"w": "Is she speak French?", "r": "Does she speak French?", "why": "Use does with a main verb, not is."},
+    {"w": "Do you can swim?", "r": "Can you swim?", "why": "Can makes its own questions; don't add do."},
+    {"w": "Can she to come?", "r": "Can she come?", "why": "After can, use the base verb without to."},
+    {"w": "'Are they students?' 'Yes, they're.'", "r": "'Are they students?' 'Yes, they are.'", "why": "Positive short answers are never contracted."},
+    {"w": "'Is it far?' 'No, it isn't far not.'", "r": "'Is it far?' 'No, it isn't.'", "why": "Only one negative word in a short answer."},
+    {"w": "Is your parents at home?", "r": "Are your parents at home?", "why": "Plural subjects take are."},
+    {"w": "Does they have a car?", "r": "Do they have a car?", "why": "Use do with they."},
+    {"w": "'Do you have a pen?' 'Yes, I have.'", "r": "'Do you have a pen?' 'Yes, I do.'", "why": "A question with do needs a short answer with do."},
+    {"w": "Am I late? No, you not.", "r": "Am I late? No, you aren't.", "why": "The short answer needs the verb be."},
+    {"w": "'Have you got a sister?' 'Yes, I've got.'", "r": "'Have you got a sister?' 'Yes, I have.'", "why": "Short answers to have got use only have, uncontracted."}
+  ],
+  "tips": [
+    "Mirror rule: the helper verb in the question comes back in the answer. Does? does. Can? can.",
+    "Positive short answers are full words: Yes, I am. Yes, it is. Never Yes, I'm.",
+    "No helper verb in the sentence? Call do or does to help.",
+    "Add a small extra detail after a short answer to sound friendly: Yes, I do. I love it!"
+  ],
+  "compare": [
+    {"a": "Do you like tea?", "b": "What do you like?", "n": "Yes/No questions start with the helper verb; Wh- questions start with a question word."},
+    {"a": "Yes, I do.", "b": "Yes.", "n": "Both are correct, but the short answer with the helper verb sounds more complete and polite."}
+  ],
+  "quiz": [
+    {"q": "___ you a teacher?", "o": ["Do", "Are", "Does", "Is"], "a": 1, "why": "With a noun after you, use the verb be: are."},
+    {"q": "'Does your dad cook?' 'Yes, he ___.'", "o": ["does", "do", "cooks", "is"], "a": 0, "why": "Repeat the helper verb does."},
+    {"q": "Which question is correct?", "o": ["Do she live here?", "She lives here?", "Does she lives here?", "Does she live here?"], "a": 3, "why": "Does + subject + base verb."},
+    {"q": "'Can you play chess?' 'No, I ___.'", "o": ["don't", "can't", "not", "am not"], "a": 1, "why": "Answer with the same helper verb: can't."},
+    {"q": "'Are you hungry?' 'Yes, I ___.'", "o": ["'m", "do", "am", "are"], "a": 2, "why": "Positive short answers are not contracted."},
+    {"q": "___ it rain a lot in London?", "o": ["Is", "Do", "Are", "Does"], "a": 3, "why": "Rain is a main verb and it needs does."},
+    {"q": "'Is your car red?' 'No, ___.'", "o": ["it isn't", "isn't", "it doesn't", "car isn't"], "a": 0, "why": "Use pronoun + isn't."},
+    {"q": "___ they live in Manchester?", "o": ["Does", "Are", "Do", "Is"], "a": 2, "why": "Use do with they and a main verb."},
+    {"q": "Which answer is correct for 'Do you like jazz?'", "o": ["Yes, I like.", "Yes, I do.", "Yes, I am.", "Yes, I'm."], "a": 1, "why": "Repeat do in the short answer."},
+    {"q": "'Are your friends here?' 'Yes, ___.'", "o": ["they're", "we are", "they are", "are"], "a": 2, "why": "Pronoun they + are, no contraction."},
+    {"q": "___ I need a visa for Canada?", "o": ["Do", "Am", "Does", "Can't"], "a": 0, "why": "Need is a main verb; use do with I."},
+    {"q": "Which question is correct?", "o": ["Can you to help me?", "Do you can help me?", "You can help me?", "Can you help me?"], "a": 3, "why": "Can + subject + base verb."},
+    {"q": "'Has she got a bike?' 'No, she ___.'", "o": ["hasn't", "doesn't", "isn't", "haven't"], "a": 0, "why": "Repeat has got as hasn't."},
+    {"q": "___ the bus late again?", "o": ["Does", "Do", "Are", "Is"], "a": 3, "why": "Late is an adjective, so use the verb be: is."},
+    {"q": "'Do your parents work?' 'No, ___.'", "o": ["they doesn't", "they don't", "don't", "they aren't"], "a": 1, "why": "They + don't."},
+    {"q": "Which short answer is wrong?", "o": ["Yes, it is.", "No, I'm not.", "Yes, he's.", "No, we can't."], "a": 2, "why": "Positive short answers cannot be contracted."},
+    {"q": "'Am I right?' 'Yes, you ___.'", "o": ["am", "is", "do", "are"], "a": 3, "why": "You takes are."},
+    {"q": "___ your brother speak German?", "o": ["Is", "Does", "Do", "Are"], "a": 1, "why": "Your brother = he; main verb speak needs does."},
+    {"q": "'Is there milk in the fridge?' 'No, there ___.'", "o": ["isn't", "doesn't", "aren't", "not"], "a": 0, "why": "Repeat there is as there isn't."},
+    {"q": "'Can we park here?' 'Yes, you ___.'", "o": ["do", "are", "can", "may not"], "a": 2, "why": "Repeat the helper can."}
+  ],
+  "video": {
+    "hook": "Want to answer any English question in just three words? Let me show you the secret.",
+    "story": "Picture a ping-pong match. The question hits the ball: 'Do you like pizza?' You don't return a different ball, you send the same one back: 'Yes, I do!' 'Can you dance?' 'No, I can't!' Whatever helper verb comes over the net, you hit it straight back.",
+    "mnemonic": "Same ball back: Do? Do. Can? Can. Is? Is.",
+    "outro": "Helper to the front to ask; same helper back to answer. Ping, pong, done!"
+  }
+}

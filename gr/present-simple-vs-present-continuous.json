@@ -1,0 +1,500 @@
+{
+  "id": "present-simple-vs-present-continuous",
+  "title": "Present Simple vs Present Continuous",
+  "level": "A2",
+  "cat": "Tenses",
+  "summary": "The Present Simple describes habits, facts and permanent situations; the Present Continuous describes actions in progress now and temporary situations.",
+  "teacher": [
+    "Here is a sentence that confuses many learners: 'I work in a bank, but this week I'm working from home.' Two present tenses in one sentence! Why? Because English separates your life in general from what is happening around now. Choosing the right present tense is one of the clearest signs of a good speaker, and it comes up constantly in conversation and exams.",
+    "Think of two cameras. The Present Simple is a photo album: it shows your permanent life, routines and facts. 'I live in Tashkent.' 'She plays tennis on Saturdays.' 'Water boils at 100 degrees.' The Present Continuous is a live video: it shows what is happening now or for a limited time. 'I'm living with friends until I find a flat.' 'She's playing tennis right now.' 'The water is boiling; turn it off!'",
+    "Remember how each one is built. Present Simple: base verb, with -s for he, she and it; negatives and questions with do or does. 'He drives to work.' 'Does he drive?' Present Continuous: am, is or are plus verb-ing; negatives and questions with be. 'He's driving to work.' 'Is he driving?' Signal words help too: always, usually, every day and on Mondays for the Simple; now, at the moment, this week and Look! for the Continuous.",
+    "Now the subtle points. Stative verbs like know, believe, want, need, like, love, understand, belong and seem normally stay in the Present Simple, even when we mean right now: 'I know what you mean', not 'I'm knowing'. Some verbs change meaning: 'I think it's a good idea' (opinion) versus 'I'm thinking about moving' (a process). 'She has a car' (possession) versus 'She's having lunch' (an activity). And 'He's always complaining!' with the Continuous shows annoyance.",
+    "Here's a powerful exercise: write two sentences about the same topic, one for your normal life and one for now. 'I usually take the bus, but today I'm walking.' 'My sister lives in Dubai, but she's visiting us this month.' Practise this contrast and both tenses will become crystal clear. You're doing brilliantly!"
+  ],
+  "uses": [
+    {
+      "t": "Simple: habits",
+      "d": "Things you do regularly.",
+      "e": "I go to the gym three times a week."
+    },
+    {
+      "t": "Continuous: actions now",
+      "d": "Things in progress at this moment.",
+      "e": "I'm going to the gym right now. Can I call you later?"
+    },
+    {
+      "t": "Simple: permanent situations",
+      "d": "Long-term facts about life.",
+      "e": "My parents live in the countryside."
+    },
+    {
+      "t": "Continuous: temporary situations",
+      "d": "Situations for a limited time around now.",
+      "e": "My parents are living with us while their house is being repaired."
+    },
+    {
+      "t": "Simple: stative verbs",
+      "d": "States, feelings and thoughts, even now.",
+      "e": "I don't understand this question."
+    },
+    {
+      "t": "Continuous: changes and trends",
+      "d": "Situations that are developing.",
+      "e": "More people are working remotely these days."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Simple: subject + verb(-s) / Continuous: subject + am/is/are + verb-ing",
+      "e": "She usually walks to work, but today she's taking a taxi."
+    },
+    {
+      "k": "-",
+      "f": "Simple: don't/doesn't + base verb / Continuous: am not/isn't/aren't + verb-ing",
+      "e": "He doesn't eat meat, and he isn't eating anything today."
+    },
+    {
+      "k": "?",
+      "f": "Simple: Do/Does + subject + base verb? / Continuous: Am/Is/Are + subject + verb-ing?",
+      "e": "Do you work here, or are you just visiting?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "Present Simple",
+      "Present Continuous"
+    ],
+    "rows": [
+      [
+        "Meaning",
+        "habits, facts, permanent",
+        "now, temporary, changing"
+      ],
+      [
+        "+",
+        "He works.",
+        "He is working."
+      ],
+      [
+        "-",
+        "He doesn't work.",
+        "He isn't working."
+      ],
+      [
+        "?",
+        "Does he work?",
+        "Is he working?"
+      ],
+      [
+        "Signals",
+        "always, usually, every day",
+        "now, at the moment, this week"
+      ],
+      [
+        "Stative verbs",
+        "I know, I want, I like",
+        "not normally used"
+      ]
+    ]
+  },
+  "signals": [
+    "always",
+    "usually",
+    "every day",
+    "on Mondays",
+    "now",
+    "right now",
+    "at the moment",
+    "this week",
+    "these days",
+    "Look!"
+  ],
+  "examples": {
+    "pos": [
+      "I usually drink tea, but today I'm drinking coffee.",
+      "She teaches maths, but this term she's teaching physics too.",
+      "The sun rises in the east.",
+      "Look! The sun is rising over the mountains.",
+      "My brother lives in Berlin, but he's staying with us for a week.",
+      "I think online learning is useful.",
+      "I'm thinking about changing my job."
+    ],
+    "neg": [
+      "He doesn't usually work on Saturdays, but he's working today.",
+      "I'm not watching this programme; you can change the channel.",
+      "We don't eat fast food very often.",
+      "She isn't using her car this week because it's at the garage.",
+      "They don't understand why the train is late.",
+      "I'm not working today; it's a public holiday.",
+      "My phone doesn't belong to the company."
+    ],
+    "q": [
+      "Do you usually cook dinner, or does your partner?",
+      "It smells amazing! What are you cooking?",
+      "Does she speak Korean?",
+      "Why is she speaking so quietly?",
+      "Are you enjoying your new job?",
+      "What do you think of the new design?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "I'm going to the gym every Monday.",
+      "r": "I go to the gym every Monday.",
+      "why": "A regular habit uses the Present Simple."
+    },
+    {
+      "w": "Look! It rains.",
+      "r": "Look! It's raining.",
+      "why": "Look! shows an action happening now."
+    },
+    {
+      "w": "I'm knowing the answer.",
+      "r": "I know the answer.",
+      "why": "Know is stative."
+    },
+    {
+      "w": "She is wanting a new phone.",
+      "r": "She wants a new phone.",
+      "why": "Want is stative."
+    },
+    {
+      "w": "What do you do now? (at this moment)",
+      "r": "What are you doing now?",
+      "why": "Actions at this moment use the Continuous."
+    },
+    {
+      "w": "Water is boiling at 100 degrees.",
+      "r": "Water boils at 100 degrees.",
+      "why": "Scientific facts use the Present Simple."
+    },
+    {
+      "w": "I'm not understanding this word.",
+      "r": "I don't understand this word.",
+      "why": "Understand is stative."
+    },
+    {
+      "w": "He usually is taking the bus.",
+      "r": "He usually takes the bus.",
+      "why": "Usually signals a habit: Present Simple."
+    },
+    {
+      "w": "My parents are living in Rome since 1990.",
+      "r": "My parents have lived in Rome since 1990.",
+      "why": "Since + a starting point needs the Present Perfect."
+    },
+    {
+      "w": "This bag is belonging to me.",
+      "r": "This bag belongs to me.",
+      "why": "Belong is stative."
+    },
+    {
+      "w": "Are you liking pizza?",
+      "r": "Do you like pizza?",
+      "why": "Like (general taste) is stative."
+    },
+    {
+      "w": "I work from home this week.",
+      "r": "I'm working from home this week.",
+      "why": "A temporary situation uses the Continuous."
+    },
+    {
+      "w": "Listen! The baby cries.",
+      "r": "Listen! The baby is crying.",
+      "why": "Listen! signals now."
+    },
+    {
+      "w": "She's having two brothers.",
+      "r": "She has two brothers.",
+      "why": "Have for possession is stative."
+    },
+    {
+      "w": "Do you watch TV? Turn it off, then! (now)",
+      "r": "Are you watching TV? Turn it off, then!",
+      "why": "The action is happening now."
+    },
+    {
+      "w": "I'm thinking it's a great idea.",
+      "r": "I think it's a great idea.",
+      "why": "Think meaning opinion is stative."
+    },
+    {
+      "w": "He doesn't working at the moment.",
+      "r": "He isn't working at the moment.",
+      "why": "At the moment: is not + -ing."
+    },
+    {
+      "w": "Is she speak French every day?",
+      "r": "Does she speak French every day?",
+      "why": "A habit question uses does."
+    },
+    {
+      "w": "The earth is going around the sun.",
+      "r": "The earth goes around the sun.",
+      "why": "A permanent fact uses the Simple."
+    },
+    {
+      "w": "I'm needing some help.",
+      "r": "I need some help.",
+      "why": "Need is stative."
+    }
+  ],
+  "tips": [
+    "Photo album or live video? Your general life = Simple; right now or temporary = Continuous.",
+    "Check signal words: always, usually, every = Simple; now, at the moment, this week = Continuous.",
+    "Stative verbs (know, want, like, need, believe, belong) stay Simple.",
+    "Watch the double-meaning verbs: think, have, see, taste can be either, with different meanings."
+  ],
+  "compare": [
+    {
+      "a": "I live in Paris.",
+      "b": "I'm living in Paris for six months.",
+      "n": "Permanent home versus a temporary stay."
+    },
+    {
+      "a": "He has a big house.",
+      "b": "He's having a shower.",
+      "n": "Have = possess (Simple); have = an activity (Continuous)."
+    },
+    {
+      "a": "I think you're right.",
+      "b": "I'm thinking about my holiday.",
+      "n": "Think = opinion (Simple); think = consider (Continuous)."
+    },
+    {
+      "a": "She always helps me.",
+      "b": "She's always interrupting me!",
+      "n": "Always + Simple = a neutral habit; always + Continuous = annoyance."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "I ___ to work by bus every day.",
+      "o": [
+        "go",
+        "am going",
+        "goes",
+        "going"
+      ],
+      "a": 0,
+      "why": "Every day signals a habit."
+    },
+    {
+      "q": "Shh! I ___ to the radio.",
+      "o": [
+        "listen",
+        "listens",
+        "am listening",
+        "listening"
+      ],
+      "a": 2,
+      "why": "An action in progress now."
+    },
+    {
+      "q": "She ___ three languages.",
+      "o": [
+        "is speaking",
+        "speaks",
+        "speak",
+        "are speaking"
+      ],
+      "a": 1,
+      "why": "A permanent ability: Present Simple."
+    },
+    {
+      "q": "I ___ what you mean.",
+      "o": [
+        "am understanding",
+        "understanding",
+        "understands",
+        "understand"
+      ],
+      "a": 3,
+      "why": "Understand is stative."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Look! It snows.",
+        "Look! It's snowing.",
+        "Look! It snow.",
+        "Look! Snowing it is."
+      ],
+      "a": 1,
+      "why": "Look! = now."
+    },
+    {
+      "q": "My cousin ___ with us until he finds a flat.",
+      "o": [
+        "is staying",
+        "stays",
+        "stay",
+        "staying"
+      ],
+      "a": 0,
+      "why": "A temporary situation."
+    },
+    {
+      "q": "Water ___ at 0°C.",
+      "o": [
+        "is freezing",
+        "freezing",
+        "freezes",
+        "freeze"
+      ],
+      "a": 2,
+      "why": "A scientific fact."
+    },
+    {
+      "q": "'What ___?' 'I'm a nurse.'",
+      "o": [
+        "are you doing",
+        "do you do",
+        "you do",
+        "do you doing"
+      ],
+      "a": 1,
+      "why": "What do you do? asks about your job."
+    },
+    {
+      "q": "This phone ___ to my sister.",
+      "o": [
+        "is belonging",
+        "belong",
+        "are belonging",
+        "belongs"
+      ],
+      "a": 3,
+      "why": "Belong is stative."
+    },
+    {
+      "q": "I ___ about buying a new car. What do you think?",
+      "o": [
+        "think",
+        "am thinking",
+        "thinks",
+        "thinking"
+      ],
+      "a": 1,
+      "why": "Think = consider (a process): Continuous."
+    },
+    {
+      "q": "We usually ___ at home, but tonight we're eating out.",
+      "o": [
+        "eat",
+        "are eating",
+        "eats",
+        "eating"
+      ],
+      "a": 0,
+      "why": "Usually signals a habit."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "She is having two cats.",
+        "She have two cats.",
+        "She has two cats.",
+        "She having two cats."
+      ],
+      "a": 2,
+      "why": "Have = possess: stative."
+    },
+    {
+      "q": "The climate ___ warmer every year.",
+      "o": [
+        "gets",
+        "get",
+        "getting",
+        "is getting"
+      ],
+      "a": 3,
+      "why": "A changing situation."
+    },
+    {
+      "q": "'Where's Tom?' 'He ___ a shower.'",
+      "o": [
+        "has",
+        "is having",
+        "have",
+        "having"
+      ],
+      "a": 1,
+      "why": "Have = an activity in progress."
+    },
+    {
+      "q": "Which sentence shows annoyance?",
+      "o": [
+        "He always calls me.",
+        "He calls me always.",
+        "He called me.",
+        "He's always calling me at midnight!"
+      ],
+      "a": 3,
+      "why": "Always + Continuous shows irritation."
+    },
+    {
+      "q": "I ___ coffee. It keeps me awake.",
+      "o": [
+        "am not drinking usually",
+        "not drink",
+        "don't usually drink",
+        "doesn't drink"
+      ],
+      "a": 2,
+      "why": "A general habit: don't + usually + base verb."
+    },
+    {
+      "q": "Which question is correct?",
+      "o": [
+        "Do you know him?",
+        "Are you knowing him?",
+        "Do you knowing him?",
+        "You know him are?"
+      ],
+      "a": 0,
+      "why": "Know is stative."
+    },
+    {
+      "q": "This week I ___ the night shift.",
+      "o": [
+        "work",
+        "works",
+        "am working",
+        "working"
+      ],
+      "a": 2,
+      "why": "This week = temporary."
+    },
+    {
+      "q": "The train ___ at 7.40 every morning.",
+      "o": [
+        "is leaving",
+        "leaving",
+        "leave",
+        "leaves"
+      ],
+      "a": 3,
+      "why": "A timetable and routine."
+    },
+    {
+      "q": "Why ___ you ___ a coat? It's hot today!",
+      "o": [
+        "are / wearing",
+        "do / wear",
+        "are / wear",
+        "do / wearing"
+      ],
+      "a": 0,
+      "why": "Right now: are + wearing."
+    }
+  ],
+  "video": {
+    "hook": "Is your life a photo album or a live video? English has a different tense for each!",
+    "story": "Meet Lola. In her photo album, Lola is a chef: she cooks in a famous restaurant and lives in Paris. But today, in a live video, Lola is lying on a beach in Thailand and she's drinking coconut water. Photo album: her life in general. Live video: what she's doing right now.",
+    "mnemonic": "Photo album: Simple. Live video: Continuous. Know and want stay Simple.",
+    "outro": "Your life in general: Simple. Right now or for a while: Continuous."
+  }
+}

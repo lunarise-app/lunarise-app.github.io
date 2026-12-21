@@ -1,0 +1,494 @@
+{
+  "id": "capital-letters",
+  "title": "Capital letters",
+  "level": "A2",
+  "cat": "Writing grammar",
+  "summary": "Capital letters (A, B, C) start every sentence and are used for the word I, names of people and places, days, months, nationalities, languages and titles.",
+  "teacher": [
+    "Capital letters are small, but they make a big first impression. When you write an email to a teacher, a job application or a message to a new friend, capital letters show that you are careful and educated. In many languages, the rules are different, so even good students make mistakes here. The good news? The rules in English are clear, and you can learn them all in one lesson.",
+    "A capital letter is the big form of a letter: A, not a. In English, every sentence starts with a capital letter. The word I is always a capital, even in the middle of a sentence: 'Yesterday I met my friend.' We also use capitals for names: people (Maria, Mr Brown), cities and countries (Tashkent, Japan), streets and buildings (Oxford Street, the Eiffel Tower), companies and brands (Google, Samsung).",
+    "Here is the part many learners find surprising. In English, days of the week and months have capitals: Monday, Friday, January, July. Nationalities and languages also have capitals: English, Spanish, Uzbek, Chinese. So we write 'She is Turkish and speaks German.' Holidays have capitals too: Christmas, Ramadan, New Year's Day. In titles of books and films, the important words have capitals: 'The Lord of the Rings'.",
+    "Now, what doesn't have a capital? Seasons usually don't: spring, summer, autumn, winter. School subjects usually don't, unless they are languages: 'I study maths, history and French.' Words like mum, dad, university and river don't, unless they are part of a name: 'my mum', but 'Hi, Mum!'; 'a university', but 'Oxford University'. And never write whole words in capitals in formal emails; IT LOOKS LIKE SHOUTING.",
+    "Here is a simple habit: before you send any message in English, check three things. Does every sentence start with a capital? Is every I a capital? Do all names, days, months and languages have capitals? This takes ten seconds, and your writing will look much more professional. Little by little, it will become automatic. You can do it!"
+  ],
+  "uses": [
+    {
+      "t": "Start of a sentence",
+      "d": "Every new sentence begins with a capital letter.",
+      "e": "My bus was late. It came at nine."
+    },
+    {
+      "t": "The pronoun I",
+      "d": "I is always a capital letter.",
+      "e": "Can I ask you a question?"
+    },
+    {
+      "t": "Names of people and places",
+      "d": "People, cities, countries, streets, rivers and mountains.",
+      "e": "Ahmed lives near the River Thames in London."
+    },
+    {
+      "t": "Days, months and holidays",
+      "d": "Days of the week, months and special days.",
+      "e": "We're going to Spain in August, after Eid."
+    },
+    {
+      "t": "Nationalities and languages",
+      "d": "Words for countries' people and languages.",
+      "e": "My teacher is Canadian, but she speaks perfect Korean."
+    },
+    {
+      "t": "Titles and brands",
+      "d": "Important words in titles, and names of companies and products.",
+      "e": "I watched Spider-Man on my Apple laptop."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Capital at the start of the sentence + capitals for I and proper nouns",
+      "e": "On Monday I'm flying to Rome with Emma."
+    },
+    {
+      "k": "-",
+      "f": "Capital at the start + not / don't + capitals for proper nouns",
+      "e": "Kate doesn't work on Fridays in December."
+    },
+    {
+      "k": "?",
+      "f": "Capital at the start of the question + capitals for proper nouns + ?",
+      "e": "Do you speak Italian or French?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "Capital",
+      "No capital"
+    ],
+    "rows": [
+      [
+        "Time",
+        "Monday, March, Christmas",
+        "spring, summer, morning"
+      ],
+      [
+        "People",
+        "Dr Smith, Aunt Lola, Mum (as a name)",
+        "my aunt, the doctor, my mum"
+      ],
+      [
+        "Places",
+        "Paris, the Nile, Hyde Park",
+        "a city, the river, a park"
+      ],
+      [
+        "Languages and subjects",
+        "English, Arabic, French",
+        "maths, history, biology"
+      ],
+      [
+        "Nationalities",
+        "Japanese, Brazilian, Uzbek",
+        "(always capital)"
+      ],
+      [
+        "Organisations",
+        "Cambridge University, Google",
+        "a university, a company"
+      ]
+    ]
+  },
+  "signals": [
+    "I",
+    "Monday",
+    "January",
+    "English",
+    "Mr",
+    "Dr",
+    "London",
+    "Christmas"
+  ],
+  "examples": {
+    "pos": [
+      "My name is Laila and I am from Samarkand.",
+      "We have English lessons on Tuesdays and Thursdays.",
+      "Our holiday in Turkey starts on 3 July.",
+      "Dr Patel works at St Mary's Hospital.",
+      "My favourite film is The Lion King.",
+      "Her brother studies at Harvard University.",
+      "In winter we often visit Grandma in the mountains."
+    ],
+    "neg": [
+      "I don't work on Saturdays or Sundays.",
+      "Paul isn't French; he's Belgian.",
+      "We didn't go to Italy in April.",
+      "My sister doesn't like Indian food.",
+      "The shop on King Street isn't open on New Year's Day.",
+      "I can't speak Chinese, but I'm learning Japanese.",
+      "Mrs Lee won't be at the meeting in September."
+    ],
+    "q": [
+      "Where do you live in Canada?",
+      "Is Ramadan in March this year?",
+      "Have you ever been to the Amazon rainforest?",
+      "Does Professor Green teach history or Spanish?",
+      "Can I call you on Wednesday evening?",
+      "Are you watching the World Cup final on Sunday?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "i live in a small town.",
+      "r": "I live in a small town.",
+      "why": "I is always a capital, and sentences start with a capital."
+    },
+    {
+      "w": "Yesterday i went shopping.",
+      "r": "Yesterday I went shopping.",
+      "why": "I is a capital even in the middle of a sentence."
+    },
+    {
+      "w": "I was born in july.",
+      "r": "I was born in July.",
+      "why": "Months have capital letters."
+    },
+    {
+      "w": "See you on monday!",
+      "r": "See you on Monday!",
+      "why": "Days of the week have capital letters."
+    },
+    {
+      "w": "She speaks english and russian.",
+      "r": "She speaks English and Russian.",
+      "why": "Languages have capital letters."
+    },
+    {
+      "w": "My friend is italian.",
+      "r": "My friend is Italian.",
+      "why": "Nationalities have capital letters."
+    },
+    {
+      "w": "We live in london.",
+      "r": "We live in London.",
+      "why": "Cities have capital letters."
+    },
+    {
+      "w": "I love Summer.",
+      "r": "I love summer.",
+      "why": "Seasons usually don't have capital letters."
+    },
+    {
+      "w": "My favourite subject is Maths.",
+      "r": "My favourite subject is maths.",
+      "why": "School subjects don't need capitals, except languages."
+    },
+    {
+      "w": "my brother is a doctor.",
+      "r": "My brother is a doctor.",
+      "why": "A sentence starts with a capital letter."
+    },
+    {
+      "w": "I visited my Grandmother last week.",
+      "r": "I visited my grandmother last week.",
+      "why": "Family words after my don't need capitals."
+    },
+    {
+      "w": "I went to a University in Paris.",
+      "r": "I went to a university in Paris.",
+      "why": "General nouns are lower case; only names get capitals."
+    },
+    {
+      "w": "She studies at oxford university.",
+      "r": "She studies at Oxford University.",
+      "why": "Names of institutions have capitals."
+    },
+    {
+      "w": "Happy new year!",
+      "r": "Happy New Year!",
+      "why": "Holiday names have capitals."
+    },
+    {
+      "w": "I work for samsung.",
+      "r": "I work for Samsung.",
+      "why": "Company names have capitals."
+    },
+    {
+      "w": "Have you read harry potter?",
+      "r": "Have you read Harry Potter?",
+      "why": "Book titles and names have capitals."
+    },
+    {
+      "w": "Our teacher is mr smith.",
+      "r": "Our teacher is Mr Smith.",
+      "why": "Titles and surnames have capitals."
+    },
+    {
+      "w": "We swam in the Black sea.",
+      "r": "We swam in the Black Sea.",
+      "why": "Every word in a place name has a capital."
+    },
+    {
+      "w": "PLEASE SEND ME THE REPORT TODAY.",
+      "r": "Please send me the report today.",
+      "why": "All capitals looks like shouting in emails."
+    },
+    {
+      "w": "The Shop closes at six.",
+      "r": "The shop closes at six.",
+      "why": "Ordinary nouns don't have capitals in English."
+    }
+  ],
+  "tips": [
+    "Three-second check: sentence start, every I, every name.",
+    "If you can find it on a calendar (Monday, May, Christmas), it gets a capital; seasons are the exception.",
+    "Countries, their people and their languages all get capitals: Spain, Spanish.",
+    "My mum = no capital; Hi, Mum! = capital, because Mum is used as a name.",
+    "Never type whole emails in capitals: it reads as shouting."
+  ],
+  "compare": [
+    {
+      "a": "I'm meeting my aunt.",
+      "b": "I'm meeting Aunt Sara.",
+      "n": "A family word is lower case; with a name it becomes a title with a capital."
+    },
+    {
+      "a": "She's studying at a university.",
+      "b": "She's studying at Leeds University.",
+      "n": "General noun versus the name of a specific institution."
+    },
+    {
+      "a": "We cross the river every day.",
+      "b": "We cross the River Danube every day.",
+      "n": "General noun versus a proper name."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Which words need capitals? 'i like pizza.'",
+      "o": [
+        "like",
+        "i (and it starts the sentence)",
+        "pizza",
+        "like and pizza"
+      ],
+      "a": 1,
+      "why": "I is always a capital and starts the sentence; pizza is a normal noun."
+    },
+    {
+      "q": "Which word needs a capital? 'My birthday is in october.'",
+      "o": [
+        "october",
+        "birthday",
+        "is",
+        "in"
+      ],
+      "a": 0,
+      "why": "Months have a capital: October."
+    },
+    {
+      "q": "Which word needs a capital? 'She speaks fluent spanish.'",
+      "o": [
+        "speaks",
+        "fluent",
+        "spanish",
+        "she (already correct)"
+      ],
+      "a": 2,
+      "why": "Languages have capitals: Spanish."
+    },
+    {
+      "q": "Which word needs a capital letter?",
+      "o": [
+        "summer",
+        "maths",
+        "doctor",
+        "tuesday"
+      ],
+      "a": 3,
+      "why": "Days of the week have capitals: Tuesday."
+    },
+    {
+      "q": "Which word should NOT have a capital? 'We met on Friday in Summer.'",
+      "o": [
+        "We",
+        "Summer",
+        "Friday",
+        "none of them"
+      ],
+      "a": 1,
+      "why": "Seasons usually don't have capitals."
+    },
+    {
+      "q": "Which word needs a capital? 'My uncle lives in cairo.'",
+      "o": [
+        "cairo",
+        "uncle",
+        "lives",
+        "in"
+      ],
+      "a": 0,
+      "why": "Cities have capitals: Cairo."
+    },
+    {
+      "q": "Which word does NOT usually have a capital?",
+      "o": [
+        "Japanese",
+        "January",
+        "winter",
+        "Jakarta"
+      ],
+      "a": 2,
+      "why": "Seasons usually don't have capitals."
+    },
+    {
+      "q": "Which word needs a capital? 'He is from brazil.'",
+      "o": [
+        "is",
+        "from",
+        "he (already correct)",
+        "brazil"
+      ],
+      "a": 3,
+      "why": "Countries have capitals: Brazil."
+    },
+    {
+      "q": "Which word should NOT have a capital? 'I study History and English.'",
+      "o": [
+        "I",
+        "History",
+        "English",
+        "study"
+      ],
+      "a": 1,
+      "why": "School subjects are lower case; languages keep capitals."
+    },
+    {
+      "q": "Which words need capitals? 'Our new manager is mrs novak.'",
+      "o": [
+        "mrs and novak",
+        "new",
+        "manager",
+        "our (already correct)"
+      ],
+      "a": 0,
+      "why": "Titles and surnames start with capitals: Mrs Novak."
+    },
+    {
+      "q": "Which word needs a capital? 'Yesterday i saw a film.'",
+      "o": [
+        "saw",
+        "film",
+        "i",
+        "a"
+      ],
+      "a": 2,
+      "why": "I is always a capital."
+    },
+    {
+      "q": "Which word needs a capital? 'We celebrate christmas with family.'",
+      "o": [
+        "celebrate",
+        "family",
+        "with",
+        "christmas"
+      ],
+      "a": 3,
+      "why": "Holidays have capitals: Christmas."
+    },
+    {
+      "q": "Which word needs a capital letter?",
+      "o": [
+        "teacher",
+        "german",
+        "city",
+        "morning"
+      ],
+      "a": 1,
+      "why": "Nationalities and languages have capitals: German."
+    },
+    {
+      "q": "Which word should NOT have a capital? 'I visited my Grandmother.'",
+      "o": [
+        "Grandmother",
+        "I",
+        "visited",
+        "none of them"
+      ],
+      "a": 0,
+      "why": "Family words after my are lower case."
+    },
+    {
+      "q": "Which word needs a capital? 'She works for microsoft in Dublin.'",
+      "o": [
+        "works",
+        "Dublin (already correct)",
+        "microsoft",
+        "for"
+      ],
+      "a": 2,
+      "why": "Company names have capitals: Microsoft."
+    },
+    {
+      "q": "Which words need capitals? 'We visited the eiffel tower.'",
+      "o": [
+        "visited",
+        "the",
+        "we (already correct)",
+        "eiffel and tower"
+      ],
+      "a": 3,
+      "why": "Each main word of a place name has a capital: the Eiffel Tower."
+    },
+    {
+      "q": "In 'Hi, mum! I'm home.', which word needs a capital?",
+      "o": [
+        "home",
+        "mum",
+        "Hi (already correct)",
+        "I'm (already correct)"
+      ],
+      "a": 1,
+      "why": "Mum used as a name takes a capital."
+    },
+    {
+      "q": "Which word does NOT need a capital?",
+      "o": [
+        "university",
+        "Uzbekistan",
+        "Wednesday",
+        "Arabic"
+      ],
+      "a": 0,
+      "why": "University is a general noun."
+    },
+    {
+      "q": "Which word needs a capital? 'Is your brother polish?'",
+      "o": [
+        "your",
+        "brother",
+        "polish",
+        "is (already correct)"
+      ],
+      "a": 2,
+      "why": "Nationalities have capitals: Polish."
+    },
+    {
+      "q": "Why is 'PLEASE CALL ME BACK.' a bad email line?",
+      "o": [
+        "It has no full stop.",
+        "It is too short.",
+        "It has no verb.",
+        "Writing in all capitals looks like shouting."
+      ],
+      "a": 3,
+      "why": "All capitals sounds rude or angry in emails."
+    }
+  ],
+  "video": {
+    "hook": "Why does 'i love london in july' look so wrong? Three tiny letters are missing their hats!",
+    "story": "Imagine capital letters are VIP hats. At the English party, some words always wear one: I, names, cities, days, months and languages. One day, Summer tries to sneak in wearing a hat. The guard stops her: 'Sorry, seasons are regular guests.' Meanwhile, little i forgets his hat and nobody can see him. Moral: VIPs wear hats; regular words don't.",
+    "mnemonic": "Start, I, names and dates: give them hats, they're VIP mates!",
+    "outro": "Sentence starts, I, names, days, months, languages: capital every time."
+  }
+}

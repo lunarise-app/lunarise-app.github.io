@@ -1,0 +1,484 @@
+{
+  "id": "shall-for-offers-and-suggestions",
+  "title": "Shall for offers and suggestions",
+  "level": "B1",
+  "cat": "Future",
+  "summary": "We use Shall I...? to offer help and Shall we...? to make suggestions or ask for advice, mainly in British English: Shall I open the window? Shall we go?",
+  "teacher": [
+    "Imagine you are at a friend's house and their bags look heavy, or you are planning an evening out with colleagues and nobody has decided where to eat. In both moments, British English speakers reach for one small, friendly word: shall. 'Shall I carry that for you?' 'Shall we try the new Thai restaurant?' It is polite, warm and very natural, and it instantly makes you sound like a considerate person.",
+    "Shall has two main jobs in modern English. With I, it makes an offer: you are asking if the other person wants you to do something. 'Shall I make some coffee?' With we, it makes a suggestion: you are proposing an action that you will do together. 'Shall we take a break?' A third use asks for advice or instructions: 'What shall I wear to the interview?' or 'Where shall we meet?'",
+    "The form is simple. Start with Shall, add I or we, then the base verb, and finish with a question mark: 'Shall I help?', 'Shall we start?' For more detail, put a question word first: 'What time shall we leave?' After a suggestion with let's, you can add a friendly tag: 'Let's order a pizza, shall we?' Answers are usually short and natural: 'Yes, please', 'No, thanks, I'm fine', 'Good idea!' or 'Why not?'",
+    "A few points to remember. Shall is the same for all persons and never takes -s, -ing or to after it. Today, we almost never use shall with you, he, she or they in everyday conversation, and 'I shall' or 'we shall' in statements sounds formal or old-fashioned outside legal documents. Americans often prefer 'Should I...?' or 'Do you want me to...?' for offers, and 'Should we...?' or 'How about...?' for suggestions, so recognise those too.",
+    "Try this today: every time you see someone who might need help, think of a shall-offer. When you are with friends, suggest plans with Shall we...? It's a tiny word, but it carries a lot of kindness. Use it, and people will feel looked after. Lovely work!"
+  ],
+  "uses": [
+    {
+      "t": "Offers with Shall I...?",
+      "d": "Asking if someone wants you to do something for them.",
+      "e": "Shall I book a taxi for you?"
+    },
+    {
+      "t": "Suggestions with Shall we...?",
+      "d": "Proposing something to do together.",
+      "e": "Shall we go for a walk after lunch?"
+    },
+    {
+      "t": "Asking for advice or decisions",
+      "d": "With a question word, asking what to do.",
+      "e": "What shall I tell my boss?"
+    },
+    {
+      "t": "Tag after let's",
+      "d": "A friendly tag to check that others agree.",
+      "e": "Let's start the meeting, shall we?"
+    },
+    {
+      "t": "Formal promises and rules",
+      "d": "In formal or legal English, shall expresses a strong intention or obligation.",
+      "e": "The tenant shall pay the rent on the first day of each month."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Let's + base verb, shall we? / I shall + base verb (formal)",
+      "e": "Let's have dinner outside, shall we?"
+    },
+    {
+      "k": "-",
+      "f": "Shall I/we not + base verb? / Shan't (formal, British)",
+      "e": "Shall we not mention this to the others?"
+    },
+    {
+      "k": "?",
+      "f": "(Question word +) Shall + I / we + base verb?",
+      "e": "Shall I help you with your suitcase?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "Shall I ...?",
+      "Shall we ...?"
+    ],
+    "rows": [
+      [
+        "Function",
+        "offer",
+        "suggestion"
+      ],
+      [
+        "Example",
+        "Shall I open the window?",
+        "Shall we eat out tonight?"
+      ],
+      [
+        "Yes answer",
+        "Yes, please. That would be great.",
+        "Yes, good idea! / Why not?"
+      ],
+      [
+        "No answer",
+        "No, thanks. I'm fine.",
+        "I'd rather not. How about ...?"
+      ],
+      [
+        "US alternative",
+        "Should I ...? / Do you want me to ...?",
+        "Should we ...? / How about ...?"
+      ]
+    ]
+  },
+  "signals": [
+    "Shall I...?",
+    "Shall we...?",
+    "What shall...?",
+    "Where shall...?",
+    "..., shall we?",
+    "Yes, please",
+    "Good idea",
+    "No, thanks"
+  ],
+  "examples": {
+    "pos": [
+      "Let's split the bill, shall we?",
+      "I shall return the documents by Friday, as agreed.",
+      "Let's take the scenic route, shall we?",
+      "The committee shall meet twice a year.",
+      "Let's get started, shall we?",
+      "We shall never forget your kindness.",
+      "Let's leave the dishes until tomorrow, shall we?"
+    ],
+    "neg": [
+      "Shall we not talk about work this evening?",
+      "Shall I not tell her about the surprise?",
+      "I shan't be long; I'm just popping to the shop.",
+      "Shall we not invite Ben this time?",
+      "We shan't need the car tomorrow, so you can take it.",
+      "Shall I not bother cooking, then?",
+      "Employees shall not share passwords with anyone."
+    ],
+    "q": [
+      "Shall I carry those bags for you?",
+      "Shall we meet at the café at six?",
+      "What shall we have for dinner tonight?",
+      "Shall I send you the link to the meeting?",
+      "Where shall we go for our anniversary?",
+      "Shall we watch something on Netflix?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "Shall I to help you?",
+      "r": "Shall I help you?",
+      "why": "No to after shall."
+    },
+    {
+      "w": "Shall I helping you?",
+      "r": "Shall I help you?",
+      "why": "Shall is followed by the base verb."
+    },
+    {
+      "w": "Shall you open the door?",
+      "r": "Will you open the door?",
+      "why": "For requests to another person, use will you or could you, not shall you."
+    },
+    {
+      "w": "Shalls we go?",
+      "r": "Shall we go?",
+      "why": "Shall never takes -s."
+    },
+    {
+      "w": "I shall carry your bag? (as an offer)",
+      "r": "Shall I carry your bag?",
+      "why": "Offers need question order: Shall I...?"
+    },
+    {
+      "w": "What we shall eat?",
+      "r": "What shall we eat?",
+      "why": "Put shall before the subject in questions."
+    },
+    {
+      "w": "Let's go to the beach, will we?",
+      "r": "Let's go to the beach, shall we?",
+      "why": "The tag after let's is shall we."
+    },
+    {
+      "w": "Shall we going to the cinema?",
+      "r": "Shall we go to the cinema?",
+      "why": "Use the base verb after shall."
+    },
+    {
+      "w": "Do I shall make some tea?",
+      "r": "Shall I make some tea?",
+      "why": "Shall works alone; don't add do."
+    },
+    {
+      "w": "Shall I opened the window?",
+      "r": "Shall I open the window?",
+      "why": "No past form after shall."
+    },
+    {
+      "w": "Shall I am going to book the table?",
+      "r": "Shall I book the table?",
+      "why": "Don't mix shall with am going to; use shall + base verb."
+    },
+    {
+      "w": "Yes, you shall. (answer to 'Shall I help?')",
+      "r": "Yes, please.",
+      "why": "Answer offers with Yes, please or No, thanks."
+    },
+    {
+      "w": "Shall we to meet at seven?",
+      "r": "Shall we meet at seven?",
+      "why": "No to after shall."
+    },
+    {
+      "w": "Where shall meet we?",
+      "r": "Where shall we meet?",
+      "why": "Word order: question word + shall + subject + verb."
+    },
+    {
+      "w": "Shall I can help you?",
+      "r": "Shall I help you?",
+      "why": "Don't use two modal verbs together."
+    },
+    {
+      "w": "Let's start, don't we?",
+      "r": "Let's start, shall we?",
+      "why": "The question tag for let's is shall we."
+    },
+    {
+      "w": "Shall we not to tell anyone?",
+      "r": "Shall we not tell anyone?",
+      "why": "Use the base verb after not, with no to."
+    },
+    {
+      "w": "Shall I make you a coffee? - Yes, I shall.",
+      "r": "Shall I make you a coffee? - Yes, please.",
+      "why": "The listener accepts the offer with Yes, please."
+    },
+    {
+      "w": "Shall we eats out tonight?",
+      "r": "Shall we eat out tonight?",
+      "why": "The verb after shall has no -s."
+    },
+    {
+      "w": "What time we shall leave?",
+      "r": "What time shall we leave?",
+      "why": "Shall goes before the subject in questions."
+    }
+  ],
+  "tips": [
+    "Shall I = I offer. Shall we = let's do it together.",
+    "Shall + base verb, always: no to, no -s, no -ing.",
+    "Answer offers with 'Yes, please' or 'No, thanks', never 'Yes, you shall'.",
+    "Add ', shall we?' after let's to sound friendly and check that everyone agrees.",
+    "In American English, you'll often hear 'Should I...?' or 'Do you want me to...?' instead."
+  ],
+  "compare": [
+    {
+      "a": "Shall I close the window?",
+      "b": "Will you close the window?",
+      "n": "Shall I offers your help; Will you asks someone else to do something."
+    },
+    {
+      "a": "Shall we go?",
+      "b": "Let's go.",
+      "n": "Shall we asks for agreement; Let's is a more direct suggestion."
+    },
+    {
+      "a": "Shall I call a taxi?",
+      "b": "Should I call a taxi?",
+      "n": "Both are fine offers or requests for advice; should is more common in American English."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Your friend's bags look heavy. You say: '___ I carry one for you?'",
+      "o": [
+        "Will",
+        "Shall",
+        "Do",
+        "Am"
+      ],
+      "a": 1,
+      "why": "Shall I...? makes an offer."
+    },
+    {
+      "q": "___ we go to the park this afternoon?",
+      "o": [
+        "Shall",
+        "Do",
+        "Are",
+        "Have"
+      ],
+      "a": 0,
+      "why": "Shall we...? makes a suggestion."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Shall I to open the door?",
+        "Shall I opening the door?",
+        "Shall I open the door?",
+        "Shall I opens the door?"
+      ],
+      "a": 2,
+      "why": "Shall + I + base verb."
+    },
+    {
+      "q": "Let's have a break, ___?",
+      "o": [
+        "will we",
+        "don't we",
+        "do we",
+        "shall we"
+      ],
+      "a": 3,
+      "why": "The tag after let's is shall we."
+    },
+    {
+      "q": "'Shall I make you a sandwich?' - '___'",
+      "o": [
+        "Yes, you shall.",
+        "Yes, please.",
+        "Yes, I shall.",
+        "Yes, I make."
+      ],
+      "a": 1,
+      "why": "Accept an offer with Yes, please."
+    },
+    {
+      "q": "What ___ we buy for Mum's birthday?",
+      "o": [
+        "shall",
+        "do shall",
+        "are",
+        "shalls"
+      ],
+      "a": 0,
+      "why": "Question word + shall + we + base verb."
+    },
+    {
+      "q": "Which sentence is an offer?",
+      "o": [
+        "Shall we dance?",
+        "Let's eat.",
+        "Shall I call the doctor?",
+        "Will you help me?"
+      ],
+      "a": 2,
+      "why": "Shall I...? offers to do something for someone."
+    },
+    {
+      "q": "Which sentence is a suggestion?",
+      "o": [
+        "Shall I lend you my pen?",
+        "Shall we take the train?",
+        "Can you help me?",
+        "I'll pay."
+      ],
+      "a": 1,
+      "why": "Shall we...? suggests doing something together."
+    },
+    {
+      "q": "Where ___?",
+      "o": [
+        "we shall meet",
+        "shall meet we",
+        "shall we to meet",
+        "shall we meet"
+      ],
+      "a": 3,
+      "why": "Where + shall + we + base verb."
+    },
+    {
+      "q": "'Shall I turn on the heating?' - '___ I'm warm enough.'",
+      "o": [
+        "No, thanks.",
+        "No, you shan't.",
+        "No, I don't.",
+        "No, I shall."
+      ],
+      "a": 0,
+      "why": "Refuse an offer politely with No, thanks."
+    },
+    {
+      "q": "Which sentence sounds most natural in modern English?",
+      "o": [
+        "Shall you help me?",
+        "Shall he come?",
+        "Shall they wait?",
+        "Shall I help you?"
+      ],
+      "a": 3,
+      "why": "Shall is used mainly with I and we."
+    },
+    {
+      "q": "In a contract: 'The buyer ___ pay within 30 days.'",
+      "o": [
+        "shall",
+        "shall to",
+        "shalls",
+        "is shall"
+      ],
+      "a": 0,
+      "why": "In formal or legal English, shall expresses obligation."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Shall we eats out?",
+        "Shall we eat out?",
+        "Shall we to eat out?",
+        "Shall we eating out?"
+      ],
+      "a": 1,
+      "why": "Shall + base verb."
+    },
+    {
+      "q": "An American friend might say '___ I bring anything?' instead of 'Shall I bring anything?'",
+      "o": [
+        "Must",
+        "Would",
+        "Should",
+        "Will"
+      ],
+      "a": 2,
+      "why": "Americans often use Should I...? for offers."
+    },
+    {
+      "q": "'Shall we try the new sushi place?' - '___'",
+      "o": [
+        "Yes, please, I shall.",
+        "Good idea!",
+        "Yes, we shan't.",
+        "Yes, you shall."
+      ],
+      "a": 1,
+      "why": "Good idea! accepts a suggestion."
+    },
+    {
+      "q": "What time ___ the meeting? (asking for a decision)",
+      "o": [
+        "shall we start",
+        "we shall start",
+        "shall start we",
+        "shall we starting"
+      ],
+      "a": 0,
+      "why": "Question word + shall + we + base verb."
+    },
+    {
+      "q": "I ___ be long; wait here. (formal, British)",
+      "o": [
+        "shalln't",
+        "don't shall",
+        "shan't",
+        "not shall"
+      ],
+      "a": 2,
+      "why": "The short negative of shall is shan't."
+    },
+    {
+      "q": "Which is the correct question?",
+      "o": [
+        "Shall I can help?",
+        "Do I shall help?",
+        "I shall help?",
+        "Shall I help?"
+      ],
+      "a": 3,
+      "why": "Shall works alone with the base verb."
+    },
+    {
+      "q": "It's cold in here. ___ close the window?",
+      "o": [
+        "Will I",
+        "Shall I",
+        "Do I",
+        "Am I"
+      ],
+      "a": 1,
+      "why": "Shall I...? to offer help."
+    },
+    {
+      "q": "Let's not argue about it, ___?",
+      "o": [
+        "shall we",
+        "won't we",
+        "do we",
+        "are we"
+      ],
+      "a": 0,
+      "why": "The tag after let's (not) is shall we."
+    }
+  ],
+  "video": {
+    "hook": "One tiny word can make you sound instantly polite and kind in British English. Ready?",
+    "story": "Picture a very British butler called Shall. Every time someone looks tired, he bows and says, 'Shall I bring you some tea?' And when the family can't decide on a plan, he smiles: 'Shall we go to the seaside?' Shall never says 'you' or 'they'; he only speaks about himself and the team. A butler who offers and suggests: that's shall.",
+    "mnemonic": "Shall I? I'll help you. Shall we? Let's do it together!",
+    "outro": "Shall I = an offer. Shall we = a suggestion. Then just add the base verb."
+  }
+}

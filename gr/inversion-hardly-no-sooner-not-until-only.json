@@ -1,0 +1,495 @@
+{
+  "id": "inversion-hardly-no-sooner-not-until-only",
+  "title": "Inversion: hardly, no sooner, not until, only",
+  "level": "C1",
+  "cat": "Advanced & emphasis",
+  "summary": "Hardly ... when, No sooner ... than, Not until and Only after/when/then trigger inversion to stress timing or conditions: No sooner had I sat down than the phone rang.",
+  "teacher": [
+    "Have you ever had a moment when one thing happened immediately after another, almost comically? You sit down with a cup of tea and the doorbell rings. In ordinary English: 'As soon as I sat down, the doorbell rang.' In powerful, polished English: 'No sooner had I sat down than the doorbell rang.' These time-focused inversions are a favourite of novelists, journalists and Cambridge C1 and C2 exam writers.",
+    "There are two families here. The first family shows that one event followed another immediately: hardly, scarcely, barely and no sooner. 'Hardly had we left when it started to rain.' The second family shows that something happened only at a certain time or under a certain condition: not until, only after, only when, only then, only by, only if. 'Not until I moved abroad did I appreciate my mother's cooking.'",
+    "The structures need care. With hardly, scarcely and barely, use the past perfect after the inversion and when or before in the second clause: 'Hardly had the film started when the power went off.' With no sooner, use the past perfect and than: 'No sooner had she arrived than she started complaining.' With not until and only + time expression or clause, the inversion goes in the main clause, not in the clause directly after until or after: 'Only after the meeting did I understand the plan.'",
+    "These are classic exam traps. Don't use 'than' with hardly or 'when' with no sooner. Don't invert in the wrong clause: 'Not until did I arrive...' is wrong; it should be 'Not until I arrived did I realise...'. Also, only triggers inversion only when it modifies a time, condition or manner expression at the start: 'Only then did I see it.' But if only modifies the subject, there's no inversion: 'Only two people came to the party.'",
+    "Here is how to practise: take pairs of quick events from your day and link them with no sooner ... than or hardly ... when. Then take three realisations you've had in life and write them with not until or only after. Read them aloud with dramatic timing. Only through regular practice will these patterns feel natural, and once they do, your formal writing will sparkle. You are now working at a genuinely advanced level!"
+  ],
+  "uses": [
+    {
+      "t": "No sooner ... than",
+      "d": "One past event happened immediately after another.",
+      "e": "No sooner had we paid the bill than the waiter brought free desserts."
+    },
+    {
+      "t": "Hardly / Scarcely / Barely ... when",
+      "d": "Same meaning: the second event happened almost at once.",
+      "e": "Hardly had I closed my eyes when the baby started crying."
+    },
+    {
+      "t": "Not until + time / clause",
+      "d": "Something happened only at a later moment.",
+      "e": "Not until the next morning did we discover the damage."
+    },
+    {
+      "t": "Only after / Only when",
+      "d": "Stresses the moment or condition that made something possible.",
+      "e": "Only when you lose your health do you realise how precious it is."
+    },
+    {
+      "t": "Only then / Only by / Only if",
+      "d": "Stresses the single time, method or condition.",
+      "e": "Only by working together can we solve this problem."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "No sooner + had + subject + past participle + than + past simple / Hardly + had + subject + pp + when + past simple",
+      "e": "No sooner had the match begun than it started to snow."
+    },
+    {
+      "k": "-",
+      "f": "Not until + time / clause + auxiliary + subject + verb (inversion in the main clause)",
+      "e": "Not until I got home did I notice my wallet was missing."
+    },
+    {
+      "k": "?",
+      "f": "Rhetorical or tag questions around an inverted statement: Only then did you understand, didn't you?",
+      "e": "Only after the interview did you feel nervous, didn't you?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "Pattern",
+      "Example"
+    ],
+    "rows": [
+      [
+        "no sooner",
+        "No sooner had + S + pp + than ...",
+        "No sooner had I left than it rained."
+      ],
+      [
+        "hardly",
+        "Hardly had + S + pp + when ...",
+        "Hardly had I left when it rained."
+      ],
+      [
+        "scarcely / barely",
+        "Scarcely had + S + pp + when ...",
+        "Scarcely had we started when he arrived."
+      ],
+      [
+        "not until",
+        "Not until + clause + aux + S + V",
+        "Not until I read it did I agree."
+      ],
+      [
+        "only after",
+        "Only after + noun/clause + aux + S + V",
+        "Only after lunch did we leave."
+      ],
+      [
+        "only when",
+        "Only when + clause + aux + S + V",
+        "Only when it's quiet can I work."
+      ],
+      [
+        "only then",
+        "Only then + aux + S + V",
+        "Only then did she relax."
+      ]
+    ]
+  },
+  "signals": [
+    "no sooner ... than",
+    "hardly ... when",
+    "scarcely ... when",
+    "barely ... when",
+    "not until",
+    "only after",
+    "only when",
+    "only then",
+    "only by",
+    "only if"
+  ],
+  "examples": {
+    "pos": [
+      "No sooner had I hung up than my phone rang again.",
+      "Hardly had the guests arrived when the music started.",
+      "Scarcely had she sat down when her boss called her back.",
+      "Only after three attempts did he pass his driving test.",
+      "Only when the lights went out did we realise how late it was.",
+      "Only by practising every day can you master a musical instrument.",
+      "Only then did I understand why she had been so worried."
+    ],
+    "neg": [
+      "Not until I left school did I appreciate my teachers.",
+      "Not until the final whistle did the fans stop singing.",
+      "Barely had we started eating when the fire alarm went off.",
+      "Not until much later did the police reveal the truth.",
+      "Only if all members agree will the proposal be accepted.",
+      "Not until you've tried it can you judge it.",
+      "No sooner had the shop opened than it ran out of bread."
+    ],
+    "q": [
+      "Is it true that no sooner had the director resigned than the share price fell?",
+      "Did you know that not until 1928 did women in Britain get the same voting rights as men?",
+      "Why is it that only when guests are coming do we clean the whole house?",
+      "Only after you moved abroad did you start to miss home, didn't you?",
+      "Only when you're tired do you make these mistakes, don't you?",
+      "Only then did they apologise, didn't they?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "No sooner had I arrived when it started to rain.",
+      "r": "No sooner had I arrived than it started to rain.",
+      "why": "No sooner pairs with than, not when."
+    },
+    {
+      "w": "Hardly had we sat down than the bell rang.",
+      "r": "Hardly had we sat down when the bell rang.",
+      "why": "Hardly pairs with when or before, not than."
+    },
+    {
+      "w": "No sooner I had arrived than he left.",
+      "r": "No sooner had I arrived than he left.",
+      "why": "Invert had and the subject."
+    },
+    {
+      "w": "Not until did I arrive I realised.",
+      "r": "Not until I arrived did I realise.",
+      "why": "Invert in the main clause, not after until."
+    },
+    {
+      "w": "Only after the show I met the actors.",
+      "r": "Only after the show did I meet the actors.",
+      "why": "Only after + time needs inversion in the main clause."
+    },
+    {
+      "w": "Only when I saw her I recognised her.",
+      "r": "Only when I saw her did I recognise her.",
+      "why": "Invert the main clause after only when."
+    },
+    {
+      "w": "Hardly I had closed the door when he knocked.",
+      "r": "Hardly had I closed the door when he knocked.",
+      "why": "Invert: had I."
+    },
+    {
+      "w": "No sooner did I arrived than she called.",
+      "r": "No sooner had I arrived than she called.",
+      "why": "Use had + past participle with no sooner."
+    },
+    {
+      "w": "Not until I read it did I understood.",
+      "r": "Not until I read it did I understand.",
+      "why": "After did, use the base verb."
+    },
+    {
+      "w": "Only then I realised my mistake.",
+      "r": "Only then did I realise my mistake.",
+      "why": "Only then requires inversion."
+    },
+    {
+      "w": "Scarcely had she left than he arrived.",
+      "r": "Scarcely had she left when he arrived.",
+      "why": "Scarcely pairs with when."
+    },
+    {
+      "w": "Only by work hard can you succeed.",
+      "r": "Only by working hard can you succeed.",
+      "why": "After by, use the -ing form."
+    },
+    {
+      "w": "Not until I was thirty I learned to drive.",
+      "r": "Not until I was thirty did I learn to drive.",
+      "why": "Invert the main clause with did."
+    },
+    {
+      "w": "Only two people did come to the meeting.",
+      "r": "Only two people came to the meeting.",
+      "why": "When only modifies the subject, there is no inversion."
+    },
+    {
+      "w": "Hardly had the train left when did it stop.",
+      "r": "Hardly had the train left when it stopped.",
+      "why": "Don't invert the second clause."
+    },
+    {
+      "w": "No sooner had he finished than did he start again.",
+      "r": "No sooner had he finished than he started again.",
+      "why": "Only the first clause is inverted."
+    },
+    {
+      "w": "Only if you agree we can start.",
+      "r": "Only if you agree can we start.",
+      "why": "Only if + clause, then inversion in the main clause."
+    },
+    {
+      "w": "Barely had they arrive when the party ended.",
+      "r": "Barely had they arrived when the party ended.",
+      "why": "Had + past participle: arrived."
+    },
+    {
+      "w": "Not until midnight they went home.",
+      "r": "Not until midnight did they go home.",
+      "why": "Not until + time needs did + subject + base verb."
+    },
+    {
+      "w": "Only after had I finished did I relax.",
+      "r": "Only after I had finished did I relax.",
+      "why": "Keep normal order in the after-clause; invert only the main clause."
+    }
+  ],
+  "tips": [
+    "Pair them like dance partners: No sooner ... THAN; Hardly / Scarcely / Barely ... WHEN.",
+    "Hardly, scarcely, barely and no sooner love the past perfect: had + subject + past participle.",
+    "With not until and only after/when/if, invert the second (main) clause, not the first.",
+    "Only + subject (Only Tom came) = no inversion."
+  ],
+  "compare": [
+    {
+      "a": "As soon as I got home, it started to snow.",
+      "b": "No sooner had I got home than it started to snow.",
+      "n": "Neutral versus formal, dramatic emphasis on immediacy."
+    },
+    {
+      "a": "I didn't realise until I got home.",
+      "b": "Not until I got home did I realise.",
+      "n": "Same meaning; inversion is formal and emphatic."
+    },
+    {
+      "a": "Only then did she cry.",
+      "b": "Only she cried.",
+      "n": "Only + time triggers inversion; only + subject does not."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "No sooner had I left the house ___ it started to rain.",
+      "o": [
+        "when",
+        "than",
+        "then",
+        "that"
+      ],
+      "a": 1,
+      "why": "No sooner ... than."
+    },
+    {
+      "q": "Hardly had the film started ___ the power went off.",
+      "o": [
+        "when",
+        "than",
+        "then",
+        "so"
+      ],
+      "a": 0,
+      "why": "Hardly ... when."
+    },
+    {
+      "q": "Not until I saw the photos ___ how much she had changed.",
+      "o": [
+        "I realised",
+        "realised I",
+        "did I realise",
+        "I did realise"
+      ],
+      "a": 2,
+      "why": "Invert the main clause: did I realise."
+    },
+    {
+      "q": "Only after the meeting ___ the full plan.",
+      "o": [
+        "we understood",
+        "understood we",
+        "we did understand",
+        "did we understand"
+      ],
+      "a": 3,
+      "why": "Only after + noun, then inversion."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "No sooner had she arrived than she fell asleep.",
+        "No sooner she had arrived than she fell asleep.",
+        "No sooner had she arrived when she fell asleep.",
+        "No sooner did she arrived than she fell asleep."
+      ],
+      "a": 0,
+      "why": "No sooner + had + S + pp + than."
+    },
+    {
+      "q": "Scarcely ___ the door when the phone rang.",
+      "o": [
+        "I had opened",
+        "had I opened",
+        "I opened",
+        "did I opened"
+      ],
+      "a": 1,
+      "why": "Scarcely + had + subject + participle."
+    },
+    {
+      "q": "Only by ___ more can we reduce waste.",
+      "o": [
+        "recycle",
+        "to recycle",
+        "recycling",
+        "recycled"
+      ],
+      "a": 2,
+      "why": "By + -ing."
+    },
+    {
+      "q": "Which sentence does NOT need inversion?",
+      "o": [
+        "Only then ___ we leave.",
+        "Only after dinner ___ they arrive.",
+        "Only when it rains ___ I take the bus.",
+        "Only my sister ___ the answer."
+      ],
+      "a": 3,
+      "why": "Only + subject: no inversion (Only my sister knew)."
+    },
+    {
+      "q": "Not until the next day ___ the mistake.",
+      "o": [
+        "did they notice",
+        "they noticed",
+        "noticed they",
+        "they did notice"
+      ],
+      "a": 0,
+      "why": "Not until + time + did + S + base verb."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Not until did I arrive I saw him.",
+        "Not until I arrived did I see him.",
+        "Not until I arrived I saw him.",
+        "Not until arrived I did I see him."
+      ],
+      "a": 1,
+      "why": "Invert the main clause, not the until-clause."
+    },
+    {
+      "q": "Barely had we sat down ___ the waiter took our order.",
+      "o": [
+        "than",
+        "that",
+        "when",
+        "then"
+      ],
+      "a": 2,
+      "why": "Barely ... when."
+    },
+    {
+      "q": "Only when you have finished ___ leave the room.",
+      "o": [
+        "you may",
+        "may you not",
+        "you can",
+        "may you"
+      ],
+      "a": 3,
+      "why": "Only when + clause + modal + subject."
+    },
+    {
+      "q": "No sooner ___ than the audience began to clap.",
+      "o": [
+        "had the singer appeared",
+        "the singer had appeared",
+        "did the singer appeared",
+        "the singer appeared"
+      ],
+      "a": 0,
+      "why": "No sooner + had + subject + pp."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Only then I understood.",
+        "Only then did I understand.",
+        "Only then did I understood.",
+        "Only then understood I."
+      ],
+      "a": 1,
+      "why": "Only then + did + subject + base verb."
+    },
+    {
+      "q": "Only if the weather improves ___ the match go ahead.",
+      "o": [
+        "it will",
+        "does",
+        "will",
+        "won't"
+      ],
+      "a": 2,
+      "why": "Only if + clause + will + subject + verb."
+    },
+    {
+      "q": "Hardly had I finished speaking when ___.",
+      "o": [
+        "did someone interrupt",
+        "had someone interrupted",
+        "interrupted someone",
+        "someone interrupted me"
+      ],
+      "a": 3,
+      "why": "The second clause uses normal order."
+    },
+    {
+      "q": "Which word pairs with 'no sooner'?",
+      "o": [
+        "than",
+        "when",
+        "before",
+        "then"
+      ],
+      "a": 0,
+      "why": "No sooner ... than."
+    },
+    {
+      "q": "Not until she was forty ___ to paint.",
+      "o": [
+        "she started",
+        "did she start",
+        "did she started",
+        "started she"
+      ],
+      "a": 1,
+      "why": "Not until + time + did + S + base verb."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Only after I had read the contract I signed it.",
+        "Only after had I read the contract did I sign it.",
+        "Only after I had read the contract did I sign it.",
+        "Only after I had read the contract I did sign it."
+      ],
+      "a": 2,
+      "why": "Normal order in the after-clause, inversion in the main clause."
+    },
+    {
+      "q": "Which sentence means 'Immediately after we arrived, it snowed'?",
+      "o": [
+        "Not until we arrived did it snow.",
+        "Only when it snowed did we arrive.",
+        "Only after it snowed did we arrive.",
+        "Hardly had we arrived when it snowed."
+      ],
+      "a": 3,
+      "why": "Hardly ... when shows immediate sequence."
+    }
+  ],
+  "video": {
+    "hook": "No sooner had you pressed play than you started learning. Let's master the most dramatic timing in English!",
+    "story": "Poor clumsy Dave: no sooner had he painted the fence than it started to rain. Hardly had he gone inside when the dog jumped in the paint. Not until he saw the purple paw prints on the sofa did he realise what had happened. Only then did Dave sit down and cry.",
+    "mnemonic": "No sooner THAN, hardly WHEN; not until, only after: flip the main clause then.",
+    "outro": "No sooner + than, hardly + when, and only or not until flip the main clause."
+  }
+}

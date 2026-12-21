@@ -1,0 +1,126 @@
+{
+  "id": "comparative-adjectives",
+  "title": "Comparative adjectives",
+  "level": "A2",
+  "cat": "Adjectives & adverbs",
+  "summary": "Comparative adjectives compare two people or things: add -er to short adjectives (cheaper) or use more before long ones (more expensive), usually followed by than.",
+  "teacher": [
+    "We compare things all the time. Which phone is better? Is the bus faster than the train? Is your new flat bigger than your old one? Every time you choose, shop, travel or give an opinion, you need comparative adjectives. They are also essential in IELTS, where you often compare cities, jobs, past and present. Let's make them easy and automatic for you.",
+    "A comparative adjective shows that one thing has more of a quality than another. 'Tashkent is bigger than Samarkand.' 'This course is more useful than the last one.' We usually put than after the comparative to introduce the second thing. If both things are already clear, you can leave than out: 'I like this hotel. It's quieter.'",
+    "Building them depends on the length of the adjective. For short, one-syllable adjectives, add -er: cheap, cheaper; old, older. If the word ends in -e, add only -r: nice, nicer. If it ends in one vowel plus one consonant, double the consonant: big, bigger; hot, hotter. For two-syllable adjectives ending in -y, change y to i and add -er: easy, easier; busy, busier. For most other adjectives with two or more syllables, use more: more modern, more interesting, more comfortable.",
+    "Now the irregular stars: good becomes better, bad becomes worse, far becomes further or farther. Never say 'more better' or 'gooder'. Don't use -er and more together: 'more cheaper' is wrong. For the opposite idea, use less: 'This route is less dangerous.' In casual speech, after than, natives normally use object pronouns: 'She's taller than me.' In formal writing, you can say 'taller than I am'.",
+    "Your practice task: compare three pairs from your life, like two cities, two jobs and two seasons, and make two sentences for each. For example: 'Summer is hotter than spring, but spring is more pleasant.' Say them out loud. With a little practice, comparing will feel completely natural. You're getting better and better every day!"
+  ],
+  "uses": [
+    {"t": "Comparing two things", "d": "Adjective + -er / more + adjective + than.", "e": "The train is faster than the bus."},
+    {"t": "Comparing people", "d": "Talking about differences between people.", "e": "My sister is more organised than me."},
+    {"t": "Comparing past and present", "d": "Showing change over time.", "e": "Phones are much smaller than they were twenty years ago."},
+    {"t": "Without than", "d": "When the second thing is clear from context.", "e": "Can we sit by the window? It's brighter."},
+    {"t": "Less + adjective", "d": "The opposite direction of more.", "e": "This exam was less difficult than I expected."}
+  ],
+  "forms": [
+    {"k": "+", "f": "A + be + adjective-er / more + adjective + than + B", "e": "Istanbul is bigger than Ankara."},
+    {"k": "-", "f": "A + isn't / aren't + adjective-er / more + adjective + than + B", "e": "My laptop isn't more powerful than yours."},
+    {"k": "?", "f": "Is / Are + A + adjective-er / more + adjective + than + B?", "e": "Is the metro cheaper than a taxi?"}
+  ],
+  "table": {
+    "head": ["Adjective type", "Rule", "Example"],
+    "rows": [
+      ["One syllable", "+ -er", "fast → faster"],
+      ["Ends in -e", "+ -r", "large → larger"],
+      ["One vowel + one consonant", "double + -er", "thin → thinner"],
+      ["Two syllables ending in -y", "y → i + -er", "happy → happier"],
+      ["Two or more syllables", "more + adjective", "famous → more famous"],
+      ["Irregular", "special form", "good → better, bad → worse, far → further"]
+    ]
+  },
+  "signals": ["than", "more", "less", "much", "a bit", "even", "than ever"],
+  "examples": {
+    "pos": [
+      "My new job is more interesting than my old one.",
+      "Today is hotter than yesterday.",
+      "Online shopping is often cheaper than going to the shops.",
+      "Her English is better than mine now.",
+      "The second hotel was cleaner and friendlier.",
+      "Life in the countryside is quieter than life in the city.",
+      "This year's exam was easier than last year's."
+    ],
+    "neg": [
+      "The new model isn't faster than the old one.",
+      "My room isn't bigger than yours.",
+      "The film wasn't more exciting than the book.",
+      "This café isn't more expensive than the one on the corner.",
+      "Flying isn't always quicker than taking the train.",
+      "The weather today isn't worse than yesterday.",
+      "My brother isn't older than me; we're twins."
+    ],
+    "q": [
+      "Is Russian harder than English?",
+      "Which is more important, money or free time?",
+      "Are electric cars cheaper to run than petrol cars?",
+      "Who is taller, you or your father?",
+      "Is your new flat further from work?",
+      "Was the second test easier than the first?"
+    ]
+  },
+  "mistakes": [
+    {"w": "My car is more fast than yours.", "r": "My car is faster than yours.", "why": "Short adjectives take -er, not more."},
+    {"w": "This book is more better than that one.", "r": "This book is better than that one.", "why": "Better is already comparative; don't add more."},
+    {"w": "She is taller that her brother.", "r": "She is taller than her brother.", "why": "Use than, not that, in comparisons."},
+    {"w": "The weather is badder today.", "r": "The weather is worse today.", "why": "Bad is irregular: worse."},
+    {"w": "This test is easyer than the last one.", "r": "This test is easier than the last one.", "why": "Consonant + y becomes -ier."},
+    {"w": "My city is biger than yours.", "r": "My city is bigger than yours.", "why": "Double the final consonant: bigger."},
+    {"w": "This hotel is comfortabler.", "r": "This hotel is more comfortable.", "why": "Long adjectives use more."},
+    {"w": "It's more cheaper online.", "r": "It's cheaper online.", "why": "Don't use more and -er together."},
+    {"w": "Your idea is gooder than mine.", "r": "Your idea is better than mine.", "why": "Good is irregular: better."},
+    {"w": "He is more older than me.", "r": "He is older than me.", "why": "Use -er or more, never both."},
+    {"w": "The exam was difficulter than I thought.", "r": "The exam was more difficult than I thought.", "why": "Three-syllable adjectives use more."},
+    {"w": "Today is hoter than yesterday.", "r": "Today is hotter than yesterday.", "why": "Double t in hotter."},
+    {"w": "My house is far than yours from school.", "r": "My house is further from school than yours.", "why": "Far becomes further or farther."},
+    {"w": "London is more expensive as Paris.", "r": "London is more expensive than Paris.", "why": "Comparatives take than, not as."},
+    {"w": "She's more happier now.", "r": "She's happier now.", "why": "Happy takes -ier, no more."},
+    {"w": "Is your brother older of you?", "r": "Is your brother older than you?", "why": "Use than after a comparative."},
+    {"w": "This route is less longer.", "r": "This route is shorter.", "why": "Don't use less with an -er form; use the opposite adjective."},
+    {"w": "My phone is nicest than yours.", "r": "My phone is nicer than yours.", "why": "For two things, use the comparative, not the superlative."},
+    {"w": "Cats are more cleaner than dogs.", "r": "Cats are cleaner than dogs.", "why": "Clean is short: cleaner, no more."},
+    {"w": "Is more quick to walk?", "r": "Is it quicker to walk?", "why": "Use quicker and the subject it."}
+  ],
+  "tips": [
+    "Short word, short ending: -er. Long word, long helper: more.",
+    "Never double up: no 'more bigger', no 'more better'.",
+    "Than is the bridge between the two things you compare: bigger THAN.",
+    "Learn the irregular trio by heart: good → better, bad → worse, far → further."
+  ],
+  "compare": [
+    {"a": "She's taller than me.", "b": "She's taller than I am.", "n": "Both are correct; the first is everyday English, the second is more formal."},
+    {"a": "This phone is more expensive.", "b": "This phone is less expensive.", "n": "More = a higher degree; less = a lower degree."}
+  ],
+  "quiz": [
+    {"q": "A plane is ___ than a car.", "o": ["fast", "faster", "more fast", "fastest"], "a": 1, "why": "One-syllable adjective + -er."},
+    {"q": "This chair is ___ than that one.", "o": ["more comfortable", "comfortabler", "most comfortable", "comfortable"], "a": 0, "why": "Long adjectives use more."},
+    {"q": "My cold is ___ today than yesterday.", "o": ["badder", "more bad", "worse", "worst"], "a": 2, "why": "Bad → worse."},
+    {"q": "Which sentence is correct?", "o": ["He is more taller than me.", "He is taller that me.", "He is tall than me.", "He is taller than me."], "a": 3, "why": "Taller + than."},
+    {"q": "Summer here is ___ than winter.", "o": ["hoter", "hotter", "more hot", "hottest"], "a": 1, "why": "Double the t: hotter."},
+    {"q": "The second exercise was ___ than the first.", "o": ["easier", "easyer", "more easy", "easiest"], "a": 0, "why": "Consonant + y → -ier."},
+    {"q": "Which sentence is correct?", "o": ["Your plan is gooder.", "Your plan is more good.", "Your plan is better.", "Your plan is more better."], "a": 2, "why": "Good → better."},
+    {"q": "Paris is ___ from Tashkent than Moscow.", "o": ["far", "farer", "more far", "further"], "a": 3, "why": "Far → further / farther."},
+    {"q": "Russian grammar is ___ than English grammar.", "o": ["complicateder", "more complicated", "most complicated", "complicated"], "a": 1, "why": "Long adjective: more + adjective."},
+    {"q": "Elephants are ___ than horses.", "o": ["heavier", "heavyer", "more heavy", "heaviest"], "a": 0, "why": "Heavy → heavier."},
+    {"q": "Which sentence is correct?", "o": ["It's more cheaper by bus.", "It's cheaper by bus.", "It's cheapest by bus than by taxi.", "It's more cheap by bus."], "a": 1, "why": "Cheap → cheaper; no more."},
+    {"q": "My brother is two years ___ than me.", "o": ["old", "elder", "oldest", "older"], "a": 3, "why": "Older than (elder is not used with than)."},
+    {"q": "Is a tablet ___ than a laptop?", "o": ["lighter", "more light", "lightest", "lighest"], "a": 0, "why": "Light → lighter."},
+    {"q": "Which sentence is correct?", "o": ["This road is wider as that one.", "This road is wider than that one.", "This road is more wide than that one.", "This road is widder than that one."], "a": 1, "why": "Wide → wider + than."},
+    {"q": "This film is ___ than the first one in the series.", "o": ["more boring", "boringer", "most boring", "bored"], "a": 0, "why": "Boring takes more."},
+    {"q": "The traffic is ___ in the morning than in the afternoon.", "o": ["worst", "more bad", "badder", "worse"], "a": 3, "why": "Bad → worse."},
+    {"q": "Which sentence is correct?", "o": ["Life is more busier now.", "Life is busyer now.", "Life is busier now.", "Life is busiest now than before."], "a": 2, "why": "Busy → busier."},
+    {"q": "Taking the stairs is ___ than using the lift.", "o": ["healthiest", "more healthier", "healthyer", "healthier"], "a": 3, "why": "Healthy → healthier."},
+    {"q": "This street is ___ dangerous than the main road.", "o": ["less", "fewer", "least", "lesser"], "a": 0, "why": "Less + adjective for the opposite of more."},
+    {"q": "My new office is ___ than my old one.", "o": ["moderner", "most modern", "more modern", "modernest"], "a": 2, "why": "Modern normally takes more."}
+  ],
+  "video": {
+    "hook": "Bigger, better, more beautiful! How do you know when to add -er and when to say more?",
+    "story": "Two cats enter a talent show. Tom is short-tempered and short-named, so he gets a short tail: fast-er, small-er, cute-er? No, cuter! Duchess, the long-named cat, is too elegant for tails; she brings an assistant called More: more elegant, more intelligent. The judge, Than, stands between them and decides who wins. And nobody may say 'more better' — instant disqualification!",
+    "mnemonic": "Short adds -er, long adds more; never both, or you'll lose the score!",
+    "outro": "Short adjective + -er, long adjective + more, and than in the middle."
+  }
+}

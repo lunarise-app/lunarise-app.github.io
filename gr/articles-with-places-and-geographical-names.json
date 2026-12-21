@@ -1,0 +1,128 @@
+{
+  "id": "articles-with-places-and-geographical-names",
+  "title": "Articles with places and geographical names",
+  "level": "B1",
+  "cat": "Articles & determiners",
+  "summary": "Rules for using 'the' or no article with countries, cities, rivers, mountains, seas, regions, streets and famous buildings.",
+  "teacher": [
+    "Have you ever wondered why we say 'Mount Everest' but 'the Alps', or 'France' but 'the Netherlands'? Place names follow their own article patterns, and they come up constantly: when you talk about travel, write an IELTS essay about tourism, or give someone directions. The good news is that these patterns are logical once you see them grouped together, and you don't need to memorise every place on Earth.",
+    "Start with the biggest rule: most single names of places take no article. That includes most countries (Uzbekistan, Brazil), cities (Paris), continents (Asia), single mountains (Mount Kilimanjaro), single lakes (Lake Baikal), single islands (Bali), and most streets (Oxford Street). Think of them as personal names: just as we don't say 'the Anna', we don't say 'the Brazil'.",
+    "Now the 'the' group. Use 'the' with oceans, seas, rivers and canals (the Pacific, the Mediterranean, the Amu Darya, the Suez Canal), with deserts (the Sahara), with mountain ranges and groups of islands (the Himalayas, the Maldives), and with country names that contain a common noun or are plural: the United Kingdom, the United States, the Czech Republic, the Philippines, the UAE.",
+    "There are some tricky cases. Regions with 'of' take 'the': the north of Italy, the Gulf of Mexico. But compass-word regions with a name do not: Northern Ireland, South Africa, Central Asia. Many famous buildings, hotels, museums and theatres take 'the' (the Louvre, the Hilton, the Eiffel Tower), while places named after a person or a city often don't (Heathrow Airport, Buckingham Palace, Tashkent Station).",
+    "My advice is to sort place names into two mental boxes: the 'single name' box with no article, and the 'collection, water or title' box with 'the'. Plurals, water and words like 'republic', 'kingdom' and 'states' go into the second box. When you meet a new place, put it in a box, and you'll rarely get it wrong. Bon voyage on your grammar journey!"
+  ],
+  "uses": [
+    {"t": "No article: most countries, cities, continents", "d": "Single proper names usually stand alone.", "e": "She moved from Kazakhstan to Germany."},
+    {"t": "The: plural or 'title' countries", "d": "Countries with republic, kingdom, states, or a plural form.", "e": "He works in the United Arab Emirates."},
+    {"t": "The: water", "d": "Oceans, seas, rivers and canals.", "e": "The Danube flows through ten countries."},
+    {"t": "The: ranges, island groups, deserts", "d": "Plural groups and deserts take the.", "e": "We went hiking in the Pamirs."},
+    {"t": "No article: single mountains, lakes, islands", "d": "Mount, Lake and single islands usually stand alone.", "e": "Lake Issyk-Kul is beautiful in summer."},
+    {"t": "The: regions with of, many buildings", "d": "Of-phrases and many famous buildings take the.", "e": "The Tower of London is very popular with tourists."}
+  ],
+  "forms": [
+    {"k": "+", "f": "the + water/range/plural/title name; zero + single name", "e": "We sailed across the Caspian Sea to Azerbaijan."},
+    {"k": "-", "f": "Negative verb + the/zero + place name", "e": "I've never been to the Netherlands."},
+    {"k": "?", "f": "Question + the/zero + place name?", "e": "Have you ever climbed Mount Fuji?"}
+  ],
+  "table": {
+    "head": ["", "No article", "The"],
+    "rows": [
+      ["Countries", "Japan, Egypt, Uzbekistan", "the UK, the USA, the Philippines"],
+      ["Water", "Lake Victoria, Lake Como", "the Nile, the Atlantic, the Red Sea"],
+      ["Mountains", "Mount Everest, Elbrus", "the Andes, the Alps"],
+      ["Islands", "Sicily, Bali", "the Canary Islands, the Maldives"],
+      ["Regions", "Central Asia, South America", "the Middle East, the north of Spain"],
+      ["Buildings", "Heathrow Airport, Buckingham Palace", "the Louvre, the Ritz, the Kremlin"]
+    ]
+  },
+  "signals": ["Republic", "Kingdom", "States", "Islands", "Mount", "Lake", "Sea / Ocean / River", "of"],
+  "examples": {
+    "pos": [
+      "My cousin is studying medicine in the Czech Republic.",
+      "We spent a week in the Canary Islands.",
+      "The Volga is the longest river in Europe.",
+      "Samarkand is one of the oldest cities in Central Asia.",
+      "They climbed Mount Kilimanjaro for charity.",
+      "The Sahara is bigger than many people imagine.",
+      "We stayed at the Hilton near Hyde Park."
+    ],
+    "neg": [
+      "I haven't visited the United States yet.",
+      "We didn't have time to see the Pyramids of Giza.",
+      "The Dead Sea isn't really a sea; it's a salt lake.",
+      "She doesn't want to live in the north of England.",
+      "They didn't swim in Lake Geneva because it was too cold.",
+      "Australia isn't part of Asia.",
+      "We couldn't get tickets for the Louvre."
+    ],
+    "q": [
+      "Have you ever been to the Maldives?",
+      "Which is longer, the Nile or the Amazon?",
+      "Is Tokyo the biggest city in Japan?",
+      "Did you see the Alps from the plane?",
+      "How long does it take to cross the Atlantic by ship?",
+      "Is Buckingham Palace open to visitors?"
+    ]
+  },
+  "mistakes": [
+    {"w": "I want to visit the France.", "r": "I want to visit France.", "why": "Most country names take no article."},
+    {"w": "She lives in United Kingdom.", "r": "She lives in the United Kingdom.", "why": "Kingdom is a common noun, so use the."},
+    {"w": "We swam in Mediterranean.", "r": "We swam in the Mediterranean.", "why": "Seas take the."},
+    {"w": "He climbed the Mount Everest.", "r": "He climbed Mount Everest.", "why": "Single mountains with Mount take no article."},
+    {"w": "Alps are beautiful in winter.", "r": "The Alps are beautiful in winter.", "why": "Mountain ranges take the."},
+    {"w": "My friend works in Philippines.", "r": "My friend works in the Philippines.", "why": "Plural country names take the."},
+    {"w": "We had a picnic by the Lake Como.", "r": "We had a picnic by Lake Como.", "why": "Lake + name takes no article."},
+    {"w": "Nile is very long.", "r": "The Nile is very long.", "why": "Rivers take the."},
+    {"w": "They crossed Sahara by jeep.", "r": "They crossed the Sahara by jeep.", "why": "Deserts take the."},
+    {"w": "I'm flying to the Tokyo next week.", "r": "I'm flying to Tokyo next week.", "why": "Cities take no article."},
+    {"w": "He was born in USA.", "r": "He was born in the USA.", "why": "The United States takes the, also in short form."},
+    {"w": "The Central Asia has a rich history.", "r": "Central Asia has a rich history.", "why": "Region names with a compass adjective take no article."},
+    {"w": "She grew up in north of Italy.", "r": "She grew up in the north of Italy.", "why": "Regions with of take the."},
+    {"w": "We visited Eiffel Tower.", "r": "We visited the Eiffel Tower.", "why": "Many famous buildings take the."},
+    {"w": "Our flight lands at the Heathrow Airport.", "r": "Our flight lands at Heathrow Airport.", "why": "Airports named after places usually take no article."},
+    {"w": "Maldives is a popular honeymoon destination.", "r": "The Maldives is a popular honeymoon destination.", "why": "Groups of islands take the."},
+    {"w": "We live on the Baker Street.", "r": "We live on Baker Street.", "why": "Most street names take no article."},
+    {"w": "Pacific is the largest ocean.", "r": "The Pacific is the largest ocean.", "why": "Oceans take the."},
+    {"w": "The Asia is the biggest continent.", "r": "Asia is the biggest continent.", "why": "Continents take no article."},
+    {"w": "He studied in Netherlands for a year.", "r": "He studied in the Netherlands for a year.", "why": "The Netherlands always has the."}
+  ],
+  "tips": [
+    "Single name, single place (country, city, lake, mountain, street): usually no article.",
+    "Water, ranges, deserts and island groups: always the. The Nile, the Andes, the Gobi.",
+    "If a country name has a common word like Kingdom, Republic, States or Emirates, add the.",
+    "'Of' in a place name almost always brings the: the Gulf of Aden, the Bay of Bengal."
+  ],
+  "compare": [
+    {"a": "We climbed Mount Elbrus.", "b": "We hiked in the Caucasus.", "n": "One mountain (no article) versus a mountain range (the)."},
+    {"a": "She's from Ireland.", "b": "She's from the Republic of Ireland.", "n": "Short name versus official title with Republic."},
+    {"a": "Northern Spain is green.", "b": "The north of Spain is green.", "n": "Compass adjective + name: no article; the + compass noun + of: the."}
+  ],
+  "quiz": [
+    {"q": "My brother lives in ___ Canada.", "o": ["the", "a", "—", "an"], "a": 2, "why": "Most countries take no article."},
+    {"q": "We sailed down ___ Thames.", "o": ["—", "the", "a", "an"], "a": 1, "why": "Rivers take the."},
+    {"q": "Which sentence is correct?", "o": ["He lives in the USA.", "He lives in USA.", "He lives in an USA.", "He lives at USA."], "a": 0, "why": "The USA always takes the."},
+    {"q": "They climbed ___ Mount Ararat.", "o": ["the", "a", "an", "—"], "a": 3, "why": "Mount + name: no article."},
+    {"q": "___ Himalayas include the highest mountains on Earth.", "o": ["—", "A", "The", "An"], "a": 2, "why": "Mountain ranges take the."},
+    {"q": "Which sentence is correct?", "o": ["We swam in the Lake Tahoe.", "We swam in Lake Tahoe.", "We swam in a Lake Tahoe.", "We swam in Lakes Tahoe."], "a": 1, "why": "Lake + name: no article."},
+    {"q": "She spent her holiday in ___ Seychelles.", "o": ["the", "—", "a", "an"], "a": 0, "why": "Groups of islands take the."},
+    {"q": "___ Atlantic separates Europe and America.", "o": ["—", "An", "A", "The"], "a": 3, "why": "Oceans take the."},
+    {"q": "Which sentence is correct?", "o": ["The Japan is an island nation.", "Japan is an island nation.", "A Japan is an island nation.", "Japan is island nation."], "a": 1, "why": "Japan takes no article; nation needs an."},
+    {"q": "I've never been to ___ United Arab Emirates.", "o": ["—", "the", "a", "an"], "a": 1, "why": "Emirates is a common noun: the."},
+    {"q": "Our hotel is in ___ south of France.", "o": ["the", "—", "a", "an"], "a": 0, "why": "The + compass noun + of."},
+    {"q": "They drove across ___ Gobi Desert.", "o": ["—", "a", "an", "the"], "a": 3, "why": "Deserts take the."},
+    {"q": "Which sentence is correct?", "o": ["We visited the Louvre in Paris.", "We visited Louvre in the Paris.", "We visited the Louvre in the Paris.", "We visited a Louvre in Paris."], "a": 0, "why": "The Louvre; Paris with no article."},
+    {"q": "___ South America has amazing landscapes.", "o": ["The", "—", "A", "An"], "a": 1, "why": "Continents and compass + name: no article."},
+    {"q": "Which sentence is correct?", "o": ["We live on the Abbey Road.", "We live on an Abbey Road.", "We live on Abbey Road.", "We live on the Abbey Roads."], "a": 2, "why": "Most streets take no article."},
+    {"q": "___ Black Sea borders six countries.", "o": ["—", "A", "An", "The"], "a": 3, "why": "Seas take the."},
+    {"q": "She's studying in ___ Philippines.", "o": ["the", "—", "a", "an"], "a": 0, "why": "Plural country names take the."},
+    {"q": "Which sentence is correct?", "o": ["Asia is the largest continent.", "The Asia is the largest continent.", "Asia is largest continent.", "An Asia is the largest continent."], "a": 0, "why": "Continents take no article; superlatives take the."},
+    {"q": "Our flight leaves from ___ Gatwick Airport.", "o": ["the", "a", "—", "an"], "a": 2, "why": "Airports named after a place: no article."},
+    {"q": "Which name needs 'the'?", "o": ["Mount Fuji", "Lake Baikal", "Kazakhstan", "Czech Republic"], "a": 3, "why": "Republic is a common noun: the Czech Republic."}
+  ],
+  "video": {
+    "hook": "Why do we say France but THE Netherlands? Mount Everest but THE Alps? Let's solve the map mystery!",
+    "story": "Imagine 'the' is a lifeguard. He works wherever there's water or a crowd: oceans, rivers, seas, groups of islands, mountain gangs like the Alps, and big 'united' families of states. But when a place is alone, like one mountain, one lake, one city, the lifeguard takes the day off. No crowd, no water, no 'the'.",
+    "mnemonic": "Water, crowds and titles grand: 'the' is there to lend a hand.",
+    "outro": "Single place, no article. Water, ranges, island groups and 'Republic' names: use the."
+  }
+}

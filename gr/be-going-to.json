@@ -1,0 +1,126 @@
+{
+  "id": "be-going-to",
+  "title": "Be going to",
+  "level": "A2",
+  "cat": "Future",
+  "summary": "Be going to + base verb talks about future plans and intentions decided before now, and predictions based on present evidence: I'm going to study medicine. Look, it's going to rain!",
+  "teacher": [
+    "It's New Year's Eve, and everyone is talking about their resolutions: 'I'm going to eat more healthily. I'm going to learn to swim. I'm going to save money.' These are plans and intentions — things you've already thought about and decided. In English, the most natural way to talk about them is be going to. It's one of the most useful future forms, and you'll hear it constantly in films, songs and conversations.",
+    "Be going to has two main meanings. First, intentions and plans decided before the moment of speaking: 'We're going to paint the kitchen this weekend' — we've already bought the paint! Second, predictions based on something you can see or know now: 'Look at those dark clouds. It's going to rain.' 'Careful! You're going to drop those plates!' The evidence is in front of you, so you're very sure.",
+    "Here's how to build it. Use am, is or are, then going to, then the base verb: 'I am going to call', 'She is going to call', 'They are going to call'. In speech, contract it: I'm going to, she's going to, they're going to. For negatives, add not: 'I'm not going to wait.' For questions, move am, is or are to the front: 'Are you going to apply for the job?' 'What is he going to do?'",
+    "Now the tricky points. Don't forget be: 'I going to travel' is a very common mistake. Remember to use the base verb after to: 'going to buy', not 'going to buying'. With the verb go, natives often simply say 'I'm going to the beach tomorrow' instead of 'I'm going to go to the beach' — both are correct. And in very relaxed speech you'll hear 'gonna': 'I'm gonna be late.' Understand it, but don't write it in formal English.",
+    "Here's a quick exercise. Write down five things you're going to do this year and five things you're not going to do any more. Then look around you and make two predictions based on evidence: 'My phone is going to die soon — it's on 2 per cent!' Speaking about your plans with be going to makes you sound organised and clear, and people will understand your intentions immediately."
+  ],
+  "uses": [
+    {"t": "Plans and intentions", "d": "Things you have already decided to do.", "e": "I'm going to start a cooking course in September."},
+    {"t": "Predictions with present evidence", "d": "We can see or know something now that shows what will happen.", "e": "The baby is yawning. She's going to fall asleep soon."},
+    {"t": "Things about to happen", "d": "Something will happen very soon.", "e": "Hurry up! The film is going to start."},
+    {"t": "Negative intentions", "d": "Things you have decided not to do.", "e": "I'm not going to accept that job offer."},
+    {"t": "Asking about plans", "d": "Questions about someone's intentions.", "e": "What are you going to do after graduation?"}
+  ],
+  "forms": [
+    {"k": "+", "f": "Subject + am / is / are + going to + base verb", "e": "We're going to buy a new sofa."},
+    {"k": "-", "f": "Subject + am not / isn't / aren't + going to + base verb", "e": "He isn't going to come to the meeting."},
+    {"k": "?", "f": "Am / Is / Are + subject + going to + base verb?", "e": "Are you going to watch the match tonight?"}
+  ],
+  "table": {
+    "head": ["", "I", "he / she / it", "you / we / they"],
+    "rows": [
+      ["+", "I'm going to work", "She's going to work", "They're going to work"],
+      ["-", "I'm not going to work", "She isn't going to work", "They aren't going to work"],
+      ["?", "Am I going to work?", "Is she going to work?", "Are they going to work?"],
+      ["Short answer", "Yes, I am. / No, I'm not.", "Yes, she is. / No, she isn't.", "Yes, they are. / No, they aren't."]
+    ]
+  },
+  "signals": ["tomorrow", "this weekend", "next year", "soon", "tonight", "look!", "be careful!", "in a minute", "after graduation"],
+  "examples": {
+    "pos": [
+      "I'm going to visit my grandparents this weekend.",
+      "She's going to study engineering at university.",
+      "Look at that queue! We're going to wait for ages.",
+      "They're going to get married next summer.",
+      "Watch out! You're going to fall!",
+      "My brother is going to sell his old car.",
+      "The team is going to win — they're three goals ahead."
+    ],
+    "neg": [
+      "I'm not going to eat any more sweets this month.",
+      "He isn't going to like this news.",
+      "We aren't going to move house after all.",
+      "She's not going to finish the report today.",
+      "They aren't going to make it on time — the traffic is terrible.",
+      "I'm not going to argue with you.",
+      "It isn't going to be easy, but we can do it."
+    ],
+    "q": [
+      "What are you going to do this summer?",
+      "Is it going to rain later?",
+      "Are they going to invite us to the wedding?",
+      "How are you going to get to the airport?",
+      "Is your sister going to change her job?",
+      "When are we going to tell the boss?"
+    ]
+  },
+  "mistakes": [
+    {"w": "I going to travel next year.", "r": "I'm going to travel next year.", "why": "Don't forget am/is/are before going to."},
+    {"w": "She is going to buying a car.", "r": "She is going to buy a car.", "why": "After going to, use the base verb."},
+    {"w": "They is going to come.", "r": "They are going to come.", "why": "They takes are."},
+    {"w": "He are going to call you.", "r": "He is going to call you.", "why": "He takes is."},
+    {"w": "Are going you to the party?", "r": "Are you going to the party?", "why": "Questions: be + subject + going to."},
+    {"w": "I'm going to bought a new phone.", "r": "I'm going to buy a new phone.", "why": "Base verb after going to."},
+    {"w": "We don't going to stay long.", "r": "We aren't going to stay long.", "why": "The negative uses be + not, not do."},
+    {"w": "What you are going to do?", "r": "What are you going to do?", "why": "Wh- questions: question word + be + subject."},
+    {"w": "Look at the sky! It will rain. (clear evidence)", "r": "Look at the sky! It's going to rain.", "why": "Prediction based on present evidence: going to."},
+    {"w": "I'm going study tonight.", "r": "I'm going to study tonight.", "why": "Don't forget to."},
+    {"w": "Do you going to call her?", "r": "Are you going to call her?", "why": "Questions use am/is/are, not do."},
+    {"w": "She's going to has a baby.", "r": "She's going to have a baby.", "why": "Base verb have after going to."},
+    {"w": "It's going to raining.", "r": "It's going to rain.", "why": "Base verb after going to."},
+    {"w": "I'm gonna to call you.", "r": "I'm going to call you.", "why": "Gonna already includes to; in writing use going to."},
+    {"w": "My parents going to visit us.", "r": "My parents are going to visit us.", "why": "Plural subject needs are."},
+    {"w": "I'm not go to wait any longer.", "r": "I'm not going to wait any longer.", "why": "The structure is going to."},
+    {"w": "Is he go to apply?", "r": "Is he going to apply?", "why": "Use going, not go."},
+    {"w": "We're going to went to Spain.", "r": "We're going to go to Spain.", "why": "Base verb go after going to."},
+    {"w": "Is they going to help?", "r": "Are they going to help?", "why": "They takes are."},
+    {"w": "I am going to to start a diet.", "r": "I am going to start a diet.", "why": "Only one to."}
+  ],
+  "tips": [
+    "Three parts, always: am/is/are + going to + base verb.",
+    "Decided before? Going to. Deciding right now? Will.",
+    "See the evidence (dark clouds, a falling glass)? Going to is the perfect prediction.",
+    "With go, you can shorten: I'm going to the gym = I'm going to go to the gym.",
+    "Gonna is fine in songs and chats, but write going to in essays and emails."
+  ],
+  "compare": [
+    {"a": "I'm going to call Sara tonight.", "b": "Oh, I forgot! I'll call Sara now.", "n": "A plan decided before versus a decision made right now."},
+    {"a": "It's going to rain — look at those clouds.", "b": "I think it will rain tomorrow.", "n": "Prediction with present evidence versus opinion."},
+    {"a": "I'm going to visit Paris one day.", "b": "I'm visiting Paris on Friday — my flight is booked.", "n": "Intention versus a fixed arrangement (present continuous)."}
+  ],
+  "quiz": [
+    {"q": "I ___ going to learn Spanish next year.", "o": ["is", "am", "are", "be"], "a": 1, "why": "I + am + going to."},
+    {"q": "Look at those clouds! It ___ rain.", "o": ["is going to", "will to", "goes to", "is going"], "a": 0, "why": "Prediction with present evidence."},
+    {"q": "She's going to ___ a new laptop.", "o": ["buys", "bought", "buy", "buying"], "a": 2, "why": "Base verb after going to."},
+    {"q": "Which sentence is correct?", "o": ["They going to move.", "They is going to move.", "They are going move.", "They are going to move."], "a": 3, "why": "They + are + going to + base verb."},
+    {"q": "___ you going to watch the final?", "o": ["Do", "Are", "Will", "Is"], "a": 1, "why": "Questions: Are you going to...?"},
+    {"q": "We ___ going to stay at a hotel; we're camping.", "o": ["don't", "doesn't", "aren't", "not"], "a": 2, "why": "Negative: aren't going to."},
+    {"q": "Careful! You ___ drop that vase!", "o": ["'re going to", "will to", "go to", "are go to"], "a": 0, "why": "Evidence now: it's about to happen."},
+    {"q": "What ___ he going to do after school?", "o": ["are", "does", "do", "is"], "a": 3, "why": "He + is."},
+    {"q": "'Are you going to apply?' 'Yes, I ___.'", "o": ["do", "am", "will", "going"], "a": 1, "why": "Short answer: Yes, I am."},
+    {"q": "Which sentence describes a plan made before?", "o": ["I'll answer the door!", "I'm going to repaint my bedroom this weekend.", "Will you help me?", "I think it will be fine."], "a": 1, "why": "A decided plan: going to."},
+    {"q": "He isn't going ___ the party.", "o": ["to enjoying", "enjoy", "enjoys to", "to enjoy"], "a": 3, "why": "going to + base verb."},
+    {"q": "Which sentence is NOT correct?", "o": ["I'm going to cook.", "She's going to cook.", "We going to cook.", "They're going to cook."], "a": 2, "why": "We needs are."},
+    {"q": "The score is 5-0 with one minute left. Our team ___ lose!", "o": ["isn't going to", "won't to", "doesn't go to", "not going to"], "a": 0, "why": "Prediction based on evidence."},
+    {"q": "How ___ you going to pay?", "o": ["do", "will", "are", "is"], "a": 2, "why": "You + are."},
+    {"q": "'I'm going to the gym later' means:", "o": ["I'm at the gym now.", "I went to the gym.", "I always go to the gym.", "I plan to go to the gym later."], "a": 3, "why": "Going to (go) to the gym = a plan."},
+    {"q": "My parents ___ going to retire next year.", "o": ["is", "are", "am", "be"], "a": 1, "why": "Plural subject: are."},
+    {"q": "Which word is the informal spoken form of 'going to'?", "o": ["wanna", "gotta", "gonna", "gimme"], "a": 2, "why": "Gonna = going to (informal)."},
+    {"q": "I'm so tired. I think I ___ sleep for twelve hours tonight.", "o": ["'m going to", "go to", "going", "'m going"], "a": 0, "why": "Intention / prediction with evidence: I'm going to."},
+    {"q": "Is it going ___ cold tomorrow?", "o": ["be", "being", "to being", "to be"], "a": 3, "why": "going to + base verb be."},
+    {"q": "Which question is correct?", "o": ["What you are going to wear?", "What are you going to wear?", "What do you going to wear?", "What are you going wear?"], "a": 1, "why": "Question word + are + you + going to + base verb."}
+  ],
+  "video": {
+    "hook": "Dark clouds, a wobbling glass, a New Year's resolution... What do they all have in common? Going to!",
+    "story": "Mia stands on a ladder with a bucket of paint. Her cat walks underneath. Her friend shouts: 'Mia, you're going to drop that!' Too late — splash! The cat is now blue. Mia sighs: 'Well, I was going to paint the kitchen today. Now I'm going to wash a cat.' Plans and evidence: that's going to.",
+    "mnemonic": "Plan in your head or clouds overhead? Am, is, are going to — enough said!",
+    "outro": "Be going to: plans made before and predictions you can see coming."
+  }
+}

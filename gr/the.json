@@ -1,0 +1,488 @@
+{
+  "id": "the",
+  "title": "The",
+  "level": "A2",
+  "cat": "Articles & determiners",
+  "summary": "The definite article 'the' shows that the listener knows exactly which person or thing you mean: the door, the sun, the book I lent you.",
+  "teacher": [
+    "Imagine you walk into a room and say, 'Close the window, please.' Your friend knows exactly which window, because there is only one open window in front of you both. That little word 'the' did a big job: it pointed at something you both can see or already know. 'The' is the most common word in English, so learning to use it well will make every sentence you say sound more natural.",
+    "So what does 'the' mean? It means 'you know which one'. We use it when something has already been mentioned: 'I bought a jacket. The jacket is blue.' We use it when there is only one in the world or in the situation: 'the sun', 'the internet', 'the kitchen' in your flat. And we use it when the rest of the sentence makes it clear: 'the girl in the red dress', 'the film we watched last night'.",
+    "Building it is simple, because 'the' never changes. It works with singular nouns, plural nouns and uncountable nouns: 'the car', 'the cars', 'the water'. There is no special form for men, women or things. The only change is in pronunciation: before a consonant sound we say 'thuh' (the bus), and before a vowel sound we usually say 'thee' (the apple, the hour).",
+    "Now the tricky points. We use 'the' with superlatives and ordinal numbers: 'the best day', 'the first time'. We use it with musical instruments when we play them: 'She plays the guitar.' We say 'the cinema', 'the theatre', 'the radio', but just 'TV' when we watch it. And remember that general ideas usually have no article: 'I love music', not 'I love the music', unless you mean particular music, like 'the music at the wedding'.",
+    "My advice: every time you want to say 'the', ask yourself one quick question: 'Does my listener know which one?' If the answer is yes, use 'the'. If not, use 'a' or 'an', or no article at all. Practise this question for a week and you will feel the difference. You are building one of the most important habits in English!"
+  ],
+  "uses": [
+    {
+      "t": "Something already mentioned",
+      "d": "The second time we talk about something, the listener knows which one.",
+      "e": "I ordered a pizza and a salad. The pizza was delicious."
+    },
+    {
+      "t": "The only one",
+      "d": "Things that are unique in the world or in a place.",
+      "e": "The moon looks huge tonight."
+    },
+    {
+      "t": "Clear from the situation",
+      "d": "Both speakers know which one because of where they are.",
+      "e": "Can you turn off the lights when you leave?"
+    },
+    {
+      "t": "Defined by the rest of the sentence",
+      "d": "A phrase or clause after the noun tells us which one.",
+      "e": "The man who lives next door is a pilot."
+    },
+    {
+      "t": "Superlatives and ordinals",
+      "d": "Words like best, biggest, first and last take the.",
+      "e": "This is the best coffee in town."
+    },
+    {
+      "t": "Instruments, cinema, theatre",
+      "d": "Fixed uses with playing instruments and some places of entertainment.",
+      "e": "My son is learning to play the piano."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "the + noun (singular, plural or uncountable)",
+      "e": "The keys are on the table."
+    },
+    {
+      "k": "-",
+      "f": "Subject + don't/doesn't/isn't + ... the + noun",
+      "e": "The shop isn't open on Sundays."
+    },
+    {
+      "k": "?",
+      "f": "Auxiliary + subject + ... the + noun?",
+      "e": "Did you see the message I sent you?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "Use the",
+      "Don't use the"
+    ],
+    "rows": [
+      [
+        "Mentioned before",
+        "I saw a dog. The dog was huge.",
+        "I saw a dog. (first mention)"
+      ],
+      [
+        "Unique things",
+        "the sun, the sky, the internet",
+        "a sun (normally wrong)"
+      ],
+      [
+        "General ideas",
+        "the music at the party",
+        "I love music."
+      ],
+      [
+        "Superlatives",
+        "the tallest building",
+        "tallest building"
+      ],
+      [
+        "Instruments",
+        "play the violin",
+        "play violin"
+      ]
+    ]
+  },
+  "signals": [
+    "already mentioned",
+    "only one",
+    "best / worst",
+    "first / last",
+    "same",
+    "only",
+    "next (in a series)",
+    "who / which / that clause"
+  ],
+  "examples": {
+    "pos": [
+      "Please put the milk back in the fridge.",
+      "I met a woman at the conference. The woman was a famous architect.",
+      "The internet has changed the way we study.",
+      "She was the first person in her family to go to university.",
+      "Could you pass me the salt, please?",
+      "The hotel we stayed in had a beautiful garden.",
+      "My grandfather plays the accordion at every family party."
+    ],
+    "neg": [
+      "The printer isn't working again.",
+      "I didn't like the ending of the film.",
+      "The bus doesn't stop here after midnight.",
+      "We couldn't find the address on the map.",
+      "The children didn't eat the vegetables.",
+      "The Wi-Fi password isn't on the card.",
+      "He didn't remember the name of the restaurant."
+    ],
+    "q": [
+      "Where did you park the car?",
+      "Is the museum open today?",
+      "Who is the woman in the blue coat?",
+      "Have you read the email from your manager?",
+      "What is the longest river in the world?",
+      "Can you open the door for me?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "Sun is very hot today.",
+      "r": "The sun is very hot today.",
+      "why": "There is only one sun, so use the."
+    },
+    {
+      "w": "She is best student in the class.",
+      "r": "She is the best student in the class.",
+      "why": "Superlatives need the."
+    },
+    {
+      "w": "I play guitar in the band.",
+      "r": "I play the guitar in the band.",
+      "why": "In standard British English we usually say play the + instrument."
+    },
+    {
+      "w": "I love the nature.",
+      "r": "I love nature.",
+      "why": "Nature in general takes no article."
+    },
+    {
+      "w": "I bought a book. A book is very interesting.",
+      "r": "I bought a book. The book is very interesting.",
+      "why": "The second mention takes the."
+    },
+    {
+      "w": "Can you close door, please?",
+      "r": "Can you close the door, please?",
+      "why": "Both speakers know which door, so use the."
+    },
+    {
+      "w": "It was first time I flew.",
+      "r": "It was the first time I flew.",
+      "why": "Ordinal numbers like first need the."
+    },
+    {
+      "w": "The life is beautiful.",
+      "r": "Life is beautiful.",
+      "why": "Abstract ideas in general take no article."
+    },
+    {
+      "w": "Man next door is a doctor.",
+      "r": "The man next door is a doctor.",
+      "why": "Next door tells us which man, so use the."
+    },
+    {
+      "w": "We went to cinema last night.",
+      "r": "We went to the cinema last night.",
+      "why": "We say go to the cinema."
+    },
+    {
+      "w": "I listen to the radio and watch the TV.",
+      "r": "I listen to the radio and watch TV.",
+      "why": "We watch TV without the, but listen to the radio."
+    },
+    {
+      "w": "The dogs are friendly animals in general.",
+      "r": "Dogs are friendly animals in general.",
+      "why": "Plural nouns in a general sense have no the."
+    },
+    {
+      "w": "She speaks the English very well.",
+      "r": "She speaks English very well.",
+      "why": "Languages take no article."
+    },
+    {
+      "w": "What is name of this street?",
+      "r": "What is the name of this street?",
+      "why": "Of this street makes it specific, so use the."
+    },
+    {
+      "w": "We had a great time at a party you organised.",
+      "r": "We had a great time at the party you organised.",
+      "why": "The clause tells us exactly which party."
+    },
+    {
+      "w": "Who is the tallest of the two brothers?",
+      "r": "Who is the taller of the two brothers?",
+      "why": "With only two people, use the + comparative, not the superlative."
+    },
+    {
+      "w": "Is same teacher coming tomorrow?",
+      "r": "Is the same teacher coming tomorrow?",
+      "why": "Same always takes the."
+    },
+    {
+      "w": "I'll see you the next Monday.",
+      "r": "I'll see you next Monday.",
+      "why": "Next + day from now has no the."
+    },
+    {
+      "w": "The breakfast is ready!",
+      "r": "Breakfast is ready!",
+      "why": "Meals usually take no article."
+    },
+    {
+      "w": "My sister says the university life is fun.",
+      "r": "My sister says university life is fun.",
+      "why": "University life in general takes no the."
+    }
+  ],
+  "tips": [
+    "Ask the magic question: 'Does my listener know which one?' Yes means the.",
+    "First mention a/an, second mention the: a cat, then the cat.",
+    "Best, worst, first, last, only and same almost always travel with the.",
+    "General ideas, languages, meals and sports usually have no article at all."
+  ],
+  "compare": [
+    {
+      "a": "I need a pen.",
+      "b": "I need the pen on your desk.",
+      "n": "A = any pen; the = one specific pen we both know."
+    },
+    {
+      "a": "Cats sleep a lot.",
+      "b": "The cats next door sleep all day.",
+      "n": "No article for all cats in general; the for particular cats."
+    },
+    {
+      "a": "I love music.",
+      "b": "I loved the music at the wedding.",
+      "n": "General idea versus specific music."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "___ sun rises in the east.",
+      "o": [
+        "A",
+        "An",
+        "The",
+        "—"
+      ],
+      "a": 2,
+      "why": "There is only one sun."
+    },
+    {
+      "q": "I saw a cat in the garden. ___ cat was black.",
+      "o": [
+        "The",
+        "A",
+        "An",
+        "—"
+      ],
+      "a": 0,
+      "why": "Second mention takes the."
+    },
+    {
+      "q": "She is ___ tallest girl in her class.",
+      "o": [
+        "a",
+        "the",
+        "an",
+        "—"
+      ],
+      "a": 1,
+      "why": "Superlatives need the."
+    },
+    {
+      "q": "I love ___ chocolate.",
+      "o": [
+        "the",
+        "a",
+        "an",
+        "—"
+      ],
+      "a": 3,
+      "why": "Chocolate in general takes no article."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "He plays violin the.",
+        "He plays a violin every day.",
+        "He plays the violin.",
+        "He plays violins the."
+      ],
+      "a": 2,
+      "why": "Play the + instrument."
+    },
+    {
+      "q": "Can you turn on ___ light? It's dark in here.",
+      "o": [
+        "a",
+        "the",
+        "an",
+        "—"
+      ],
+      "a": 1,
+      "why": "Both people know which light."
+    },
+    {
+      "q": "We went to ___ cinema on Friday.",
+      "o": [
+        "—",
+        "a",
+        "an",
+        "the"
+      ],
+      "a": 3,
+      "why": "Go to the cinema is a fixed phrase."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "The life is short.",
+        "Life is short.",
+        "A life is short the.",
+        "Lifes are short."
+      ],
+      "a": 1,
+      "why": "Life in general has no article."
+    },
+    {
+      "q": "It was ___ first time I had seen snow.",
+      "o": [
+        "the",
+        "a",
+        "an",
+        "—"
+      ],
+      "a": 0,
+      "why": "Ordinals like first take the."
+    },
+    {
+      "q": "My brother speaks ___ Spanish.",
+      "o": [
+        "the",
+        "a",
+        "an",
+        "—"
+      ],
+      "a": 3,
+      "why": "Languages have no article."
+    },
+    {
+      "q": "___ man who called you is waiting outside.",
+      "o": [
+        "A",
+        "The",
+        "An",
+        "—"
+      ],
+      "a": 1,
+      "why": "Who called you defines which man."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "I watch the TV every evening.",
+        "I watch TV every evening.",
+        "I watch a TV every evening.",
+        "I watch TVs every evening."
+      ],
+      "a": 1,
+      "why": "Watch TV has no article."
+    },
+    {
+      "q": "What time is ___ breakfast?",
+      "o": [
+        "the",
+        "a",
+        "—",
+        "an"
+      ],
+      "a": 2,
+      "why": "Meals usually take no article."
+    },
+    {
+      "q": "Is this ___ same bag you had last year?",
+      "o": [
+        "a",
+        "—",
+        "an",
+        "the"
+      ],
+      "a": 3,
+      "why": "Same takes the."
+    },
+    {
+      "q": "How do you pronounce 'the' in 'the apple'?",
+      "o": [
+        "thee",
+        "thuh",
+        "tay",
+        "it is silent"
+      ],
+      "a": 0,
+      "why": "Before a vowel sound, the usually sounds like 'thee'."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Dogs are loyal animals.",
+        "The dogs are loyal animals in general.",
+        "A dogs are loyal.",
+        "Dog are loyal animals."
+      ],
+      "a": 0,
+      "why": "General plural nouns take no article."
+    },
+    {
+      "q": "Have you got ___ tickets I gave you?",
+      "o": [
+        "—",
+        "a",
+        "the",
+        "an"
+      ],
+      "a": 2,
+      "why": "I gave you makes the tickets specific."
+    },
+    {
+      "q": "I'll see you ___ next week.",
+      "o": [
+        "the",
+        "a",
+        "an",
+        "—"
+      ],
+      "a": 3,
+      "why": "Next week (from now) takes no article."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Moon is bright tonight.",
+        "A moon is bright tonight.",
+        "The moon is bright tonight.",
+        "Moons is bright tonight."
+      ],
+      "a": 2,
+      "why": "There is only one moon for us."
+    },
+    {
+      "q": "We stayed at ___ hotel near the station. ___ hotel was cheap.",
+      "o": [
+        "the / A",
+        "a / The",
+        "a / A",
+        "the / The"
+      ],
+      "a": 1,
+      "why": "First mention a, second mention the."
+    }
+  ],
+  "video": {
+    "hook": "One tiny word appears in almost every English sentence you'll ever hear. Do you really know when to use it?",
+    "story": "Picture a spotlight on a dark stage. When you say 'a chair', the stage is full of chairs and nobody knows which one. When you say 'the chair', the spotlight snaps on and lights up exactly one chair. Everyone in the audience looks at the same chair. That spotlight is 'the'.",
+    "mnemonic": "If we both know which one we mean, the spotlight's on: use THE!",
+    "outro": "'The' means 'you know which one'. Turn on the spotlight only when your listener can see it."
+  }
+}

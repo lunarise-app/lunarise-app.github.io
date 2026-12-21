@@ -1,0 +1,500 @@
+{
+  "id": "verb-preposition",
+  "title": "Verb + preposition",
+  "level": "B1",
+  "cat": "Verb patterns",
+  "summary": "Many English verbs need a fixed preposition before their object, such as listen to, depend on, wait for and belong to, and the preposition is part of the verb's meaning.",
+  "teacher": [
+    "Have you ever said 'I'm waiting you' or 'It depends of the weather'? You're not alone. These are some of the most frequent errors in English, because prepositions after verbs rarely match your first language. Yet they matter: 'I'm listening to you' sounds natural, 'I'm listening you' sounds instantly foreign. Learning these combinations is a quick win for accuracy.",
+    "The idea is that some verbs need a preposition to connect them to their object. The verb and the preposition work as a team: you listen to music, you wait for a bus, you agree with a person, you pay for a coffee, you belong to a club. The preposition doesn't always have an obvious logic, so the best approach is to learn the verb and its preposition together as one unit.",
+    "Building the pattern is simple: verb + preposition + noun or pronoun, or verb + preposition + -ing. 'I'm thinking about my future.' 'She's thinking about changing jobs.' In questions, the preposition usually moves to the end: 'Who are you waiting for?' 'What are you talking about?' This end position is completely normal in modern English, even though older grammar books disliked it.",
+    "Watch out for three traps. First, some verbs change meaning with different prepositions: think about (consider) vs think of (have an idea or opinion); agree with a person vs agree to a plan or request vs agree on a decision. Second, some verbs take no preposition even though your language might use one: discuss something (not discuss about), enter a room (not enter into), marry someone (not marry with), call someone (not call to). Third, apply for a job but apply to a company.",
+    "My suggestion: keep a 'preposition partners' list on your phone, grouped by preposition: all the 'for' verbs, all the 'on' verbs, and so on. Review it in spare moments, and every time you write an email, check your verbs against your list. Accuracy here makes a big impression."
+  ],
+  "uses": [
+    {
+      "t": "Verbs with to",
+      "d": "Listen to, belong to, talk to, apologise to, explain to.",
+      "e": "Does this umbrella belong to you?"
+    },
+    {
+      "t": "Verbs with for",
+      "d": "Wait for, pay for, look for, apply for, ask for.",
+      "e": "I've applied for a job at a tech company."
+    },
+    {
+      "t": "Verbs with on",
+      "d": "Depend on, rely on, concentrate on, insist on.",
+      "e": "You can always rely on your family."
+    },
+    {
+      "t": "Verbs with about / of",
+      "d": "Think about, worry about, dream of/about, hear about/of.",
+      "e": "Stop worrying about the exam; you'll do well."
+    },
+    {
+      "t": "Verbs with with / from / in",
+      "d": "Agree with, deal with, suffer from, believe in, succeed in.",
+      "e": "Many people suffer from hay fever in spring."
+    },
+    {
+      "t": "Preposition at the end of questions",
+      "d": "In questions, the preposition usually goes last.",
+      "e": "What are you looking at?"
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Subject + verb + preposition + noun / pronoun / verb-ing",
+      "e": "We're waiting for the results."
+    },
+    {
+      "k": "-",
+      "f": "Subject + don't/doesn't/didn't + verb + preposition + object",
+      "e": "I don't agree with your opinion."
+    },
+    {
+      "k": "?",
+      "f": "Wh-word + auxiliary + subject + verb + preposition?",
+      "e": "Who does this car belong to?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "Preposition",
+      "Verbs"
+    ],
+    "rows": [
+      [
+        "to",
+        "to",
+        "listen, belong, talk, reply, apologise"
+      ],
+      [
+        "for",
+        "for",
+        "wait, pay, look, apply, ask, search"
+      ],
+      [
+        "on",
+        "on",
+        "depend, rely, concentrate, insist, focus"
+      ],
+      [
+        "about",
+        "about",
+        "think, worry, talk, complain, dream"
+      ],
+      [
+        "with",
+        "with",
+        "agree, deal, argue, cope"
+      ],
+      [
+        "from / in / at",
+        "from, in, at",
+        "suffer from, believe in, succeed in, look at, laugh at"
+      ],
+      [
+        "No preposition!",
+        "—",
+        "discuss, enter, marry, call, answer, reach"
+      ]
+    ]
+  },
+  "signals": [
+    "to",
+    "for",
+    "on",
+    "about",
+    "with",
+    "from",
+    "in",
+    "at",
+    "of"
+  ],
+  "examples": {
+    "pos": [
+      "I always listen to podcasts on my way to work.",
+      "The price depends on the size of the room.",
+      "My brother is looking for a new flat.",
+      "She apologised to her colleague for the mistake.",
+      "I completely agree with you.",
+      "He succeeded in getting a scholarship.",
+      "We spent hours talking about our childhood."
+    ],
+    "neg": [
+      "I don't believe in ghosts.",
+      "She didn't reply to my message.",
+      "Don't laugh at him; he's trying his best.",
+      "We didn't pay for the drinks; they were free.",
+      "He doesn't care about money at all.",
+      "I can't concentrate on my work with this noise.",
+      "They didn't ask for our opinion."
+    ],
+    "q": [
+      "What are you thinking about?",
+      "Who are you waiting for?",
+      "Does the trip depend on the weather?",
+      "Have you applied for the visa yet?",
+      "Which team do you belong to?",
+      "What did they argue about?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "I'm waiting you.",
+      "r": "I'm waiting for you.",
+      "why": "Wait needs for before the object."
+    },
+    {
+      "w": "It depends of the weather.",
+      "r": "It depends on the weather.",
+      "why": "The preposition after depend is on."
+    },
+    {
+      "w": "Listen me, please.",
+      "r": "Listen to me, please.",
+      "why": "Listen needs to before the object."
+    },
+    {
+      "w": "We discussed about the problem.",
+      "r": "We discussed the problem.",
+      "why": "Discuss takes a direct object, no about."
+    },
+    {
+      "w": "I agree you.",
+      "r": "I agree with you.",
+      "why": "Agree with a person."
+    },
+    {
+      "w": "She married with a doctor.",
+      "r": "She married a doctor.",
+      "why": "Marry takes a direct object."
+    },
+    {
+      "w": "This book belongs at me.",
+      "r": "This book belongs to me.",
+      "why": "Belong to."
+    },
+    {
+      "w": "He entered into the room quietly.",
+      "r": "He entered the room quietly.",
+      "why": "Enter a place takes no preposition."
+    },
+    {
+      "w": "I paid the tickets.",
+      "r": "I paid for the tickets.",
+      "why": "Pay for the thing you buy."
+    },
+    {
+      "w": "She's looking her keys.",
+      "r": "She's looking for her keys.",
+      "why": "Look for = try to find."
+    },
+    {
+      "w": "I'm thinking to change jobs.",
+      "r": "I'm thinking about changing jobs.",
+      "why": "Think about + -ing."
+    },
+    {
+      "w": "He suffers of back pain.",
+      "r": "He suffers from back pain.",
+      "why": "Suffer from."
+    },
+    {
+      "w": "Can you explain me this word?",
+      "r": "Can you explain this word to me?",
+      "why": "Explain something to someone."
+    },
+    {
+      "w": "I don't believe on luck.",
+      "r": "I don't believe in luck.",
+      "why": "Believe in."
+    },
+    {
+      "w": "What are you laughing?",
+      "r": "What are you laughing at?",
+      "why": "Laugh at; the preposition stays at the end of the question."
+    },
+    {
+      "w": "I'll call to you tomorrow.",
+      "r": "I'll call you tomorrow.",
+      "why": "Call (phone) takes a direct object."
+    },
+    {
+      "w": "She applied to the job last week.",
+      "r": "She applied for the job last week.",
+      "why": "Apply for a job; apply to a company."
+    },
+    {
+      "w": "Please answer to the question.",
+      "r": "Please answer the question.",
+      "why": "Answer takes a direct object."
+    },
+    {
+      "w": "You can rely in me.",
+      "r": "You can rely on me.",
+      "why": "Rely on."
+    },
+    {
+      "w": "Who are you talking?",
+      "r": "Who are you talking to?",
+      "why": "Talk to someone; keep the preposition."
+    }
+  ],
+  "tips": [
+    "Learn verbs as pairs: wait for, listen to, depend on. Never learn the verb alone.",
+    "In questions, put the preposition at the end: Who are you waiting for?",
+    "No-preposition verbs: discuss, enter, marry, call, answer, reach, contact.",
+    "After a preposition, a verb takes -ing: think about moving.",
+    "Group your list by preposition: 'for' family, 'on' family, 'to' family."
+  ],
+  "compare": [
+    {
+      "a": "I agree with Tom.",
+      "b": "I agree to the plan.",
+      "n": "Agree with a person or opinion; agree to a proposal or request."
+    },
+    {
+      "a": "I'm thinking about the trip.",
+      "b": "What do you think of the trip?",
+      "n": "Think about = consider; think of = opinion."
+    },
+    {
+      "a": "She applied for a job.",
+      "b": "She applied to Google.",
+      "n": "Apply for the position; apply to the organisation."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "I'm waiting ___ the bus.",
+      "o": [
+        "to",
+        "for",
+        "on",
+        "at"
+      ],
+      "a": 1,
+      "why": "Wait for."
+    },
+    {
+      "q": "It depends ___ the price.",
+      "o": [
+        "on",
+        "of",
+        "from",
+        "to"
+      ],
+      "a": 0,
+      "why": "Depend on."
+    },
+    {
+      "q": "Please listen ___ the instructions.",
+      "o": [
+        "at",
+        "for",
+        "on",
+        "to"
+      ],
+      "a": 3,
+      "why": "Listen to."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "We discussed about the plan.",
+        "We discussed on the plan.",
+        "We discussed the plan.",
+        "We discussed for the plan."
+      ],
+      "a": 2,
+      "why": "Discuss takes a direct object."
+    },
+    {
+      "q": "Does this bag belong ___ you?",
+      "o": [
+        "to",
+        "for",
+        "with",
+        "at"
+      ],
+      "a": 0,
+      "why": "Belong to."
+    },
+    {
+      "q": "I totally agree ___ you.",
+      "o": [
+        "to",
+        "on",
+        "with",
+        "for"
+      ],
+      "a": 2,
+      "why": "Agree with a person."
+    },
+    {
+      "q": "He suffers ___ headaches.",
+      "o": [
+        "of",
+        "from",
+        "with",
+        "by"
+      ],
+      "a": 1,
+      "why": "Suffer from."
+    },
+    {
+      "q": "Who are you talking ___?",
+      "o": [
+        "at",
+        "for",
+        "on",
+        "to"
+      ],
+      "a": 3,
+      "why": "Talk to; preposition at the end."
+    },
+    {
+      "q": "She applied ___ a job at the bank.",
+      "o": [
+        "for",
+        "to",
+        "on",
+        "at"
+      ],
+      "a": 0,
+      "why": "Apply for a job."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "She married with her classmate.",
+        "She married her classmate.",
+        "She married to her classmate.",
+        "She married for her classmate."
+      ],
+      "a": 1,
+      "why": "Marry takes a direct object."
+    },
+    {
+      "q": "I can't concentrate ___ my homework.",
+      "o": [
+        "in",
+        "at",
+        "on",
+        "to"
+      ],
+      "a": 2,
+      "why": "Concentrate on."
+    },
+    {
+      "q": "Do you believe ___ luck?",
+      "o": [
+        "on",
+        "at",
+        "to",
+        "in"
+      ],
+      "a": 3,
+      "why": "Believe in."
+    },
+    {
+      "q": "Who paid ___ the dinner?",
+      "o": [
+        "for",
+        "to",
+        "on",
+        "with"
+      ],
+      "a": 0,
+      "why": "Pay for."
+    },
+    {
+      "q": "She's worried ___ her exam results.",
+      "o": [
+        "of",
+        "about",
+        "for",
+        "on"
+      ],
+      "a": 1,
+      "why": "Worry about."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "I'll call to you later.",
+        "I'll call with you later.",
+        "I'll call you later.",
+        "I'll call at you later."
+      ],
+      "a": 2,
+      "why": "Call (phone) takes a direct object."
+    },
+    {
+      "q": "The children were laughing ___ the clown.",
+      "o": [
+        "on",
+        "in",
+        "to",
+        "at"
+      ],
+      "a": 3,
+      "why": "Laugh at."
+    },
+    {
+      "q": "You can always rely ___ me.",
+      "o": [
+        "on",
+        "in",
+        "of",
+        "to"
+      ],
+      "a": 0,
+      "why": "Rely on."
+    },
+    {
+      "q": "What do you think ___ my new haircut?",
+      "o": [
+        "on",
+        "of",
+        "to",
+        "at"
+      ],
+      "a": 1,
+      "why": "Think of = opinion."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Answer to my question!",
+        "Answer on my question!",
+        "Answer my question!",
+        "Answer for my question!"
+      ],
+      "a": 2,
+      "why": "Answer takes a direct object."
+    },
+    {
+      "q": "He apologised ___ his teacher.",
+      "o": [
+        "on",
+        "at",
+        "with",
+        "to"
+      ],
+      "a": 3,
+      "why": "Apologise to a person (for something)."
+    }
+  ],
+  "video": {
+    "hook": "'I'm waiting you.' Sounds fine in many languages, but in English it's missing its best friend.",
+    "story": "Every verb in Verb City has a best friend it never leaves: Wait walks with For, Listen holds hands with To, Depend leans on On. One day Discuss tries to bring About to a party. The doorman says, 'Sorry, Discuss always comes alone!' Same for Enter, Marry and Call. Know who brings a friend, and who comes solo.",
+    "mnemonic": "Wait FOR it, listen TO it, depend ON it, but discuss it alone!",
+    "outro": "Learn each verb with its preposition partner, and remember the ones that come alone."
+  }
+}

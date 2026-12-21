@@ -1,0 +1,132 @@
+{
+  "id": "modal-verbs-review",
+  "title": "Modal verbs: review",
+  "level": "B2",
+  "cat": "Modals",
+  "summary": "Modal verbs such as can, could, may, might, must, should, will and would add meanings like ability, permission, obligation, advice and probability to a main verb.",
+  "teacher": [
+    "Modal verbs are small words with enormous power. Compare 'He is at home' with 'He must be at home', 'He might be at home' and 'He can't be at home'. The facts are the same, but the meaning changes completely: certainty, possibility, impossibility. At B2 level, being able to choose the right modal quickly is what makes your English sound precise, polite and convincing, whether you're negotiating at work or writing an IELTS essay.",
+    "Let's organise them by meaning. Ability: can, could, be able to. Permission: can, could, may. Obligation and necessity: must, have to, need to; and for no obligation, don't have to or needn't. Prohibition: mustn't, can't. Advice: should, ought to, had better. Probability: must (almost certain), may, might, could (possible), can't (almost impossible). Requests and offers: can, could, will, would, shall. Notice that one modal can have several meanings, so context is everything.",
+    "Grammatically, true modals share the same simple rules. They are followed by the bare infinitive: 'She can swim', never 'She can to swim'. They never take -s: 'He must go'. They make negatives with not and questions by inversion: 'You shouldn't worry', 'Could you help me?' To talk about the past, many modals use modal + have + past participle: 'She must have forgotten', 'You should have told me', 'They might have missed the bus.'",
+    "Now the classic traps. Mustn't and don't have to are completely different: 'You mustn't tell anyone' means it is forbidden, while 'You don't have to tell anyone' means it isn't necessary. For deduction, the opposite of must is can't, not mustn't: 'That can't be true.' Could have done means it was possible but didn't happen, while was able to means someone succeeded on a specific occasion. And remember that modals have no infinitive or -ing form, so in other tenses we use substitutes: 'will be able to', 'will have to', 'having to'.",
+    "Review is about connecting the pieces. Try this: take one situation, such as a friend who hasn't answered your messages, and describe it with as many modals as possible. 'She might be busy. She can't have lost her phone again! She should have replied by now.' Playing with one situation like this shows you how modals shade meaning, and that is exactly the skill examiners and native speakers notice."
+  ],
+  "uses": [
+    {"t": "Ability", "d": "Can, could, be able to for skills and possibilities.", "e": "She can speak four languages fluently."},
+    {"t": "Permission and requests", "d": "Can, could, may for asking and giving permission.", "e": "Could I borrow your charger for a minute?"},
+    {"t": "Obligation and prohibition", "d": "Must, have to for necessity; mustn't, can't for prohibition.", "e": "You mustn't use your phone while driving."},
+    {"t": "No obligation", "d": "Don't have to, needn't when something isn't necessary.", "e": "You don't have to wear a suit to the interview."},
+    {"t": "Advice and criticism", "d": "Should, ought to, had better; should have for past criticism.", "e": "You should have backed up your files."},
+    {"t": "Deduction and probability", "d": "Must, might, may, could, can't for how sure we are.", "e": "The lights are off, so they must be asleep."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Subject + modal + base verb (past: modal + have + past participle)", "e": "You should try the new Thai restaurant."},
+    {"k": "-", "f": "Subject + modal + not + base verb", "e": "We can't afford a new car this year."},
+    {"k": "?", "f": "Modal + subject + base verb?", "e": "Should I send the invoice today?"}
+  ],
+  "table": {
+    "head": ["Meaning", "Present / future", "Past"],
+    "rows": [
+      ["Ability", "can / be able to", "could / was able to"],
+      ["Obligation", "must / have to", "had to"],
+      ["No obligation", "don't have to / needn't", "didn't have to / needn't have"],
+      ["Prohibition", "mustn't / can't", "wasn't allowed to / couldn't"],
+      ["Advice", "should / ought to", "should have + past participle"],
+      ["Certain (yes)", "must be", "must have + past participle"],
+      ["Possible", "may / might / could be", "may / might / could have + past participle"],
+      ["Certain (no)", "can't / couldn't be", "can't / couldn't have + past participle"]
+    ]
+  },
+  "signals": ["probably", "definitely", "perhaps", "it's necessary", "it's forbidden", "my advice", "I'm sure", "it's possible"],
+  "examples": {
+    "pos": [
+      "I can finish the presentation by Thursday.",
+      "Visitors must sign in at reception.",
+      "You'd better leave now if you want to catch the train.",
+      "She might join us for dinner later.",
+      "They must have left early, because their car isn't here.",
+      "We'll be able to move into the new office next spring.",
+      "You ought to speak to your manager about the problem."
+    ],
+    "neg": [
+      "You mustn't share your password with anyone.",
+      "We don't have to pay for parking on Sundays.",
+      "He can't be serious about quitting his job!",
+      "You shouldn't eat so much sugar late at night.",
+      "I couldn't open the file because it was damaged.",
+      "She can't have seen the email yet.",
+      "You needn't have bought me a present."
+    ],
+    "q": [
+      "Can you send me the link to the meeting?",
+      "May I ask you a personal question?",
+      "Should we book the tickets now or wait?",
+      "Do we have to bring our own equipment?",
+      "Could they have taken the wrong road?",
+      "Would you mind closing the window?"
+    ]
+  },
+  "mistakes": [
+    {"w": "She can to drive.", "r": "She can drive.", "why": "Modals are followed by the bare infinitive, without to."},
+    {"w": "He musts go now.", "r": "He must go now.", "why": "Modals never take -s."},
+    {"w": "You mustn't come if you're busy.", "r": "You don't have to come if you're busy.", "why": "Mustn't = forbidden; for 'not necessary', use don't have to."},
+    {"w": "That mustn't be true.", "r": "That can't be true.", "why": "The negative of must for deduction is can't."},
+    {"w": "Do you can help me?", "r": "Can you help me?", "why": "Modals form questions by inversion, without do."},
+    {"w": "I will can come tomorrow.", "r": "I will be able to come tomorrow.", "why": "Two modals can't go together; use be able to."},
+    {"w": "You should went to the doctor yesterday.", "r": "You should have gone to the doctor yesterday.", "why": "Past advice uses should have + past participle."},
+    {"w": "She must have forget the meeting.", "r": "She must have forgotten the meeting.", "why": "Modal + have + past participle."},
+    {"w": "I must to finish this report.", "r": "I must finish this report.", "why": "No to after must."},
+    {"w": "Yesterday I must work late.", "r": "Yesterday I had to work late.", "why": "Must has no past form for obligation; use had to."},
+    {"w": "After many tries, I could pass the exam.", "r": "After many tries, I was able to pass the exam.", "why": "For a specific past success, use was able to."},
+    {"w": "You don't should worry.", "r": "You shouldn't worry.", "why": "Put not directly after the modal."},
+    {"w": "He might comes later.", "r": "He might come later.", "why": "Bare infinitive after modals, no -s."},
+    {"w": "You had better to take a jacket.", "r": "You had better take a jacket.", "why": "Had better is followed by the bare infinitive."},
+    {"w": "You ought study more.", "r": "You ought to study more.", "why": "Ought is always followed by to."},
+    {"w": "I'd like to can play the guitar.", "r": "I'd like to be able to play the guitar.", "why": "Can has no infinitive; use to be able to."},
+    {"w": "They can't have went home already.", "r": "They can't have gone home already.", "why": "Use the past participle gone after have."},
+    {"w": "May you pass me the salt?", "r": "Could you pass me the salt?", "why": "May is for asking permission with I/we, not for requests."},
+    {"w": "She doesn't must work on Sundays.", "r": "She doesn't have to work on Sundays.", "why": "Must has no do-negative; use doesn't have to for no obligation."},
+    {"w": "You should to apologise.", "r": "You should apologise.", "why": "No to after should."}
+  ],
+  "tips": [
+    "Remember the three modal rules: no to, no -s, no do.",
+    "Mustn't = DON'T do it. Don't have to = you can choose.",
+    "Deduction scale: must (95%), might/may/could (50%), can't (5%).",
+    "For the past, add have + past participle: should have gone, must have left.",
+    "Two modals can't sit together: use substitutes like will be able to, might have to."
+  ],
+  "compare": [
+    {"a": "You mustn't park here.", "b": "You don't have to park here.", "n": "Prohibition vs no necessity."},
+    {"a": "She must be at work.", "b": "She can't be at work.", "n": "Almost certain yes vs almost certain no."},
+    {"a": "I could swim when I was six.", "b": "I was able to swim to the shore after the boat sank.", "n": "General past ability vs success on one occasion."},
+    {"a": "You should have called.", "b": "You could have called.", "n": "Criticism (it was the right thing) vs an unused possibility."}
+  ],
+  "quiz": [
+    {"q": "You ___ smoke in the hospital. It's against the rules.", "o": ["don't have to", "mustn't", "needn't", "might not"], "a": 1, "why": "Prohibition: mustn't."},
+    {"q": "It's Sunday, so we ___ get up early.", "o": ["mustn't", "can't", "don't have to", "shouldn't"], "a": 2, "why": "No necessity: don't have to."},
+    {"q": "He's been working for 14 hours. He ___ be exhausted.", "o": ["must", "can't", "mustn't", "shouldn't"], "a": 0, "why": "Logical certainty: must."},
+    {"q": "That ___ be Anna at the door; she's in Paris.", "o": ["must", "might", "mustn't", "can't"], "a": 3, "why": "Logical impossibility: can't."},
+    {"q": "Which sentence is correct?", "o": ["She can to play chess.", "She cans play chess.", "She can play chess.", "She can plays chess."], "a": 2, "why": "Modal + bare infinitive."},
+    {"q": "You look ill. You ___ see a doctor.", "o": ["should", "must not", "can't", "needn't"], "a": 0, "why": "Advice: should."},
+    {"q": "I ___ finish the project on time because my laptop broke.", "o": ["couldn't", "mustn't", "shouldn't", "needn't"], "a": 0, "why": "Lack of past ability: couldn't."},
+    {"q": "You ___ have told me about the party! I'd have come.", "o": ["must", "should", "can't", "will"], "a": 1, "why": "Past criticism: should have."},
+    {"q": "Next year I ___ drive, because I'll be eighteen.", "o": ["can", "could", "will can", "will be able to"], "a": 3, "why": "Future ability: will be able to."},
+    {"q": "Yesterday I ___ wait two hours for the bus.", "o": ["must", "had to", "have to", "must have"], "a": 1, "why": "Past obligation: had to."},
+    {"q": "___ I use your bathroom, please?", "o": ["Must", "Should", "May", "Will"], "a": 2, "why": "Polite permission: May I."},
+    {"q": "She isn't answering. She ___ be in a meeting.", "o": ["might", "mustn't", "can", "had better"], "a": 0, "why": "Possibility: might."},
+    {"q": "Which sentence is correct?", "o": ["You should went home.", "You should have go home.", "You should have gone home.", "You should to have gone home."], "a": 2, "why": "Should have + past participle."},
+    {"q": "The keys aren't here. Someone ___ taken them.", "o": ["can't have", "must have", "should have", "needn't have"], "a": 1, "why": "Logical past certainty: must have."},
+    {"q": "You ___ take a taxi; I'll drive you.", "o": ["mustn't", "can't", "needn't", "shouldn't have"], "a": 2, "why": "No necessity: needn't."},
+    {"q": "Which sentence is correct?", "o": ["Do you can swim?", "Can you swim?", "You can swim?", "Can you to swim?"], "a": 1, "why": "Modal questions use inversion."},
+    {"q": "You ___ better hurry or you'll miss the train.", "o": ["have", "would", "should", "had"], "a": 3, "why": "The expression is had better."},
+    {"q": "She ___ have seen us; she didn't even look up.", "o": ["can't", "must", "should", "had to"], "a": 0, "why": "Past impossibility: can't have."},
+    {"q": "We ___ to leave before midnight.", "o": ["must", "ought", "should", "can"], "a": 1, "why": "Only ought takes to."},
+    {"q": "After three attempts, he ___ open the jar.", "o": ["could", "can", "was able to", "might"], "a": 2, "why": "Specific past success: was able to."}
+  ],
+  "video": {
+    "hook": "One sentence, five meanings: He must be home. He might be. He can't be. Which one is the detective's choice?",
+    "story": "Detective Modal arrives at a crime scene: the cookie jar is empty. 'The cat can't have done it; cats can't open jars. The dog might have done it. But wait, there are chocolate fingerprints. It must have been little Tom!' Tom says, 'I should have washed my hands.' Case closed, thanks to the right modal.",
+    "mnemonic": "No to, no -s, no do: modals keep the verb bare and true.",
+    "outro": "Must, might, can't, should: choose the modal, choose the meaning."
+  }
+}

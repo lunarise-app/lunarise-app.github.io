@@ -1,0 +1,491 @@
+{
+  "id": "partitives-a-piece-of-a-cup-of",
+  "title": "Partitives: a piece of, a cup of",
+  "level": "A2",
+  "cat": "Nouns & pronouns",
+  "summary": "Partitives are expressions like a piece of, a cup of, a bottle of and a slice of that let us count uncountable nouns: a cup of tea, two pieces of advice.",
+  "teacher": [
+    "Have you ever wanted to order 'one bread' or 'two coffees' and felt unsure? In English, many nouns are uncountable: bread, water, rice, advice, information. You can't say 'a bread' or 'two breads' in standard English. So how do you count them? You use a partitive: a loaf of bread, a glass of water, a bowl of rice, a piece of advice. These phrases are your keys to cafés, shops, kitchens and everyday conversations.",
+    "The idea is simple. You can't count the substance itself, but you can count its containers, portions or shapes. A cup is countable, so 'a cup of tea' and 'three cups of tea' work perfectly. The pattern is always: a/number + partitive + of + uncountable noun. Only the partitive changes to plural: 'two bottles of water', never 'two bottle of waters'.",
+    "There are three main families. Containers: a cup of, a glass of, a bottle of, a can of, a box of, a jar of, a packet of. Portions and shapes: a piece of, a slice of, a loaf of, a bar of, a spoonful of, a drop of. And measures: a kilo of, a litre of, a metre of. Some are special: we say a bar of chocolate, a loaf of bread, a tube of toothpaste, a carton of milk.",
+    "'A piece of' is the most flexible partitive. It works with food (a piece of cake), objects (a piece of furniture, a piece of paper) and abstract nouns (a piece of advice, a piece of news, a piece of information). Also note: in cafés people often say 'a coffee' or 'two teas' informally, meaning a cup. That's fine in speech, but 'a cup of coffee' is always correct, and you still can't say 'an advice'.",
+    "My tip: next time you go shopping, make your list in English with partitives: a loaf of bread, a carton of milk, a kilo of tomatoes, a bar of soap. Say it out loud in the shop, even quietly to yourself. In a week, these phrases will feel completely natural. You're doing a great job!"
+  ],
+  "uses": [
+    {
+      "t": "Containers",
+      "d": "Count drinks and food by their container.",
+      "e": "Could I have a glass of orange juice, please?"
+    },
+    {
+      "t": "Portions and shapes",
+      "d": "Count pieces of food or material.",
+      "e": "She ate two slices of pizza."
+    },
+    {
+      "t": "Abstract nouns",
+      "d": "A piece of / a bit of with advice, news, information.",
+      "e": "Let me give you a piece of advice."
+    },
+    {
+      "t": "Measures",
+      "d": "Weights, volumes and lengths.",
+      "e": "We need a kilo of potatoes."
+    },
+    {
+      "t": "Special pairs",
+      "d": "Fixed combinations to learn as a whole.",
+      "e": "I bought a loaf of bread and a bar of chocolate."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "a / number + partitive (plural if needed) + of + uncountable noun",
+      "e": "I drink two cups of coffee a day."
+    },
+    {
+      "k": "-",
+      "f": "Negative verb + a/any + partitive + of + noun",
+      "e": "There isn't a single piece of cake left."
+    },
+    {
+      "k": "?",
+      "f": "How many + plural partitive + of + noun? / Can I have a ... of ...?",
+      "e": "How many bottles of water do we need?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "Partitive",
+      "Example"
+    ],
+    "rows": [
+      [
+        "Drinks",
+        "a cup / glass / bottle / can of",
+        "a glass of water"
+      ],
+      [
+        "Food",
+        "a slice / piece / loaf / bowl of",
+        "a loaf of bread"
+      ],
+      [
+        "Sweets",
+        "a bar / box / packet of",
+        "a bar of chocolate"
+      ],
+      [
+        "Kitchen",
+        "a jar / carton / tin of",
+        "a jar of honey"
+      ],
+      [
+        "Abstract",
+        "a piece / bit of",
+        "a piece of news"
+      ],
+      [
+        "Measures",
+        "a kilo / litre / metre of",
+        "a litre of milk"
+      ]
+    ]
+  },
+  "signals": [
+    "cup",
+    "glass",
+    "bottle",
+    "piece",
+    "slice",
+    "loaf",
+    "bar",
+    "jar",
+    "kilo",
+    "litre"
+  ],
+  "examples": {
+    "pos": [
+      "I'd like a cup of green tea, please.",
+      "She gave me a very useful piece of advice.",
+      "We bought two loaves of bread at the bakery.",
+      "He drinks a glass of water before every meal.",
+      "There's a jar of honey in the cupboard.",
+      "Mum cut the cake into eight slices.",
+      "I need a piece of paper to write down your number."
+    ],
+    "neg": [
+      "There isn't a drop of milk in the fridge.",
+      "I didn't eat a single piece of chocolate.",
+      "We don't need another bottle of shampoo.",
+      "He didn't give us a single piece of information about the trip.",
+      "She hasn't bought a bar of soap for the bathroom.",
+      "They didn't order a bowl of soup; they just had salad.",
+      "I don't usually drink more than one cup of coffee."
+    ],
+    "q": [
+      "Would you like a slice of melon?",
+      "How many kilos of rice should I buy?",
+      "Can I have a bottle of sparkling water, please?",
+      "Did you buy a carton of milk?",
+      "Could you pass me a piece of bread?",
+      "How many cups of tea do you drink a day?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "Can I have a bread, please?",
+      "r": "Can I have a loaf of bread, please?",
+      "why": "Bread is uncountable; use a loaf / piece of bread."
+    },
+    {
+      "w": "She gave me an advice.",
+      "r": "She gave me a piece of advice.",
+      "why": "Advice is uncountable; use a piece of."
+    },
+    {
+      "w": "I drank two cup of tea.",
+      "r": "I drank two cups of tea.",
+      "why": "The partitive becomes plural: cups."
+    },
+    {
+      "w": "I bought two bottles of waters.",
+      "r": "I bought two bottles of water.",
+      "why": "The uncountable noun never becomes plural."
+    },
+    {
+      "w": "Give me a glass water.",
+      "r": "Give me a glass of water.",
+      "why": "Don't forget of."
+    },
+    {
+      "w": "I need a paper to write on.",
+      "r": "I need a piece of paper to write on.",
+      "why": "Paper (material) needs a piece of."
+    },
+    {
+      "w": "We bought a bread of loaf.",
+      "r": "We bought a loaf of bread.",
+      "why": "Partitive first, then of + noun."
+    },
+    {
+      "w": "Two slice of pizza, please.",
+      "r": "Two slices of pizza, please.",
+      "why": "Plural partitive: slices."
+    },
+    {
+      "w": "I have a news for you.",
+      "r": "I have a piece of news for you.",
+      "why": "News is uncountable."
+    },
+    {
+      "w": "She ate a chocolate bar of.",
+      "r": "She ate a bar of chocolate.",
+      "why": "Word order: a bar of chocolate."
+    },
+    {
+      "w": "A informations was missing.",
+      "r": "A piece of information was missing.",
+      "why": "Information is uncountable; use a piece of."
+    },
+    {
+      "w": "Buy a milk on your way home.",
+      "r": "Buy a carton of milk on your way home.",
+      "why": "Milk is uncountable; use a carton / bottle of."
+    },
+    {
+      "w": "We need three kilo of apples.",
+      "r": "We need three kilos of apples.",
+      "why": "Plural measure: kilos."
+    },
+    {
+      "w": "I bought a new furniture.",
+      "r": "I bought a new piece of furniture.",
+      "why": "Furniture is uncountable."
+    },
+    {
+      "w": "Two loafs of bread, please.",
+      "r": "Two loaves of bread, please.",
+      "why": "The plural of loaf is loaves."
+    },
+    {
+      "w": "Can I have a cup tea?",
+      "r": "Can I have a cup of tea?",
+      "why": "Partitives need of."
+    },
+    {
+      "w": "He gave me two pieces of advices.",
+      "r": "He gave me two pieces of advice.",
+      "why": "Advice has no plural form."
+    },
+    {
+      "w": "A rice bowl of, please.",
+      "r": "A bowl of rice, please.",
+      "why": "Correct order: a bowl of rice."
+    },
+    {
+      "w": "I put a luggage in the car.",
+      "r": "I put a piece of luggage in the car.",
+      "why": "Luggage is uncountable."
+    },
+    {
+      "w": "There's a jars of jam on the shelf.",
+      "r": "There's a jar of jam on the shelf.",
+      "why": "A + singular partitive."
+    }
+  ],
+  "tips": [
+    "Uncountable noun? Put a container or portion before it: a cup of, a piece of.",
+    "Only the first word becomes plural: two cups of tea, three bottles of water.",
+    "Never forget 'of': a glass of milk, not a glass milk.",
+    "A piece of is your all-purpose partitive: cake, paper, furniture, advice, news.",
+    "Learn special pairs: a loaf of bread, a bar of chocolate, a tube of toothpaste."
+  ],
+  "compare": [
+    {
+      "a": "a coffee (informal, in a café)",
+      "b": "a cup of coffee",
+      "n": "Informal ordering versus the full, always-correct form."
+    },
+    {
+      "a": "a piece of cake",
+      "b": "a slice of cake",
+      "n": "General portion versus a flat cut piece; both are natural."
+    },
+    {
+      "a": "a chocolate",
+      "b": "a bar of chocolate",
+      "n": "One single sweet from a box versus a whole bar."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Could I have a ___ of water, please?",
+      "o": [
+        "glass",
+        "slice",
+        "loaf",
+        "bar"
+      ],
+      "a": 0,
+      "why": "Drinks come in glasses."
+    },
+    {
+      "q": "She gave me a useful ___ of advice.",
+      "o": [
+        "cup",
+        "piece",
+        "bottle",
+        "jar"
+      ],
+      "a": 1,
+      "why": "Advice: a piece of."
+    },
+    {
+      "q": "We need two ___ of bread.",
+      "o": [
+        "loafs",
+        "loaf",
+        "loaves",
+        "loave"
+      ],
+      "a": 2,
+      "why": "Plural of loaf is loaves."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "I drank two cup of tea.",
+        "I drank two cups of teas.",
+        "I drank two cup of teas.",
+        "I drank two cups of tea."
+      ],
+      "a": 3,
+      "why": "Plural partitive, singular uncountable noun."
+    },
+    {
+      "q": "I'd like a ___ of chocolate.",
+      "o": [
+        "bar",
+        "slice",
+        "loaf",
+        "glass"
+      ],
+      "a": 0,
+      "why": "A bar of chocolate."
+    },
+    {
+      "q": "Can you buy a ___ of milk?",
+      "o": [
+        "slice",
+        "carton",
+        "loaf",
+        "piece"
+      ],
+      "a": 1,
+      "why": "Milk comes in cartons."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "I have a news.",
+        "I have a piece of news.",
+        "I have a piece news.",
+        "I have news a piece."
+      ],
+      "a": 1,
+      "why": "News is uncountable: a piece of news."
+    },
+    {
+      "q": "There's a ___ of honey on the table.",
+      "o": [
+        "jar",
+        "loaf",
+        "slice",
+        "bar"
+      ],
+      "a": 0,
+      "why": "Honey comes in a jar."
+    },
+    {
+      "q": "He ate three ___ of pizza.",
+      "o": [
+        "slice",
+        "slices",
+        "slices's",
+        "slicees"
+      ],
+      "a": 1,
+      "why": "Plural partitive: slices."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Give me a glass water.",
+        "Give me a water glass of.",
+        "Give me a glass of water.",
+        "Give me water a glass."
+      ],
+      "a": 2,
+      "why": "a glass of water."
+    },
+    {
+      "q": "I need a ___ of paper.",
+      "o": [
+        "cup",
+        "bottle",
+        "jar",
+        "piece"
+      ],
+      "a": 3,
+      "why": "Paper: a piece / sheet of."
+    },
+    {
+      "q": "We bought a new ___ of furniture.",
+      "o": [
+        "piece",
+        "bottle",
+        "glass",
+        "loaf"
+      ],
+      "a": 0,
+      "why": "Furniture: a piece of."
+    },
+    {
+      "q": "Which word is uncountable and needs a partitive?",
+      "o": [
+        "apple",
+        "chair",
+        "information",
+        "pen"
+      ],
+      "a": 2,
+      "why": "Information is uncountable."
+    },
+    {
+      "q": "Could you get two ___ of rice?",
+      "o": [
+        "kilo",
+        "kilos",
+        "kiloes",
+        "kilo's"
+      ],
+      "a": 1,
+      "why": "Plural measure: kilos."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Two pieces of advices helped me.",
+        "Two piece of advice helped me.",
+        "Two pieces of advice helped me.",
+        "Two advices helped me."
+      ],
+      "a": 2,
+      "why": "Pieces + uncountable advice."
+    },
+    {
+      "q": "Would you like a ___ of soup?",
+      "o": [
+        "bar",
+        "loaf",
+        "slice",
+        "bowl"
+      ],
+      "a": 3,
+      "why": "Soup comes in a bowl."
+    },
+    {
+      "q": "I need a new ___ of toothpaste.",
+      "o": [
+        "tube",
+        "slice",
+        "loaf",
+        "bar"
+      ],
+      "a": 0,
+      "why": "A tube of toothpaste."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Can I have a bread?",
+        "Can I have some bread?",
+        "Can I have breads?",
+        "Can I have a breads?"
+      ],
+      "a": 1,
+      "why": "Bread is uncountable: some bread or a piece of bread."
+    },
+    {
+      "q": "There isn't a ___ of rain in the forecast.",
+      "o": [
+        "bar",
+        "loaf",
+        "drop",
+        "slice"
+      ],
+      "a": 2,
+      "why": "A drop of rain / water."
+    },
+    {
+      "q": "He carried three ___ of luggage.",
+      "o": [
+        "piece",
+        "pieces's",
+        "luggages",
+        "pieces"
+      ],
+      "a": 3,
+      "why": "Pieces of + uncountable luggage."
+    }
+  ],
+  "video": {
+    "hook": "Why can't you ask for 'a bread' or 'an advice' in English? Here's the secret trick!",
+    "story": "Imagine a café where water, tea and advice float around like clouds. You can't grab a cloud and count it! So the waiter brings magic containers: a glass catches the water, a cup catches the tea, a slice traps the cake, and a tiny box labelled 'piece' catches advice. Now you can count everything: two cups, three slices, one piece!",
+    "mnemonic": "Can't count the stuff? Count the cup! A cup of, a piece of: fill it up!",
+    "outro": "Count the container, not the stuff: a cup of tea, two pieces of advice."
+  }
+}

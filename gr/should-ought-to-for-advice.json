@@ -1,0 +1,479 @@
+{
+  "id": "should-ought-to-for-advice",
+  "title": "Should / ought to for advice",
+  "level": "A2",
+  "cat": "Modals",
+  "summary": "Should and ought to + base verb give advice, recommendations and opinions about the right thing to do: You should see a doctor.",
+  "teacher": [
+    "Your friend has a headache, a colleague can't decide which laptop to buy, and a tourist asks you what to see in your city. In all these situations, you want to give advice, and English has a perfect tool for it: should. 'You should drink some water.' 'You should visit the old town.' It's friendly, helpful and not too strong, which is why it's one of the most useful words in everyday English.",
+    "Should means 'this is a good idea' or 'this is the right thing to do'. We use it for advice ('You should get more sleep'), for recommendations ('You should try the soup here'), for opinions about what is right ('People should recycle more') and for expectations ('The parcel should arrive tomorrow'). Ought to means almost exactly the same, but it's less common and sounds a little more formal or serious.",
+    "The form is easy. Should + base verb, the same for all people: 'I should', 'he should', 'they should'. No -s, no to after should! The negative is shouldn't: 'You shouldn't eat so much sugar.' Questions start with should: 'Should I call her?' Ought to is different because to is part of it: 'You ought to apologise.' The negative is ought not to: 'You ought not to drive so fast.' Questions with ought are very rare today.",
+    "A few smart tips. To make advice softer and friendlier, add I think: 'I think you should talk to your manager.' For the negative, we usually say 'I don't think you should...' rather than 'I think you shouldn't...'. To ask for advice, use 'Should I...?' or 'What should I do?' Remember that should is weaker than must and have to: should is advice, must is a strong obligation. And if your advice is very urgent, use had better.",
+    "Here is a fun task: think of three friends and one problem each, then give them advice with should and shouldn't. 'Kamila is always tired. She should go to bed earlier and she shouldn't drink coffee at night.' You'll be practising grammar and kindness at the same time! You should be proud of yourself; you're learning fast."
+  ],
+  "uses": [
+    {
+      "t": "Giving advice",
+      "d": "Saying what you think is a good idea for someone.",
+      "e": "You should take a break; you look exhausted."
+    },
+    {
+      "t": "Asking for advice",
+      "d": "Asking someone's opinion about what to do.",
+      "e": "Should I accept the job offer in Istanbul?"
+    },
+    {
+      "t": "Recommendations",
+      "d": "Suggesting something worth doing or seeing.",
+      "e": "You should watch that series; it's fantastic."
+    },
+    {
+      "t": "Opinions about right and wrong",
+      "d": "What people in general should or shouldn't do.",
+      "e": "Governments ought to invest more in public transport."
+    },
+    {
+      "t": "Expectations",
+      "d": "Something that will probably happen if everything goes normally.",
+      "e": "The train should arrive at about ten."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Subject + should / ought to + base verb",
+      "e": "You should drink more water."
+    },
+    {
+      "k": "-",
+      "f": "Subject + shouldn't / ought not to + base verb",
+      "e": "You shouldn't stay up so late."
+    },
+    {
+      "k": "?",
+      "f": "Should + subject + base verb? / Question word + should + subject + base verb?",
+      "e": "What should I wear to the interview?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "Should",
+      "Ought to"
+    ],
+    "rows": [
+      [
+        "+",
+        "You should rest.",
+        "You ought to rest."
+      ],
+      [
+        "-",
+        "You shouldn't worry.",
+        "You ought not to worry."
+      ],
+      [
+        "?",
+        "Should I go?",
+        "(rare) Ought I to go?"
+      ],
+      [
+        "Style",
+        "very common, neutral",
+        "less common, a bit more formal"
+      ]
+    ]
+  },
+  "signals": [
+    "I think",
+    "I don't think",
+    "in my opinion",
+    "if I were you",
+    "it's a good idea",
+    "maybe",
+    "really",
+    "definitely"
+  ],
+  "examples": {
+    "pos": [
+      "You should see a doctor about that cough.",
+      "I think you should apologise to your sister.",
+      "We should book the tickets early; they sell out fast.",
+      "You ought to back up your files regularly.",
+      "Tourists should visit Registan Square at sunset.",
+      "Everyone should learn basic first aid.",
+      "The package should be here by Thursday."
+    ],
+    "neg": [
+      "You shouldn't spend so much time on your phone.",
+      "I don't think you should buy that car; it's too expensive.",
+      "Children shouldn't drink energy drinks.",
+      "We shouldn't leave the windows open when we go out.",
+      "You ought not to sign anything before you read it carefully.",
+      "He shouldn't drive when he's tired.",
+      "You shouldn't believe everything you read online."
+    ],
+    "q": [
+      "Should I call her back or send a message?",
+      "What should we buy for Dad's birthday?",
+      "Where should I go for my summer holiday?",
+      "Should we take a taxi or the metro?",
+      "How much should I tip in a restaurant here?",
+      "Do you think I should change my job?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "You should to see a doctor.",
+      "r": "You should see a doctor.",
+      "why": "No to after should."
+    },
+    {
+      "w": "He shoulds study more.",
+      "r": "He should study more.",
+      "why": "Should never takes -s."
+    },
+    {
+      "w": "You ought see a dentist.",
+      "r": "You ought to see a dentist.",
+      "why": "Ought always needs to."
+    },
+    {
+      "w": "Do I should call him?",
+      "r": "Should I call him?",
+      "why": "Questions start with should; don't use do."
+    },
+    {
+      "w": "You don't should eat so much.",
+      "r": "You shouldn't eat so much.",
+      "why": "The negative is shouldn't, not don't should."
+    },
+    {
+      "w": "You should going to bed earlier.",
+      "r": "You should go to bed earlier.",
+      "why": "Use the base verb after should."
+    },
+    {
+      "w": "What I should do?",
+      "r": "What should I do?",
+      "why": "In questions, should goes before the subject."
+    },
+    {
+      "w": "You ought to not smoke.",
+      "r": "You ought not to smoke.",
+      "why": "The standard negative is ought not to."
+    },
+    {
+      "w": "She should bought a new phone.",
+      "r": "She should buy a new phone.",
+      "why": "Use the base verb, not the past form."
+    },
+    {
+      "w": "He don't should smoke.",
+      "r": "He shouldn't smoke.",
+      "why": "The negative is shouldn't; don't use do with should."
+    },
+    {
+      "w": "You should to not worry.",
+      "r": "You shouldn't worry.",
+      "why": "Use shouldn't + base verb."
+    },
+    {
+      "w": "They should are more careful.",
+      "r": "They should be more careful.",
+      "why": "After should, use be, not are."
+    },
+    {
+      "w": "You must try this café, it's nice. (just a gentle tip)",
+      "r": "You should try this café; it's nice.",
+      "why": "For gentle advice, should is more natural than must."
+    },
+    {
+      "w": "Should I to take an umbrella?",
+      "r": "Should I take an umbrella?",
+      "why": "No to after should."
+    },
+    {
+      "w": "We should to leave now.",
+      "r": "We should leave now.",
+      "why": "Should + base verb, no to."
+    },
+    {
+      "w": "You oughts to rest.",
+      "r": "You ought to rest.",
+      "why": "Ought never takes -s."
+    },
+    {
+      "w": "Where should we to meet?",
+      "r": "Where should we meet?",
+      "why": "No to after should."
+    },
+    {
+      "w": "He should studies harder.",
+      "r": "He should study harder.",
+      "why": "No -s on the verb after should."
+    },
+    {
+      "w": "Should she sees a doctor?",
+      "r": "Should she see a doctor?",
+      "why": "Use the base verb in questions with should."
+    },
+    {
+      "w": "You shouldn't to eat fast food every day.",
+      "r": "You shouldn't eat fast food every day.",
+      "why": "No to after shouldn't."
+    }
+  ],
+  "tips": [
+    "Should + base verb: no to, no -s, no did, no -ing.",
+    "Ought is the only modal with to: ought to.",
+    "Soften advice with I think: I think you should... and I don't think you should...",
+    "Should is advice; must and have to are obligation. Choose the right strength.",
+    "Ask for advice with Should I...? or What should I...?"
+  ],
+  "compare": [
+    {
+      "a": "You should wear a coat.",
+      "b": "You must wear a helmet.",
+      "n": "Should = advice; must = strong obligation or rule."
+    },
+    {
+      "a": "You should apologise.",
+      "b": "You'd better apologise, or she'll be angry.",
+      "n": "Should is general advice; had better is stronger and warns about a bad result."
+    },
+    {
+      "a": "You should rest.",
+      "b": "You ought to rest.",
+      "n": "Same meaning; ought to is less common and a little more formal."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "You look tired. You ___ go to bed early tonight.",
+      "o": [
+        "shoulds",
+        "should",
+        "ought",
+        "should to"
+      ],
+      "a": 1,
+      "why": "Should + base verb for advice."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "You oughts to see a doctor.",
+        "You ought to seeing a doctor.",
+        "You ought see a doctor.",
+        "You ought to see a doctor."
+      ],
+      "a": 3,
+      "why": "Ought to + base verb."
+    },
+    {
+      "q": "You ___ eat so much sugar. It's bad for your teeth.",
+      "o": [
+        "don't should",
+        "should",
+        "shouldn't",
+        "ought"
+      ],
+      "a": 2,
+      "why": "Negative advice: shouldn't."
+    },
+    {
+      "q": "___ I take the job or stay where I am?",
+      "o": [
+        "Should",
+        "Am",
+        "Must to",
+        "Do"
+      ],
+      "a": 0,
+      "why": "Asking for advice: Should I...?"
+    },
+    {
+      "q": "What ___ I wear to the wedding?",
+      "o": [
+        "shoulds",
+        "ought",
+        "should",
+        "do should"
+      ],
+      "a": 2,
+      "why": "Question word + should + subject + verb."
+    },
+    {
+      "q": "Which is the most natural way to give negative advice?",
+      "o": [
+        "I not think you should go.",
+        "I think you don't should go.",
+        "I think you shouldn't go.",
+        "I don't think you should go."
+      ],
+      "a": 3,
+      "why": "English usually makes think negative."
+    },
+    {
+      "q": "We ___ recycle more plastic to protect the oceans.",
+      "o": [
+        "oughts to",
+        "ought",
+        "ought to",
+        "should to"
+      ],
+      "a": 2,
+      "why": "Ought to + base verb."
+    },
+    {
+      "q": "Which word is wrong? 'She should goes to the dentist.'",
+      "o": [
+        "goes",
+        "She",
+        "should",
+        "to"
+      ],
+      "a": 0,
+      "why": "Use the base verb go after should."
+    },
+    {
+      "q": "The bus ___ be here in five minutes, if it's on time.",
+      "o": [
+        "should",
+        "should to",
+        "ought",
+        "shouldn't"
+      ],
+      "a": 0,
+      "why": "Should for expectation."
+    },
+    {
+      "q": "You ___ drive if you've been drinking.",
+      "o": [
+        "don't ought",
+        "ought not to",
+        "should",
+        "ought to"
+      ],
+      "a": 1,
+      "why": "Negative of ought to: ought not to."
+    },
+    {
+      "q": "Which sentence gives a recommendation?",
+      "o": [
+        "You have to wear a mask.",
+        "You can't park here.",
+        "You should try the local bread.",
+        "You must pay taxes."
+      ],
+      "a": 2,
+      "why": "Should is used for recommendations."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "I should call him?",
+        "Do I should call him?",
+        "Should I call him?",
+        "Should I to call him?"
+      ],
+      "a": 2,
+      "why": "Should + subject + base verb?"
+    },
+    {
+      "q": "They ___ more careful with their money.",
+      "o": [
+        "should be",
+        "should to be",
+        "should being",
+        "should are"
+      ],
+      "a": 0,
+      "why": "Should + base verb be."
+    },
+    {
+      "q": "Which is the weakest (softest) advice?",
+      "o": [
+        "You'd better leave.",
+        "You have to leave.",
+        "You must leave.",
+        "I think you should leave."
+      ],
+      "a": 3,
+      "why": "I think + should is the gentlest form."
+    },
+    {
+      "q": "Where ___ we meet tomorrow?",
+      "o": [
+        "should to",
+        "do should",
+        "shoulds",
+        "should"
+      ],
+      "a": 3,
+      "why": "Where + should + subject + verb."
+    },
+    {
+      "q": "You ___ believe everything you see on social media.",
+      "o": [
+        "shouldn't",
+        "should",
+        "should to",
+        "ought"
+      ],
+      "a": 0,
+      "why": "Negative advice: shouldn't."
+    },
+    {
+      "q": "'My tooth hurts.' 'You ___ see a dentist.'",
+      "o": [
+        "shoulds",
+        "ought to",
+        "should to",
+        "ought"
+      ],
+      "a": 1,
+      "why": "Ought to + base verb."
+    },
+    {
+      "q": "Which word is missing? 'You ought ___ apologise to her.'",
+      "o": [
+        "-",
+        "for",
+        "that",
+        "to"
+      ],
+      "a": 3,
+      "why": "Ought always takes to."
+    },
+    {
+      "q": "How much water ___ drink every day?",
+      "o": [
+        "should I to",
+        "should I",
+        "I should",
+        "do I should"
+      ],
+      "a": 1,
+      "why": "How much + should + I + verb."
+    },
+    {
+      "q": "I don't think you ___ lend him more money.",
+      "o": [
+        "ought",
+        "should",
+        "should to",
+        "shouldn't"
+      ],
+      "a": 1,
+      "why": "After I don't think, use positive should."
+    }
+  ],
+  "video": {
+    "hook": "Your best friend has a problem. You want to help, but not sound bossy. Which magic word do you use?",
+    "story": "Meet Doctor Should, the kindest doctor in town. He never shouts 'You must!' He just smiles: 'You should drink more water. You shouldn't stay up so late.' His old assistant, Ought To, always carries a little 'to' on his name badge and says the same advice, only a bit more seriously. Together, they cure everyone with gentle advice.",
+    "mnemonic": "Should is good advice, no 'to', no 's'; ought to keeps 'to' in his address.",
+    "outro": "Should / ought to + base verb = good advice. Shouldn't = not a good idea."
+  }
+}

@@ -1,0 +1,491 @@
+{
+  "id": "phrasal-verbs-separable-and-inseparable",
+  "title": "Phrasal verbs: separable and inseparable",
+  "level": "B1",
+  "cat": "Verb patterns",
+  "summary": "Some phrasal verbs can be split by their object (turn the TV off / turn it off), while others must stay together (look after the kids / look after them).",
+  "teacher": [
+    "Native speakers use phrasal verbs all the time: turn off the light, pick up the kids, look after your health, get on the bus. But there's a word-order puzzle that confuses many learners. Why can you say 'turn it off' but not 'look it after'? Understanding separable and inseparable phrasal verbs solves this puzzle and makes your everyday English sound far more natural.",
+    "A phrasal verb is a verb plus a particle, such as up, off, on, out, after or into. With separable phrasal verbs, the object can go between the verb and the particle, or after the particle: 'Turn off the TV' and 'Turn the TV off' are both fine. With inseparable phrasal verbs, the object must come after the whole phrase: 'Look after the baby', never 'Look the baby after'.",
+    "Now the golden rule for separable verbs: if the object is a pronoun such as it, them, him or her, it must go in the middle. 'Turn it off' is correct; 'Turn off it' is wrong. 'Pick them up' is correct; 'Pick up them' is wrong. With a noun, you can choose. Common separable verbs include turn on, turn off, pick up, put on, take off, fill in, give back, throw away, wake up, try on and look up (in a dictionary).",
+    "Inseparable verbs are often verb + preposition, and many describe movement or relationships: look after, get on (a bus), get off, look for, come across, run into, take after, go over and deal with. Three-part phrasal verbs are always inseparable: 'I'm looking forward to it,' 'We've run out of milk,' 'She gets on with her boss.' Some phrasal verbs have no object at all, such as wake up, grow up and break down, so word order isn't an issue.",
+    "The best strategy is to learn every new phrasal verb with a pronoun example: 'turn it off', 'look after them'. That way your brain stores the correct order automatically. Make a small list in two columns, separable and inseparable, and add to it each week. Before long, you won't even need to think about it."
+  ],
+  "uses": [
+    {
+      "t": "Separable with a noun",
+      "d": "The noun object can go in the middle or at the end.",
+      "e": "Can you turn the music down? / Can you turn down the music?"
+    },
+    {
+      "t": "Separable with a pronoun",
+      "d": "A pronoun object must go in the middle.",
+      "e": "These shoes are lovely. Can I try them on?"
+    },
+    {
+      "t": "Inseparable verbs",
+      "d": "The object always follows the particle.",
+      "e": "My grandmother looks after my little brother."
+    },
+    {
+      "t": "Three-part phrasal verbs",
+      "d": "Verb + two particles never separate.",
+      "e": "We've run out of coffee again."
+    },
+    {
+      "t": "Intransitive phrasal verbs",
+      "d": "Some phrasal verbs take no object at all.",
+      "e": "Our car broke down on the motorway."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Separable: verb + object + particle / verb + particle + noun | Inseparable: verb + particle + object",
+      "e": "Please fill in this form. / Please fill it in."
+    },
+    {
+      "k": "-",
+      "f": "Subject + don't/didn't + verb + (object) + particle + (object)",
+      "e": "Don't throw those papers away."
+    },
+    {
+      "k": "?",
+      "f": "Do/Did + subject + verb + (object) + particle + (object)?",
+      "e": "Did you look after the plants while I was away?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "With a noun",
+      "With a pronoun"
+    ],
+    "rows": [
+      [
+        "turn off (separable)",
+        "turn off the light / turn the light off",
+        "turn it off"
+      ],
+      [
+        "pick up (separable)",
+        "pick up the kids / pick the kids up",
+        "pick them up"
+      ],
+      [
+        "give back (separable)",
+        "give back the book / give the book back",
+        "give it back"
+      ],
+      [
+        "look after (inseparable)",
+        "look after the dog",
+        "look after it"
+      ],
+      [
+        "get on (inseparable)",
+        "get on the bus",
+        "get on it"
+      ],
+      [
+        "run out of (three-part)",
+        "run out of time",
+        "run out of it"
+      ]
+    ]
+  },
+  "signals": [
+    "it",
+    "them",
+    "him",
+    "her",
+    "up",
+    "off",
+    "on",
+    "out",
+    "after",
+    "into"
+  ],
+  "examples": {
+    "pos": [
+      "Could you pick me up from the airport?",
+      "I looked up the word in my dictionary app.",
+      "She put her coat on and went outside.",
+      "We came across an old photo album in the attic.",
+      "He takes after his father; they're both very calm.",
+      "Please give the charger back when you've finished.",
+      "I ran into my old English teacher at the supermarket."
+    ],
+    "neg": [
+      "Don't throw it away; I might need it later.",
+      "I can't figure out this password.",
+      "She didn't turn the heating on, so it was freezing.",
+      "We don't get on with our new neighbours.",
+      "He didn't fill the application form in correctly.",
+      "I haven't looked into the problem yet.",
+      "They didn't call the meeting off in the end."
+    ],
+    "q": [
+      "Can you turn it down a little, please?",
+      "Who's looking after your cat this weekend?",
+      "Did you try the jacket on before buying it?",
+      "Where did you come across this recipe?",
+      "Have you given the money back yet?",
+      "Can you deal with this complaint, please?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "Turn off it, please.",
+      "r": "Turn it off, please.",
+      "why": "A pronoun object goes between the verb and particle."
+    },
+    {
+      "w": "Can you pick up them at five?",
+      "r": "Can you pick them up at five?",
+      "why": "Pronouns go in the middle of separable verbs."
+    },
+    {
+      "w": "I'll look the children after.",
+      "r": "I'll look after the children.",
+      "why": "Look after is inseparable."
+    },
+    {
+      "w": "She looked it for everywhere.",
+      "r": "She looked for it everywhere.",
+      "why": "Look for is inseparable."
+    },
+    {
+      "w": "Put on it, it's cold.",
+      "r": "Put it on, it's cold.",
+      "why": "Pronoun in the middle: put it on."
+    },
+    {
+      "w": "I came an old friend across.",
+      "r": "I came across an old friend.",
+      "why": "Come across is inseparable."
+    },
+    {
+      "w": "We ran out milk.",
+      "r": "We ran out of milk.",
+      "why": "Run out of is a three-part verb; don't drop of."
+    },
+    {
+      "w": "Throw away them.",
+      "r": "Throw them away.",
+      "why": "Pronoun objects split separable verbs."
+    },
+    {
+      "w": "He takes his mother after.",
+      "r": "He takes after his mother.",
+      "why": "Take after is inseparable."
+    },
+    {
+      "w": "Please fill in it.",
+      "r": "Please fill it in.",
+      "why": "Fill in is separable; put it in the middle."
+    },
+    {
+      "w": "I get well on with my boss.",
+      "r": "I get on well with my boss.",
+      "why": "Keep get on with together; well goes after on."
+    },
+    {
+      "w": "Give back it to me!",
+      "r": "Give it back to me!",
+      "why": "Pronoun goes in the middle."
+    },
+    {
+      "w": "I'm looking forward it to.",
+      "r": "I'm looking forward to it.",
+      "why": "Three-part verbs never separate."
+    },
+    {
+      "w": "She got the bus on.",
+      "r": "She got on the bus.",
+      "why": "Get on (a vehicle) is inseparable."
+    },
+    {
+      "w": "Wake up me at seven.",
+      "r": "Wake me up at seven.",
+      "why": "Wake up is separable; pronoun in the middle."
+    },
+    {
+      "w": "Can I try on them?",
+      "r": "Can I try them on?",
+      "why": "Try on is separable; pronoun in the middle."
+    },
+    {
+      "w": "I'll deal it with tomorrow.",
+      "r": "I'll deal with it tomorrow.",
+      "why": "Deal with is inseparable."
+    },
+    {
+      "w": "Look up it in the dictionary.",
+      "r": "Look it up in the dictionary.",
+      "why": "Look up (search) is separable."
+    },
+    {
+      "w": "My car broke down it.",
+      "r": "My car broke down.",
+      "why": "Break down (stop working) takes no object."
+    },
+    {
+      "w": "I ran my cousin into at the mall.",
+      "r": "I ran into my cousin at the mall.",
+      "why": "Run into (meet by chance) is inseparable."
+    }
+  ],
+  "tips": [
+    "Pronoun rule: with separable verbs, it/them always go in the middle: turn it off.",
+    "Learn each new phrasal verb with 'it' or 'them' to remember its type.",
+    "Three-part verbs (run out of, look forward to) never separate.",
+    "Many inseparable verbs are about people and places: look after, get on, run into, take after.",
+    "If unsure, put a noun object at the end: it works for both types."
+  ],
+  "compare": [
+    {
+      "a": "Turn the light off. / Turn off the light.",
+      "b": "Turn it off.",
+      "n": "Noun: two positions possible. Pronoun: middle only."
+    },
+    {
+      "a": "Pick the children up.",
+      "b": "Look after the children.",
+      "n": "Pick up is separable; look after is inseparable."
+    },
+    {
+      "a": "Look the word up.",
+      "b": "Look for the word.",
+      "n": "Look up (search in a book) separates; look for (try to find) does not."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "It's too loud. Please turn ___.",
+      "o": [
+        "down it",
+        "it down",
+        "down",
+        "it to down"
+      ],
+      "a": 1,
+      "why": "Pronoun in the middle of a separable verb."
+    },
+    {
+      "q": "Who will ___ while you're on holiday?",
+      "o": [
+        "look after your dog",
+        "look your dog after",
+        "look after of your dog",
+        "after look your dog"
+      ],
+      "a": 0,
+      "why": "Look after is inseparable."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Pick up them at six.",
+        "Pick them at six up.",
+        "Pick up at six them.",
+        "Pick them up at six."
+      ],
+      "a": 3,
+      "why": "Pronoun between verb and particle."
+    },
+    {
+      "q": "We've ___ sugar. Can you buy some?",
+      "o": [
+        "run out",
+        "run of out",
+        "run out of",
+        "out run of"
+      ],
+      "a": 2,
+      "why": "Three-part verb: run out of."
+    },
+    {
+      "q": "These jeans look nice. Can I ___?",
+      "o": [
+        "try them on",
+        "try on them",
+        "on try them",
+        "try on it"
+      ],
+      "a": 0,
+      "why": "Try on is separable; plural pronoun in the middle."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "I came an old letter across.",
+        "I came across an old letter.",
+        "I came across of an old letter.",
+        "I across came an old letter."
+      ],
+      "a": 1,
+      "why": "Come across is inseparable."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "She takes her dad after.",
+        "She takes after of her dad.",
+        "She takes after her dad.",
+        "She after takes her dad."
+      ],
+      "a": 2,
+      "why": "Take after is inseparable."
+    },
+    {
+      "q": "Don't throw that box away. Don't throw ___.",
+      "o": [
+        "away it",
+        "it away",
+        "it out away",
+        "away"
+      ],
+      "a": 1,
+      "why": "Pronoun in the middle."
+    },
+    {
+      "q": "I don't know this word. I'll ___.",
+      "o": [
+        "look up it",
+        "look it for",
+        "look it up",
+        "up look it"
+      ],
+      "a": 2,
+      "why": "Look up (search) is separable."
+    },
+    {
+      "q": "I'm really looking ___.",
+      "o": [
+        "forward it to",
+        "it forward to",
+        "to forward it",
+        "forward to it"
+      ],
+      "a": 3,
+      "why": "Three-part verbs never separate."
+    },
+    {
+      "q": "Which is an inseparable phrasal verb?",
+      "o": [
+        "turn off",
+        "pick up",
+        "look after",
+        "throw away"
+      ],
+      "a": 2,
+      "why": "Look after cannot be split."
+    },
+    {
+      "q": "The form is on the desk. Please ___ and return it.",
+      "o": [
+        "fill it in",
+        "fill in it",
+        "in fill it",
+        "fill it"
+      ],
+      "a": 0,
+      "why": "Fill in is separable; pronoun in the middle."
+    },
+    {
+      "q": "We ___ at the next stop.",
+      "o": [
+        "get the bus off",
+        "off get the bus",
+        "get off the bus",
+        "get off of bus the"
+      ],
+      "a": 2,
+      "why": "Get off (a vehicle) is inseparable."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Give back it, please.",
+        "Give it back, please.",
+        "Back give it, please.",
+        "Give it, please, back."
+      ],
+      "a": 1,
+      "why": "Pronoun between verb and particle."
+    },
+    {
+      "q": "I ran ___ at the station. What a surprise!",
+      "o": [
+        "into my old friend",
+        "my old friend into",
+        "into of my old friend",
+        "my into old friend"
+      ],
+      "a": 0,
+      "why": "Run into is inseparable."
+    },
+    {
+      "q": "Our car ___ on the way to the airport.",
+      "o": [
+        "broke it down",
+        "broke down it",
+        "down broke",
+        "broke down"
+      ],
+      "a": 3,
+      "why": "Break down (stop working) has no object."
+    },
+    {
+      "q": "This problem is urgent. Can you ___ today?",
+      "o": [
+        "deal it with",
+        "deal with it",
+        "with deal it",
+        "deal with"
+      ],
+      "a": 1,
+      "why": "Deal with is inseparable and needs an object."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Wake up me early.",
+        "Wake me early up.",
+        "Wake me up early.",
+        "Up wake me early."
+      ],
+      "a": 2,
+      "why": "Wake up is separable; pronoun in the middle."
+    },
+    {
+      "q": "Where's my phone? I've been looking ___ for ages.",
+      "o": [
+        "it for",
+        "for it",
+        "it",
+        "up for it"
+      ],
+      "a": 1,
+      "why": "Look for is inseparable."
+    },
+    {
+      "q": "It's cold outside. Put your scarf on. Put ___.",
+      "o": [
+        "on it",
+        "it in",
+        "it of",
+        "it on"
+      ],
+      "a": 3,
+      "why": "Put on is separable; pronoun in the middle."
+    }
+  ],
+  "video": {
+    "hook": "Why can you 'turn it off' but never 'look it after'? Let's crack the phrasal verb code.",
+    "story": "Some phrasal verbs are like sandwiches: turn ... off, pick ... up, put ... on. You can put the filling in the middle, and if the filling is a tiny pronoun like 'it', it MUST go inside, or it falls on the floor. Other phrasal verbs are like hot dogs welded shut: look after, get on, run into. Nothing goes inside; the filling comes after.",
+    "mnemonic": "Sandwich verbs open wide, pronouns always sit inside. Welded verbs stay shut tight!",
+    "outro": "Separable? Pronoun in the middle. Inseparable? Object after the whole phrase."
+  }
+}

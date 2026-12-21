@@ -1,0 +1,125 @@
+{
+  "id": "this-that-these-those",
+  "title": "This, that, these, those",
+  "level": "A1",
+  "cat": "Basics",
+  "summary": "This, that, these and those point to people and things: this/these for things near you, that/those for things farther away, singular and plural.",
+  "teacher": [
+    "Imagine you are in a market in a new city. You don't know the names of the fruits, but you can still shop: 'How much is this?' 'Can I have three of those, please?' These four little words let you point at the world with language. They are essential for shopping, introducing people, giving opinions and talking about time, and you'll use them every single day.",
+    "This, that, these and those are called demonstratives. They show which thing we mean, based on distance and number. This (one thing) and these (more than one) are for things that are near you, often things you can touch. That (one thing) and those (more than one) are for things farther away. Distance can also be time: 'this week' is now, 'that day' was in the past.",
+    "Using them follows a simple grid. Near and singular: this. Near and plural: these. Far and singular: that. Far and plural: those. They can go before a noun ('this phone', 'those shoes') or stand alone as pronouns ('This is delicious!', 'Are those yours?'). Make sure the verb agrees: 'This is', 'These are', 'That is', 'Those are.' Questions are easy too: 'Is this your seat?' 'Are those your keys?'",
+    "Now the native secrets. We use this to introduce people: 'This is my friend Kamila.' On the phone, British speakers say 'Hello, this is Tom' and ask 'Is that Anna?' We use that to react to something someone said: 'That's a great idea!' 'That's terrible!' Watch the pronunciation too: the i in this is short, while the ee in these is long, and many learners mix them up. Don't say 'this things'; it must be 'these things.'",
+    "Try this now: look around the room and point at eight things, saying the right word each time. 'This is my pen. These are my notes. That is the window. Those are my neighbour's cats.' Then react to a friend's news with 'That's amazing!' You'll be pointing like a native speaker in no time. That's the spirit!"
+  ],
+  "uses": [
+    {"t": "Things near you", "d": "This and these for things close to the speaker.", "e": "This coffee is too hot."},
+    {"t": "Things farther away", "d": "That and those for things not close to the speaker.", "e": "Look at those clouds over the mountains."},
+    {"t": "Introducing people", "d": "This for introducing someone next to you.", "e": "Mum, this is my classmate Aziz."},
+    {"t": "Time", "d": "This for the present period, that for a past or distant one.", "e": "I'm really busy this week."},
+    {"t": "Reacting", "d": "That to comment on what someone just said.", "e": "That's fantastic news!"},
+    {"t": "On the phone", "d": "This for yourself, that for the other person.", "e": "Hi, this is Laura. Is that Mark?"}
+  ],
+  "forms": [
+    {"k": "+", "f": "This / That + singular noun + is; These / Those + plural noun + are", "e": "These shoes are really comfortable."},
+    {"k": "-", "f": "This / That + isn't ...; These / Those + aren't ...", "e": "That isn't my car."},
+    {"k": "?", "f": "Is + this / that ...? / Are + these / those ...?", "e": "Are those your headphones?"}
+  ],
+  "table": {
+    "head": ["", "Singular", "Plural"],
+    "rows": [
+      ["Near (here)", "this book", "these books"],
+      ["Far (there)", "that book", "those books"],
+      ["With be", "This is / That is", "These are / Those are"]
+    ]
+  },
+  "signals": ["here", "there", "over there", "this week", "these days", "that day", "in those days", "this morning"],
+  "examples": {
+    "pos": [
+      "This is my favourite song.",
+      "These biscuits are homemade.",
+      "That building over there is the new library.",
+      "Those people are waiting for the bus.",
+      "This week is really busy for me.",
+      "That's a brilliant idea!",
+      "I bought these earrings in Istanbul."
+    ],
+    "neg": [
+      "This isn't the right address.",
+      "These jeans aren't my size.",
+      "That isn't what I said.",
+      "Those aren't our suitcases.",
+      "This phone doesn't have much memory.",
+      "I don't like those curtains.",
+      "That wasn't a good decision."
+    ],
+    "q": [
+      "Is this seat free?",
+      "How much are these apples?",
+      "What's that noise?",
+      "Are those your children?",
+      "Who's that woman in the red dress?",
+      "Can I try these trousers on?"
+    ]
+  },
+  "mistakes": [
+    {"w": "This books are interesting.", "r": "These books are interesting.", "why": "Use these with plural nouns."},
+    {"w": "These is my brother.", "r": "This is my brother.", "why": "Use this with one person."},
+    {"w": "Those shoe is expensive.", "r": "That shoe is expensive.", "why": "Use that with a singular noun."},
+    {"w": "That are my friends.", "r": "Those are my friends.", "why": "Use those with plural nouns."},
+    {"w": "Look at that birds!", "r": "Look at those birds!", "why": "Birds is plural, so use those."},
+    {"w": "These is a good idea.", "r": "This is a good idea.", "why": "Use this with a singular noun."},
+    {"w": "Is these your bag?", "r": "Is this your bag?", "why": "One bag needs this."},
+    {"w": "Are this your keys?", "r": "Are these your keys?", "why": "Keys is plural, so use these."},
+    {"w": "Those is my car over there.", "r": "That is my car over there.", "why": "One car far away: that."},
+    {"w": "These person is my teacher.", "r": "This person is my teacher.", "why": "Person is singular: this."},
+    {"w": "Hello, I am Tom. Is it Anna? (on the phone)", "r": "Hello, this is Tom. Is that Anna?", "why": "On the phone, use this for you and that for the other person."},
+    {"w": "I'm busy that week. (meaning now)", "r": "I'm busy this week.", "why": "For the current period, use this."},
+    {"w": "This informations are useful.", "r": "This information is useful.", "why": "Information is uncountable: this + is."},
+    {"w": "Those news is shocking.", "r": "That news is shocking.", "why": "News is uncountable and singular: that."},
+    {"w": "Who are that men?", "r": "Who are those men?", "why": "Men is plural: those."},
+    {"w": "These are a nice photo.", "r": "This is a nice photo.", "why": "One photo: this is."},
+    {"w": "Those are a great idea!", "r": "That's a great idea!", "why": "React to one idea with that."},
+    {"w": "This jeans are too tight.", "r": "These jeans are too tight.", "why": "Jeans is a plural noun: these."},
+    {"w": "I like this shoes.", "r": "I like these shoes.", "why": "Shoes is plural: these."},
+    {"w": "Look at those car!", "r": "Look at that car!", "why": "One car far away: that."}
+  ],
+  "tips": [
+    "Remember the grid: near + one = this, near + many = these, far + one = that, far + many = those.",
+    "The words with -s sounds in them (these, those) are for plurals.",
+    "Pronounce this with a short i and these with a long ee.",
+    "Use that to react: That's great! That's a shame!"
+  ],
+  "compare": [
+    {"a": "This is my phone.", "b": "That is my phone.", "n": "This = near me (in my hand); that = farther away."},
+    {"a": "These days, everyone shops online.", "b": "In those days, there was no internet.", "n": "These days = now; those days = in the past."},
+    {"a": "This is my sister, Zara.", "b": "That's my sister over there.", "n": "Introducing someone next to you versus pointing at someone far away."}
+  ],
+  "quiz": [
+    {"q": "___ is my new phone. Do you like it?", "o": ["This", "These", "Those", "They"], "a": 0, "why": "One thing near me: this."},
+    {"q": "Look at ___ mountains in the distance!", "o": ["this", "that", "those", "these"], "a": 2, "why": "Plural and far away: those."},
+    {"q": "___ grapes are delicious. Try one!", "o": ["This", "These", "That", "Those is"], "a": 1, "why": "Plural and near: these."},
+    {"q": "Who is ___ man over there?", "o": ["this", "these", "those", "that"], "a": 3, "why": "Singular and far: that."},
+    {"q": "Which sentence is correct?", "o": ["These jeans are too long.", "This jeans are too long.", "These jeans is too long.", "This jeans is too long."], "a": 0, "why": "Jeans is plural: these + are."},
+    {"q": "Mum, ___ is my friend Lola.", "o": ["these", "this", "those", "it"], "a": 1, "why": "Introducing someone: this is."},
+    {"q": "'I've got a new job!' '___ wonderful!'", "o": ["This are", "These are", "That's", "Those are"], "a": 2, "why": "React to news with that's."},
+    {"q": "Are ___ your keys on the table over there?", "o": ["this", "that", "these", "those"], "a": 3, "why": "Plural and not near: those."},
+    {"q": "Which sentence is correct?", "o": ["That is my parents.", "Those is my parents.", "Those are my parents.", "That are my parents."], "a": 2, "why": "Plural and far: those are."},
+    {"q": "I'm working from home ___ week.", "o": ["this", "these", "those", "that"], "a": 0, "why": "The current week: this week."},
+    {"q": "___ information is very useful.", "o": ["These", "This", "Those", "They"], "a": 1, "why": "Information is uncountable: this."},
+    {"q": "Hello, ___ is Mark. Can I speak to Kate?", "o": ["it", "these", "that", "this"], "a": 3, "why": "On the phone, introduce yourself with this is."},
+    {"q": "When I was a child, we didn't have mobile phones in ___ days.", "o": ["those", "these", "this", "that"], "a": 0, "why": "Past time, plural: in those days."},
+    {"q": "Which sentence is correct?", "o": ["Is these seat free?", "Is this seat free?", "Are this seat free?", "Are these seat free?"], "a": 1, "why": "One seat: is this."},
+    {"q": "How much are ___ sunglasses here?", "o": ["this", "that", "these", "it"], "a": 2, "why": "Plural and near: these."},
+    {"q": "Can you pass me ___ cup on the shelf, please?", "o": ["those", "these", "they", "that"], "a": 3, "why": "One thing, not near: that."},
+    {"q": "Which sentence is correct?", "o": ["That news is great.", "Those news are great.", "These news are great.", "Those news is great."], "a": 0, "why": "News is uncountable: that news is."},
+    {"q": "___ are my grandparents in this old photo.", "o": ["This", "These", "That", "It"], "a": 1, "why": "Plural and in front of me: these."},
+    {"q": "Which word goes with 'children'?", "o": ["this", "that", "those", "a"], "a": 2, "why": "Children is plural: those (or these)."},
+    {"q": "'Is ___ Anna?' 'Yes, speaking.' (on the phone)", "o": ["this", "these", "those", "that"], "a": 3, "why": "On the phone, ask about the other person with that."}
+  ],
+  "video": {
+    "hook": "Can you go shopping in a foreign market without knowing a single word for the food? Yes, with four magic words!",
+    "story": "A tourist points at a cake in her hand: 'This!' She points at a pile of cookies right in front of her: 'These!' Then at a pie far away on the top shelf: 'That!' And at the doughnuts across the shop: 'Those!' The baker laughs and fills her bag. She walks out happy, full and fluent in pointing.",
+    "mnemonic": "This and these are near with ease; that and those are far, who knows?",
+    "outro": "Near or far, one or more: this, these, that, those."
+  }
+}

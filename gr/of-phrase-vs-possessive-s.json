@@ -1,0 +1,492 @@
+{
+  "id": "of-phrase-vs-possessive-s",
+  "title": "Of-phrase vs possessive 's",
+  "level": "B2",
+  "cat": "Nouns & pronouns",
+  "summary": "English shows possession and relationships with 's (my sister's car) mainly for people, animals and organisations, and with of (the end of the film) mainly for things, ideas and long noun phrases.",
+  "teacher": [
+    "Why do we say 'my brother's phone' but 'the roof of the house'? Why 'the company's profits' but 'the price of petrol'? Choosing between the possessive 's and an of-phrase is something native speakers do automatically, and it's one of those details that separates good English from excellent English. Getting it right makes your writing smoother, especially in essays, reports and emails.",
+    "The basic tendency is simple. We prefer 's with people and animals: 'Sara's idea', 'the dog's bed', 'my parents' house'. We prefer 'of' with things and abstract ideas: 'the legs of the table', 'the cause of the problem', 'the meaning of the word'. Think of 's as personal and 'of' as describing parts, features and relationships of objects and concepts.",
+    "There are important middle cases. Organisations, countries, cities and groups of people often take 's: 'the government's plan', 'Japan's economy', 'the team's success'. Time expressions take 's too: 'today's news', 'a week's holiday', 'two hours' drive'. And some fixed expressions use 's with things: 'the earth's surface', 'the car's engine' (both 'of' and 's are possible here, with 's being more informal).",
+    "Length and focus also matter. When the 'owner' is a long phrase, 'of' is clearer: 'the daughter of the man who lives next door' is much easier than 'the man who lives next door's daughter'. We also use 'of' to put new or important information at the end of the sentence. Remember the spelling: singular noun + 's (the boss's office), regular plural + apostrophe only (the students' results), irregular plural + 's (the children's toys).",
+    "Here is a practical approach: if the owner is a person, animal, organisation or time, try 's first. If it's an object, idea or long phrase, use 'of'. When both sound possible, 's is a bit more informal and compact, while 'of' is more formal and spacious. Read your sentences aloud; your ear will become your best guide. You're polishing your English to a high shine!"
+  ],
+  "uses": [
+    {
+      "t": "'s with people and animals",
+      "d": "Possession or relationship of living beings.",
+      "e": "My grandmother's recipes are legendary."
+    },
+    {
+      "t": "Of with things and ideas",
+      "d": "Parts, features or aspects of objects and concepts.",
+      "e": "The handle of the door is broken."
+    },
+    {
+      "t": "'s with organisations and places",
+      "d": "Groups, countries and cities often use 's.",
+      "e": "Uzbekistan's tourism industry is growing fast."
+    },
+    {
+      "t": "'s with time expressions",
+      "d": "Durations and points in time.",
+      "e": "I'm taking a week's holiday in May."
+    },
+    {
+      "t": "Of with long phrases",
+      "d": "Long owners or clauses are clearer with of.",
+      "e": "That's the car of the woman who works at the bank."
+    },
+    {
+      "t": "Of for end focus and formality",
+      "d": "Of puts important information last and sounds more formal.",
+      "e": "The success of the project depended on teamwork."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "owner + 's + thing / the + thing + of + (the) owner",
+      "e": "The students' feedback improved the quality of the course."
+    },
+    {
+      "k": "-",
+      "f": "Negative verb + 's phrase / of-phrase",
+      "e": "I didn't understand the end of the film."
+    },
+    {
+      "k": "?",
+      "f": "Question + 's phrase / of-phrase?",
+      "e": "What's the name of your street?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "Possessive 's",
+      "Of-phrase"
+    ],
+    "rows": [
+      [
+        "People",
+        "my friend's flat",
+        "rare: the flat of my friend"
+      ],
+      [
+        "Things",
+        "rare: the table's legs",
+        "the legs of the table"
+      ],
+      [
+        "Organisations",
+        "the bank's policy",
+        "the policy of the bank (formal)"
+      ],
+      [
+        "Time",
+        "yesterday's meeting",
+        "—"
+      ],
+      [
+        "Long owner",
+        "—",
+        "the son of the man I met"
+      ],
+      [
+        "Plural spelling",
+        "the girls' room / the men's room",
+        "—"
+      ]
+    ]
+  },
+  "signals": [
+    "people's names",
+    "animals",
+    "today's / last year's",
+    "the end / top / middle of",
+    "the cause / result of",
+    "country / company names"
+  ],
+  "examples": {
+    "pos": [
+      "My sister's wedding is in October.",
+      "The top of the mountain was covered in snow.",
+      "The company's profits rose by ten per cent.",
+      "We discussed the causes of climate change.",
+      "Tomorrow's weather looks perfect for a picnic.",
+      "The children's playground has new swings.",
+      "She is the daughter of a famous Uzbek painter."
+    ],
+    "neg": [
+      "I don't know the name of this song.",
+      "My parents' car isn't big enough for all of us.",
+      "We didn't see the beginning of the match.",
+      "The manager's decision wasn't popular.",
+      "The quality of the food didn't match the price.",
+      "Last week's exam wasn't as hard as I expected.",
+      "The cat's bowl isn't in the kitchen."
+    ],
+    "q": [
+      "What's the capital of Australia?",
+      "Have you seen Ahmed's new bike?",
+      "What was the result of the experiment?",
+      "Did you read today's newspaper?",
+      "Where is the teachers' room?",
+      "What's the meaning of this word?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "The car of my brother is red.",
+      "r": "My brother's car is red.",
+      "why": "With people, 's is much more natural."
+    },
+    {
+      "w": "The table's leg is broken.",
+      "r": "The leg of the table is broken.",
+      "why": "With objects and their parts, of is preferred."
+    },
+    {
+      "w": "The students's results were excellent.",
+      "r": "The students' results were excellent.",
+      "why": "Regular plurals take only an apostrophe."
+    },
+    {
+      "w": "The childrens' toys are everywhere.",
+      "r": "The children's toys are everywhere.",
+      "why": "Irregular plurals take 's."
+    },
+    {
+      "w": "The book's title of my friend is strange.",
+      "r": "The title of my friend's book is strange.",
+      "why": "Use 's for the person and of for the feature."
+    },
+    {
+      "w": "I'm taking two week's holiday.",
+      "r": "I'm taking two weeks' holiday.",
+      "why": "Plural time expression: weeks'."
+    },
+    {
+      "w": "The film's end was sad.",
+      "r": "The end of the film was sad.",
+      "why": "Parts like end, beginning, middle usually take of."
+    },
+    {
+      "w": "The meeting of yesterday was long.",
+      "r": "Yesterday's meeting was long.",
+      "why": "Time expressions take 's."
+    },
+    {
+      "w": "The man who lives next door's daughter is a doctor.",
+      "r": "The daughter of the man who lives next door is a doctor.",
+      "why": "With long owners, of is clearer."
+    },
+    {
+      "w": "This is my parent's house; they both live here.",
+      "r": "This is my parents' house; they both live here.",
+      "why": "Two parents: plural possessive parents'."
+    },
+    {
+      "w": "The dog of my neighbour barks all night.",
+      "r": "My neighbour's dog barks all night.",
+      "why": "People as owners prefer 's."
+    },
+    {
+      "w": "What's the problem's cause?",
+      "r": "What's the cause of the problem?",
+      "why": "Abstract relationships usually use of."
+    },
+    {
+      "w": "James' brother is my friend and Jamess' car is new.",
+      "r": "James's brother is my friend, and James's car is new.",
+      "why": "Names ending in s take 's (or just ', but never s')."
+    },
+    {
+      "w": "The mens' changing room is upstairs.",
+      "r": "The men's changing room is upstairs.",
+      "why": "Men is an irregular plural: men's."
+    },
+    {
+      "w": "The window's glass of the kitchen is dirty.",
+      "r": "The glass in the kitchen window is dirty.",
+      "why": "Don't stack 's and of; use a simpler structure."
+    },
+    {
+      "w": "The street's name is Navoi.",
+      "r": "The name of the street is Navoi.",
+      "why": "With things, of is more natural."
+    },
+    {
+      "w": "Today news is shocking.",
+      "r": "Today's news is shocking.",
+      "why": "Time expressions need 's."
+    },
+    {
+      "w": "The boss office is on the fifth floor.",
+      "r": "The boss's office is on the fifth floor.",
+      "why": "Possession needs 's."
+    },
+    {
+      "w": "The government decision surprised everyone.",
+      "r": "The government's decision surprised everyone.",
+      "why": "Organisations take 's to show possession."
+    },
+    {
+      "w": "The house's roof of my uncle needs repairs.",
+      "r": "The roof of my uncle's house needs repairs.",
+      "why": "Person with 's; part of the thing with of."
+    }
+  ],
+  "tips": [
+    "Living owner (person, animal)? Try 's. Lifeless owner (thing, idea)? Try of.",
+    "Time takes 's: today's lesson, a month's salary, two days' rest.",
+    "Long owner? Use of to keep the sentence clear.",
+    "Spelling: boss's, students', children's, men's.",
+    "Combine them smartly: the colour of my sister's car."
+  ],
+  "compare": [
+    {
+      "a": "the company's profits",
+      "b": "the profits of the company",
+      "n": "Both correct; 's is compact and common, of is more formal."
+    },
+    {
+      "a": "my friend's photo",
+      "b": "a photo of my friend",
+      "n": "A photo that belongs to my friend versus a photo showing my friend."
+    },
+    {
+      "a": "the student's results",
+      "b": "the students' results",
+      "n": "One student versus several students."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "This is ___ .",
+      "o": [
+        "the bike of Ali",
+        "Ali's bike",
+        "Alis bike",
+        "the Ali's bike"
+      ],
+      "a": 1,
+      "why": "People take 's."
+    },
+    {
+      "q": "I didn't like ___ .",
+      "o": [
+        "the film's beginning of",
+        "the film beginning's",
+        "film's the beginning",
+        "the beginning of the film"
+      ],
+      "a": 3,
+      "why": "Parts of things: of."
+    },
+    {
+      "q": "The ___ toys are in the box.",
+      "o": [
+        "childrens'",
+        "childs'",
+        "children's",
+        "childrens"
+      ],
+      "a": 2,
+      "why": "Irregular plural + 's."
+    },
+    {
+      "q": "Did you watch ___ news?",
+      "o": [
+        "the yesterday's",
+        "of yesterday",
+        "yesterdays",
+        "yesterday's"
+      ],
+      "a": 3,
+      "why": "Time expressions take 's."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "The leg of the chair is broken.",
+        "The chair's of leg is broken.",
+        "The leg's chair is broken.",
+        "Chair leg's is broken."
+      ],
+      "a": 0,
+      "why": "Parts of objects: of."
+    },
+    {
+      "q": "All the ___ results were published online.",
+      "o": [
+        "student's's",
+        "students'",
+        "students's",
+        "studentses'"
+      ],
+      "a": 1,
+      "why": "Regular plural + apostrophe."
+    },
+    {
+      "q": "Which is clearer?",
+      "o": [
+        "The woman I met at the conference's book",
+        "The book of the woman I met at the conference",
+        "The woman's I met book",
+        "The conference's woman's book"
+      ],
+      "a": 1,
+      "why": "Long owner: use of."
+    },
+    {
+      "q": "I need ___ rest.",
+      "o": [
+        "a weeks",
+        "a week of's",
+        "a week's",
+        "a weeks'"
+      ],
+      "a": 2,
+      "why": "Singular time expression: a week's."
+    },
+    {
+      "q": "What's ___ ?",
+      "o": [
+        "the name of this street",
+        "this street's of name",
+        "the street's this name",
+        "name's this street"
+      ],
+      "a": 0,
+      "why": "Things: of."
+    },
+    {
+      "q": "The ___ changing room is on the left.",
+      "o": [
+        "mens'",
+        "mens",
+        "man's's",
+        "men's"
+      ],
+      "a": 3,
+      "why": "Irregular plural men + 's."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "The decision of my boss's was fair.",
+        "My boss's decision was fair.",
+        "My bosses decision was fair.",
+        "My boss decision's was fair."
+      ],
+      "a": 1,
+      "why": "Singular person + 's."
+    },
+    {
+      "q": "___ economy depends on oil.",
+      "o": [
+        "Of Kuwait",
+        "Kuwaits",
+        "Kuwait's",
+        "Kuwait of"
+      ],
+      "a": 2,
+      "why": "Countries often take 's."
+    },
+    {
+      "q": "Which means 'a photo showing my sister'?",
+      "o": [
+        "my sister's photo (that she owns)",
+        "my sisters photo",
+        "the photo's sister",
+        "a photo of my sister"
+      ],
+      "a": 3,
+      "why": "Of = the photo shows her."
+    },
+    {
+      "q": "We stayed at my ___ house; they were both very kind.",
+      "o": [
+        "grandparents'",
+        "grandparent's",
+        "grandparents's",
+        "grandparent'"
+      ],
+      "a": 0,
+      "why": "Two grandparents: plural possessive."
+    },
+    {
+      "q": "Which sentence is most natural?",
+      "o": [
+        "The problem's cause is unclear.",
+        "The cause's problem is unclear.",
+        "Problem of cause is unclear.",
+        "The cause of the problem is unclear."
+      ],
+      "a": 3,
+      "why": "Abstract relationships: of."
+    },
+    {
+      "q": "The ___ dog is very friendly.",
+      "o": [
+        "neighbours",
+        "neighbour's",
+        "neighbour of",
+        "neighbour's of"
+      ],
+      "a": 1,
+      "why": "Person (one neighbour) + 's."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "The roof of my uncle's house leaks.",
+        "My uncle's house's roof of leaks.",
+        "The roof's my uncle house leaks.",
+        "My uncle of house roof leaks."
+      ],
+      "a": 0,
+      "why": "Person with 's, part with of."
+    },
+    {
+      "q": "It's about two ___ drive from here.",
+      "o": [
+        "hour's",
+        "hours",
+        "hours's",
+        "hours'"
+      ],
+      "a": 3,
+      "why": "Plural time expression: hours'."
+    },
+    {
+      "q": "The ___ new strategy was announced today.",
+      "o": [
+        "company of",
+        "companys",
+        "company's",
+        "companies's"
+      ],
+      "a": 2,
+      "why": "Organisations take 's."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "The end's story was surprising.",
+        "The story's of end was surprising.",
+        "The end of the story was surprising.",
+        "Story end's was surprising."
+      ],
+      "a": 2,
+      "why": "Parts of a thing: the end of."
+    }
+  ],
+  "video": {
+    "hook": "My brother's car or the car of my brother? Your ear already knows. Let's find out why!",
+    "story": "Imagine two delivery services. 'Apostrophe Express' only delivers to living things and teams: Mum's parcel, the cat's food, the club's trophy, even today's newspaper. 'Of Office' handles objects and ideas: the lid of the box, the end of the road, the cause of the delay. When an address is too long, Apostrophe Express gives up and Of Office takes over.",
+    "mnemonic": "Breathing owner? Apostrophe S. Things and ideas? 'Of' does it best.",
+    "outro": "People, animals, groups and time: 's. Things, ideas and long phrases: of."
+  }
+}

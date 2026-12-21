@@ -1,0 +1,484 @@
+{
+  "id": "relative-adverbs-where-when-why",
+  "title": "Relative adverbs: where, when, why",
+  "level": "B1",
+  "cat": "Clauses",
+  "summary": "Where, when and why start relative clauses about places, times and reasons: the town where I grew up, the day when we met, the reason why I left.",
+  "teacher": [
+    "Think about the most important moments of your life: the city where you were born, the day when you started school, the reason why you're learning English. To talk about them naturally, you need three special words: where, when and why. They work like relative pronouns, but they introduce information about places, times and reasons. You'll use them in stories, CVs, IELTS answers and every conversation about your memories.",
+    "Each one has a simple meaning. Where means 'in which' or 'at which' and follows a place: 'the hotel where we stayed'. When means 'in which' or 'on which' and follows a time word: 'the summer when I learned to drive'. Why means 'for which' and comes after the word reason: 'the reason why she resigned'. Together, they help you add details without starting a new sentence.",
+    "Building them is easy. Take the noun, add the relative adverb, then a full clause with its own subject and verb. 'This is the restaurant. We had our first date there.' becomes 'This is the restaurant where we had our first date.' Notice that where replaces there, so you must not repeat it. Likewise, 'the day when I met you', not 'the day when I met you on that day'.",
+    "Now some fine details natives use. After time words, when is often left out or replaced by that: 'the day (that) we met'. After reason, why is often dropped or replaced by that: 'the reason (that) I called'. But where usually stays. Be careful: if the place is the object of the verb, use which or that, not where: 'the museum which we visited', because visit has no preposition. With commas, where and when give extra information: 'Bukhara, where my parents live, is beautiful.'",
+    "Try this little life story: 'I was born in a town where... I remember the day when... The reason why I love English is...' Finish each sentence out loud. In just a few minutes, you'll have practised all three, and you'll have a ready answer for the classic speaking question, 'Tell me about yourself'."
+  ],
+  "uses": [
+    {
+      "t": "Where: places",
+      "d": "Follows a place and means 'in / at which'.",
+      "e": "That's the gym where I train on Saturdays."
+    },
+    {
+      "t": "When: times",
+      "d": "Follows a time noun such as day, year, moment.",
+      "e": "I'll never forget the moment when I got the job offer."
+    },
+    {
+      "t": "Why: reasons",
+      "d": "Follows the noun reason.",
+      "e": "The reason why I'm late is the traffic."
+    },
+    {
+      "t": "Non-defining with commas",
+      "d": "Where and when can add extra information.",
+      "e": "In 2020, when the pandemic started, I learned to bake."
+    },
+    {
+      "t": "Leaving out when / why",
+      "d": "When and why are often omitted or replaced by that.",
+      "e": "Do you remember the day we first met?"
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Place / time / reason noun + where / when / why + subject + verb",
+      "e": "This is the street where I grew up."
+    },
+    {
+      "k": "-",
+      "f": "Noun + where / when / why + subject + negative verb",
+      "e": "There are days when I don't want to get out of bed."
+    },
+    {
+      "k": "?",
+      "f": "Question + noun + where / when / why + subject + verb?",
+      "e": "Do you know the reason why the shop closed?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "Follows",
+      "Means",
+      "Example"
+    ],
+    "rows": [
+      [
+        "where",
+        "a place",
+        "in / at which",
+        "the café where we met"
+      ],
+      [
+        "when",
+        "a time",
+        "in / on which",
+        "the year when I moved"
+      ],
+      [
+        "why",
+        "reason",
+        "for which",
+        "the reason why he left"
+      ],
+      [
+        "which / that",
+        "a place as object",
+        "the place itself",
+        "the city which we visited"
+      ]
+    ]
+  },
+  "signals": [
+    "the place where",
+    "the house where",
+    "the day when",
+    "the year when",
+    "the time when",
+    "the moment when",
+    "the reason why",
+    "that's why"
+  ],
+  "examples": {
+    "pos": [
+      "I visited the village where my grandparents were born.",
+      "Saturday is the day when I clean the house.",
+      "The reason why I chose this course is the excellent teachers.",
+      "We found a small beach where nobody else was swimming.",
+      "Do you remember the year when we went to Turkey?",
+      "Samarkand, where I spent my holiday, is full of history.",
+      "That was the moment when I realised I loved teaching."
+    ],
+    "neg": [
+      "This is the office where I don't have to wear a suit.",
+      "There are moments when I don't feel like studying.",
+      "The reason why he didn't come is still a mystery.",
+      "It's a town where nothing ever happens.",
+      "I miss the days when we didn't have smartphones.",
+      "That's the café where they don't accept cash.",
+      "Winter is the season when we don't go camping."
+    ],
+    "q": [
+      "Is this the hospital where you were born?",
+      "Do you remember the day when we first met?",
+      "What's the reason why you want this job?",
+      "Can you recommend a place where we can eat cheaply?",
+      "Was there ever a time when you felt really proud?",
+      "Is that the shop where you bought your phone?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "This is the house where I was born there.",
+      "r": "This is the house where I was born.",
+      "why": "Where replaces there; don't repeat it."
+    },
+    {
+      "w": "The museum where we visited was huge.",
+      "r": "The museum which we visited was huge.",
+      "why": "Visit has no preposition, so the place is the object: use which or that."
+    },
+    {
+      "w": "I remember the day where we met.",
+      "r": "I remember the day when we met.",
+      "why": "Use when for times, not where."
+    },
+    {
+      "w": "The reason because I left is simple.",
+      "r": "The reason why I left is simple.",
+      "why": "After the reason, use why or that, not because."
+    },
+    {
+      "w": "That's the city which I was born.",
+      "r": "That's the city where I was born.",
+      "why": "Born in a place: use where (or in which)."
+    },
+    {
+      "w": "2019 was the year which I graduated.",
+      "r": "2019 was the year when I graduated.",
+      "why": "Use when (or in which) for a time."
+    },
+    {
+      "w": "This is the café where we met in.",
+      "r": "This is the café where we met.",
+      "why": "Where already includes in."
+    },
+    {
+      "w": "The reason why I left it was the noise.",
+      "r": "The reason why I left was the noise.",
+      "why": "Don't add an extra pronoun after the clause."
+    },
+    {
+      "w": "I know a restaurant where is very cheap.",
+      "r": "I know a restaurant which is very cheap.",
+      "why": "Where needs its own subject; here use which."
+    },
+    {
+      "w": "The day when I met you on that day was magical.",
+      "r": "The day when I met you was magical.",
+      "why": "When replaces 'on that day'."
+    },
+    {
+      "w": "That's the hotel when we stayed.",
+      "r": "That's the hotel where we stayed.",
+      "why": "Use where for places."
+    },
+    {
+      "w": "Tashkent where I live is the capital.",
+      "r": "Tashkent, where I live, is the capital.",
+      "why": "Extra information about a unique place needs commas."
+    },
+    {
+      "w": "Do you know a place where can I park?",
+      "r": "Do you know a place where I can park?",
+      "why": "After where, use statement word order."
+    },
+    {
+      "w": "The reason of why I called is the meeting.",
+      "r": "The reason why I called is the meeting.",
+      "why": "No 'of' between reason and why."
+    },
+    {
+      "w": "I'll never forget the time which I got lost in Paris.",
+      "r": "I'll never forget the time when I got lost in Paris.",
+      "why": "Use when (or that) after time."
+    },
+    {
+      "w": "The park where we walk there is beautiful.",
+      "r": "The park where we walk is beautiful.",
+      "why": "Don't repeat there."
+    },
+    {
+      "w": "This is the school where my mother teaches it.",
+      "r": "This is the school where my mother teaches.",
+      "why": "No extra object pronoun after where."
+    },
+    {
+      "w": "The reason why I'm late is because the bus broke down.",
+      "r": "The reason why I'm late is that the bus broke down.",
+      "why": "The reason ... is that is the standard form."
+    },
+    {
+      "w": "The street where I live in is noisy.",
+      "r": "The street I live in is noisy.",
+      "why": "Use where OR the preposition, not both."
+    },
+    {
+      "w": "Summer is the season when everyone go on holiday.",
+      "r": "Summer is the season when everyone goes on holiday.",
+      "why": "Everyone is singular, so goes."
+    }
+  ],
+  "tips": [
+    "Place + where, time + when, reason + why: match the noun to the word.",
+    "Where = in/at which. If the verb needs no preposition (visit, see, like), use which or that instead.",
+    "Never repeat there or then: where and when already contain them.",
+    "In speech, drop when and why freely: the day I left, the reason I called.",
+    "The reason ... is THAT ... (not because) sounds best in writing."
+  ],
+  "compare": [
+    {
+      "a": "This is the town where I live.",
+      "b": "This is the town which I love.",
+      "n": "Live in a town (where) versus love a town (which: the town is the object)."
+    },
+    {
+      "a": "The house where I grew up",
+      "b": "The house in which I grew up",
+      "n": "Same meaning; in which is more formal."
+    },
+    {
+      "a": "The day when we met",
+      "b": "The day we met",
+      "n": "Both are correct; dropping when is more conversational."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "This is the café ___ we first met.",
+      "o": [
+        "why",
+        "when",
+        "where",
+        "which"
+      ],
+      "a": 2,
+      "why": "Where follows a place."
+    },
+    {
+      "q": "I'll never forget the day ___ my son was born.",
+      "o": [
+        "where",
+        "when",
+        "why",
+        "who"
+      ],
+      "a": 1,
+      "why": "When follows a time."
+    },
+    {
+      "q": "The reason ___ I called is to invite you to dinner.",
+      "o": [
+        "why",
+        "when",
+        "because",
+        "where"
+      ],
+      "a": 0,
+      "why": "Why follows reason."
+    },
+    {
+      "q": "The museum ___ we visited was fascinating.",
+      "o": [
+        "where",
+        "which",
+        "when",
+        "why"
+      ],
+      "a": 1,
+      "why": "Visit is transitive, so the museum is the object: which."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "This is the house where I live there.",
+        "This is the house where I live.",
+        "This is the house when I live.",
+        "This is the house which I live."
+      ],
+      "a": 1,
+      "why": "Where replaces there."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "2010 was the year where I moved to London.",
+        "2010 was the year when I moved to London.",
+        "2010 was the year why I moved to London.",
+        "2010 was the year I moved to London there."
+      ],
+      "a": 1,
+      "why": "When for times."
+    },
+    {
+      "q": "Paris, ___ my sister lives, is very expensive.",
+      "o": [
+        "that",
+        "when",
+        "where",
+        "why"
+      ],
+      "a": 2,
+      "why": "Where with commas for extra information about a place."
+    },
+    {
+      "q": "There are days ___ I just want to stay in bed.",
+      "o": [
+        "where",
+        "when",
+        "why",
+        "which"
+      ],
+      "a": 1,
+      "why": "Days = time, so when."
+    },
+    {
+      "q": "Which word can replace 'where' in 'the room where I work'?",
+      "o": [
+        "why",
+        "which",
+        "when",
+        "in which"
+      ],
+      "a": 3,
+      "why": "Where = in which."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "The reason because he left is unclear.",
+        "The reason of why he left is unclear.",
+        "The reason why he left is unclear.",
+        "The reason where he left is unclear."
+      ],
+      "a": 2,
+      "why": "The reason why + clause."
+    },
+    {
+      "q": "Is this the shop ___ sells second-hand books?",
+      "o": [
+        "where",
+        "when",
+        "why",
+        "that"
+      ],
+      "a": 3,
+      "why": "The shop is the subject of sells, so use that or which."
+    },
+    {
+      "q": "Do you remember the summer ___ we went camping?",
+      "o": [
+        "when",
+        "where",
+        "which",
+        "why"
+      ],
+      "a": 0,
+      "why": "Summer = time."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "That's the city when I was born.",
+        "That's the city which I was born.",
+        "That's the city where I was born.",
+        "That's the city I was born there."
+      ],
+      "a": 2,
+      "why": "Born in a place: where."
+    },
+    {
+      "q": "Which word is often left out in speech?",
+      "o": [
+        "where in 'the park where we play'",
+        "who in 'the man who called'",
+        "when in 'the day when we met'",
+        "whose in 'the girl whose bag'"
+      ],
+      "a": 2,
+      "why": "When can be omitted after time words."
+    },
+    {
+      "q": "The reason I'm tired is ___ I worked all night.",
+      "o": [
+        "because of",
+        "why",
+        "where",
+        "that"
+      ],
+      "a": 3,
+      "why": "The reason is that ..."
+    },
+    {
+      "q": "I need a quiet place ___ I can study.",
+      "o": [
+        "where",
+        "when",
+        "why",
+        "which"
+      ],
+      "a": 0,
+      "why": "Place + where + full clause."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "The office where I work in is modern.",
+        "The office when I work is modern.",
+        "The office where I work it is modern.",
+        "The office I work in is modern."
+      ],
+      "a": 3,
+      "why": "Either where I work or I work in, not both."
+    },
+    {
+      "q": "That was the moment ___ I knew I had won.",
+      "o": [
+        "where",
+        "why",
+        "which",
+        "when"
+      ],
+      "a": 3,
+      "why": "Moment = time."
+    },
+    {
+      "q": "I know a restaurant ___ is open 24 hours.",
+      "o": [
+        "which",
+        "where",
+        "when",
+        "why"
+      ],
+      "a": 0,
+      "why": "The restaurant is the subject: which, not where."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Rome, where I studied, is my favourite city.",
+        "Rome where I studied, is my favourite city.",
+        "Rome, that I studied, is my favourite city.",
+        "Rome, when I studied, is my favourite city."
+      ],
+      "a": 0,
+      "why": "Commas around extra information with where."
+    }
+  ],
+  "video": {
+    "hook": "Where were you born? When did you fall in love? Why are you learning English? Three questions, three magic words!",
+    "story": "Imagine a photo album. On the first page, a map: 'the city where I was born'. On the next, a calendar: 'the day when I started school'. On the last, a heart: 'the reason why I keep going'. Where is the map, when is the calendar, why is the heart. Your whole life story fits inside these three words.",
+    "mnemonic": "Where is a place, when is a date, why is the reason: don't mix them, mate!",
+    "outro": "Where for places, when for times, why for reasons. Now tell your story!"
+  }
+}

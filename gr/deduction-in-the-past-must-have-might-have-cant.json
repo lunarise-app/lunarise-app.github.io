@@ -1,0 +1,127 @@
+{
+  "id": "deduction-in-the-past-must-have-might-have-cant",
+  "title": "Deduction in the past: must have, might have, can't have",
+  "level": "B2",
+  "cat": "Modals",
+  "summary": "Modal + have + past participle makes logical guesses about the past: must have = I'm sure it happened; can't/couldn't have = I'm sure it didn't; might/may/could have = perhaps it happened.",
+  "teacher": [
+    "You come home and the kitchen is a disaster: flour on the floor, an empty cake tin, and the dog looking very guilty. What happened? 'The dog must have eaten the cake!' When we look at evidence and reconstruct the past, we need past deduction. It's the language of detectives, journalists, scientists and anyone who has ever wondered, 'How on earth did that happen?' It's also a favourite structure in IELTS and Cambridge exams.",
+    "The meanings follow the same certainty scale as present deduction, just moved into the past. Must have done means you are almost certain something happened: 'She must have left early; her coat isn't here.' Can't have or couldn't have done means you're almost certain it did not happen: 'He can't have seen us; he didn't wave.' Might have, may have and could have done mean it's possible: 'They might have missed the train.'",
+    "The structure is always modal + have + past participle, and it's the same for every person: 'I must have dropped my keys.' 'They could have taken a taxi.' Notice that have never changes to has or had here. For actions in progress in the past, use modal + have been + -ing: 'She must have been sleeping when I called.' In fast speech, have is reduced to a weak sound: 'must've', 'might've', 'can't've'. Never write 'must of'!",
+    "Here are the traps. The negative of must have is can't have or couldn't have, not mustn't have. Might not have means 'perhaps it didn't happen', which is very different from couldn't have. Also be careful: could have can mean past possibility ('He could have taken it'), but in other contexts it means an unused ability ('You could have called me!'), which is a different lesson. Context will always tell you which one is meant.",
+    "Let's play a game. Think of a mystery from your own life: a lost item, a strange noise, a friend who didn't reply. Make three guesses: one with must have, one with might have and one with can't have. Say them out loud like a detective. You must have worked hard to reach B2, so give yourself credit and enjoy solving these little mysteries!"
+  ],
+  "uses": [
+    {"t": "Must have: strong certainty about the past", "d": "You're almost sure something happened, based on evidence.", "e": "The ground is wet. It must have rained last night."},
+    {"t": "Can't have / couldn't have: impossible in the past", "d": "You're almost sure something didn't happen.", "e": "She can't have written this essay; she was in hospital all week."},
+    {"t": "Might / may / could have: past possibility", "d": "Perhaps something happened, but you aren't sure.", "e": "I can't find my wallet. I might have left it in the taxi."},
+    {"t": "Might not / may not have: possible negative", "d": "Perhaps something didn't happen.", "e": "He may not have received my message yet."},
+    {"t": "Continuous past deduction", "d": "Modal + have been + -ing for an action in progress in the past.", "e": "You didn't answer. You must have been sleeping."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Subject + must / might / may / could + have + past participle", "e": "They must have forgotten about the meeting."},
+    {"k": "-", "f": "Subject + can't / couldn't / might not / may not + have + past participle", "e": "He can't have finished already; he only started ten minutes ago."},
+    {"k": "?", "f": "Could + subject + have + past participle? / Do you think + subject + might have...?", "e": "Could she have taken the wrong train?"}
+  ],
+  "table": {
+    "head": ["", "Certainty", "Example"],
+    "rows": [
+      ["must have done", "about 95% yes", "He must have overslept."],
+      ["might / may / could have done", "about 50%", "He might have overslept."],
+      ["might not / may not have done", "about 50% no", "He may not have heard the alarm."],
+      ["can't / couldn't have done", "about 95% no", "He can't have overslept; I saw him at seven."],
+      ["continuous", "in progress", "He must have been dreaming."]
+    ]
+  },
+  "signals": ["I'm sure", "obviously", "perhaps", "maybe", "I bet", "there's no way", "judging by", "it looks as if", "last night", "already"],
+  "examples": {
+    "pos": [
+      "The window is broken. Someone must have thrown a ball.",
+      "She's late. She might have got stuck in traffic.",
+      "You've lost a lot of weight! You must have been going to the gym.",
+      "The parcel isn't here. The courier may have delivered it to a neighbour.",
+      "He knew all the answers. He must have studied really hard.",
+      "They could have taken the earlier flight; let's check.",
+      "The streets are empty. Everyone must have gone to watch the match."
+    ],
+    "neg": [
+      "He can't have stolen the money; he was with me all evening.",
+      "She couldn't have seen the film; it hasn't been released yet.",
+      "They might not have heard the news.",
+      "You can't have read the whole book in one night!",
+      "I may not have locked the door; I'd better go back and check.",
+      "The thief couldn't have entered through the window; it was locked.",
+      "Lena might not have got your email; it may have gone to spam."
+    ],
+    "q": [
+      "Could he have taken my umbrella by mistake?",
+      "What might have caused the accident?",
+      "Do you think they might have got lost?",
+      "Who could have left these flowers on my desk?",
+      "Could the dinosaurs have survived the asteroid?",
+      "Where can she have put the car keys?"
+    ]
+  },
+  "mistakes": [
+    {"w": "He must has forgotten.", "r": "He must have forgotten.", "why": "After a modal, use have, never has."},
+    {"w": "She mustn't have seen us.", "r": "She can't have seen us.", "why": "For negative deduction in the past, use can't have or couldn't have."},
+    {"w": "They must have went home.", "r": "They must have gone home.", "why": "Use the past participle gone, not went."},
+    {"w": "He must of left early.", "r": "He must have left early.", "why": "Write have, not of; must've only sounds like 'must of'."},
+    {"w": "She might had missed the bus.", "r": "She might have missed the bus.", "why": "Use have after might, not had."},
+    {"w": "You must to have been tired.", "r": "You must have been tired.", "why": "No to after must."},
+    {"w": "It can't have be easy.", "r": "It can't have been easy.", "why": "Use the past participle been."},
+    {"w": "They must have arrive yesterday.", "r": "They must have arrived yesterday.", "why": "Use the past participle arrived."},
+    {"w": "He must forgot my birthday.", "r": "He must have forgotten my birthday.", "why": "Past deduction needs modal + have + past participle."},
+    {"w": "She may have took the wrong road.", "r": "She may have taken the wrong road.", "why": "The past participle of take is taken."},
+    {"w": "You must have been sleep when I called.", "r": "You must have been sleeping when I called.", "why": "Continuous form: have been + -ing."},
+    {"w": "He couldn't has known about it.", "r": "He couldn't have known about it.", "why": "Use have after couldn't."},
+    {"w": "They might have ate all the cake.", "r": "They might have eaten all the cake.", "why": "The past participle of eat is eaten."},
+    {"w": "Maybe she must have called.", "r": "She must have called.", "why": "Don't mix maybe with must; they show different certainty."},
+    {"w": "It must have been rain all night.", "r": "It must have been raining all night.", "why": "Use been + -ing for continuous deduction."},
+    {"w": "She can't have wrote that; it's not her style.", "r": "She can't have written that; it's not her style.", "why": "The past participle of write is written."},
+    {"w": "Did he must have left?", "r": "Do you think he must have left?", "why": "Don't use did with modals; rephrase the question."},
+    {"w": "We could have lose the match without him.", "r": "We could have lost the match without him.", "why": "Use the past participle lost."},
+    {"w": "He might not had seen the sign.", "r": "He might not have seen the sign.", "why": "Use have, not had, after might not."},
+    {"w": "Who could has done this?", "r": "Who could have done this?", "why": "Modals are always followed by have."}
+  ],
+  "tips": [
+    "Formula: modal + have + past participle. Have never changes to has or had.",
+    "Must have = sure yes; can't have = sure no; might have = maybe.",
+    "The opposite of must have is can't have, not mustn't have.",
+    "Say must've, but write must have. Never write must of.",
+    "Action in progress in the past? Modal + have been + -ing."
+  ],
+  "compare": [
+    {"a": "She must be at home.", "b": "She must have been at home.", "n": "The first is a guess about now; the second is a guess about the past."},
+    {"a": "He might not have called.", "b": "He can't have called.", "n": "Might not have = perhaps he didn't; can't have = I'm sure he didn't."},
+    {"a": "He had to leave early.", "b": "He must have left early.", "n": "Had to = past obligation; must have = a logical guess about the past."}
+  ],
+  "quiz": [
+    {"q": "The grass is wet. It ___ in the night.", "o": ["must rain", "must have rained", "must has rained", "must have rain"], "a": 1, "why": "Must + have + past participle for past certainty."},
+    {"q": "He ___ the email; he was on holiday with no internet.", "o": ["must have read", "might have read", "mustn't have read", "can't have read"], "a": 3, "why": "Sure it didn't happen: can't have."},
+    {"q": "I'm not sure where my keys are. I ___ them at work.", "o": ["might have left", "must leave", "can't have left", "might had left"], "a": 0, "why": "Possibility: might have + past participle."},
+    {"q": "Which sentence is correct?", "o": ["She must of forgotten.", "She must have forgot.", "She must have forgotten.", "She must has forgotten."], "a": 2, "why": "Must + have + forgotten."},
+    {"q": "You didn't answer the phone. You ___ in the shower.", "o": ["must have", "must have been", "must been", "must be have"], "a": 1, "why": "Must have been for a past state or situation."},
+    {"q": "What is the opposite of 'They must have won'?", "o": ["They mustn't have won.", "They didn't must win.", "They can't have won.", "They must not won."], "a": 2, "why": "The opposite of must have is can't have."},
+    {"q": "She speaks perfect English. She ___ in the UK for years.", "o": ["must have lived", "can't have lived", "mustn't have lived", "must lived"], "a": 0, "why": "Strong evidence: must have lived."},
+    {"q": "He ___ my message yet; he hasn't replied.", "o": ["must have seen", "may not have seen", "mustn't have saw", "can't seeing"], "a": 1, "why": "Perhaps he didn't: may not have seen."},
+    {"q": "Which word is wrong? 'They might have went to the beach.'", "o": ["They", "might", "have", "went"], "a": 3, "why": "Use the past participle gone."},
+    {"q": "The tired runners ___ for hours; their faces are red.", "o": ["must run", "must have been running", "must been running", "can't have been running"], "a": 1, "why": "Continuous deduction: must have been + -ing."},
+    {"q": "Which sentence shows about 50% certainty?", "o": ["He must have known.", "He can't have known.", "He couldn't have known.", "He could have known."], "a": 3, "why": "Could have = possible."},
+    {"q": "This painting ___ by a child; it's far too skilful.", "o": ["can't have been done", "must have been done", "might be done", "mustn't have done"], "a": 0, "why": "Sure it didn't happen (passive): can't have been done."},
+    {"q": "Who ___ all the biscuits? The box is empty!", "o": ["can have eat", "could have eaten", "could has eaten", "could eaten"], "a": 1, "why": "Question with could have + past participle."},
+    {"q": "She's got a tan. She ___ on holiday.", "o": ["can't have been", "must have been", "must be have", "mustn't have been"], "a": 1, "why": "Strong evidence: must have been."},
+    {"q": "Which is the correct written form?", "o": ["might of", "might have", "might had", "might has"], "a": 1, "why": "Write might have, never might of."},
+    {"q": "They ___ the train; the station was closed because of the strike.", "o": ["must have caught", "might have caught", "couldn't have caught", "must catch"], "a": 2, "why": "Impossible in the past: couldn't have."},
+    {"q": "I ___ my phone on the bus. Can you call it?", "o": ["may have dropped", "may dropped", "must drop", "can't drop"], "a": 0, "why": "Possibility: may have + past participle."},
+    {"q": "The lights were on all night. Someone ___ to switch them off.", "o": ["must forget", "can't have forgotten", "must have forgotten", "must have forgot"], "a": 2, "why": "Strong evidence: must have forgotten."},
+    {"q": "Which sentence is a guess about the past, not an obligation?", "o": ["He had to leave.", "He has to leave.", "He must leave.", "He must have left."], "a": 3, "why": "Must have + past participle = past deduction."},
+    {"q": "You ___ that cake yourself! It looks professional.", "o": ["can't have baked", "mustn't have baked", "must baked", "can't baking"], "a": 0, "why": "Disbelief about the past: can't have baked."}
+  ],
+  "video": {
+    "hook": "An empty cake tin, flour on the floor and a guilty-looking dog. Who did it? Let's investigate!",
+    "story": "Inspector Pip arrives at the crime scene. Chocolate on the dog's nose: 'The dog must have eaten the cake.' The cat is asleep upstairs: 'The cat can't have done it.' A missing biscuit too: 'Grandma might have taken that.' The dog wags its tail. Case closed, thanks to modal + have + past participle!",
+    "mnemonic": "Modal + have + past participle: solve the past, little by little.",
+    "outro": "Must have = sure yes. Can't have = sure no. Might have = maybe."
+  }
+}

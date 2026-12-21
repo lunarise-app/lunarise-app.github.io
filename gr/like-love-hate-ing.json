@@ -1,0 +1,125 @@
+{
+  "id": "like-love-hate-ing",
+  "title": "Like, love, hate + -ing",
+  "level": "A1",
+  "cat": "Basics",
+  "summary": "Verbs of liking and disliking such as like, love, enjoy and hate are often followed by a verb + -ing to talk about activities: I love cooking.",
+  "teacher": [
+    "When you meet new people, the conversation quickly turns to hobbies. 'What do you like doing at the weekend?' 'I love hiking, but I hate getting up early.' Talking about what you like and don't like is how friendships start, so this little pattern is pure gold. With just a few verbs and one ending, -ing, you can share your personality in English.",
+    "The meaning is simple. We use like, love, enjoy, don't mind, don't like and hate to show our feelings about activities. Think of a scale: love is very positive, like and enjoy are positive, don't mind is neutral (it's OK for me), don't like is negative, and hate is very negative. 'I enjoy reading.' 'I don't mind washing the dishes.' 'She hates waiting in queues.'",
+    "Here is how to build it. Take the feeling verb in the Present Simple, then add a second verb with -ing: 'I like swimming.' Remember the he-she-it -s on the first verb: 'He loves playing football.' For negatives and questions, use do or does: 'I don't like running.' 'Does she enjoy travelling?' Spelling: most verbs just add -ing (play, playing), verbs ending in -e lose the e (dance, dancing), and short verbs like swim and run double the last letter (swimming, running).",
+    "A few tricky points. With like, love and hate you can also use to + verb, 'I like to swim', and it means almost the same thing. But enjoy and don't mind only take -ing: 'I enjoy cooking', never 'I enjoy to cook'. Also, like is followed by an activity, not by 'very much' in the middle: say 'I like dancing very much', not 'I like very much dancing'. And remember: would like is different; it means want.",
+    "Here is your task: make a 'love to hate' list about yourself with one activity for each verb on the scale. Then ask a friend, 'What do you enjoy doing?' You will be surprised how much English conversation you can create from one small pattern. Enjoy practising!"
+  ],
+  "uses": [
+    {"t": "Strong liking", "d": "Love + -ing for activities you really enjoy.", "e": "I love walking by the river."},
+    {"t": "General liking", "d": "Like or enjoy + -ing for pleasant activities.", "e": "We enjoy watching old films."},
+    {"t": "Neutral feeling", "d": "Don't mind + -ing means it is OK for you.", "e": "I don't mind working late sometimes."},
+    {"t": "Dislike", "d": "Don't like or hate + -ing for things you find unpleasant.", "e": "She hates doing the ironing."},
+    {"t": "Asking about hobbies", "d": "Questions with do/does + like/enjoy + -ing.", "e": "What do you like doing in your free time?"}
+  ],
+  "forms": [
+    {"k": "+", "f": "Subject + like / love / enjoy / hate + verb-ing", "e": "My mum loves gardening."},
+    {"k": "-", "f": "Subject + don't / doesn't + like / enjoy + verb-ing", "e": "I don't like flying."},
+    {"k": "?", "f": "Do / Does + subject + like / enjoy + verb-ing?", "e": "Do you enjoy cooking?"}
+  ],
+  "table": {
+    "head": ["Feeling", "Verb", "Example"],
+    "rows": [
+      ["very positive", "love", "I love dancing."],
+      ["positive", "like / enjoy", "I enjoy reading."],
+      ["neutral", "don't mind", "I don't mind cleaning."],
+      ["negative", "don't like", "I don't like shopping."],
+      ["very negative", "hate", "I hate waiting."]
+    ]
+  },
+  "signals": ["love", "like", "enjoy", "don't mind", "don't like", "hate", "can't stand", "in my free time", "at the weekend"],
+  "examples": {
+    "pos": [
+      "I love listening to podcasts on the bus.",
+      "My brother likes playing video games with his friends.",
+      "We enjoy going to the cinema on Friday evenings.",
+      "She loves taking photos of the city at night.",
+      "My dad doesn't mind cooking for the whole family.",
+      "They really like learning new languages.",
+      "Our cat loves sleeping in the sun."
+    ],
+    "neg": [
+      "I don't like getting up early on Mondays.",
+      "He hates sitting in traffic jams.",
+      "My grandparents don't enjoy watching action films.",
+      "She doesn't like speaking in front of big groups.",
+      "We don't like eating fast food.",
+      "My son hates doing his homework after dinner.",
+      "They don't enjoy travelling by bus."
+    ],
+    "q": [
+      "Do you like dancing?",
+      "Does your sister enjoy running?",
+      "What do you love doing on holiday?",
+      "Do your parents like gardening?",
+      "Does he mind working at weekends?",
+      "Which sports do you enjoy playing?"
+    ]
+  },
+  "mistakes": [
+    {"w": "I enjoy to swim.", "r": "I enjoy swimming.", "why": "Enjoy is always followed by -ing."},
+    {"w": "I like play football.", "r": "I like playing football.", "why": "After like, add -ing to the second verb."},
+    {"w": "She love cooking.", "r": "She loves cooking.", "why": "He, she, it need -s on love."},
+    {"w": "He likes swiming.", "r": "He likes swimming.", "why": "Swim doubles the m: swimming."},
+    {"w": "I love danceing.", "r": "I love dancing.", "why": "Drop the final -e before -ing."},
+    {"w": "Do you like runing?", "r": "Do you like running?", "why": "Run doubles the n: running."},
+    {"w": "I like very much reading.", "r": "I like reading very much.", "why": "Very much goes at the end."},
+    {"w": "She doesn't likes shopping.", "r": "She doesn't like shopping.", "why": "After doesn't, use the base verb like."},
+    {"w": "Does he enjoys travelling?", "r": "Does he enjoy travelling?", "why": "After does, use the base verb."},
+    {"w": "I don't mind to wait.", "r": "I don't mind waiting.", "why": "Don't mind is followed by -ing."},
+    {"w": "I hate wash the dishes.", "r": "I hate washing the dishes.", "why": "Add -ing to the second verb."},
+    {"w": "They likes reading.", "r": "They like reading.", "why": "No -s with they."},
+    {"w": "My mum loves to gardening.", "r": "My mum loves gardening.", "why": "Use either to + base verb or -ing, not both."},
+    {"w": "What do you like do at weekends?", "r": "What do you like doing at weekends?", "why": "The second verb needs -ing."},
+    {"w": "I am liking reading.", "r": "I like reading.", "why": "Like is not normally used in the continuous form."},
+    {"w": "We enjoy to go out.", "r": "We enjoy going out.", "why": "Enjoy is always followed by -ing."},
+    {"w": "He enjoys.", "r": "He enjoys it.", "why": "Enjoy needs an object or an -ing verb."},
+    {"w": "I don't like to studying.", "r": "I don't like studying.", "why": "Don't combine to with -ing."},
+    {"w": "Do you like shoping?", "r": "Do you like shopping?", "why": "Shop doubles the p: shopping."},
+    {"w": "She hates to waits.", "r": "She hates waiting.", "why": "Use -ing; the second verb never takes -s."}
+  ],
+  "tips": [
+    "Think of a feelings thermometer: love, like/enjoy, don't mind, don't like, hate.",
+    "Enjoy and don't mind are -ing only. Never add to after them.",
+    "Only the first verb changes (loves, doesn't like); the -ing verb never changes.",
+    "Short verbs with consonant-vowel-consonant double the last letter: swim, swimming; shop, shopping."
+  ],
+  "compare": [
+    {"a": "I like dancing.", "b": "I'd like to dance.", "n": "Like + -ing = general enjoyment; would like + to = a wish right now."},
+    {"a": "I enjoy cooking.", "b": "I like to cook.", "n": "Enjoy only takes -ing; like can take -ing or to + verb."}
+  ],
+  "quiz": [
+    {"q": "I enjoy ___ to music.", "o": ["listen", "to listen", "listening", "listens"], "a": 2, "why": "Enjoy is followed by -ing."},
+    {"q": "She ___ playing tennis.", "o": ["loves", "love", "loving", "is love"], "a": 0, "why": "She needs -s on love."},
+    {"q": "Which spelling is correct?", "o": ["swiming", "swimmming", "swimming", "swimeing"], "a": 2, "why": "Swim doubles the m."},
+    {"q": "Do you like ___ ?", "o": ["dance", "dancing", "danceing", "dances"], "a": 1, "why": "Like + -ing; drop the final e."},
+    {"q": "He doesn't ___ washing the car.", "o": ["likes", "liking", "to like", "like"], "a": 3, "why": "After doesn't, use the base verb."},
+    {"q": "I don't mind ___ the bus.", "o": ["taking", "take", "to take", "takes"], "a": 0, "why": "Don't mind is followed by -ing."},
+    {"q": "Which sentence is correct?", "o": ["I like very much cooking.", "I very much like cooking much.", "I like cooking very much.", "I like much cooking very."], "a": 2, "why": "Very much goes at the end."},
+    {"q": "___ your brother enjoy skiing?", "o": ["Do", "Is", "Are", "Does"], "a": 3, "why": "Your brother = he, so use does."},
+    {"q": "Which verb means 'it's OK for me'?", "o": ["love", "don't mind", "hate", "enjoy"], "a": 1, "why": "Don't mind is the neutral feeling."},
+    {"q": "They hate ___ in long queues.", "o": ["waits", "wait", "waiting", "to waiting"], "a": 2, "why": "Hate + -ing."},
+    {"q": "Which sentence is NOT correct?", "o": ["I like to read.", "I enjoy to read.", "I love reading.", "I hate reading."], "a": 1, "why": "Enjoy cannot be followed by to + verb."},
+    {"q": "What do you like ___ at the weekend?", "o": ["do", "doing", "does", "to doing"], "a": 1, "why": "Like + -ing."},
+    {"q": "My kids ___ eating vegetables.", "o": ["don't like", "doesn't like", "not like", "don't likes"], "a": 0, "why": "Plural subject: don't + base verb."},
+    {"q": "Which spelling is correct?", "o": ["writting", "writeing", "wrritting", "writing"], "a": 3, "why": "Drop the final e: writing."},
+    {"q": "We love ___ new places.", "o": ["visit", "visiting", "visits", "to visiting"], "a": 1, "why": "Love + -ing."},
+    {"q": "Which sentence means the strongest dislike?", "o": ["I don't mind ironing.", "I like ironing.", "I hate ironing.", "I don't like ironing much."], "a": 2, "why": "Hate is the strongest negative verb here."},
+    {"q": "Does she like ___ ?", "o": ["run", "runing", "runs", "running"], "a": 3, "why": "Run doubles the n: running."},
+    {"q": "My dad ___ fishing at the lake.", "o": ["enjoys", "enjoy", "enjoying", "is enjoy"], "a": 0, "why": "He needs -s on enjoy."},
+    {"q": "Which sentence is correct?", "o": ["She don't like flying.", "She doesn't likes flying.", "She doesn't like flying.", "She not like flying."], "a": 2, "why": "Doesn't + base verb like + -ing."},
+    {"q": "I really enjoy ___ with my friends.", "o": ["chat", "to chat", "chats", "chatting"], "a": 3, "why": "Enjoy + -ing; chat doubles the t."}
+  ],
+  "video": {
+    "hook": "Tell me what you love doing, and I'll tell you who you are. Ready to share your hobbies in English?",
+    "story": "Meet Max, a hungry monster who eats verbs. But Max only likes verbs with a tail: -ing! 'I love cooking!' Yum. 'I enjoy swimming!' Delicious. One day someone gives him 'enjoy to swim'. Max spits it out: 'Yuck! Enjoy only tastes good with -ing!'",
+    "mnemonic": "Love it, like it, hate it, enjoy it: give the next verb an -ing tail.",
+    "outro": "Feeling verb first, then verb plus -ing. And enjoy never takes to!"
+  }
+}

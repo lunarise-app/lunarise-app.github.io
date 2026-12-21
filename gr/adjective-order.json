@@ -1,0 +1,128 @@
+{
+  "id": "adjective-order",
+  "title": "Adjective order",
+  "level": "B1",
+  "cat": "Adjectives & adverbs",
+  "summary": "When we use several adjectives before a noun, English puts them in a fixed order: opinion, size, age, shape, colour, origin, material, purpose: a lovely little old wooden house.",
+  "teacher": [
+    "Native speakers almost never think about it, but they always say 'a beautiful old Italian car' and never 'an Italian old beautiful car'. The second version sounds strange, even though every word is correct. If you want your descriptions of people, places and products to sound natural, in conversation, in IELTS Speaking or when writing a review, you need to know this hidden order.",
+    "The basic idea is that opinion comes first and facts come later. Opinion adjectives like nice, ugly, amazing and boring show what you think. Fact adjectives describe the thing objectively, and they follow a typical sequence: size, age, shape, colour, origin, material and purpose. The closer an adjective is to the noun, the more permanent and essential its meaning usually is: a 'running shoe' is a type of shoe.",
+    "Here is the order step by step: 1 opinion (lovely), 2 size (big), 3 age (old), 4 shape (round), 5 colour (red), 6 origin (Turkish), 7 material (silk), 8 purpose (sleeping, as in sleeping bag), and then the noun. So we get 'a lovely big old round red Turkish silk rug'. Of course, nobody uses eight adjectives at once! In real English, two or three is normal: 'a cosy little café', 'a smart black leather jacket'.",
+    "A few tricky points. We usually don't put commas between adjectives from different groups ('a big old house'), but we can use a comma or 'and' between two adjectives from the same group ('a warm, friendly smile'). Between two colours we use 'and': 'a black and white photo'. Some general opinion words like nice and lovely can also appear before size with the meaning 'pleasantly': 'a nice big garden' means a garden that is pleasantly big.",
+    "Here is my challenge for you: choose three objects in your room and describe each one with three adjectives in the correct order. Say them out loud until they sound like music. If an order sounds wrong to your ear, check it against the sequence. Very soon your ear will do the work for you. Good luck, you're doing a fantastic job!"
+  ],
+  "uses": [
+    {"t": "Opinion before fact", "d": "What you think comes before objective details.", "e": "She bought a gorgeous long dress for the wedding."},
+    {"t": "Size, age, shape", "d": "Physical description in this order.", "e": "They live in a huge old square building."},
+    {"t": "Colour, origin, material", "d": "These come closest to the noun.", "e": "He was wearing a blue Japanese cotton shirt."},
+    {"t": "Purpose (noun modifier)", "d": "What the thing is used for comes right before the noun.", "e": "I need a new waterproof hiking jacket."},
+    {"t": "Same-type adjectives", "d": "Use a comma or and between adjectives of the same group.", "e": "It was a long, tiring journey."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Determiner + opinion + size + age + shape + colour + origin + material + purpose + noun", "e": "We stayed in a charming small old stone cottage."},
+    {"k": "-", "f": "Subject + don't / isn't + ... + adjectives in order + noun", "e": "I don't want a boring grey plastic chair."},
+    {"k": "?", "f": "Is it / Do you have + adjectives in order + noun?", "e": "Do you have a smaller black leather wallet?"}
+  ],
+  "table": {
+    "head": ["", "Category", "Examples"],
+    "rows": [
+      ["1", "Opinion", "beautiful, boring, delicious"],
+      ["2", "Size", "big, tiny, tall"],
+      ["3", "Age", "new, old, ancient, young"],
+      ["4", "Shape", "round, square, flat"],
+      ["5", "Colour", "red, dark blue, grey"],
+      ["6", "Origin", "French, Chinese, Uzbek"],
+      ["7", "Material", "wooden, silk, metal"],
+      ["8", "Purpose", "sleeping (bag), running (shoes)"]
+    ]
+  },
+  "signals": ["opinion", "size", "age", "shape", "colour", "origin", "material", "purpose", "OSASCOMP"],
+  "examples": {
+    "pos": [
+      "My grandmother gave me a beautiful old silver ring.",
+      "We had dinner at a lovely little Italian restaurant.",
+      "He drives a fast new German car.",
+      "She has long straight black hair.",
+      "There's a big round wooden table in the kitchen.",
+      "I've just bought some comfortable white running shoes.",
+      "They adopted an adorable small brown dog."
+    ],
+    "neg": [
+      "I don't like that ugly big plastic lamp.",
+      "It isn't a cheap old car; it's practically brand new.",
+      "We didn't stay in a modern glass hotel; we chose a quaint old inn.",
+      "She doesn't want a heavy winter coat this year.",
+      "This isn't an authentic Chinese silk scarf.",
+      "He didn't buy the expensive leather sofa in the end.",
+      "They don't sell cheap small electric cars here."
+    ],
+    "q": [
+      "Have you seen my small black leather wallet?",
+      "Is that a real Persian wool carpet?",
+      "Do you prefer big old houses or small modern flats?",
+      "Who owns that beautiful red sports car?",
+      "Did you buy a new metal water bottle?",
+      "Where did you get that lovely green cotton dress?"
+    ]
+  },
+  "mistakes": [
+    {"w": "a wooden beautiful table", "r": "a beautiful wooden table", "why": "Opinion comes before material."},
+    {"w": "an Italian old car", "r": "an old Italian car", "why": "Age comes before origin."},
+    {"w": "a red big balloon", "r": "a big red balloon", "why": "Size comes before colour."},
+    {"w": "a leather black jacket", "r": "a black leather jacket", "why": "Colour comes before material."},
+    {"w": "a new nice phone", "r": "a nice new phone", "why": "Opinion comes before age."},
+    {"w": "a cotton white T-shirt", "r": "a white cotton T-shirt", "why": "Colour comes before material."},
+    {"w": "a sleeping green bag", "r": "a green sleeping bag", "why": "Purpose goes right next to the noun."},
+    {"w": "a Chinese blue vase", "r": "a blue Chinese vase", "why": "Colour comes before origin."},
+    {"w": "a round small mirror", "r": "a small round mirror", "why": "Size comes before shape."},
+    {"w": "a young tall man", "r": "a tall young man", "why": "Size (height) comes before age."},
+    {"w": "a silver old ring", "r": "an old silver ring", "why": "Age comes before material, and old needs an."},
+    {"w": "a black, white photo", "r": "a black and white photo", "why": "Join two colours with and."},
+    {"w": "a big, old house", "r": "a big old house", "why": "No comma between adjectives from different categories."},
+    {"w": "a Japanese delicious meal", "r": "a delicious Japanese meal", "why": "Opinion comes before origin."},
+    {"w": "running new shoes", "r": "new running shoes", "why": "Purpose goes right before the noun."},
+    {"w": "a square huge building", "r": "a huge square building", "why": "Size comes before shape."},
+    {"w": "a metal heavy box", "r": "a heavy metal box", "why": "Heavy (a quality) comes before material."},
+    {"w": "an old interesting book", "r": "an interesting old book", "why": "Opinion comes before age."},
+    {"w": "a wool warm scarf", "r": "a warm wool scarf", "why": "Material is closest to the noun, after other qualities."},
+    {"w": "a French small café", "r": "a small French café", "why": "Size comes before origin."}
+  ],
+  "tips": [
+    "Remember OSASCOMP: Opinion, Size, Age, Shape, Colour, Origin, Material, Purpose.",
+    "Feelings first, facts later: what you think, then what it is.",
+    "The more permanent the quality, the closer it sits to the noun.",
+    "In real life use two or three adjectives, not eight."
+  ],
+  "compare": [
+    {"a": "a big old house", "b": "a big, comfortable house", "n": "Different categories: no comma. Same category (two qualities): comma or and."},
+    {"a": "a black and white cat", "b": "a black leather bag", "n": "Two colours are joined with and; colour + material need no and."}
+  ],
+  "quiz": [
+    {"q": "Which is correct?", "o": ["a red small car", "a small red car", "a car small red", "a red car small"], "a": 1, "why": "Size before colour."},
+    {"q": "Which is correct?", "o": ["a beautiful old house", "an old beautiful house", "a house beautiful old", "an old house beautiful"], "a": 0, "why": "Opinion before age."},
+    {"q": "She wore ___.", "o": ["a silk long dress", "a dress long silk", "a long silk dress", "a silk dress long"], "a": 2, "why": "Size/length before material."},
+    {"q": "Which is correct?", "o": ["a wooden round table", "a table round wooden", "a round table wooden", "a round wooden table"], "a": 3, "why": "Shape before material."},
+    {"q": "I bought ___.", "o": ["some new running shoes", "some running new shoes", "some shoes new running", "some new shoes running"], "a": 0, "why": "Purpose goes next to the noun."},
+    {"q": "Which is correct?", "o": ["an Indian delicious curry", "a delicious Indian curry", "a curry delicious Indian", "an Indian curry delicious"], "a": 1, "why": "Opinion before origin."},
+    {"q": "Which is correct?", "o": ["a black, white photo", "a black white photo", "a black and white photo", "a white black and photo"], "a": 2, "why": "Two colours joined with and."},
+    {"q": "He lives in ___.", "o": ["a stone old cottage", "a cottage old stone", "an old cottage stone", "an old stone cottage"], "a": 3, "why": "Age before material."},
+    {"q": "Which is correct?", "o": ["a tall young woman", "a young tall woman", "a woman tall young", "a tall woman young"], "a": 0, "why": "Size (height) before age."},
+    {"q": "Which is correct?", "o": ["a German new expensive car", "an expensive new German car", "a new expensive German car", "a German expensive new car"], "a": 1, "why": "Opinion, age, origin."},
+    {"q": "Which word goes closest to the noun? a ___ bag", "o": ["beautiful", "big", "sleeping", "green"], "a": 2, "why": "Purpose is closest to the noun: a sleeping bag."},
+    {"q": "Which is correct?", "o": ["a plastic cheap chair", "a chair cheap plastic", "a plastic chair cheap", "a cheap plastic chair"], "a": 3, "why": "Opinion before material."},
+    {"q": "Which is correct?", "o": ["a huge square box", "a square huge box", "a box huge square", "a huge box square"], "a": 0, "why": "Size before shape."},
+    {"q": "Which is correct?", "o": ["a Mexican small restaurant", "a small Mexican restaurant", "a restaurant small Mexican", "a Mexican restaurant small"], "a": 1, "why": "Size before origin."},
+    {"q": "Which is correct?", "o": ["a big, old castle", "a big old, castle", "a big old castle", "an old, big castle"], "a": 2, "why": "No comma between different categories; size before age."},
+    {"q": "My aunt has ___.", "o": ["a brown fluffy lovely cat", "a fluffy lovely brown cat", "a brown lovely fluffy cat", "a lovely fluffy brown cat"], "a": 3, "why": "General opinion, then quality, then colour."},
+    {"q": "Which is correct?", "o": ["a blue Japanese vase", "a Japanese blue vase", "a vase blue Japanese", "a blue vase Japanese"], "a": 0, "why": "Colour before origin."},
+    {"q": "Which is correct?", "o": ["a woollen warm grey jumper", "a warm grey woollen jumper", "a grey woollen warm jumper", "a woollen grey warm jumper"], "a": 1, "why": "Quality, colour, material."},
+    {"q": "What does the 'O' at the start of OSASCOMP stand for?", "o": ["Origin", "Old", "Opinion", "Object"], "a": 2, "why": "Opinion always comes first."},
+    {"q": "Which is correct?", "o": ["an ancient Egyptian gold mask", "a gold ancient Egyptian mask", "an Egyptian gold ancient mask", "a gold Egyptian ancient mask"], "a": 0, "why": "Age, origin, material."}
+  ],
+  "video": {
+    "hook": "Why does 'a beautiful old Italian car' sound perfect, but 'an Italian old beautiful car' sounds broken?",
+    "story": "Adjectives queue for a nightclub called The Noun. The bouncer has a list. Opinion, the loudest, always goes in first, shouting 'Gorgeous!' Then Size, Age and Shape. Colour arrives dressed brightly, Origin shows a passport, and Material clanks in. Purpose is the noun's best friend, so it sits right next to it. Anyone who skips the queue gets thrown out!",
+    "mnemonic": "OSASCOMP: Opinion, Size, Age, Shape, Colour, Origin, Material, Purpose.",
+    "outro": "Feelings first, facts after, purpose next to the noun: that's the adjective queue."
+  }
+}

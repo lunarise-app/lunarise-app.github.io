@@ -1,0 +1,499 @@
+{
+  "id": "dare-and-need-as-modal-verbs",
+  "title": "Dare and need as modal verbs",
+  "level": "C1",
+  "cat": "Modals",
+  "summary": "Dare and need can behave like modal verbs, mostly in negatives and questions, taking a bare infinitive and no third-person -s: He needn't worry; How dare you!",
+  "teacher": [
+    "Dare and need are the chameleons of English grammar. Most of the time they act like ordinary verbs, with do, does and to: 'Do you need to leave?' But in certain contexts they change colour and behave like modals, with no auxiliary, no -s and no 'to': 'Need I say more?' 'She daren't tell him.' Recognising and using these semi-modal forms is a hallmark of sophisticated, especially British, English.",
+    "Let's look at need first. As a modal, it appears almost exclusively in negative and question forms, and it expresses the absence of necessity: 'You needn't bring anything' means it is not necessary. Questions such as 'Need I remind you of the deadline?' tend to be rhetorical and rather formal. Its past form is needn't have + past participle, which says that someone did something unnecessary: 'You needn't have cooked; we'd already eaten.' Contrast this with 'didn't need to', which simply states there was no necessity, often implying the action was not done.",
+    "Dare as a modal expresses courage or, more often, a lack of it. Again it lives mainly in negatives and questions: 'I daren't look at my bank balance.' 'Dare we ask how much it cost?' The fixed expressions are where it really shines: 'How dare you!' signals outrage, 'Don't you dare!' is a warning, and 'I dare say' means 'I suppose' or 'probably'. In the past, 'dared not' is used in formal and literary writing: 'She dared not move.'",
+    "The trickiest area is mixing the two patterns. With modal use, there is no do and no to: 'He needn't come', 'He daren't come.' With ordinary verb use, you need both: 'He doesn't need to come', 'He doesn't dare to come.' Interestingly, dare allows a hybrid in modern English: 'He doesn't dare go' (no to) is perfectly natural. What you must avoid is blending them wrongly, as in 'He needn't to come' or 'He needs not come'. In affirmative statements, ordinary verb forms are the norm: 'You need to rest', not 'You need rest' as a modal.",
+    "My advice for C1 learners: don't overuse these forms, but deploy them strategically. A well-placed 'You needn't have bothered' or 'I daren't think what might have happened' instantly lifts the register of your speaking and writing. Collect a handful of these set phrases, practise them in context, and you will sound remarkably natural and precise."
+  ],
+  "uses": [
+    {
+      "t": "Lack of necessity (needn't)",
+      "d": "Saying something is not necessary.",
+      "e": "You needn't print the tickets; they're on your phone."
+    },
+    {
+      "t": "Unnecessary past action (needn't have)",
+      "d": "Something was done although it wasn't necessary.",
+      "e": "You needn't have washed the dishes, but thank you."
+    },
+    {
+      "t": "Rhetorical or formal questions (need I)",
+      "d": "Formal questions, often expecting no answer.",
+      "e": "Need I remind you that the deadline is tomorrow?"
+    },
+    {
+      "t": "Lack of courage (daren't / dared not)",
+      "d": "Being too afraid to do something.",
+      "e": "I daren't tell my boss that I lost the files."
+    },
+    {
+      "t": "Outrage and warnings",
+      "d": "Fixed expressions: How dare you! Don't you dare!",
+      "e": "How dare you read my private messages!"
+    },
+    {
+      "t": "Supposition (I dare say)",
+      "d": "A fixed phrase meaning 'I suppose' or 'probably'.",
+      "e": "I dare say the trains will be late again."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Mostly fixed phrases: I dare say + clause / How dare + subject + base verb! (ordinary verb forms are normal in other statements)",
+      "e": "I dare say she knows what she's doing."
+    },
+    {
+      "k": "-",
+      "f": "Subject + needn't / daren't (dare not) + base verb; Subject + needn't have + past participle",
+      "e": "You needn't worry about the cost."
+    },
+    {
+      "k": "?",
+      "f": "Need / Dare + subject + base verb?",
+      "e": "Need we stay until the end of the conference?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "Modal use",
+      "Ordinary verb use"
+    ],
+    "rows": [
+      [
+        "need: negative",
+        "He needn't come.",
+        "He doesn't need to come."
+      ],
+      [
+        "need: question",
+        "Need he come?",
+        "Does he need to come?"
+      ],
+      [
+        "need: past",
+        "He needn't have come. (but he did)",
+        "He didn't need to come."
+      ],
+      [
+        "dare: negative",
+        "She daren't ask.",
+        "She doesn't dare (to) ask."
+      ],
+      [
+        "dare: question",
+        "Dare she ask?",
+        "Does she dare (to) ask?"
+      ],
+      [
+        "dare: past",
+        "She dared not ask.",
+        "She didn't dare (to) ask."
+      ]
+    ]
+  },
+  "signals": [
+    "needn't",
+    "needn't have",
+    "need I",
+    "daren't",
+    "dared not",
+    "how dare",
+    "don't you dare",
+    "I dare say"
+  ],
+  "examples": {
+    "pos": [
+      "I dare say the new policy will cause a few problems at first.",
+      "How dare they cancel the event without telling us!",
+      "I dare say you're tired after such a long flight.",
+      "How dare he take credit for my research!",
+      "I dare say we'll find a solution if we work together.",
+      "How dare you speak to the staff like that!",
+      "I dare say the price will go up again next year."
+    ],
+    "neg": [
+      "You needn't apologise; it wasn't your fault.",
+      "She needn't have booked a taxi, as I could have driven her.",
+      "I daren't open the email from the bank.",
+      "The soldiers dared not move until the order came.",
+      "We needn't decide anything today.",
+      "He daren't admit that he forgot their anniversary.",
+      "You needn't have worried; the interview went brilliantly."
+    ],
+    "q": [
+      "Need I say more?",
+      "Dare we hope for a better result next season?",
+      "Need you leave so early?",
+      "Dare I ask what happened to the car?",
+      "Need we bring our passports to the check-in desk?",
+      "How dare you question my honesty?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "You needn't to worry.",
+      "r": "You needn't worry.",
+      "why": "Modal needn't takes a bare infinitive, without to."
+    },
+    {
+      "w": "He needs not come.",
+      "r": "He needn't come. / He doesn't need to come.",
+      "why": "Don't mix modal and ordinary verb forms."
+    },
+    {
+      "w": "She daren't to say anything.",
+      "r": "She daren't say anything.",
+      "why": "Modal daren't is followed by a bare infinitive."
+    },
+    {
+      "w": "Need you to go now?",
+      "r": "Need you go now? / Do you need to go now?",
+      "why": "Modal need questions have no to."
+    },
+    {
+      "w": "You needn't have came.",
+      "r": "You needn't have come.",
+      "why": "Needn't have + past participle."
+    },
+    {
+      "w": "How dare you to say that!",
+      "r": "How dare you say that!",
+      "why": "How dare + subject + bare infinitive."
+    },
+    {
+      "w": "How you dare say that!",
+      "r": "How dare you say that!",
+      "why": "The fixed word order is How dare + subject."
+    },
+    {
+      "w": "Does he dares to ask?",
+      "r": "Does he dare to ask?",
+      "why": "After does, use the base form dare."
+    },
+    {
+      "w": "He dares not ask her.",
+      "r": "He dare not ask her. / He doesn't dare to ask her.",
+      "why": "Modal dare has no third-person -s."
+    },
+    {
+      "w": "You needn't have to bring food.",
+      "r": "You needn't have brought food.",
+      "why": "The past form is needn't have + past participle."
+    },
+    {
+      "w": "You needn't had bought so much bread.",
+      "r": "You needn't have bought so much bread.",
+      "why": "Needn't is a modal, so it is followed by have, never had."
+    },
+    {
+      "w": "Don't you dare to touch my laptop!",
+      "r": "Don't you dare touch my laptop!",
+      "why": "The warning Don't you dare is followed by a bare infinitive."
+    },
+    {
+      "w": "I dare to say it will rain.",
+      "r": "I dare say it will rain.",
+      "why": "The fixed phrase is I dare say, without to."
+    },
+    {
+      "w": "You need come early tomorrow.",
+      "r": "You need to come early tomorrow.",
+      "why": "In affirmative statements, need is an ordinary verb with to."
+    },
+    {
+      "w": "Dare he to tell her?",
+      "r": "Dare he tell her?",
+      "why": "Modal dare questions take a bare infinitive."
+    },
+    {
+      "w": "She needn't went to the meeting.",
+      "r": "She needn't have gone to the meeting.",
+      "why": "Past reference uses needn't have + past participle."
+    },
+    {
+      "w": "Need I to remind you?",
+      "r": "Need I remind you?",
+      "why": "No to after modal need."
+    },
+    {
+      "w": "He doesn't needs to come.",
+      "r": "He doesn't need to come.",
+      "why": "After doesn't, use the base form need."
+    },
+    {
+      "w": "They daren't went outside.",
+      "r": "They didn't dare (to) go outside. / They dared not go outside.",
+      "why": "Use the base verb; mark the past on dare or did."
+    },
+    {
+      "w": "How dare does she ignore me!",
+      "r": "How dare she ignore me!",
+      "why": "No auxiliary does in How dare + subject."
+    }
+  ],
+  "tips": [
+    "Modal need and dare follow the modal rules: no do, no -s, no to.",
+    "Needn't have done = you did it, but it was unnecessary. Didn't need to do = it wasn't necessary (usually not done).",
+    "Learn the fixed phrases as chunks: How dare you! Don't you dare! I dare say. Need I say more?",
+    "In positive statements, use ordinary need to: You need to rest.",
+    "Dare is flexible: He doesn't dare go and He doesn't dare to go are both correct."
+  ],
+  "compare": [
+    {
+      "a": "You needn't have cooked.",
+      "b": "You didn't need to cook.",
+      "n": "Needn't have = you cooked unnecessarily; didn't need to = no necessity, usually no cooking."
+    },
+    {
+      "a": "He needn't come.",
+      "b": "He doesn't need to come.",
+      "n": "Same meaning; modal form is more formal and British."
+    },
+    {
+      "a": "I daren't ask.",
+      "b": "I dare say she'll ask.",
+      "n": "Daren't = too afraid; I dare say = I suppose."
+    },
+    {
+      "a": "Don't you dare tell him!",
+      "b": "How dare you tell him!",
+      "n": "A warning before the action vs outrage after it."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "You needn't ___ me; I can find the way.",
+      "o": [
+        "to meet",
+        "meet",
+        "meeting",
+        "met"
+      ],
+      "a": 1,
+      "why": "Modal needn't + bare infinitive."
+    },
+    {
+      "q": "How dare you ___ my diary!",
+      "o": [
+        "read",
+        "to read",
+        "reading",
+        "reads"
+      ],
+      "a": 0,
+      "why": "How dare + subject + bare infinitive."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "He needs not worry.",
+        "He needn't to worry.",
+        "He needn't worry.",
+        "He doesn't needs worry."
+      ],
+      "a": 2,
+      "why": "Modal needn't + bare infinitive, no -s."
+    },
+    {
+      "q": "We ___ have taken umbrellas; it didn't rain at all.",
+      "o": [
+        "didn't need",
+        "mustn't",
+        "can't",
+        "needn't"
+      ],
+      "a": 3,
+      "why": "Needn't have + past participle = unnecessary action that was done."
+    },
+    {
+      "q": "'I didn't need to wake up early, so I slept until ten.' What happened?",
+      "o": [
+        "He woke up early unnecessarily.",
+        "He slept in.",
+        "He had to wake up early.",
+        "He was late."
+      ],
+      "a": 1,
+      "why": "Didn't need to here means the action was not done."
+    },
+    {
+      "q": "I ___ look at the exam results; I'm too nervous.",
+      "o": [
+        "daren't",
+        "daren't to",
+        "don't dare not",
+        "dares not"
+      ],
+      "a": 0,
+      "why": "Daren't + bare infinitive."
+    },
+    {
+      "q": "___ I remind you that phones must be switched off?",
+      "o": [
+        "Do",
+        "Am",
+        "Need",
+        "Have"
+      ],
+      "a": 2,
+      "why": "Modal question: Need I + bare infinitive."
+    },
+    {
+      "q": "Which sentence is a warning?",
+      "o": [
+        "How dare you!",
+        "I dare say.",
+        "Dare I ask?",
+        "Don't you dare eat my cake!"
+      ],
+      "a": 3,
+      "why": "Don't you dare + verb warns someone."
+    },
+    {
+      "q": "'I dare say he'll be late.' This means...",
+      "o": [
+        "I'm afraid to say it.",
+        "I suppose he'll be late.",
+        "I challenge him.",
+        "He's brave."
+      ],
+      "a": 1,
+      "why": "I dare say = I suppose / probably."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "You needn't have bought flowers.",
+        "You needn't have buy flowers.",
+        "You needn't to have bought flowers.",
+        "You needn't bought flowers."
+      ],
+      "a": 0,
+      "why": "Needn't have + past participle."
+    },
+    {
+      "q": "She ___ ask for a pay rise.",
+      "o": [
+        "doesn't dare to",
+        "doesn't dares",
+        "daren't to",
+        "dare not to"
+      ],
+      "a": 0,
+      "why": "Ordinary verb pattern: doesn't dare (to) + verb."
+    },
+    {
+      "q": "In which sentence is 'need' used as a modal verb?",
+      "o": [
+        "She needs a holiday.",
+        "Do we need to pay?",
+        "You needn't pay.",
+        "I need to pay."
+      ],
+      "a": 2,
+      "why": "Needn't + bare infinitive is the modal form."
+    },
+    {
+      "q": "The children dared not ___ a sound.",
+      "o": [
+        "to make",
+        "making",
+        "made",
+        "make"
+      ],
+      "a": 3,
+      "why": "Dared not + bare infinitive."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "How you dare shout at me!",
+        "How dare you shout at me!",
+        "How dare do you shout at me!",
+        "How dare you to shout at me!"
+      ],
+      "a": 1,
+      "why": "How dare + subject + bare infinitive."
+    },
+    {
+      "q": "'You needn't have come.' Did the person come?",
+      "o": [
+        "No",
+        "We don't know",
+        "Yes",
+        "Only later"
+      ],
+      "a": 2,
+      "why": "Needn't have implies the action was done."
+    },
+    {
+      "q": "Choose the natural affirmative sentence.",
+      "o": [
+        "You need rest more.",
+        "You need to rest more.",
+        "You need resting more to.",
+        "You needn't to rest."
+      ],
+      "a": 1,
+      "why": "Positive statements use ordinary need to + verb."
+    },
+    {
+      "q": "___ we hope that prices will fall?",
+      "o": [
+        "Dare",
+        "Do",
+        "Are",
+        "Daren't to"
+      ],
+      "a": 0,
+      "why": "Modal question: Dare we + bare infinitive."
+    },
+    {
+      "q": "Which pair has the same meaning?",
+      "o": [
+        "needn't come / mustn't come",
+        "needn't come / can't come",
+        "needn't come / don't need to come",
+        "needn't come / shouldn't come"
+      ],
+      "a": 2,
+      "why": "Both express no necessity."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Need you to leave?",
+        "Needs he leave?",
+        "Need he leaves?",
+        "Need he leave?"
+      ],
+      "a": 3,
+      "why": "Need + subject + bare infinitive, no -s."
+    },
+    {
+      "q": "Don't you dare ___ late again!",
+      "o": [
+        "to be",
+        "being",
+        "be",
+        "been"
+      ],
+      "a": 2,
+      "why": "Don't you dare + bare infinitive."
+    }
+  ],
+  "video": {
+    "hook": "Two ordinary verbs secretly live double lives. By day: 'Do you need to?' By night: 'Need I say more?'",
+    "story": "Need and Dare are twin spies. In daylight they wear disguises with 'do' and 'to'. But at night they drop the disguise: 'You needn't follow me.' 'I daren't look back.' Their secret weapon? The past trick: 'You needn't have come', which tells you that someone came anyway, and the boss is not impressed.",
+    "mnemonic": "Spy mode: no do, no S, no to — just needn't and daren't, then the verb goes through.",
+    "outro": "Needn't, daren't, How dare you! Modal style: no do, no -s, no to."
+  }
+}

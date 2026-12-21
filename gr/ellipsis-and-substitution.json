@@ -1,0 +1,128 @@
+{
+  "id": "ellipsis-and-substitution",
+  "title": "Ellipsis and substitution",
+  "level": "C1",
+  "cat": "Advanced & emphasis",
+  "summary": "Ellipsis leaves out words the listener can recover from context, and substitution replaces them with short words like one, do, so or not, avoiding repetition.",
+  "teacher": [
+    "Listen to any fluent conversation and you will notice that native speakers almost never repeat themselves. 'Are you coming tonight?' 'I might.' 'Who else is?' 'Sam is, I think.' Nobody says 'I might come tonight' or 'Sam is coming tonight, I think.' This economy is achieved through ellipsis and substitution, and mastering them is one of the clearest markers of C1-level English. Without them, even grammatically perfect English sounds heavy and robotic.",
+    "Let's define the two tools. Ellipsis means omitting words that can be understood from what came before: 'She can play the piano and I can too' becomes 'She can play the piano and so can I', or simply 'I can too.' Substitution means replacing a word or phrase with a short placeholder: one or ones for nouns ('I'd like the red one'), do or do so for verb phrases ('He apologised, and so did she'), and so or not for whole clauses ('I hope so', 'I'm afraid not').",
+    "Here is how to build them. After auxiliaries and modals, simply stop: 'I haven't finished yet, but Maria has.' If there is no auxiliary, use do, does or did: 'You work harder than I do.' After to-infinitives, keep the to and drop the verb: 'I didn't want to go, but I had to.' For clauses after think, hope, expect, suppose, believe and be afraid, use so for positive and not for negative: 'Will it rain?' 'I expect so.' 'Is the shop open?' 'I'm afraid not.'",
+    "Now the subtle points. With think, believe, expect and suppose, natives usually prefer 'I don't think so' to 'I think not', which sounds formal or old-fashioned. But with hope and be afraid, you must use not: 'I hope not', never 'I don't hope so.' One replaces countable nouns only; with uncountables, just omit: 'I need some milk; is there any?' not 'any one'. And do so is more formal than do: in academic writing, 'The government promised to reduce taxes but failed to do so' is elegant.",
+    "Finally, a word on style. In conversation, ellipsis can go even further: 'Coffee?' 'Love one.' 'Seen Jack?' 'Not today.' This is perfectly natural speech, but keep it out of formal essays. Practise by listening for what people leave out in podcasts and series, then try answering questions with the shortest correct response. You'll soon find your English becomes lighter, quicker and far more native-like."
+  ],
+  "uses": [
+    {"t": "Ellipsis after auxiliaries", "d": "Stop after the auxiliary or modal instead of repeating the verb phrase.", "e": "I wasn't invited, but my brother was."},
+    {"t": "Substitution with do", "d": "Replace a verb phrase when there is no auxiliary.", "e": "She earns more than I do."},
+    {"t": "Substitution with one / ones", "d": "Replace a countable noun already mentioned.", "e": "These shoes are too small; have you got any bigger ones?"},
+    {"t": "Substitution with so / not", "d": "Replace a whole clause after think, hope, expect, suppose or be afraid.", "e": "Is the train delayed? — I'm afraid so."},
+    {"t": "Infinitive ellipsis with to", "d": "Keep to but drop the verb when it is clear.", "e": "You can borrow my laptop if you want to."},
+    {"t": "Formal substitution with do so", "d": "Replace an action in formal or academic writing.", "e": "Applicants who wish to withdraw must do so in writing."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Clause, + subject + auxiliary / do / so + auxiliary + subject / I think so", "e": "Lena passed the exam, and so did I."},
+    {"k": "-", "f": "Clause, + subject + negative auxiliary / neither + auxiliary + subject / I hope not / I don't think so", "e": "I can't stand horror films, and neither can my wife."},
+    {"k": "?", "f": "Short question: auxiliary + subject? / Do you think so? / Which one?", "e": "Everyone else has signed the form. Have you?"}
+  ],
+  "table": {
+    "head": ["", "Positive", "Negative"],
+    "rows": [
+      ["think / expect / suppose", "I think so.", "I don't think so. (formal: I think not.)"],
+      ["hope", "I hope so.", "I hope not."],
+      ["be afraid", "I'm afraid so.", "I'm afraid not."],
+      ["Agreeing", "So do I. / So can she.", "Neither do I. / Nor can she."],
+      ["Nouns", "the blue one / the old ones", "not that one / not those ones"]
+    ]
+  },
+  "signals": ["so", "not", "neither", "nor", "one", "ones", "do so", "too", "either"],
+  "examples": {
+    "pos": [
+      "I've already booked my ticket, and so has Anna.",
+      "My phone is old, so I'm thinking of buying a new one.",
+      "Will the project be finished on time? I expect so.",
+      "He said he would call, and he did.",
+      "You don't have to come, but I'd love it if you wanted to.",
+      "Staff may leave early on Fridays if they choose to do so.",
+      "She speaks Arabic much better than I do."
+    ],
+    "neg": [
+      "Is it going to rain at the wedding? I hope not.",
+      "I've never been to Japan, and neither has my husband.",
+      "Did we win the contract? I'm afraid not.",
+      "They promised to fix the heating, but they haven't.",
+      "I wanted to help, but I wasn't allowed to.",
+      "I don't think so, but let me check the schedule.",
+      "Tom can't drive, and his sister can't either."
+    ],
+    "q": [
+      "I've finished the report. Have you?",
+      "Everybody loved the film. Didn't you?",
+      "There are two jackets here. Which one is yours?",
+      "Is the museum open on Mondays? Do you think so?",
+      "She says she can fix it. Can she?",
+      "I'm going to the gym later. Are you?"
+    ]
+  },
+  "mistakes": [
+    {"w": "I like tea and so like my sister.", "r": "I like tea and so does my sister.", "why": "Use do/does/did after so when there is no auxiliary."},
+    {"w": "Is she coming? I don't hope so.", "r": "Is she coming? I hope not.", "why": "With hope, the negative is I hope not."},
+    {"w": "Will it be expensive? I'm afraid it.", "r": "Will it be expensive? I'm afraid so.", "why": "Use so to replace the positive clause."},
+    {"w": "I don't like coffee and neither don't I.", "r": "I don't like coffee and neither does my friend.", "why": "Neither is already negative; use a positive auxiliary after it."},
+    {"w": "I need some sugar. Is there one?", "r": "I need some sugar. Is there any?", "why": "One can't replace uncountable nouns."},
+    {"w": "I'd like the red.", "r": "I'd like the red one.", "why": "After an adjective, a countable noun needs one."},
+    {"w": "She works harder than I work hard.", "r": "She works harder than I do.", "why": "Substitute the repeated verb phrase with do."},
+    {"w": "I wanted to go but I couldn't to.", "r": "I wanted to go but I couldn't.", "why": "Modals are followed by ellipsis without to."},
+    {"w": "I'd love to join you, but I'm not able.", "r": "I'd love to join you, but I'm not able to.", "why": "After be able, keep to when the verb is dropped."},
+    {"w": "I have seen it and so did she.", "r": "I have seen it and so has she.", "why": "Repeat the same auxiliary as the first clause."},
+    {"w": "He can swim, and so does his brother.", "r": "He can swim, and so can his brother.", "why": "Match the modal can, not do."},
+    {"w": "Do you think he'll win? I think yes.", "r": "Do you think he'll win? I think so.", "why": "Use so, not yes, after think."},
+    {"w": "So I do.", "r": "So do I.", "why": "After so, invert: so + auxiliary + subject."},
+    {"w": "I don't eat meat and I don't too.", "r": "I don't eat meat and my wife doesn't either.", "why": "In negatives, use either, not too."},
+    {"w": "These biscuits are nicer than the other one.", "r": "These biscuits are nicer than the other ones.", "why": "Use ones for plural nouns."},
+    {"w": "The company promised to cut prices but failed to do it so.", "r": "The company promised to cut prices but failed to do so.", "why": "The fixed substitute is do so."},
+    {"w": "Are you tired? Yes, I'm.", "r": "Are you tired? Yes, I am.", "why": "Don't contract the auxiliary at the end of a clause."},
+    {"w": "I can't come and nor I can.", "r": "I can't come and nor can Tom.", "why": "Invert after nor: nor + auxiliary + subject."},
+    {"w": "Is the café closed? I suppose not so.", "r": "Is the café closed? I suppose so.", "why": "Use either so or not, never both together."},
+    {"w": "She hasn't called, but she should call.", "r": "She hasn't called, but she should have.", "why": "For a past obligation, ellipsis keeps should have."}
+  ],
+  "tips": [
+    "Echo the auxiliary: if the first clause uses has, can or was, your short answer uses has, can or was too.",
+    "No auxiliary? Borrow do, does or did.",
+    "Hope and be afraid take not; think, expect and suppose usually take don't ... so.",
+    "One for one countable thing, ones for several, nothing at all for uncountables.",
+    "Never contract at the end: Yes, I am, not Yes, I'm."
+  ],
+  "compare": [
+    {"a": "I don't think so.", "b": "I think not.", "n": "Both mean the same, but the first is normal; the second is formal or dramatic."},
+    {"a": "So do I.", "b": "So I do.", "n": "So do I = me too; So I do = yes, you're right, I really do."},
+    {"a": "She said she'd help, and she did.", "b": "She said she'd help, and she did so willingly.", "n": "Did is neutral; did so sounds more formal and allows extra detail."}
+  ],
+  "quiz": [
+    {"q": "I love Italian food. — So ___ I.", "o": ["am", "do", "have", "love"], "a": 1, "why": "No auxiliary in 'I love', so use do."},
+    {"q": "Will it be sunny tomorrow? — I hope ___.", "o": ["so", "it", "yes", "that"], "a": 0, "why": "So replaces the positive clause."},
+    {"q": "Is the flight cancelled? — I'm afraid ___. It's still on.", "o": ["so", "no", "not", "don't"], "a": 2, "why": "Negative clause after be afraid: not."},
+    {"q": "I haven't seen the new series, and neither ___ my flatmate.", "o": ["did", "hasn't", "doesn't", "has"], "a": 3, "why": "Match the present perfect with has, positive after neither."},
+    {"q": "Which sentence is correct?", "o": ["I don't hope so.", "I hope not.", "I hope no.", "I not hope so."], "a": 1, "why": "With hope, the negative form is I hope not."},
+    {"q": "My laptop is very slow. I need a new ___.", "o": ["one", "ones", "it", "some"], "a": 0, "why": "One replaces a singular countable noun."},
+    {"q": "She runs faster than I ___.", "o": ["run fast", "am", "do", "does"], "a": 2, "why": "Substitute the verb phrase with do after I."},
+    {"q": "I wanted to call you, but I didn't have time ___.", "o": ["for", "to it", "it", "to"], "a": 3, "why": "Infinitive ellipsis keeps to."},
+    {"q": "Which reply is most natural? 'Is Tom coming?'", "o": ["I think not so.", "I don't think so.", "I think no.", "I don't think."], "a": 1, "why": "The natural negative is I don't think so."},
+    {"q": "Tom can speak Russian, and so ___ his wife.", "o": ["can", "does", "is", "speaks"], "a": 0, "why": "Repeat the modal can."},
+    {"q": "Those trainers are nice, but I prefer the white ___.", "o": ["one", "it", "ones", "them"], "a": 2, "why": "Trainers are plural, so ones."},
+    {"q": "Which sentence is correct?", "o": ["Yes, she's.", "Yes, she is.", "Yes, is she.", "Yes, she does is."], "a": 1, "why": "No contraction at the end of a short answer."},
+    {"q": "Users who wish to cancel their subscription may ___ online.", "o": ["do it so", "make so", "do that so", "do so"], "a": 3, "why": "Do so is the formal substitute for the action."},
+    {"q": "I didn't go to the party, and Sara didn't ___.", "o": ["too", "either", "neither", "so"], "a": 1, "why": "In a negative clause, use either at the end."},
+    {"q": "We need some bread. Is there ___ left?", "o": ["any", "one", "ones", "a one"], "a": 0, "why": "Bread is uncountable, so omit the noun after any."},
+    {"q": "I've never tried sushi. — Neither ___.", "o": ["I have", "have I", "I haven't", "haven't I"], "a": 1, "why": "Neither + auxiliary + subject, with a positive auxiliary."},
+    {"q": "Which sentence uses ellipsis correctly?", "o": ["I can't swim but my brother can swim it.", "I can't swim but my brother does.", "I can't swim but my brother can.", "I can't swim but my brother can to."], "a": 2, "why": "Stop after the modal can."},
+    {"q": "He promised to text me, but he ___.", "o": ["didn't text", "wasn't", "didn't it", "didn't"], "a": 3, "why": "Ellipsis after the auxiliary did not."},
+    {"q": "Are we late? — I suppose ___. The doors are closed.", "o": ["so", "not", "it", "yes"], "a": 0, "why": "Positive clause after suppose: so."},
+    {"q": "Which sentence is correct?", "o": ["So I do!", "So am I like it.", "I like jazz. — So I.", "I like jazz. — So does Mia."], "a": 3, "why": "So + does + subject for agreement."}
+  ],
+  "video": {
+    "hook": "Native speakers say less but mean more. What's their secret? They leave words out, and you can too.",
+    "story": "Two friends are packing for a holiday. 'Have you packed your passport?' 'I have. Have you?' 'I think so.' 'Sunglasses?' 'The black ones.' They finish in two minutes. Next door, a robot says, 'Yes, I have packed my passport. I think that I have packed my passport too.' It's still packing at midnight.",
+    "mnemonic": "Don't repeat, keep it neat: do, so, one, not, can't be beat!",
+    "outro": "Say it once, then substitute or skip it: that's how fluent English flows."
+  }
+}

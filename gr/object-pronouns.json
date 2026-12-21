@@ -1,0 +1,128 @@
+{
+  "id": "object-pronouns",
+  "title": "Object pronouns",
+  "level": "A1",
+  "cat": "Basics",
+  "summary": "Object pronouns (me, you, him, her, it, us, them) replace a noun that receives the action, usually after a verb or a preposition.",
+  "teacher": [
+    "Think about sending a message to a friend: 'Can you call me later?' 'I saw Ali yesterday and gave him your book.' Words like me, him, her and them are object pronouns, and you use them constantly in conversation, texts and emails. Without them, you would have to repeat names again and again. With them, your English becomes quick, clear and natural.",
+    "An object pronoun replaces the person or thing that receives the action, not the one who does it. In 'Lola helps Tom', Lola is the subject and Tom is the object. If we replace Tom, we say 'Lola helps him.' The object pronouns are me, you, him, her, it, us and them. Notice that you and it look the same as the subject forms, but the others change: I becomes me, he becomes him, she becomes her, we becomes us, and they becomes them.",
+    "Where do they go? Object pronouns come after the verb: 'I love it', 'Call us', 'She invited them.' They also come after prepositions such as with, for, to, about, from and at: 'Come with me', 'This gift is for her', 'Talk to them.' So the simple rule is: before the verb, use a subject pronoun; after the verb or a preposition, use an object pronoun.",
+    "Now some traps. After a preposition, always use the object form: 'between you and me', not 'between you and I.' In short answers, natives say 'Me too!' and 'Not me!' rather than 'I too.' With phrasal verbs, the pronoun goes in the middle: 'Turn it off', not 'Turn off it.' And with verbs like give and send, we can say 'Give me the key' or 'Give it to me', but not 'Give it me' in standard modern English. Also, don't add an object pronoun when the object is already there: 'I like this song', not 'I like it this song.'",
+    "Here's your practice: think of five people in your life and write one sentence for each using an object pronoun. 'I call my mum every day. I call her every day.' 'My friends help me. I help them too.' Say them out loud, and soon you'll pick the right pronoun without thinking. You're doing a fantastic job!"
+  ],
+  "uses": [
+    {"t": "After a verb", "d": "To replace the person or thing that receives the action.", "e": "I know Mr Karimov. I met him last year."},
+    {"t": "After a preposition", "d": "After words like with, for, to, about and from.", "e": "Can you come with us?"},
+    {"t": "Indirect objects", "d": "For the person who receives something.", "e": "Please send me the details."},
+    {"t": "Short answers and reactions", "d": "In informal replies like Me too and Not me.", "e": "'I'm hungry.' 'Me too!'"},
+    {"t": "With phrasal verbs", "d": "The pronoun goes between the verb and the particle.", "e": "The music is too loud. Turn it down, please."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Subject + verb + object pronoun / Subject + verb + preposition + object pronoun", "e": "My grandmother loves us very much."},
+    {"k": "-", "f": "Subject + auxiliary + not + verb + object pronoun", "e": "I don't know them very well."},
+    {"k": "?", "f": "Auxiliary + subject + verb + object pronoun?", "e": "Can you help me?"}
+  ],
+  "table": {
+    "head": ["", "Subject pronoun", "Object pronoun"],
+    "rows": [
+      ["1st singular", "I", "me"],
+      ["2nd", "you", "you"],
+      ["3rd masculine", "he", "him"],
+      ["3rd feminine", "she", "her"],
+      ["3rd thing", "it", "it"],
+      ["1st plural", "we", "us"],
+      ["3rd plural", "they", "them"]
+    ]
+  },
+  "signals": ["with", "for", "to", "about", "from", "at", "between", "Me too"],
+  "examples": {
+    "pos": [
+      "My boss gave me a day off.",
+      "I miss my parents. I call them every evening.",
+      "This song is great. I listen to it every day.",
+      "Our teacher always helps us.",
+      "Saida is lovely. Everybody likes her.",
+      "I'll wait for you outside.",
+      "My brother is in Seoul. I'm going to visit him in May."
+    ],
+    "neg": [
+      "I don't understand him when he speaks fast.",
+      "Please don't tell her about the surprise.",
+      "They didn't invite us to the wedding.",
+      "I can't find it anywhere.",
+      "Don't worry about me.",
+      "She doesn't trust them.",
+      "We won't forget you."
+    ],
+    "q": [
+      "Can you give me a lift?",
+      "Do you know her?",
+      "Why didn't you call us?",
+      "Where did you buy it?",
+      "What do you think of them?",
+      "Will you come with me?"
+    ]
+  },
+  "mistakes": [
+    {"w": "She loves I.", "r": "She loves me.", "why": "After a verb, use the object pronoun me."},
+    {"w": "Can you help we?", "r": "Can you help us?", "why": "The object form of we is us."},
+    {"w": "I saw he at the shop.", "r": "I saw him at the shop.", "why": "After a verb, use him, not he."},
+    {"w": "This present is for she.", "r": "This present is for her.", "why": "After a preposition, use the object form."},
+    {"w": "Come with we!", "r": "Come with us!", "why": "After with, use us."},
+    {"w": "I don't like they.", "r": "I don't like them.", "why": "The object form of they is them."},
+    {"w": "Between you and I, it's boring.", "r": "Between you and me, it's boring.", "why": "After a preposition, use me."},
+    {"w": "Turn off it, please.", "r": "Turn it off, please.", "why": "With phrasal verbs, the pronoun goes in the middle."},
+    {"w": "I like it this film.", "r": "I like this film.", "why": "Don't add it when the object is already there."},
+    {"w": "My keys? I can't find.", "r": "My keys? I can't find them.", "why": "Find needs an object; don't drop the pronoun."},
+    {"w": "Give it me, please.", "r": "Give it to me, please.", "why": "In standard English, with it as the object, say give it to me."},
+    {"w": "He called to me yesterday.", "r": "He called me yesterday.", "why": "Call (on the phone) takes a direct object, no to."},
+    {"w": "Listen me, please.", "r": "Listen to me, please.", "why": "Listen needs to before the object."},
+    {"w": "Tell to him the news.", "r": "Tell him the news.", "why": "Tell takes the person directly, without to."},
+    {"w": "Ask she about it.", "r": "Ask her about it.", "why": "After ask, use the object form her."},
+    {"w": "'I love pizza.' 'I too!'", "r": "'I love pizza.' 'Me too!'", "why": "In informal replies, we say Me too."},
+    {"w": "My parents send I money.", "r": "My parents send me money.", "why": "The receiver after send is an object: me."},
+    {"w": "I bought a dress but I don't like.", "r": "I bought a dress but I don't like it.", "why": "Like needs an object pronoun."},
+    {"w": "She explained me the rule.", "r": "She explained the rule to me.", "why": "Explain needs to before the person."},
+    {"w": "Wait for I!", "r": "Wait for me!", "why": "After for, use me."}
+  ],
+  "tips": [
+    "Before the verb: I, he, she, we, they. After the verb or a preposition: me, him, her, us, them.",
+    "You and it never change, so only five forms are new: me, him, her, us, them.",
+    "Phrasal verbs sandwich the pronoun: pick it up, turn it off, call me back.",
+    "'Between you and me' is always correct; 'between you and I' is a common native mistake to avoid."
+  ],
+  "compare": [
+    {"a": "She called me.", "b": "I called her.", "n": "The subject does the action; the object receives it."},
+    {"a": "Give me the book.", "b": "Give it to me.", "n": "With it as the object, put to before the person."},
+    {"a": "Listen to me.", "b": "Tell me.", "n": "Some verbs need a preposition before the pronoun; others don't."}
+  ],
+  "quiz": [
+    {"q": "My sister needs help. Can you help ___?", "o": ["her", "she", "hers", "herself"], "a": 0, "why": "After the verb help, use the object form her."},
+    {"q": "Please call ___ when you arrive.", "o": ["I", "my", "me", "mine"], "a": 2, "why": "After call, use me."},
+    {"q": "These shoes are lovely. I'll take ___.", "o": ["it", "they", "their", "them"], "a": 3, "why": "Shoes is plural, so use them."},
+    {"q": "Are you coming with ___ to the party?", "o": ["we", "us", "our", "ours"], "a": 1, "why": "After with, use us."},
+    {"q": "Which sentence is correct?", "o": ["I saw he at school.", "I saw him at school.", "I saw his at school.", "Him saw I at school."], "a": 1, "why": "After saw, use him."},
+    {"q": "This message is for ___, Mr Smith.", "o": ["you", "your", "yours", "yourself"], "a": 0, "why": "After for, use the object form you."},
+    {"q": "The radio is too loud. Please turn ___.", "o": ["down it", "it down", "down", "down them"], "a": 1, "why": "With phrasal verbs, the pronoun goes in the middle."},
+    {"q": "Which sentence is correct?", "o": ["Between you and I, he's wrong.", "Between you and me, he's wrong.", "Between I and you, he's wrong.", "Between me and I, he's wrong."], "a": 1, "why": "After a preposition, use me."},
+    {"q": "'I'm so tired.' '___!'", "o": ["I too", "Me also", "Me too", "Too I"], "a": 2, "why": "The natural reply is Me too."},
+    {"q": "Where is my phone? I can't find ___.", "o": ["them", "him", "its", "it"], "a": 3, "why": "One thing is it."},
+    {"q": "Our neighbours are friendly. We often visit ___.", "o": ["them", "they", "their", "theirs"], "a": 0, "why": "After visit, use them."},
+    {"q": "Which sentence is correct?", "o": ["Listen me!", "Listen to I!", "Listen to me!", "Listen at me!"], "a": 2, "why": "Listen to + object pronoun."},
+    {"q": "I met Jamshid yesterday and gave ___ your number.", "o": ["he", "his", "him", "he's"], "a": 2, "why": "Indirect object: him."},
+    {"q": "Can you send ___ the photos, please? I'm in them too!", "o": ["we", "us", "our", "ours"], "a": 1, "why": "The receiver after send: us."},
+    {"q": "Which sentence is correct?", "o": ["She explained me the problem.", "She explained to I the problem.", "She explained the problem me.", "She explained the problem to me."], "a": 3, "why": "Explain something to someone."},
+    {"q": "My grandma lives alone, so I phone ___ every day.", "o": ["her", "she", "hers", "it"], "a": 0, "why": "After phone, use her."},
+    {"q": "I love this café. I come to ___ every morning.", "o": ["them", "him", "it", "its"], "a": 2, "why": "One place is it."},
+    {"q": "Which word is an object pronoun?", "o": ["they", "we", "she", "us"], "a": 3, "why": "Us is the object form of we."},
+    {"q": "Don't wait for ___. We'll be late.", "o": ["us", "we", "our", "ourselves"], "a": 0, "why": "After for, use us."},
+    {"q": "Which sentence is correct?", "o": ["I like it this song.", "I like this song.", "I like this song it.", "This song I like it."], "a": 1, "why": "Don't add an extra pronoun when the object is already there."}
+  ],
+  "video": {
+    "hook": "I love you. Now flip it: you love... I? No! Why does English change the word? Let's find out.",
+    "story": "Pronouns have two outfits. Before the verb, they wear their work clothes: I, he, she, we, they. After the verb, they change into their pyjamas: me, him, her, us, them. So in the morning, 'She calls him.' At night, it's his turn: 'He calls her.' You and it are lazy; they wear the same clothes all day.",
+    "mnemonic": "Before the verb, I lead; after the verb, me receives.",
+    "outro": "Me, him, her, us, them: after the verb and after with, to, for."
+  }
+}

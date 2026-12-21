@@ -1,0 +1,126 @@
+{
+  "id": "be-allowed-to",
+  "title": "Be allowed to",
+  "level": "B1",
+  "cat": "Modals",
+  "summary": "Be allowed to talks about permission given by rules, laws or other people, in the present, past and future.",
+  "teacher": [
+    "Every place has its rules. Can you use your phone in class? Can you bring a dog into the café? Can you vote at seventeen? When we talk about permission that comes from rules, laws or other people, English loves the expression be allowed to. It is clear, neutral and works in every tense, which makes it one of the most useful tools for talking about school, work, travel and family life.",
+    "The meaning is simple: someone or something gives permission. 'We're allowed to wear jeans on Fridays' means the company says it is OK. 'You aren't allowed to smoke here' means a rule forbids it. Notice that the person who gives permission is usually not the speaker. If I give you permission myself, I say 'You can go.' If I'm reporting a rule, I say 'You're allowed to go.'",
+    "To build it, take be, change it for the subject and time, then add 'allowed to' and the base verb. Present: 'I'm allowed to leave early.' Past: 'We weren't allowed to talk during the exam.' Future: 'You'll be allowed to check in at two.' Present perfect: 'Visitors have never been allowed to touch the paintings.' This is the big advantage over can, which has no future or perfect form.",
+    "Here is a key point that even advanced learners miss. When we talk about ONE specific past action that someone did with permission, we use was allowed to, not could: 'After the interview, I was allowed to see the office.' Could is for general past permission: 'When I was a child, I could stay up late at weekends.' In the negative, both couldn't and wasn't allowed to are fine. Also, remember the spelling: allowed, from allow, not aloud, which means 'out loud'.",
+    "To practise, compare the rules of two places in your life: your home as a child and your life now, or your school and your workplace. 'At school we weren't allowed to... At work we're allowed to...' This simple comparison gives you rich, natural sentences and fixes the structure in your memory for good."
+  ],
+  "uses": [
+    {"t": "Rules and laws", "d": "Permission or prohibition from official rules.", "e": "You're not allowed to drive without a licence."},
+    {"t": "Permission from people", "d": "What parents, teachers or bosses let us do.", "e": "My little brother is allowed to play games for one hour a day."},
+    {"t": "Specific past permission", "d": "One action someone had permission to do in the past.", "e": "After a long wait, we were allowed to board the plane."},
+    {"t": "Future permission", "d": "Permission that will exist later.", "e": "Next year, students will be allowed to choose their own projects."},
+    {"t": "Asking about rules", "d": "Checking what is permitted in a place.", "e": "Are we allowed to bring food into the cinema?"}
+  ],
+  "forms": [
+    {"k": "+", "f": "Subject + be (am/is/are/was/were/will be) + allowed to + base verb", "e": "Guests are allowed to use the hotel gym for free."},
+    {"k": "-", "f": "Subject + be + not + allowed to + base verb", "e": "We weren't allowed to take photos at the wedding."},
+    {"k": "?", "f": "Be + subject + allowed to + base verb?", "e": "Is my dog allowed to come inside?"}
+  ],
+  "table": {
+    "head": ["", "Positive", "Negative"],
+    "rows": [
+      ["Present", "I'm / she's / they're allowed to", "isn't / aren't allowed to"],
+      ["Past", "was / were allowed to", "wasn't / weren't allowed to"],
+      ["Future", "will be allowed to", "won't be allowed to"],
+      ["Present perfect", "has / have been allowed to", "hasn't / haven't been allowed to"]
+    ]
+  },
+  "signals": ["rules", "law", "permission", "forbidden", "officially", "at school", "at work", "my parents"],
+  "examples": {
+    "pos": [
+      "Employees are allowed to work from home twice a week.",
+      "At my school we were allowed to use our phones at lunchtime.",
+      "You'll be allowed to enter the building after nine o'clock.",
+      "Passengers are allowed to take one small bag on board.",
+      "She was allowed to leave work early because she felt ill.",
+      "Children under five are allowed to travel free on city buses.",
+      "We've finally been allowed to paint the walls of our flat."
+    ],
+    "neg": [
+      "You aren't allowed to swim in this lake.",
+      "We weren't allowed to speak our own language in English lessons.",
+      "Visitors won't be allowed to park in front of the hospital.",
+      "I wasn't allowed to stay out after ten when I was a teenager.",
+      "Students aren't allowed to use dictionaries in the exam.",
+      "My cat isn't allowed to sleep on the bed.",
+      "Journalists haven't been allowed to see the documents."
+    ],
+    "q": [
+      "Are we allowed to pay by card here?",
+      "Were you allowed to have pets when you were a child?",
+      "Will students be allowed to retake the test?",
+      "Is smoking allowed on the balcony?",
+      "What are we allowed to bring on the school trip?",
+      "Have you been allowed to see the results yet?"
+    ]
+  },
+  "mistakes": [
+    {"w": "I allowed to go out tonight.", "r": "I'm allowed to go out tonight.", "why": "Be is part of the structure: I am allowed to."},
+    {"w": "We are allow to use the gym.", "r": "We are allowed to use the gym.", "why": "Use the past participle allowed."},
+    {"w": "You are not aloud to smoke here.", "r": "You are not allowed to smoke here.", "why": "Aloud means 'out loud'; the permission word is allowed."},
+    {"w": "She is allowed go home.", "r": "She is allowed to go home.", "why": "Don't forget to after allowed."},
+    {"w": "They are allowed to going out.", "r": "They are allowed to go out.", "why": "Use the base verb after allowed to."},
+    {"w": "Do we allowed to sit here?", "r": "Are we allowed to sit here?", "why": "Questions invert be, not do."},
+    {"w": "You don't allowed to park here.", "r": "You aren't allowed to park here.", "why": "Make the negative with be + not."},
+    {"w": "Yesterday I could see the manager after waiting an hour.", "r": "Yesterday I was allowed to see the manager after waiting an hour.", "why": "For one specific past permission, use was allowed to, not could."},
+    {"w": "Next year we can be allowed to vote.", "r": "Next year we will be allowed to vote.", "why": "Use will be allowed to for future permission."},
+    {"w": "Next year we will can choose our classes.", "r": "Next year we will be allowed to choose our classes.", "why": "Can has no future form; use will be allowed to."},
+    {"w": "He was allowed to took a break.", "r": "He was allowed to take a break.", "why": "Only be shows tense; the main verb stays base."},
+    {"w": "Is allowed my brother to come?", "r": "Is my brother allowed to come?", "why": "Word order: be + subject + allowed to."},
+    {"w": "We were not allowing to talk.", "r": "We were not allowed to talk.", "why": "Use allowed (passive), not allowing."},
+    {"w": "Children isn't allowed to enter.", "r": "Children aren't allowed to enter.", "why": "Children is plural, so use aren't."},
+    {"w": "My parents allowed me go to the concert.", "r": "My parents allowed me to go to the concert.", "why": "Allow + person + to-infinitive."},
+    {"w": "I have allowed to use the car.", "r": "I have been allowed to use the car.", "why": "The perfect form is have been allowed to."},
+    {"w": "Smoking is not allowed to here.", "r": "Smoking is not allowed here.", "why": "With a noun subject, no to is needed after allowed."},
+    {"w": "Are students allowed use phones?", "r": "Are students allowed to use phones?", "why": "To is required before the verb."},
+    {"w": "She weren't allowed to come.", "r": "She wasn't allowed to come.", "why": "Use wasn't with she."},
+    {"w": "You will allowed to leave at five.", "r": "You will be allowed to leave at five.", "why": "The future needs will be."}
+  ],
+  "tips": [
+    "Allowed is spelt with -ed; aloud means out loud. Read the rule aloud: you are allowed to...",
+    "Can has no future: use will be allowed to.",
+    "One specific past permission? Use was/were allowed to, not could.",
+    "Without a verb, drop to: Dogs are not allowed. Smoking isn't allowed here.",
+    "Use it to report rules; use can when you give permission yourself."
+  ],
+  "compare": [
+    {"a": "You can borrow my bike.", "b": "You're allowed to borrow bikes from the library.", "n": "Can = the speaker gives permission; be allowed to = a rule or someone else gives it."},
+    {"a": "As a child, I could stay up late.", "b": "Last night I was allowed to stay up late.", "n": "Could = general past permission; was allowed to = one specific occasion."},
+    {"a": "You aren't allowed to enter.", "b": "You don't have to enter.", "n": "Not allowed = it is forbidden; don't have to = it is not necessary."}
+  ],
+  "quiz": [
+    {"q": "We ___ allowed to wear jeans on Fridays.", "o": ["do", "have", "are", "can"], "a": 2, "why": "Be allowed to: we are."},
+    {"q": "You aren't allowed ___ photos here.", "o": ["take", "to take", "taking", "took"], "a": 1, "why": "Allowed to + base verb."},
+    {"q": "Which sentence is correct?", "o": ["Dogs are not aloud in the shop.", "Dogs are not allow in the shop.", "Dogs are not allowed in the shop.", "Dogs not allowed to in the shop."], "a": 2, "why": "Allowed with -ed, and no to without a verb."},
+    {"q": "Next month, visitors ___ allowed to use the new car park.", "o": ["will be", "will", "are being", "can be"], "a": 0, "why": "Future permission: will be allowed to."},
+    {"q": "After the security check, we ___ allowed to enter the stadium.", "o": ["are", "were", "have", "did"], "a": 1, "why": "Specific past permission: were allowed to."},
+    {"q": "___ students allowed to leave early on Fridays?", "o": ["Do", "Have", "Does", "Are"], "a": 3, "why": "Questions invert be."},
+    {"q": "Which sentence is correct for one specific past occasion?", "o": ["I could talk to the director after the show.", "I was allowed to talk to the director after the show.", "I can talk to the director after the show.", "I allowed to talk to the director after the show."], "a": 1, "why": "Specific past permission uses was allowed to."},
+    {"q": "When I was young, I ___ allowed to watch TV on school nights.", "o": ["wasn't", "didn't", "don't", "weren't"], "a": 0, "why": "Past negative with I: wasn't."},
+    {"q": "My parents allowed me ___ the car.", "o": ["borrow", "borrowing", "to borrow", "borrowed"], "a": 2, "why": "Allow + person + to-infinitive."},
+    {"q": "'You're not allowed to run near the pool.' This means running is...", "o": ["necessary", "a good idea", "not necessary", "forbidden"], "a": 3, "why": "Not allowed = forbidden."},
+    {"q": "I have never ___ allowed to see that file.", "o": ["be", "being", "been", "was"], "a": 2, "why": "Present perfect: have been allowed to."},
+    {"q": "Which sentence is correct?", "o": ["Next year we will can vote.", "Next year we will be allowed to vote.", "Next year we are allowed vote.", "Next year we allowed to vote."], "a": 1, "why": "Can has no future; use will be allowed to."},
+    {"q": "Is your sister allowed ___ to the party?", "o": ["to come", "come", "coming", "came"], "a": 0, "why": "Allowed to + base verb."},
+    {"q": "Mobile phones ___ allowed during the exam.", "o": ["doesn't", "aren't", "don't", "isn't"], "a": 1, "why": "Plural subject: aren't."},
+    {"q": "Choose the sentence that reports a rule, not the speaker's own permission.", "o": ["You can sit here.", "Sit down, please.", "Of course you can stay.", "You're allowed to sit here."], "a": 3, "why": "Be allowed to reports a rule or someone else's permission."},
+    {"q": "She ___ allowed to take any more days off this year.", "o": ["won't be", "won't", "isn't being", "doesn't"], "a": 0, "why": "Future negative: won't be allowed to."},
+    {"q": "Which sentence is correct?", "o": ["Are we allowed to cook in the room?", "Do we allowed to cook in the room?", "We allowed to cook in the room?", "Are we allow cook in the room?"], "a": 0, "why": "Be + subject + allowed to + verb."},
+    {"q": "'You don't have to come' vs 'You aren't allowed to come'. The second means...", "o": ["coming is optional", "coming is a good idea", "coming is necessary", "coming is forbidden"], "a": 3, "why": "Not allowed = prohibited."},
+    {"q": "We weren't allowed ___ during the film.", "o": ["talking", "talked", "to talk", "talk"], "a": 2, "why": "Allowed to + base verb."},
+    {"q": "Fill the gap: 'Smoking is not allowed ___.'", "o": ["to here", "here", "to smoke here", "at here"], "a": 1, "why": "With a noun subject, no to: Smoking is not allowed here."}
+  ],
+  "video": {
+    "hook": "Can you hear the difference between 'allowed' and 'aloud'? One gets you into the party. The other just makes noise.",
+    "story": "A tiny penguin wants to enter the Ice Club. The bouncer, a huge walrus, reads the rules aloud: 'Penguins are allowed to dance. Penguins are not allowed to bring fish. Next year, penguins will be allowed to sing.' The penguin hides his fish, dances in, and that night he was allowed to stay until midnight.",
+    "mnemonic": "Be + allowed + to: the rules say you can do!",
+    "outro": "Rules give permission: be allowed to. Any tense, every rule."
+  }
+}

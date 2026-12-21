@@ -1,0 +1,127 @@
+{
+  "id": "possessive-pronouns",
+  "title": "Possessive pronouns",
+  "level": "A1",
+  "cat": "Basics",
+  "summary": "Possessive pronouns (mine, yours, his, hers, ours, theirs) replace a possessive adjective + noun and stand alone: This bag is mine.",
+  "teacher": [
+    "Picture a busy café. Two people reach for the same coffee at the counter. 'Excuse me, I think that's mine.' 'Oh, sorry! Which one is yours?' In moments like this, you need possessive pronouns. They let you talk about who owns something without repeating the noun, so your English sounds quick and natural, just like a native speaker's.",
+    "A possessive pronoun does two jobs at once: it shows the owner and it replaces the thing. 'This is my phone' becomes 'This phone is mine.' Mine means 'my phone' here. The possessive pronouns are mine, yours, his, hers, ours and theirs. We use them to avoid repetition, to compare ('Your flat is bigger than ours') and to answer the question Whose?: 'Whose jacket is this?' 'It's hers.'",
+    "The key rule is that a possessive pronoun stands alone; it never comes before a noun. Compare 'my car' (adjective + noun) with 'the car is mine' (pronoun alone). Most are simply the possessive adjective + s: your becomes yours, her becomes hers, our becomes ours, their becomes theirs. Mine is special, and his stays the same. Its is almost never used as a possessive pronoun, so avoid it.",
+    "Watch out for apostrophes: there are none! Write yours, hers, ours and theirs, never your's, her's or their's. Another natural pattern is a friend of mine or a colleague of hers, which means one of my friends or one of her colleagues: 'She's a friend of mine.' Don't say 'a friend of me.' Also, the verb agrees with the thing, not the owner: 'Mine is red', 'Mine are red.'",
+    "Try this game with a friend or family member: put a few objects on the table and ask 'Whose is this?' Answer with mine, yours, his, hers, ours or theirs. In just a few minutes these words will feel automatic. The world is full of things to share, and now you can say exactly whose they are. Brilliant work!"
+  ],
+  "uses": [
+    {"t": "Avoiding repetition", "d": "To replace a possessive adjective + noun.", "e": "Your phone is newer than mine."},
+    {"t": "Answering Whose?", "d": "To say who owns something.", "e": "'Whose coat is this?' 'It's his.'"},
+    {"t": "Comparing", "d": "To compare things belonging to different people.", "e": "Their garden is bigger than ours."},
+    {"t": "A friend of mine", "d": "Of + possessive pronoun means one of several.", "e": "A colleague of mine works in Dubai."},
+    {"t": "Ending emails and letters", "d": "In fixed phrases like Yours sincerely.", "e": "Yours sincerely, Laura Bennett"}
+  ],
+  "forms": [
+    {"k": "+", "f": "Noun / This / That + be + possessive pronoun", "e": "That seat is mine."},
+    {"k": "-", "f": "Subject + be + not + possessive pronoun", "e": "This charger isn't ours."},
+    {"k": "?", "f": "Whose + noun + be + this/that? / Is + this + possessive pronoun?", "e": "Is this notebook yours?"}
+  ],
+  "table": {
+    "head": ["", "Possessive adjective", "Possessive pronoun"],
+    "rows": [
+      ["I", "my bag", "mine"],
+      ["you", "your bag", "yours"],
+      ["he", "his bag", "his"],
+      ["she", "her bag", "hers"],
+      ["we", "our bag", "ours"],
+      ["they", "their bag", "theirs"]
+    ]
+  },
+  "signals": ["Whose?", "mine", "yours", "his", "hers", "ours", "theirs", "of mine", "than"],
+  "examples": {
+    "pos": [
+      "The blue suitcase is mine.",
+      "Is that your coffee? I think this one is yours.",
+      "My exam was easy, but hers was really hard.",
+      "Our team won, and theirs came second.",
+      "He's an old friend of mine.",
+      "The decision is yours.",
+      "Their house is modern, but ours is more comfortable."
+    ],
+    "neg": [
+      "That umbrella isn't mine.",
+      "These books aren't ours; they belong to the library.",
+      "The idea wasn't his.",
+      "Those seats aren't theirs.",
+      "The mistake wasn't yours, so don't worry.",
+      "This phone isn't hers; hers has a pink case.",
+      "The car isn't mine. I borrowed it."
+    ],
+    "q": [
+      "Is this pen yours?",
+      "Whose keys are these? Are they his?",
+      "Which seat is mine?",
+      "Is this table ours?",
+      "Are those bags theirs?",
+      "Whose idea was it? Was it hers?"
+    ]
+  },
+  "mistakes": [
+    {"w": "This book is my.", "r": "This book is mine.", "why": "When there is no noun after it, use mine."},
+    {"w": "Is this yours bag?", "r": "Is this your bag?", "why": "Before a noun, use the adjective your."},
+    {"w": "The red car is her's.", "r": "The red car is hers.", "why": "Possessive pronouns have no apostrophe."},
+    {"w": "That house is their's.", "r": "That house is theirs.", "why": "No apostrophe in theirs."},
+    {"w": "She's a friend of me.", "r": "She's a friend of mine.", "why": "Use of + possessive pronoun."},
+    {"w": "These shoes are your's.", "r": "These shoes are yours.", "why": "No apostrophe in yours."},
+    {"w": "Mine phone is broken.", "r": "My phone is broken.", "why": "Before a noun, use my."},
+    {"w": "The choice is our.", "r": "The choice is ours.", "why": "Alone, use ours, not our."},
+    {"w": "This seat is her.", "r": "This seat is hers.", "why": "Use the pronoun hers to show possession."},
+    {"w": "Your flat is bigger than our.", "r": "Your flat is bigger than ours.", "why": "With no noun after it, use ours."},
+    {"w": "The jacket is him.", "r": "The jacket is his.", "why": "Use his to show possession."},
+    {"w": "Whose is this? It's to me.", "r": "Whose is this? It's mine.", "why": "Answer Whose? with a possessive pronoun."},
+    {"w": "Is this car their?", "r": "Is this car theirs?", "why": "Alone at the end, use theirs."},
+    {"w": "That's the mine.", "r": "That's mine.", "why": "Don't use the before a possessive pronoun."},
+    {"w": "My car is black and her is white.", "r": "My car is black and hers is white.", "why": "Use hers when the noun is not repeated."},
+    {"w": "These keys are theirs keys.", "r": "These keys are theirs.", "why": "Don't put a noun after a possessive pronoun."},
+    {"w": "Mines is the blue one.", "r": "Mine is the blue one.", "why": "Mine never takes -s."},
+    {"w": "Is this pen your?", "r": "Is this pen yours?", "why": "Alone at the end, use yours."},
+    {"w": "My parents are older than their.", "r": "My parents are older than theirs.", "why": "Use theirs when the noun is left out."},
+    {"w": "He's a cousin of her.", "r": "He's a cousin of hers.", "why": "Use of + possessive pronoun."}
+  ],
+  "tips": [
+    "Noun after it? Use my, your, her. No noun? Use mine, yours, hers.",
+    "Add s to most adjectives (yours, hers, ours, theirs). Mine is special; his never changes.",
+    "Never use an apostrophe: yours, hers, theirs.",
+    "Remember the friendly pattern: a friend of mine, a neighbour of ours."
+  ],
+  "compare": [
+    {"a": "This is my seat.", "b": "This seat is mine.", "n": "My needs a noun after it; mine stands alone."},
+    {"a": "That's her laptop.", "b": "That laptop is hers.", "n": "Same meaning; hers replaces her + noun."},
+    {"a": "My friend lives in Rome.", "b": "A friend of mine lives in Rome.", "n": "My friend is a specific person; a friend of mine is one of several."}
+  ],
+  "quiz": [
+    {"q": "This charger is ___. I bought it yesterday.", "o": ["mine", "my", "me", "I"], "a": 0, "why": "No noun after the gap, so use mine."},
+    {"q": "Is this ___ jacket?", "o": ["yours", "your's", "your", "you"], "a": 2, "why": "Before a noun, use your."},
+    {"q": "That bag isn't mine. It's ___.", "o": ["her", "her's", "she", "hers"], "a": 3, "why": "Alone, use hers."},
+    {"q": "Our garden is small, but ___ is huge.", "o": ["their", "theirs", "their's", "them"], "a": 1, "why": "Theirs replaces their garden."},
+    {"q": "Which sentence is correct?", "o": ["She's a friend of me.", "She's a friend of my.", "She's a friend of mine.", "She's a friend of I."], "a": 2, "why": "A friend of + possessive pronoun."},
+    {"q": "'Whose car is this?' 'It's ___. He just bought it.'", "o": ["his", "him", "he", "he's"], "a": 0, "why": "His is both the adjective and the pronoun."},
+    {"q": "The final decision is ___, not mine.", "o": ["your", "you", "yours", "your's"], "a": 2, "why": "Alone at the end, use yours."},
+    {"q": "Which sentence is correct?", "o": ["This flat is our.", "This flat is ours.", "This flat is our's.", "This flat is us."], "a": 1, "why": "Ours stands alone, without an apostrophe."},
+    {"q": "Your English is better than ___.", "o": ["my", "me", "I's", "mine"], "a": 3, "why": "Mine = my English."},
+    {"q": "Those tickets are ___. They paid for them.", "o": ["theirs", "their", "they", "there's"], "a": 0, "why": "Theirs stands alone."},
+    {"q": "Which word can come before a noun?", "o": ["mine", "hers", "our", "yours"], "a": 2, "why": "Our is a possessive adjective; the others stand alone."},
+    {"q": "Which sentence is correct?", "o": ["Mines is the green one.", "Mine is the green one.", "My is the green one.", "Me is the green one."], "a": 1, "why": "Mine, without -s."},
+    {"q": "My phone is old, but ___ is brand new, Sara!", "o": ["your", "you're", "you", "yours"], "a": 3, "why": "Yours = your phone."},
+    {"q": "Mr and Mrs Lee, is this umbrella ___?", "o": ["yours", "your", "you", "your's"], "a": 0, "why": "Yours is plural too, and stands alone."},
+    {"q": "Which sentence is correct?", "o": ["These are theirs books.", "These books are theirs.", "These books are their.", "These are their's books."], "a": 1, "why": "Theirs stands alone without a noun."},
+    {"q": "He's a colleague of ___. They work in the same office.", "o": ["she", "her", "hers", "her's"], "a": 2, "why": "A colleague of + possessive pronoun."},
+    {"q": "'Is this your seat?' 'No, ___ is by the window.'", "o": ["my", "me", "I", "mine"], "a": 3, "why": "Mine = my seat."},
+    {"q": "We have the same laptop, but ___ is silver.", "o": ["ours", "our", "us", "we"], "a": 0, "why": "Ours = our laptop."},
+    {"q": "Which word has NO apostrophe?", "o": ["it's (it is)", "hers", "he's (he is)", "you're (you are)"], "a": 1, "why": "Possessive pronouns never use an apostrophe."},
+    {"q": "Whose idea was it? Was it ___?", "o": ["him", "he", "his", "he's"], "a": 2, "why": "His is the possessive pronoun."}
+  ],
+  "video": {
+    "hook": "Two people, one slice of cake. Who gets it? The answer depends on one little word: mine.",
+    "story": "Two seagulls fight over a chip. 'Mine!' says the first. 'No, mine!' says the second. A wise pelican flies down: 'My chip, your chip... Let's see. Whose chip is it?' A little boy runs over: 'It's mine! I dropped it!' The seagulls fly away. Possessive pronouns don't need a noun; they just need an owner.",
+    "mnemonic": "No noun? Add an s! Yours, hers, ours, theirs; mine and his are the rebels.",
+    "outro": "My, your, her before a noun; mine, yours, hers all alone."
+  }
+}

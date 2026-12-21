@@ -1,0 +1,474 @@
+{
+  "id": "passive-past-simple",
+  "title": "Passive: past simple",
+  "level": "B1",
+  "cat": "Passive",
+  "summary": "The past simple passive (was/were + past participle) describes finished past actions when the result or the thing affected matters more than the doer.",
+  "teacher": [
+    "History, news and stories are full of the past passive. 'The Eiffel Tower was built in 1889.' 'Three people were injured in the accident.' 'My phone was stolen on the metro!' Each time, the focus is on what happened to something or someone, not on who did it. If you want to talk about history, report news or complain about a bad day, you need this structure.",
+    "The meaning is the same as the active past simple: a completed action at a definite time in the past. The difference is the focus. Active: 'Someone stole my wallet.' Passive: 'My wallet was stolen.' We prefer the passive when the doer is unknown (who stole it? nobody knows), unimportant, or obvious. It also sounds more formal and objective, so journalists, scientists and historians love it.",
+    "To build it, use was or were and the past participle. Was goes with I, he, she and it, and with singular nouns: 'The film was released in May.' Were goes with you, we, they and plural nouns: 'The tickets were sold out in an hour.' Negative: wasn't or weren't + participle: 'I wasn't invited.' Question: Was or Were + subject + participle: 'When was the photo taken?' Add 'by + person' only when the doer is important: 'The Mona Lisa was painted by Leonardo da Vinci.'",
+    "Here are the traps. Don't forget was or were: 'The house built in 1920' is incomplete. Use the past participle, not the past simple form, for irregular verbs: 'was written', not 'was wrote'; 'was taken', not 'was took'. Verbs like 'die', 'happen' and 'arrive' can't be passive: say 'He died in 1990', never 'He was died'. But 'was born' is always passive in English: 'I was born in Samarkand.'",
+    "Practise it with your own life: when were you born, where was your school built, when was your favourite song released? Then try telling a short news story about your week in the passive: 'My laptop was repaired, my exam was postponed and my pizza was delivered late.' It's fun, it's real, and it locks the structure in your memory."
+  ],
+  "uses": [
+    {
+      "t": "History and facts",
+      "d": "When something was created, discovered or built.",
+      "e": "Penicillin was discovered in 1928."
+    },
+    {
+      "t": "News reports",
+      "d": "Focus on events and victims, not on the doer.",
+      "e": "Two hundred flights were cancelled because of the storm."
+    },
+    {
+      "t": "Unknown doer",
+      "d": "We don't know who did it.",
+      "e": "My car was scratched in the car park last night."
+    },
+    {
+      "t": "Born",
+      "d": "Was/were born is always passive in English.",
+      "e": "My grandparents were born in a small village near Bukhara."
+    },
+    {
+      "t": "Mentioning the doer with by",
+      "d": "When the doer is important or famous.",
+      "e": "The theory of relativity was developed by Albert Einstein."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Subject + was / were + past participle (+ by ...)",
+      "e": "The meeting was postponed until Friday."
+    },
+    {
+      "k": "-",
+      "f": "Subject + wasn't / weren't + past participle",
+      "e": "We weren't told about the changes."
+    },
+    {
+      "k": "?",
+      "f": "Was / Were + subject + past participle?",
+      "e": "Were the documents signed yesterday?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "I / he / she / it",
+      "you / we / they"
+    ],
+    "rows": [
+      [
+        "+",
+        "was invited",
+        "were invited"
+      ],
+      [
+        "-",
+        "wasn't invited",
+        "weren't invited"
+      ],
+      [
+        "?",
+        "Was ... invited?",
+        "Were ... invited?"
+      ],
+      [
+        "Short answer",
+        "Yes, it was. / No, it wasn't.",
+        "Yes, they were. / No, they weren't."
+      ]
+    ]
+  },
+  "signals": [
+    "yesterday",
+    "last week",
+    "in 1990",
+    "ago",
+    "when",
+    "by",
+    "was born",
+    "in the 19th century"
+  ],
+  "examples": {
+    "pos": [
+      "The first iPhone was released in 2007.",
+      "My bag was searched at the airport.",
+      "These houses were built after the earthquake.",
+      "I was offered a job at a tech start-up last month.",
+      "The match was watched by over a billion people.",
+      "The thieves were caught two days later.",
+      "Our flight was delayed by three hours."
+    ],
+    "neg": [
+      "The problem wasn't solved until the next morning.",
+      "We weren't given any information about the delay.",
+      "The missing painting was never found.",
+      "I wasn't chosen for the team, sadly.",
+      "The emails weren't sent because of a technical error.",
+      "Her talent wasn't recognised until she was forty.",
+      "The concert wasn't cancelled, luckily."
+    ],
+    "q": [
+      "When was this photo taken?",
+      "Were you invited to the wedding?",
+      "Who was the telephone invented by?",
+      "Where were you born?",
+      "Was anyone hurt in the accident?",
+      "How many people were interviewed for the job?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "The tower built in 1889.",
+      "r": "The tower was built in 1889.",
+      "why": "The passive needs was or were."
+    },
+    {
+      "w": "The book was wrote by Orwell.",
+      "r": "The book was written by Orwell.",
+      "why": "Use the past participle written, not the past form."
+    },
+    {
+      "w": "The windows was broken.",
+      "r": "The windows were broken.",
+      "why": "Plural subject: use were."
+    },
+    {
+      "w": "I born in 2001.",
+      "r": "I was born in 2001.",
+      "why": "Born is always passive: was born."
+    },
+    {
+      "w": "He was died in 1995.",
+      "r": "He died in 1995.",
+      "why": "Die has no object, so it is never passive."
+    },
+    {
+      "w": "The photo was took in Paris.",
+      "r": "The photo was taken in Paris.",
+      "why": "The past participle of take is taken."
+    },
+    {
+      "w": "Did the car repaired?",
+      "r": "Was the car repaired?",
+      "why": "Passive questions use was/were, not did."
+    },
+    {
+      "w": "We didn't invited to the party.",
+      "r": "We weren't invited to the party.",
+      "why": "Passive negatives use wasn't/weren't."
+    },
+    {
+      "w": "The accident was happened at night.",
+      "r": "The accident happened at night.",
+      "why": "Happen cannot be passive."
+    },
+    {
+      "w": "My wallet was stole on the bus.",
+      "r": "My wallet was stolen on the bus.",
+      "why": "The past participle of steal is stolen."
+    },
+    {
+      "w": "The novel was written from Tolstoy.",
+      "r": "The novel was written by Tolstoy.",
+      "why": "Use by, not from, to introduce the doer."
+    },
+    {
+      "w": "When was built this bridge?",
+      "r": "When was this bridge built?",
+      "why": "The subject comes before the past participle."
+    },
+    {
+      "w": "The parcel were delivered late.",
+      "r": "The parcel was delivered late.",
+      "why": "Singular subject: was."
+    },
+    {
+      "w": "She was give a prize.",
+      "r": "She was given a prize.",
+      "why": "Use the participle given."
+    },
+    {
+      "w": "The letter is sent yesterday.",
+      "r": "The letter was sent yesterday.",
+      "why": "Yesterday needs the past: was sent."
+    },
+    {
+      "w": "The thief was catched by the police.",
+      "r": "The thief was caught by the police.",
+      "why": "Catch is irregular: caught."
+    },
+    {
+      "w": "Where did you born?",
+      "r": "Where were you born?",
+      "why": "Born uses were/was, not did."
+    },
+    {
+      "w": "The cake was eat by the kids.",
+      "r": "The cake was eaten by the kids.",
+      "why": "Eaten is the past participle."
+    },
+    {
+      "w": "The meeting was cancel.",
+      "r": "The meeting was cancelled.",
+      "why": "Add -ed (double l in British English)."
+    },
+    {
+      "w": "My laptop was being stolen last night.",
+      "r": "My laptop was stolen last night.",
+      "why": "A single finished action uses the past simple passive."
+    }
+  ],
+  "tips": [
+    "Past passive = WAS/WERE + V3. Check both pieces every time.",
+    "Singular = was, plural = were. Look at the subject, not the doer.",
+    "Make your own irregular list: built, written, taken, stolen, given, caught, found.",
+    "Born is a passive verb: I was born, never I born or I am born for the past.",
+    "Use 'by' for famous creators: painted by, written by, invented by."
+  ],
+  "compare": [
+    {
+      "a": "Someone stole my bike.",
+      "b": "My bike was stolen.",
+      "n": "The passive hides the unknown doer and focuses on the bike."
+    },
+    {
+      "a": "The house was built in 1950.",
+      "b": "The house is built of brick.",
+      "n": "Past passive event versus present passive fact."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "The Taj Mahal ___ in the 17th century.",
+      "o": [
+        "built",
+        "was built",
+        "is built",
+        "were built"
+      ],
+      "a": 1,
+      "why": "A past event: was + built."
+    },
+    {
+      "q": "The tickets ___ in ten minutes.",
+      "o": [
+        "were sold",
+        "was sold",
+        "sold out by",
+        "are sold"
+      ],
+      "a": 0,
+      "why": "Plural subject + were + sold."
+    },
+    {
+      "q": "I ___ in Tashkent in 2003.",
+      "o": [
+        "born",
+        "am born",
+        "was borned",
+        "was born"
+      ],
+      "a": 3,
+      "why": "Born is always passive: was born."
+    },
+    {
+      "q": "___ the windows cleaned last week?",
+      "o": [
+        "Did",
+        "Was",
+        "Were",
+        "Are"
+      ],
+      "a": 2,
+      "why": "Plural past passive question: were."
+    },
+    {
+      "q": "Hamlet was written ___ Shakespeare.",
+      "o": [
+        "from",
+        "by",
+        "of",
+        "with"
+      ],
+      "a": 1,
+      "why": "By introduces the doer."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "My phone was stole.",
+        "My phone stolen.",
+        "My phone was stolen.",
+        "My phone were stolen."
+      ],
+      "a": 2,
+      "why": "Was + stolen."
+    },
+    {
+      "q": "We ___ about the change of plan.",
+      "o": [
+        "weren't told",
+        "didn't told",
+        "wasn't told",
+        "weren't tell"
+      ],
+      "a": 0,
+      "why": "We + weren't + told."
+    },
+    {
+      "q": "Which verb can't be passive?",
+      "o": [
+        "build",
+        "invite",
+        "arrive",
+        "send"
+      ],
+      "a": 2,
+      "why": "Arrive has no object."
+    },
+    {
+      "q": "When ___ the telephone invented?",
+      "o": [
+        "did",
+        "is",
+        "were",
+        "was"
+      ],
+      "a": 3,
+      "why": "Singular past passive question: was."
+    },
+    {
+      "q": "The parcel was ___ to the wrong address.",
+      "o": [
+        "delivered",
+        "deliver",
+        "delivering",
+        "delivers"
+      ],
+      "a": 0,
+      "why": "Past participle after was."
+    },
+    {
+      "q": "Several people ___ in the fire.",
+      "o": [
+        "was injured",
+        "were injured",
+        "injured by",
+        "were injure"
+      ],
+      "a": 1,
+      "why": "Plural: were + injured."
+    },
+    {
+      "q": "This photo was ___ by my grandfather.",
+      "o": [
+        "took",
+        "take",
+        "taking",
+        "taken"
+      ],
+      "a": 3,
+      "why": "Taken is the past participle."
+    },
+    {
+      "q": "Which is the passive of 'The police arrested the man'?",
+      "o": [
+        "The man was arrested by the police.",
+        "The man arrested the police.",
+        "The man were arrested by the police.",
+        "The man is arrested by the police."
+      ],
+      "a": 0,
+      "why": "Was + arrested + by."
+    },
+    {
+      "q": "The game ___ because of the rain.",
+      "o": [
+        "were cancelled",
+        "cancelled by",
+        "was cancelled",
+        "is cancel"
+      ],
+      "a": 2,
+      "why": "Singular past: was + cancelled."
+    },
+    {
+      "q": "'Was the thief caught?' 'Yes, he ___.'",
+      "o": [
+        "did",
+        "was",
+        "were",
+        "caught"
+      ],
+      "a": 1,
+      "why": "Short answer repeats was."
+    },
+    {
+      "q": "Penicillin ___ by Alexander Fleming.",
+      "o": [
+        "discovered",
+        "is discovered",
+        "was discover",
+        "was discovered"
+      ],
+      "a": 3,
+      "why": "Was + discovered."
+    },
+    {
+      "q": "Which sentence is NOT correct?",
+      "o": [
+        "He was died in 2010.",
+        "He died in 2010.",
+        "He was buried in 2010.",
+        "He was born in 1940."
+      ],
+      "a": 0,
+      "why": "Die cannot be passive."
+    },
+    {
+      "q": "The emails ___ because the server was down.",
+      "o": [
+        "wasn't sent",
+        "didn't send",
+        "weren't sent",
+        "weren't send"
+      ],
+      "a": 2,
+      "why": "Plural negative: weren't + sent."
+    },
+    {
+      "q": "How many cars ___ last year?",
+      "o": [
+        "were sold",
+        "was sold",
+        "sold by",
+        "did sell"
+      ],
+      "a": 0,
+      "why": "Plural question: were + sold."
+    },
+    {
+      "q": "The bridge ___ by the storm last winter.",
+      "o": [
+        "was destroy",
+        "was destroyed",
+        "destroyed",
+        "were destroyed"
+      ],
+      "a": 1,
+      "why": "Singular past passive: was + destroyed."
+    }
+  ],
+  "video": {
+    "hook": "Breaking news! Something terrible was done... but by whom? Welcome to the past passive.",
+    "story": "Detective Kim arrives at a museum. 'The diamond was stolen at midnight,' says the guard. 'The alarm was switched off. The window was broken.' Kim sighs: 'Everything was done, but nobody did it?' That's the past passive: perfect for mysteries, because we know what happened but not who. Finally Kim smiles: 'The diamond was taken... by the guard!'",
+    "mnemonic": "Was or were plus V3: the past happened to me.",
+    "outro": "Was/were plus past participle: what happened matters more than who did it."
+  }
+}

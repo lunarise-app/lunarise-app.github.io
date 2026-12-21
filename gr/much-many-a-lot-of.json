@@ -1,0 +1,470 @@
+{
+  "id": "much-many-a-lot-of",
+  "title": "Much / many / a lot of",
+  "level": "A1",
+  "cat": "Articles & determiners",
+  "summary": "Much, many and a lot of talk about large amounts: many with countable nouns, much with uncountable nouns, and a lot of with both.",
+  "teacher": [
+    "Let's learn how to talk about big amounts. In a shop you ask, 'How much is it?' With a new friend you ask, 'How many brothers do you have?' On a busy day you say, 'I have a lot of work.' These three expressions, much, many and a lot of, are some of the most useful words in English, and you will use them every single day.",
+    "First, the meaning. All three mean 'a big amount' or 'a big number'. The difference is the type of noun. 'Many' goes with things you can count: many books, many people, many days. 'Much' goes with things you cannot count: much water, much time, much money. 'A lot of' is friendly and easy: it goes with both types. A lot of books, a lot of water.",
+    "Now, where do we use them? In positive sentences, native speakers usually say 'a lot of': 'She has a lot of friends.' In negative sentences we often use 'much' and 'many': 'I don't have much time.' 'There aren't many people here.' In questions we use 'How much...?' and 'How many...?': 'How many students are in your class?'",
+    "Be careful with a few points. 'Much' in a positive sentence often sounds very formal or strange in conversation, so say 'I drink a lot of coffee', not 'I drink much coffee'. After 'How many' use a plural noun: 'How many apples?', not 'How many apple?' And 'a lot of' needs 'of' before a noun: 'a lot of people'. Without a noun, just say 'a lot': 'I like it a lot.'",
+    "Here's a simple exercise: look around your room and ask yourself questions. 'How many books do I have? How much water is in my bottle?' Then answer: 'I have a lot of books. There isn't much water.' Little by little, you'll choose the right word without thinking. Great job for starting this!"
+  ],
+  "uses": [
+    {
+      "t": "Many + countable nouns",
+      "d": "For things we can count, mostly in negatives and questions.",
+      "e": "There aren't many shops in my village."
+    },
+    {
+      "t": "Much + uncountable nouns",
+      "d": "For things we can't count, mostly in negatives and questions.",
+      "e": "I don't have much free time."
+    },
+    {
+      "t": "A lot of + both types",
+      "d": "The natural choice in positive sentences.",
+      "e": "We have a lot of homework today."
+    },
+    {
+      "t": "How much / How many",
+      "d": "To ask about amount, number or price.",
+      "e": "How much is this jacket?"
+    },
+    {
+      "t": "A lot (no noun)",
+      "d": "At the end of a sentence, meaning very much or often.",
+      "e": "I miss my family a lot."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Subject + verb + a lot of + noun",
+      "e": "My city has a lot of parks."
+    },
+    {
+      "k": "-",
+      "f": "Subject + negative verb + much / many + noun",
+      "e": "There isn't much traffic today."
+    },
+    {
+      "k": "?",
+      "f": "How much + uncountable / How many + plural noun + question?",
+      "e": "How many languages do you speak?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "Countable (books)",
+      "Uncountable (water)"
+    ],
+    "rows": [
+      [
+        "+",
+        "a lot of books",
+        "a lot of water"
+      ],
+      [
+        "-",
+        "not many books",
+        "not much water"
+      ],
+      [
+        "?",
+        "How many books?",
+        "How much water?"
+      ],
+      [
+        "Example",
+        "many friends, many cars",
+        "much money, much time"
+      ]
+    ]
+  },
+  "signals": [
+    "How much...?",
+    "How many...?",
+    "not",
+    "too much / too many",
+    "so much / so many"
+  ],
+  "examples": {
+    "pos": [
+      "There are a lot of tourists in the city in summer.",
+      "My grandmother drinks a lot of green tea.",
+      "We saw a lot of animals at the zoo.",
+      "She has a lot of friends at university.",
+      "Many people work from home now.",
+      "I spend a lot of money on books.",
+      "He eats a lot of fruit every day."
+    ],
+    "neg": [
+      "I don't have much money this month.",
+      "There aren't many cars on the road on Sunday morning.",
+      "She doesn't drink much coffee.",
+      "We don't have many students in the evening class.",
+      "There isn't much milk left.",
+      "He doesn't watch much television.",
+      "They don't have many photos of their childhood."
+    ],
+    "q": [
+      "How many people are in your family?",
+      "How much water do you drink a day?",
+      "How much does this bag cost?",
+      "Do you have many friends in this city?",
+      "How many hours do you sleep?",
+      "Is there much snow in your town in winter?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "How much people are there?",
+      "r": "How many people are there?",
+      "why": "People is countable: use many."
+    },
+    {
+      "w": "How many money do you have?",
+      "r": "How much money do you have?",
+      "why": "Money is uncountable: use much."
+    },
+    {
+      "w": "I have a lot friends.",
+      "r": "I have a lot of friends.",
+      "why": "A lot of needs of before a noun."
+    },
+    {
+      "w": "There isn't many water.",
+      "r": "There isn't much water.",
+      "why": "Water is uncountable: use much."
+    },
+    {
+      "w": "How many apple do you want?",
+      "r": "How many apples do you want?",
+      "why": "After many, use a plural noun."
+    },
+    {
+      "w": "I don't have much books.",
+      "r": "I don't have many books.",
+      "why": "Books are countable: use many."
+    },
+    {
+      "w": "I drink much coffee.",
+      "r": "I drink a lot of coffee.",
+      "why": "In positive sentences, a lot of is more natural."
+    },
+    {
+      "w": "How much cost this phone?",
+      "r": "How much does this phone cost?",
+      "why": "Questions with cost need does."
+    },
+    {
+      "w": "She has a lot of homeworks.",
+      "r": "She has a lot of homework.",
+      "why": "Homework is uncountable: no -s."
+    },
+    {
+      "w": "There are too much cars here.",
+      "r": "There are too many cars here.",
+      "why": "Cars are countable: too many."
+    },
+    {
+      "w": "I like this song a lot of.",
+      "r": "I like this song a lot.",
+      "why": "Without a noun, say a lot, not a lot of."
+    },
+    {
+      "w": "We don't have many time.",
+      "r": "We don't have much time.",
+      "why": "Time is uncountable: much."
+    },
+    {
+      "w": "How many hour do you work?",
+      "r": "How many hours do you work?",
+      "why": "Use a plural noun after many."
+    },
+    {
+      "w": "There is a lot of people here.",
+      "r": "There are a lot of people here.",
+      "why": "People is plural: there are."
+    },
+    {
+      "w": "He doesn't eat many rice.",
+      "r": "He doesn't eat much rice.",
+      "why": "Rice is uncountable: much."
+    },
+    {
+      "w": "I have many informations.",
+      "r": "I have a lot of information.",
+      "why": "Information is uncountable and has no plural."
+    },
+    {
+      "w": "How many is this T-shirt?",
+      "r": "How much is this T-shirt?",
+      "why": "For prices, ask how much."
+    },
+    {
+      "w": "There aren't much chairs in the room.",
+      "r": "There aren't many chairs in the room.",
+      "why": "Chairs are countable: many."
+    },
+    {
+      "w": "She has much friends.",
+      "r": "She has a lot of friends.",
+      "why": "Friends are countable; a lot of is natural in positives."
+    },
+    {
+      "w": "I don't sleep much hours.",
+      "r": "I don't sleep many hours.",
+      "why": "Hours are countable: many."
+    }
+  ],
+  "tips": [
+    "Can you count it? Many. Can't count it? Much. Not sure? A lot of works for both!",
+    "Positive sentence? Say a lot of. Negative or question? Much or many sound natural.",
+    "Prices always use How much: How much is it? How much does it cost?",
+    "No noun after it? Drop the of: I love you a lot."
+  ],
+  "compare": [
+    {
+      "a": "How many cups of tea?",
+      "b": "How much tea?",
+      "n": "Cups are countable; tea is uncountable."
+    },
+    {
+      "a": "I don't have much time.",
+      "b": "I have a lot of time.",
+      "n": "Much in a negative; a lot of in a positive."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "How ___ sisters do you have?",
+      "o": [
+        "much",
+        "many",
+        "a lot",
+        "lot of"
+      ],
+      "a": 1,
+      "why": "Sisters are countable."
+    },
+    {
+      "q": "How ___ is this coffee?",
+      "o": [
+        "many",
+        "lot",
+        "much",
+        "a lot of"
+      ],
+      "a": 2,
+      "why": "Prices use how much."
+    },
+    {
+      "q": "There isn't ___ milk in the fridge.",
+      "o": [
+        "much",
+        "many",
+        "a lot",
+        "lots"
+      ],
+      "a": 0,
+      "why": "Milk is uncountable."
+    },
+    {
+      "q": "We have ___ homework today.",
+      "o": [
+        "many",
+        "a lot",
+        "much of",
+        "a lot of"
+      ],
+      "a": 3,
+      "why": "Positive sentence: a lot of."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "I have a lot friends.",
+        "I have a lot of friends.",
+        "I have much friends.",
+        "I have lot friends."
+      ],
+      "a": 1,
+      "why": "A lot of + noun."
+    },
+    {
+      "q": "There aren't ___ people in the park.",
+      "o": [
+        "many",
+        "much",
+        "a lot",
+        "lot"
+      ],
+      "a": 0,
+      "why": "People is countable."
+    },
+    {
+      "q": "How ___ water do you drink?",
+      "o": [
+        "many",
+        "much",
+        "a lot",
+        "lot of"
+      ],
+      "a": 1,
+      "why": "Water is uncountable."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "How many money?",
+        "How much moneys?",
+        "How much money?",
+        "How many moneys?"
+      ],
+      "a": 2,
+      "why": "Money is uncountable: how much."
+    },
+    {
+      "q": "She doesn't eat ___ sweets.",
+      "o": [
+        "much",
+        "a lot",
+        "lot",
+        "many"
+      ],
+      "a": 3,
+      "why": "Sweets are countable."
+    },
+    {
+      "q": "I like this film ___ .",
+      "o": [
+        "a lot of",
+        "much of",
+        "a lot",
+        "many"
+      ],
+      "a": 2,
+      "why": "No noun after it: a lot."
+    },
+    {
+      "q": "How many ___ are in the class?",
+      "o": [
+        "student",
+        "students",
+        "studentes",
+        "a student"
+      ],
+      "a": 1,
+      "why": "Use a plural noun after how many."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "There is a lot of cars.",
+        "There are a lot of cars.",
+        "There are much cars.",
+        "There is many cars."
+      ],
+      "a": 1,
+      "why": "Cars are plural: there are."
+    },
+    {
+      "q": "I don't have ___ time today.",
+      "o": [
+        "many",
+        "a lot",
+        "much",
+        "lots"
+      ],
+      "a": 2,
+      "why": "Time is uncountable."
+    },
+    {
+      "q": "There are ___ shops in the city centre.",
+      "o": [
+        "a lot of",
+        "much",
+        "a lot",
+        "lot"
+      ],
+      "a": 0,
+      "why": "Positive sentence: a lot of."
+    },
+    {
+      "q": "Which word goes with 'rice'?",
+      "o": [
+        "many",
+        "a few",
+        "several",
+        "much"
+      ],
+      "a": 3,
+      "why": "Rice is uncountable."
+    },
+    {
+      "q": "How ___ eggs do we need?",
+      "o": [
+        "much",
+        "lot",
+        "many",
+        "a lot"
+      ],
+      "a": 2,
+      "why": "Eggs are countable."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "She has a lot of homeworks.",
+        "She has a lot of homework.",
+        "She has many homework.",
+        "She has a lot homework."
+      ],
+      "a": 1,
+      "why": "Homework is uncountable."
+    },
+    {
+      "q": "Is there ___ traffic in the morning?",
+      "o": [
+        "much",
+        "many",
+        "a lot",
+        "lots"
+      ],
+      "a": 0,
+      "why": "Traffic is uncountable."
+    },
+    {
+      "q": "We didn't take ___ photos.",
+      "o": [
+        "much",
+        "a lot",
+        "lot",
+        "many"
+      ],
+      "a": 3,
+      "why": "Photos are countable."
+    },
+    {
+      "q": "Which word works with BOTH 'books' and 'water'?",
+      "o": [
+        "much",
+        "many",
+        "a lot of",
+        "a few"
+      ],
+      "a": 2,
+      "why": "A lot of goes with both."
+    }
+  ],
+  "video": {
+    "hook": "Can you count sand? Can you count sandwiches? That one question tells you: much or many!",
+    "story": "Two friends go to the beach. Manny counts everything: 'Many shells, many birds, many boats!' Muchie can't count anything: 'So much sand, so much water, so much sun!' Then their friend Lotta arrives with a picnic and says, 'A lot of sandwiches and a lot of juice!' Lotta is lucky: she works with everything.",
+    "mnemonic": "Count it? Many. Can't count it? Much. A lot of? Works for such and such!",
+    "outro": "Many for countable, much for uncountable, a lot of for everything. Easy!"
+  }
+}

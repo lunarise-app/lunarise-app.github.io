@@ -1,0 +1,126 @@
+{
+  "id": "i-wish-if-only-past",
+  "title": "I wish / if only: past",
+  "level": "B2",
+  "cat": "Conditionals",
+  "summary": "I wish and if only + past perfect express regret about the past: something happened (or didn't happen) and we now wish it had been different.",
+  "teacher": [
+    "Regret is one of the most universal human feelings. You said something unkind, missed a great opportunity or forgot an important birthday, and now you think, 'I wish I hadn't said that' or 'If only I had applied for that job!' I wish and if only with the past perfect are the language of regret. They let you look back at the past and express how you'd like it to have been different.",
+    "The meaning is simple: the real past is the opposite of the wish. 'I wish I had studied harder' means I didn't study hard enough. 'If only we hadn't sold the house' means we did sell it. Because the past can't be changed, these sentences are full of emotion. If only is the more dramatic version, often used in exclamations and in storytelling: 'If only she had listened to her mother!'",
+    "The structure is: wish / if only + past perfect (had + past participle). 'I wish I had taken that photo.' For negative regrets, use hadn't: 'I wish I hadn't eaten so much.' In speech, had is usually contracted: 'I wish I'd known.' For regret about past ability, we can use could have + past participle: 'I wish I could have been there for you.' The subject can be anyone: 'My dad wishes he had travelled more when he was young.'",
+    "There are a few common errors. Many learners use the past simple: 'I wish I went to the party' when they mean a past regret. Correct: 'I wish I had gone.' Others use would have: 'I wish I would have known'. This is heard in some informal American speech but it is not accepted in exams or careful English. Also, notice the shift when reporting: 'He wished he had stayed' keeps the past perfect even though wish is now in the past.",
+    "Here's a reflective exercise. Think about the last year and write three regrets, big or small: something you did, something you didn't do and something you said. Then turn each into an I wish and an if only sentence. 'I wish I'd gone to bed earlier last night. If only I hadn't watched three episodes!' Sometimes grammar practice is also a little life lesson."
+  ],
+  "uses": [
+    {"t": "Regret about actions", "d": "Wishing you hadn't done something.", "e": "I wish I hadn't shouted at my brother."},
+    {"t": "Regret about missed chances", "d": "Wishing you had done something.", "e": "I wish I had accepted that job offer in Canada."},
+    {"t": "Regret about past knowledge", "d": "Wishing you had known something earlier.", "e": "If only I'd known about the sale yesterday!"},
+    {"t": "Regret about past ability", "d": "Wish + could have + past participle.", "e": "I wish I could have helped you with the move."},
+    {"t": "Dramatic storytelling (if only)", "d": "Strong emotional regret in narratives.", "e": "If only the captain had seen the iceberg in time!"}
+  ],
+  "forms": [
+    {"k": "+", "f": "Subject + wish(es) / If only + subject + had + past participle", "e": "I wish I had brought my camera."},
+    {"k": "-", "f": "Subject + wish(es) / If only + subject + hadn't + past participle", "e": "If only I hadn't left my phone in the taxi!"},
+    {"k": "?", "f": "Do you (ever) wish + subject + had + past participle?", "e": "Do you ever wish you had studied something different?"}
+  ],
+  "table": {
+    "head": ["Past reality", "I wish ...", "If only ..."],
+    "rows": [
+      ["I didn't study.", "I wish I had studied.", "If only I had studied!"],
+      ["I ate too much.", "I wish I hadn't eaten so much.", "If only I hadn't eaten so much!"],
+      ["I didn't know.", "I wish I'd known.", "If only I'd known!"],
+      ["I couldn't come.", "I wish I could have come.", "If only I could have come!"]
+    ]
+  },
+  "signals": ["yesterday", "last night", "last year", "when I was younger", "at the time", "back then", "regret", "too late"],
+  "examples": {
+    "pos": [
+      "I wish I had learnt to play an instrument as a child.",
+      "If only I'd saved some money when I had a good salary!",
+      "She wishes she had studied abroad during university.",
+      "I wish I had taken more photos at my sister's wedding.",
+      "We wish we had booked the tickets earlier.",
+      "He wishes he had told her the truth from the beginning.",
+      "I wish I could have stayed longer in Japan."
+    ],
+    "neg": [
+      "I wish I hadn't spent so much money last weekend.",
+      "If only we hadn't missed the last train!",
+      "She wishes she hadn't cut her hair so short.",
+      "I wish I hadn't eaten that spicy curry last night.",
+      "They wish they hadn't bought such a big car.",
+      "He wishes he hadn't posted that comment online.",
+      "If only I hadn't forgotten my mum's birthday!"
+    ],
+    "q": [
+      "Do you ever wish you had chosen a different career?",
+      "Does she wish she hadn't moved to the city?",
+      "Don't you wish you had come with us to the concert?",
+      "What do you wish you had done differently at school?",
+      "Do your parents wish they had travelled more?",
+      "Which decision do you wish you hadn't made?"
+    ]
+  },
+  "mistakes": [
+    {"w": "I wish I went to the party last night.", "r": "I wish I had gone to the party last night.", "why": "Past regrets need the past perfect, not the past simple."},
+    {"w": "I wish I would have known.", "r": "I wish I had known.", "why": "Use had + past participle, not would have, after wish."},
+    {"w": "If only I didn't say that yesterday!", "r": "If only I hadn't said that yesterday!", "why": "Past regret: hadn't + past participle."},
+    {"w": "I wish I had went to university.", "r": "I wish I had gone to university.", "why": "The past participle of go is gone."},
+    {"w": "She wishes she has studied harder.", "r": "She wishes she had studied harder.", "why": "Past perfect uses had, not has."},
+    {"w": "I wish I haven't eaten so much.", "r": "I wish I hadn't eaten so much.", "why": "Use hadn't for the past perfect."},
+    {"w": "If only I had listen to you!", "r": "If only I had listened to you!", "why": "Past participle needs -ed: listened."},
+    {"w": "I wish I could came to your wedding.", "r": "I wish I could have come to your wedding.", "why": "Past ability regret: could have + past participle."},
+    {"w": "He wished he didn't sell his flat.", "r": "He wished he hadn't sold his flat.", "why": "Earlier past regret: past perfect."},
+    {"w": "I hope I had studied more.", "r": "I wish I had studied more.", "why": "Use wish, not hope, for past regrets."},
+    {"w": "I wish I had took that job.", "r": "I wish I had taken that job.", "why": "The past participle of take is taken."},
+    {"w": "If only we had book a table!", "r": "If only we had booked a table!", "why": "Past participle: booked."},
+    {"w": "I wish I'd have seen the film.", "r": "I wish I'd seen the film.", "why": "Don't add have; 'd seen = had seen."},
+    {"w": "They wish they hadn't came so late.", "r": "They wish they hadn't come so late.", "why": "The past participle of come is come."},
+    {"w": "I wish I knew about the meeting yesterday.", "r": "I wish I had known about the meeting yesterday.", "why": "Yesterday = past: use the past perfect."},
+    {"w": "Do you wish you have travelled more?", "r": "Do you wish you had travelled more?", "why": "Use had for past regrets."},
+    {"w": "If only I wouldn't have lost my wallet!", "r": "If only I hadn't lost my wallet!", "why": "Use hadn't + past participle, not wouldn't have."},
+    {"w": "I wish I had brang my umbrella.", "r": "I wish I had brought my umbrella.", "why": "The past participle of bring is brought."},
+    {"w": "She wish she had said goodbye.", "r": "She wishes she had said goodbye.", "why": "She needs wishes."},
+    {"w": "I wish I could have help you.", "r": "I wish I could have helped you.", "why": "Could have + past participle helped."}
+  ],
+  "tips": [
+    "Past regret = wish + had + V3. Present wish = wish + past simple.",
+    "Look for past time words: yesterday, last year, at the time → past perfect.",
+    "Never would have after wish: I wish I had known, not I wish I would have known.",
+    "If only + past perfect is perfect for dramatic stories and exclamations.",
+    "The wish is the opposite of what happened: I wish I had gone = I didn't go."
+  ],
+  "compare": [
+    {"a": "I wish I knew her.", "b": "I wish I had known her.", "n": "Present wish (I don't know her) vs past regret (I didn't know her then)."},
+    {"a": "I wish I hadn't eaten so much.", "b": "I wish I didn't eat so much.", "n": "Regret about one past meal vs a present habit."},
+    {"a": "I wish I had come.", "b": "I wish I could have come.", "n": "Regret about a choice vs regret about a lack of ability."}
+  ],
+  "quiz": [
+    {"q": "I wish I ___ harder for the exam last month.", "o": ["studied", "had studied", "would study", "study"], "a": 1, "why": "Past regret: past perfect."},
+    {"q": "If only I ___ that email!", "o": ["hadn't sent", "didn't send", "don't send", "won't send"], "a": 0, "why": "Past regret: hadn't + past participle."},
+    {"q": "'I wish I had gone to the concert.' Did I go?", "o": ["Yes", "Maybe", "Twice", "No"], "a": 3, "why": "The wish is the opposite of reality."},
+    {"q": "Which sentence is correct?", "o": ["I wish I would have known.", "I wish I knew yesterday.", "I wish I had known.", "I wish I have known."], "a": 2, "why": "Wish + had + past participle."},
+    {"q": "She wishes she ___ her job last year.", "o": ["hadn't quit", "didn't quit", "doesn't quit", "hasn't quit"], "a": 0, "why": "Past regret: hadn't quit."},
+    {"q": "I wish I could ___ to your party.", "o": ["came", "have come", "coming", "had come"], "a": 1, "why": "Past ability regret: could have + past participle."},
+    {"q": "If only we ___ the tickets earlier!", "o": ["bought", "buy", "had bought", "would buy"], "a": 2, "why": "If only + past perfect."},
+    {"q": "Which sentence is about the PAST?", "o": ["I wish I had a dog.", "I wish I could swim.", "I wish I were taller.", "I wish I had listened to you."], "a": 3, "why": "Past perfect = past regret."},
+    {"q": "I wish I ___ so much coffee last night. I couldn't sleep.", "o": ["hadn't drunk", "didn't drink", "haven't drunk", "wouldn't drink"], "a": 0, "why": "Past regret: hadn't drunk."},
+    {"q": "He wishes he ___ more time with his kids when they were young.", "o": ["spends", "has spent", "spent", "had spent"], "a": 3, "why": "Past regret: had spent."},
+    {"q": "Which sentence is correct?", "o": ["I wish I had took the train.", "I wish I had taken the train.", "I wish I took the train yesterday.", "I wish I would take the train yesterday."], "a": 1, "why": "Had + past participle taken."},
+    {"q": "If only I ___ my passport at home!", "o": ["haven't left", "didn't leave", "hadn't left", "wouldn't leave"], "a": 2, "why": "Past perfect negative."},
+    {"q": "I wish I ___ about the problem before. I could have helped.", "o": ["had known", "knew", "know", "have known"], "a": 0, "why": "Past regret: had known."},
+    {"q": "Do you ever wish you ___ a different subject?", "o": ["study", "had studied", "would studied", "have study"], "a": 1, "why": "Past regret: had studied."},
+    {"q": "'I wish I hadn't said that.' Did I say it?", "o": ["No", "Maybe", "Yes", "Not yet"], "a": 2, "why": "Hadn't said = I did say it."},
+    {"q": "They wish they ___ such an expensive car.", "o": ["didn't buy", "hadn't bought", "haven't bought", "don't buy"], "a": 1, "why": "Past regret: hadn't bought."},
+    {"q": "Which sentence is correct?", "o": ["If only I had listen!", "If only I listened yesterday!", "If only I would have listened!", "If only I had listened!"], "a": 3, "why": "If only + had + past participle."},
+    {"q": "I wish I ___ have been there for you.", "o": ["could", "can", "will", "had"], "a": 0, "why": "Could have + past participle."},
+    {"q": "She wished she ___ goodbye to him before he left.", "o": ["said", "says", "had said", "has said"], "a": 2, "why": "Earlier past regret: past perfect."},
+    {"q": "Which sentence is a present wish, NOT a past regret?", "o": ["I wish I'd seen it.", "I wish I hadn't gone.", "I wish I had come.", "I wish I lived nearer."], "a": 3, "why": "Past simple after wish = present wish."}
+  ],
+  "video": {
+    "hook": "Ever sent a message at 2 a.m. and regretted it at 8? There's a grammar structure for that feeling.",
+    "story": "Oliver texts his ex at 2 a.m.: 'I miss u.' At 8 a.m. he wakes up, sees the message and screams: 'I wish I hadn't sent that! If only I'd turned off my phone!' His grandma sips her tea and says, 'Darling, regret always travels in the past perfect. Had plus the third form. Now go and apologise.'",
+    "mnemonic": "Regret goes back in time: wish + had + verb number three.",
+    "outro": "Past regret? I wish / if only + had + past participle. The past can't change, but your grammar can!"
+  }
+}

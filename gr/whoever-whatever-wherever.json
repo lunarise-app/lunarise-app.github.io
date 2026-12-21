@@ -1,0 +1,495 @@
+{
+  "id": "whoever-whatever-wherever",
+  "title": "Whoever, whatever, wherever",
+  "level": "B2",
+  "cat": "Clauses",
+  "summary": "Whoever, whatever, wherever, whenever, whichever and however mean 'any person / thing / place / time that' or 'it doesn't matter who / what / where'.",
+  "teacher": [
+    "Think of a generous host who says, 'Take whatever you like, sit wherever you want, and stay for however long you need.' Or a loyal friend: 'Whatever happens, I'm on your side.' These -ever words express openness, freedom and determination. They appear everywhere, from song lyrics and film dialogue to job adverts like 'Whoever gets the job will start in May.' Using them well makes your English sound expressive and natural.",
+    "They have two closely related meanings. The first is 'any person who', 'anything that', 'any place where': 'Whoever finishes first wins a prize' means any person who finishes first. The second is 'it doesn't matter who, what or where': 'Whatever you say, I won't change my mind' means it doesn't matter what you say. In both cases, the speaker is leaving the choice completely open.",
+    "Here's the family. Whoever for people, whatever for things, wherever for places, whenever for times, whichever for a choice from a limited group, and however for manner or degree. Each one starts a clause with its own subject and verb: 'Call me whenever you're free.' 'Choose whichever colour you prefer.' With however, put the adjective or adverb straight after it: 'However hard I try, I can't remember her name.'",
+    "Now the subtle points. When the clause refers to the future, use a present tense, just like with when and if: 'Wherever you go, I'll follow you', not 'wherever you will go'. Whatever and whichever can come before a noun: 'whatever help you need', 'whichever route is quickest'. Don't confuse 'however' meaning 'no matter how' with 'however' meaning 'but'. And whomever is very formal and rare; in modern English, whoever is fine almost everywhere.",
+    "To lock these in, finish these sentences about your own life: 'Whenever I feel stressed, I...', 'Wherever I travel, I always...', 'Whatever people say, I believe...'. You'll create real, meaningful sentences and the pattern will stay with you. Whatever your level today, you're moving forward. Keep going!"
+  ],
+  "uses": [
+    {
+      "t": "Any person / thing / place that",
+      "d": "The -ever word acts as the subject or object of the sentence.",
+      "e": "Whoever broke the printer should report it."
+    },
+    {
+      "t": "It doesn't matter who / what / where",
+      "d": "The -ever clause adds a condition that changes nothing.",
+      "e": "Whatever the weather is like, we'll go hiking."
+    },
+    {
+      "t": "Whenever: every time / any time",
+      "d": "Shows repeated or flexible times.",
+      "e": "Whenever I hear this song, I think of summer."
+    },
+    {
+      "t": "Whichever: a limited choice",
+      "d": "Used when there is a fixed set of options.",
+      "e": "You can have whichever room you prefer."
+    },
+    {
+      "t": "However + adjective / adverb",
+      "d": "Means 'no matter how'.",
+      "e": "However tired you are, finish your homework."
+    },
+    {
+      "t": "Whatever + noun",
+      "d": "Means 'any ... at all'.",
+      "e": "We'll give you whatever support you need."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Whoever / whatever / wherever ... + subject + verb (present tense for future), + main clause",
+      "e": "Wherever you go, you'll find friendly people."
+    },
+    {
+      "k": "-",
+      "f": "-ever clause + negative main clause, or -ever clause with a negative verb",
+      "e": "Whatever happens, don't panic."
+    },
+    {
+      "k": "?",
+      "f": "Question + -ever clause?",
+      "e": "Can I sit wherever I want?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "Means",
+      "Example"
+    ],
+    "rows": [
+      [
+        "whoever",
+        "any person who / no matter who",
+        "Whoever calls, I'm busy."
+      ],
+      [
+        "whatever",
+        "anything that / no matter what",
+        "Do whatever you want."
+      ],
+      [
+        "wherever",
+        "any place where / no matter where",
+        "Sit wherever you like."
+      ],
+      [
+        "whenever",
+        "any time / every time",
+        "Visit whenever you can."
+      ],
+      [
+        "whichever",
+        "any one of a limited set",
+        "Take whichever you prefer."
+      ],
+      [
+        "however",
+        "no matter how",
+        "However hard it is, keep going."
+      ]
+    ]
+  },
+  "signals": [
+    "whoever",
+    "whatever",
+    "wherever",
+    "whenever",
+    "whichever",
+    "however + adjective",
+    "no matter",
+    "whatever happens",
+    "whenever you like"
+  ],
+  "examples": {
+    "pos": [
+      "Whoever wins the election will face big challenges.",
+      "You can order whatever you like from the menu.",
+      "Wherever I travel, I try a local dish.",
+      "Whenever my grandmother visits, she brings homemade bread.",
+      "Take whichever seat is free.",
+      "However busy she is, she always replies to her emails.",
+      "We'll give you whatever help you need."
+    ],
+    "neg": [
+      "Whatever you do, don't press the red button.",
+      "However hard I try, I can't wake up early.",
+      "Whoever said that wasn't telling the truth.",
+      "Wherever we looked, we couldn't find a taxi.",
+      "Whenever I call him, he doesn't answer.",
+      "Whichever option you choose, it won't be cheap.",
+      "Don't open the door, whoever knocks."
+    ],
+    "q": [
+      "Can I sit wherever I want?",
+      "Will you support me whatever I decide?",
+      "Should we invite whoever wants to come?",
+      "Can I call you whenever I need help?",
+      "Is it fine if I take whichever bus comes first?",
+      "Would you still love me however old I get?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "Wherever you will go, I'll follow you.",
+      "r": "Wherever you go, I'll follow you.",
+      "why": "Use a present tense for the future in -ever clauses."
+    },
+    {
+      "w": "Whatever you will decide, I'll support you.",
+      "r": "Whatever you decide, I'll support you.",
+      "why": "Present tense, not will, in the -ever clause."
+    },
+    {
+      "w": "However I try hard, I can't do it.",
+      "r": "However hard I try, I can't do it.",
+      "why": "However + adjective/adverb comes first."
+    },
+    {
+      "w": "Who ever finishes first gets a prize.",
+      "r": "Whoever finishes first gets a prize.",
+      "why": "Whoever is one word in this meaning."
+    },
+    {
+      "w": "Whatever happens, I will support you whatever.",
+      "r": "Whatever happens, I will support you.",
+      "why": "Use whatever only once."
+    },
+    {
+      "w": "You can sit wherever do you want.",
+      "r": "You can sit wherever you want.",
+      "why": "Use statement order without do."
+    },
+    {
+      "w": "Whoever want the last biscuit can have it.",
+      "r": "Whoever wants the last biscuit can have it.",
+      "why": "Whoever takes a singular verb."
+    },
+    {
+      "w": "Call me whatever you are free.",
+      "r": "Call me whenever you are free.",
+      "why": "For time, use whenever."
+    },
+    {
+      "w": "Whatever she goes, people recognise her.",
+      "r": "Wherever she goes, people recognise her.",
+      "why": "For places, use wherever."
+    },
+    {
+      "w": "Whoever you choose a colour, it will look nice.",
+      "r": "Whichever colour you choose, it will look nice.",
+      "why": "Use whichever + noun for a choice."
+    },
+    {
+      "w": "No matter whatever happens, stay calm.",
+      "r": "Whatever happens, stay calm.",
+      "why": "Use no matter what or whatever, not both."
+    },
+    {
+      "w": "Whenever will you need me, just call.",
+      "r": "Whenever you need me, just call.",
+      "why": "Statement order, present tense."
+    },
+    {
+      "w": "However the exam is difficult, I'll pass.",
+      "r": "However difficult the exam is, I'll pass.",
+      "why": "Put the adjective right after however."
+    },
+    {
+      "w": "Whatever people say it, I'm proud of you.",
+      "r": "Whatever people say, I'm proud of you.",
+      "why": "Whatever is the object; don't add it."
+    },
+    {
+      "w": "Whoever did this they must apologise.",
+      "r": "Whoever did this must apologise.",
+      "why": "The whoever-clause is the subject; don't add they."
+    },
+    {
+      "w": "Wherever I go there, I take my camera.",
+      "r": "Wherever I go, I take my camera.",
+      "why": "Wherever already includes the place."
+    },
+    {
+      "w": "Whomever is responsible will be punished.",
+      "r": "Whoever is responsible will be punished.",
+      "why": "Whoever is the subject of is."
+    },
+    {
+      "w": "Take whatever book do you want.",
+      "r": "Take whatever book you want.",
+      "why": "No do in the -ever clause."
+    },
+    {
+      "w": "Whichever you go, you'll find cafés.",
+      "r": "Wherever you go, you'll find cafés.",
+      "why": "Whichever is for a choice; places need wherever."
+    },
+    {
+      "w": "However much it costs it, I'll buy it.",
+      "r": "However much it costs, I'll buy it.",
+      "why": "Don't repeat it."
+    }
+  ],
+  "tips": [
+    "Match the word: who = person, what = thing, where = place, when = time, which = limited choice, how = degree.",
+    "Future meaning? Still present tense: Wherever you GO, I'll follow.",
+    "However + adjective/adverb first: However hard, however much, however fast.",
+    "Whatever / whichever can sit before a noun: whatever help, whichever train.",
+    "Swap test: if 'no matter what/who/where' fits, the -ever word fits too."
+  ],
+  "compare": [
+    {
+      "a": "Whoever wins will get £100.",
+      "b": "Whoever wins, I'll be happy.",
+      "n": "Any person who wins (subject) versus it doesn't matter who wins."
+    },
+    {
+      "a": "Take whatever you want.",
+      "b": "Take whichever you want.",
+      "n": "Whatever = anything at all; whichever = one from a limited set."
+    },
+    {
+      "a": "However hard I try, I fail.",
+      "b": "I tried hard. However, I failed.",
+      "n": "However = no matter how, versus however = but."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "___ wins the race will get a medal.",
+      "o": [
+        "Wherever",
+        "Whatever",
+        "Whoever",
+        "However"
+      ],
+      "a": 2,
+      "why": "Whoever = any person who."
+    },
+    {
+      "q": "You can sit ___ you like.",
+      "o": [
+        "wherever",
+        "whatever",
+        "whoever",
+        "however"
+      ],
+      "a": 0,
+      "why": "Wherever for places."
+    },
+    {
+      "q": "___ happens, I'll always support you.",
+      "o": [
+        "Whoever",
+        "Whatever",
+        "Whenever",
+        "Wherever"
+      ],
+      "a": 1,
+      "why": "Whatever = no matter what."
+    },
+    {
+      "q": "___ I hear this song, I feel happy.",
+      "o": [
+        "Whichever",
+        "Wherever",
+        "Whoever",
+        "Whenever"
+      ],
+      "a": 3,
+      "why": "Whenever = every time."
+    },
+    {
+      "q": "___ hard I try, I can't remember his name.",
+      "o": [
+        "Whatever",
+        "Whichever",
+        "Whenever",
+        "However"
+      ],
+      "a": 3,
+      "why": "However + adverb = no matter how."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Wherever you will go, I'll follow.",
+        "Wherever you going, I'll follow.",
+        "Wherever will you go, I'll follow.",
+        "Wherever you go, I'll follow."
+      ],
+      "a": 3,
+      "why": "Present tense for future meaning."
+    },
+    {
+      "q": "There are two routes. Take ___ is quicker.",
+      "o": [
+        "whatever",
+        "whoever",
+        "whichever",
+        "wherever"
+      ],
+      "a": 2,
+      "why": "Whichever for a limited choice."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "However the test is hard, I'll pass.",
+        "However is the test hard, I'll pass.",
+        "However hard the test is, I'll pass.",
+        "The test however hard is, I'll pass."
+      ],
+      "a": 2,
+      "why": "However + adjective + subject + verb."
+    },
+    {
+      "q": "We'll give you ___ help you need.",
+      "o": [
+        "whoever",
+        "whatever",
+        "wherever",
+        "whenever"
+      ],
+      "a": 1,
+      "why": "Whatever + noun = any help at all."
+    },
+    {
+      "q": "___ you do, don't forget your passport.",
+      "o": [
+        "Whoever",
+        "Wherever",
+        "Whatever",
+        "Whichever"
+      ],
+      "a": 2,
+      "why": "Whatever you do = it doesn't matter what you do."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Whoever wants it can take it.",
+        "Whoever want it can take it.",
+        "Whoever wanting it can take it.",
+        "Who ever wants it, he can take it."
+      ],
+      "a": 0,
+      "why": "Whoever + singular verb."
+    },
+    {
+      "q": "Call me ___ you need anything.",
+      "o": [
+        "whenever",
+        "whoever",
+        "whatever",
+        "however"
+      ],
+      "a": 0,
+      "why": "Whenever = at any time."
+    },
+    {
+      "q": "___ she goes, photographers follow her.",
+      "o": [
+        "Wherever",
+        "Whatever",
+        "Whoever",
+        "Whichever"
+      ],
+      "a": 0,
+      "why": "Wherever for places."
+    },
+    {
+      "q": "Which word means 'no matter how'?",
+      "o": [
+        "whatever",
+        "whoever",
+        "however",
+        "whichever"
+      ],
+      "a": 2,
+      "why": "However + adjective/adverb."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Whoever did this, they must pay.",
+        "Whoever did this must pay.",
+        "Whoever did this he must pay.",
+        "Who did this ever must pay."
+      ],
+      "a": 1,
+      "why": "The whoever-clause is the subject."
+    },
+    {
+      "q": "___ much it costs, I'm going to buy it.",
+      "o": [
+        "Whatever",
+        "However",
+        "Whichever",
+        "Whenever"
+      ],
+      "a": 1,
+      "why": "However much = no matter how much."
+    },
+    {
+      "q": "Don't open the door, ___ rings the bell.",
+      "o": [
+        "whoever",
+        "whatever",
+        "wherever",
+        "whichever"
+      ],
+      "a": 0,
+      "why": "Whoever = no matter who."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "No matter whatever happens, stay calm.",
+        "Whatever happens, stay calm.",
+        "Whatever will happen, stay calm.",
+        "Whatever does happen it, stay calm."
+      ],
+      "a": 1,
+      "why": "Whatever + present tense, without no matter."
+    },
+    {
+      "q": "You can choose ___ dessert you like from these three.",
+      "o": [
+        "whoever",
+        "however",
+        "wherever",
+        "whichever"
+      ],
+      "a": 3,
+      "why": "Whichever + noun from a limited group."
+    },
+    {
+      "q": "Which sentence uses however to mean 'but'?",
+      "o": [
+        "However tired I am, I exercise.",
+        "However much I eat, I'm hungry.",
+        "However hard it rains, we go out.",
+        "I was tired. However, I exercised."
+      ],
+      "a": 3,
+      "why": "Here however is a linking word meaning but."
+    }
+  ],
+  "video": {
+    "hook": "What's the most generous word in English? Hint: it ends in -ever!",
+    "story": "Meet Grandma Ever. When you visit, she says: 'Eat whatever you want, sit wherever you like, come whenever you're free, bring whoever you love, and choose whichever cake looks best!' Then she adds, 'And however late you stay, I'll make tea.' Grandma Ever never limits anyone. Her secret? Just add -ever to a question word.",
+    "mnemonic": "Add -ever to who, what, where, when: any one at all, again and again.",
+    "outro": "Whoever, whatever, wherever: any one, it doesn't matter which. And present tense for the future!"
+  }
+}

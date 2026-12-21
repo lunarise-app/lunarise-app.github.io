@@ -1,0 +1,128 @@
+{
+  "id": "a-an-the-full-rules",
+  "title": "A, an, the: full rules",
+  "level": "B1",
+  "cat": "Articles & determiners",
+  "summary": "A complete system for choosing a, an, the or no article, based on whether a noun is countable, singular or plural, specific or general, and known to the listener.",
+  "teacher": [
+    "Articles are tiny, but they carry a lot of meaning. Compare 'I'm looking for a flat' with 'I'm looking for the flat'. In the first, you are flat-hunting; in the second, you are lost and searching for one particular address. Examiners, employers and native speakers notice articles all the time, so getting them right is one of the quickest ways to sound accurate and confident.",
+    "Let's build a decision path. First question: is the noun countable or uncountable? Second: is it singular or plural? Third: does the listener know which one I mean? A singular countable noun that is new or one of many takes 'a' or 'an': 'I need a charger.' Anything the listener can identify takes 'the': 'Where's the charger?' Plural and uncountable nouns used generally take no article: 'Chargers are expensive.'",
+    "Now 'a' versus 'an'. The choice depends on sound, not spelling. Use 'an' before a vowel sound: 'an apple', 'an hour', 'an MBA'. Use 'a' before a consonant sound: 'a university', 'a European city', 'a one-way ticket'. So 'hour' starts with a silent h and gets 'an', while 'university' starts with a 'you' sound and gets 'a'. Always trust your ears.",
+    "Some patterns are worth memorising. Use 'a' for jobs and descriptions: 'She's an engineer.' Use 'a' in rates and frequencies: 'twice a week', 'fifty kilometres an hour'. Use 'the' with superlatives, ordinals, 'only', 'same', and with nouns made specific by a phrase: 'the cost of living'. Use 'the' for a whole species or invention in formal writing: 'The smartphone has changed society.' Use no article for general plurals, abstract ideas, and fixed phrases like 'by car'.",
+    "Finally, remember that context decides. The same noun can take all three options: 'I bought a coat', 'The coat was on sale', 'Coats are expensive in winter'. When you are unsure, walk through the three questions in order. With practice, the decision becomes automatic, and you will choose the right article in a fraction of a second. Keep going: this is a skill that rewards every bit of attention you give it."
+  ],
+  "uses": [
+    {"t": "A/an: one of many, first mention", "d": "A singular countable noun that is new to the listener.", "e": "I watched a documentary about whales last night."},
+    {"t": "A/an: jobs and descriptions", "d": "Saying what someone or something is.", "e": "My uncle is an electrician."},
+    {"t": "A/an: rates and frequency", "d": "Meaning 'per' or 'each'.", "e": "I go swimming three times a week."},
+    {"t": "The: specific and known", "d": "The listener knows which one, from context or previous mention.", "e": "The documentary was brilliant."},
+    {"t": "The: unique, superlatives, ordinals", "d": "Only one exists or the noun is ranked.", "e": "It's the oldest mosque in the city."},
+    {"t": "No article: general plural and uncountable", "d": "Talking about things in general.", "e": "Documentaries help people understand the world."}
+  ],
+  "forms": [
+    {"k": "+", "f": "a/an + singular countable noun; the + any noun; zero + general plural/uncountable", "e": "I adopted a kitten. The kitten loves milk."},
+    {"k": "-", "f": "Negative verb + a/an/the/zero + noun", "e": "We don't have a printer at home."},
+    {"k": "?", "f": "Question + a/an/the/zero + noun", "e": "Is there a pharmacy near the station?"}
+  ],
+  "table": {
+    "head": ["", "Singular countable", "Plural countable", "Uncountable"],
+    "rows": [
+      ["New / one of many", "a/an: a book", "zero or some: books", "zero or some: advice"],
+      ["Specific / known", "the: the book", "the: the books", "the: the advice"],
+      ["General idea", "a/the (formal): A dog is loyal.", "zero: Dogs are loyal.", "zero: Advice is free."],
+      ["Never", "book (alone)", "a books", "an advice"]
+    ]
+  },
+  "signals": ["a/an: one, any, per", "the: only, same, best, first, last", "the: of + noun", "zero: in general, most, all kinds of"],
+  "examples": {
+    "pos": [
+      "She works as an architect in a small firm.",
+      "The car we rented had a broken mirror.",
+      "My phone charges to full in an hour.",
+      "The Great Wall of China is the longest wall in the world.",
+      "We eat out about once a month.",
+      "Smartphones have changed the way people travel.",
+      "He gave me a useful piece of advice about the interview."
+    ],
+    "neg": [
+      "I don't have an umbrella, so I'll get wet.",
+      "The meeting didn't start on time.",
+      "She isn't a vegetarian, but she rarely eats meat.",
+      "Plastic bags aren't free in most shops any more.",
+      "We didn't find a parking space near the theatre.",
+      "The rent here isn't as high as in the capital.",
+      "He hasn't got a driving licence yet."
+    ],
+    "q": [
+      "Is there an ATM in the shopping centre?",
+      "Have you ever been to an opera?",
+      "Who is the best player in the team?",
+      "Do you need a lift to the airport?",
+      "How much is the train ticket to Khiva?",
+      "Do cats really need a lot of attention?"
+    ]
+  },
+  "mistakes": [
+    {"w": "I'm student at a university in Tashkent.", "r": "I'm a student at a university in Tashkent.", "why": "Jobs and roles need a or an."},
+    {"w": "She waited for an hour and a half for a bus, but a bus never came.", "r": "She waited for an hour and a half for a bus, but the bus never came.", "why": "Second mention takes the."},
+    {"w": "It takes a hour to get there.", "r": "It takes an hour to get there.", "why": "Hour starts with a vowel sound."},
+    {"w": "He studies at an university.", "r": "He studies at a university.", "why": "University starts with a 'you' consonant sound."},
+    {"w": "Can you give me an advice?", "r": "Can you give me some advice?", "why": "Advice is uncountable; it can't take an."},
+    {"w": "I bought new laptop yesterday.", "r": "I bought a new laptop yesterday.", "why": "A singular countable noun needs an article."},
+    {"w": "This is a best restaurant in town.", "r": "This is the best restaurant in town.", "why": "Superlatives take the."},
+    {"w": "I go to the gym three times the week.", "r": "I go to the gym three times a week.", "why": "Frequency uses a: per week."},
+    {"w": "The happiness is more important than the money.", "r": "Happiness is more important than money.", "why": "Abstract ideas in general take no article."},
+    {"w": "She is an European citizen.", "r": "She is a European citizen.", "why": "European starts with a 'you' sound."},
+    {"w": "We need a informations about the course.", "r": "We need some information about the course.", "why": "Information is uncountable and has no plural."},
+    {"w": "He is honest man.", "r": "He is an honest man.", "why": "Singular countable noun needs an; honest has a silent h."},
+    {"w": "What a beautiful weather!", "r": "What beautiful weather!", "why": "Weather is uncountable, so no a."},
+    {"w": "I have the headache.", "r": "I have a headache.", "why": "We say a headache, a cold, a temperature."},
+    {"w": "It's first time I've been abroad.", "r": "It's the first time I've been abroad.", "why": "Ordinals need the."},
+    {"w": "The cost of the living is rising.", "r": "The cost of living is rising.", "why": "Living here is general, so no article."},
+    {"w": "He was driving at 120 kilometres the hour.", "r": "He was driving at 120 kilometres an hour.", "why": "Speed rates use a/an meaning per."},
+    {"w": "My brother is a engineer.", "r": "My brother is an engineer.", "why": "Engineer starts with a vowel sound."},
+    {"w": "The teachers are underpaid in many countries.", "r": "Teachers are underpaid in many countries.", "why": "Teachers in general take no article."},
+    {"w": "Is this same bus we took yesterday?", "r": "Is this the same bus we took yesterday?", "why": "Same always takes the."}
+  ],
+  "tips": [
+    "Ask three questions in order: Countable? Singular? Does the listener know which one?",
+    "A or an? Listen, don't look: an hour, a university, an MP, a one-euro coin.",
+    "A = per in rates: twice a day, ten pounds an hour.",
+    "Uncountable nouns like advice, information, news, furniture and luggage never take a/an.",
+    "If you can't decide between the and zero, ask: 'Do I mean all of them in general?' If yes, drop the."
+  ],
+  "compare": [
+    {"a": "I'm looking for a flat.", "b": "I'm looking for the flat.", "n": "Any flat on the market versus one specific address you can't find."},
+    {"a": "She's a doctor.", "b": "She's the doctor who treated me.", "n": "Describing her job versus identifying a particular doctor."},
+    {"a": "Computers are useful.", "b": "The computer has transformed modern life.", "n": "General plural (everyday) versus 'the' for a whole invention (formal)."},
+    {"a": "I had a lovely lunch.", "b": "I had lunch at twelve.", "n": "A with an adjective describing one meal; zero for meals in general."}
+  ],
+  "quiz": [
+    {"q": "She's ___ honest person.", "o": ["a", "an", "the", "—"], "a": 1, "why": "Honest begins with a vowel sound (silent h)."},
+    {"q": "He wants to study at ___ university abroad.", "o": ["an", "the", "a", "—"], "a": 2, "why": "University begins with a 'you' consonant sound."},
+    {"q": "I bought a shirt and a tie. ___ shirt was cheap.", "o": ["A", "—", "An", "The"], "a": 3, "why": "Second mention takes the."},
+    {"q": "Which sentence is correct?", "o": ["Can I ask you an advice?", "Can I ask you for some advice?", "Can I ask you for an advices?", "Can I ask you a advice?"], "a": 1, "why": "Advice is uncountable."},
+    {"q": "I go jogging four times ___ week.", "o": ["a", "the", "an", "—"], "a": 0, "why": "A means per in frequencies."},
+    {"q": "___ is the key to success.", "o": ["The patience", "A patience", "Patience", "Patiences"], "a": 2, "why": "Abstract idea in general: no article."},
+    {"q": "It's ___ most beautiful city I've ever visited.", "o": ["a", "the", "an", "—"], "a": 1, "why": "Superlatives take the."},
+    {"q": "Which sentence is correct?", "o": ["My aunt is a nurse.", "My aunt is nurse.", "My aunt is the nurse in general.", "My aunt is an nurse."], "a": 0, "why": "Jobs need a/an."},
+    {"q": "Could you close ___ window? It's cold.", "o": ["a", "—", "an", "the"], "a": 3, "why": "Both speakers know which window."},
+    {"q": "We waited for ___ hour.", "o": ["a", "the", "an", "—"], "a": 2, "why": "Hour has a silent h."},
+    {"q": "Which sentence is correct?", "o": ["What a terrible weather!", "What terrible weather!", "What the terrible weather!", "What an terrible weather!"], "a": 1, "why": "Weather is uncountable."},
+    {"q": "I've got ___ terrible headache.", "o": ["the", "—", "a", "an"], "a": 2, "why": "Illnesses like headache take a."},
+    {"q": "___ cost of living in big cities is high.", "o": ["The", "A", "An", "—"], "a": 0, "why": "Of living makes cost specific."},
+    {"q": "Which sentence is correct?", "o": ["She has an one-year contract.", "She has a one-year contract.", "She has the one-years contract.", "She has one-year contract."], "a": 1, "why": "One starts with a 'w' sound, so use a."},
+    {"q": "He earns twenty pounds ___ hour.", "o": ["a", "the", "—", "an"], "a": 3, "why": "Rates use a/an; hour needs an."},
+    {"q": "___ are becoming more and more popular.", "o": ["The electric cars in general", "An electric cars", "Electric car", "Electric cars"], "a": 3, "why": "General plural: no article."},
+    {"q": "Is this ___ same charger you lent me?", "o": ["the", "a", "an", "—"], "a": 0, "why": "Same takes the."},
+    {"q": "Which sentence is correct?", "o": ["I need a furniture for my flat.", "I need some furniture for my flat.", "I need furnitures for my flat.", "I need an furniture for my flat."], "a": 1, "why": "Furniture is uncountable."},
+    {"q": "My cousin is ___ MA student.", "o": ["a", "the", "—", "an"], "a": 3, "why": "MA is pronounced 'em-ay', starting with a vowel sound."},
+    {"q": "___ man I met at the party is a famous chef.", "o": ["A", "An", "The", "—"], "a": 2, "why": "I met at the party defines which man."}
+  ],
+  "video": {
+    "hook": "Three tiny words, a, an and the, and one question decides them all. Ready to crack the code?",
+    "story": "Imagine a café. A stranger walks in: that's 'a man'. He orders, chats, and now everyone knows him: he becomes 'the man'. Later, the barista says, 'Men always order the biggest coffee', talking about all men everywhere: no article. One person, three stages: stranger, known guy, whole category.",
+    "mnemonic": "New one: a. Known one: the. All of them: free!",
+    "outro": "Countable? Singular? Known? Answer three questions and the right article chooses itself."
+  }
+}

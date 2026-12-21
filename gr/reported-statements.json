@@ -1,0 +1,490 @@
+{
+  "id": "reported-statements",
+  "title": "Reported statements",
+  "level": "B1",
+  "cat": "Reported speech",
+  "summary": "Reported statements tell someone what another person said, usually with say or tell and a tense moved one step back: 'I'm tired' becomes She said she was tired.",
+  "teacher": [
+    "How often do you pass on information? 'My boss said the meeting was cancelled.' 'Mum told me she would call later.' 'The doctor said I needed more rest.' We repeat other people's words all day long, in messages, at work and in gossip with friends. Reported speech lets you do this smoothly, without quoting every word exactly. It's one of the most practical grammar points in English.",
+    "The meaning is simple: you report the content of what someone said, not their exact words. Direct speech: Anna said, 'I love this city.' Reported speech: Anna said (that) she loved the city. Notice three changes. The quotation marks disappear. The pronoun changes from 'I' to 'she', because now you are speaking about Anna. And the verb usually moves one step back in time: 'love' becomes 'loved'. This is called backshift.",
+    "Here's the backshift chain. Present simple becomes past simple: 'I work' → he said he worked. Present continuous becomes past continuous: 'I'm working' → he was working. Present perfect and past simple become past perfect: 'I've finished' / 'I finished' → he had finished. Will becomes would, can becomes could, may becomes might, and must often becomes had to. Past perfect, would, could, should and might don't change. The word 'that' after say or tell is optional and very often left out in speech.",
+    "Now the tricky part: say and tell. 'Say' doesn't need a person: 'She said (that) she was late.' If you add a person, use 'to': 'She said to me...' 'Tell' always needs a person straight after it: 'She told me (that) she was late.' Never 'She told that...' or 'She said me...'. Also, backshift is not always necessary. If the information is still true now, or you're reporting immediately, you can keep the original tense: 'He said he lives in London' (he still does). Natives do this a lot in conversation.",
+    "Here's a great way to practise: tonight, report three things people said to you today. 'My colleague told me she was moving to Tashkent. My friend said he had passed his driving test. The shop assistant said the shoes would arrive on Friday.' Real conversations make the rules feel natural, and soon you'll report speech without even thinking about tenses."
+  ],
+  "uses": [
+    {
+      "t": "Passing on information",
+      "d": "Telling someone what another person said.",
+      "e": "Tom said he was running late."
+    },
+    {
+      "t": "Backshift of tenses",
+      "d": "Move the verb one step into the past after a past reporting verb.",
+      "e": "She said she had already eaten."
+    },
+    {
+      "t": "Say vs tell",
+      "d": "Tell + person; say (+ to person).",
+      "e": "He told me he was moving abroad."
+    },
+    {
+      "t": "No backshift for facts still true",
+      "d": "Keep the tense when the information is still true.",
+      "e": "Our teacher said the Earth goes round the Sun."
+    },
+    {
+      "t": "Present reporting verb",
+      "d": "With says or has said, the tense doesn't change.",
+      "e": "The weather forecast says it will rain tomorrow."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Subject + said (that) / told + person (that) + clause (backshifted)",
+      "e": "She told me she was learning Korean."
+    },
+    {
+      "k": "-",
+      "f": "Subject + said / told + person + (that) + negative clause",
+      "e": "He said he didn't like spicy food."
+    },
+    {
+      "k": "?",
+      "f": "What / Did + subject + say / tell + person ...?",
+      "e": "What did the doctor say about your test results?"
+    }
+  ],
+  "table": {
+    "head": [
+      "Direct speech",
+      "Reported speech"
+    ],
+    "rows": [
+      [
+        "'I work here.'",
+        "He said he worked there."
+      ],
+      [
+        "'I'm working.'",
+        "He said he was working."
+      ],
+      [
+        "'I've finished.'",
+        "He said he had finished."
+      ],
+      [
+        "'I finished.'",
+        "He said he had finished."
+      ],
+      [
+        "'I will help.'",
+        "He said he would help."
+      ],
+      [
+        "'I can swim.'",
+        "He said he could swim."
+      ],
+      [
+        "'I must go.'",
+        "He said he had to go."
+      ],
+      [
+        "'I may come.'",
+        "He said he might come."
+      ]
+    ]
+  },
+  "signals": [
+    "said",
+    "told",
+    "said that",
+    "told me that",
+    "explained",
+    "mentioned",
+    "replied",
+    "added"
+  ],
+  "examples": {
+    "pos": [
+      "Lola said she was really enjoying her new job.",
+      "My brother told me he had bought a new car.",
+      "The receptionist said the room would be ready at two.",
+      "Our guide told us we could take photos in the garden.",
+      "Dad said he had to work late on Friday.",
+      "Ahmed mentioned that he was thinking of studying in Canada.",
+      "The pilot said we might experience some turbulence."
+    ],
+    "neg": [
+      "She said she didn't have time to meet this week.",
+      "The mechanic told me he couldn't fix the car until Monday.",
+      "Jake said he hadn't seen the email.",
+      "My manager told us we wouldn't get a bonus this year.",
+      "The waiter said they weren't serving lunch any more.",
+      "Sara told me she had never been to London.",
+      "He said he wasn't feeling very well."
+    ],
+    "q": [
+      "What did she say about the new project?",
+      "Did he tell you he was leaving the company?",
+      "What exactly did the teacher tell you?",
+      "Did they say when the shop would open?",
+      "Who told you the meeting had been cancelled?",
+      "Did your parents say they would come to the graduation?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "She said me she was tired.",
+      "r": "She told me she was tired.",
+      "why": "Use tell + person, or say without a person."
+    },
+    {
+      "w": "He told that he was busy.",
+      "r": "He said that he was busy.",
+      "why": "Tell needs a person after it."
+    },
+    {
+      "w": "When I called him, he said he is working.",
+      "r": "When I called him, he said he was working.",
+      "why": "Backshift: is working becomes was working."
+    },
+    {
+      "w": "He said he will call me.",
+      "r": "He said he would call me.",
+      "why": "Will becomes would in reported speech."
+    },
+    {
+      "w": "Tom said he has finished the report.",
+      "r": "Tom said he had finished the report.",
+      "why": "Present perfect becomes past perfect."
+    },
+    {
+      "w": "She said, she was hungry.",
+      "r": "She said she was hungry.",
+      "why": "No comma after said in reported speech."
+    },
+    {
+      "w": "He said I am tired.",
+      "r": "He said he was tired.",
+      "why": "Change the pronoun and the tense."
+    },
+    {
+      "w": "She told to me that she was leaving.",
+      "r": "She told me that she was leaving.",
+      "why": "No to after tell."
+    },
+    {
+      "w": "They said they can come.",
+      "r": "They said they could come.",
+      "why": "Can becomes could."
+    },
+    {
+      "w": "He said he didn't went to school.",
+      "r": "He said he hadn't gone to school.",
+      "why": "Past simple becomes past perfect, and use the base form after did."
+    },
+    {
+      "w": "She said that she must to leave.",
+      "r": "She said that she had to leave.",
+      "why": "Must usually becomes had to, without an extra to."
+    },
+    {
+      "w": "My friend told me that he is loving the course.",
+      "r": "My friend told me that he was loving the course.",
+      "why": "Backshift the continuous form."
+    },
+    {
+      "w": "He said me the truth.",
+      "r": "He told me the truth.",
+      "why": "We tell someone the truth."
+    },
+    {
+      "w": "Anna said she visited Rome before.",
+      "r": "Anna said she had visited Rome before.",
+      "why": "Use the past perfect for an earlier action."
+    },
+    {
+      "w": "He told me he may be late.",
+      "r": "He told me he might be late.",
+      "why": "May becomes might."
+    },
+    {
+      "w": "She said that 'she was busy'.",
+      "r": "She said that she was busy.",
+      "why": "Reported speech has no quotation marks."
+    },
+    {
+      "w": "The teacher said us to be quiet.",
+      "r": "The teacher told us to be quiet.",
+      "why": "Tell + person + to-infinitive."
+    },
+    {
+      "w": "He said he doesn't liked the film.",
+      "r": "He said he didn't like the film.",
+      "why": "Backshift to didn't + base verb."
+    },
+    {
+      "w": "She told she would help.",
+      "r": "She said she would help.",
+      "why": "Tell always needs a person."
+    },
+    {
+      "w": "They said they are having been waiting for an hour.",
+      "r": "They said they had been waiting for an hour.",
+      "why": "Present perfect continuous becomes past perfect continuous."
+    }
+  ],
+  "tips": [
+    "Step back once: am → was, do → did, did → had done, will → would, can → could.",
+    "SAY something, TELL someone: said that / told me that.",
+    "Change pronouns to match the new speaker: 'I' often becomes he or she.",
+    "Drop 'that' in conversation: She said she was busy.",
+    "If it's still true, you can keep the tense: He said he lives in Rome."
+  ],
+  "compare": [
+    {
+      "a": "She said she was tired.",
+      "b": "She told me she was tired.",
+      "n": "Say has no person; tell needs a person."
+    },
+    {
+      "a": "He said he lived in Bukhara.",
+      "b": "He said he lives in Bukhara.",
+      "n": "Backshifted (neutral) versus unchanged (it's still true now)."
+    },
+    {
+      "a": "She said she had been ill.",
+      "b": "She said she was ill.",
+      "n": "Ill earlier versus ill at the time she spoke."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "'I'm hungry,' said Leo. → Leo said he ___ hungry.",
+      "o": [
+        "is",
+        "was",
+        "has been",
+        "will be"
+      ],
+      "a": 1,
+      "why": "Present simple becomes past simple."
+    },
+    {
+      "q": "She ___ me she was moving to Dubai.",
+      "o": [
+        "told",
+        "said",
+        "spoke",
+        "talked"
+      ],
+      "a": 0,
+      "why": "Tell + person."
+    },
+    {
+      "q": "'I will help you.' → He said he ___ help me.",
+      "o": [
+        "will",
+        "can",
+        "would",
+        "has"
+      ],
+      "a": 2,
+      "why": "Will becomes would."
+    },
+    {
+      "q": "'I've lost my keys.' → She said she ___ her keys.",
+      "o": [
+        "lost",
+        "has lost",
+        "was losing",
+        "had lost"
+      ],
+      "a": 3,
+      "why": "Present perfect becomes past perfect."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "He said me he was busy.",
+        "He told me he was busy.",
+        "He told he was busy.",
+        "He said to he was busy."
+      ],
+      "a": 1,
+      "why": "Tell + person + clause."
+    },
+    {
+      "q": "'I can't swim.' → Ali said he ___ swim.",
+      "o": [
+        "couldn't",
+        "can't",
+        "didn't",
+        "wouldn't"
+      ],
+      "a": 0,
+      "why": "Can becomes could."
+    },
+    {
+      "q": "'We're watching a film.' → They said they ___ a film.",
+      "o": [
+        "are watching",
+        "watched",
+        "were watching",
+        "had watched"
+      ],
+      "a": 2,
+      "why": "Present continuous becomes past continuous."
+    },
+    {
+      "q": "'I must finish this today.' → She said she ___ finish it that day.",
+      "o": [
+        "must to",
+        "has to",
+        "will",
+        "had to"
+      ],
+      "a": 3,
+      "why": "Must often becomes had to."
+    },
+    {
+      "q": "'I saw the film.' → He said he ___ the film.",
+      "o": [
+        "has seen",
+        "had seen",
+        "saw it",
+        "sees"
+      ],
+      "a": 1,
+      "why": "Past simple becomes past perfect."
+    },
+    {
+      "q": "Which sentence does NOT need backshift because the fact is still true?",
+      "o": [
+        "He said water boils at 100°C.",
+        "He said he is hungry yesterday.",
+        "He said he will come last week.",
+        "He said he can drive in 2010."
+      ],
+      "a": 0,
+      "why": "General truths can keep the present tense."
+    },
+    {
+      "q": "'I may be late.' → She said she ___ be late.",
+      "o": [
+        "may",
+        "will",
+        "might",
+        "must"
+      ],
+      "a": 2,
+      "why": "May becomes might."
+    },
+    {
+      "q": "My boss ___ that the meeting was cancelled.",
+      "o": [
+        "told",
+        "told me to",
+        "said me",
+        "said"
+      ],
+      "a": 3,
+      "why": "Say + that, without a person."
+    },
+    {
+      "q": "'I don't like coffee.' → Emma said she ___ coffee.",
+      "o": [
+        "doesn't like",
+        "didn't like",
+        "hadn't liked",
+        "don't like"
+      ],
+      "a": 1,
+      "why": "Present simple negative becomes didn't + base verb."
+    },
+    {
+      "q": "'I'm going to call Mum.' → He said he ___ call his mum.",
+      "o": [
+        "was going to",
+        "is going to",
+        "will",
+        "went to"
+      ],
+      "a": 0,
+      "why": "Am going to becomes was going to."
+    },
+    {
+      "q": "Which word can usually be left out?",
+      "o": [
+        "told",
+        "me",
+        "that",
+        "she"
+      ],
+      "a": 2,
+      "why": "That is optional after say and tell."
+    },
+    {
+      "q": "'I had already eaten.' → She said she ___ already eaten.",
+      "o": [
+        "has",
+        "have",
+        "was",
+        "had"
+      ],
+      "a": 3,
+      "why": "Past perfect doesn't change."
+    },
+    {
+      "q": "'I live in Samarkand.' → Kamila told me she ___ in Samarkand.",
+      "o": [
+        "lived",
+        "has lived",
+        "had lived",
+        "was live"
+      ],
+      "a": 0,
+      "why": "Present simple becomes past simple."
+    },
+    {
+      "q": "Which sentence is NOT correct?",
+      "o": [
+        "She said she was tired.",
+        "She told me she was tired.",
+        "She said to me she was tired.",
+        "She told she was tired."
+      ],
+      "a": 3,
+      "why": "Tell must have a person."
+    },
+    {
+      "q": "'We have been waiting for ages.' → They said they ___ for ages.",
+      "o": [
+        "have been waiting",
+        "had been waiting",
+        "were waited",
+        "waited been"
+      ],
+      "a": 1,
+      "why": "Present perfect continuous becomes past perfect continuous."
+    },
+    {
+      "q": "The app says the parcel ___ tomorrow.",
+      "o": [
+        "would arrive",
+        "had arrived",
+        "will arrive",
+        "arrived"
+      ],
+      "a": 2,
+      "why": "A present reporting verb (says) needs no backshift."
+    }
+  ],
+  "video": {
+    "hook": "Your friend tells you a secret. Now you want to tell everyone. How do you say it correctly?",
+    "story": "Imagine every sentence is standing on a staircase of time. When you report it, it walks one step down. 'I am happy' steps down to 'she was happy'. 'I will come' steps down to 'he would come'. 'I have finished' steps down to 'she had finished'. At the very bottom, past perfect just sits and rests; there's nowhere lower to go.",
+    "mnemonic": "One step back when you report it: am to was, will to would.",
+    "outro": "Say something, tell someone, and step the tense back. That's reported speech!"
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "id": "verb-to-infinitive",
+  "title": "Verb + to-infinitive",
+  "level": "A2",
+  "cat": "Verb patterns",
+  "summary": "Verbs like want, decide, hope, plan, need and promise are followed by to + base verb: I want to learn Spanish.",
+  "teacher": [
+    "Whenever you talk about your wishes, plans and decisions, you need this pattern. 'I want to travel.' 'We decided to stay.' 'She hopes to become a doctor.' These are sentences about the future, about what people intend or would like to do. Because we talk about plans and dreams all the time, this is one of the most useful patterns you can learn.",
+    "Here is a helpful idea: many verbs in this group point forward to an action that hasn't happened yet. When you want, hope, plan, decide, promise, agree, offer, refuse, learn or need to do something, the action is still ahead of you. The little word to works like an arrow pointing to the future. That makes it much easier to remember which verbs belong here.",
+    "The structure is simple. First verb in any tense, then to, then the base form of the second verb. 'I need to call my mum.' 'They have agreed to help.' 'He's learning to drive.' For the negative of the first verb, use don't, doesn't or didn't: 'I don't want to go.' If you want to make the second action negative, put not before to: 'She decided not to buy the dress.'",
+    "Now the traps. After to, always use the base verb: 'to go', never 'to going' or 'to went'. Don't add to after modal verbs: 'I can swim', not 'I can to swim'. And be careful with 'would like': it takes to as well, 'I'd like to order, please.' Finally, some common verbs in this group sound almost the same in your language but use a different pattern in English, so learn them as chunks: decide to, manage to, afford to, seem to.",
+    "Try this: write your plans for next year using want to, hope to, plan to and decide to. Read them aloud. Not only will you practise the grammar, you'll also give yourself some motivation. You can do it!"
+  ],
+  "uses": [
+    {"t": "Wishes and hopes", "d": "Want, would like, hope and wish are followed by to + verb.", "e": "I hope to visit Japan one day."},
+    {"t": "Plans and decisions", "d": "Plan, decide, intend and choose take to + verb.", "e": "We've decided to rent a flat in the city."},
+    {"t": "Promises and agreements", "d": "Promise, agree, offer and refuse take to + verb.", "e": "My brother offered to lend me his car."},
+    {"t": "Needs and abilities", "d": "Need, learn and manage take to + verb.", "e": "She finally managed to pass her driving test."},
+    {"t": "Appearance", "d": "Seem and appear are followed by to + verb.", "e": "The new manager seems to be very friendly."},
+    {"t": "Money and possibility", "d": "Afford and can't wait take to + verb.", "e": "I can't afford to buy a new phone."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Subject + verb (want, decide, hope...) + to + base verb", "e": "She wants to study medicine."},
+    {"k": "-", "f": "Subject + don't/doesn't/didn't + verb + to + base verb | Subject + verb + not to + base verb", "e": "We decided not to go out because of the rain."},
+    {"k": "?", "f": "Do/Does/Did + subject + verb + to + base verb?", "e": "Do you need to leave early today?"}
+  ],
+  "table": {
+    "head": ["", "Verbs", "Example"],
+    "rows": [
+      ["Wishes", "want, would like, hope", "I'd like to help."],
+      ["Plans", "plan, decide, intend", "They plan to marry."],
+      ["Promises", "promise, agree, offer, refuse", "He promised to call."],
+      ["Ability / need", "learn, manage, need", "I need to rest."],
+      ["Appearance", "seem, appear", "She seems to know him."],
+      ["Money", "afford", "We can't afford to wait."]
+    ]
+  },
+  "signals": ["want", "would like", "hope", "plan", "decide", "promise", "need", "learn", "agree", "afford"],
+  "examples": {
+    "pos": [
+      "I want to improve my English this year.",
+      "They've decided to open a small café.",
+      "My daughter is learning to ride a bike.",
+      "We need to buy some milk on the way home.",
+      "He promised to be more careful next time.",
+      "I'd like to book a table for two, please.",
+      "She managed to finish the project on time."
+    ],
+    "neg": [
+      "I don't want to miss the bus.",
+      "He refused to answer my question.",
+      "We can't afford to go on holiday this summer.",
+      "She decided not to accept the job offer.",
+      "They didn't agree to change the date.",
+      "You don't need to bring anything.",
+      "I promised not to tell anyone."
+    ],
+    "q": [
+      "Do you want to come to the cinema with us?",
+      "What do you hope to achieve this year?",
+      "Did she agree to help you with the move?",
+      "Where are you planning to stay in London?",
+      "Would you like to try some of this cake?",
+      "Why did he decide to leave the company?"
+    ]
+  },
+  "mistakes": [
+    {"w": "I want go home.", "r": "I want to go home.", "why": "Want is followed by to + verb."},
+    {"w": "She decided going abroad.", "r": "She decided to go abroad.", "why": "Decide takes a to-infinitive, not -ing."},
+    {"w": "We hope seeing you soon.", "r": "We hope to see you soon.", "why": "Hope is followed by to + verb."},
+    {"w": "He promised to coming early.", "r": "He promised to come early.", "why": "After to, use the base verb."},
+    {"w": "I need to went to the bank.", "r": "I needed to go to the bank.", "why": "Put the tense on the first verb; after to use the base form."},
+    {"w": "I'd like order a pizza.", "r": "I'd like to order a pizza.", "why": "Would like takes to + verb."},
+    {"w": "She can to speak Chinese.", "r": "She can speak Chinese.", "why": "No to after modal verbs."},
+    {"w": "They agreed helping us.", "r": "They agreed to help us.", "why": "Agree is followed by to + verb."},
+    {"w": "He refused paying the bill.", "r": "He refused to pay the bill.", "why": "Refuse takes a to-infinitive."},
+    {"w": "I'm learning swim.", "r": "I'm learning to swim.", "why": "Learn needs to before the verb."},
+    {"w": "We decided to not go.", "r": "We decided not to go.", "why": "Put not before to."},
+    {"w": "She seems being tired.", "r": "She seems to be tired.", "why": "Seem is followed by to + verb."},
+    {"w": "I can't afford buying a car.", "r": "I can't afford to buy a car.", "why": "Afford takes to + verb."},
+    {"w": "He wants that I help him.", "r": "He wants me to help him.", "why": "Want + person + to-infinitive, not a that-clause."},
+    {"w": "Do you plan travel next month?", "r": "Do you plan to travel next month?", "why": "Plan is followed by to + verb."},
+    {"w": "I managed finishing on time.", "r": "I managed to finish on time.", "why": "Manage takes to + verb."},
+    {"w": "She offered for help me.", "r": "She offered to help me.", "why": "Offer is followed directly by to + verb."},
+    {"w": "Did you need to called him?", "r": "Did you need to call him?", "why": "After to, use the base verb."},
+    {"w": "He wanted to goes out.", "r": "He wanted to go out.", "why": "No -s after to."},
+    {"w": "I would like to eating something.", "r": "I would like to eat something.", "why": "To + base verb, never to + -ing here."}
+  ],
+  "tips": [
+    "Think of to as an arrow pointing to the future: want to, plan to, hope to.",
+    "After to, always use the base verb: to go, to eat, to be.",
+    "Negative action? Put not before to: decided not to go.",
+    "Never use to after can, must, should or will.",
+    "Learn chunks: would like to, can't afford to, can't wait to."
+  ],
+  "compare": [
+    {"a": "I want to dance.", "b": "I enjoy dancing.", "n": "Want takes to-infinitive; enjoy takes -ing."},
+    {"a": "I didn't decide to go.", "b": "I decided not to go.", "n": "The first means no decision was made; the second means you decided to stay."}
+  ],
+  "quiz": [
+    {"q": "I want ___ a new language.", "o": ["learn", "learning", "to learn", "learned"], "a": 2, "why": "Want + to-infinitive."},
+    {"q": "She decided ___ the job.", "o": ["to take", "taking", "take", "took"], "a": 0, "why": "Decide + to-infinitive."},
+    {"q": "We hope ___ you at the party.", "o": ["seeing", "to see", "see", "saw"], "a": 1, "why": "Hope + to-infinitive."},
+    {"q": "Which sentence is correct?", "o": ["He promised to calling me.", "He promised calling me.", "He promised call me.", "He promised to call me."], "a": 3, "why": "Promise + to + base verb."},
+    {"q": "I'd like ___ a coffee, please.", "o": ["to order", "order", "ordering", "ordered"], "a": 0, "why": "Would like + to-infinitive."},
+    {"q": "They can't afford ___ a house.", "o": ["buying", "buy", "bought", "to buy"], "a": 3, "why": "Afford + to-infinitive."},
+    {"q": "Which verb is followed by to-infinitive?", "o": ["enjoy", "finish", "plan", "mind"], "a": 2, "why": "Plan + to; the others take -ing."},
+    {"q": "We decided ___ out because it was raining.", "o": ["to not go", "not to go", "not going to", "don't go"], "a": 1, "why": "Negative infinitive: not to + verb."},
+    {"q": "My son is learning ___.", "o": ["to swim", "swim", "swimming to", "swam"], "a": 0, "why": "Learn + to-infinitive."},
+    {"q": "Which sentence is correct?", "o": ["She can to drive.", "She can driving.", "She cans drive.", "She can drive."], "a": 3, "why": "Modals take the base verb without to."},
+    {"q": "He refused ___ sorry.", "o": ["saying", "to say", "say", "said"], "a": 1, "why": "Refuse + to-infinitive."},
+    {"q": "Did you manage ___ the tickets?", "o": ["get", "getting", "to get", "got"], "a": 2, "why": "Manage + to-infinitive."},
+    {"q": "Our neighbour offered ___ our cat.", "o": ["to feed", "feeding", "feed", "for feeding"], "a": 0, "why": "Offer + to-infinitive."},
+    {"q": "She seems ___ happy in her new job.", "o": ["being", "be", "is", "to be"], "a": 3, "why": "Seem + to-infinitive."},
+    {"q": "Which sentence is correct?", "o": ["I need going to the doctor.", "I need to go to the doctor.", "I need go to the doctor.", "I need to going to the doctor."], "a": 1, "why": "Need + to + base verb."},
+    {"q": "They agreed ___ us at the station.", "o": ["meeting", "meet", "to meet", "met"], "a": 2, "why": "Agree + to-infinitive."},
+    {"q": "Where do you plan ___ this summer?", "o": ["to go", "going", "go", "went"], "a": 0, "why": "Plan + to-infinitive."},
+    {"q": "I can't wait ___ my new flat.", "o": ["see", "seeing", "saw", "to see"], "a": 3, "why": "Can't wait + to-infinitive."},
+    {"q": "Which sentence is correct?", "o": ["He wants that I come.", "He wants me to come.", "He wants me come.", "He wants me coming."], "a": 1, "why": "Want + person + to-infinitive."},
+    {"q": "She wanted ___ a doctor when she was young.", "o": ["become", "becoming", "to become", "became"], "a": 2, "why": "Want + to-infinitive; the tense is on want."}
+  ],
+  "video": {
+    "hook": "Do you want to travel, hope to succeed, plan to change? Then you need one tiny word: to.",
+    "story": "Picture an archer named To. Every time someone says want, hope, plan or decide, To pulls his bow and shoots an arrow into the future, where the next action is waiting: to travel, to study, to win. Without To, the verbs just stand there, staring at a target they can never reach.",
+    "mnemonic": "Want, hope, plan, decide: to is the arrow, the future's your guide.",
+    "outro": "Plans and dreams? Use to + base verb. Shoot the arrow!"
+  }
+}

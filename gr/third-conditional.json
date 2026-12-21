@@ -1,0 +1,127 @@
+{
+  "id": "third-conditional",
+  "title": "Third conditional",
+  "level": "B1",
+  "cat": "Conditionals",
+  "summary": "The third conditional (if + past perfect, would have + past participle) imagines a different past and its result, often to express regret or relief.",
+  "teacher": [
+    "We all look back sometimes and think, 'What if?' If I had left five minutes earlier, I would have caught the train. If she hadn't helped me, I would have failed. The third conditional is the grammar of the past that never happened. You use it to talk about regrets, mistakes, lucky escapes and lessons learned, and it is very powerful for storytelling.",
+    "The meaning is always the same: we are imagining a different version of the past, which is now impossible to change. 'If I had studied, I would have passed' tells us two facts: I didn't study, and I didn't pass. Every third conditional sentence hides its real story. That is why it is perfect for regret ('If only I had listened') and for relief ('If you hadn't called, I would have missed the flight').",
+    "The structure has two parts: if + past perfect, would have + past participle. 'If you had told me, I would have helped.' In speech, both parts are contracted: 'If you'd told me, I'd have helped.' Careful: 'd can mean had in the if-clause and would in the main clause. Negatives use hadn't and wouldn't have: 'If it hadn't rained, we wouldn't have cancelled the match.' You can also use could have or might have in the result: 'If I'd known, I could have warned you.'",
+    "The classic error is using would have in both halves: 'If I would have known' is very common in American speech, but it is not considered correct in standard written English or in exams. Keep the past perfect after if. Another trap is pronunciation: native speakers say 'would have' very quickly, like 'woulda'. Never write 'would of'; it is always 'would have'.",
+    "Here's a powerful exercise: tell the story of a small chain of events from your life, then imagine it differently. 'I missed the bus, so I met my best friend at the bus stop. If I hadn't missed the bus, I wouldn't have met her.' These personal 'butterfly effect' stories make the structure meaningful, and meaningful grammar is grammar you never forget."
+  ],
+  "uses": [
+    {"t": "Regrets", "d": "Wishing the past had been different.", "e": "If I had saved more money, I could have bought that flat."},
+    {"t": "Relief and lucky escapes", "d": "Imagining a worse past that didn't happen.", "e": "If the driver hadn't stopped in time, he would have hit the dog."},
+    {"t": "Criticism", "d": "Pointing out what someone did wrong.", "e": "If you had checked the address, we wouldn't have got lost."},
+    {"t": "Explaining past results", "d": "Showing how one past event caused another.", "e": "If it hadn't snowed, the flight would have left on time."},
+    {"t": "Imagining alternative history", "d": "Speculating about big past events.", "e": "If the internet hadn't been invented, our lives would have been very different."}
+  ],
+  "forms": [
+    {"k": "+", "f": "If + subject + had + past participle, subject + would have + past participle", "e": "If I had known about the party, I would have come."},
+    {"k": "-", "f": "If + subject + hadn't + past participle, subject + wouldn't have + past participle", "e": "If she hadn't missed the bus, she wouldn't have been late."},
+    {"k": "?", "f": "What would + subject + have + past participle + if + past perfect?", "e": "What would you have done if you had lost your passport?"}
+  ],
+  "table": {
+    "head": ["", "If-clause", "Main clause"],
+    "rows": [
+      ["Tense", "past perfect (had + V3)", "would have + V3"],
+      ["Example", "If I had studied,", "I would have passed."],
+      ["Contracted", "If I'd studied,", "I'd have passed."],
+      ["Negative", "If he hadn't fallen,", "he wouldn't have lost."],
+      ["Other modals", "If we'd left earlier,", "we could / might have caught it."]
+    ]
+  },
+  "signals": ["yesterday", "last year", "if only", "luckily", "unfortunately", "in that case", "back then", "too late"],
+  "examples": {
+    "pos": [
+      "If I had set an alarm, I would have woken up on time.",
+      "If we had booked earlier, we would have got better seats.",
+      "She would have won the race if she had trained harder.",
+      "If you had asked me, I would have lent you my car.",
+      "If they had invested in that company, they would have become rich.",
+      "If I'd known you were in town, I'd have invited you for dinner.",
+      "If the weather had been better, we could have climbed the mountain."
+    ],
+    "neg": [
+      "If I hadn't gone to that party, I wouldn't have met my wife.",
+      "If he had read the contract, he wouldn't have signed it.",
+      "We wouldn't have got lost if we had used the GPS.",
+      "If you hadn't reminded me, I would have forgotten her birthday.",
+      "If the shop hadn't closed early, I wouldn't have come home empty-handed.",
+      "She wouldn't have missed the interview if her train hadn't been cancelled.",
+      "If I hadn't saved the file, I would have lost a week of work."
+    ],
+    "q": [
+      "What would you have done if you hadn't gone to university?",
+      "Would you have accepted the offer if they had paid more?",
+      "If you had been in my position, what would you have said?",
+      "Where would we have stayed if the hotel had been full?",
+      "Would she have come if we had invited her?",
+      "What would have happened if nobody had called the police?"
+    ]
+  },
+  "mistakes": [
+    {"w": "If I would have known, I would have helped.", "r": "If I had known, I would have helped.", "why": "Use the past perfect, not would have, after if."},
+    {"w": "If I had studied, I would passed.", "r": "If I had studied, I would have passed.", "why": "The result needs would have + past participle."},
+    {"w": "If she had came, she would have enjoyed it.", "r": "If she had come, she would have enjoyed it.", "why": "Past perfect uses the past participle: come."},
+    {"w": "If you told me, I would have helped you.", "r": "If you had told me, I would have helped you.", "why": "A past imaginary condition needs the past perfect."},
+    {"w": "I would of called you.", "r": "I would have called you.", "why": "Write have, never of."},
+    {"w": "If we had left earlier, we will have caught the train.", "r": "If we had left earlier, we would have caught the train.", "why": "Use would have, not will have."},
+    {"w": "If he hadn't fell, he would have won.", "r": "If he hadn't fallen, he would have won.", "why": "The past participle of fall is fallen."},
+    {"w": "If it didn't rain, we would have played.", "r": "If it hadn't rained, we would have played.", "why": "Use hadn't + past participle for the past."},
+    {"w": "What you would have done?", "r": "What would you have done?", "why": "Would goes before the subject in questions."},
+    {"w": "If I had know, I would have come.", "r": "If I had known, I would have come.", "why": "Use the past participle known."},
+    {"w": "If they had invited me, I would have went.", "r": "If they had invited me, I would have gone.", "why": "Would have + past participle gone."},
+    {"w": "If I had seen him, I would told him.", "r": "If I had seen him, I would have told him.", "why": "Don't forget have."},
+    {"w": "I wouldn't have been late if the bus has come.", "r": "I wouldn't have been late if the bus had come.", "why": "Past perfect: had come."},
+    {"w": "If you had listen to me, this wouldn't have happened.", "r": "If you had listened to me, this wouldn't have happened.", "why": "Past participle needs -ed: listened."},
+    {"w": "If I'd have known, I'd have come.", "r": "If I'd known, I'd have come.", "why": "In the if-clause, use had + past participle only."},
+    {"w": "If she had took the job, she would have moved.", "r": "If she had taken the job, she would have moved.", "why": "The past participle of take is taken."},
+    {"w": "If we hadn't hurried, we would miss the flight.", "r": "If we hadn't hurried, we would have missed the flight.", "why": "Past result: would have missed."},
+    {"w": "Would you have came if I had asked?", "r": "Would you have come if I had asked?", "why": "Would have + past participle come."},
+    {"w": "If he had been more careful, he wouldn't had the accident.", "r": "If he had been more careful, he wouldn't have had the accident.", "why": "Wouldn't have + past participle had."},
+    {"w": "If I had more time last week, I would have finished.", "r": "If I had had more time last week, I would have finished.", "why": "Past perfect of have is had had."}
+  ],
+  "tips": [
+    "Third conditional = third time travels back: had done, would have done.",
+    "Every third conditional hides the truth: If I had studied = I didn't study.",
+    "'d means had after if, and would in the result: If I'd known, I'd have come.",
+    "Say 'woulda', but always write would have, never would of.",
+    "Keep would out of the if-clause, even though you may hear it in films."
+  ],
+  "compare": [
+    {"a": "If I had money, I'd buy a car.", "b": "If I had had money, I'd have bought a car.", "n": "Second = imaginary present; third = imaginary past."},
+    {"a": "If you had called, I would have come.", "b": "If you had called, I would be there now.", "n": "Third = past result; mixed = present result of a past condition."},
+    {"a": "I didn't study, so I failed.", "b": "If I had studied, I wouldn't have failed.", "n": "The facts vs the imagined alternative past."}
+  ],
+  "quiz": [
+    {"q": "If I ___ earlier, I would have caught the bus.", "o": ["left", "had left", "would leave", "have left"], "a": 1, "why": "Past perfect after if."},
+    {"q": "If she had studied, she ___ the exam.", "o": ["would pass", "will have passed", "would have passed", "passed"], "a": 2, "why": "Would have + past participle."},
+    {"q": "Which sentence is correct?", "o": ["If I had known, I would have helped.", "If I would have known, I would have helped.", "If I knew, I would have helped.", "If I had known, I would helped."], "a": 0, "why": "If + had + V3, would have + V3."},
+    {"q": "'If I had seen the sign, I would have stopped.' Did I see the sign?", "o": ["Yes", "Maybe", "We don't know", "No"], "a": 3, "why": "The third conditional describes an unreal past."},
+    {"q": "If it ___ rained, we would have gone to the beach.", "o": ["didn't", "hadn't", "wouldn't", "hasn't"], "a": 1, "why": "Negative past perfect: hadn't."},
+    {"q": "We ___ have got lost if we had taken a map.", "o": ["wouldn't", "didn't", "hadn't", "won't"], "a": 0, "why": "Negative result: wouldn't have."},
+    {"q": "If he had ___ the truth, she would have forgiven him.", "o": ["tell", "told", "telled", "telling"], "a": 1, "why": "Past participle of tell: told."},
+    {"q": "What would you have done if you ___ the lottery?", "o": ["won", "would win", "have won", "had won"], "a": 3, "why": "Past perfect after if."},
+    {"q": "Which is the correct written form?", "o": ["I would of come.", "I would've come.", "I would of came.", "I woulda came."], "a": 1, "why": "Would've = would have; never would of."},
+    {"q": "If you had asked me, I ___ you.", "o": ["would have helped", "would helped", "had helped", "will help"], "a": 0, "why": "Would have + past participle."},
+    {"q": "In 'If I'd known, I'd have called', the first 'd means...", "o": ["would", "did", "had", "could"], "a": 2, "why": "In the if-clause, 'd = had."},
+    {"q": "If the alarm ___, I would have overslept.", "o": ["didn't ring", "doesn't ring", "wouldn't ring", "hadn't rung"], "a": 3, "why": "Past perfect negative: hadn't rung."},
+    {"q": "She could ___ the job if she had applied.", "o": ["get", "have got", "got", "had got"], "a": 1, "why": "Could have + past participle."},
+    {"q": "Which sentence expresses regret?", "o": ["If I study, I'll pass.", "If I studied, I'd pass.", "If I had studied, I would have passed.", "If you study, you pass."], "a": 2, "why": "Third conditional for past regret."},
+    {"q": "If they had ___ earlier, they would have seen the start.", "o": ["arrive", "arrived", "arriving", "arrives"], "a": 1, "why": "Had + past participle arrived."},
+    {"q": "If I hadn't met Sara, I ___ to Spain.", "o": ["wouldn't have moved", "won't move", "hadn't moved", "didn't move"], "a": 0, "why": "Wouldn't have + past participle."},
+    {"q": "Which sentence is correct?", "o": ["If we had hurried, we would caught it.", "If we hurried, we would have caught it.", "If we had hurry, we would have caught it.", "If we had hurried, we would have caught it."], "a": 3, "why": "Had + V3, would have + V3."},
+    {"q": "___ you have come if I had invited you?", "o": ["Did", "Had", "Would", "Will"], "a": 2, "why": "Question: Would you have come...?"},
+    {"q": "If I ___ more time yesterday, I would have finished.", "o": ["had", "had had", "have had", "would have"], "a": 1, "why": "Past perfect of have: had had."},
+    {"q": "If you hadn't reminded me, I ___ the meeting.", "o": ["would forget", "forgot", "will have forgotten", "would have forgotten"], "a": 3, "why": "Past result: would have forgotten."}
+  ],
+  "video": {
+    "hook": "One missed bus. One different life. What would have happened if you'd made a different choice yesterday?",
+    "story": "Jake overslept and missed his train. On the platform he met Mia, who became his wife. Years later Jake jokes: 'If I hadn't overslept, I wouldn't have met you!' Mia replies: 'And if you had set an alarm, I would have married someone with better hair.' The past can't change, but the third conditional lets us dream about it.",
+    "mnemonic": "Had done, would have done: the past that never won.",
+    "outro": "If + had + V3, would have + V3: regrets, relief and the past that never happened."
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "id": "plural-nouns-regular",
+  "title": "Plural nouns: regular",
+  "level": "A1",
+  "cat": "Basics",
+  "summary": "Most English nouns form the plural by adding -s or -es, with small spelling changes for words ending in consonant + y, -f or -fe, and some -o words.",
+  "teacher": [
+    "Think about ordering food: 'Two coffees and three sandwiches, please.' Or talking about your life: 'I have two brothers and lots of friends.' As soon as you count anything, you need plurals. The good news is that most English nouns follow a simple pattern, and once you learn a few spelling rules, you can make thousands of plurals correctly in speaking and writing.",
+    "A plural noun means more than one. In English, the basic rule is to add -s: one book, two books; one car, three cars. That is all you need for most words. But English spelling has a few small adjustments to make words easier to pronounce. These are still regular rules, so you can learn them once and use them forever.",
+    "Here are the rules step by step. Add -es after -s, -ss, -sh, -ch, -x and -z: buses, classes, dishes, watches, boxes. For consonant + y, change y to -ies: city, cities; baby, babies. But vowel + y just adds -s: day, days; key, keys. Many words ending in -f or -fe change to -ves: leaf, leaves; knife, knives; wife, wives. Some -o words add -es: potatoes, tomatoes, heroes, but many just add -s: photos, pianos, radios.",
+    "Now a few tricky points. The -es ending adds an extra syllable you can hear: box has one syllable, boxes has two. Some -f words just add -s: roofs, chefs, beliefs. Never use an apostrophe for a plural: it's 'three apples', not 'three apple's.' After numbers above one, always use the plural: 'two hours', not 'two hour.' And adjectives in English never become plural: 'red cars', not 'reds cars.'",
+    "Here's a fun challenge: go through your kitchen or your bag and make a list of everything in the plural: two knives, three cups, five keys, some potatoes, a few boxes. Say each word out loud and listen to the endings. With a little practice, plurals become automatic. Great work, you're building a really strong foundation!"
+  ],
+  "uses": [
+    {"t": "Counting", "d": "After numbers bigger than one.", "e": "I've got three meetings today."},
+    {"t": "General statements", "d": "Plurals without the talk about things in general.", "e": "Cats are very independent animals."},
+    {"t": "With quantity words", "d": "After many, a few, several, a lot of and some.", "e": "There are a lot of buses to the city centre."},
+    {"t": "With these and those", "d": "Demonstratives for plurals need plural nouns.", "e": "These boxes are really heavy."},
+    {"t": "Spelling changes", "d": "Words ending in -y, -f/-fe, -o and -s/-sh/-ch/-x change slightly.", "e": "The babies are sleeping in their cots."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Noun + -s / -es / -ies / -ves", "e": "We visited three cities in five days."},
+    {"k": "-", "f": "Subject + auxiliary + not + verb + plural noun", "e": "We don't have any tomatoes."},
+    {"k": "?", "f": "How many + plural noun ...? / Are there any + plural noun?", "e": "How many classes do you have today?"}
+  ],
+  "table": {
+    "head": ["Ending", "Rule", "Examples"],
+    "rows": [
+      ["most nouns", "+ s", "book → books, car → cars"],
+      ["-s, -ss, -sh, -ch, -x, -z", "+ es", "bus → buses, watch → watches, box → boxes"],
+      ["consonant + y", "y → ies", "city → cities, baby → babies"],
+      ["vowel + y", "+ s", "day → days, key → keys"],
+      ["-f / -fe", "→ ves (most)", "leaf → leaves, knife → knives"],
+      ["-o", "+ es or + s", "potato → potatoes, photo → photos"]
+    ]
+  },
+  "signals": ["two", "three", "many", "a few", "several", "some", "a lot of", "these", "those", "How many"],
+  "examples": {
+    "pos": [
+      "We bought two new sofas for the living room.",
+      "The shelves in the kitchen are full of glasses.",
+      "My grandmother grows tomatoes and potatoes.",
+      "There are lots of beaches near our hotel.",
+      "I visited three countries last summer.",
+      "Please put the dishes in the dishwasher.",
+      "The keys are in one of those boxes."
+    ],
+    "neg": [
+      "We don't have enough chairs for all the guests.",
+      "The shops don't sell batteries on Sundays.",
+      "I didn't take many photos at the concert.",
+      "There aren't any buses after eleven.",
+      "My parents don't like big cities.",
+      "Don't put the knives in the dishwasher.",
+      "These boots aren't waterproof."
+    ],
+    "q": [
+      "How many languages do you speak?",
+      "Are there any parties this weekend?",
+      "Do you like watching horror movies?",
+      "How many hours do you sleep?",
+      "Where did you put the matches?",
+      "Do your neighbours have any pets?"
+    ]
+  },
+  "mistakes": [
+    {"w": "I have two brother.", "r": "I have two brothers.", "why": "After numbers above one, use the plural."},
+    {"w": "There are three bus.", "r": "There are three buses.", "why": "Nouns ending in -s add -es."},
+    {"w": "I visited many citys.", "r": "I visited many cities.", "why": "Consonant + y becomes -ies."},
+    {"w": "The babys are sleeping.", "r": "The babies are sleeping.", "why": "Consonant + y becomes -ies."},
+    {"w": "Where are my keies?", "r": "Where are my keys?", "why": "Vowel + y just adds -s."},
+    {"w": "The leafs are falling.", "r": "The leaves are falling.", "why": "Leaf changes -f to -ves."},
+    {"w": "We need three knifes.", "r": "We need three knives.", "why": "Knife changes -fe to -ves."},
+    {"w": "I bought some tomatos.", "r": "I bought some tomatoes.", "why": "Tomato adds -es."},
+    {"w": "She took a lot of photoes.", "r": "She took a lot of photos.", "why": "Photo just adds -s."},
+    {"w": "I need two boxs.", "r": "I need two boxes.", "why": "Nouns ending in -x add -es."},
+    {"w": "He has five watchs.", "r": "He has five watches.", "why": "Nouns ending in -ch add -es."},
+    {"w": "I love apple's.", "r": "I love apples.", "why": "Plurals never use an apostrophe."},
+    {"w": "They are goods friends.", "r": "They are good friends.", "why": "Adjectives never take a plural -s."},
+    {"w": "Wash the dishs, please.", "r": "Wash the dishes, please.", "why": "Nouns ending in -sh add -es."},
+    {"w": "We had lunch on two different daies.", "r": "We had lunch on two different days.", "why": "Vowel + y just adds -s."},
+    {"w": "Many student are absent.", "r": "Many students are absent.", "why": "Many is followed by a plural noun."},
+    {"w": "Our neighbours have new rooves.", "r": "Our neighbours have new roofs.", "why": "Roof just adds -s."},
+    {"w": "The wifes of the players were there.", "r": "The wives of the players were there.", "why": "Wife changes to wives."},
+    {"w": "We have two class today.", "r": "We have two classes today.", "why": "Nouns ending in -ss add -es."},
+    {"w": "One of my friend lives in Paris.", "r": "One of my friends lives in Paris.", "why": "After one of, use a plural noun."}
+  ],
+  "tips": [
+    "If you can hear an extra syllable (box-es, watch-es), you need -es.",
+    "Look at the letter before y: consonant = -ies (city), vowel = -s (day).",
+    "Learn the -ves group as a team: leaf, loaf, half, knife, wife, life, shelf, wolf.",
+    "Plural = no apostrophe. Three cats, never three cat's."
+  ],
+  "compare": [
+    {"a": "one day → two days", "b": "one city → two cities", "n": "Vowel + y adds -s; consonant + y changes to -ies."},
+    {"a": "one roof → two roofs", "b": "one leaf → two leaves", "n": "Some -f words add -s; many change to -ves."},
+    {"a": "one photo → two photos", "b": "one potato → two potatoes", "n": "Some -o words add -s; others add -es."}
+  ],
+  "quiz": [
+    {"q": "I've got two ___.", "o": ["sisters", "sister", "sisteres", "sister's"], "a": 0, "why": "Most nouns add -s."},
+    {"q": "There are five ___ on the table.", "o": ["glass", "glasss", "glasses", "glassies"], "a": 2, "why": "Nouns ending in -ss add -es."},
+    {"q": "Which plural is correct?", "o": ["citys", "cities", "cityes", "citis"], "a": 1, "why": "Consonant + y becomes -ies."},
+    {"q": "Which plural is correct?", "o": ["keies", "keyes", "kies", "keys"], "a": 3, "why": "Vowel + y just adds -s."},
+    {"q": "In autumn, the ___ turn red and yellow.", "o": ["leaves", "leafs", "leafes", "leavs"], "a": 0, "why": "Leaf becomes leaves."},
+    {"q": "Can you buy some ___ for the soup?", "o": ["potatos", "potatoes", "potatoies", "potato"], "a": 1, "why": "Potato adds -es."},
+    {"q": "She showed us her holiday ___.", "o": ["photoes", "photoies", "photos", "photo's"], "a": 2, "why": "Photo just adds -s."},
+    {"q": "We need two more ___ for the cake.", "o": ["knifes", "knive", "knifs", "knives"], "a": 3, "why": "Knife becomes knives."},
+    {"q": "Which plural is correct?", "o": ["boxes", "boxs", "boxies", "boxen"], "a": 0, "why": "Nouns ending in -x add -es."},
+    {"q": "Which sentence is correct?", "o": ["I love banana's.", "I love bananas.", "I love bananaes.", "I love bananies."], "a": 1, "why": "No apostrophe for plurals."},
+    {"q": "The ___ are playing in the garden.", "o": ["babys", "babyes", "babies", "baby's"], "a": 2, "why": "Consonant + y becomes -ies."},
+    {"q": "We stayed for three ___.", "o": ["daies", "dayes", "dais", "days"], "a": 3, "why": "Vowel + y just adds -s."},
+    {"q": "Which plural is correct?", "o": ["watches", "watchs", "watchies", "watchis"], "a": 0, "why": "Nouns ending in -ch add -es."},
+    {"q": "Which sentence is correct?", "o": ["They are olds houses.", "They are old houses.", "They are olds house.", "They are old house."], "a": 1, "why": "Adjectives don't take -s; the noun does."},
+    {"q": "The ___ in the library are very tall.", "o": ["shelfs", "shelfes", "shelves", "shelvs"], "a": 2, "why": "Shelf becomes shelves."},
+    {"q": "Which plural just adds -s?", "o": ["leaf", "wife", "knife", "roof"], "a": 3, "why": "Roof becomes roofs."},
+    {"q": "How many ___ do you have today?", "o": ["lessons", "lesson", "lessones", "lesson's"], "a": 0, "why": "How many + plural noun."},
+    {"q": "Please wash the ___ after dinner.", "o": ["dishs", "dishes", "dishies", "dish's"], "a": 1, "why": "Nouns ending in -sh add -es."},
+    {"q": "Which plural is correct?", "o": ["heros", "heroies", "heroes", "hero's"], "a": 2, "why": "Hero adds -es."},
+    {"q": "Which sentence is correct?", "o": ["One of my friend is a pilot.", "One of my friends are a pilot.", "One of my friend are a pilot.", "One of my friends is a pilot."], "a": 3, "why": "One of + plural noun + singular verb."}
+  ],
+  "video": {
+    "hook": "One cat, two cats. Easy! But one city, two... what? Let's crack the plural code.",
+    "story": "Welcome to the Plural Factory. Most words ride a conveyor belt and get a simple s stamp. But hissing words like bus and box are too noisy, so they get an extra e cushion: buses, boxes. The y words meet a robot that checks the letter before y: a consonant? Swap it for ies! And the f words? They put on a v-shaped hat: leaves, knives.",
+    "mnemonic": "Add s, hiss gets es, consonant-y gets ies, and f gives you ves!",
+    "outro": "More than one? Add s, then check the ending for a little change."
+  }
+}

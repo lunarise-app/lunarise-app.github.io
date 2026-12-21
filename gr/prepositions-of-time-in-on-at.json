@@ -1,0 +1,128 @@
+{
+  "id": "prepositions-of-time-in-on-at",
+  "title": "Prepositions of time: in, on, at",
+  "level": "A1",
+  "cat": "Basics",
+  "summary": "In, on and at show when something happens: at for exact times, on for days and dates, in for longer periods like months, years and seasons.",
+  "teacher": [
+    "Every plan you make needs a time. 'Let's meet at six.' 'My birthday is on Friday.' 'We're going to Italy in July.' If you mix up these three small words, people still understand you, but you instantly sound like a beginner. Get them right, and your English sounds clean and confident. The good news: there is a simple system behind them.",
+    "Think of time as three boxes of different sizes. At is the smallest box: exact times and short moments, like at 7 o'clock, at noon, at midnight, at the weekend (in British English) and at night. On is the medium box: days and dates, like on Monday, on 5 May, on my birthday, on Christmas Day. In is the biggest box: long periods, like in June, in 2025, in summer, in the 1990s and in the morning.",
+    "Here is how to use them. Put the preposition directly before the time expression: 'The film starts at 8.30.' 'I was born on 12 March.' 'She started university in 2023.' Parts of the day use in: in the morning, in the afternoon, in the evening. But a specific day plus part of the day takes on: on Monday morning, on Friday evening. Night is special: we say at night.",
+    "Now the important exceptions. Do not use in, on or at before this, next, last, every, tomorrow, yesterday or today: 'I'll see you next week', not 'in next week'. 'We met last Monday', not 'on last Monday'. Also, Christmas alone takes at (at Christmas), but Christmas Day takes on. And in can also mean 'after a period of time': 'The bus leaves in ten minutes.'",
+    "Here's a quick daily exercise: write your diary for tomorrow with one at, one on and one in. 'I have a meeting at ten on Tuesday, and my exam is in June.' Once the three boxes are in your head, you will choose the right word automatically. You can do this!"
+  ],
+  "uses": [
+    {"t": "At + exact time", "d": "Clock times and short moments.", "e": "The meeting starts at 9.30."},
+    {"t": "On + days and dates", "d": "Days of the week, dates and special days.", "e": "My exam is on 14 June."},
+    {"t": "In + longer periods", "d": "Months, years, seasons, decades and centuries.", "e": "We moved to Leeds in 2019."},
+    {"t": "In + parts of the day", "d": "Morning, afternoon and evening.", "e": "I usually study in the evening."},
+    {"t": "No preposition", "d": "Before this, next, last, every, today, tomorrow and yesterday.", "e": "I'll call you tomorrow."},
+    {"t": "In + time from now", "d": "How long until something happens.", "e": "Dinner will be ready in twenty minutes."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Subject + verb + at / on / in + time expression", "e": "I start work at eight on weekdays."},
+    {"k": "-", "f": "Subject + auxiliary + not + verb + at / on / in + time expression", "e": "We don't have lessons on Sundays."},
+    {"k": "?", "f": "Auxiliary + subject + verb + at / on / in + time expression?", "e": "Is your birthday in April?"}
+  ],
+  "table": {
+    "head": ["at", "on", "in"],
+    "rows": [
+      ["at 7 o'clock", "on Monday", "in May"],
+      ["at noon / midnight", "on 3 July", "in 2026"],
+      ["at night", "on my birthday", "in winter"],
+      ["at the weekend", "on Christmas Day", "in the morning"],
+      ["at Christmas", "on Friday evening", "in the 1980s"],
+      ["at the moment", "on New Year's Eve", "in two hours"]
+    ]
+  },
+  "signals": ["at 6 o'clock", "at night", "on Monday", "on 1 May", "in July", "in 2030", "in the morning", "next week", "last year", "every day"],
+  "examples": {
+    "pos": [
+      "My train leaves at 7.15 every morning.",
+      "We have a team meeting on Tuesdays.",
+      "The festival takes place in August.",
+      "I always feel sleepy in the afternoon.",
+      "She was born on 2 February 2004.",
+      "The shops are very busy at Christmas.",
+      "Smartphones became popular in the 2000s."
+    ],
+    "neg": [
+      "The museum doesn't open on Mondays.",
+      "I don't drink coffee in the evening.",
+      "He can't sleep at night when it's hot.",
+      "We didn't go anywhere in the summer holidays.",
+      "The bank isn't open at lunchtime.",
+      "They don't work on public holidays.",
+      "It doesn't snow in April here."
+    ],
+    "q": [
+      "What time does the film start? At eight?",
+      "Are you free on Saturday afternoon?",
+      "Do you usually go on holiday in summer?",
+      "Is the concert on the 15th or the 16th?",
+      "Does your class finish at noon?",
+      "Were you born in the 1990s?"
+    ]
+  },
+  "mistakes": [
+    {"w": "I get up in 7 o'clock.", "r": "I get up at 7 o'clock.", "why": "Use at with clock times."},
+    {"w": "See you in Monday.", "r": "See you on Monday.", "why": "Use on with days of the week."},
+    {"w": "My birthday is at May.", "r": "My birthday is in May.", "why": "Use in with months."},
+    {"w": "She was born on 1998.", "r": "She was born in 1998.", "why": "Use in with years."},
+    {"w": "We met in 5 June.", "r": "We met on 5 June.", "why": "Use on with dates."},
+    {"w": "I'll see you on next week.", "r": "I'll see you next week.", "why": "No preposition before next."},
+    {"w": "I study in night.", "r": "I study at night.", "why": "We say at night."},
+    {"w": "He called me at the morning.", "r": "He called me in the morning.", "why": "Use in with parts of the day."},
+    {"w": "Let's meet in Friday evening.", "r": "Let's meet on Friday evening.", "why": "A day + part of the day takes on."},
+    {"w": "I visited them at last summer.", "r": "I visited them last summer.", "why": "No preposition before last."},
+    {"w": "We go skiing on winter.", "r": "We go skiing in winter.", "why": "Use in with seasons."},
+    {"w": "The party is in Christmas Day.", "r": "The party is on Christmas Day.", "why": "Use on with a specific day."},
+    {"w": "I'll finish it on tomorrow.", "r": "I'll finish it tomorrow.", "why": "No preposition before tomorrow."},
+    {"w": "The shop closes on 6 pm.", "r": "The shop closes at 6 pm.", "why": "Use at with clock times."},
+    {"w": "I go to the gym at every day.", "r": "I go to the gym every day.", "why": "No preposition before every."},
+    {"w": "The film starts at the evening.", "r": "The film starts in the evening.", "why": "In the evening, not at."},
+    {"w": "Mozart lived on the 18th century.", "r": "Mozart lived in the 18th century.", "why": "Use in with centuries."},
+    {"w": "We have lunch in noon.", "r": "We have lunch at noon.", "why": "Use at with noon and midnight."},
+    {"w": "I'm busy in this weekend.", "r": "I'm busy this weekend.", "why": "No preposition before this."},
+    {"w": "The bus comes after five minutes. (from now)", "r": "The bus comes in five minutes.", "why": "Use in for time from now."}
+  ],
+  "tips": [
+    "Three boxes: AT is tiny (a moment), ON is medium (a day), IN is big (a month, year, season).",
+    "If you can write it on a calendar square, use on.",
+    "No preposition before this, next, last, every, today, tomorrow or yesterday.",
+    "Parts of the day take in, but night takes at: in the morning, at night."
+  ],
+  "compare": [
+    {"a": "in the morning", "b": "on Monday morning", "n": "Add a specific day and in changes to on."},
+    {"a": "at Christmas", "b": "on Christmas Day", "n": "The holiday period takes at; the specific day takes on."},
+    {"a": "on time", "b": "in time", "n": "On time = punctual; in time = early enough to do something."}
+  ],
+  "quiz": [
+    {"q": "The lesson starts ___ 9 o'clock.", "o": ["in", "on", "at", "-"], "a": 2, "why": "At for clock times."},
+    {"q": "I was born ___ 2001.", "o": ["in", "on", "at", "-"], "a": 0, "why": "In for years."},
+    {"q": "We have football practice ___ Wednesdays.", "o": ["in", "at", "-", "on"], "a": 3, "why": "On for days of the week."},
+    {"q": "Let's go to the beach ___ summer.", "o": ["on", "in", "at", "-"], "a": 1, "why": "In for seasons."},
+    {"q": "I'll see you ___ next Friday.", "o": ["in", "on", "at", "-"], "a": 3, "why": "No preposition before next."},
+    {"q": "Owls hunt ___ night.", "o": ["at", "in", "on", "-"], "a": 0, "why": "We say at night."},
+    {"q": "Her birthday is ___ 23 October.", "o": ["in", "at", "on", "-"], "a": 2, "why": "On for dates."},
+    {"q": "I always read the news ___ the morning.", "o": ["on", "in", "at", "-"], "a": 1, "why": "In for parts of the day."},
+    {"q": "Which is correct?", "o": ["on Saturday night", "in Saturday night", "at Saturday night", "Saturday at night on"], "a": 0, "why": "A specific day + part of the day takes on."},
+    {"q": "The shop closes ___ midnight.", "o": ["in", "on", "-", "at"], "a": 3, "why": "At midnight, at noon."},
+    {"q": "We met ___ last year.", "o": ["in", "-", "on", "at"], "a": 1, "why": "No preposition before last."},
+    {"q": "The Beatles were famous ___ the 1960s.", "o": ["on", "at", "in", "-"], "a": 2, "why": "In for decades."},
+    {"q": "Our family gets together ___ Christmas.", "o": ["at", "in", "-", "on"], "a": 0, "why": "At Christmas (the holiday period)."},
+    {"q": "The train will arrive ___ ten minutes.", "o": ["on", "at", "after", "in"], "a": 3, "why": "In + a period of time from now."},
+    {"q": "Which is correct?", "o": ["on tomorrow", "in tomorrow", "tomorrow", "at tomorrow"], "a": 2, "why": "No preposition before tomorrow."},
+    {"q": "The exam is ___ June.", "o": ["on", "in", "at", "-"], "a": 1, "why": "In for months."},
+    {"q": "We exchanged presents ___ Christmas Day.", "o": ["on", "at", "in", "-"], "a": 0, "why": "On for a specific day."},
+    {"q": "I'm busy ___ the moment. Can I call you back?", "o": ["in", "on", "-", "at"], "a": 3, "why": "Fixed phrase: at the moment."},
+    {"q": "Which sentence is correct?", "o": ["I go swimming at every Sunday.", "I go swimming on every Sunday.", "I go swimming every Sunday.", "I go swimming in every Sunday."], "a": 2, "why": "No preposition before every."},
+    {"q": "Do you work ___ the weekend? (British English)", "o": ["in", "at", "-", "of"], "a": 1, "why": "British English says at the weekend."}
+  ],
+  "video": {
+    "hook": "Three tiny words, three boxes, and you'll never mix up English time again. Ready?",
+    "story": "Imagine three gift boxes. A tiny ring box holds a single moment: at 7 o'clock, at night. A shoebox holds one day: on Monday, on my birthday. A giant moving box holds months, years and seasons: in July, in 2030, in winter. Before you speak, just ask: how big is my time?",
+    "mnemonic": "AT a point, ON a day, IN a big stretch of time.",
+    "outro": "Tiny time, at. Day time, on. Big time, in. And nothing before next, last or every!"
+  }
+}

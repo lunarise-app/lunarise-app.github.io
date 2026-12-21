@@ -1,0 +1,127 @@
+{
+  "id": "adverbs-of-degree-quite-rather-pretty-fairly",
+  "title": "Adverbs of degree: quite, rather, pretty, fairly",
+  "level": "B1",
+  "cat": "Adjectives & adverbs",
+  "summary": "Quite, rather, pretty and fairly make adjectives and adverbs a little weaker or stronger, so you can say exactly how good, bad, big or difficult something is.",
+  "teacher": [
+    "Imagine a friend asks, 'How was the exam?' You could say 'good' or 'bad', but real life is rarely that simple. Maybe it was fairly easy, or rather difficult, or pretty stressful. These four little words let you add shades of meaning, like turning a dimmer switch instead of just switching a light on or off. Native speakers use them constantly, so learning them will make your English sound softer, more precise and much more natural.",
+    "Let's put them on a scale. Fairly is the weakest: 'The film was fairly good' means it was OK, nothing special. Quite is a little stronger: 'quite good' means good, but not excellent. Pretty means almost the same as quite, but it is informal and very common in speech: 'The party was pretty good.' Rather is the strongest of the four and often suggests 'more than I expected' or 'more than I would like': 'The hotel was rather expensive.'",
+    "Now the building rules. All four usually go before an adjective or adverb: 'fairly quickly', 'pretty cold', 'rather late'. With a noun phrase, watch the word order. We say 'quite a long journey' and 'rather a long journey', with quite and rather before a. But we say 'a fairly long journey' and 'a pretty long journey', with fairly and pretty after a. Rather can go in both places: 'a rather long journey' is also correct.",
+    "Here are the tricky points. With strong or 'extreme' adjectives like amazing, exhausted or impossible, quite means 'completely': 'You're quite right' means 100% right. Rather can be used with comparatives, but fairly and quite cannot: 'The test was rather harder than I thought', not 'quite harder'. Quite and rather can also go before some verbs: 'I quite like jazz' or 'I rather enjoyed the trip.' And remember, in British English, the way you say quite matters: a flat voice can make 'quite good' sound a bit disappointing!",
+    "My advice is simple: next time you describe your day, your food or a film, avoid plain 'very' and 'not very' for a while. Try 'fairly', 'quite', 'pretty' and 'rather' instead, and notice how much more precise you sound. Start with pretty in conversation and quite in writing, and you'll soon use all four without thinking."
+  ],
+  "uses": [
+    {"t": "Fairly: a little, moderately", "d": "The weakest; it means acceptable but not very.", "e": "My new flat is fairly small, but it's comfortable."},
+    {"t": "Quite: more than a little", "d": "Stronger than fairly but weaker than very.", "e": "The lecture was quite interesting."},
+    {"t": "Pretty: informal quite", "d": "Very common in spoken English, similar to quite.", "e": "I'm pretty tired after that run."},
+    {"t": "Rather: more than expected", "d": "Often shows surprise or that something is too much.", "e": "The train was rather crowded this morning."},
+    {"t": "Quite: completely", "d": "With extreme or absolute adjectives, quite means totally.", "e": "Your answer is quite correct."},
+    {"t": "Rather with comparatives", "d": "Rather can make a comparison stronger; fairly and quite cannot.", "e": "This route is rather shorter than the motorway."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Subject + verb + quite / rather / pretty / fairly + adjective or adverb", "e": "The interview went fairly well."},
+    {"k": "-", "f": "Subject + be + not + quite / fairly + adjective (or a negative adjective after rather / pretty)", "e": "The flat isn't quite ready yet."},
+    {"k": "?", "f": "Be / Do + subject + quite / pretty / fairly + adjective ...?", "e": "Is the hotel fairly close to the beach?"}
+  ],
+  "table": {
+    "head": ["", "Strength", "Word order with a noun", "Style"],
+    "rows": [
+      ["fairly", "weakest", "a fairly big house", "neutral"],
+      ["quite", "medium", "quite a big house", "neutral"],
+      ["pretty", "medium", "a pretty big house", "informal"],
+      ["rather", "strongest", "rather a big house / a rather big house", "slightly formal, British"]
+    ]
+  },
+  "signals": ["quite", "rather", "pretty", "fairly", "not quite", "quite a", "rather a", "a fairly", "a pretty"],
+  "examples": {
+    "pos": [
+      "The new café near the office is fairly cheap.",
+      "It was quite a long flight, so I watched three films.",
+      "Your English is getting pretty good!",
+      "The museum was rather busy, so we left early.",
+      "She speaks Spanish fairly fluently.",
+      "I quite like working from home on Fridays.",
+      "That's quite impossible; the shop closed an hour ago."
+    ],
+    "neg": [
+      "The report isn't quite finished yet.",
+      "The traffic wasn't quite as bad as we feared.",
+      "The answer isn't quite right; check the last line.",
+      "It was a rather unhelpful reply from the bank.",
+      "The water wasn't quite warm enough for swimming.",
+      "I'm not quite sure what you mean.",
+      "The instructions were rather unclear, so nobody finished on time."
+    ],
+    "q": [
+      "Is the hotel fairly close to the station?",
+      "Wasn't that a rather strange question?",
+      "Are you quite sure you locked the door?",
+      "Is your new job pretty demanding?",
+      "Was it quite a difficult decision for you?",
+      "Did the meeting finish fairly early?"
+    ]
+  },
+  "mistakes": [
+    {"w": "It was a quite long day.", "r": "It was quite a long day.", "why": "Quite goes before a, not after it."},
+    {"w": "We stayed in fairly a nice hotel.", "r": "We stayed in a fairly nice hotel.", "why": "Fairly goes after a, before the adjective."},
+    {"w": "She has pretty a big flat.", "r": "She has a pretty big flat.", "why": "Pretty goes after a, before the adjective."},
+    {"w": "The second test was quite harder.", "r": "The second test was rather harder.", "why": "Quite is not used with comparatives; rather is."},
+    {"w": "This phone is fairly better than my old one.", "r": "This phone is rather better than my old one.", "why": "Fairly cannot go with comparatives."},
+    {"w": "The film was fairly amazing.", "r": "The film was quite amazing.", "why": "Use quite, not fairly, with extreme adjectives like amazing."},
+    {"w": "I'm fairly exhausted after the marathon.", "r": "I'm quite exhausted after the marathon.", "why": "Extreme adjectives take quite (completely), not fairly."},
+    {"w": "I like quite jazz.", "r": "I quite like jazz.", "why": "Quite goes before the verb like."},
+    {"w": "I fairly like my new job.", "r": "I quite like my new job.", "why": "Fairly does not modify verbs; quite and rather do."},
+    {"w": "The exam was pretty much difficult.", "r": "The exam was pretty difficult.", "why": "Don't add much between pretty and an adjective."},
+    {"w": "The weather was rather nicely today.", "r": "The weather was rather nice today.", "why": "After be, use an adjective, not an adverb."},
+    {"w": "He drives fairly careful.", "r": "He drives fairly carefully.", "why": "To describe a verb, use an adverb after fairly."},
+    {"w": "It's a quite good idea.", "r": "It's quite a good idea.", "why": "The correct order is quite + a + adjective + noun."},
+    {"w": "I'm not fairly sure.", "r": "I'm not quite sure.", "why": "Use not quite to mean not completely."},
+    {"w": "The room was very rather cold.", "r": "The room was rather cold.", "why": "Don't combine very with rather."},
+    {"w": "It was rather a expensive meal.", "r": "It was rather an expensive meal.", "why": "Use an before a vowel sound."},
+    {"w": "The film was quite boring very.", "r": "The film was quite boring.", "why": "Use only one degree adverb, placed before the adjective."},
+    {"w": "Prices are pretty more expensive this year.", "r": "Prices are rather higher this year.", "why": "Pretty does not go with comparatives."},
+    {"w": "She sings fairly good.", "r": "She sings fairly well.", "why": "The adverb of good is well."},
+    {"w": "The task was quite a easy.", "r": "The task was quite easy.", "why": "Use quite a only before an adjective + noun."}
+  ],
+  "tips": [
+    "Remember the ladder: fairly (a bit) – quite / pretty (more) – rather (even more) – very (a lot).",
+    "Word order trick: QUITE and RATHER jump in front of a; FAIRLY and PRETTY wait behind it.",
+    "Quite + extreme adjective = completely: quite amazing, quite impossible, quite right.",
+    "Use pretty when chatting with friends and quite or fairly in emails and essays.",
+    "Only rather works with comparatives: rather better, rather more expensive."
+  ],
+  "compare": [
+    {"a": "The hotel was fairly expensive.", "b": "The hotel was rather expensive.", "n": "Fairly sounds acceptable; rather suggests it was more than you wanted to pay."},
+    {"a": "The food was quite good.", "b": "The food was quite amazing.", "n": "With a normal adjective quite means moderately; with an extreme adjective it means completely."},
+    {"a": "It's quite a big house.", "b": "It's a fairly big house.", "n": "Quite goes before a; fairly goes after a."}
+  ],
+  "quiz": [
+    {"q": "It was ___ day, so I went to bed early.", "o": ["a quite long", "quite a long", "long quite a", "a long quite"], "a": 1, "why": "Quite comes before a: quite a long day."},
+    {"q": "We stayed in ___ hotel near the beach.", "o": ["fairly a nice", "nice fairly a", "a fairly nice", "a nice fairly"], "a": 2, "why": "Fairly goes after a and before the adjective."},
+    {"q": "Which word is the weakest?", "o": ["rather", "quite", "pretty", "fairly"], "a": 3, "why": "Fairly is the weakest of the four."},
+    {"q": "Which word is the most informal?", "o": ["pretty", "rather", "fairly", "quite"], "a": 0, "why": "Pretty is common in informal spoken English."},
+    {"q": "The second exam was ___ harder than the first.", "o": ["fairly", "rather", "quite", "pretty"], "a": 1, "why": "Only rather is used with comparatives."},
+    {"q": "You're ___ right; I made a mistake.", "o": ["fairly", "pretty much", "quite", "rather"], "a": 2, "why": "Quite + right means completely right."},
+    {"q": "Which sentence is correct?", "o": ["I like quite pizza.", "I quite like pizza.", "I like pizza fairly.", "I fairly like pizza."], "a": 1, "why": "Quite can go before the verb like."},
+    {"q": "Which sentence is correct?", "o": ["She has a pretty big garden.", "She has pretty a big garden.", "She has a big pretty garden.", "She has big a pretty garden."], "a": 0, "why": "Pretty goes after a."},
+    {"q": "The view from the top was ___ amazing.", "o": ["fairly", "a fairly", "quite", "fairly a"], "a": 2, "why": "With extreme adjectives use quite, not fairly."},
+    {"q": "I'm not ___ sure what time the meeting starts.", "o": ["fairly", "pretty", "rather", "quite"], "a": 3, "why": "Not quite sure = not completely sure."},
+    {"q": "Which sentence suggests the price was a problem?", "o": ["It was rather expensive.", "It was fairly cheap.", "It was quite cheap.", "It was pretty cheap."], "a": 0, "why": "Rather often suggests 'more than I wanted'."},
+    {"q": "He speaks French ___ well.", "o": ["fairly", "a fairly", "fairly a", "quite a"], "a": 0, "why": "Fairly can modify an adverb like well."},
+    {"q": "It was ___ expensive meal.", "o": ["rather a", "quite a", "a pretty", "rather an"], "a": 3, "why": "Rather an before the vowel sound of expensive."},
+    {"q": "Which sentence is correct?", "o": ["The film was fairly better.", "The film was quite better.", "The film was rather better.", "The film was pretty better."], "a": 2, "why": "Rather is the only one that goes with comparatives."},
+    {"q": "'How was the party?' 'It was ___ good, actually. Lots of fun.'", "o": ["pretty", "pretty a", "a pretty", "prettily"], "a": 0, "why": "Pretty + adjective after be."},
+    {"q": "Which order is NOT possible?", "o": ["rather a long trip", "a rather long trip", "a quite long trip", "quite a long trip"], "a": 2, "why": "A quite long trip is wrong; quite goes before a."},
+    {"q": "She drives ___ carefully.", "o": ["fairly", "fair", "a fairly", "quite a"], "a": 0, "why": "Fairly + adverb describes how she drives."},
+    {"q": "Which sentence is correct?", "o": ["The test was pretty much difficult.", "The test was a pretty difficult.", "The test was pretty difficultly.", "The test was pretty difficult."], "a": 3, "why": "Pretty + adjective, with nothing in between."},
+    {"q": "Which means 'completely impossible'?", "o": ["fairly impossible", "pretty impossible", "quite impossible", "a bit impossible"], "a": 2, "why": "Quite + absolute adjective = completely."},
+    {"q": "I ___ enjoyed the concert, actually; it was better than I expected.", "o": ["fairly", "rather", "pretty", "very"], "a": 1, "why": "Rather can go before verbs like enjoy and shows mild surprise."}
+  ],
+  "video": {
+    "hook": "Is your coffee hot, fairly hot, quite hot, pretty hot or rather hot? English has a secret volume knob!",
+    "story": "Picture a radio with a volume knob. At 2 it's fairly loud: you can hear it. At 5 it's quite loud, or pretty loud if you're chatting with friends. At 8 it's rather loud and your neighbour knocks on the wall. Turn the knob to describe anything: your boss, your exam, your soup.",
+    "mnemonic": "Fairly's a whisper, quite and pretty speak, rather shouts, and neighbours start to squeak!",
+    "outro": "Fairly, quite, pretty, rather: four clicks on English's volume knob. Turn it with care!"
+  }
+}

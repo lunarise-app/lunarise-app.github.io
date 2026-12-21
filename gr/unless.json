@@ -1,0 +1,477 @@
+{
+  "id": "unless",
+  "title": "Unless",
+  "level": "B1",
+  "cat": "Conditionals",
+  "summary": "Unless means 'if not' or 'except if': it introduces the only condition that would stop or change the result. You'll fail unless you study.",
+  "teacher": [
+    "Imagine your boss says, 'Don't call me unless it's an emergency.' The message is clear: no calls, except in one special situation. Unless is a small word that does a big job. It replaces 'if ... not' and makes your warnings, rules and conditions sound sharper and more natural. You will see it on signs, in contracts, in emails and in everyday conversation.",
+    "The basic meaning is 'if not' or 'except if'. 'You won't get in unless you have a ticket' means 'If you don't have a ticket, you won't get in.' Unless points to the one condition that can change the result. That is why it's so common in warnings ('Unless you hurry, you'll miss the train') and in rules ('No entry unless authorised').",
+    "Grammatically, unless works like if. In real situations, use it with the zero or first conditional: 'Unless it rains, we'll eat outside.' After unless, use a present tense for the future, never will: 'unless it rains', not 'unless it will rain'. The unless-clause can go first, with a comma, or second, without one: 'I'll be there at six unless the traffic is terrible.' You can also use it with second conditionals: 'I wouldn't call you unless it were important.'",
+    "Now the tricky part: unless is already negative. So don't add another not to the same clause: 'Unless you don't study' is wrong when you mean 'If you don't study'. Also, unless and 'if not' are not always interchangeable. With an unexpected or emotional result, natives prefer 'if not': 'I'll be surprised if he doesn't come' sounds much more natural than 'unless he comes'. And in questions, 'if not' is usually more natural too. Unless is best for exceptions and conditions.",
+    "A good way to practise is to write the rules of your home, office or classroom using unless. 'Nobody eats my yoghurt unless they ask first.' 'Don't touch my desk unless you want trouble!' Funny, real rules are easy to remember, and they will train your brain to treat unless as 'except if' automatically."
+  ],
+  "uses": [
+    {
+      "t": "Warnings",
+      "d": "Something bad will happen except in one case.",
+      "e": "Unless you save your work, you'll lose it."
+    },
+    {
+      "t": "Rules and signs",
+      "d": "Prohibitions with one exception.",
+      "e": "No parking unless you have a permit."
+    },
+    {
+      "t": "Conditions and deals",
+      "d": "The only thing that changes a plan.",
+      "e": "We'll play tennis tomorrow unless it rains."
+    },
+    {
+      "t": "Threats and ultimatums",
+      "d": "Telling someone what will happen if they don't act.",
+      "e": "I'll call the police unless you leave now."
+    },
+    {
+      "t": "Afterthoughts",
+      "d": "Adding an exception at the end of a sentence.",
+      "e": "I'll meet you at the café, unless you'd prefer the park."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Unless + subject + present simple, subject + will/can + base verb",
+      "e": "Unless the bus is late, I'll be there by nine."
+    },
+    {
+      "k": "-",
+      "f": "Subject + won't/can't + base verb + unless + subject + present simple",
+      "e": "You can't join the gym unless you're over sixteen."
+    },
+    {
+      "k": "?",
+      "f": "Will/Can + subject + base verb + unless + present simple?",
+      "e": "Will they cancel the match unless the weather improves?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "With if not",
+      "With unless"
+    ],
+    "rows": [
+      [
+        "Warning",
+        "If you don't hurry, you'll be late.",
+        "Unless you hurry, you'll be late."
+      ],
+      [
+        "Rule",
+        "You can't enter if you don't have a pass.",
+        "You can't enter unless you have a pass."
+      ],
+      [
+        "Plan",
+        "We'll go if it doesn't rain.",
+        "We'll go unless it rains."
+      ],
+      [
+        "Unreal",
+        "I wouldn't ask if it weren't urgent.",
+        "I wouldn't ask unless it were urgent."
+      ]
+    ]
+  },
+  "signals": [
+    "except if",
+    "if not",
+    "only if",
+    "otherwise",
+    "or else",
+    "no ... unless"
+  ],
+  "examples": {
+    "pos": [
+      "Unless you leave now, you'll miss the last train.",
+      "I'll cook dinner tonight unless you want to order a pizza.",
+      "Unless the shop is closed, I'll buy some milk on the way home.",
+      "The meeting will start at ten unless the director is delayed.",
+      "Unless it snows, the flight will leave on time.",
+      "I'll see you on Saturday unless something urgent comes up.",
+      "Unless you water them, the tomatoes will die."
+    ],
+    "neg": [
+      "You won't pass the test unless you practise.",
+      "Don't call me after midnight unless it's an emergency.",
+      "I can't help you unless you tell me the whole story.",
+      "We won't sign the contract unless they lower the price.",
+      "She doesn't drink coffee unless she's really tired.",
+      "Visitors aren't allowed in unless they're accompanied by staff.",
+      "I wouldn't lend him money unless I trusted him completely."
+    ],
+    "q": [
+      "Would you ever lie to a friend unless you had no choice?",
+      "Why would anyone pay more unless the quality was better?",
+      "Do you ever eat fast food unless you're in a hurry?",
+      "Would you move abroad unless you had a job offer?",
+      "Do you ever use public transport unless your car is broken?",
+      "Why would he call so late unless something was wrong?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "Unless you don't hurry, you'll miss the bus.",
+      "r": "Unless you hurry, you'll miss the bus.",
+      "why": "Unless already means if not; don't add another negative."
+    },
+    {
+      "w": "Unless it will rain, we'll go out.",
+      "r": "Unless it rains, we'll go out.",
+      "why": "Use the present simple after unless, not will."
+    },
+    {
+      "w": "I'll come unless I will be busy.",
+      "r": "I'll come unless I'm busy.",
+      "why": "No will after unless."
+    },
+    {
+      "w": "You can't enter unless you don't have a ticket.",
+      "r": "You can't enter unless you have a ticket.",
+      "why": "Unless + positive verb means if ... not."
+    },
+    {
+      "w": "Unless she study, she won't pass.",
+      "r": "Unless she studies, she won't pass.",
+      "why": "She needs the -s form."
+    },
+    {
+      "w": "I'll be surprised unless he comes.",
+      "r": "I'll be surprised if he doesn't come.",
+      "why": "For surprising results, use if not, not unless."
+    },
+    {
+      "w": "Unless you help me, I would fail.",
+      "r": "Unless you help me, I'll fail.",
+      "why": "Present after unless goes with will, not would."
+    },
+    {
+      "w": "Unless you not finish on time, you won't get paid.",
+      "r": "Unless you finish on time, you won't get paid.",
+      "why": "Unless already contains the negative; use a positive verb."
+    },
+    {
+      "w": "Unless you won't pay, they'll cut off the phone.",
+      "r": "Unless you pay, they'll cut off the phone.",
+      "why": "Use a positive present verb after unless."
+    },
+    {
+      "w": "Unless he doesn't call, I'll wait here.",
+      "r": "Unless he calls, I'll wait here.",
+      "why": "No double negative with unless."
+    },
+    {
+      "w": "Don't touch it unless you know what are you doing.",
+      "r": "Don't touch it unless you know what you are doing.",
+      "why": "Use statement word order in an embedded question."
+    },
+    {
+      "w": "Unless you came early, you won't get a seat.",
+      "r": "Unless you come early, you won't get a seat.",
+      "why": "For a real future condition, use the present simple."
+    },
+    {
+      "w": "I wouldn't ask unless it is important.",
+      "r": "I wouldn't ask unless it were important.",
+      "why": "With would, use the past simple after unless."
+    },
+    {
+      "w": "Unless to have a visa, you can't travel there.",
+      "r": "Unless you have a visa, you can't travel there.",
+      "why": "Unless needs a full clause with a subject and verb."
+    },
+    {
+      "w": "Unless you study, you won't passing.",
+      "r": "Unless you study, you won't pass.",
+      "why": "After won't, use the base verb."
+    },
+    {
+      "w": "She doesn't eat meat unless it isn't organic.",
+      "r": "She doesn't eat meat unless it's organic.",
+      "why": "Unless + positive: except if it is organic."
+    },
+    {
+      "w": "Unless the weather is good, we will have a picnic.",
+      "r": "Unless the weather is bad, we will have a picnic.",
+      "why": "Check the logic: unless introduces the exception."
+    },
+    {
+      "w": "Unless you're not over 18, you can't vote.",
+      "r": "Unless you're over 18, you can't vote.",
+      "why": "Remove not; unless is already negative."
+    },
+    {
+      "w": "Unless I'll finish early, I won't come.",
+      "r": "Unless I finish early, I won't come.",
+      "why": "Present simple after unless."
+    },
+    {
+      "w": "The door won't open unless you pressing the button.",
+      "r": "The door won't open unless you press the button.",
+      "why": "Unless + subject + present simple."
+    }
+  ],
+  "tips": [
+    "Unless = if not = except if. Test it: replace unless with if not and check the meaning.",
+    "Unless is already negative: never unless + don't.",
+    "No will after unless: unless it rains, not unless it will rain.",
+    "Think of unless as the 'only escape route' from the result.",
+    "For surprising or emotional results, use if not instead: I'll be sad if you don't come."
+  ],
+  "compare": [
+    {
+      "a": "If you don't study, you'll fail.",
+      "b": "Unless you study, you'll fail.",
+      "n": "Same meaning; unless is shorter and sharper."
+    },
+    {
+      "a": "I'll go if it doesn't rain.",
+      "b": "I'll go unless it rains.",
+      "n": "Equal meaning: rain is the only thing that stops me."
+    },
+    {
+      "a": "I'll be upset if you don't come.",
+      "b": "I'll come unless I'm ill.",
+      "n": "Use if not for emotional results; unless for an exception."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Unless you ___, you'll be late.",
+      "o": [
+        "don't hurry",
+        "hurry",
+        "will hurry",
+        "hurried"
+      ],
+      "a": 1,
+      "why": "Unless + positive present simple."
+    },
+    {
+      "q": "Unless means...",
+      "o": [
+        "because",
+        "although",
+        "if not",
+        "as soon as"
+      ],
+      "a": 2,
+      "why": "Unless = if not / except if."
+    },
+    {
+      "q": "We'll have a barbecue unless it ___.",
+      "o": [
+        "will rain",
+        "doesn't rain",
+        "rained",
+        "rains"
+      ],
+      "a": 3,
+      "why": "Present simple after unless."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Unless you study, you'll fail.",
+        "Unless you don't study, you'll fail.",
+        "Unless you will study, you'll fail.",
+        "Unless you studied, you'll fail."
+      ],
+      "a": 0,
+      "why": "Unless + present simple positive."
+    },
+    {
+      "q": "You can't drive ___ you have a licence.",
+      "o": [
+        "if",
+        "unless",
+        "when",
+        "because"
+      ],
+      "a": 1,
+      "why": "Except if you have a licence."
+    },
+    {
+      "q": "'Unless you pay, you can't enter' means...",
+      "o": [
+        "If you pay, you can't enter.",
+        "If you don't pay, you can enter.",
+        "If you don't pay, you can't enter.",
+        "You must not pay."
+      ],
+      "a": 2,
+      "why": "Unless = if not."
+    },
+    {
+      "q": "I won't go to the party unless Sara ___ too.",
+      "o": [
+        "goes",
+        "go",
+        "will go",
+        "doesn't go"
+      ],
+      "a": 0,
+      "why": "Sara + goes, present simple."
+    },
+    {
+      "q": "Which is more natural?",
+      "o": [
+        "I'll be surprised unless she wins.",
+        "I'll surprised if she not wins.",
+        "Unless she won't win, I'll be surprised.",
+        "I'll be surprised if she doesn't win."
+      ],
+      "a": 3,
+      "why": "For emotional results, use if not."
+    },
+    {
+      "q": "Don't open the door unless you ___ who it is.",
+      "o": [
+        "don't know",
+        "know",
+        "will know",
+        "knew"
+      ],
+      "a": 1,
+      "why": "Unless + positive present."
+    },
+    {
+      "q": "I wouldn't call you unless it ___ urgent.",
+      "o": [
+        "is",
+        "will be",
+        "were",
+        "has been"
+      ],
+      "a": 2,
+      "why": "Unreal: wouldn't + unless + past simple."
+    },
+    {
+      "q": "Unless the price ___, we won't buy it.",
+      "o": [
+        "goes down",
+        "won't go down",
+        "doesn't go down",
+        "went down"
+      ],
+      "a": 0,
+      "why": "Unless + positive present simple."
+    },
+    {
+      "q": "Rewrite with unless: 'If you don't leave, I'll call security.'",
+      "o": [
+        "Unless you don't leave, I'll call security.",
+        "Unless you leave, I won't call security.",
+        "Unless you will leave, I'll call security.",
+        "Unless you leave, I'll call security."
+      ],
+      "a": 3,
+      "why": "Unless replaces if ... not."
+    },
+    {
+      "q": "Which sentence contains a mistake?",
+      "o": [
+        "Unless it's cold, we'll walk.",
+        "Unless you don't ask, he won't help.",
+        "He won't help unless you ask.",
+        "Unless you ask, he won't help."
+      ],
+      "a": 1,
+      "why": "Unless + don't is a double negative."
+    },
+    {
+      "q": "She never eats breakfast unless she ___ hungry.",
+      "o": [
+        "is",
+        "isn't",
+        "will be",
+        "be"
+      ],
+      "a": 0,
+      "why": "Zero conditional with unless: present simple."
+    },
+    {
+      "q": "Unless you save the document, you ___ it.",
+      "o": [
+        "lose",
+        "lost",
+        "will lose",
+        "would lose"
+      ],
+      "a": 2,
+      "why": "First conditional result: will lose."
+    },
+    {
+      "q": "Which word can replace 'unless' in 'Unless you apologise, she won't forgive you'?",
+      "o": [
+        "If",
+        "Because",
+        "When",
+        "If ... not"
+      ],
+      "a": 3,
+      "why": "If you don't apologise..."
+    },
+    {
+      "q": "No entry ___ authorised.",
+      "o": [
+        "if",
+        "unless",
+        "so",
+        "until to"
+      ],
+      "a": 1,
+      "why": "A sign: no entry except if authorised."
+    },
+    {
+      "q": "Unless you ___ a jacket, you'll be cold.",
+      "o": [
+        "take",
+        "won't take",
+        "don't take",
+        "took"
+      ],
+      "a": 0,
+      "why": "Unless + positive present simple."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "I'll come unless I will be ill.",
+        "I'll come unless I'm not ill.",
+        "I'll come unless I'm ill.",
+        "I come unless I would be ill."
+      ],
+      "a": 2,
+      "why": "Unless + present simple, positive."
+    },
+    {
+      "q": "The dog won't bite unless you ___ it.",
+      "o": [
+        "don't annoy",
+        "will annoy",
+        "annoying",
+        "annoy"
+      ],
+      "a": 3,
+      "why": "Unless + present simple positive."
+    }
+  ],
+  "video": {
+    "hook": "Unless you watch this, you'll keep making a double-negative mistake. Did you notice what 'unless' just did?",
+    "story": "Unless is a bouncer at a club. His rule: 'Nobody gets in unless they have a golden ticket.' One guy shouts, 'Unless I don't have a ticket, let me in!' The bouncer frowns: 'I already carry the NOT, my friend. Give me a yes and show me the ticket.' Unless only works with a positive verb.",
+    "mnemonic": "Unless means 'if not' — so don't add another not!",
+    "outro": "Unless = if not. Present tense after it, no extra not. Simple and sharp."
+  }
+}

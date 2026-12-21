@@ -1,0 +1,128 @@
+{
+  "id": "the-adjective-the-rich-the-young",
+  "title": "The + adjective: the rich, the young",
+  "level": "C1",
+  "cat": "Nouns & pronouns",
+  "summary": "The + adjective can act as a plural noun for a whole group of people (the rich, the elderly, the unemployed) or, less often, for an abstract idea (the unknown).",
+  "teacher": [
+    "Open any serious newspaper or IELTS essay and you will meet phrases like 'the gap between the rich and the poor' or 'services for the elderly'. This compact structure lets you talk about entire social groups with elegance and precision, which is exactly what high-level writing and debate require. Using it correctly is a clear marker of advanced English, so it deserves your careful attention.",
+    "The core meaning is 'all people who are X, considered as a group'. The young means young people in general; the homeless means people without homes; the disabled means disabled people as a category. There is also a second, more abstract use: the + adjective can name a quality or concept, as in 'a fascination with the supernatural' or 'fear of the unknown'. In that case the phrase is singular in meaning.",
+    "Grammatically, the group use behaves like a plural noun. It takes a plural verb ('The rich are getting richer'), plural pronouns ('the poor and their children'), and it never takes -s: we say the poor, never the poors. Crucially, you need the article. 'Poor need help' is wrong; 'The poor need help' is right. Adjectives can also be modified by adverbs: the very rich, the extremely poor, the newly qualified, the chronically ill.",
+    "Now the subtle points. You cannot use this structure for one individual: 'a rich' or 'the rich bought a house' (meaning one person) is impossible; say 'a rich man' or 'a wealthy investor'. Nationality words ending in -sh, -ch, -ss and -ese work the same way: the British, the French, the Swiss, the Japanese. Be aware of sensitivity too: many writers now prefer people-first language, such as 'older people' or 'people with disabilities', because labels like the disabled can sound reductive in some contexts.",
+    "My suggestion for mastery: take an essay topic, such as inequality or healthcare, and write a paragraph that uses at least four of these group nouns accurately, paying attention to plural verbs. Then decide where a people-first alternative might sound more respectful. That combination of grammatical control and stylistic judgement is precisely what C1 examiners reward. You are well on your way."
+  ],
+  "uses": [
+    {"t": "Social and economic groups", "d": "The + adjective = all people with that characteristic.", "e": "The government has promised to cut taxes for the low-paid."},
+    {"t": "Age and health groups", "d": "Common with young, old, elderly, sick, injured, disabled.", "e": "Volunteers deliver hot meals to the elderly every weekend."},
+    {"t": "Nationalities in -sh, -ch, -ss, -ese", "d": "The + nationality adjective refers to the whole nation.", "e": "The Dutch are famous for cycling everywhere."},
+    {"t": "Modified adjectives", "d": "An adverb can come before the adjective.", "e": "The extremely wealthy often avoid paying their fair share."},
+    {"t": "Abstract qualities", "d": "The + adjective as a singular concept.", "e": "Many people are drawn to the mysterious and the unexplained."}
+  ],
+  "forms": [
+    {"k": "+", "f": "The + adjective + plural verb", "e": "The unemployed are entitled to free training courses."},
+    {"k": "-", "f": "The + adjective + aren't / don't + verb", "e": "The young don't always trust traditional media."},
+    {"k": "?", "f": "Are / Do + the + adjective + ...?", "e": "Do the poor really benefit from these reforms?"}
+  ],
+  "table": {
+    "head": ["", "Correct", "Incorrect"],
+    "rows": [
+      ["Group (plural)", "The rich are powerful.", "The rich is powerful."],
+      ["No -s", "the poor", "the poors"],
+      ["Article needed", "The homeless need shelter.", "Homeless need shelter."],
+      ["One person", "a rich woman", "a rich"],
+      ["Nationality", "the French, the Swiss", "the Frenches"],
+      ["Abstract", "the unknown (singular)", "the unknowns is"]
+    ]
+  },
+  "signals": ["the rich", "the poor", "the young", "the elderly", "the homeless", "the unemployed", "the sick", "the injured", "the British", "the unknown"],
+  "examples": {
+    "pos": [
+      "The young are often more open to new technology.",
+      "The injured were taken to hospital by helicopter.",
+      "This charity provides free legal advice for the homeless.",
+      "The British are known for queuing patiently.",
+      "The gap between the rich and the poor has widened in recent decades.",
+      "Modern cities must be designed with the disabled in mind.",
+      "Fear of the unknown keeps many people from changing careers."
+    ],
+    "neg": [
+      "The elderly are not always comfortable with online banking.",
+      "The poor don't have the same access to good schools.",
+      "The super-rich are rarely affected by rising food prices.",
+      "The wounded weren't able to leave the area until the next morning.",
+      "The French don't usually eat dinner before eight o'clock.",
+      "The newly arrived aren't given enough support with housing.",
+      "The long-term unemployed don't always receive the training they need."
+    ],
+    "q": [
+      "Are the rich paying enough tax?",
+      "What can be done to help the homeless during winter?",
+      "Do the elderly in your country usually live with their families?",
+      "Why are the young less likely to buy houses today?",
+      "Have the injured been identified yet?",
+      "How do the Japanese celebrate the New Year?"
+    ]
+  },
+  "mistakes": [
+    {"w": "The rich is getting richer.", "r": "The rich are getting richer.", "why": "The + adjective for a group takes a plural verb."},
+    {"w": "The poors need more support.", "r": "The poor need more support.", "why": "The adjective never takes -s."},
+    {"w": "Homeless need somewhere warm to sleep.", "r": "The homeless need somewhere warm to sleep.", "why": "The group meaning requires the article the."},
+    {"w": "I met a rich at the party.", "r": "I met a rich man at the party.", "why": "For one person, use adjective + noun."},
+    {"w": "The elderly has special needs.", "r": "The elderly have special needs.", "why": "Plural meaning, plural verb."},
+    {"w": "The young people is the future.", "r": "The young are the future.", "why": "Either the young or young people, with a plural verb."},
+    {"w": "The unemployeds were offered new courses.", "r": "The unemployed were offered new courses.", "why": "No plural -s on the adjective."},
+    {"w": "The French is very proud of their food.", "r": "The French are very proud of their food.", "why": "Nationality groups take plural verbs."},
+    {"w": "The Frenches love cheese.", "r": "The French love cheese.", "why": "Nationalities in -ch don't add -s."},
+    {"w": "A disabled was helped onto the train.", "r": "A disabled passenger was helped onto the train.", "why": "The structure can't refer to one individual."},
+    {"w": "Society should protect the weak and poor's rights.", "r": "Society should protect the rights of the weak and the poor.", "why": "Avoid the possessive 's with these group nouns; use of."},
+    {"w": "The sick needs good healthcare.", "r": "The sick need good healthcare.", "why": "Group meaning is plural."},
+    {"w": "The extreme rich own most of the land.", "r": "The extremely rich own most of the land.", "why": "Use an adverb to modify the adjective."},
+    {"w": "The wealthy and powerful has too much influence.", "r": "The wealthy and powerful have too much influence.", "why": "A plural group noun needs a plural verb."},
+    {"w": "The Swiss is famous for its watches.", "r": "Switzerland is famous for its watches.", "why": "The Swiss means the people (plural); use the country for its."},
+    {"w": "Fear of unknown stops many people.", "r": "Fear of the unknown stops many people.", "why": "The abstract use also needs the."},
+    {"w": "The Chinese has a long history.", "r": "The Chinese have a long history.", "why": "The Chinese (the people) takes a plural verb."},
+    {"w": "Young is always in a hurry.", "r": "The young are always in a hurry.", "why": "Use the + adjective and a plural verb."},
+    {"w": "The blind uses special devices to read.", "r": "The blind use special devices to read.", "why": "Plural verb after the + adjective for people."},
+    {"w": "The government helps the poor people and the riches equally.", "r": "The government helps the poor and the rich equally.", "why": "Don't add -s to rich; keep the parallel structure."}
+  ],
+  "tips": [
+    "Think 'the + adjective = all the ... people': the poor = all poor people, so the verb is plural.",
+    "No article, no group: the homeless, never just homeless.",
+    "Never add -s: the poor, the young, the Japanese.",
+    "For one person, add a noun: a young woman, an elderly man.",
+    "In sensitive contexts, consider people-first alternatives such as older people or people experiencing homelessness."
+  ],
+  "compare": [
+    {"a": "The poor need better housing.", "b": "Poor people need better housing.", "n": "Same meaning; the + adjective sounds more formal and general."},
+    {"a": "The British drink a lot of tea.", "b": "The British Museum is free.", "n": "The British alone = the people; followed by a noun it is just an adjective."},
+    {"a": "The unknown frightens many people.", "b": "The unemployed need retraining.", "n": "Abstract concept = singular verb; group of people = plural verb."}
+  ],
+  "quiz": [
+    {"q": "The rich ___ more influence than ever before.", "o": ["has", "have", "is having", "haves"], "a": 1, "why": "The + adjective for people takes a plural verb."},
+    {"q": "Which sentence is correct?", "o": ["Elderly need more care.", "The elderlies need more care.", "The elderly need more care.", "The elderly needs more care."], "a": 2, "why": "Article + no -s + plural verb."},
+    {"q": "I saw ___ sitting outside the station.", "o": ["a homeless", "the homeless man", "homeless", "homelesses"], "a": 1, "why": "One individual needs a noun after the adjective."},
+    {"q": "The ___ are famous for their chocolate and their watches.", "o": ["Swiss", "Swisses", "Switzerland", "Swiss's"], "a": 0, "why": "The Swiss = the people; no -s."},
+    {"q": "Which sentence is correct?", "o": ["The poors are struggling.", "Poor are struggling.", "The poor is struggling.", "The poor are struggling."], "a": 3, "why": "The poor + plural verb."},
+    {"q": "The ___ rich pay very little tax in some countries.", "o": ["extreme", "extremely", "extremes", "most extreme"], "a": 1, "why": "An adverb modifies the adjective."},
+    {"q": "Fear of ___ prevents many people from taking risks.", "o": ["unknown", "the unknowns", "the unknown", "an unknown"], "a": 2, "why": "Abstract use: the unknown."},
+    {"q": "Which sentence is correct?", "o": ["The Dutch are excellent cyclists.", "The Dutches are excellent cyclists.", "The Dutch is an excellent cyclist.", "Dutch are excellent cyclists."], "a": 0, "why": "The Dutch + plural verb."},
+    {"q": "The injured ___ taken to the nearest hospital.", "o": ["was", "is", "has been", "were"], "a": 3, "why": "Plural group: were."},
+    {"q": "Which phrase refers to ONE person?", "o": ["the young", "a young woman", "the elderly", "the sick"], "a": 1, "why": "Adjective + noun refers to an individual."},
+    {"q": "Many charities work to help ___.", "o": ["the homeless", "homelesses", "a homeless", "the homelesses"], "a": 0, "why": "The + adjective, no -s."},
+    {"q": "Which sentence is correct?", "o": ["The young doesn't care.", "The young don't care.", "Youngs don't care.", "The youngs don't care."], "a": 1, "why": "Plural verb, no -s on young."},
+    {"q": "The French ___ proud of their cuisine.", "o": ["is", "has", "are", "was being"], "a": 2, "why": "Nationality group: plural verb."},
+    {"q": "Which is the correct group noun for 'people who are sick'?", "o": ["the sicks", "sick ones people", "sick", "the sick"], "a": 3, "why": "The sick is the correct group noun."},
+    {"q": "The gap between the rich and ___ is growing.", "o": ["poor", "the poor", "the poors", "poors"], "a": 1, "why": "Parallel structure: the rich and the poor."},
+    {"q": "Which sentence is correct?", "o": ["A blind was crossing the road.", "The blind was crossing the road.", "A blind man was crossing the road.", "Blind was crossing the road."], "a": 2, "why": "One person: a blind man."},
+    {"q": "The newly ___ often struggle to find housing.", "o": ["arrives", "arrival", "arriving", "arrived"], "a": 3, "why": "Adverb + past participle adjective: the newly arrived."},
+    {"q": "Which sentence uses the + adjective as a singular abstract idea?", "o": ["The supernatural fascinates me.", "The elderly need support.", "The rich are lucky.", "The sick are resting."], "a": 0, "why": "The supernatural is a concept, so the verb is singular."},
+    {"q": "Which sentence is correct?", "o": ["The Japanese is very polite.", "The Japaneses are very polite.", "Japanese are very polite people's.", "The Japanese are known for their politeness."], "a": 3, "why": "The Japanese + plural verb + their."},
+    {"q": "Public transport should be accessible to ___.", "o": ["the disabled", "disableds", "a disabled", "the disableds"], "a": 0, "why": "The + adjective, no -s."}
+  ],
+  "video": {
+    "hook": "Why do newspapers say 'the rich' and 'the poor' but never 'the riches' or 'a poor'?",
+    "story": "Imagine a stadium where each section holds one group: the young in red, the elderly in blue, the unemployed in green. The announcer points at a section, not a person: 'The young are cheering!' He can't zoom in on one fan with 'the young' — for that he needs 'a young fan'. The + adjective is a wide-angle camera, never a close-up.",
+    "mnemonic": "The + adjective: a crowd, not a face; plural verb, no -s in place.",
+    "outro": "The rich, the poor, the young: whole groups, plural verbs, and never an -s."
+  }
+}

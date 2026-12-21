@@ -1,0 +1,500 @@
+{
+  "id": "subject-verb-agreement",
+  "title": "Subject-verb agreement",
+  "level": "B1",
+  "cat": "Writing grammar",
+  "summary": "Subject-verb agreement means a singular subject takes a singular verb (she works, it is) and a plural subject takes a plural verb (they work, they are).",
+  "teacher": [
+    "If you could fix just one grammar point to make your writing look more accurate, this might be it. Subject-verb agreement errors like 'The list of names are long' or 'Everyone have a ticket' appear in essays at every level, and examiners notice them immediately. They are small, but they make your English look careless. The good news is that a few clear rules and one simple habit can help you get it right almost every time.",
+    "The basic idea is simple: the verb must match its subject in number. Singular subject, singular verb: 'My brother lives in Berlin.' Plural subject, plural verb: 'My brothers live in Berlin.' This matters most in the present simple (lives / live), with be (is / are, was / were) and with have (has / have). The challenge is not the rule itself; it's finding the real subject, especially in long sentences.",
+    "Here are the key rules. First, ignore words between the subject and the verb: 'The quality of the products is excellent' (quality is). Second, words like everyone, somebody, nobody, each and every take a singular verb: 'Everyone needs a break.' Third, two subjects joined by and are plural: 'Tom and Ana are married.' Fourth, with or and neither ... nor, the verb agrees with the nearer subject: 'Neither the manager nor the employees were informed.' Fifth, uncountable nouns are singular: 'The news is good', 'Information is available online.'",
+    "Now some special cases. In sentences starting with there, look at the noun after the verb: 'There is a problem', 'There are two problems.' Expressions like 'a number of' take a plural verb, but 'the number of' takes a singular one: 'A number of students are absent', 'The number of students is rising.' Collective nouns like team, family and government are usually singular in American English, but British English often allows plural when you think of the members: 'The team is / are playing well.' Amounts of money, time and distance are singular: 'Ten pounds is too much.'",
+    "Here is the habit I recommend: for every verb in your writing, ask 'Who or what is doing this?' Find that word, cover everything in between, and check the match. It takes a few seconds per sentence, but it will dramatically reduce your errors. Do this consistently for two weeks, and agreement will become automatic. Accuracy like this is exactly what lifts your writing to the next level."
+  ],
+  "uses": [
+    {
+      "t": "Basic agreement",
+      "d": "Singular subjects take singular verbs; plural subjects take plural verbs.",
+      "e": "The bus leaves at eight, but the trains leave every hour."
+    },
+    {
+      "t": "Words between subject and verb",
+      "d": "Ignore phrases like of the..., with..., as well as...",
+      "e": "The box of chocolates is on the table."
+    },
+    {
+      "t": "Indefinite pronouns",
+      "d": "Everyone, somebody, nothing, each and every take a singular verb.",
+      "e": "Everybody in my class has a laptop."
+    },
+    {
+      "t": "Uncountable nouns",
+      "d": "News, information, advice, money and furniture are singular.",
+      "e": "The advice he gave me was really helpful."
+    },
+    {
+      "t": "There is / there are",
+      "d": "The verb agrees with the noun that follows it.",
+      "e": "There are three new messages on your phone."
+    },
+    {
+      "t": "Or / neither ... nor",
+      "d": "The verb agrees with the nearer subject.",
+      "e": "Either my parents or my sister is picking me up."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Singular subject + singular verb (is / has / works); plural subject + plural verb (are / have / work)",
+      "e": "The number of tourists has increased this year."
+    },
+    {
+      "k": "-",
+      "f": "Singular subject + doesn't / isn't / hasn't; plural subject + don't / aren't / haven't",
+      "e": "None of the information is correct, and the figures don't add up."
+    },
+    {
+      "k": "?",
+      "f": "Does / Is / Has + singular subject? Do / Are / Have + plural subject?",
+      "e": "Does everyone know the new password?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "Singular verb",
+      "Plural verb"
+    ],
+    "rows": [
+      [
+        "Pronouns",
+        "he / she / it / everyone works",
+        "I / you / we / they work"
+      ],
+      [
+        "be",
+        "is / was",
+        "are / were"
+      ],
+      [
+        "have",
+        "has",
+        "have"
+      ],
+      [
+        "Uncountables",
+        "The news is good.",
+        "(not used)"
+      ],
+      [
+        "Joined by and",
+        "(not used)",
+        "Tom and Ana are here."
+      ],
+      [
+        "number",
+        "The number of cars is rising.",
+        "A number of cars are parked outside."
+      ],
+      [
+        "Amounts",
+        "Five kilometres is a long way.",
+        "(not used for a single amount)"
+      ]
+    ]
+  },
+  "signals": [
+    "everyone",
+    "each",
+    "every",
+    "neither ... nor",
+    "either ... or",
+    "there is / there are",
+    "a number of",
+    "the number of",
+    "one of"
+  ],
+  "examples": {
+    "pos": [
+      "One of my friends works for a big tech company.",
+      "The price of fresh vegetables has gone up again.",
+      "Each student receives a certificate at the end of the course.",
+      "My mother and my aunt run a small bakery together.",
+      "There is a lot of traffic on the bridge this morning.",
+      "Mathematics is my favourite subject.",
+      "A number of employees have asked for flexible hours."
+    ],
+    "neg": [
+      "Nobody in my family speaks Italian.",
+      "The furniture in the new office isn't very comfortable.",
+      "Neither the teacher nor the students were happy with the room.",
+      "The results of the survey don't surprise me.",
+      "My new pair of glasses doesn't fit properly.",
+      "There aren't any seats left on the morning flight.",
+      "Not every room in the hotel has a balcony, unfortunately."
+    ],
+    "q": [
+      "Does anybody know where the keys are?",
+      "Is there any milk in the fridge?",
+      "Are the people next door friendly?",
+      "Has either of your sisters visited Japan?",
+      "Do the news reports mention the strike?",
+      "Is ten euros enough for a taxi to the station?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "Everyone have a ticket.",
+      "r": "Everyone has a ticket.",
+      "why": "Everyone takes a singular verb."
+    },
+    {
+      "w": "The list of names are on the desk.",
+      "r": "The list of names is on the desk.",
+      "why": "The subject is list, which is singular."
+    },
+    {
+      "w": "My friends and I is going to Spain.",
+      "r": "My friends and I are going to Spain.",
+      "why": "Subjects joined by and are plural."
+    },
+    {
+      "w": "The news are very bad today.",
+      "r": "The news is very bad today.",
+      "why": "News is uncountable and singular."
+    },
+    {
+      "w": "There is many people in the park.",
+      "r": "There are many people in the park.",
+      "why": "The verb agrees with people, which is plural."
+    },
+    {
+      "w": "One of my colleagues live in Leeds.",
+      "r": "One of my colleagues lives in Leeds.",
+      "why": "The subject is one, which is singular."
+    },
+    {
+      "w": "The number of students are increasing.",
+      "r": "The number of students is increasing.",
+      "why": "The number of takes a singular verb."
+    },
+    {
+      "w": "A number of problems has appeared.",
+      "r": "A number of problems have appeared.",
+      "why": "A number of means many and takes a plural verb."
+    },
+    {
+      "w": "He don't like spicy food.",
+      "r": "He doesn't like spicy food.",
+      "why": "He takes doesn't."
+    },
+    {
+      "w": "The information you sent were useful.",
+      "r": "The information you sent was useful.",
+      "why": "Information is uncountable and singular."
+    },
+    {
+      "w": "Each of the students have a locker.",
+      "r": "Each of the students has a locker.",
+      "why": "Each takes a singular verb."
+    },
+    {
+      "w": "Neither my brother nor my parents knows.",
+      "r": "Neither my brother nor my parents know.",
+      "why": "Agree with the nearer subject, parents."
+    },
+    {
+      "w": "The police is investigating the case.",
+      "r": "The police are investigating the case.",
+      "why": "Police always takes a plural verb."
+    },
+    {
+      "w": "Physics are difficult for me.",
+      "r": "Physics is difficult for me.",
+      "why": "Subjects ending in -ics are singular."
+    },
+    {
+      "w": "Twenty minutes are not enough time.",
+      "r": "Twenty minutes is not enough time.",
+      "why": "An amount of time is treated as singular."
+    },
+    {
+      "w": "The teacher, as well as the students, were late.",
+      "r": "The teacher, as well as the students, was late.",
+      "why": "As well as doesn't make the subject plural."
+    },
+    {
+      "w": "My jeans is too tight.",
+      "r": "My jeans are too tight.",
+      "why": "Jeans is a plural noun."
+    },
+    {
+      "w": "Somebody have taken my pen.",
+      "r": "Somebody has taken my pen.",
+      "why": "Somebody takes a singular verb."
+    },
+    {
+      "w": "Where is my glasses?",
+      "r": "Where are my glasses?",
+      "why": "Glasses is plural."
+    },
+    {
+      "w": "Every child and adult need a passport.",
+      "r": "Every child and adult needs a passport.",
+      "why": "After every, the verb is singular even with and."
+    }
+  ],
+  "tips": [
+    "Ask 'Who or what is doing this?' to find the real subject, then cover the words in between.",
+    "Every-, some-, any-, no- words and each are always singular: everyone has, nobody knows.",
+    "A number of = many (plural); the number of = the figure (singular).",
+    "With there is / there are, look ahead: the noun after the verb decides.",
+    "Learn the always-singular group (news, information, advice, furniture, physics) and the always-plural group (police, people, jeans, glasses)."
+  ],
+  "compare": [
+    {
+      "a": "A number of flights were cancelled.",
+      "b": "The number of flights was reduced.",
+      "n": "A number of = several (plural); the number of = the figure (singular)."
+    },
+    {
+      "a": "Either the students or the teacher has the key.",
+      "b": "Either the teacher or the students have the key.",
+      "n": "The verb agrees with the nearer subject."
+    },
+    {
+      "a": "The team is winning.",
+      "b": "The team are arguing among themselves.",
+      "n": "British English can use plural when focusing on the individual members."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Everybody ___ the answer.",
+      "o": [
+        "know",
+        "knows",
+        "are knowing",
+        "have known"
+      ],
+      "a": 1,
+      "why": "Everybody takes a singular verb."
+    },
+    {
+      "q": "The box of old photos ___ in the attic.",
+      "o": [
+        "is",
+        "are",
+        "were",
+        "have been"
+      ],
+      "a": 0,
+      "why": "The subject is box, which is singular."
+    },
+    {
+      "q": "My sister and her husband ___ in Canada.",
+      "o": [
+        "lives",
+        "is living",
+        "live",
+        "has lived"
+      ],
+      "a": 2,
+      "why": "Subjects joined by and are plural."
+    },
+    {
+      "q": "The news ___ shocking.",
+      "o": [
+        "were",
+        "are",
+        "have been",
+        "was"
+      ],
+      "a": 3,
+      "why": "News is singular."
+    },
+    {
+      "q": "There ___ two letters for you.",
+      "o": [
+        "is",
+        "are",
+        "was",
+        "has"
+      ],
+      "a": 1,
+      "why": "The verb agrees with letters, which is plural."
+    },
+    {
+      "q": "One of my neighbours ___ a beautiful garden.",
+      "o": [
+        "has",
+        "have",
+        "are having",
+        "were having"
+      ],
+      "a": 0,
+      "why": "The subject is one, which is singular."
+    },
+    {
+      "q": "The number of cyclists ___ grown recently.",
+      "o": [
+        "have",
+        "are",
+        "has",
+        "were"
+      ],
+      "a": 2,
+      "why": "The number of takes a singular verb."
+    },
+    {
+      "q": "A number of shops ___ closed early today.",
+      "o": [
+        "has",
+        "was",
+        "is",
+        "have"
+      ],
+      "a": 3,
+      "why": "A number of takes a plural verb."
+    },
+    {
+      "q": "Neither the manager nor the staff ___ aware of the problem.",
+      "o": [
+        "was",
+        "were",
+        "is",
+        "has been"
+      ],
+      "a": 1,
+      "why": "Agree with the nearer subject, staff."
+    },
+    {
+      "q": "Economics ___ a popular subject at my university.",
+      "o": [
+        "is",
+        "are",
+        "were",
+        "have been"
+      ],
+      "a": 0,
+      "why": "Subjects ending in -ics are singular."
+    },
+    {
+      "q": "The police ___ looking for the driver.",
+      "o": [
+        "is",
+        "has",
+        "are",
+        "was"
+      ],
+      "a": 2,
+      "why": "Police is always plural."
+    },
+    {
+      "q": "Each of the rooms ___ a sea view.",
+      "o": [
+        "have",
+        "are having",
+        "were",
+        "has"
+      ],
+      "a": 3,
+      "why": "Each takes a singular verb."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "The advice were useful.",
+        "The advice was useful.",
+        "The advices was useful.",
+        "The advices were useful."
+      ],
+      "a": 1,
+      "why": "Advice is uncountable and singular."
+    },
+    {
+      "q": "My new trousers ___ too long.",
+      "o": [
+        "are",
+        "is",
+        "was",
+        "has been"
+      ],
+      "a": 0,
+      "why": "Trousers is plural."
+    },
+    {
+      "q": "Fifty dollars ___ too much for a T-shirt.",
+      "o": [
+        "are",
+        "were",
+        "is",
+        "have been"
+      ],
+      "a": 2,
+      "why": "An amount of money is singular."
+    },
+    {
+      "q": "The manager, together with her assistants, ___ the conference.",
+      "o": [
+        "are attending",
+        "attend",
+        "have attended",
+        "is attending"
+      ],
+      "a": 3,
+      "why": "Together with doesn't change the singular subject."
+    },
+    {
+      "q": "___ anyone seen my phone?",
+      "o": [
+        "Have",
+        "Has",
+        "Are",
+        "Do"
+      ],
+      "a": 1,
+      "why": "Anyone is singular: has."
+    },
+    {
+      "q": "Either my parents or my brother ___ coming to the ceremony.",
+      "o": [
+        "is",
+        "are",
+        "were",
+        "have"
+      ],
+      "a": 0,
+      "why": "Agree with the nearer subject, brother."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "The furniture are new.",
+        "The furnitures is new.",
+        "The furniture is new.",
+        "The furnitures are new."
+      ],
+      "a": 2,
+      "why": "Furniture is uncountable and singular."
+    },
+    {
+      "q": "Every student and teacher ___ invited to the party.",
+      "o": [
+        "are",
+        "were",
+        "have been",
+        "is"
+      ],
+      "a": 3,
+      "why": "After every, use a singular verb."
+    }
+  ],
+  "video": {
+    "hook": "'The list of names are long.' Sounds fine? It's wrong, and you're about to see why.",
+    "story": "Every verb is a dance partner looking for its subject. In a crowded ballroom, the verb 'are' sees lots of names and rushes over. But wait: the real partner is 'the list', standing alone. 'Is!' says the list, 'I'm singular!' The verb blushes, changes its shoes to 'is', and they dance perfectly. Moral: ignore the crowd, find your real partner.",
+    "mnemonic": "Find the subject, skip the crowd: one takes is, many take are, out loud!",
+    "outro": "Singular with singular, plural with plural: always find the real subject first."
+  }
+}

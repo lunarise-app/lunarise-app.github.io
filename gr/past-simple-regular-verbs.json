@@ -1,0 +1,488 @@
+{
+  "id": "past-simple-regular-verbs",
+  "title": "Past Simple: regular verbs",
+  "level": "A1",
+  "cat": "Tenses",
+  "summary": "The Past Simple describes finished actions in the past; regular verbs add -ed (work, worked), and negatives and questions use did + base verb.",
+  "teacher": [
+    "'How was your weekend?' It's the first question on every Monday morning. To answer, you need the Past Simple: 'I visited my parents, watched a film and cooked a big dinner.' This tense lets you tell stories, describe experiences and talk about history. And the great news is that most English verbs are regular, so one small ending, -ed, unlocks hundreds of them.",
+    "The Past Simple is for actions and situations that started and finished in the past. Often we say when: yesterday, last week, in 2019, two days ago. 'I started my new job last Monday.' 'We lived in Cairo for five years.' (We don't live there now.) It's also the tense for a series of events in a story: 'She opened the door, looked around and smiled.'",
+    "For regular verbs, just add -ed to the base verb: work, worked; play, played; watch, watched. Good news: the form is the same for every person. I worked, she worked, they worked. No -s, no changes! For negatives, use didn't + base verb: 'I didn't work yesterday.' For questions, use did + subject + base verb: 'Did you work yesterday?' Short answers: 'Yes, I did.' 'No, I didn't.'",
+    "Now the spelling rules. Verbs ending in -e add only -d: live, lived; dance, danced. Consonant + y changes to -ied: study, studied; try, tried. But vowel + y just adds -ed: play, played. Short verbs ending in consonant-vowel-consonant double the last letter: stop, stopped; plan, planned. And pronunciation: -ed sounds like /t/ after sounds like k, p, s, sh (worked, stopped), like /d/ after most voiced sounds (played, lived), and like /ɪd/ only after t or d (wanted, needed). And the biggest trap: after did or didn't, the verb goes back to its base form: 'Did you watch', never 'Did you watched'.",
+    "Here's your challenge: tonight, write five sentences about what you did today using regular verbs. 'I walked to work. I talked to my boss. I finished a report.' Then say them aloud and listen to the endings: t, d or id? You'll be amazed at how quickly this tense becomes natural. You worked hard today. Well done!"
+  ],
+  "uses": [
+    {
+      "t": "Finished actions",
+      "d": "Actions completed at a specific time in the past.",
+      "e": "I called my grandmother yesterday."
+    },
+    {
+      "t": "Past situations",
+      "d": "Situations that were true in the past but are finished.",
+      "e": "We lived in a small village when I was a child."
+    },
+    {
+      "t": "A series of events",
+      "d": "Actions that happened one after another, as in a story.",
+      "e": "He opened the box, looked inside and laughed."
+    },
+    {
+      "t": "Past habits",
+      "d": "Things that happened regularly in the past.",
+      "e": "My grandfather walked five kilometres every day."
+    },
+    {
+      "t": "Questions about the past",
+      "d": "Asking about finished events with did.",
+      "e": "Did you enjoy the concert?"
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Subject + verb-ed (same for all persons)",
+      "e": "She travelled to Spain last summer."
+    },
+    {
+      "k": "-",
+      "f": "Subject + didn't (did not) + base verb",
+      "e": "We didn't watch the match."
+    },
+    {
+      "k": "?",
+      "f": "Did + subject + base verb?",
+      "e": "Did you finish your homework?"
+    }
+  ],
+  "table": {
+    "head": [
+      "Base verb",
+      "Past form",
+      "Spelling rule"
+    ],
+    "rows": [
+      [
+        "work / watch",
+        "worked / watched",
+        "+ -ed"
+      ],
+      [
+        "live / dance",
+        "lived / danced",
+        "-e: + -d"
+      ],
+      [
+        "study / try",
+        "studied / tried",
+        "consonant + y: -ied"
+      ],
+      [
+        "play / enjoy",
+        "played / enjoyed",
+        "vowel + y: + -ed"
+      ],
+      [
+        "stop / plan",
+        "stopped / planned",
+        "double the consonant"
+      ],
+      [
+        "Negative",
+        "didn't work",
+        "didn't + base verb"
+      ],
+      [
+        "Question",
+        "Did you work?",
+        "Did + subject + base verb"
+      ]
+    ]
+  },
+  "signals": [
+    "yesterday",
+    "last night",
+    "last week",
+    "last year",
+    "two days ago",
+    "in 2020",
+    "when I was a child",
+    "this morning"
+  ],
+  "examples": {
+    "pos": [
+      "I watched a really funny film last night.",
+      "My parents moved to Canada in 2015.",
+      "She studied medicine at university.",
+      "We played basketball after school yesterday.",
+      "The train stopped suddenly in the middle of the tunnel.",
+      "He finished the marathon in under four hours.",
+      "They planned the whole trip in one evening."
+    ],
+    "neg": [
+      "I didn't like the food at the hotel.",
+      "She didn't answer my message this morning.",
+      "We didn't visit the museum because it was closed.",
+      "My brother didn't pass his driving test.",
+      "They didn't invite us to the wedding.",
+      "He didn't work last Friday; he was ill.",
+      "The shop didn't open until ten."
+    ],
+    "q": [
+      "Did you enjoy the party?",
+      "When did they arrive in London?",
+      "Did your sister call you yesterday?",
+      "What did you cook for dinner?",
+      "Did the meeting start on time?",
+      "Where did you live when you were a child?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "I work yesterday.",
+      "r": "I worked yesterday.",
+      "why": "Finished past action: add -ed."
+    },
+    {
+      "w": "Did you watched the match?",
+      "r": "Did you watch the match?",
+      "why": "After did, use the base verb."
+    },
+    {
+      "w": "She didn't called me.",
+      "r": "She didn't call me.",
+      "why": "After didn't, use the base verb."
+    },
+    {
+      "w": "He studyed all night.",
+      "r": "He studied all night.",
+      "why": "Consonant + y becomes -ied."
+    },
+    {
+      "w": "We stoped at a café.",
+      "r": "We stopped at a café.",
+      "why": "Stop doubles the p."
+    },
+    {
+      "w": "They liveed in Rome.",
+      "r": "They lived in Rome.",
+      "why": "Verbs ending in -e add only -d."
+    },
+    {
+      "w": "I plaied tennis.",
+      "r": "I played tennis.",
+      "why": "Vowel + y: just add -ed."
+    },
+    {
+      "w": "You finished the report?",
+      "r": "Did you finish the report?",
+      "why": "Past questions need did."
+    },
+    {
+      "w": "Where you lived before?",
+      "r": "Where did you live before?",
+      "why": "Wh-word + did + subject + base verb."
+    },
+    {
+      "w": "I no liked the film.",
+      "r": "I didn't like the film.",
+      "why": "The negative is didn't + base verb."
+    },
+    {
+      "w": "She was arrived late.",
+      "r": "She arrived late.",
+      "why": "Don't add was before an active Past Simple verb."
+    },
+    {
+      "w": "We visit our grandparents last week.",
+      "r": "We visited our grandparents last week.",
+      "why": "Last week signals the past."
+    },
+    {
+      "w": "He tryed to help.",
+      "r": "He tried to help.",
+      "why": "Consonant + y becomes -ied."
+    },
+    {
+      "w": "Did she liked it?",
+      "r": "Did she like it?",
+      "why": "After did, use the base verb."
+    },
+    {
+      "w": "'Did you call him?' 'Yes, I called.'",
+      "r": "'Did you call him?' 'Yes, I did.'",
+      "why": "Short answers use did."
+    },
+    {
+      "w": "I have watched TV last night.",
+      "r": "I watched TV last night.",
+      "why": "A finished time like last night needs the Past Simple."
+    },
+    {
+      "w": "They planed a surprise party.",
+      "r": "They planned a surprise party.",
+      "why": "Plan doubles the n."
+    },
+    {
+      "w": "He doesn't answered the phone.",
+      "r": "He didn't answer the phone.",
+      "why": "Use didn't for the past negative."
+    },
+    {
+      "w": "I enjoied the trip.",
+      "r": "I enjoyed the trip.",
+      "why": "Vowel + y: just add -ed."
+    },
+    {
+      "w": "Two years ago I start learning English.",
+      "r": "Two years ago I started learning English.",
+      "why": "Ago signals the Past Simple."
+    }
+  ],
+  "tips": [
+    "Did is a time machine: once did travels to the past, the main verb stays at home in base form.",
+    "One form for everyone: I worked, she worked, they worked.",
+    "Say the ending: /t/ in worked, /d/ in played, /ɪd/ only after t or d (wanted, needed).",
+    "Look for time markers: yesterday, last, ago, in + a past year."
+  ],
+  "compare": [
+    {
+      "a": "I watched a film yesterday.",
+      "b": "I watch films every Friday.",
+      "n": "Past Simple = finished past action; Present Simple = present habit."
+    },
+    {
+      "a": "Did you call her?",
+      "b": "Do you call her?",
+      "n": "Did asks about a past event; do asks about a present habit."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "I ___ my homework last night.",
+      "o": [
+        "finish",
+        "finished",
+        "finishes",
+        "finishing"
+      ],
+      "a": 1,
+      "why": "Last night: Past Simple with -ed."
+    },
+    {
+      "q": "___ you enjoy the film?",
+      "o": [
+        "Do",
+        "Were",
+        "Did",
+        "Was"
+      ],
+      "a": 2,
+      "why": "Past questions use did."
+    },
+    {
+      "q": "She didn't ___ the email.",
+      "o": [
+        "answer",
+        "answered",
+        "answers",
+        "answering"
+      ],
+      "a": 0,
+      "why": "After didn't, use the base verb."
+    },
+    {
+      "q": "Which spelling is correct?",
+      "o": [
+        "studyed",
+        "studed",
+        "studieed",
+        "studied"
+      ],
+      "a": 3,
+      "why": "Consonant + y becomes -ied."
+    },
+    {
+      "q": "We ___ at a lovely hotel in Rome.",
+      "o": [
+        "stay",
+        "stayed",
+        "staied",
+        "staying"
+      ],
+      "a": 1,
+      "why": "Vowel + y: add -ed."
+    },
+    {
+      "q": "Which spelling is correct?",
+      "o": [
+        "stoped",
+        "stopt",
+        "stopped",
+        "stopeed"
+      ],
+      "a": 2,
+      "why": "Double the p."
+    },
+    {
+      "q": "'Did they win?' 'No, they ___.'",
+      "o": [
+        "didn't",
+        "don't",
+        "weren't",
+        "not"
+      ],
+      "a": 0,
+      "why": "Short answer: didn't."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Did you watched it?",
+        "Did you watch it?",
+        "You did watch it?",
+        "Do you watched it?"
+      ],
+      "a": 1,
+      "why": "Did + base verb."
+    },
+    {
+      "q": "My grandparents ___ in a small village for fifty years.",
+      "o": [
+        "live",
+        "lives",
+        "liveed",
+        "lived"
+      ],
+      "a": 3,
+      "why": "Verbs ending in -e add -d."
+    },
+    {
+      "q": "Where ___ you ___ your car?",
+      "o": [
+        "did / parked",
+        "did / park",
+        "do / parked",
+        "was / park"
+      ],
+      "a": 1,
+      "why": "Wh-word + did + subject + base verb."
+    },
+    {
+      "q": "In which word does -ed sound like /ɪd/?",
+      "o": [
+        "walked",
+        "played",
+        "wanted",
+        "cleaned"
+      ],
+      "a": 2,
+      "why": "/ɪd/ only after t or d."
+    },
+    {
+      "q": "He ___ to fix the computer, but he couldn't.",
+      "o": [
+        "tryed",
+        "tried",
+        "try",
+        "trys"
+      ],
+      "a": 1,
+      "why": "Consonant + y becomes -ied."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "I didn't liked it.",
+        "I not liked it.",
+        "I didn't like it.",
+        "I don't liked it."
+      ],
+      "a": 2,
+      "why": "Didn't + base verb."
+    },
+    {
+      "q": "Two days ago, we ___ a new sofa.",
+      "o": [
+        "order",
+        "have ordered",
+        "orders",
+        "ordered"
+      ],
+      "a": 3,
+      "why": "Ago signals the Past Simple."
+    },
+    {
+      "q": "Which spelling is correct?",
+      "o": [
+        "planned",
+        "planed",
+        "plannd",
+        "plann"
+      ],
+      "a": 0,
+      "why": "Plan doubles the n."
+    },
+    {
+      "q": "'Did you call your mum?' 'Yes, I ___.'",
+      "o": [
+        "called",
+        "do",
+        "call",
+        "did"
+      ],
+      "a": 3,
+      "why": "Short answers use did."
+    },
+    {
+      "q": "The concert ___ at eight and ___ at eleven.",
+      "o": [
+        "started / finished",
+        "start / finish",
+        "starts / finished",
+        "started / finish"
+      ],
+      "a": 0,
+      "why": "Both are finished past actions."
+    },
+    {
+      "q": "In which word does -ed sound like /t/?",
+      "o": [
+        "needed",
+        "lived",
+        "stayed",
+        "worked"
+      ],
+      "a": 3,
+      "why": "After k, -ed sounds like /t/."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "She was cooked dinner.",
+        "She cooks dinner yesterday.",
+        "She cooked dinner.",
+        "She did cooked dinner."
+      ],
+      "a": 2,
+      "why": "Past Simple: verb + -ed."
+    },
+    {
+      "q": "They ___ the bus because they were late.",
+      "o": [
+        "didn't catch",
+        "didn't caught",
+        "don't catched",
+        "not catch"
+      ],
+      "a": 0,
+      "why": "Didn't + base verb."
+    }
+  ],
+  "video": {
+    "hook": "Want to tell any story in English? Just add two letters to the end of a verb. Here's how.",
+    "story": "Meet Ed, a tiny time traveller. Whenever Ed jumps onto the end of a verb, it travels into the past: walk becomes walked, play becomes played. But when Did arrives, Did is the boss of the time machine. 'Ed, get off! I already carry the past.' So we say 'Did you walk?', never 'Did you walked?'.",
+    "mnemonic": "Add -ed to go back in time; with did, the verb stays in line.",
+    "outro": "Verb + -ed for the past. With did and didn't, the verb goes back to base."
+  }
+}

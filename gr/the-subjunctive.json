@@ -1,0 +1,495 @@
+{
+  "id": "the-subjunctive",
+  "title": "The subjunctive",
+  "level": "C2",
+  "cat": "Advanced & emphasis",
+  "summary": "The subjunctive uses the base verb (be, go) or were for demands, recommendations, hypotheses and fixed phrases: I insist that he be present; If I were you.",
+  "teacher": [
+    "Most learners think the subjunctive belongs to Spanish or French, not English. Yet you have probably used it already without noticing: 'If I were you, I'd apply' and 'God save the King' are both subjunctive. At C2 level, recognising and using it precisely is a hallmark of sophisticated English, especially in formal letters, legal texts, academic recommendations and polished speeches. It is small, but it signals real mastery.",
+    "English has two main forms. The mandative subjunctive uses the bare base verb after words of demand, suggestion and importance: 'The committee recommended that she be promoted.' 'It is essential that every passenger wear a seatbelt.' Notice there is no -s on wear and be does not become is. The were-subjunctive appears in unreal or hypothetical situations: 'If I were rich', 'I wish she were here', 'He talks as if he were the boss.' Here were is used for all persons.",
+    "To build the mandative subjunctive, use this pattern: verb or adjective of necessity + that + subject + base verb. Typical triggers are verbs such as insist, demand, recommend, suggest, propose, request, require and ask, and adjectives such as essential, vital, crucial, important, necessary and imperative. The negative simply puts not before the base verb, with no do: 'We suggest that he not travel alone.' The passive uses be + past participle: 'They demanded that the decision be reversed.'",
+    "Now the subtle points. British English often replaces the mandative subjunctive with should: 'It is vital that he should attend.' This is equally correct and slightly less formal. In everyday British speech, people also use the normal indicative: 'I suggest that he goes.' American English uses the pure subjunctive much more. With the were-subjunctive, 'If I was you' is common in casual speech, but in exams and formal writing, were is the safe choice. And there are frozen phrases: 'be that as it may', 'come what may', 'so be it', 'suffice it to say', 'long live the Queen'.",
+    "My advice: master one pattern at a time. First, make 'If I were' and 'I wish it were' automatic. Then learn the trigger words and practise one formal sentence a day, like 'I recommend that the meeting be postponed.' Read a few formal reports or court rulings and spot the bare verbs hiding there. Once your eye is trained, you will see the subjunctive everywhere, and using it will give your writing real authority."
+  ],
+  "uses": [
+    {
+      "t": "After verbs of demand and suggestion",
+      "d": "Insist, demand, recommend, suggest, propose, request + that + base verb.",
+      "e": "The doctor recommended that he rest for a week."
+    },
+    {
+      "t": "After adjectives of importance",
+      "d": "Essential, vital, crucial, imperative, necessary + that + base verb.",
+      "e": "It is crucial that the data be stored securely."
+    },
+    {
+      "t": "Unreal conditions with were",
+      "d": "Use were for all persons in hypothetical if-clauses.",
+      "e": "If she were more organised, she would get promoted."
+    },
+    {
+      "t": "Wishes and as if / as though",
+      "d": "Use were for unreal present situations.",
+      "e": "I wish I were on a beach right now."
+    },
+    {
+      "t": "Fixed formulaic phrases",
+      "d": "Frozen subjunctive expressions in modern English.",
+      "e": "Be that as it may, we still need a decision by Friday."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Subject + insist / recommend / demand (etc.) + that + subject + base verb",
+      "e": "The manager insisted that every employee attend the training."
+    },
+    {
+      "k": "-",
+      "f": "... that + subject + not + base verb (no do / does)",
+      "e": "The lawyer advised that her client not speak to the press."
+    },
+    {
+      "k": "?",
+      "f": "Do / Did + subject + insist / recommend + that + subject + base verb?",
+      "e": "Did the board really demand that the CEO resign?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "Indicative (normal)",
+      "Subjunctive"
+    ],
+    "rows": [
+      [
+        "he / she / it, present",
+        "He attends.",
+        "We insist that he attend."
+      ],
+      [
+        "be",
+        "She is on time.",
+        "It is vital that she be on time."
+      ],
+      [
+        "negative",
+        "He doesn't smoke.",
+        "They asked that he not smoke."
+      ],
+      [
+        "passive",
+        "The law is changed.",
+        "We propose that the law be changed."
+      ],
+      [
+        "unreal be",
+        "I was / he was",
+        "If I were / if he were"
+      ],
+      [
+        "British alternative",
+        "",
+        "It is vital that she should be on time."
+      ]
+    ]
+  },
+  "signals": [
+    "insist that",
+    "recommend that",
+    "suggest that",
+    "demand that",
+    "it is essential that",
+    "it is vital that",
+    "if I were",
+    "I wish ... were",
+    "as if ... were"
+  ],
+  "examples": {
+    "pos": [
+      "The university requires that each student submit their thesis by May.",
+      "I suggest that she apply for the scholarship before the deadline.",
+      "It is essential that the patient be monitored overnight.",
+      "If I were the prime minister, I would invest more in education.",
+      "She sometimes acts as though she were the owner of the company.",
+      "The inspector recommended that the bridge be closed immediately.",
+      "Come what may, we will finish this project on time."
+    ],
+    "neg": [
+      "The coach insisted that the players not use their phones before matches.",
+      "It is important that the medicine not be taken on an empty stomach.",
+      "We requested that our names not be published.",
+      "If I weren't so busy, I would join you for lunch.",
+      "I wish it weren't so expensive to live in this city.",
+      "The judge ordered that the defendant not leave the country.",
+      "The guidelines recommend that children not spend more than two hours a day on screens."
+    ],
+    "q": [
+      "Is it necessary that every member be present for the vote?",
+      "Did the committee recommend that the event be cancelled?",
+      "Why did she insist that he come alone?",
+      "If you were in my position, what would you do?",
+      "Does the law require that every driver carry insurance?",
+      "Would you still go if the weather were bad?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "I insist that he pays the full amount.",
+      "r": "I insist that he pay the full amount.",
+      "why": "In formal style, use the bare base verb after insist that."
+    },
+    {
+      "w": "It is essential that she is informed immediately.",
+      "r": "It is essential that she be informed immediately.",
+      "why": "The subjunctive of be is be for all persons."
+    },
+    {
+      "w": "If I was you, I would accept the offer.",
+      "r": "If I were you, I would accept the offer.",
+      "why": "Formal hypothetical conditions use were for all persons."
+    },
+    {
+      "w": "They recommended that he doesn't drive.",
+      "r": "They recommended that he not drive.",
+      "why": "The negative subjunctive is not + base verb, without do."
+    },
+    {
+      "w": "We demand that the decision is reversed.",
+      "r": "We demand that the decision be reversed.",
+      "why": "Passive subjunctive: be + past participle."
+    },
+    {
+      "w": "I wish I was taller.",
+      "r": "I wish I were taller.",
+      "why": "Formal unreal wishes use were."
+    },
+    {
+      "w": "She suggested that he goes to bed early.",
+      "r": "She suggested that he go to bed early.",
+      "why": "Use the base verb go in formal mandative style."
+    },
+    {
+      "w": "It is vital that every passenger wears a seatbelt.",
+      "r": "It is vital that every passenger wear a seatbelt.",
+      "why": "No -s on the verb in the subjunctive."
+    },
+    {
+      "w": "The court ordered that he not to leave.",
+      "r": "The court ordered that he not leave.",
+      "why": "No to after not in the subjunctive."
+    },
+    {
+      "w": "He talks as if he was an expert.",
+      "r": "He talks as if he were an expert.",
+      "why": "Formal as if + unreal situation takes were."
+    },
+    {
+      "w": "It is necessary that she should to sign the form.",
+      "r": "It is necessary that she should sign the form.",
+      "why": "Should is followed by the base verb without to."
+    },
+    {
+      "w": "Be it as that may, we must continue.",
+      "r": "Be that as it may, we must continue.",
+      "why": "The fixed phrase is Be that as it may."
+    },
+    {
+      "w": "I recommend him to be promoted.",
+      "r": "I recommend that he be promoted.",
+      "why": "Recommend doesn't take object + to-infinitive here; use that + subjunctive."
+    },
+    {
+      "w": "If she were knew the truth, she'd be angry.",
+      "r": "If she knew the truth, she'd be angry.",
+      "why": "Were is only the form of be; use past simple for other verbs."
+    },
+    {
+      "w": "The board proposed that the meeting is postponed.",
+      "r": "The board proposed that the meeting be postponed.",
+      "why": "Use be + past participle after propose that."
+    },
+    {
+      "w": "It is crucial that he doesn't miss the deadline.",
+      "r": "It is crucial that he not miss the deadline.",
+      "why": "The formal negative is not + base verb."
+    },
+    {
+      "w": "I suggest you to apply early.",
+      "r": "I suggest that you apply early.",
+      "why": "Suggest is never followed by object + to-infinitive."
+    },
+    {
+      "w": "Long lives the King!",
+      "r": "Long live the King!",
+      "why": "The fixed subjunctive phrase uses the base verb live."
+    },
+    {
+      "w": "If it was not for the rain, we would go for a walk.",
+      "r": "If it were not for the rain, we would go for a walk.",
+      "why": "Formal unreal conditions use were, even with it."
+    },
+    {
+      "w": "She demanded that he apologised.",
+      "r": "She demanded that he apologise.",
+      "why": "The subjunctive doesn't change for past time: use the base verb."
+    }
+  ],
+  "tips": [
+    "Think of it as the naked verb: after insist that or vital that, strip the verb completely: no -s, no -ed, no do.",
+    "Be stays be for everyone: I be, she be, they be (after a trigger word).",
+    "Negatives: just put not in front: that he not go, that it not be shared.",
+    "If you are unsure in British English, use should + base verb: it is always correct.",
+    "For unreal situations, were is the formal and exam-safe choice for every person."
+  ],
+  "compare": [
+    {
+      "a": "I insist that he is innocent.",
+      "b": "I insist that he be present.",
+      "n": "The first states a belief (indicative); the second is a demand (subjunctive)."
+    },
+    {
+      "a": "It is vital that she attend.",
+      "b": "It is vital that she should attend.",
+      "n": "Both are correct: pure subjunctive (common in American English) versus should (common in British English)."
+    },
+    {
+      "a": "If I was there, I'd tell you.",
+      "b": "If I were there, I'd tell you.",
+      "n": "Was is common in casual speech; were is formal and preferred in writing."
+    },
+    {
+      "a": "She suggested that he go home.",
+      "b": "She suggested that he went home.",
+      "n": "The first is advice; the second means she hinted that he actually went home."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Formal subjunctive: The doctor insisted that he ___ smoking immediately.",
+      "o": [
+        "stops",
+        "stop",
+        "stopping",
+        "to stop"
+      ],
+      "a": 1,
+      "why": "Mandative subjunctive: base verb after insist that."
+    },
+    {
+      "q": "Formal subjunctive: It is essential that every visitor ___ registered.",
+      "o": [
+        "be",
+        "is",
+        "are",
+        "being"
+      ],
+      "a": 0,
+      "why": "The subjunctive of be is be."
+    },
+    {
+      "q": "If I ___ you, I'd take the job.",
+      "o": [
+        "am",
+        "be",
+        "were",
+        "would be"
+      ],
+      "a": 2,
+      "why": "Unreal condition: were for all persons."
+    },
+    {
+      "q": "Formal subjunctive: They requested that their details ___ shared.",
+      "o": [
+        "don't be",
+        "aren't",
+        "not to be",
+        "not be"
+      ],
+      "a": 3,
+      "why": "Negative subjunctive: not + base verb."
+    },
+    {
+      "q": "Which sentence is correct in formal English?",
+      "o": [
+        "We recommend that she takes a break.",
+        "We recommend that she take a break.",
+        "We recommend her to take a break.",
+        "We recommend that she to take a break."
+      ],
+      "a": 1,
+      "why": "Recommend that + subject + base verb."
+    },
+    {
+      "q": "I wish it ___ the weekend already.",
+      "o": [
+        "were",
+        "is",
+        "be",
+        "will be"
+      ],
+      "a": 0,
+      "why": "Unreal wish: were."
+    },
+    {
+      "q": "Formal subjunctive: The committee proposed that the rule ___.",
+      "o": [
+        "is changed",
+        "was changed",
+        "be changed",
+        "changes"
+      ],
+      "a": 2,
+      "why": "Passive subjunctive: be + past participle."
+    },
+    {
+      "q": "Which fixed phrase is correct?",
+      "o": [
+        "Come what will",
+        "Be it as may",
+        "Long lives the Queen",
+        "So be it"
+      ],
+      "a": 3,
+      "why": "So be it is a frozen subjunctive phrase."
+    },
+    {
+      "q": "Formal subjunctive: It is vital that the patient ___ eat anything before surgery.",
+      "o": [
+        "doesn't",
+        "not",
+        "don't",
+        "not to"
+      ],
+      "a": 1,
+      "why": "Negative subjunctive: not + base verb."
+    },
+    {
+      "q": "She behaves as if she ___ the boss.",
+      "o": [
+        "were",
+        "be",
+        "is being",
+        "has been"
+      ],
+      "a": 0,
+      "why": "As if + unreal situation: were."
+    },
+    {
+      "q": "A British alternative to 'It is crucial that he attend' is:",
+      "o": [
+        "It is crucial that he attends to.",
+        "It is crucial he to attend.",
+        "It is crucial that he should attend.",
+        "It is crucial that he would attend."
+      ],
+      "a": 2,
+      "why": "Should + base verb is the common British alternative."
+    },
+    {
+      "q": "Which sentence does NOT use the subjunctive?",
+      "o": [
+        "I demand that he leave.",
+        "If I were rich, I'd travel.",
+        "It's vital that she be told.",
+        "He says he is tired."
+      ],
+      "a": 3,
+      "why": "He says he is tired is a normal indicative statement."
+    },
+    {
+      "q": "Formal subjunctive: The law requires that every company ___ its accounts annually.",
+      "o": [
+        "publishes",
+        "publish",
+        "published",
+        "publishing"
+      ],
+      "a": 1,
+      "why": "Requires that + base verb."
+    },
+    {
+      "q": "Be that as it ___, we cannot accept the offer.",
+      "o": [
+        "may",
+        "might",
+        "can",
+        "will"
+      ],
+      "a": 0,
+      "why": "The fixed phrase is Be that as it may."
+    },
+    {
+      "q": "Which is correct?",
+      "o": [
+        "I suggest you to rest.",
+        "I suggest you resting.",
+        "I suggest that you rest.",
+        "I suggest that you to rest."
+      ],
+      "a": 2,
+      "why": "Suggest that + subject + base verb."
+    },
+    {
+      "q": "If he ___ more careful, he wouldn't make so many mistakes.",
+      "o": [
+        "is",
+        "be",
+        "has been",
+        "were"
+      ],
+      "a": 3,
+      "why": "Unreal present condition: were."
+    },
+    {
+      "q": "Formal subjunctive: The manager demanded that the report ___ on her desk by nine.",
+      "o": [
+        "is",
+        "be",
+        "was being",
+        "will be"
+      ],
+      "a": 1,
+      "why": "Subjunctive be after demanded that."
+    },
+    {
+      "q": "Formal subjunctive: She suggested that he ___ a taxi, as it was late.",
+      "o": [
+        "take",
+        "takes",
+        "taking",
+        "to take"
+      ],
+      "a": 0,
+      "why": "Advice after suggest: base verb take."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "It is important that he doesn't forget.",
+        "It is important that he not forgets.",
+        "It is important that he not forget.",
+        "It is important that he don't forget."
+      ],
+      "a": 2,
+      "why": "Formal negative subjunctive: not + base verb."
+    },
+    {
+      "q": "I wish I ___ so tired all the time.",
+      "o": [
+        "am not",
+        "be not",
+        "not be",
+        "weren't"
+      ],
+      "a": 3,
+      "why": "Unreal wish: weren't."
+    }
+  ],
+  "video": {
+    "hook": "There's a secret, invisible mood in English. You've used it, but have you ever noticed it?",
+    "story": "A queen sits on her throne. 'I command that the dragon BE captured! I insist that the knight GO at once!' Her advisor whispers, 'Your Majesty, it's goes.' The queen laughs: 'Queens don't add -s. When I command, verbs stand naked.' The knight rides off, wishing he were anywhere else. Commands strip the verb; dreams use were.",
+    "mnemonic": "When you insist, the -s is missed; when you dream, were's supreme.",
+    "outro": "Demand that it be done; if I were you, I'd use it in formal writing."
+  }
+}

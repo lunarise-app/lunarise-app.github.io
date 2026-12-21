@@ -1,0 +1,494 @@
+{
+  "id": "so-do-i-neither-do-i",
+  "title": "So do I / Neither do I",
+  "level": "A2",
+  "cat": "Questions",
+  "summary": "So do I, Neither do I and Nor can I are short replies that say the same is true for you, using so + auxiliary + subject for positive and neither/nor for negative statements.",
+  "teacher": [
+    "When you meet new people, you often discover things you have in common. Your new classmate says, 'I love football.' You can reply, 'Me too!' or, more naturally, 'So do I!' She says, 'I don't like mornings.' You answer, 'Neither do I!' These short replies are friendly, quick and very common. They help you build a connection with someone in just three words.",
+    "The meaning is simple: the same thing is true for me, or for another person. Use so for agreement with a positive sentence: 'I'm tired.' 'So am I.' Use neither or nor for agreement with a negative sentence: 'I can't swim.' 'Neither can I.' If your situation is different, you don't use so or neither; you use a short answer instead: 'I like cats.' 'Oh, I don't.'",
+    "Here's how to build it. Look at the helper verb in the first sentence and copy it. If the sentence has am, is, are, was, can, have or will, use that: 'I've been to Paris.' 'So have I.' If it has no helper, use do, does or did: 'I work in a bank.' 'So do I.' 'She went to Turkey.' 'So did I.' Then put the helper before the subject: so + helper + subject, neither + helper + subject.",
+    "Watch out for a few traps. After neither, the verb is positive, because neither already means not: 'Neither do I', never 'Neither don't I.' Don't forget to change the tense: a past sentence needs a past helper. Also, 'Me too' and 'Me neither' are informal versions; they are perfect for chatting with friends. And you can use other subjects: 'My sister loves sushi.' 'So does my brother.'",
+    "Try this game: write five facts about yourself, some positive and some negative. Read each one and reply as if you were your best friend, using so or neither. Then make some replies different: 'I'm not hungry.' 'Really? I am!' After a few rounds, these replies will come out automatically, and your conversations will feel much more natural. So will your confidence!"
+  ],
+  "uses": [
+    {
+      "t": "Agreeing with a positive statement",
+      "d": "So + auxiliary + subject means 'me too'.",
+      "e": "'I love this song.' 'So do I!'"
+    },
+    {
+      "t": "Agreeing with a negative statement",
+      "d": "Neither/Nor + auxiliary + subject means 'me neither'.",
+      "e": "'I didn't sleep well.' 'Neither did I.'"
+    },
+    {
+      "t": "Talking about other people",
+      "d": "The subject can be any person or noun.",
+      "e": "'My dad snores.' 'So does my uncle!'"
+    },
+    {
+      "t": "Disagreeing or saying you're different",
+      "d": "Use a short answer with the opposite verb.",
+      "e": "'I can't dance.' 'Oh, I can!'"
+    },
+    {
+      "t": "Informal alternatives",
+      "d": "Me too and Me neither are common in casual speech.",
+      "e": "'I'm starving.' 'Me too.'"
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Positive statement → So + auxiliary + subject",
+      "e": "'I'm from Tashkent.' 'So am I.'"
+    },
+    {
+      "k": "-",
+      "f": "Negative statement → Neither / Nor + auxiliary (positive) + subject",
+      "e": "'I don't eat meat.' 'Neither do I.'"
+    },
+    {
+      "k": "?",
+      "f": "Reply to a statement by asking: Do you? / Are you? / Did you? (echo)",
+      "e": "'I've never been to Bali.' 'Haven't you? Neither have I!'"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "Statement",
+      "Same for me",
+      "Different for me"
+    ],
+    "rows": [
+      [
+        "be",
+        "I'm tired.",
+        "So am I.",
+        "I'm not."
+      ],
+      [
+        "present simple",
+        "I like tea.",
+        "So do I.",
+        "I don't."
+      ],
+      [
+        "past simple",
+        "I didn't go.",
+        "Neither did I.",
+        "I did."
+      ],
+      [
+        "present perfect",
+        "I've seen it.",
+        "So have I.",
+        "I haven't."
+      ],
+      [
+        "can",
+        "I can't drive.",
+        "Neither can I.",
+        "I can."
+      ],
+      [
+        "will",
+        "I'll be there.",
+        "So will I.",
+        "I won't."
+      ]
+    ]
+  },
+  "signals": [
+    "So do I",
+    "So am I",
+    "So did I",
+    "Neither do I",
+    "Nor can I",
+    "Me too",
+    "Me neither"
+  ],
+  "examples": {
+    "pos": [
+      "'I love pizza.' 'So do I.'",
+      "'I'm really tired today.' 'So am I.'",
+      "'I went to the cinema last night.' 'So did I!'",
+      "'I've been to Istanbul.' 'So has my sister.'",
+      "'I can play the guitar.' 'So can I.'",
+      "'My son wants a puppy.' 'So does mine!'",
+      "'I'll be at the meeting.' 'So will I.'"
+    ],
+    "neg": [
+      "'I don't like horror films.' 'Neither do I.'",
+      "'I'm not ready yet.' 'Neither am I.'",
+      "'I didn't understand the question.' 'Nor did I.'",
+      "'I haven't finished my homework.' 'Neither have I.'",
+      "'I can't find my keys.' 'Neither can my husband.'",
+      "'Tom doesn't eat sugar.' 'Neither does Lisa.'",
+      "'I won't be late.' 'Neither will we.'"
+    ],
+    "q": [
+      "A: I love jazz. B: So do I! Shall we go to the festival together?",
+      "A: I can't cook. B: Neither can I. Should we order a takeaway?",
+      "A: I was born in May. B: So was I! What date is your birthday?",
+      "A: I've never tried sushi. B: Nor have I. Why don't we try it tonight?",
+      "A: My brother lives in Canada. B: So does mine. Which city is he in?",
+      "A: I didn't see the match. B: Neither did I. Who won?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "'I like coffee.' 'So I do.'",
+      "r": "'I like coffee.' 'So do I.'",
+      "why": "The auxiliary comes before the subject: So do I."
+    },
+    {
+      "w": "'I don't like rain.' 'Neither don't I.'",
+      "r": "'I don't like rain.' 'Neither do I.'",
+      "why": "Neither is already negative; use a positive verb."
+    },
+    {
+      "w": "'I'm hungry.' 'So do I.'",
+      "r": "'I'm hungry.' 'So am I.'",
+      "why": "Copy the verb be, not do."
+    },
+    {
+      "w": "'I went to Rome.' 'So do I.'",
+      "r": "'I went to Rome.' 'So did I.'",
+      "why": "Past statement needs did."
+    },
+    {
+      "w": "'I can't swim.' 'So can't I.'",
+      "r": "'I can't swim.' 'Neither can I.'",
+      "why": "For negative statements, use neither or nor, not so."
+    },
+    {
+      "w": "'I don't smoke.' 'Me too.'",
+      "r": "'I don't smoke.' 'Me neither.'",
+      "why": "With a negative statement, the informal reply is Me neither."
+    },
+    {
+      "w": "'I've seen that film.' 'So did I.'",
+      "r": "'I've seen that film.' 'So have I.'",
+      "why": "Present perfect needs have."
+    },
+    {
+      "w": "'She loves tennis.' 'So do my brother.'",
+      "r": "'She loves tennis.' 'So does my brother.'",
+      "why": "My brother = he, so use does."
+    },
+    {
+      "w": "'I'm not cold.' 'Neither I am.'",
+      "r": "'I'm not cold.' 'Neither am I.'",
+      "why": "Neither + auxiliary + subject."
+    },
+    {
+      "w": "'I will come.' 'So I will.'",
+      "r": "'I will come.' 'So will I.'",
+      "why": "Invert: So will I."
+    },
+    {
+      "w": "'I didn't call him.' 'Neither didn't I.'",
+      "r": "'I didn't call him.' 'Neither did I.'",
+      "why": "No double negative after neither."
+    },
+    {
+      "w": "'I like cats.' 'Me also.'",
+      "r": "'I like cats.' 'Me too.'",
+      "why": "The natural informal reply is Me too."
+    },
+    {
+      "w": "'We are students.' 'So are I.'",
+      "r": "'We are students.' 'So am I.'",
+      "why": "The auxiliary must agree with the new subject: I am."
+    },
+    {
+      "w": "'I don't like tea.' 'Either do I.'",
+      "r": "'I don't like tea.' 'Neither do I.'",
+      "why": "Use neither, not either, at the start."
+    },
+    {
+      "w": "'I live in Bukhara.' 'So live I.'",
+      "r": "'I live in Bukhara.' 'So do I.'",
+      "why": "Use do, not the main verb."
+    },
+    {
+      "w": "'I can speak German.' 'So do I.'",
+      "r": "'I can speak German.' 'So can I.'",
+      "why": "Copy the modal can."
+    },
+    {
+      "w": "'He has never flown.' 'Neither have I never.'",
+      "r": "'He has never flown.' 'Neither have I.'",
+      "why": "Neither is enough; don't add never."
+    },
+    {
+      "w": "'I was late.' 'So did I.'",
+      "r": "'I was late.' 'So was I.'",
+      "why": "Past of be: was."
+    },
+    {
+      "w": "'I love dancing.' 'Neither do I.'",
+      "r": "'I love dancing.' 'So do I.'",
+      "why": "Positive statement takes so, not neither."
+    },
+    {
+      "w": "'My parents don't drive.' 'Neither does mine.'",
+      "r": "'My parents don't drive.' 'Neither do mine.'",
+      "why": "Mine refers to parents (plural): do."
+    }
+  ],
+  "tips": [
+    "Positive → So; negative → Neither or Nor. Then copy the helper and flip the order.",
+    "No helper in the statement? Use do, does or did.",
+    "Neither already contains 'not': Neither do I, never Neither don't I.",
+    "Casual chat: Me too (positive), Me neither (negative)."
+  ],
+  "compare": [
+    {
+      "a": "'I'm tired.' 'So am I.'",
+      "b": "'I'm tired.' 'I'm not.'",
+      "n": "So am I = same for me; I'm not = different for me."
+    },
+    {
+      "a": "'I don't drink coffee.' 'Neither do I.'",
+      "b": "'I don't drink coffee.' 'Me neither.'",
+      "n": "Same meaning: the first is neutral, the second informal."
+    },
+    {
+      "a": "'I like it.' 'So do I.'",
+      "b": "'I like it.' 'So you do!'",
+      "n": "So + auxiliary + subject agrees; So + subject + auxiliary shows surprised confirmation."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "'I love chocolate.' '___'",
+      "o": [
+        "So I do.",
+        "So do I.",
+        "Neither do I.",
+        "So am I."
+      ],
+      "a": 1,
+      "why": "Positive present simple: So do I."
+    },
+    {
+      "q": "'I'm not hungry.' '___'",
+      "o": [
+        "Neither am I.",
+        "So am I.",
+        "Neither do I.",
+        "So I'm not."
+      ],
+      "a": 0,
+      "why": "Negative be: Neither am I."
+    },
+    {
+      "q": "'I went to the beach.' '___'",
+      "o": [
+        "So do I.",
+        "So went I.",
+        "So did I.",
+        "Neither did I."
+      ],
+      "a": 2,
+      "why": "Past simple: So did I."
+    },
+    {
+      "q": "'I can't ski.' '___'",
+      "o": [
+        "So can't I.",
+        "Neither can't I.",
+        "So can I.",
+        "Neither can I."
+      ],
+      "a": 3,
+      "why": "Negative modal: Neither can I."
+    },
+    {
+      "q": "'I've finished my essay.' '___'",
+      "o": [
+        "So have I.",
+        "So did I.",
+        "So do I.",
+        "So am I."
+      ],
+      "a": 0,
+      "why": "Present perfect: So have I."
+    },
+    {
+      "q": "'I don't like snow.' '___'",
+      "o": [
+        "Me too.",
+        "Me neither.",
+        "So do I.",
+        "So don't I."
+      ],
+      "a": 1,
+      "why": "Informal negative agreement: Me neither."
+    },
+    {
+      "q": "'My sister plays chess.' 'So ___ my brother.'",
+      "o": [
+        "do",
+        "is",
+        "does",
+        "plays"
+      ],
+      "a": 2,
+      "why": "My brother = he: does."
+    },
+    {
+      "q": "'I wasn't at home.' '___ was I.'",
+      "o": [
+        "So",
+        "Either",
+        "Not",
+        "Neither"
+      ],
+      "a": 3,
+      "why": "Negative statement: Neither was I."
+    },
+    {
+      "q": "'I'll call him later.' '___'",
+      "o": [
+        "So will I.",
+        "So do I.",
+        "So I will.",
+        "Neither will I."
+      ],
+      "a": 0,
+      "why": "Future with will: So will I."
+    },
+    {
+      "q": "Which reply is correct?",
+      "o": [
+        "'I don't eat meat.' 'Neither don't I.'",
+        "'I don't eat meat.' 'Neither do I.'",
+        "'I don't eat meat.' 'So do I.'",
+        "'I don't eat meat.' 'Either do I.'"
+      ],
+      "a": 1,
+      "why": "Neither + positive auxiliary."
+    },
+    {
+      "q": "'I'm from Samarkand.' '___'",
+      "o": [
+        "So do I.",
+        "So I am.",
+        "So am I.",
+        "Neither am I."
+      ],
+      "a": 2,
+      "why": "Be: So am I."
+    },
+    {
+      "q": "'I didn't sleep well.' '___ did I.'",
+      "o": [
+        "So",
+        "Also",
+        "Too",
+        "Nor"
+      ],
+      "a": 3,
+      "why": "Nor works like neither."
+    },
+    {
+      "q": "'We love camping.' 'So ___ our neighbours.'",
+      "o": [
+        "do",
+        "does",
+        "is",
+        "loves"
+      ],
+      "a": 0,
+      "why": "Our neighbours = they: do."
+    },
+    {
+      "q": "'I like swimming.' (You don't.) '___'",
+      "o": [
+        "So do I.",
+        "Oh, I don't.",
+        "Neither do I.",
+        "Me too."
+      ],
+      "a": 1,
+      "why": "Different situation: short answer with the opposite."
+    },
+    {
+      "q": "'I haven't been to Japan.' '___'",
+      "o": [
+        "Neither did I.",
+        "So have I.",
+        "Neither have I.",
+        "Neither I have."
+      ],
+      "a": 2,
+      "why": "Negative present perfect: Neither have I."
+    },
+    {
+      "q": "'I was so nervous.' '___'",
+      "o": [
+        "So did I.",
+        "So were I.",
+        "Neither was I.",
+        "So was I."
+      ],
+      "a": 3,
+      "why": "Past of be with I: So was I."
+    },
+    {
+      "q": "'He doesn't work on Fridays.' 'Neither ___ she.'",
+      "o": [
+        "does",
+        "do",
+        "doesn't",
+        "is"
+      ],
+      "a": 0,
+      "why": "She: does; positive after neither."
+    },
+    {
+      "q": "'I can't stand loud music.' (You can't either.) '___'",
+      "o": [
+        "I can.",
+        "Me neither.",
+        "Me too.",
+        "So can I."
+      ],
+      "a": 1,
+      "why": "Informal negative agreement."
+    },
+    {
+      "q": "'They're coming tomorrow.' 'So ___ we.'",
+      "o": [
+        "do",
+        "will",
+        "are",
+        "is"
+      ],
+      "a": 2,
+      "why": "Copy be: So are we."
+    },
+    {
+      "q": "Which reply is correct?",
+      "o": [
+        "'I live alone.' 'So live I.'",
+        "'I live alone.' 'So am I.'",
+        "'I live alone.' 'So I do.'",
+        "'I live alone.' 'So do I.'"
+      ],
+      "a": 3,
+      "why": "Present simple: So do I."
+    }
+  ],
+  "video": {
+    "hook": "Want to make a new friend in three words? Learn So do I and Neither do I!",
+    "story": "Two penguins meet on the ice. The first says, 'I love fish.' The second claps: 'So do I!' The first says, 'I can't fly.' The second sighs: 'Neither can I.' They waddle away as best friends, because every time one penguin spoke, the other copied the helper, flipped the order and agreed.",
+    "mnemonic": "Plus? So do I. Minus? Neither do I. Copy, flip, reply!",
+    "outro": "So for positive, neither for negative: copy the helper, then the subject."
+  }
+}

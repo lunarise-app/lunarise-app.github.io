@@ -1,0 +1,127 @@
+{
+  "id": "run-on-sentences-and-comma-splices",
+  "title": "Run-on sentences and comma splices",
+  "level": "B1",
+  "cat": "Writing grammar",
+  "summary": "A run-on sentence joins two complete sentences with no punctuation, and a comma splice joins them with only a comma; fix both with a full stop, semicolon, linker or subordinator.",
+  "teacher": [
+    "Here is one of the most common writing errors in the world, made by learners and native speakers alike: 'I love London, it's my favourite city.' It looks harmless, but examiners and teachers mark it as an error every time. In IELTS, in university essays and in professional emails, these mistakes make your writing look rushed. The great news is that they are easy to spot once you know what to look for, and there are four simple ways to fix them.",
+    "First, let's understand the problem. A complete sentence (also called an independent clause) has a subject and a verb and can stand alone: 'I love London.' 'It's my favourite city.' When you put two of these together with no punctuation, you get a run-on sentence: 'I love London it's my favourite city.' When you join them with only a comma, you get a comma splice: 'I love London, it's my favourite city.' A comma is simply not strong enough to hold two full sentences together.",
+    "Now the four fixes. One: use a full stop. 'I love London. It's my favourite city.' Two: use a semicolon if the ideas are closely related. 'I love London; it's my favourite city.' Three: use a comma plus a coordinating conjunction: and, but, or, so, yet. 'I love London, and it's my favourite city.' Four: make one part dependent with a word like because, although, when or since. 'I love London because it's full of history.'",
+    "Watch out for one big trap: words like however, therefore, then and also are not conjunctions, so a comma before them is still a splice. 'It was expensive, however we bought it' is wrong. Write 'It was expensive; however, we bought it' or 'It was expensive. However, we bought it.' Another trap is the very long run-on joined with endless 'and... and... and...'. Even if each 'and' is technically allowed, the sentence becomes tiring; split it.",
+    "My advice is to check your writing with a simple test. Find every comma and look at both sides. Could each side be a sentence on its own? If yes, and there is no and, but, or, so or yet after the comma, you have a splice. Fix it with one of the four methods. Varying your fixes will also improve your writing style. Practise on your next three paragraphs, and you'll be amazed how much cleaner they look."
+  ],
+  "uses": [
+    {"t": "Fix 1: full stop", "d": "Split the run-on into two separate sentences.", "e": "The meeting ran late. We missed the last train."},
+    {"t": "Fix 2: semicolon", "d": "Join two closely related sentences with a semicolon.", "e": "Mia studies law; her brother studies medicine."},
+    {"t": "Fix 3: comma + conjunction", "d": "Add and, but, or, so, yet or nor after the comma.", "e": "The shop was closed, so we ordered online."},
+    {"t": "Fix 4: subordinating word", "d": "Make one clause dependent with because, although, when, if, since.", "e": "Although the hotel was cheap, it was very clean."},
+    {"t": "Fix for however / therefore", "d": "Use a semicolon or full stop before these adverbs, and a comma after them.", "e": "The tickets were expensive; however, the show was worth it."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Sentence. Sentence. / Sentence; sentence. / Sentence, and/but/so + sentence. / Because/Although + clause, sentence.", "e": "It started to rain, so we went inside."},
+    {"k": "-", "f": "Sentence; negative sentence. / Sentence, but + negative sentence.", "e": "I called her twice, but she didn't answer."},
+    {"k": "?", "f": "Sentence. Question? / Sentence, so + question?", "e": "You've finished the report, so can you send it today?"}
+  ],
+  "table": {
+    "head": ["", "Wrong", "Right"],
+    "rows": [
+      ["Run-on", "I was hungry I ate a sandwich.", "I was hungry. I ate a sandwich."],
+      ["Comma splice", "I was hungry, I ate a sandwich.", "I was hungry, so I ate a sandwich."],
+      ["Splice with however", "It was late, however we stayed.", "It was late; however, we stayed."],
+      ["Subordinate fix", "It was cold, I wore a coat.", "Because it was cold, I wore a coat."],
+      ["Semicolon fix", "Some like tea, others like coffee.", "Some like tea; others like coffee."]
+    ]
+  },
+  "signals": ["and", "but", "or", "so", "yet", "because", "although", "when", "however", "therefore"],
+  "examples": {
+    "pos": [
+      "We arrived at the airport early. The check-in desk wasn't open yet.",
+      "My phone was dying, so I borrowed my friend's charger.",
+      "Sara loves hiking; she goes to the mountains every weekend.",
+      "Because the road was closed, we took a different route.",
+      "The course is challenging; however, the teachers are very supportive.",
+      "I finished my homework, and then I watched a film.",
+      "When the alarm rang, everyone left the building calmly."
+    ],
+    "neg": [
+      "I didn't sleep well. The neighbours were very noisy.",
+      "We waited for an hour, but the bus didn't come.",
+      "The manager wasn't in the office; she was working from home.",
+      "Although he didn't study much, he passed the exam.",
+      "I can't come tonight, so let's meet on Saturday.",
+      "The printer isn't working; therefore, I'll send the file by email.",
+      "She didn't call me back because she lost her phone."
+    ],
+    "q": [
+      "The film starts at eight. Do you want to have dinner first?",
+      "You look tired; did you sleep badly?",
+      "The shop is closed, so where can we buy milk?",
+      "If you finish early, could you help me with this?",
+      "It's your birthday tomorrow, isn't it?",
+      "I've lost my keys. Have you seen them anywhere?"
+    ]
+  },
+  "mistakes": [
+    {"w": "I love Paris, it's my favourite city.", "r": "I love Paris. It's my favourite city.", "why": "A comma alone can't join two sentences."},
+    {"w": "I was tired I went to bed early.", "r": "I was tired, so I went to bed early.", "why": "Two sentences need punctuation and a linker."},
+    {"w": "It was expensive, however we bought it.", "r": "It was expensive; however, we bought it.", "why": "However isn't a conjunction; use a semicolon before it."},
+    {"w": "My brother is a doctor, he works in Dubai.", "r": "My brother is a doctor. He works in Dubai.", "why": "Comma splice: split with a full stop."},
+    {"w": "The film was boring we left early.", "r": "The film was boring, so we left early.", "why": "Run-on: add comma + so."},
+    {"w": "She studied hard, therefore she passed.", "r": "She studied hard; therefore, she passed.", "why": "Therefore needs a semicolon or full stop before it."},
+    {"w": "Thanks for your email, I'll reply tomorrow.", "r": "Thanks for your email. I'll reply tomorrow.", "why": "Two complete sentences need a full stop."},
+    {"w": "It's raining, take an umbrella.", "r": "It's raining, so take an umbrella.", "why": "Add so to join the two clauses."},
+    {"w": "We missed the train, then we took a taxi.", "r": "We missed the train, and then we took a taxi.", "why": "Then is not a conjunction; add and."},
+    {"w": "I like tea my wife likes coffee.", "r": "I like tea, but my wife likes coffee.", "why": "Run-on: add a comma and but."},
+    {"w": "The hotel was great, the staff were friendly.", "r": "The hotel was great; the staff were friendly.", "why": "A semicolon joins two related sentences."},
+    {"w": "He didn't come to work, he was ill.", "r": "He didn't come to work because he was ill.", "why": "Make the reason dependent with because."},
+    {"w": "The shop opens at nine, it closes at six.", "r": "The shop opens at nine and closes at six.", "why": "Join the verbs with and to avoid a splice."},
+    {"w": "I called you, you didn't answer.", "r": "I called you, but you didn't answer.", "why": "Add but to join two sentences."},
+    {"w": "Learning English is hard it takes time.", "r": "Learning English is hard because it takes time.", "why": "Run-on: link the reason with because."},
+    {"w": "My laptop is old, also it is very slow.", "r": "My laptop is old. It is also very slow.", "why": "Also isn't a conjunction; start a new sentence."},
+    {"w": "Our flight was cancelled, as a result we stayed another night.", "r": "Our flight was cancelled; as a result, we stayed another night.", "why": "As a result is a linking adverb; use a semicolon."},
+    {"w": "Please check the file, let me know if anything is missing.", "r": "Please check the file and let me know if anything is missing.", "why": "Join the two commands with and."},
+    {"w": "The exam is tomorrow, I'm really nervous.", "r": "The exam is tomorrow, and I'm really nervous.", "why": "Add and after the comma."},
+    {"w": "We went to the beach and we swam and we ate ice cream and we played volleyball and we went home.", "r": "We went to the beach, where we swam, ate ice cream and played volleyball. Then we went home.", "why": "Endless and-chains create run-ons; split and combine."}
+  ],
+  "tips": [
+    "Comma check: if both sides of a comma could be sentences, you need and, but, or, so or yet, or a stronger mark.",
+    "FANBOYS (for, and, nor, but, or, yet, so) can follow a comma; however, therefore and then cannot.",
+    "Vary your fixes: a full stop here, a semicolon there, because or although somewhere else.",
+    "Pattern for linking adverbs: sentence; however, sentence.",
+    "Read long sentences aloud; if you run out of breath, you probably have a run-on."
+  ],
+  "compare": [
+    {"a": "It was cold, we stayed inside.", "b": "It was cold, so we stayed inside.", "n": "The first is a comma splice; the second is correct."},
+    {"a": "It was cold; we stayed inside.", "b": "Because it was cold, we stayed inside.", "n": "Both are correct: the semicolon implies the link; because states it clearly."},
+    {"a": "It was cold, however we went out.", "b": "It was cold; however, we went out.", "n": "However needs a semicolon or full stop before it."}
+  ],
+  "quiz": [
+    {"q": "Which sentence is a comma splice?", "o": ["I was late. I missed the bus.", "I was late, I missed the bus.", "I was late because I missed the bus.", "I was late; I missed the bus."], "a": 1, "why": "Two sentences joined only by a comma."},
+    {"q": "Which sentence is correct?", "o": ["The café was full, so we went elsewhere.", "The café was full we went elsewhere.", "The café was full, we went elsewhere.", "The café was full so, we went elsewhere."], "a": 0, "why": "Comma + so joins two sentences."},
+    {"q": "Which sentence is a run-on?", "o": ["She sings well.", "She sings, and she dances.", "She sings she also dances.", "She sings; she also dances."], "a": 2, "why": "Two sentences with no punctuation between them."},
+    {"q": "Which is correct?", "o": ["It was late, however we stayed.", "It was late however, we stayed.", "It was late, however, we stayed.", "It was late; however, we stayed."], "a": 3, "why": "Semicolon before however, comma after it."},
+    {"q": "Fix the splice: 'I like my job, it's interesting.'", "o": ["I like my job, it is interesting.", "I like my job because it's interesting.", "I like my job it's interesting.", "I like my job, because, it's interesting."], "a": 1, "why": "Because makes the second clause dependent."},
+    {"q": "Which word CAN follow a comma to join two full sentences?", "o": ["but", "however", "therefore", "then"], "a": 0, "why": "But is a coordinating conjunction."},
+    {"q": "Which sentence is correct?", "o": ["We were hungry, then we ate.", "We were hungry then we ate.", "We were hungry, so we ate.", "We were hungry, we ate."], "a": 2, "why": "Comma + so is correct."},
+    {"q": "Which sentence is correct?", "o": ["My sister lives in Rome, she's an artist.", "My sister lives in Rome she's an artist.", "My sister lives in Rome, also she's an artist.", "My sister lives in Rome. She's an artist."], "a": 3, "why": "A full stop separates two sentences."},
+    {"q": "Which sentence is NOT correct?", "o": ["Although it rained, we played.", "It rained, we played anyway.", "It rained, but we played.", "It rained; we played anyway."], "a": 1, "why": "Comma splice."},
+    {"q": "Which sentence is correct?", "o": ["The train was delayed; as a result, I was late.", "The train was delayed, as a result I was late.", "The train was delayed as a result I was late.", "The train was delayed, as a result, I was late."], "a": 0, "why": "As a result is a linking phrase: semicolon before, comma after."},
+    {"q": "Which sentence is correct?", "o": ["He was ill, he stayed home.", "He was ill he stayed home.", "Because he was ill, he stayed home.", "Because he was ill he, stayed home."], "a": 2, "why": "A because-clause at the start, followed by a comma."},
+    {"q": "What is wrong with 'I love cooking I make dinner every night'?", "o": ["Nothing", "Wrong tense", "Missing article", "It's a run-on sentence"], "a": 3, "why": "Two sentences with no punctuation."},
+    {"q": "Which sentence is correct?", "o": ["Some people love cats, others prefer dogs.", "Some people love cats; others prefer dogs.", "Some people love cats others prefer dogs.", "Some people love cats, however others prefer dogs."], "a": 1, "why": "A semicolon joins balanced sentences."},
+    {"q": "Which sentence is correct?", "o": ["Thanks for your help. I really appreciate it.", "Thanks for your help, I really appreciate it.", "Thanks for your help I really appreciate it.", "Thanks for your help, therefore I really appreciate it."], "a": 0, "why": "Two sentences separated by a full stop."},
+    {"q": "Fix: 'Call me tomorrow, I'll be at home.'", "o": ["Call me tomorrow I'll be at home.", "Call me tomorrow, then I'll be at home.", "Call me tomorrow; I'll be at home.", "Call me tomorrow, also I'll be at home."], "a": 2, "why": "A semicolon joins two complete sentences."},
+    {"q": "Which sentence is correct?", "o": ["She trained hard, therefore she won.", "She trained hard therefore she won.", "She trained hard, therefore, she won.", "She trained hard. Therefore, she won."], "a": 3, "why": "A full stop before therefore, comma after it."},
+    {"q": "Which sentence is correct?", "o": ["I sent the email, nobody replied.", "I sent the email, but nobody replied.", "I sent the email but, nobody replied.", "I sent the email nobody replied."], "a": 1, "why": "Comma + but."},
+    {"q": "Which joins the sentences correctly? 'The museum was closed. We went to the park.'", "o": ["The museum was closed, so we went to the park.", "The museum was closed, we went to the park.", "The museum was closed we went to the park.", "The museum was closed, then we went to the park."], "a": 0, "why": "Comma + so."},
+    {"q": "Which sentence is correct?", "o": ["When I got home, I made dinner, I was tired.", "When I got home I made dinner I was tired.", "When I got home, I made dinner because I was hungry.", "When I got home, I made dinner, also I was hungry."], "a": 2, "why": "No splices: one dependent when-clause and one because-clause."},
+    {"q": "Which sentence is correct?", "o": ["Our team lost, we played well.", "Our team lost we played well.", "Our team lost, however we played well.", "Our team lost, but we played well."], "a": 3, "why": "Comma + but joins the contrast."}
+  ],
+  "video": {
+    "hook": "'I love London, it's amazing.' Looks fine? Examiners circle it in red every time. Here's why.",
+    "story": "Imagine two heavy trains, each a full sentence. You try to connect them with a paperclip: that's a comma splice. The paperclip snaps and the trains crash. Glue them with nothing at all and they smash together: a run-on. Use a proper coupling instead: a full stop, a semicolon, 'and', 'but', 'so', or 'because'. Now the trains travel safely.",
+    "mnemonic": "A comma alone can't hold the load: add FANBOYS, a semicolon or a full stop!",
+    "outro": "Two full sentences need more than a comma: stop, semicolon, conjunction or subordinator."
+  }
+}

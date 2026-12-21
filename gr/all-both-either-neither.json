@@ -1,0 +1,493 @@
+{
+  "id": "all-both-either-neither",
+  "title": "All, both, either, neither",
+  "level": "B1",
+  "cat": "Articles & determiners",
+  "summary": "Both, either and neither talk about two things (both = the two, either = one or the other, neither = not one and not the other); all talks about three or more or a whole amount.",
+  "teacher": [
+    "Picture a waiter asking, 'Tea or coffee?' You could answer, 'Either is fine', 'Neither, thanks', or, if you're very tired, 'Both, please!' These small words let you talk about choices between two things, which happens constantly: two dates for a meeting, two candidates, two flats to rent. And when there are more than two, 'all' steps in. Learning this group makes your answers quicker and much more natural.",
+    "The first thing to remember is the number two. 'Both', 'either' and 'neither' are only for two people or things. 'Both' means one and the other together: 'Both my parents are teachers.' 'Either' means one or the other, it doesn't matter which: 'You can sit on either side.' 'Neither' means not one and not the other: 'Neither answer is correct.' For three or more, use 'all' or, in negatives, 'none'.",
+    "Now the grammar. 'Both' and 'all' are followed by a plural noun: 'both cars', 'all students'. 'Either' and 'neither' are followed by a singular noun: 'either car', 'neither student'. With 'of', you need a determiner or pronoun: 'both of my sisters', 'all of the students', 'either of them', 'neither of us'. We also have pairs: 'both... and...', 'either... or...', 'neither... nor...'.",
+    "A few tricky points. 'Neither' is already negative, so don't add 'not': 'Neither of them came', not 'Neither of them didn't come'. In negative sentences, use 'either' instead of 'neither': 'I don't like either option.' Position matters too: 'all' and 'both' go after 'be' and before the main verb: 'We are all tired', 'They both work in IT'. In speech, 'neither of + plural' often takes a plural verb, but in formal writing a singular verb is safer.",
+    "Try this: think of two of your friends and make four sentences. 'Both of them love football. Neither of them can cook. I could invite either of them to the cinema.' Then think of your whole class and use 'all'. With a little practice these words will feel like old friends. You're doing brilliantly!"
+  ],
+  "uses": [
+    {
+      "t": "Both: the two together",
+      "d": "One and the other, with a plural verb.",
+      "e": "Both my brothers live abroad."
+    },
+    {
+      "t": "Either: one or the other",
+      "d": "It doesn't matter which of the two.",
+      "e": "You can pay by card or cash; either is fine."
+    },
+    {
+      "t": "Neither: not one, not the other",
+      "d": "A negative meaning for two things.",
+      "e": "Neither restaurant was open on Monday."
+    },
+    {
+      "t": "All: three or more / a whole amount",
+      "d": "Every member of a group or the whole of something.",
+      "e": "All the windows were open."
+    },
+    {
+      "t": "Paired structures",
+      "d": "both...and, either...or, neither...nor.",
+      "e": "She speaks both Uzbek and Russian."
+    },
+    {
+      "t": "Either in negative sentences",
+      "d": "Use not...either instead of neither when the verb is negative.",
+      "e": "I haven't seen either film."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Both/All + plural noun; Either + singular noun; both/either/all + of + the/my/them",
+      "e": "Both of my parents work in healthcare."
+    },
+    {
+      "k": "-",
+      "f": "Neither + singular noun / Neither of + plural; not ... either",
+      "e": "Neither of the answers is correct."
+    },
+    {
+      "k": "?",
+      "f": "Question + either / both / all?",
+      "e": "Do either of you know the Wi-Fi password?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "Meaning",
+      "Noun",
+      "Example"
+    ],
+    "rows": [
+      [
+        "both",
+        "the two",
+        "plural",
+        "Both hotels are near the beach."
+      ],
+      [
+        "either",
+        "one or the other",
+        "singular",
+        "Either hotel is fine."
+      ],
+      [
+        "neither",
+        "not one nor the other",
+        "singular",
+        "Neither hotel has a pool."
+      ],
+      [
+        "all",
+        "three or more / whole",
+        "plural or uncountable",
+        "All the hotels are full."
+      ],
+      [
+        "none of",
+        "not any (3+)",
+        "of + plural/uncountable",
+        "None of the hotels is cheap."
+      ]
+    ]
+  },
+  "signals": [
+    "both ... and",
+    "either ... or",
+    "neither ... nor",
+    "of us / of you / of them",
+    "two",
+    "the whole group"
+  ],
+  "examples": {
+    "pos": [
+      "Both of my grandparents grew up in Fergana.",
+      "You can take either bus; they both go to the centre.",
+      "All the students passed the final exam.",
+      "We could meet either on Friday or on Saturday.",
+      "She is both clever and very kind.",
+      "They all agreed to share the cost of the taxi.",
+      "All of the money was spent on new computers."
+    ],
+    "neg": [
+      "Neither of my sisters likes spicy food.",
+      "I don't want either of these jackets.",
+      "Neither the hotel nor the airport was easy to find.",
+      "Not all of the guests arrived on time.",
+      "He can't speak either French or German.",
+      "Neither phone has enough battery for the trip.",
+      "We didn't visit both museums; we only had time for one."
+    ],
+    "q": [
+      "Do both of your parents work?",
+      "Is either of these two laptops cheap enough for you?",
+      "Have all the guests arrived?",
+      "Can either of you help me carry this?",
+      "Are you both coming to the wedding?",
+      "Did you read all of the instructions?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "Both of them is doctors.",
+      "r": "Both of them are doctors.",
+      "why": "Both takes a plural verb."
+    },
+    {
+      "w": "Neither of them didn't come.",
+      "r": "Neither of them came.",
+      "why": "Neither is already negative."
+    },
+    {
+      "w": "I don't like neither of them.",
+      "r": "I don't like either of them.",
+      "why": "After a negative verb, use either."
+    },
+    {
+      "w": "Both students in the class of thirty passed.",
+      "r": "All the students in the class of thirty passed.",
+      "why": "Both is only for two; use all for more."
+    },
+    {
+      "w": "Either cars are fine.",
+      "r": "Either car is fine.",
+      "why": "Either takes a singular noun."
+    },
+    {
+      "w": "Neither of the answers are correct.",
+      "r": "Neither of the answers is correct.",
+      "why": "In careful English, neither of takes a singular verb."
+    },
+    {
+      "w": "Both of students live here.",
+      "r": "Both of the students live here.",
+      "why": "Both of needs the, my, these, etc."
+    },
+    {
+      "w": "She speaks both English or Arabic.",
+      "r": "She speaks both English and Arabic.",
+      "why": "Both pairs with and."
+    },
+    {
+      "w": "You can choose either the blue nor the green one.",
+      "r": "You can choose either the blue or the green one.",
+      "why": "Either pairs with or."
+    },
+    {
+      "w": "Neither my brother or my sister came.",
+      "r": "Neither my brother nor my sister came.",
+      "why": "Neither pairs with nor."
+    },
+    {
+      "w": "They are both of tired.",
+      "r": "They are both tired.",
+      "why": "Both after be needs no of."
+    },
+    {
+      "w": "We all are hungry.",
+      "r": "We are all hungry.",
+      "why": "All goes after the verb be."
+    },
+    {
+      "w": "They work both in a bank.",
+      "r": "They both work in a bank.",
+      "why": "Both goes before the main verb."
+    },
+    {
+      "w": "All of students were happy.",
+      "r": "All of the students were happy.",
+      "why": "All of needs a determiner like the."
+    },
+    {
+      "w": "The both brothers are tall.",
+      "r": "Both brothers are tall.",
+      "why": "Don't put the before both."
+    },
+    {
+      "w": "Either of the restaurants are good.",
+      "r": "Either of the restaurants is good.",
+      "why": "Either of takes a singular verb in careful English."
+    },
+    {
+      "w": "All people in my family is musical.",
+      "r": "Everyone in my family is musical.",
+      "why": "Use everyone with a singular verb, or 'all the people ... are'."
+    },
+    {
+      "w": "I have two sisters, and all of them are married.",
+      "r": "I have two sisters, and both of them are married.",
+      "why": "For exactly two people, use both, not all."
+    },
+    {
+      "w": "Neither of us don't smoke.",
+      "r": "Neither of us smokes.",
+      "why": "No double negative with neither."
+    },
+    {
+      "w": "We can go either day, Monday and Tuesday.",
+      "r": "We can go either day, Monday or Tuesday.",
+      "why": "Either means one or the other: use or."
+    }
+  ],
+  "tips": [
+    "Two things only: both, either, neither. More than two: all, none, any.",
+    "Both + plural; either and neither + singular noun.",
+    "Neither already contains 'not': never add another negative.",
+    "Pairs stick together: both/and, either/or, neither/nor.",
+    "All and both sit after be but before main verbs: We are all ready. We all agree."
+  ],
+  "compare": [
+    {
+      "a": "I don't like either of them.",
+      "b": "I like neither of them.",
+      "n": "Same meaning; the first is more common in speech."
+    },
+    {
+      "a": "Both of my friends came.",
+      "b": "All of my friends came.",
+      "n": "Both = exactly two; all = three or more."
+    },
+    {
+      "a": "You can have either cake.",
+      "b": "You can have both cakes.",
+      "n": "One of the two versus the two together."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "___ my parents are from Andijan.",
+      "o": [
+        "Either",
+        "Both",
+        "Neither",
+        "All of"
+      ],
+      "a": 1,
+      "why": "The two of them together, positive."
+    },
+    {
+      "q": "I don't like ___ of these shirts.",
+      "o": [
+        "neither",
+        "both",
+        "either",
+        "all"
+      ],
+      "a": 2,
+      "why": "After a negative verb, use either."
+    },
+    {
+      "q": "___ of my brothers can swim; they're both afraid of water.",
+      "o": [
+        "Neither",
+        "Either",
+        "Both",
+        "All"
+      ],
+      "a": 0,
+      "why": "Not one and not the other."
+    },
+    {
+      "q": "___ the students in my class have smartphones.",
+      "o": [
+        "Both",
+        "Either",
+        "Neither",
+        "All"
+      ],
+      "a": 3,
+      "why": "A whole class is more than two."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Neither of them didn't call.",
+        "Neither of them called.",
+        "Either of them didn't called.",
+        "Both of them didn't called."
+      ],
+      "a": 1,
+      "why": "Neither is already negative."
+    },
+    {
+      "q": "She is ___ intelligent and hard-working.",
+      "o": [
+        "either",
+        "neither",
+        "both",
+        "all"
+      ],
+      "a": 2,
+      "why": "Both...and."
+    },
+    {
+      "q": "You can come on ___ Monday or Wednesday.",
+      "o": [
+        "either",
+        "both",
+        "neither",
+        "all"
+      ],
+      "a": 0,
+      "why": "Either...or."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Either seats are free.",
+        "Either seat is free.",
+        "Either of seat is free.",
+        "Either seats is free."
+      ],
+      "a": 1,
+      "why": "Either + singular noun."
+    },
+    {
+      "q": "Neither the bus ___ the train was on time.",
+      "o": [
+        "or",
+        "and",
+        "but",
+        "nor"
+      ],
+      "a": 3,
+      "why": "Neither...nor."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "We all are ready.",
+        "We are all ready.",
+        "All we are ready.",
+        "We are ready all of."
+      ],
+      "a": 1,
+      "why": "All goes after be."
+    },
+    {
+      "q": "___ of the two answers is right. Try again!",
+      "o": [
+        "Both",
+        "Either",
+        "Neither",
+        "All"
+      ],
+      "a": 2,
+      "why": "Not one and not the other: try again."
+    },
+    {
+      "q": "They ___ work for the same company.",
+      "o": [
+        "both",
+        "either",
+        "neither",
+        "all of"
+      ],
+      "a": 0,
+      "why": "Both before the main verb."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Both of students passed.",
+        "Both the students passed.",
+        "The both students passed.",
+        "Both of the student passed."
+      ],
+      "a": 1,
+      "why": "Both (of) the + plural noun."
+    },
+    {
+      "q": "Have ___ the guests left already?",
+      "o": [
+        "either",
+        "neither",
+        "each",
+        "all"
+      ],
+      "a": 3,
+      "why": "Guests are usually more than two: all."
+    },
+    {
+      "q": "'Tea or coffee?' '___ , thanks. I'll just have water.'",
+      "o": [
+        "Both",
+        "Either",
+        "Neither",
+        "All"
+      ],
+      "a": 2,
+      "why": "Not tea and not coffee."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "She speaks both Arabic and Turkish.",
+        "She speaks both Arabic or Turkish.",
+        "She speaks either Arabic and Turkish.",
+        "She speaks neither Arabic or Turkish."
+      ],
+      "a": 0,
+      "why": "Both pairs with and."
+    },
+    {
+      "q": "'Which colour do you want?' 'I don't mind. ___ is fine.'",
+      "o": [
+        "Both",
+        "Neither",
+        "All",
+        "Either"
+      ],
+      "a": 3,
+      "why": "One or the other, it doesn't matter."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "They work both in Tashkent.",
+        "They both work in Tashkent.",
+        "Both they work in Tashkent.",
+        "They work in Tashkent both of."
+      ],
+      "a": 1,
+      "why": "Both goes before the main verb."
+    },
+    {
+      "q": "___ of the food was delicious.",
+      "o": [
+        "Both",
+        "Either",
+        "All",
+        "Neither"
+      ],
+      "a": 2,
+      "why": "Food is uncountable: all."
+    },
+    {
+      "q": "I can't speak ___ Chinese or Japanese.",
+      "o": [
+        "either",
+        "neither",
+        "both",
+        "all"
+      ],
+      "a": 0,
+      "why": "Negative verb + either...or."
+    }
+  ],
+  "video": {
+    "hook": "Tea or coffee? Your answer can be both, either or neither. Let's make you a master of choices!",
+    "story": "Twin cats, Pip and Pop, sit by two bowls. When Pip and Pop both eat, the owner says 'Both are hungry'. When she offers one treat and doesn't care who gets it, 'Either cat can have it'. When the vet comes, Pip and Pop vanish: 'Neither cat is here!' And when ten neighbourhood cats arrive for dinner? 'All the cats are here!'",
+    "mnemonic": "Two's the clue: both, either, neither. Three or more? All's the door!",
+    "outro": "Both, either, neither for two. All for three or more. Choose wisely!"
+  }
+}

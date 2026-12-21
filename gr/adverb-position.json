@@ -1,0 +1,485 @@
+{
+  "id": "adverb-position",
+  "title": "Adverb position",
+  "level": "B1",
+  "cat": "Adjectives & adverbs",
+  "summary": "Adverbs can go at the front, in the middle or at the end of a sentence; their position depends on their type, but they never go between a verb and its object.",
+  "teacher": [
+    "Have you ever said 'I like very much football' and noticed people smiling? That is one of the most common mistakes learners make, and it is all about where you put the adverb. Adverbs add information about how, when, where and how often, and English has quite strict ideas about where they sit. Get the position right and your sentences will instantly sound smoother and more natural.",
+    "There are three main positions. Front position, at the start of the sentence, is common for time adverbs and linking or comment adverbs: 'Yesterday, I met Sam', 'Luckily, nobody was hurt.' Mid position, near the verb, is for frequency adverbs and certain short words like always, often, never, already, just, probably and still. End position, after the verb and object, is the natural place for adverbs of manner, place and time: 'She sings beautifully', 'I'll see you tomorrow.'",
+    "Let's look at mid position closely, because it's the trickiest. The adverb goes before the main verb ('I usually walk to work'), but after be ('She's always late'). With auxiliaries and modals, it goes after the first auxiliary: 'I have never been to Japan', 'You can always call me', 'They will probably arrive at six.' In negatives, probably and definitely usually go before won't or don't: 'He probably won't come.'",
+    "Now the golden rule: never put an adverb between a verb and its direct object. Say 'I speak English well', not 'I speak well English'. Say 'I like football very much', not 'I like very much football.' When there are several end-position adverbs, the usual order is manner, place, time: 'She worked hard at the office yesterday.' Time adverbs like today can also move to the front for emphasis or variety.",
+    "To practise, write five sentences about your daily routine, each with a frequency adverb, and three sentences about yesterday with a manner, place and time adverb. Read them aloud and check the golden rule each time. It may feel mechanical at first, but you'll soon do it automatically. You're definitely making great progress!"
+  ],
+  "uses": [
+    {
+      "t": "Front position",
+      "d": "Time, linking and comment adverbs at the start.",
+      "e": "Unfortunately, the flight was cancelled."
+    },
+    {
+      "t": "Mid position: before the main verb",
+      "d": "Frequency and certainty adverbs before most verbs.",
+      "e": "I often work from home on Fridays."
+    },
+    {
+      "t": "Mid position: after be / first auxiliary",
+      "d": "After am/is/are and after have, will, can etc.",
+      "e": "She has already finished her report."
+    },
+    {
+      "t": "End position",
+      "d": "Manner, place and time adverbs after the verb + object.",
+      "e": "He explained the problem clearly."
+    },
+    {
+      "t": "Order at the end",
+      "d": "Manner, then place, then time.",
+      "e": "The children played happily in the garden all afternoon."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Subject + (adverb) + verb + object + (adverb of manner / place / time)",
+      "e": "I usually do my homework carefully in the evening."
+    },
+    {
+      "k": "-",
+      "f": "Subject + auxiliary + not + adverb + verb / probably + won't",
+      "e": "I don't often eat out, and I probably won't tonight."
+    },
+    {
+      "k": "?",
+      "f": "Auxiliary + subject + adverb + verb ...?",
+      "e": "Do you always drive to work?"
+    }
+  ],
+  "table": {
+    "head": [
+      "Position",
+      "Adverb types",
+      "Example"
+    ],
+    "rows": [
+      [
+        "Front",
+        "time, comment, linking",
+        "Yesterday, I was ill."
+      ],
+      [
+        "Mid: before main verb",
+        "frequency, certainty, focus",
+        "I always drink tea."
+      ],
+      [
+        "Mid: after be",
+        "frequency, certainty",
+        "He is often busy."
+      ],
+      [
+        "Mid: after 1st auxiliary",
+        "frequency, certainty",
+        "We have never met."
+      ],
+      [
+        "End",
+        "manner, place, time",
+        "She left quietly."
+      ],
+      [
+        "Never",
+        "between verb and object",
+        "I like very much tea ✗"
+      ]
+    ]
+  },
+  "signals": [
+    "always",
+    "usually",
+    "often",
+    "never",
+    "probably",
+    "already",
+    "carefully",
+    "well",
+    "yesterday",
+    "here"
+  ],
+  "examples": {
+    "pos": [
+      "I always check my emails before breakfast.",
+      "She speaks French fluently.",
+      "Fortunately, the rain stopped before the match.",
+      "We have just moved into a new flat.",
+      "He drove slowly through the city centre last night.",
+      "They are usually very punctual.",
+      "You can easily book tickets online."
+    ],
+    "neg": [
+      "I don't usually go to bed before midnight.",
+      "He probably won't be at the meeting.",
+      "She has never travelled abroad.",
+      "We didn't understand the instructions very well.",
+      "They aren't often at home on weekends.",
+      "I can't always answer my phone at work.",
+      "He doesn't play the guitar badly at all."
+    ],
+    "q": [
+      "Do you often visit your grandparents?",
+      "Have you ever eaten sushi?",
+      "Does she usually work late?",
+      "Did you sleep well last night?",
+      "Are you always this busy on Mondays?",
+      "Can you speak a bit more slowly, please?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "I like very much football.",
+      "r": "I like football very much.",
+      "why": "Don't put an adverb between the verb and its object."
+    },
+    {
+      "w": "She speaks very well English.",
+      "r": "She speaks English very well.",
+      "why": "The adverb of manner comes after the object."
+    },
+    {
+      "w": "I go always to the gym.",
+      "r": "I always go to the gym.",
+      "why": "Frequency adverbs go before the main verb."
+    },
+    {
+      "w": "He always is late.",
+      "r": "He is always late.",
+      "why": "Frequency adverbs go after be."
+    },
+    {
+      "w": "I never have been to Paris.",
+      "r": "I have never been to Paris.",
+      "why": "The adverb goes after the first auxiliary."
+    },
+    {
+      "w": "She drives carefully her car.",
+      "r": "She drives her car carefully.",
+      "why": "Verb + object stay together; the adverb comes after."
+    },
+    {
+      "w": "He won't probably come.",
+      "r": "He probably won't come.",
+      "why": "Probably goes before won't."
+    },
+    {
+      "w": "We yesterday went to the cinema.",
+      "r": "We went to the cinema yesterday.",
+      "why": "Time adverbs go at the end or the front, not mid position."
+    },
+    {
+      "w": "I read quickly the article.",
+      "r": "I read the article quickly.",
+      "why": "Don't separate the verb and the object."
+    },
+    {
+      "w": "They have finished already their work.",
+      "r": "They have already finished their work.",
+      "why": "Already goes in mid position, after have."
+    },
+    {
+      "w": "I can never to forget that day.",
+      "r": "I can never forget that day.",
+      "why": "After a modal, use the base verb without to."
+    },
+    {
+      "w": "Do you go often to restaurants?",
+      "r": "Do you often go to restaurants?",
+      "why": "Often goes before the main verb in questions."
+    },
+    {
+      "w": "She sang in the concert beautifully last night.",
+      "r": "She sang beautifully in the concert last night.",
+      "why": "The usual order is manner, place, time."
+    },
+    {
+      "w": "I stay usually in bed late at weekends.",
+      "r": "I usually stay in bed late at weekends.",
+      "why": "Usually goes before the main verb."
+    },
+    {
+      "w": "I don't understand well this word.",
+      "r": "I don't understand this word well.",
+      "why": "Well comes after the object."
+    },
+    {
+      "w": "He plays good the piano.",
+      "r": "He plays the piano well.",
+      "why": "Use the adverb well, after the object."
+    },
+    {
+      "w": "She has sometimes to work on Sundays.",
+      "r": "She sometimes has to work on Sundays.",
+      "why": "With have to, the adverb goes before have."
+    },
+    {
+      "w": "I tomorrow will call you.",
+      "r": "I will call you tomorrow.",
+      "why": "Tomorrow goes at the end or the front."
+    },
+    {
+      "w": "My brother eats every day pizza.",
+      "r": "My brother eats pizza every day.",
+      "why": "Time phrases come after the object."
+    },
+    {
+      "w": "You should check carefully your answers.",
+      "r": "You should check your answers carefully.",
+      "why": "Keep the verb and object together."
+    }
+  ],
+  "tips": [
+    "Golden rule: verb + object are best friends. Never push an adverb between them.",
+    "Frequency words: before the main verb, after be, after the first helper.",
+    "End position order: Manner, Place, Time — 'My Pet Tiger'.",
+    "Time words love the edges: front or end, rarely the middle."
+  ],
+  "compare": [
+    {
+      "a": "I usually drink coffee.",
+      "b": "I'm usually tired in the morning.",
+      "n": "Before a main verb, but after be."
+    },
+    {
+      "a": "Probably he won't come.",
+      "b": "He probably won't come.",
+      "n": "Both are possible, but mid position before won't is the most natural."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "I like very much pizza.",
+        "I like pizza very much.",
+        "I very much pizza like.",
+        "Very much pizza I like."
+      ],
+      "a": 1,
+      "why": "Don't separate the verb and object."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "She always is happy.",
+        "Always she happy is.",
+        "She is always happy.",
+        "She happy is always."
+      ],
+      "a": 2,
+      "why": "Frequency adverb after be."
+    },
+    {
+      "q": "We ___ to the cinema on Fridays.",
+      "o": [
+        "often go",
+        "go often",
+        "often goes",
+        "goes often"
+      ],
+      "a": 0,
+      "why": "Frequency adverb before the main verb."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "He speaks well Chinese.",
+        "He well speaks Chinese.",
+        "Well he speaks Chinese.",
+        "He speaks Chinese well."
+      ],
+      "a": 3,
+      "why": "Manner adverb after the object."
+    },
+    {
+      "q": "I have ___ seen this film before.",
+      "o": [
+        "already",
+        "yesterday",
+        "carefully",
+        "tomorrow"
+      ],
+      "a": 0,
+      "why": "Already fits in mid position after have."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "They won't probably win.",
+        "They probably won't win.",
+        "Probably won't they win.",
+        "They not probably will win."
+      ],
+      "a": 1,
+      "why": "Probably before won't."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "I never have eaten snails.",
+        "I have eaten never snails.",
+        "I have never eaten snails.",
+        "Never I have eaten snails."
+      ],
+      "a": 2,
+      "why": "Adverb after the first auxiliary."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "She closed quietly the door.",
+        "She quietly the door closed.",
+        "She closed the quietly door.",
+        "She closed the door quietly."
+      ],
+      "a": 3,
+      "why": "Verb + object + adverb of manner."
+    },
+    {
+      "q": "Which order is natural? 'He worked ___'",
+      "o": [
+        "hard at the office yesterday",
+        "yesterday hard at the office",
+        "at the office yesterday hard",
+        "yesterday at the office hard"
+      ],
+      "a": 0,
+      "why": "Manner, place, time."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Do you go usually by bus?",
+        "Do you usually go by bus?",
+        "Usually do you go by bus?",
+        "Do usually you go by bus?"
+      ],
+      "a": 1,
+      "why": "In questions, the adverb goes before the main verb."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "We found luckily a taxi.",
+        "We luckily a taxi found.",
+        "We found a luckily taxi.",
+        "Luckily, we found a taxi."
+      ],
+      "a": 3,
+      "why": "Comment adverbs often go at the front."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "I always can rely on her.",
+        "I can always rely on her.",
+        "I can rely always on her.",
+        "Always I can rely on her."
+      ],
+      "a": 1,
+      "why": "After a modal: can always."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "He yesterday bought a new phone.",
+        "He bought yesterday a new phone.",
+        "He bought a new phone yesterday.",
+        "He bought a yesterday new phone."
+      ],
+      "a": 2,
+      "why": "Time at the end, after the object."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "She has sometimes to work late.",
+        "She has to sometimes late work.",
+        "Sometimes she has to late work.",
+        "She sometimes has to work late."
+      ],
+      "a": 3,
+      "why": "Have to behaves like a main verb: adverb before it."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "I eat every morning porridge.",
+        "I every morning eat porridge.",
+        "I eat porridge every morning.",
+        "Every porridge I eat morning."
+      ],
+      "a": 2,
+      "why": "Time phrase after the object."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "They often are in the office late.",
+        "They are often in the office late.",
+        "They are in often the office late.",
+        "They in the office are often late."
+      ],
+      "a": 1,
+      "why": "After be: are often."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "You should read carefully the contract.",
+        "You should carefully the contract read.",
+        "Carefully you should the contract read.",
+        "You should read the contract carefully."
+      ],
+      "a": 3,
+      "why": "Verb + object + adverb."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "I just have arrived.",
+        "I have arrived just.",
+        "I have just arrived.",
+        "Just I have arrived."
+      ],
+      "a": 2,
+      "why": "Just goes after the first auxiliary."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "We don't often eat out.",
+        "We don't eat often out.",
+        "Often we don't out eat.",
+        "We often out don't eat."
+      ],
+      "a": 0,
+      "why": "Frequency adverb after don't, before the main verb."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "She plays good the violin.",
+        "She plays the violin good.",
+        "She well plays the violin.",
+        "She plays the violin well."
+      ],
+      "a": 3,
+      "why": "Use well, after the object."
+    }
+  ],
+  "video": {
+    "hook": "'I like very much football.' Sounds okay? It's one of the most famous mistakes in English!",
+    "story": "Picture a verb and its object holding hands on a date: 'like' and 'football'. Along comes 'very much' and tries to squeeze between them. Awkward! The waiter, Grammar, shows 'very much' to a table at the end: 'I like football very much.' Meanwhile, little 'always' and 'often' are allowed to sit right before the verb, like loyal bodyguards.",
+    "mnemonic": "Never split the verb and its date; send the adverb to the end — or let it wait.",
+    "outro": "Frequency in the middle, manner at the end, and never between a verb and its friend."
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "id": "countable-and-uncountable-nouns",
+  "title": "Countable and uncountable nouns",
+  "level": "A1",
+  "cat": "Basics",
+  "summary": "Countable nouns can be counted (one apple, two apples); uncountable nouns cannot (water, advice) and have no plural, so they use different words for quantity.",
+  "teacher": [
+    "Imagine you're in a café: 'Can I have a coffee and two croissants, please? And some water?' In that one order, you used both countable and uncountable nouns. English separates nouns into things you can count and things you can't, and this choice affects articles, plurals, verbs and quantity words. Understanding it will help you avoid some of the most common mistakes learners make, like 'informations' or 'an advice'.",
+    "Countable nouns are things we see as separate units: a book, three chairs, many friends. They have a singular and a plural form. Uncountable nouns are things we see as a mass, a substance or an idea: water, rice, money, music, information, advice, furniture, homework. We don't use a or an with them, and they don't have a plural form. They always take a singular verb: 'The news is good.'",
+    "Here's how they work in a sentence. With countable singular nouns, use a, an, the, this or one: 'a banana'. With countable plurals, use some, any, many, a few or numbers: 'some bananas', 'many bananas'. With uncountable nouns, use some, any, much, a little or a lot of: 'some milk', 'much time', 'a little sugar'. To count uncountable things, use a container or unit: 'a bottle of water', 'a piece of advice', 'two slices of bread'.",
+    "Now the tricky points. Some nouns are uncountable in English but countable in other languages, so be careful with information, advice, news, luggage, furniture, equipment, research, homework and travel. Some nouns can be both, with a change in meaning: 'Coffee is expensive' (the drink in general) but 'Two coffees, please' (two cups); 'I don't have time' but 'I've been there three times.' Ask yourself: am I thinking of separate items or of a mass?",
+    "Here is a practical exercise: open your fridge or cupboard and name everything inside, choosing the right word each time. 'Some eggs, a little butter, a bottle of milk, two apples, some rice.' Then write five sentences about your day with much and many. With a bit of practice, the right choice will feel natural. You're doing really well, so keep it up!"
+  ],
+  "uses": [
+    {"t": "Countable singular", "d": "Use a, an, the or one with a single countable noun.", "e": "I'd like an orange, please."},
+    {"t": "Countable plural", "d": "Use numbers, many, a few and some with plurals.", "e": "There are a few cafés on this street."},
+    {"t": "Uncountable nouns", "d": "No a/an, no plural, a singular verb.", "e": "Your advice was really helpful."},
+    {"t": "Quantity words", "d": "Much and a little for uncountables; many and a few for countables.", "e": "We haven't got much time, but we've got many ideas."},
+    {"t": "Units and containers", "d": "To count uncountable things.", "e": "Can I have a glass of water and two slices of cake?"},
+    {"t": "Change of meaning", "d": "Some nouns are both, with different meanings.", "e": "Her hair is long, but there's a hair in my soup!"}
+  ],
+  "forms": [
+    {"k": "+", "f": "a/an + singular countable; some/many/a few + plural countable; some/a lot of/a little + uncountable", "e": "I need some information and a few stamps."},
+    {"k": "-", "f": "not ... any / many + plural countable; not ... any / much + uncountable", "e": "We don't have much money, and we don't have many options."},
+    {"k": "?", "f": "How many + plural countable? / How much + uncountable?", "e": "How much luggage do you have?"}
+  ],
+  "table": {
+    "head": ["", "Countable", "Uncountable"],
+    "rows": [
+      ["Examples", "apple, chair, friend, idea", "water, rice, advice, furniture"],
+      ["a / an", "an apple", "no a/an (some water)"],
+      ["Plural", "apples", "no plural"],
+      ["Large quantity", "many / a lot of apples", "much / a lot of water"],
+      ["Small quantity", "a few apples", "a little water"],
+      ["Question", "How many apples?", "How much water?"]
+    ]
+  },
+  "signals": ["a / an", "some", "any", "many", "much", "a lot of", "a few", "a little", "How many", "How much"],
+  "examples": {
+    "pos": [
+      "I'd like a sandwich and some orange juice, please.",
+      "She gave me some great advice about my CV.",
+      "There are a lot of students in the library today.",
+      "We bought some new furniture for the office.",
+      "Add a little salt and a few tomatoes.",
+      "The news is on at nine.",
+      "I need two bottles of water for the trip."
+    ],
+    "neg": [
+      "I don't have much homework tonight.",
+      "There aren't many tickets left.",
+      "We don't need any more chairs.",
+      "She doesn't drink much coffee.",
+      "There isn't any bread in the kitchen.",
+      "He hasn't got many friends in the new city.",
+      "I didn't get much information from the website."
+    ],
+    "q": [
+      "How much money do you spend on food every week?",
+      "How many languages can you speak?",
+      "Is there any milk left?",
+      "Do you have any brothers or sisters?",
+      "Could you give me some advice?",
+      "How much luggage are you taking?"
+    ]
+  },
+  "mistakes": [
+    {"w": "Can you give me an advice?", "r": "Can you give me some advice?", "why": "Advice is uncountable; no a/an."},
+    {"w": "I need some informations.", "r": "I need some information.", "why": "Information is uncountable and has no plural."},
+    {"w": "The news are bad.", "r": "The news is bad.", "why": "News is uncountable and takes a singular verb."},
+    {"w": "How many money do you have?", "r": "How much money do you have?", "why": "Use how much with uncountable nouns."},
+    {"w": "We bought new furnitures.", "r": "We bought some new furniture.", "why": "Furniture is uncountable."},
+    {"w": "I have many homeworks.", "r": "I have a lot of homework.", "why": "Homework is uncountable."},
+    {"w": "There is much people here.", "r": "There are a lot of people here.", "why": "People is countable plural; use a lot of or many."},
+    {"w": "She has a long hair.", "r": "She has long hair.", "why": "Hair on your head is uncountable."},
+    {"w": "Our luggages are heavy.", "r": "Our luggage is heavy.", "why": "Luggage is uncountable and takes is."},
+    {"w": "I'd like a bread, please.", "r": "I'd like some bread, please.", "why": "Bread is uncountable; use some or a loaf of."},
+    {"w": "Can I have a few milk?", "r": "Can I have a little milk?", "why": "Use a little with uncountable nouns."},
+    {"w": "There are a little apples.", "r": "There are a few apples.", "why": "Use a few with countable plurals."},
+    {"w": "I don't have many time.", "r": "I don't have much time.", "why": "Time (in general) is uncountable: much."},
+    {"w": "The weather are lovely.", "r": "The weather is lovely.", "why": "Weather is uncountable."},
+    {"w": "We had a terrible weather.", "r": "We had terrible weather.", "why": "Weather is uncountable; no a."},
+    {"w": "He gave me two advices.", "r": "He gave me two pieces of advice.", "why": "Count advice with pieces of."},
+    {"w": "I drink much water every day.", "r": "I drink a lot of water every day.", "why": "In positive sentences, a lot of is more natural than much."},
+    {"w": "How much eggs do we need?", "r": "How many eggs do we need?", "why": "Eggs is countable: how many."},
+    {"w": "The equipments are expensive.", "r": "The equipment is expensive.", "why": "Equipment is uncountable."},
+    {"w": "Let's listen to a music.", "r": "Let's listen to some music.", "why": "Music is uncountable; no a."}
+  ],
+  "tips": [
+    "Ask yourself: can I put a number in front of it? Three chairs, yes. Three furnitures, no.",
+    "Memorise the classic uncountables: information, advice, news, luggage, furniture, homework, money, weather.",
+    "Many and a few for things you count; much and a little for things you measure.",
+    "To count an uncountable, add a unit: a piece of, a bottle of, a slice of, a cup of."
+  ],
+  "compare": [
+    {"a": "I'd like a coffee.", "b": "I don't drink coffee.", "n": "A coffee = one cup (countable); coffee in general is uncountable."},
+    {"a": "I don't have much time.", "b": "I've been to Paris three times.", "n": "Time (minutes, hours) is uncountable; times (occasions) is countable."},
+    {"a": "Her hair is beautiful.", "b": "There's a hair in my soup.", "n": "All the hair on a head is uncountable; one single hair is countable."},
+    {"a": "How many chairs?", "b": "How much furniture?", "n": "Chairs is countable; furniture is uncountable."}
+  ],
+  "quiz": [
+    {"q": "Can you give me ___ advice?", "o": ["some", "an", "a", "many"], "a": 0, "why": "Advice is uncountable: some advice."},
+    {"q": "How ___ eggs do we need for the cake?", "o": ["much", "little", "many", "lot"], "a": 2, "why": "Eggs is countable: how many."},
+    {"q": "How ___ money do you earn?", "o": ["many", "much", "few", "lots"], "a": 1, "why": "Money is uncountable: how much."},
+    {"q": "Which sentence is correct?", "o": ["I need some informations.", "I need an information.", "I need many information.", "I need some information."], "a": 3, "why": "Information is uncountable with no plural."},
+    {"q": "The news ___ really surprising.", "o": ["is", "are", "were", "have"], "a": 0, "why": "News is uncountable: singular verb."},
+    {"q": "There are only ___ biscuits left.", "o": ["a little", "much", "a few", "any"], "a": 2, "why": "Biscuits is countable plural: a few."},
+    {"q": "Could I have ___ sugar in my tea?", "o": ["a few", "a little", "many", "a"], "a": 1, "why": "Sugar is uncountable: a little."},
+    {"q": "Which sentence is correct?", "o": ["Our luggages are lost.", "Our luggage are lost.", "Our luggages is lost.", "Our luggage is lost."], "a": 3, "why": "Luggage is uncountable: is."},
+    {"q": "I'd like two ___ of bread, please.", "o": ["slices", "breads", "pieces bread", "slice"], "a": 0, "why": "Count bread with slices of."},
+    {"q": "We don't have ___ furniture in our new flat yet.", "o": ["many", "a", "much", "few"], "a": 2, "why": "Furniture is uncountable: much."},
+    {"q": "Which noun is uncountable?", "o": ["chair", "homework", "student", "idea"], "a": 1, "why": "Homework has no plural."},
+    {"q": "She has ___ beautiful hair.", "o": ["a", "an", "many", "—"], "a": 3, "why": "Hair on the head is uncountable; no article."},
+    {"q": "Two ___, please. One with milk.", "o": ["coffees", "coffee", "much coffee", "a coffee"], "a": 0, "why": "In a café, coffee can be countable: two cups."},
+    {"q": "There ___ a lot of traffic this morning.", "o": ["are", "is", "were", "have"], "a": 1, "why": "Traffic is uncountable: is."},
+    {"q": "Which sentence is correct?", "o": ["How much people came?", "How many people came?", "How much peoples came?", "How many peoples came?"], "a": 1, "why": "People is countable plural: how many."},
+    {"q": "I've visited Istanbul three ___.", "o": ["time", "much time", "times", "timing"], "a": 2, "why": "Times (occasions) is countable."},
+    {"q": "We had ___ lovely weather on holiday.", "o": ["a", "an", "many", "—"], "a": 3, "why": "Weather is uncountable; no a/an."},
+    {"q": "There aren't ___ good restaurants near here.", "o": ["many", "much", "a little", "a"], "a": 0, "why": "Restaurants is countable plural: many."},
+    {"q": "Which phrase is correct?", "o": ["an advice", "two advices", "a piece of advice", "many advice"], "a": 2, "why": "Count advice with a piece of."},
+    {"q": "I don't have ___ time today. Let's talk tomorrow.", "o": ["many", "a few", "few", "much"], "a": 3, "why": "Time is uncountable: much."}
+  ],
+  "video": {
+    "hook": "Can you count rice? Grain by grain, maybe, but in English you can't! Let's find out why.",
+    "story": "Two friends go shopping. Ben grabs a basket: 'One apple, two apples, three apples!' Easy. Then Maya tries: 'One rice, two rices...' The cashier laughs: 'You can't count rice, but you can count bags of rice!' Maya grins: 'Then I'll take two bags of rice and some advice.' 'Some advice is free,' says the cashier.",
+    "mnemonic": "If you can count it, many and a few; if you can't, much and a little will do.",
+    "outro": "Count it? Many. Measure it? Much. And never say informations!"
+  }
+}

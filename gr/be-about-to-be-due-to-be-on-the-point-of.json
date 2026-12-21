@@ -1,0 +1,126 @@
+{
+  "id": "be-about-to-be-due-to-be-on-the-point-of",
+  "title": "Be about to / be due to / be on the point of",
+  "level": "B2",
+  "cat": "Future",
+  "summary": "Be about to, be on the point of and be due to talk about the near or scheduled future: something will happen very soon, or is expected at a fixed time.",
+  "teacher": [
+    "Imagine you are rushing out of the door and your phone rings. You answer: 'Can I call you back? I'm about to leave.' Or you are at the airport and the screen says your flight is due to depart at 14:20. English has a small family of expressions for the very near future and for official schedules, and they make your speech sound precise and natural. Today we meet three of them.",
+    "First, be about to + base verb means something will happen in the next few moments: 'The film is about to start, so turn off your phone.' Second, be on the point of + verb-ing has the same meaning but feels a little more formal or dramatic, and often describes a decision: 'She was on the point of giving up when she got the job offer.' Third, be due to + base verb means something is scheduled or expected at a certain time: 'The report is due to be published next week.'",
+    "Building them is straightforward because be changes and everything else stays fixed. 'I'm about to', 'they were about to', 'he is due to', 'we were on the point of'. Notice the verb forms carefully: about to and due to take the base verb, but on the point of takes -ing because of is a preposition. Negatives use not: 'I'm not about to apologise!' Questions invert be: 'Is the train due to arrive soon?'",
+    "Now some subtle points. Be about to rarely takes a precise time expression, because the meaning is already 'right now'; don't say 'I'm about to leave in two hours'. In the negative, I'm not about to often means 'I have no intention of': 'I'm not about to lend him money again!' Due can also be followed by a noun phrase or a time: 'The baby is due in March.' In the past, these forms show something that nearly happened: 'I was about to send the email when I spotted the mistake.'",
+    "Practise by narrating little dramatic moments: 'I'm about to open the fridge... I'm on the point of eating the last slice of cake...' Then check a timetable or your calendar and describe it with due to. These expressions add colour and precision, and examiners notice them. Well done for reaching this level!"
+  ],
+  "uses": [
+    {"t": "Be about to: the immediate future", "d": "Something will happen in the next few moments.", "e": "Hurry up, the bus is about to leave!"},
+    {"t": "Be on the point of: on the edge of an action", "d": "A more formal or dramatic way to say something will happen very soon.", "e": "The company was on the point of closing when an investor stepped in."},
+    {"t": "Be due to: schedules and expectations", "d": "Something is officially planned or expected at a certain time.", "e": "The new metro line is due to open in September."},
+    {"t": "Past near-misses", "d": "In the past tense, an action that nearly happened but was interrupted.", "e": "I was about to call the police when my son walked in."},
+    {"t": "Not about to: strong refusal", "d": "In the negative, it can mean you have no intention of doing something.", "e": "I'm not about to change my plans just for him."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Subject + be + about to / due to + base verb; be + on the point of + verb-ing", "e": "The meeting is about to begin."},
+    {"k": "-", "f": "Subject + be + not + about to / due to + base verb; be + not + on the point of + verb-ing", "e": "The results aren't due to be announced until Friday."},
+    {"k": "?", "f": "Be + subject + about to / due to + base verb?; Be + subject + on the point of + verb-ing?", "e": "Is your train due to arrive soon?"}
+  ],
+  "table": {
+    "head": ["", "Meaning", "Verb form", "Example"],
+    "rows": [
+      ["be about to", "in the next few moments", "+ base verb", "I'm about to leave."],
+      ["be on the point of", "very soon, often dramatic", "+ verb-ing", "He was on the point of quitting."],
+      ["be due to", "scheduled or expected", "+ base verb", "The plane is due to land at six."],
+      ["be due + time/noun", "expected at a time", "+ in/on/at + time", "The rent is due on Monday."]
+    ]
+  },
+  "signals": ["just", "any minute now", "right now", "when", "at 6 p.m.", "next week", "scheduled", "expected", "officially"],
+  "examples": {
+    "pos": [
+      "Turn the TV up; the match is about to start.",
+      "I was about to go to bed when my sister called from Australia.",
+      "The president is due to visit the region later this month.",
+      "Scientists are on the point of making a major breakthrough.",
+      "Our flight is due to land at 7:45, so we'll be home by nine.",
+      "She was on the point of selling her guitar when she got the gig.",
+      "Grab an umbrella; it's about to pour down."
+    ],
+    "neg": [
+      "Don't panic, the shop isn't about to close yet.",
+      "I'm not about to give up after just one failure.",
+      "The new phone isn't due to be released until next spring.",
+      "They weren't on the point of signing the contract after all.",
+      "The train wasn't due to leave for another twenty minutes.",
+      "We aren't about to change our policy because of one complaint.",
+      "He wasn't on the point of resigning, despite the rumours."
+    ],
+    "q": [
+      "Are you about to go out?",
+      "When is the next bus due to arrive?",
+      "Was she really on the point of leaving her job?",
+      "Is the essay due to be submitted on Friday or Monday?",
+      "Were you about to say something?",
+      "What time is the conference due to finish?"
+    ]
+  },
+  "mistakes": [
+    {"w": "I'm about to leaving.", "r": "I'm about to leave.", "why": "Be about to is followed by the base verb."},
+    {"w": "She was on the point of give up.", "r": "She was on the point of giving up.", "why": "After the preposition of, use verb-ing."},
+    {"w": "The train is due to arriving at five.", "r": "The train is due to arrive at five.", "why": "Due to + base verb."},
+    {"w": "I about to call you.", "r": "I'm about to call you.", "why": "Don't forget the verb be."},
+    {"w": "I'm about to leave in three hours.", "r": "I'm leaving in three hours.", "why": "Be about to means very soon; don't add a distant time."},
+    {"w": "The film is about start.", "r": "The film is about to start.", "why": "The structure is about to, with to."},
+    {"w": "He was on the point to quit.", "r": "He was on the point of quitting.", "why": "The phrase is on the point of + -ing."},
+    {"w": "The flight due to depart at noon.", "r": "The flight is due to depart at noon.", "why": "Be due to needs the verb be."},
+    {"w": "Is about to the concert start?", "r": "Is the concert about to start?", "why": "In questions, put the subject after be."},
+    {"w": "I was about to went out when it started raining.", "r": "I was about to go out when it started raining.", "why": "Use the base verb after about to, even in the past."},
+    {"w": "The baby is due on March.", "r": "The baby is due in March.", "why": "Use in with months."},
+    {"w": "We're due to meeting the client at ten.", "r": "We're due to meet the client at ten.", "why": "Due to + base verb."},
+    {"w": "I don't about to apologise.", "r": "I'm not about to apologise.", "why": "Make the negative with be + not."},
+    {"w": "They are on point of signing the deal.", "r": "They are on the point of signing the deal.", "why": "Don't drop the article: on the point of."},
+    {"w": "The results are due be published tomorrow.", "r": "The results are due to be published tomorrow.", "why": "Due must be followed by to before a verb."},
+    {"w": "She is about to cries.", "r": "She is about to cry.", "why": "No -s on the base verb after about to."},
+    {"w": "The plane was about landing when the storm hit.", "r": "The plane was about to land when the storm hit.", "why": "Use about to + base verb, not about + -ing."},
+    {"w": "Were he about to leave?", "r": "Was he about to leave?", "why": "Use was with he."},
+    {"w": "The meeting is due to starting soon.", "r": "The meeting is due to start soon.", "why": "Use the base form after due to."},
+    {"w": "Mum was on the point of to call the doctor.", "r": "Mum was on the point of calling the doctor.", "why": "Use -ing after of, not to + verb."}
+  ],
+  "tips": [
+    "About to = a split second away. If you can see the action coming in the next moment, use it.",
+    "On the point OF + -ING: the word of always pulls in an -ing verb.",
+    "Due to = due on the timetable. Think of trains, deadlines, babies and official dates.",
+    "Use the past (was about to) to tell the story of something that nearly happened.",
+    "Use 'I'm not about to...' when you want to say firmly that you won't do something."
+  ],
+  "compare": [
+    {"a": "I'm about to leave.", "b": "I'm going to leave next week.", "n": "About to is the immediate future; going to can describe any future plan."},
+    {"a": "The train is about to leave.", "b": "The train is due to leave at 6:15.", "n": "About to means right now; due to refers to the official timetable."},
+    {"a": "He was about to resign.", "b": "He was on the point of resigning.", "n": "Same meaning; on the point of sounds more formal and dramatic and takes -ing."}
+  ],
+  "quiz": [
+    {"q": "Quick, sit down! The play is ___ start.", "o": ["about to", "about", "due", "on the point"], "a": 0, "why": "Be about to + base verb for the next few moments."},
+    {"q": "She was on the point of ___ her job.", "o": ["quit", "to quit", "quitting", "quits"], "a": 2, "why": "On the point of + verb-ing."},
+    {"q": "The new bridge is due ___ next spring.", "o": ["opening", "to open", "open", "to opening"], "a": 1, "why": "Be due to + base verb."},
+    {"q": "Which sentence is correct?", "o": ["I'm about to leaving.", "I about to leave.", "I'm about leave.", "I'm about to leave."], "a": 3, "why": "Be + about to + base verb."},
+    {"q": "I was about to ___ the door when the doorbell rang.", "o": ["open", "opened", "opening", "opens"], "a": 0, "why": "About to + base verb, even in the past."},
+    {"q": "Which expression refers to an official schedule?", "o": ["be about to", "be due to", "be on the point of", "be going to"], "a": 1, "why": "Be due to describes scheduled or expected events."},
+    {"q": "'Lend him more money? I'm not ___ do that again!'", "o": ["due to", "on the point of", "about to", "going"], "a": 2, "why": "Not about to can mean 'I have no intention of'."},
+    {"q": "When is the rent ___?", "o": ["about", "due", "on the point", "about to"], "a": 1, "why": "Due + time: when something is expected or must be paid."},
+    {"q": "Which sentence is NOT correct?", "o": ["The film is about to start.", "He was on the point of crying.", "The plane is due to land soon.", "I'm about to go out in five hours."], "a": 3, "why": "About to means very soon; it doesn't fit a distant time."},
+    {"q": "The match ___ due to kick off at 8 p.m.", "o": ["are", "is", "be", "has"], "a": 1, "why": "Match is singular: is due to."},
+    {"q": "___ you about to say something?", "o": ["Did", "Do", "Have", "Were"], "a": 3, "why": "Questions invert be: Were you about to...?"},
+    {"q": "The baby is due ___ June.", "o": ["in", "on", "at", "to"], "a": 0, "why": "Use in with months."},
+    {"q": "The company was ___ the point of collapse.", "o": ["at", "on", "in", "to"], "a": 1, "why": "The fixed phrase is on the point of."},
+    {"q": "Which sentence describes something that nearly happened?", "o": ["The bus is due at ten.", "I'm about to eat.", "I was about to call you when you texted.", "I'll call you tomorrow."], "a": 2, "why": "Was about to + when shows an interrupted near-action."},
+    {"q": "The essay isn't due ___ until next Monday.", "o": ["to submit", "being submitted", "to be submitted", "submitted"], "a": 2, "why": "The essay is submitted by someone, so use the passive: due to be submitted."},
+    {"q": "We were on the point of ___ the house when prices went up.", "o": ["buying", "buy", "to buy", "bought"], "a": 0, "why": "On the point of + -ing."},
+    {"q": "Which sentence is correct?", "o": ["The parcel due to arrive today.", "The parcel is due to arrive today.", "The parcel is due arrive today.", "The parcel is due to arriving today."], "a": 1, "why": "Be + due to + base verb."},
+    {"q": "Look at those dark clouds. It's ___ rain.", "o": ["due to", "on the point", "about", "about to"], "a": 3, "why": "Immediate future based on what we see: about to."},
+    {"q": "The minister is ___ to give a speech at noon.", "o": ["about", "due", "point", "on"], "a": 1, "why": "A scheduled event: due to."},
+    {"q": "I wasn't on the point of ___ — I was just tired.", "o": ["give up", "giving up", "to give up", "gave up"], "a": 1, "why": "On the point of + -ing."}
+  ],
+  "video": {
+    "hook": "Three, two, one... what's the English for that split second before something happens?",
+    "story": "Picture a diver standing on the edge of the board. Her toes are curled, her arms are up: she's about to jump. Her coach shouts, 'She was on the point of quitting last year!' And the big screen says the final is due to finish at six. Three expressions, one diving board: the edge, the drama and the timetable.",
+    "mnemonic": "About to: the edge. On the point of: the drama. Due to: the timetable.",
+    "outro": "About to = any second. On the point of + -ing = dramatic edge. Due to = scheduled."
+  }
+}

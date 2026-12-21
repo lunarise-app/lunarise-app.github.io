@@ -1,0 +1,127 @@
+{
+  "id": "first-conditional",
+  "title": "First conditional",
+  "level": "B1",
+  "cat": "Conditionals",
+  "summary": "The first conditional (if + present simple, will + verb) talks about real, possible situations in the future and their likely results.",
+  "teacher": [
+    "Life is full of 'what ifs' about tomorrow. If it rains, we'll cancel the picnic. If I get the job, I'll move to London. If you don't hurry, you'll miss the bus. The first conditional is the grammar of real possibilities: things that might really happen and what will happen as a result. You use it to make plans, promises, warnings and deals, so it is one of the most practical structures in English.",
+    "The meaning is all about a realistic future. The speaker believes the condition is possible, maybe even likely. Compare 'If I win the lottery, I'll buy a house' (I think it could happen, perhaps I have a ticket) with 'If I won the lottery, I'd buy a house' (just a dream, which is the second conditional). The first conditional keeps its feet on the ground.",
+    "Here is the structure: if + present simple, will + base verb. 'If you call me, I'll answer.' The surprise for many learners is that we use the present simple after if, even though we are talking about the future. 'If it rains tomorrow', never 'If it will rain tomorrow'. You can swap the clauses: 'I'll answer if you call me', with no comma. In the result clause you can also use other modals like can, may, might or should, or an imperative: 'If you see Tom, tell him to call me.'",
+    "Watch out for the most common mistake: will in both halves. 'If you will study, you will pass' sounds wrong to native ears. Keep will out of the if-clause. Native speakers also use unless, meaning 'if not': 'You won't pass unless you study.' And remember that the same pattern works with time words like when, as soon as, before and after: 'I'll call you as soon as I arrive.'",
+    "Here is a fun way to practise: make a chain story. 'If I wake up early tomorrow, I'll go for a run. If I go for a run, I'll feel great. If I feel great, I'll...' Keep going as long as you can. It trains the present-after-if rule automatically, and you'll be surprised how quickly it becomes natural."
+  ],
+  "uses": [
+    {"t": "Real future possibilities", "d": "A possible situation and its likely result.", "e": "If the weather is nice, we'll have lunch in the garden."},
+    {"t": "Warnings", "d": "Telling someone about a bad result.", "e": "If you touch that wire, you'll get a shock."},
+    {"t": "Promises and offers", "d": "Saying what you will do in return.", "e": "If you help me move, I'll buy you dinner."},
+    {"t": "Plans and decisions", "d": "Planning around something that may happen.", "e": "If the flight is delayed, I'll text you."},
+    {"t": "Advice and instructions", "d": "If + present, then should, can or an imperative.", "e": "If you feel stressed, take a short walk."}
+  ],
+  "forms": [
+    {"k": "+", "f": "If + subject + present simple, subject + will + base verb", "e": "If I finish early, I'll call you."},
+    {"k": "-", "f": "If + subject + don't/doesn't + verb, subject + won't + base verb", "e": "If you don't leave now, you won't catch the train."},
+    {"k": "?", "f": "What will + subject + do if + present simple? / Will + subject + base verb + if ...?", "e": "What will you do if they offer you the job?"}
+  ],
+  "table": {
+    "head": ["", "If-clause", "Main clause"],
+    "rows": [
+      ["Tense", "present simple", "will / won't + base verb"],
+      ["Example", "If it rains,", "we'll stay at home."],
+      ["Negative", "If you don't hurry,", "you'll be late."],
+      ["Other modal", "If you're tired,", "you can go to bed."],
+      ["Imperative", "If you see Ali,", "say hello from me."]
+    ]
+  },
+  "signals": ["if", "unless", "as soon as", "when", "tomorrow", "next week", "probably", "in case"],
+  "examples": {
+    "pos": [
+      "If I get a pay rise, I'll take my family on holiday.",
+      "If you book early, you'll get a cheaper ticket.",
+      "We'll go to the beach if it's sunny tomorrow.",
+      "If she passes her driving test, her parents will lend her their car.",
+      "If you send me the file, I'll check it tonight.",
+      "If the shop is still open, I'll buy some bread.",
+      "If we leave at seven, we'll arrive before lunch."
+    ],
+    "neg": [
+      "If you don't charge your phone, it won't last all day.",
+      "If it rains, we won't play football.",
+      "I won't go to the party if Mark isn't there.",
+      "If you don't wear a coat, you'll catch a cold.",
+      "If the company doesn't change its strategy, it won't survive.",
+      "If we don't leave now, we'll miss the start of the film.",
+      "She won't get the job if she doesn't prepare for the interview."
+    ],
+    "q": [
+      "What will you do if you don't pass the exam?",
+      "Will you come with us if we go to the cinema?",
+      "If the train is late, will you wait for me?",
+      "Where will you live if you move abroad?",
+      "What will happen if the price goes up again?",
+      "Will your boss be angry if you work from home?"
+    ]
+  },
+  "mistakes": [
+    {"w": "If it will rain, we'll stay home.", "r": "If it rains, we'll stay home.", "why": "Use the present simple, not will, after if."},
+    {"w": "If you study, you pass the exam tomorrow.", "r": "If you study, you'll pass the exam tomorrow.", "why": "For a future result, use will in the main clause."},
+    {"w": "If I will see her, I will tell her.", "r": "If I see her, I'll tell her.", "why": "Will goes only in the main clause."},
+    {"w": "If he don't come, we'll start without him.", "r": "If he doesn't come, we'll start without him.", "why": "He + doesn't."},
+    {"w": "If you will be late, call me.", "r": "If you're late, call me.", "why": "No will after if."},
+    {"w": "If she study hard, she'll pass.", "r": "If she studies hard, she'll pass.", "why": "She needs the -s form: studies."},
+    {"w": "If we leave now, we arrive will on time.", "r": "If we leave now, we'll arrive on time.", "why": "Will comes before the main verb."},
+    {"w": "If you don't hurry, you will to miss the bus.", "r": "If you don't hurry, you'll miss the bus.", "why": "Will + base verb, without to."},
+    {"w": "I'll call you, if I arrive.", "r": "I'll call you if I arrive.", "why": "No comma when the if-clause comes second."},
+    {"w": "If it's sunny, we would go to the park.", "r": "If it's sunny, we'll go to the park.", "why": "A real possibility uses will, not would."},
+    {"w": "If you won't help me, I won't finish.", "r": "If you don't help me, I won't finish.", "why": "The if-clause uses don't, not won't."},
+    {"w": "What you will do if you lose your job?", "r": "What will you do if you lose your job?", "why": "In questions, will goes before the subject."},
+    {"w": "If I'll have time, I'll visit you.", "r": "If I have time, I'll visit you.", "why": "Present simple after if, even for future."},
+    {"w": "Unless you don't study, you'll fail.", "r": "Unless you study, you'll fail.", "why": "Unless already means if not; don't add another negative."},
+    {"w": "If you eat too much, you will feeling sick.", "r": "If you eat too much, you'll feel sick.", "why": "Will + base verb."},
+    {"w": "If the bus come late, I'll take a taxi.", "r": "If the bus comes late, I'll take a taxi.", "why": "The bus = it, so add -s."},
+    {"w": "I'll text you as soon as I will land.", "r": "I'll text you as soon as I land.", "why": "Time clauses also use the present simple."},
+    {"w": "If you finish early, you can to leave.", "r": "If you finish early, you can leave.", "why": "Can + base verb, without to."},
+    {"w": "If they invite us, we go probably.", "r": "If they invite us, we'll probably go.", "why": "Use will for the future result; probably goes after will."},
+    {"w": "If I passed the exam next week, I'll celebrate.", "r": "If I pass the exam next week, I'll celebrate.", "why": "Use present simple, not past, in a real first conditional."}
+  ],
+  "tips": [
+    "Remember: 'If' and 'will' are not friends. Keep will in the other half.",
+    "Formula: If + present, will + verb. Present now, result later.",
+    "The same rule works after when, as soon as, before, after and until.",
+    "Use first conditional for real chances; second conditional for dreams.",
+    "Unless = if not: You'll be late unless you hurry."
+  ],
+  "compare": [
+    {"a": "If I win the match, I'll be very happy.", "b": "If I won the lottery, I'd be very happy.", "n": "First = a real possibility; second = unlikely or imaginary."},
+    {"a": "If you heat ice, it melts.", "b": "If you leave the ice cream in the sun, it'll melt.", "n": "Zero = general fact; first = a specific future situation."},
+    {"a": "If I see Tom, I'll tell him.", "b": "When I see Tom, I'll tell him.", "n": "If = maybe I'll see him; when = I'm sure I'll see him."}
+  ],
+  "quiz": [
+    {"q": "If it ___ tomorrow, we'll stay at home.", "o": ["will rain", "rains", "rained", "would rain"], "a": 1, "why": "Present simple after if."},
+    {"q": "If you study hard, you ___ the exam.", "o": ["pass", "passed", "would pass", "will pass"], "a": 3, "why": "Will + base verb in the main clause."},
+    {"q": "Which sentence is correct?", "o": ["If I will see him, I'll tell him.", "If I see him, I tell him tomorrow.", "If I see him, I'll tell him.", "If I saw him, I'll tell him."], "a": 2, "why": "If + present, will + verb."},
+    {"q": "If she ___ the bus, she'll be late.", "o": ["misses", "miss", "will miss", "missing"], "a": 0, "why": "She + misses."},
+    {"q": "We won't go out if it ___ too cold.", "o": ["will be", "be", "is", "was"], "a": 2, "why": "Present simple: is."},
+    {"q": "What ___ you do if you lose your phone?", "o": ["do", "will", "are", "did"], "a": 1, "why": "Question in the future: What will you do?"},
+    {"q": "If you don't hurry, you ___ the train.", "o": ["will miss", "miss", "missed", "would missed"], "a": 0, "why": "Future result: will miss."},
+    {"q": "I'll call you as soon as I ___ home.", "o": ["will get", "got", "getting", "get"], "a": 3, "why": "Present simple after as soon as."},
+    {"q": "Which sentence is a first conditional?", "o": ["If I were you, I'd go.", "If you press it, it opens.", "If it's sunny, we'll have a picnic.", "If I'd known, I'd have come."], "a": 2, "why": "If + present, will + verb for a real future."},
+    {"q": "If you ___ me, I'll help you.", "o": ["will help", "help", "helped", "helping"], "a": 1, "why": "Present simple after if."},
+    {"q": "If he doesn't apologise, I ___ speak to him again.", "o": ["don't", "wouldn't", "won't", "not"], "a": 2, "why": "Negative future: won't."},
+    {"q": "You'll fail ___ you study.", "o": ["unless", "if", "when", "as soon as"], "a": 0, "why": "Unless = if not."},
+    {"q": "Which sentence is correct?", "o": ["If you're tired, you can to rest.", "If you're tired, you can rest.", "If you'll be tired, you can rest.", "If you tired, you can rest."], "a": 1, "why": "Can + base verb; present simple after if."},
+    {"q": "If the weather ___ nice, we'll eat outside.", "o": ["will be", "be", "are", "is"], "a": 3, "why": "The weather is."},
+    {"q": "If you see Maria, ___ her I said hello.", "o": ["tell", "you tell", "told", "telling"], "a": 0, "why": "An imperative can follow the if-clause."},
+    {"q": "Which shows a warning?", "o": ["If you like, I'll come.", "If you touch that, you'll burn yourself.", "If I win, I'll be rich.", "If you're free, call me."], "a": 1, "why": "A warning about a bad result."},
+    {"q": "If they ___ the price, nobody will buy it.", "o": ["will raise", "raise", "raises", "raised"], "a": 1, "why": "They + raise."},
+    {"q": "Will you lend me the money if I ___ it back on Friday?", "o": ["will pay", "paid", "pay", "pays"], "a": 2, "why": "Present simple after if."},
+    {"q": "If we don't book now, there ___ any seats left.", "o": ["aren't", "won't be", "weren't", "isn't"], "a": 1, "why": "Future result: won't be."},
+    {"q": "Which sentence is correct?", "o": ["Unless you don't call, I'll wait.", "If you won't call, I'll wait.", "If you call, I'll waiting.", "If you don't call, I'll wait."], "a": 3, "why": "If + present negative, will + verb."}
+  ],
+  "video": {
+    "hook": "If you watch this video, you'll never make this mistake again. Notice the grammar in that promise?",
+    "story": "Two neighbours, If and Will, live in the same house but on different floors. If lives downstairs and only speaks in the present: 'If it rains...' Will lives upstairs and talks about the future: '...we'll stay inside.' One day Will tried to move downstairs. Chaos! 'If it will rain' sounded so wrong that the whole street complained. Will moved back upstairs.",
+    "mnemonic": "If lives in the present; Will lives upstairs in the future.",
+    "outro": "If + present, will + verb. Real chances, real results."
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "id": "commas",
+  "title": "Commas",
+  "level": "B1",
+  "cat": "Writing grammar",
+  "summary": "Commas separate items in lists, introductory phrases, clauses joined by and/but/so, extra information and direct speech, helping readers follow your meaning.",
+  "teacher": [
+    "Have you seen the famous joke 'Let's eat, Grandma!' versus 'Let's eat Grandma!'? One comma is the difference between dinner with your grandmother and a horror film. Commas tell the reader where to pause and how ideas are grouped. When they are missing or in the wrong place, your reader gets confused, and in an exam or a job application, that confusion costs you. The good news is that a handful of rules covers almost every situation.",
+    "Think of a comma as a short breath inside a sentence, shorter than a full stop. Its job is to separate parts so that meaning is clear. We use commas between items in a list ('eggs, milk and bread'), after introductory words and phrases ('However, ...', 'After lunch, ...'), before and, but, or and so when they join two full sentences, around extra information ('My boss, who is French, ...'), and with direct speech and when we speak to someone by name ('Thanks, Anna.').",
+    "Let's build the main patterns. Lists: item, item and item. In British English, the comma before and is usually left out, but it can be added for clarity. Introductory part: put a comma after it: 'In 2020, I moved to Seoul.' Two full sentences joined by but or so: comma before the linker: 'It was raining, so we stayed at home.' Extra information: two commas around it: 'Tom, my neighbour, is a pilot.' After a dependent clause at the start: 'If you're tired, go to bed.'",
+    "Now the classic traps. Never use a comma alone to join two complete sentences: 'I was tired, I went to bed' is a comma splice; use a full stop, a semicolon or 'so'. Don't put a comma between a subject and its verb: 'My best friend from school, lives in Paris' is wrong. Don't use a comma before that in reported speech: 'He said that he was busy.' And don't put a comma when if or because comes in the middle: 'Go to bed if you're tired.' Only defining information has no commas: 'Students who cheat will fail.'",
+    "Here is a practical trick: read your sentence aloud. Where you naturally take a small breath between ideas, a comma is often right. But don't rely only on breathing; check the rules too. Each time you write a paragraph this week, look for one list, one introductory phrase and one 'but' or 'so' joining two sentences. Practise those three, and your writing will immediately look cleaner and more professional."
+  ],
+  "uses": [
+    {"t": "Lists", "d": "Separate three or more items in a list.", "e": "I need to buy bread, cheese, tomatoes and olive oil."},
+    {"t": "After introductory words and phrases", "d": "Put a comma after words like however, first, unfortunately, or a phrase at the start.", "e": "Unfortunately, the concert has been cancelled."},
+    {"t": "Joining two sentences", "d": "Use a comma before and, but, or, so, yet when they join two full sentences.", "e": "The flight was delayed, so we missed our connection."},
+    {"t": "After a starting clause", "d": "When if, when, because or although begins the sentence, put a comma after the clause.", "e": "When I got home, everyone was asleep."},
+    {"t": "Extra information", "d": "Put commas around non-essential details.", "e": "My sister, who lives in Dubai, is visiting next week."},
+    {"t": "Names and direct speech", "d": "Use commas when addressing someone and with quotations.", "e": "'Sit down, Leo,' said the teacher."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Introductory phrase + comma + main clause / Clause + comma + and/but/so + clause", "e": "After the meeting, we went for lunch, and the boss paid."},
+    {"k": "-", "f": "Clause + comma + but + negative clause / If-clause + comma + negative clause", "e": "If you don't hurry, you'll miss the bus."},
+    {"k": "?", "f": "Name / introductory word + comma + question / Statement + comma + question tag?", "e": "Sara, could you close the window, please?"}
+  ],
+  "table": {
+    "head": ["", "Comma", "No comma"],
+    "rows": [
+      ["Lists", "red, white and blue", "red and blue (only two items)"],
+      ["if / when clause", "If it rains, we'll stay in.", "We'll stay in if it rains."],
+      ["Two sentences", "I was tired, so I slept.", "I was tired and slept. (one subject)"],
+      ["Relative clauses", "My dad, who is 60, still runs.", "People who smoke risk their health."],
+      ["Subject and verb", "", "My best friend lives in Rome. (never a comma here)"],
+      ["Reported speech", "He said, 'I'm busy.'", "He said that he was busy."]
+    ]
+  },
+  "signals": ["however", "therefore", "for example", "first", "and", "but", "so", "if", "when", "although"],
+  "examples": {
+    "pos": [
+      "We visited Rome, Florence and Venice in ten days.",
+      "Luckily, nobody was hurt in the accident.",
+      "I wanted to call you, but my battery was dead.",
+      "When the film finished, we went for a pizza.",
+      "Mr Hassan, our new neighbour, works as a nurse.",
+      "'I'll be there at eight,' she promised.",
+      "Thank you for your help, Daniel."
+    ],
+    "neg": [
+      "I didn't have time for breakfast, so I bought a sandwich.",
+      "If you don't understand, please ask me.",
+      "Sadly, we couldn't find a hotel near the beach.",
+      "My laptop, which is only a year old, doesn't turn on.",
+      "She studied hard, but she didn't pass the test.",
+      "Although it wasn't expensive, the food was excellent.",
+      "No, I haven't seen your keys."
+    ],
+    "q": [
+      "Excuse me, is this seat free?",
+      "You're coming tomorrow, aren't you?",
+      "Do you want tea, coffee or juice?",
+      "By the way, have you met my cousin?",
+      "If you won the lottery, what would you buy?",
+      "Anna, can you help me with this box?"
+    ]
+  },
+  "mistakes": [
+    {"w": "I was tired, I went to bed early.", "r": "I was tired, so I went to bed early.", "why": "A comma alone can't join two sentences; add a linker."},
+    {"w": "My best friend from school, lives in Paris.", "r": "My best friend from school lives in Paris.", "why": "Never put a comma between the subject and the verb."},
+    {"w": "However the price is too high.", "r": "However, the price is too high.", "why": "Put a comma after an introductory however."},
+    {"w": "I bought apples oranges and bananas.", "r": "I bought apples, oranges and bananas.", "why": "Separate items in a list with commas."},
+    {"w": "If it rains we will stay at home.", "r": "If it rains, we will stay at home.", "why": "Use a comma after an if-clause at the start."},
+    {"w": "We will stay at home, if it rains.", "r": "We will stay at home if it rains.", "why": "No comma when the if-clause comes second."},
+    {"w": "He said, that he was busy.", "r": "He said that he was busy.", "why": "Don't use a comma before that in reported speech."},
+    {"w": "My brother who lives in Canada is an engineer. (I have one brother)", "r": "My brother, who lives in Canada, is an engineer.", "why": "Extra information needs commas on both sides."},
+    {"w": "Students, who cheat, will fail.", "r": "Students who cheat will fail.", "why": "Defining information has no commas."},
+    {"w": "Hi Sara how are you?", "r": "Hi Sara, how are you?", "why": "Use a comma after a greeting and name."},
+    {"w": "Thank you Mark.", "r": "Thank you, Mark.", "why": "Use a comma before a name when you address someone."},
+    {"w": "It was cold but, we went swimming.", "r": "It was cold, but we went swimming.", "why": "The comma goes before but, not after it."},
+    {"w": "You're French aren't you?", "r": "You're French, aren't you?", "why": "Use a comma before a question tag."},
+    {"w": "Our manager, Ms Kim is on holiday.", "r": "Our manager, Ms Kim, is on holiday.", "why": "Extra information needs a pair of commas."},
+    {"w": "Because I was late, so I took a taxi.", "r": "Because I was late, I took a taxi.", "why": "Don't use because and so in the same sentence."},
+    {"w": "In 2019 I started my own business.", "r": "In 2019, I started my own business.", "why": "A comma after an introductory phrase makes reading easier."},
+    {"w": "She said 'I love this song'.", "r": "She said, 'I love this song.'", "why": "Use a comma before direct speech."},
+    {"w": "The film was long, and boring.", "r": "The film was long and boring.", "why": "No comma between just two adjectives joined by and."},
+    {"w": "I like pizza, and pasta.", "r": "I like pizza and pasta.", "why": "Two items joined by and don't need a comma."},
+    {"w": "The meeting is on Monday, it starts at ten.", "r": "The meeting is on Monday. It starts at ten.", "why": "Use a full stop between two complete sentences."}
+  ],
+  "tips": [
+    "Comma + and/but/so can join two full sentences; a comma alone cannot.",
+    "If and when at the start: comma. If and when in the middle: no comma.",
+    "Extra information is like a hug: commas on both sides.",
+    "Never separate a subject from its verb with one comma.",
+    "Read aloud: a natural short pause often signals a comma, but always check the rule."
+  ],
+  "compare": [
+    {"a": "Let's eat, Grandma!", "b": "Let's eat Grandma!", "n": "With the comma you speak to Grandma; without it, Grandma is dinner."},
+    {"a": "My sister, who lives in Rome, is a chef.", "b": "My sister who lives in Rome is a chef.", "n": "With commas: I have one sister. Without: I have more than one, and I mean the one in Rome."},
+    {"a": "If you're hungry, eat something.", "b": "Eat something if you're hungry.", "n": "Comma when the if-clause comes first, none when it comes second."}
+  ],
+  "quiz": [
+    {"q": "Which sentence is correct?", "o": ["I bought eggs milk and bread.", "I bought eggs, milk and bread.", "I bought, eggs, milk and bread.", "I bought eggs milk, and, bread."], "a": 1, "why": "Commas separate list items."},
+    {"q": "Which sentence is correct?", "o": ["However, the results were disappointing.", "However the results, were disappointing.", "However the results were, disappointing.", "However the, results were disappointing."], "a": 0, "why": "Comma after the introductory however."},
+    {"q": "Which sentence is correct?", "o": ["If you're late call me.", "If you're late, call, me.", "If you're late, call me.", "If, you're late call me."], "a": 2, "why": "Comma after an if-clause at the start."},
+    {"q": "Which sentence is correct?", "o": ["Call me, if you're late.", "Call, me if you're late.", "Call me if, you're late.", "Call me if you're late."], "a": 3, "why": "No comma when the if-clause comes second."},
+    {"q": "Which sentence is a comma splice?", "o": ["It was late, so we left.", "It was late, we left.", "It was late. We left.", "It was late; we left."], "a": 1, "why": "A comma alone can't join two full sentences."},
+    {"q": "Which sentence is correct?", "o": ["My boss, who is Italian, loves coffee.", "My boss who is Italian, loves coffee.", "My boss, who is Italian loves coffee.", "My boss who, is Italian loves coffee."], "a": 0, "why": "Extra information needs commas on both sides."},
+    {"q": "Which sentence is correct?", "o": ["The man, from the bank called.", "The man from the bank, called.", "The man from the bank called.", "The, man from the bank called."], "a": 2, "why": "No comma between subject and verb."},
+    {"q": "Which sentence is correct?", "o": ["She said, that she was tired.", "She said that, she was tired.", "She, said that she was tired.", "She said that she was tired."], "a": 3, "why": "No comma before that in reported speech."},
+    {"q": "Which sentence is correct?", "o": ["It was raining but, we played.", "It was raining, but we played.", "It was, raining but we played.", "It was raining but we, played."], "a": 1, "why": "The comma goes before but."},
+    {"q": "Which sentence is correct?", "o": ["Thanks for the gift, Lucy.", "Thanks for the gift Lucy.", "Thanks, for the gift Lucy.", "Thanks for, the gift Lucy."], "a": 0, "why": "A comma comes before the name of the person you address."},
+    {"q": "Which sentence is correct?", "o": ["You live here don't you?", "You live, here don't you?", "You live here, don't you?", "You, live here don't you?"], "a": 2, "why": "A comma comes before a question tag."},
+    {"q": "Which sentence is correct?", "o": ["People, who exercise, live longer.", "People who exercise, live longer.", "People, who exercise live longer.", "People who exercise live longer."], "a": 3, "why": "Defining relative clauses have no commas."},
+    {"q": "Which sentence is correct?", "o": ["When I arrived the shop, was closed.", "When I arrived, the shop was closed.", "When, I arrived the shop was closed.", "When I arrived the, shop was closed."], "a": 1, "why": "Comma after a when-clause at the start."},
+    {"q": "Which sentence is correct?", "o": ["He said, 'See you tomorrow.'", "He said 'See you, tomorrow.'", "He, said 'See you tomorrow.'", "He said 'See, you tomorrow.'"], "a": 0, "why": "A comma introduces direct speech."},
+    {"q": "Which sentence is correct?", "o": ["The room was small, and dark.", "The room, was small and dark.", "The room was small and dark.", "The room was, small and dark."], "a": 2, "why": "No comma between two adjectives joined by and."},
+    {"q": "Which sentence is correct?", "o": ["Our teacher Mr Ali, is ill.", "Our teacher, Mr Ali is ill.", "Our, teacher Mr Ali is ill.", "Our teacher, Mr Ali, is ill."], "a": 3, "why": "Extra information needs a pair of commas."},
+    {"q": "Which sentence is correct?", "o": ["Because it was cold, so I wore a coat.", "Because it was cold, I wore a coat.", "Because, it was cold I wore a coat.", "Because it was cold I, wore a coat."], "a": 1, "why": "Comma after the because-clause; don't add so."},
+    {"q": "Which sentence is correct?", "o": ["In the morning, I usually go running.", "In the morning I usually, go running.", "In, the morning I usually go running.", "In the morning I, usually go running."], "a": 0, "why": "Comma after the introductory phrase."},
+    {"q": "Which sentence is correct?", "o": ["Hi Omar how was your trip?", "Hi Omar how, was your trip?", "Hi Omar, how was your trip?", "Hi, Omar how was your trip?"], "a": 2, "why": "Comma after the greeting and name."},
+    {"q": "Which sentence is correct?", "o": ["We missed the bus, we took a taxi.", "We missed, the bus so we took a taxi.", "We missed the bus so, we took a taxi.", "We missed the bus, so we took a taxi."], "a": 3, "why": "Comma + so joins two full sentences."}
+  ],
+  "video": {
+    "hook": "One tiny comma can save your grandmother's life. Seriously. Let's see how.",
+    "story": "A family is sitting at the dinner table. The child shouts, 'Let's eat Grandma!' Grandma screams and runs out of the house. Then the child adds a comma: 'Let's eat, Grandma!' Grandma comes back, sits down and passes the potatoes. That little curved line is a traffic signal: it tells readers where to pause so the meaning doesn't crash.",
+    "mnemonic": "Lists, starts, linkers, extras, names: five comma jobs to win the game!",
+    "outro": "Commas save meaning, and sometimes grandmothers. Use them wisely."
+  }
+}

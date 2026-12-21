@@ -1,0 +1,126 @@
+{
+  "id": "if-vs-when",
+  "title": "If vs when",
+  "level": "B1",
+  "cat": "Conditionals",
+  "summary": "Use when for things we are sure will happen and if for things that might or might not happen; both take a present tense for the future.",
+  "teacher": [
+    "Imagine two messages from a friend. 'I'll call you when I get home' and 'I'll call you if I get home.' The first one is normal: she will definitely get home. The second one is a bit worrying: is she in danger? One small word changes the whole meaning. Choosing between if and when is about how sure you are, and it's something native speakers notice immediately.",
+    "The rule is simple. When is for things we expect to happen; it is just a question of time. 'When I finish university, I'll travel' means I'm sure I'll finish. If is for things that are possible but not certain. 'If I finish my work early, I'll go to the cinema' means maybe I will, maybe I won't. So ask yourself: is it certain or only possible?",
+    "Grammatically, if and when behave the same way when we talk about the future. We use the present simple after them, not will: 'When she arrives, we'll start dinner.' 'If it's sunny, we'll go to the park.' The clause can go first, with a comma, or second, without one: 'We'll start dinner when she arrives.' You can also use the present perfect after when to show that something will be completed first: 'When I've finished this email, I'll help you.'",
+    "There is one area where if and when are almost the same: general truths and habits, the zero conditional. 'If I drink coffee late, I can't sleep' and 'When I drink coffee late, I can't sleep' mean nearly the same. But for one specific future event, the difference matters. Don't say 'If I'm 30, I'll buy a house'. You'll certainly be 30 one day, so say 'When I'm 30.' And 'when' can also introduce questions about time, while 'if' can mean 'whether': 'I don't know if he's coming.'",
+    "Practise with your plans. Write five sentences about things that will definitely happen in your life (when I finish this course, when I get home tonight) and five about things that might happen (if I get a promotion, if it snows this winter). Reading them aloud will train your ear, and soon the right word will just feel correct."
+  ],
+  "uses": [
+    {"t": "Certain future events (when)", "d": "Things we know or expect will happen.", "e": "When I get to the office, I'll send you the report."},
+    {"t": "Possible future events (if)", "d": "Things that may or may not happen.", "e": "If I get the job, I'll celebrate with my friends."},
+    {"t": "General truths and habits", "d": "If and when are almost the same here.", "e": "When water reaches 100°C, it boils."},
+    {"t": "Completed actions first (when + present perfect)", "d": "One action will finish before another starts.", "e": "When you've read the book, can you lend it to me?"},
+    {"t": "Unlikely or surprising situations (if)", "d": "Situations that we don't expect.", "e": "If the shop is closed, we'll try the one in the next street."}
+  ],
+  "forms": [
+    {"k": "+", "f": "When / If + subject + present simple, subject + will + base verb", "e": "When the film ends, we'll have dinner."},
+    {"k": "-", "f": "When / If + subject + don't/doesn't + verb, subject + won't + base verb", "e": "If you don't hurry, we won't get a table."},
+    {"k": "?", "f": "What will + subject + do when / if + present simple?", "e": "What will you do when you retire?"}
+  ],
+  "table": {
+    "head": ["", "when", "if"],
+    "rows": [
+      ["Certainty", "sure it will happen", "maybe it will happen"],
+      ["Example", "When I see Ana tonight, I'll tell her.", "If I see Ana, I'll tell her."],
+      ["Tense after it", "present simple / present perfect", "present simple"],
+      ["Habits and facts", "When I'm tired, I sleep.", "If I'm tired, I sleep. (same meaning)"]
+    ]
+  },
+  "signals": ["definitely", "maybe", "perhaps", "as soon as", "after", "before", "probably", "certainly"],
+  "examples": {
+    "pos": [
+      "When I get home, I'll have a long, hot shower.",
+      "If the weather is nice tomorrow, we'll have a barbecue.",
+      "When my sister finishes university, she'll look for a job in design.",
+      "If you see a pharmacy, can you buy some painkillers?",
+      "When the plane lands, please turn on your phone and call me.",
+      "If they offer me the position, I'll accept it immediately.",
+      "When I've cleaned the kitchen, I'll help you with your homework."
+    ],
+    "neg": [
+      "If you don't call me, I'll worry.",
+      "When the shop opens, there won't be many people.",
+      "If it doesn't stop raining, we'll cancel the trip.",
+      "When I'm older, I won't spend so much money on clothes.",
+      "If the bus doesn't come soon, we'll take a taxi.",
+      "When you arrive, don't forget to text me.",
+      "If she doesn't pass the test, she'll take it again in June."
+    ],
+    "q": [
+      "What will you do when you finish school?",
+      "Will you call me if you need help?",
+      "Where will you live when you retire?",
+      "What will happen if the computer system crashes?",
+      "Can you lock the door when you leave?",
+      "Will you come to the party if you're free?"
+    ]
+  },
+  "mistakes": [
+    {"w": "If I'm 30, I'll buy a house.", "r": "When I'm 30, I'll buy a house.", "why": "You will definitely be 30 one day, so use when."},
+    {"w": "When I will arrive, I'll call you.", "r": "When I arrive, I'll call you.", "why": "Use the present simple after when, not will."},
+    {"w": "If it will rain, we'll stay in.", "r": "If it rains, we'll stay in.", "why": "No will after if."},
+    {"w": "I'll call you if I get home tonight.", "r": "I'll call you when I get home tonight.", "why": "Getting home is certain, so use when."},
+    {"w": "When I win the lottery, I'll buy a yacht.", "r": "If I win the lottery, I'll buy a yacht.", "why": "Winning the lottery is not certain, so use if."},
+    {"w": "When the sun will rise, we'll start walking.", "r": "When the sun rises, we'll start walking.", "why": "Present simple after when."},
+    {"w": "If I'll finish early, I'll meet you.", "r": "If I finish early, I'll meet you.", "why": "No will in the if-clause."},
+    {"w": "When she come, we'll eat.", "r": "When she comes, we'll eat.", "why": "She needs the -s form."},
+    {"w": "I'll wait here until you will come back.", "r": "I'll wait here until you come back.", "why": "Time words like until also take the present simple."},
+    {"w": "When I'll have finished, I'll tell you.", "r": "When I've finished, I'll tell you.", "why": "Use the present perfect, not will have, after when."},
+    {"w": "If the summer comes, we'll go to the beach.", "r": "When the summer comes, we'll go to the beach.", "why": "Summer always comes, so use when."},
+    {"w": "When you will see Tom, say hi.", "r": "When you see Tom, say hi.", "why": "Present simple after when."},
+    {"w": "If I'll be late, start without me.", "r": "If I'm late, start without me.", "why": "No will after if."},
+    {"w": "What you will do when you graduate?", "r": "What will you do when you graduate?", "why": "In questions, will goes before the subject."},
+    {"w": "When it doesn't rain, we'll go out.", "r": "If it doesn't rain, we'll go out.", "why": "Whether it rains is uncertain, so use if."},
+    {"w": "When the film will finish, we'll go home.", "r": "When the film finishes, we'll go home.", "why": "Present simple after when."},
+    {"w": "I don't know when he will come or not.", "r": "I don't know if he will come or not.", "why": "Use if (whether) for yes/no uncertainty."},
+    {"w": "If I'm grow up, I'll be a pilot.", "r": "When I grow up, I'll be a pilot.", "why": "Growing up is certain; and don't add am before the verb."},
+    {"w": "As soon as I will get the results, I'll tell you.", "r": "As soon as I get the results, I'll tell you.", "why": "Time words take the present simple."},
+    {"w": "When you'll need help, ask me.", "r": "If you need help, ask me.", "why": "Needing help is possible, not certain; and no will."}
+  ],
+  "tips": [
+    "Sure? When. Maybe? If.",
+    "Neither if nor when takes will for the future: when I arrive, if it rains.",
+    "Birthdays, sunrise, the end of a film: always when.",
+    "Lottery wins, rain, job offers: usually if.",
+    "For habits and facts, if and when are almost the same."
+  ],
+  "compare": [
+    {"a": "When I see Tom, I'll give him the book.", "b": "If I see Tom, I'll give him the book.", "n": "I expect to see Tom vs I might see Tom."},
+    {"a": "Call me when you arrive.", "b": "Call me if you get lost.", "n": "Arriving is expected; getting lost is only possible."},
+    {"a": "When I'm stressed, I eat chocolate.", "b": "If I'm stressed, I eat chocolate.", "n": "For habits, the meaning is almost the same."}
+  ],
+  "quiz": [
+    {"q": "___ I get home tonight, I'll cook dinner.", "o": ["If", "When", "Unless", "In case"], "a": 1, "why": "Getting home is certain: when."},
+    {"q": "___ I win the competition, I'll buy a new bike.", "o": ["If", "When", "As soon as", "After"], "a": 0, "why": "Winning is uncertain: if."},
+    {"q": "When she ___, we'll start the meeting.", "o": ["will arrive", "arrived", "arriving", "arrives"], "a": 3, "why": "Present simple after when."},
+    {"q": "Which sentence is correct?", "o": ["If I'm 18, I'll vote.", "When I'm 18, I'll vote.", "When I will be 18, I'll vote.", "If I will be 18, I'll vote."], "a": 1, "why": "Turning 18 is certain; present simple."},
+    {"q": "___ it snows tomorrow, the schools will close.", "o": ["When", "As soon as", "If", "Before"], "a": 2, "why": "Snow is uncertain: if."},
+    {"q": "I'll lend you the book when I ___ it.", "o": ["will finish", "have finished", "finished", "will have finished"], "a": 1, "why": "Present perfect after when for a completed action."},
+    {"q": "Which sentence sounds worrying?", "o": ["I'll call you when I land.", "I'll text you when I arrive.", "I'll call you if I land.", "I'll see you when I'm back."], "a": 2, "why": "If suggests landing is uncertain."},
+    {"q": "___ you need anything, just ask.", "o": ["If", "When", "Until", "Before"], "a": 0, "why": "Needing something is possible, not certain."},
+    {"q": "What will you do when you ___ university?", "o": ["will finish", "finished", "finishing", "finish"], "a": 3, "why": "Present simple after when."},
+    {"q": "___ the summer holidays start, we'll go to Spain.", "o": ["If", "When", "Unless", "In case"], "a": 1, "why": "Holidays will certainly start."},
+    {"q": "If it ___ rain, we'll have a picnic.", "o": ["doesn't", "won't", "isn't", "didn't"], "a": 0, "why": "Present simple negative: doesn't."},
+    {"q": "Which sentence describes a habit where if and when mean the same?", "o": ["When I'm 40, I'll retire.", "If I win, I'll party.", "When I'm tired, I go to bed early.", "If you come, I'll cook."], "a": 2, "why": "Habits: if ≈ when."},
+    {"q": "I'll wait until you ___ back.", "o": ["will come", "come", "came", "coming"], "a": 1, "why": "Present simple after until."},
+    {"q": "___ the train is late, we'll miss the connection.", "o": ["When", "As soon as", "After", "If"], "a": 3, "why": "A late train is only possible."},
+    {"q": "Which sentence is correct?", "o": ["When the film will end, we'll leave.", "If the film ends, we leave tomorrow.", "When the film ends, we'll leave.", "When the film end, we'll leave."], "a": 2, "why": "When + present simple, will + verb."},
+    {"q": "I don't know ___ she'll come to the party.", "o": ["if", "when", "unless", "as soon as"], "a": 0, "why": "If = whether for yes/no uncertainty."},
+    {"q": "___ I grow up, I want to be a doctor.", "o": ["If", "Unless", "When", "In case"], "a": 2, "why": "Growing up is certain."},
+    {"q": "Call me ___ you get lost.", "o": ["when", "if", "as soon as", "after"], "a": 1, "why": "Getting lost is only possible."},
+    {"q": "As soon as the results ___, I'll tell you.", "o": ["will come", "came", "coming", "come"], "a": 3, "why": "Present simple after as soon as."},
+    {"q": "___ the sun goes down, it gets colder.", "o": ["When", "If not", "Unless", "In case"], "a": 0, "why": "The sun always goes down: when."}
+  ],
+  "video": {
+    "hook": "'I'll call you when I land' or 'I'll call you if I land'? One of these will make your mum very nervous!",
+    "story": "Pilot Pete says to the passengers, 'When we land, please stay seated.' Everyone relaxes. His nervous co-pilot grabs the microphone: 'If we land, please stay seated!' Chaos. Screams. Someone faints. Pete takes the microphone back: 'Sorry, folks. When. Definitely when.' One tiny word, one big difference in certainty.",
+    "mnemonic": "When = for sure. If = maybe. Both hate will!",
+    "outro": "Sure it'll happen? When. Not sure? If. And no will after either one."
+  }
+}

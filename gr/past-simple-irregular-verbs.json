@@ -1,0 +1,493 @@
+{
+  "id": "past-simple-irregular-verbs",
+  "title": "Past Simple: irregular verbs",
+  "level": "A2",
+  "cat": "Tenses",
+  "summary": "Irregular verbs don't add -ed in the Past Simple; they have their own past forms (go, went; buy, bought), but negatives and questions still use did + base verb.",
+  "teacher": [
+    "'I goed to the cinema and I buyed popcorn.' Children learning English say this, and it's actually logical! But English has a group of rebels: irregular verbs. And here's the surprise: the most common verbs in the language are irregular. Go, have, get, make, see, come, take, say: you can't tell a story about your weekend without them. Learning them is one of the best investments you can make.",
+    "The meaning is exactly the same as with regular verbs. The Past Simple describes finished actions and situations in the past: 'I went to Istanbul last year.' 'She bought a new laptop yesterday.' 'We had a great time.' Only the form is different. Instead of adding -ed, each irregular verb has its own special past form, which you simply need to learn.",
+    "Here's the best news: the difficulty is only in positive sentences. In negatives and questions, irregular verbs behave exactly like regular ones. Use didn't or did, and the base verb: 'I didn't go.' 'Did you buy it?' 'What did she say?' So you need the special form only in the positive: 'I went', but 'I didn't go' and 'Did you go?' And just like regular verbs, the form is the same for every person: I went, he went, they went.",
+    "There are some patterns that make learning easier. Some verbs don't change at all: cut, put, hit, cost, let, shut. Some change a vowel: sing, sang; drink, drank; begin, began; swim, swam. Many end in -ought or -aught: buy, bought; think, thought; bring, brought; teach, taught; catch, caught. Others change -d to -t: send, sent; spend, spent; build, built. And the verb be is special: was for I, he, she, it; were for you, we, they. Its negative is wasn't or weren't, with no did.",
+    "My advice: don't try to learn two hundred verbs in one night. Learn the top thirty first, in groups, and use each one in a sentence about your own life. 'Last week I saw a great film. I ate sushi. I met an old friend.' Say them aloud, write them, sing them. Within a few weeks, they'll come out automatically. You've already begun, and that's the hardest part!"
+  ],
+  "uses": [
+    {
+      "t": "Finished actions",
+      "d": "Completed actions at a past time.",
+      "e": "We went to the beach last Sunday."
+    },
+    {
+      "t": "Telling stories",
+      "d": "A sequence of events in the past.",
+      "e": "She woke up, got dressed and left the house."
+    },
+    {
+      "t": "Past states with be",
+      "d": "Was and were for past descriptions.",
+      "e": "The weather was perfect and the people were friendly."
+    },
+    {
+      "t": "Past experiences with a time",
+      "d": "When you say when something happened.",
+      "e": "I saw that film in 2022."
+    },
+    {
+      "t": "Questions and negatives",
+      "d": "With did/didn't + base verb.",
+      "e": "What did you eat for lunch?"
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Subject + irregular past form (same for all persons)",
+      "e": "He bought a new bike last week."
+    },
+    {
+      "k": "-",
+      "f": "Subject + didn't + base verb (be: wasn't / weren't)",
+      "e": "I didn't see him at the party."
+    },
+    {
+      "k": "?",
+      "f": "Did + subject + base verb? (be: Was / Were + subject?)",
+      "e": "Did you take any photos?"
+    }
+  ],
+  "table": {
+    "head": [
+      "Base",
+      "Past",
+      "Pattern"
+    ],
+    "rows": [
+      [
+        "cut / put / cost",
+        "cut / put / cost",
+        "no change"
+      ],
+      [
+        "sing / drink / swim",
+        "sang / drank / swam",
+        "i becomes a"
+      ],
+      [
+        "buy / think / bring",
+        "bought / thought / brought",
+        "-ought"
+      ],
+      [
+        "teach / catch",
+        "taught / caught",
+        "-aught"
+      ],
+      [
+        "send / spend / build",
+        "sent / spent / built",
+        "d becomes t"
+      ],
+      [
+        "go / have / make",
+        "went / had / made",
+        "learn by heart"
+      ],
+      [
+        "see / eat / take",
+        "saw / ate / took",
+        "learn by heart"
+      ],
+      [
+        "be",
+        "was / were",
+        "special verb"
+      ]
+    ]
+  },
+  "signals": [
+    "yesterday",
+    "last weekend",
+    "last month",
+    "ago",
+    "in 2019",
+    "when I was young",
+    "this morning",
+    "the other day"
+  ],
+  "examples": {
+    "pos": [
+      "I went to a great concert last Saturday.",
+      "She bought a lovely dress for the wedding.",
+      "We had pizza for dinner last night.",
+      "My dad taught me how to swim when I was six.",
+      "They spent two weeks travelling around Vietnam.",
+      "I saw an amazing documentary about the ocean.",
+      "He was very tired, so he slept for ten hours."
+    ],
+    "neg": [
+      "I didn't sleep well last night.",
+      "She didn't bring her laptop to the meeting.",
+      "We didn't eat anything on the plane.",
+      "He didn't know the answer to the question.",
+      "The tickets weren't expensive.",
+      "My brother didn't come home until midnight.",
+      "I wasn't at work yesterday."
+    ],
+    "q": [
+      "Did you go anywhere nice on holiday?",
+      "What did you buy at the market?",
+      "Did she tell you the news?",
+      "Where were you last night?",
+      "How much did your new phone cost?",
+      "Who did you meet at the conference?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "I goed to the park.",
+      "r": "I went to the park.",
+      "why": "Go is irregular: went."
+    },
+    {
+      "w": "She buyed a new car.",
+      "r": "She bought a new car.",
+      "why": "Buy is irregular: bought."
+    },
+    {
+      "w": "Did you went to school?",
+      "r": "Did you go to school?",
+      "why": "After did, use the base verb."
+    },
+    {
+      "w": "I didn't saw him.",
+      "r": "I didn't see him.",
+      "why": "After didn't, use the base verb."
+    },
+    {
+      "w": "We eated sushi.",
+      "r": "We ate sushi.",
+      "why": "Eat is irregular: ate."
+    },
+    {
+      "w": "He teached me English.",
+      "r": "He taught me English.",
+      "why": "Teach is irregular: taught."
+    },
+    {
+      "w": "They was at home.",
+      "r": "They were at home.",
+      "why": "Use were with they."
+    },
+    {
+      "w": "I were tired yesterday.",
+      "r": "I was tired yesterday.",
+      "why": "Use was with I."
+    },
+    {
+      "w": "Did you were at the party?",
+      "r": "Were you at the party?",
+      "why": "Be makes questions without did."
+    },
+    {
+      "w": "I didn't was hungry.",
+      "r": "I wasn't hungry.",
+      "why": "Be makes negatives without did."
+    },
+    {
+      "w": "She thinked about it.",
+      "r": "She thought about it.",
+      "why": "Think is irregular: thought."
+    },
+    {
+      "w": "The ticket costed ten pounds.",
+      "r": "The ticket cost ten pounds.",
+      "why": "Cost doesn't change in the past."
+    },
+    {
+      "w": "I catched the bus.",
+      "r": "I caught the bus.",
+      "why": "Catch is irregular: caught."
+    },
+    {
+      "w": "We swimmed in the sea.",
+      "r": "We swam in the sea.",
+      "why": "Swim is irregular: swam."
+    },
+    {
+      "w": "What you did yesterday?",
+      "r": "What did you do yesterday?",
+      "why": "Wh-word + did + subject + base verb."
+    },
+    {
+      "w": "He brang flowers.",
+      "r": "He brought flowers.",
+      "why": "Bring is irregular: brought."
+    },
+    {
+      "w": "I have seen her yesterday.",
+      "r": "I saw her yesterday.",
+      "why": "Yesterday is finished time: use the Past Simple."
+    },
+    {
+      "w": "She speaked to the manager.",
+      "r": "She spoke to the manager.",
+      "why": "Speak is irregular: spoke."
+    },
+    {
+      "w": "Did he took the money?",
+      "r": "Did he take the money?",
+      "why": "After did, use the base verb."
+    },
+    {
+      "w": "I builded a website.",
+      "r": "I built a website.",
+      "why": "Build is irregular: built."
+    }
+  ],
+  "tips": [
+    "The irregular form lives only in positive sentences. With did and didn't, use the base verb.",
+    "Learn verbs in sound families: buy-bought, think-thought, bring-brought.",
+    "Was for I, he, she, it; were for you, we, they. Be never uses did.",
+    "Make a personal sentence for each new verb: I ate, I saw, I met... It sticks better."
+  ],
+  "compare": [
+    {
+      "a": "I went home.",
+      "b": "I didn't go home.",
+      "n": "Irregular past only in the positive; base verb after didn't."
+    },
+    {
+      "a": "Were you tired?",
+      "b": "Did you sleep well?",
+      "n": "Be makes questions on its own; other verbs need did."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Yesterday I ___ to the gym.",
+      "o": [
+        "goed",
+        "went",
+        "go",
+        "gone"
+      ],
+      "a": 1,
+      "why": "Go becomes went."
+    },
+    {
+      "q": "She ___ a new phone last week.",
+      "o": [
+        "bought",
+        "buyed",
+        "buy",
+        "brought"
+      ],
+      "a": 0,
+      "why": "Buy becomes bought."
+    },
+    {
+      "q": "Did you ___ the news?",
+      "o": [
+        "saw",
+        "seen",
+        "see",
+        "sees"
+      ],
+      "a": 2,
+      "why": "After did, use the base verb."
+    },
+    {
+      "q": "We ___ at home all day yesterday.",
+      "o": [
+        "was",
+        "be",
+        "did be",
+        "were"
+      ],
+      "a": 3,
+      "why": "We + were."
+    },
+    {
+      "q": "I didn't ___ anything for breakfast.",
+      "o": [
+        "eat",
+        "ate",
+        "eaten",
+        "eated"
+      ],
+      "a": 0,
+      "why": "After didn't, use the base verb."
+    },
+    {
+      "q": "Which past form is correct?",
+      "o": [
+        "teached",
+        "taught",
+        "thought",
+        "teachen"
+      ],
+      "a": 1,
+      "why": "Teach becomes taught."
+    },
+    {
+      "q": "___ you at the meeting this morning?",
+      "o": [
+        "Did",
+        "Was",
+        "Were",
+        "Do"
+      ],
+      "a": 2,
+      "why": "Be questions with you: were."
+    },
+    {
+      "q": "The flight ___ 300 dollars.",
+      "o": [
+        "costed",
+        "cost",
+        "costs ago",
+        "was cost"
+      ],
+      "a": 1,
+      "why": "Cost doesn't change in the past."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "What you did last night?",
+        "What did you did last night?",
+        "What did you do last night?",
+        "What you do last night?"
+      ],
+      "a": 2,
+      "why": "Wh-word + did + subject + base verb."
+    },
+    {
+      "q": "He ___ his keys at the office.",
+      "o": [
+        "forgot",
+        "forgetted",
+        "forget",
+        "forgotted"
+      ],
+      "a": 0,
+      "why": "Forget becomes forgot."
+    },
+    {
+      "q": "I ___ hungry, so I made a sandwich.",
+      "o": [
+        "were",
+        "am",
+        "was",
+        "did"
+      ],
+      "a": 2,
+      "why": "I + was."
+    },
+    {
+      "q": "Which past form is correct?",
+      "o": [
+        "swimmed",
+        "swum",
+        "swimed",
+        "swam"
+      ],
+      "a": 3,
+      "why": "Swim becomes swam."
+    },
+    {
+      "q": "They ___ to the airport by taxi.",
+      "o": [
+        "drived",
+        "drove",
+        "driven",
+        "drive"
+      ],
+      "a": 1,
+      "why": "Drive becomes drove."
+    },
+    {
+      "q": "'Did she call you?' 'No, she ___.'",
+      "o": [
+        "wasn't",
+        "doesn't",
+        "didn't",
+        "not"
+      ],
+      "a": 2,
+      "why": "Short answer: didn't."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "I didn't was tired.",
+        "I wasn't tired.",
+        "I not was tired.",
+        "I didn't tired."
+      ],
+      "a": 1,
+      "why": "Be makes its own negative."
+    },
+    {
+      "q": "My grandmother ___ me a beautiful scarf.",
+      "o": [
+        "gived",
+        "given",
+        "give",
+        "gave"
+      ],
+      "a": 3,
+      "why": "Give becomes gave."
+    },
+    {
+      "q": "Which pair is correct?",
+      "o": [
+        "send / sent",
+        "send / sended",
+        "send / sendt",
+        "send / sant"
+      ],
+      "a": 0,
+      "why": "Send becomes sent."
+    },
+    {
+      "q": "We ___ a lot of interesting people in Brazil.",
+      "o": [
+        "meeted",
+        "met",
+        "meet",
+        "mat"
+      ],
+      "a": 1,
+      "why": "Meet becomes met."
+    },
+    {
+      "q": "Did he ___ the train on time?",
+      "o": [
+        "caught",
+        "catched",
+        "catches",
+        "catch"
+      ],
+      "a": 3,
+      "why": "After did, use the base verb."
+    },
+    {
+      "q": "I ___ about you yesterday!",
+      "o": [
+        "thought",
+        "thinked",
+        "taught",
+        "thank"
+      ],
+      "a": 0,
+      "why": "Think becomes thought."
+    }
+  ],
+  "video": {
+    "hook": "Why do children say 'I goed'? Because English verbs have some rebels. Let's meet them!",
+    "story": "In Verb Town, most verbs wear the same -ed uniform to go to the past party. But the rebels refuse! Go arrives as 'went', buy dresses up as 'bought', and eat shows up as 'ate'. At the door, Did checks the guest list and says: 'Rebels, with me, you go back to normal: Did you go? Did you eat?'",
+    "mnemonic": "Rebels change in positive; with did, they go back to base.",
+    "outro": "Learn the rebels in families, and remember: did and didn't take the base verb!"
+  }
+}

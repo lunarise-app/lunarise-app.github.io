@@ -1,0 +1,128 @@
+{
+  "id": "no-none-not-any",
+  "title": "No / none / not any",
+  "level": "B1",
+  "cat": "Articles & determiners",
+  "summary": "No, none and not any all express zero: 'no' goes directly before a noun, 'none' replaces a noun or is followed by 'of', and 'not any' uses a negative verb.",
+  "teacher": [
+    "Imagine arriving at a hotel late at night. The receptionist could say, 'There are no rooms', 'There aren't any rooms', or 'I'm sorry, there are none left.' All three mean zero, but they are built differently and feel slightly different. Knowing how to say 'zero' in several ways helps you sound flexible and natural, and it helps you avoid one of the most common learner errors: the double negative.",
+    "Let's start with 'not any'. Here the verb is negative and 'any' comes before the noun: 'We don't have any milk.' 'There aren't any taxis.' This is the most neutral, everyday way to express zero in conversation. It works with plural countable nouns and uncountable nouns, and with singular countable nouns in the sense of 'not even one'.",
+    "Next, 'no'. 'No' goes directly before a noun and the verb stays positive: 'We have no milk.' 'There are no taxis.' The meaning is the same as 'not any', but 'no' sounds stronger and a little more emphatic, and it is also common in signs and notices: 'No parking', 'No entry'. Remember: one negative is enough, so never say 'We don't have no milk' in standard English.",
+    "Then, 'none'. 'None' is a pronoun, so it stands alone without a noun: 'How many tickets are left?' 'None.' Or it takes 'of' + the/my/these/them: 'None of my friends could come.' 'None of the food was fresh.' After 'none of' + a plural noun, both a singular and a plural verb are possible; singular is more formal: 'None of the students has/have finished.' Don't say 'none students'; say 'no students'.",
+    "My advice: choose by what comes next. A noun directly after? Use 'no'. No noun, or 'of'? Use 'none'. Want to use a negative verb? Use 'any'. And keep only one negative per idea. Practise with a shopping list: 'There's no bread, there isn't any rice, and as for eggs, there are none.' You'll soon switch between them with ease. Brilliant work!"
+  ],
+  "uses": [
+    {"t": "Not any + noun", "d": "Negative verb plus any; the everyday neutral form.", "e": "I didn't get any messages today."},
+    {"t": "No + noun", "d": "Positive verb plus no; stronger or more formal.", "e": "There's no time to lose."},
+    {"t": "None (alone)", "d": "A pronoun meaning not one / not any, used without a noun.", "e": "'Any questions?' 'None.'"},
+    {"t": "None of + the/my/them", "d": "Zero from a specific group.", "e": "None of my colleagues speak Japanese."},
+    {"t": "No on signs and notices", "d": "Short official prohibitions.", "e": "No smoking in the building."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Subject + positive verb + no + noun / none (of ...)", "e": "We have no plans for tonight."},
+    {"k": "-", "f": "Subject + negative verb + any + noun", "e": "We don't have any plans for tonight."},
+    {"k": "?", "f": "Are there no ...? / Do you have any ...? (answer: None.)", "e": "Is there no way to fix it?"}
+  ],
+  "table": {
+    "head": ["", "Structure", "Example"],
+    "rows": [
+      ["not any", "negative verb + any + noun", "There aren't any chairs."],
+      ["no", "positive verb + no + noun", "There are no chairs."],
+      ["none", "pronoun, no noun after it", "There are none."],
+      ["none of", "none of + the/my/them", "None of the chairs are free."],
+      ["no one / nobody", "people", "Nobody came."],
+      ["nothing / nowhere", "things / places", "There's nothing to eat."]
+    ]
+  },
+  "signals": ["at all", "left", "whatsoever", "No entry / No parking", "none of", "not a single"],
+  "examples": {
+    "pos": [
+      "There's no milk left, so I'll have my tea black.",
+      "None of my friends were free on Saturday.",
+      "She has no idea where she put her keys.",
+      "No students were late this morning.",
+      "I wanted some cake, but there was none left.",
+      "None of the information on the website was correct.",
+      "He gave no reason for his decision."
+    ],
+    "neg": [
+      "I don't have any cash on me.",
+      "There weren't any seats left on the plane.",
+      "We didn't receive any complaints about the service.",
+      "She hasn't got any brothers or sisters.",
+      "They didn't give us any details about the job.",
+      "There isn't any reason to worry.",
+      "He doesn't have any experience in sales."
+    ],
+    "q": [
+      "Is there no other way to get there?",
+      "Do you have any spare chargers?",
+      "Why are there no buses today?",
+      "Did none of your friends call you back?",
+      "Have you got any change for the parking machine?",
+      "Is there no one at the reception desk?"
+    ]
+  },
+  "mistakes": [
+    {"w": "I don't have no money.", "r": "I don't have any money.", "why": "Avoid double negatives: not + any."},
+    {"w": "There are none students in the room.", "r": "There are no students in the room.", "why": "Before a noun, use no, not none."},
+    {"w": "No of my friends came.", "r": "None of my friends came.", "why": "Before of, use none."},
+    {"w": "'How many eggs are there?' 'No.'", "r": "'How many eggs are there?' 'None.'", "why": "Alone, without a noun, use none."},
+    {"w": "We haven't got no time.", "r": "We haven't got any time.", "why": "One negative is enough."},
+    {"w": "There isn't no reason to panic.", "r": "There's no reason to panic.", "why": "Use positive verb + no, or isn't + any."},
+    {"w": "None people came to the event.", "r": "No people came to the event.", "why": "None can't go directly before a noun."},
+    {"w": "None of students passed.", "r": "None of the students passed.", "why": "None of needs a determiner like the."},
+    {"w": "Nobody didn't help me.", "r": "Nobody helped me.", "why": "Nobody is already negative."},
+    {"w": "There is no any milk.", "r": "There is no milk.", "why": "Don't combine no and any."},
+    {"w": "I have any idea.", "r": "I have no idea.", "why": "Any isn't negative by itself; use no or don't have any."},
+    {"w": "None of them didn't know the answer.", "r": "None of them knew the answer.", "why": "None is negative; keep the verb positive."},
+    {"w": "There aren't none left.", "r": "There aren't any left.", "why": "Not + any, or there are none left."},
+    {"w": "No one of us was ready.", "r": "None of us was ready.", "why": "Use none of us (or not one of us)."},
+    {"w": "Not smoking in this area.", "r": "No smoking in this area.", "why": "Signs use no + -ing."},
+    {"w": "I've got none brothers.", "r": "I've got no brothers.", "why": "No + noun."},
+    {"w": "Any students didn't come.", "r": "No students came.", "why": "Don't start a negative sentence with any; use no."},
+    {"w": "He has not experience.", "r": "He has no experience.", "why": "Use no before a noun, or doesn't have any."},
+    {"w": "None of the food were fresh.", "r": "None of the food was fresh.", "why": "Food is uncountable: singular verb."},
+    {"w": "There's not nothing in the box.", "r": "There's nothing in the box.", "why": "Avoid double negatives."}
+  ],
+  "tips": [
+    "Noun right after it? Use no. No noun after it? Use none.",
+    "Negative verb? Pair it with any, never with no or none.",
+    "One negative per idea: don't + any, or positive verb + no.",
+    "None of + the/my/these/them: never 'none of students'.",
+    "Never start a sentence with 'any... not'; start with 'no' instead: No students came."
+  ],
+  "compare": [
+    {"a": "There aren't any tickets.", "b": "There are no tickets.", "n": "Same meaning; no sounds a little stronger."},
+    {"a": "No students came.", "b": "None of the students came.", "n": "Students in general versus a specific group."},
+    {"a": "I have no money.", "b": "I have none.", "n": "No + noun versus none without a noun."}
+  ],
+  "quiz": [
+    {"q": "There are ___ eggs in the fridge.", "o": ["none", "no", "any", "not"], "a": 1, "why": "No + noun with a positive verb."},
+    {"q": "'How many tickets are left?' '___ . They've all gone.'", "o": ["No", "Any", "Not", "None"], "a": 3, "why": "Without a noun, use none."},
+    {"q": "We don't have ___ bread.", "o": ["any", "no", "none", "some of"], "a": 0, "why": "Negative verb + any."},
+    {"q": "Which sentence is correct?", "o": ["I don't have no time.", "I have no time.", "I haven't no time.", "I have none time."], "a": 1, "why": "Positive verb + no + noun."},
+    {"q": "___ of my classmates knew the answer.", "o": ["No", "Not", "None", "Any"], "a": 2, "why": "None of + my + noun."},
+    {"q": "Which sentence is correct?", "o": ["None students came.", "No students came.", "Any students came not.", "None of students came."], "a": 1, "why": "No + noun."},
+    {"q": "'Is there any coffee?' 'No, there's ___ left.'", "o": ["no", "any", "not", "none"], "a": 3, "why": "None stands alone."},
+    {"q": "There isn't ___ reason to be nervous.", "o": ["any", "no", "none", "nothing"], "a": 0, "why": "Isn't + any."},
+    {"q": "Which sentence is correct?", "o": ["Nobody didn't call.", "Nobody called.", "Nobody not called.", "No body didn't called."], "a": 1, "why": "Nobody is already negative."},
+    {"q": "___ parking in front of the gate.", "o": ["Not", "None", "No", "Any"], "a": 2, "why": "Signs use No + noun/-ing."},
+    {"q": "None of ___ students passed the test.", "o": ["—", "the", "a", "any"], "a": 1, "why": "None of + the + plural noun."},
+    {"q": "Which sentence is correct?", "o": ["There is no any sugar.", "There isn't no sugar.", "There isn't any sugar.", "There is none sugar."], "a": 2, "why": "Isn't + any + noun."},
+    {"q": "I have ___ idea what you mean.", "o": ["any", "none", "not", "no"], "a": 3, "why": "Fixed phrase: I have no idea."},
+    {"q": "Which sentence is correct?", "o": ["None of the food was cold.", "None the food was cold.", "No of the food was cold.", "None of food were cold."], "a": 0, "why": "None of the + uncountable + singular verb."},
+    {"q": "She has ___ brothers, only two sisters.", "o": ["none", "no", "any", "not"], "a": 1, "why": "No + noun."},
+    {"q": "We looked for a hotel, but there were ___ available.", "o": ["no", "not", "none", "any"], "a": 2, "why": "None without a noun after it."},
+    {"q": "Which sentence is correct?", "o": ["Any of them didn't come.", "None of them came.", "None of them didn't come.", "No of them came."], "a": 1, "why": "None of them + positive verb."},
+    {"q": "He didn't make ___ mistakes.", "o": ["no", "none", "any", "nothing"], "a": 2, "why": "Didn't + any."},
+    {"q": "Which word can stand ALONE as an answer?", "o": ["none", "no + noun", "any", "every"], "a": 0, "why": "None is a pronoun."},
+    {"q": "There's ___ point in waiting; the shop is closed.", "o": ["any", "none", "not", "no"], "a": 3, "why": "Fixed phrase: there's no point."}
+  ],
+  "video": {
+    "hook": "Zero, nothing, nada! English has three ways to say it. Can you pick the right one every time?",
+    "story": "A hungry student opens three cupboards. The first is honest: 'There's no food.' The second grumbles: 'There isn't any food.' The third doesn't even mention food; it just shrugs: 'None!' Then the student shouts, 'There isn't no food!' and all three cupboards slam shut in horror. In English, two negatives scare the cupboards!",
+    "mnemonic": "No before a noun, none on its own, not any with 'not'. One 'no' is enough!",
+    "outro": "No + noun, none alone or with of, not + any. And never two negatives."
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "id": "just-recently-lately",
+  "title": "Just, recently, lately",
+  "level": "B1",
+  "cat": "Adjectives & adverbs",
+  "summary": "Just means a very short time ago, recently means not long ago (a single event or a period), and lately means 'over the last few weeks' for repeated or ongoing situations.",
+  "teacher": [
+    "Imagine a friend calls and asks what's new. You say, 'I've just got back from the gym. I've recently started a new job, and lately I've been sleeping really badly.' In one breath you've told your friend about three different time frames, and that is exactly what just, recently and lately do. They help you talk about fresh news, recent changes and current trends in your life.",
+    "Each word has its own focus. Just means 'a moment ago, a very short time before now': 'The meeting has just finished.' Recently means 'not long ago', perhaps days, weeks or even months, and it can describe a single event or a period: 'They recently moved to Samarkand.' Lately means 'during the last few weeks or months up to now', and it usually describes repeated actions or ongoing situations: 'I've been really busy lately.'",
+    "Let's look at form and position. Just goes in mid position, between have and the past participle: 'I've just sent it.' Recently can go in mid position or at the end: 'I've recently joined a gym' or 'I joined a gym recently.' Lately almost always goes at the end of the sentence: 'Have you seen Tom lately?' All three are very common with the present perfect, and lately often appears with the present perfect continuous: 'It's been raining a lot lately.'",
+    "Now the subtle points. Recently can also go with the past simple when you mention a single finished event: 'I recently bought a car.' Lately, however, is rarely used with the past simple for a single event; 'I lately bought a car' is wrong. In American English, just is often used with the past simple too: 'I just ate.' British speakers usually prefer 'I've just eaten.' And remember that just has other meanings, like 'only' ('just a coffee, please'), so context matters.",
+    "Here's a quick personal task: write three sentences about your life right now. Something you've just done today, something you've recently started or changed, and something you've been doing a lot lately. It's like writing a mini social media update in perfect English. I've just finished explaining, and lately you've been working really hard, so well done!"
+  ],
+  "uses": [
+    {"t": "Just: a moment ago", "d": "Very recent news or actions.", "e": "The pizza has just arrived."},
+    {"t": "Recently: a single recent event", "d": "Something happened not long ago.", "e": "My cousin has recently got engaged."},
+    {"t": "Recently: a recent period", "d": "A situation over the last weeks or months.", "e": "Recently, I've been reading a lot of crime novels."},
+    {"t": "Lately: repeated or ongoing situations", "d": "Usually with present perfect (continuous), at the end.", "e": "Have you been feeling stressed lately?"},
+    {"t": "Just with the past simple (US)", "d": "Common in American English for very recent events.", "e": "I just saw your message."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Subject + have + just / recently + past participle; ... + lately", "e": "I've just heard the news, and I've been thinking about it a lot lately."},
+    {"k": "-", "f": "Subject + haven't + past participle + recently / lately", "e": "We haven't been to the cinema lately."},
+    {"k": "?", "f": "Have + subject + just / recently + past participle? / ... lately?", "e": "Have you read any good books lately?"}
+  ],
+  "table": {
+    "head": ["Word", "Time", "Typical tense", "Position"],
+    "rows": [
+      ["just", "a moment ago", "present perfect (UK), past simple (US)", "mid: have just done"],
+      ["recently", "not long ago", "present perfect or past simple", "mid, front or end"],
+      ["lately", "over the last weeks / months", "present perfect (continuous)", "end"]
+    ]
+  },
+  "signals": ["just", "recently", "lately", "a moment ago", "these days", "over the last few weeks", "so far"],
+  "examples": {
+    "pos": [
+      "I've just finished my last exam!",
+      "She has recently been promoted to team leader.",
+      "I've been drinking far too much coffee lately.",
+      "The plane has just landed.",
+      "We recently redecorated our living room.",
+      "Prices have gone up a lot lately.",
+      "Your little brother has just called; he needs a lift."
+    ],
+    "neg": [
+      "I haven't seen Kamila lately; is she OK?",
+      "We haven't eaten out recently because we're saving money.",
+      "He hasn't been sleeping well lately.",
+      "They haven't recently updated the website.",
+      "I haven't heard from my old classmates lately.",
+      "It hasn't rained much recently.",
+      "She hasn't been feeling herself lately."
+    ],
+    "q": [
+      "Have you just woken up?",
+      "Have you seen any good films lately?",
+      "Has anything interesting happened recently?",
+      "Have you been working late lately?",
+      "Did you recently change your phone number?",
+      "Has the director just left the office?"
+    ]
+  },
+  "mistakes": [
+    {"w": "I have finished just my homework.", "r": "I have just finished my homework.", "why": "Just goes between have and the past participle."},
+    {"w": "I lately bought a new laptop.", "r": "I recently bought a new laptop.", "why": "For a single past event, use recently, not lately."},
+    {"w": "Lately I have seen him yesterday.", "r": "I saw him yesterday.", "why": "Don't use lately or the present perfect with yesterday."},
+    {"w": "I've been very busy just.", "r": "I've been very busy lately.", "why": "For a recent period, use lately at the end."},
+    {"w": "Have you lately seen Anna?", "r": "Have you seen Anna lately?", "why": "Lately usually goes at the end."},
+    {"w": "The train just has left.", "r": "The train has just left.", "why": "Just goes after has."},
+    {"w": "I've just finished it two hours ago.", "r": "I finished it two hours ago.", "why": "Don't use the present perfect with a finished time like ago."},
+    {"w": "She has been feeling tired latest.", "r": "She has been feeling tired lately.", "why": "The adverb is lately, not latest."},
+    {"w": "We have moved recently to Tashkent last year.", "r": "We moved to Tashkent last year.", "why": "With last year, use the past simple and drop recently."},
+    {"w": "I am just finishing my report an hour ago.", "r": "I just finished my report an hour ago.", "why": "An hour ago needs the past simple."},
+    {"w": "Recently I am going to the gym every day.", "r": "Recently I've been going to the gym every day.", "why": "For a recent period up to now, use the present perfect continuous."},
+    {"w": "Has she just call you?", "r": "Has she just called you?", "why": "Use the past participle after has."},
+    {"w": "I have recently ate sushi for the first time.", "r": "I have recently eaten sushi for the first time.", "why": "The past participle of eat is eaten."},
+    {"w": "Lately is very cold.", "r": "It's been very cold lately.", "why": "Use a subject and put lately at the end."},
+    {"w": "He has just now gone home five minutes ago.", "r": "He went home five minutes ago.", "why": "Ago requires the past simple; remove just now."},
+    {"w": "I haven't been to the gym lastly.", "r": "I haven't been to the gym lately.", "why": "Lastly means 'finally' in a list; use lately."},
+    {"w": "They've opened recently a new café.", "r": "They've recently opened a new café.", "why": "Don't put recently between the verb and its object."},
+    {"w": "Have you been lately busy?", "r": "Have you been busy lately?", "why": "Lately goes at the end."},
+    {"w": "I've just been arrived.", "r": "I've just arrived.", "why": "Arrive is not passive: have just arrived."},
+    {"w": "It is raining a lot lately.", "r": "It has been raining a lot lately.", "why": "Lately usually needs the present perfect (continuous)."}
+  ],
+  "tips": [
+    "Just = seconds or minutes ago; recently = days, weeks or months; lately = a trend over the last few weeks.",
+    "Just squeezes between have and the participle: have JUST done.",
+    "Lately likes the end of the sentence and the present perfect continuous.",
+    "Never use these words with ago, yesterday or last week in the present perfect."
+  ],
+  "compare": [
+    {"a": "I've just eaten.", "b": "I've recently started eating less meat.", "n": "Just = moments ago; recently = not long ago, a change over a longer time."},
+    {"a": "I recently visited Bukhara.", "b": "I've been travelling a lot lately.", "n": "Recently can describe one finished event; lately describes a repeated or ongoing pattern."}
+  ],
+  "quiz": [
+    {"q": "Hurry up! The film has ___ started.", "o": ["lately", "just", "recently ago", "late"], "a": 1, "why": "A moment ago: just."},
+    {"q": "I've been feeling really tired ___.", "o": ["lately", "just", "ago", "yet"], "a": 0, "why": "A recent period, at the end: lately."},
+    {"q": "Which sentence is correct?", "o": ["I have finished just my work.", "I just have finished my work.", "I have just finished my work.", "I have finished my work just."], "a": 2, "why": "Have + just + past participle."},
+    {"q": "We ___ bought a new car; it's only two weeks old.", "o": ["lately", "lastly", "latest", "recently"], "a": 3, "why": "A single recent event in the past simple: recently."},
+    {"q": "Which sentence is correct?", "o": ["Have you lately been to the theatre?", "Have you been to the theatre lately?", "Lately have you been to the theatre lately?", "Have you been lately to the theatre?"], "a": 1, "why": "Lately goes at the end."},
+    {"q": "Which sentence is correct?", "o": ["I recently started yoga.", "I lately started yoga.", "I latest started yoga.", "I started yoga lastly."], "a": 0, "why": "Single past event: recently + past simple."},
+    {"q": "'Where's Sam?' 'He's ___ gone out. You missed him by a minute.'", "o": ["lately", "recently ago", "just", "yet"], "a": 2, "why": "A minute ago: just."},
+    {"q": "Which sentence is correct?", "o": ["I've just called her ten minutes ago.", "I just have called her.", "I've called just her.", "I called her ten minutes ago."], "a": 3, "why": "With ago, use the past simple."},
+    {"q": "Prices have been rising ___.", "o": ["just", "lately", "ago", "already"], "a": 1, "why": "An ongoing trend: lately."},
+    {"q": "Which word means 'a very short time ago'?", "o": ["just", "lately", "recently", "these days"], "a": 0, "why": "Just = moments ago."},
+    {"q": "Which sentence is correct?", "o": ["It is snowing a lot lately.", "It snows a lot lately just.", "It's been snowing a lot lately.", "It snowing a lot lately."], "a": 2, "why": "Lately + present perfect continuous."},
+    {"q": "They've ___ opened a new branch in Andijan.", "o": ["lastly", "lately ago", "latest", "recently"], "a": 3, "why": "Recently in mid position with present perfect."},
+    {"q": "Which sentence is correct?", "o": ["Have you just woke up?", "Have you just woken up?", "Have you woken just up?", "Did you just have woken up?"], "a": 1, "why": "Have + just + past participle woken."},
+    {"q": "Which sentence is correct?", "o": ["I haven't seen him lately.", "I haven't seen lately him.", "I lately haven't seen him lately.", "I haven't lastly seen him."], "a": 0, "why": "Lately at the end of a negative."},
+    {"q": "In American English, which is common for very recent news?", "o": ["I lately ate.", "I've eaten lately just.", "I just ate.", "I ate lastly."], "a": 2, "why": "US English often uses just + past simple."},
+    {"q": "Which sentence is correct?", "o": ["They've opened recently a new shop.", "They've recently a new shop opened.", "Recently they've a new shop opened.", "They've recently opened a new shop."], "a": 3, "why": "Recently before the participle, not between verb and object."},
+    {"q": "'Has the parcel come?' 'Yes, it's ___ arrived.'", "o": ["lately", "just", "lastly", "ago"], "a": 1, "why": "Fresh news: just."},
+    {"q": "Which sentence is correct?", "o": ["Have you been working out lately?", "Have you lately been working out lately?", "Have you been lately working out?", "Lately have you working out?"], "a": 0, "why": "Present perfect continuous + lately at the end."},
+    {"q": "Which word is WRONG in 'I ___ moved to a new flat last March'?", "o": ["recently", "only", "lately", "finally"], "a": 2, "why": "Lately is not used for a single past event."},
+    {"q": "Which sentence is correct?", "o": ["Lately is very busy at work.", "It is very busy lately.", "Lately it very busy at work.", "It's been very busy at work lately."], "a": 3, "why": "Subject + present perfect + lately."}
+  ],
+  "video": {
+    "hook": "Just, recently, lately — they all mean 'not long ago'... or do they? Let's zoom in!",
+    "story": "Imagine three cameras. Camera Just is a tiny close-up: steam is still rising from the cup — 'I've just made tea.' Camera Recently zooms out: a new sofa in the living room, bought last month. Camera Lately is a time-lapse: every night this month, you've been falling asleep on that sofa. Close-up, zoom-out, time-lapse — three words, three time frames.",
+    "mnemonic": "Just is steam, recently is new, lately is a habit you've been through.",
+    "outro": "Just = seconds ago, recently = not long ago, lately = a pattern up to now."
+  }
+}

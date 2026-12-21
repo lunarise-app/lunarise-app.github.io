@@ -1,0 +1,493 @@
+{
+  "id": "cleft-sentences-what-i-need-is",
+  "title": "Cleft sentences: What I need is ...",
+  "level": "C1",
+  "cat": "Advanced & emphasis",
+  "summary": "Wh-clefts (pseudo-clefts) such as What I need is a break or What happened was ... build suspense and put the key information at the end of the sentence for emphasis.",
+  "teacher": [
+    "Picture yourself at the end of a long week. You could say, 'I need a holiday.' Or you could say, 'What I really need is a holiday.' The second version has rhythm, drama and a little pause before the important word. That is a wh-cleft, sometimes called a pseudo-cleft. Speakers use it constantly in presentations, interviews and storytelling, because it makes the listener wait for, and therefore notice, the key point.",
+    "The idea is to split a sentence into two halves joined by be. The first half, starting with what, sets up the topic: 'What I love about Istanbul...' The second half delivers the new, important information: '...is the mix of old and new.' English naturally puts important information at the end of a sentence, and the wh-cleft exploits this perfectly. It is ideal for explaining, correcting, complaining and giving opinions.",
+    "Building it is easy once you see the pattern: What + subject + verb + be + focus. 'What she wants is a pay rise.' 'What worries me is the cost.' To focus on an action, use do in the first part and a verb in the second: 'What I did was call the police.' 'What you should do is talk to your manager.' After 'What ... do is/was', the second verb is usually a bare infinitive, though to is also possible: 'What we need to do is (to) plan ahead.'",
+    "Some details matter at this level. The verb be is normally singular, even when the focus is plural: 'What we need is more volunteers', although 'are' is also heard. The tense of be usually matches the first clause: 'What I wanted was...' You can also use all, the thing, the reason, the place or the person instead of what: 'All I want is some peace.' 'The reason I called is to apologise.' And you can reverse the order for a conclusion: 'A good night's sleep is what you need.'",
+    "Practise by turning simple complaints and wishes into wh-clefts. 'I hate traffic' becomes 'What I hate is the traffic.' 'You should rest' becomes 'What you should do is rest.' Use one or two in your next presentation or IELTS Speaking answer, with a small pause before the focus. What you'll notice is that people listen more carefully. That is the power of emphasis!"
+  ],
+  "uses": [
+    {
+      "t": "Emphasising a thing or idea",
+      "d": "What + clause + be + noun phrase puts the noun in focus.",
+      "e": "What this city needs is better public transport."
+    },
+    {
+      "t": "Emphasising an action",
+      "d": "What + subject + do + be + (to) verb focuses on what someone did or should do.",
+      "e": "What I did was ring the landlord straight away."
+    },
+    {
+      "t": "Introducing an event",
+      "d": "What happened was ... prepares the listener for a story.",
+      "e": "What happened was that the train broke down near Oxford."
+    },
+    {
+      "t": "All / The thing / The reason clefts",
+      "d": "Similar structures with other heads for nuance.",
+      "e": "All I want for my birthday is a quiet dinner."
+    },
+    {
+      "t": "Reversed wh-cleft",
+      "d": "The focus comes first for a strong conclusion.",
+      "e": "Patience is what you need with toddlers."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "What + subject + verb + is/was + focus (noun / clause / to-infinitive)",
+      "e": "What I love about my job is the variety."
+    },
+    {
+      "k": "-",
+      "f": "What + subject + don't/didn't + verb + is/was + focus / What + clause + isn't/wasn't + X, it's/it was Y",
+      "e": "What I don't understand is why he left so suddenly."
+    },
+    {
+      "k": "?",
+      "f": "Is/Was what + clause + really + focus? / What is it that ...? / Is that what you need?",
+      "e": "Is what you need really a new phone, or just a new case?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "Neutral sentence",
+      "Wh-cleft"
+    ],
+    "rows": [
+      [
+        "Noun focus",
+        "I need a break.",
+        "What I need is a break."
+      ],
+      [
+        "Subject focus",
+        "The noise annoys me.",
+        "What annoys me is the noise."
+      ],
+      [
+        "Action focus",
+        "I called the police.",
+        "What I did was call the police."
+      ],
+      [
+        "Advice",
+        "You should rest.",
+        "What you should do is rest."
+      ],
+      [
+        "Event",
+        "The car broke down.",
+        "What happened was (that) the car broke down."
+      ],
+      [
+        "All",
+        "I only want peace.",
+        "All I want is peace."
+      ],
+      [
+        "Reversed",
+        "You need patience.",
+        "Patience is what you need."
+      ]
+    ]
+  },
+  "signals": [
+    "What I need is",
+    "What happened was",
+    "What I did was",
+    "What you should do is",
+    "All I want is",
+    "The thing is",
+    "The reason ... is",
+    "What worries me is"
+  ],
+  "examples": {
+    "pos": [
+      "What I need right now is a strong cup of coffee.",
+      "What impressed me most was the quality of the teaching.",
+      "What we did was split the work into smaller tasks.",
+      "What you should do is back up your files every week.",
+      "What happened was that I left my passport in the taxi.",
+      "All I want is a bit of peace and quiet.",
+      "The thing I like about this café is the music."
+    ],
+    "neg": [
+      "What I don't like is people talking during films.",
+      "What she didn't realise was how expensive the repairs would be.",
+      "What we can't accept is a delay of six months.",
+      "What worries me isn't the cost, it's the time.",
+      "What you shouldn't do is reply when you're angry.",
+      "What they didn't mention was the extra booking fee.",
+      "What I never expected was to enjoy the opera so much."
+    ],
+    "q": [
+      "Is what you need really more money, or more time?",
+      "What is it that you want from this relationship?",
+      "So what you're saying is that we need to start again?",
+      "Was what happened actually your fault?",
+      "What exactly was it that you didn't like about the hotel?",
+      "Is a new laptop what you really need?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "What I need it is a holiday.",
+      "r": "What I need is a holiday.",
+      "why": "Don't add it; the what-clause is the subject."
+    },
+    {
+      "w": "That I need is a holiday.",
+      "r": "What I need is a holiday.",
+      "why": "A wh-cleft starts with what, not that."
+    },
+    {
+      "w": "What I did was I called the police.",
+      "r": "What I did was call the police.",
+      "why": "After What ... did was, use a bare infinitive, not a new clause."
+    },
+    {
+      "w": "Which I want is a quiet life.",
+      "r": "What I want is a quiet life.",
+      "why": "Use what, not which, to begin a wh-cleft."
+    },
+    {
+      "w": "What I need are a rest.",
+      "r": "What I need is a rest.",
+      "why": "With a singular focus, use is."
+    },
+    {
+      "w": "What he did was calling his lawyer.",
+      "r": "What he did was call his lawyer.",
+      "why": "Use the bare infinitive after What ... did was."
+    },
+    {
+      "w": "What I need is to sleeping.",
+      "r": "What I need is to sleep.",
+      "why": "After to, use the base verb."
+    },
+    {
+      "w": "What do I love is the sea.",
+      "r": "What I love is the sea.",
+      "why": "The what-clause uses statement order, not question order."
+    },
+    {
+      "w": "All what I want is sleep.",
+      "r": "All I want is sleep.",
+      "why": "After all, don't add what."
+    },
+    {
+      "w": "What you should do is to calling her.",
+      "r": "What you should do is call her.",
+      "why": "Use the base verb (or to + base verb), never to + -ing."
+    },
+    {
+      "w": "The reason why I called is because I wanted to apologise.",
+      "r": "The reason I called is that I wanted to apologise.",
+      "why": "After the reason ... is, use that rather than because."
+    },
+    {
+      "w": "What annoys me are the noise.",
+      "r": "What annoys me is the noise.",
+      "why": "Singular focus takes is."
+    },
+    {
+      "w": "What I want is that you listen.",
+      "r": "What I want is for you to listen.",
+      "why": "With a new subject, use for + object + to-infinitive."
+    },
+    {
+      "w": "What she said me was a secret.",
+      "r": "What she told me was a secret.",
+      "why": "Say doesn't take a direct personal object; use tell me."
+    },
+    {
+      "w": "What I did was I went home.",
+      "r": "What I did was go home.",
+      "why": "Use the bare infinitive, not a full clause."
+    },
+    {
+      "w": "The thing what bothers me is the price.",
+      "r": "The thing that bothers me is the price.",
+      "why": "After the thing, use that, not what."
+    },
+    {
+      "w": "What I like it is the people.",
+      "r": "What I like is the people.",
+      "why": "No extra pronoun it."
+    },
+    {
+      "w": "What surprised me was he spoke Uzbek so well.",
+      "r": "What surprised me was that he spoke Uzbek so well.",
+      "why": "In careful English, introduce the clause with that."
+    },
+    {
+      "w": "A holiday is that I need.",
+      "r": "A holiday is what I need.",
+      "why": "In a reversed cleft, use what."
+    },
+    {
+      "w": "What we should do is we should wait.",
+      "r": "What we should do is wait.",
+      "why": "Don't repeat subject and modal after is."
+    }
+  ],
+  "tips": [
+    "Think 'drum roll': What I need is ... (pause) ... a holiday!",
+    "For actions: What + subject + do + is + bare verb: What I did was leave.",
+    "Is is the default; use was for past situations.",
+    "Use All I want is ... for something small and simple; The thing is ... to introduce a problem."
+  ],
+  "compare": [
+    {
+      "a": "What I need is a break.",
+      "b": "It's a break that I need.",
+      "n": "Wh-cleft builds to the focus; it-cleft puts it up front, often to correct."
+    },
+    {
+      "a": "What I need is a break.",
+      "b": "A break is what I need.",
+      "n": "Normal versus reversed order; the reversed version sounds like a conclusion."
+    },
+    {
+      "a": "What I did was call her.",
+      "b": "What I did was wrong.",
+      "n": "The first focuses an action; the second describes the action with an adjective."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "___ I need is a long holiday.",
+      "o": [
+        "That",
+        "What",
+        "Which",
+        "It"
+      ],
+      "a": 1,
+      "why": "Wh-clefts begin with what."
+    },
+    {
+      "q": "What I did ___ call the manager.",
+      "o": [
+        "was",
+        "were",
+        "did",
+        "is being"
+      ],
+      "a": 0,
+      "why": "What ... did + was + bare infinitive."
+    },
+    {
+      "q": "What you should do is ___ a lawyer.",
+      "o": [
+        "calling",
+        "to calling",
+        "call",
+        "called"
+      ],
+      "a": 2,
+      "why": "Bare infinitive after is."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "What I like it is the food.",
+        "What do I like is the food.",
+        "Which I like is the food.",
+        "What I like is the food."
+      ],
+      "a": 3,
+      "why": "What + statement order + is + focus."
+    },
+    {
+      "q": "___ I want is a quiet weekend.",
+      "o": [
+        "All",
+        "All what",
+        "All that what",
+        "Everything what"
+      ],
+      "a": 0,
+      "why": "All I want is ... (no what)."
+    },
+    {
+      "q": "What happened ___ that the lights went out.",
+      "o": [
+        "is being",
+        "was",
+        "were",
+        "has"
+      ],
+      "a": 1,
+      "why": "Past event: What happened was ..."
+    },
+    {
+      "q": "Which sentence emphasises an action?",
+      "o": [
+        "What I need is sleep.",
+        "What annoys me is noise.",
+        "What I did was apologise.",
+        "All I want is tea."
+      ],
+      "a": 2,
+      "why": "What + did + was + verb focuses an action."
+    },
+    {
+      "q": "What annoys me ___ the constant noise.",
+      "o": [
+        "are",
+        "be",
+        "were",
+        "is"
+      ],
+      "a": 3,
+      "why": "Singular focus: is."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "What she did was resign.",
+        "What she did was resigned.",
+        "What she did was she resigned.",
+        "What she did was resigning."
+      ],
+      "a": 0,
+      "why": "Bare infinitive after was."
+    },
+    {
+      "q": "Patience is ___ you need with teenagers.",
+      "o": [
+        "that",
+        "what",
+        "which",
+        "it"
+      ],
+      "a": 1,
+      "why": "Reversed wh-cleft uses what."
+    },
+    {
+      "q": "The reason I'm calling is ___ I need some advice.",
+      "o": [
+        "because of",
+        "why",
+        "that",
+        "what"
+      ],
+      "a": 2,
+      "why": "The reason ... is that."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "The thing what worries me is the deadline.",
+        "The thing which it worries me is the deadline.",
+        "The thing worries me is the deadline.",
+        "The thing that worries me is the deadline."
+      ],
+      "a": 3,
+      "why": "The thing that + clause."
+    },
+    {
+      "q": "What I don't understand ___ why she said no.",
+      "o": [
+        "is",
+        "are",
+        "it is",
+        "does"
+      ],
+      "a": 0,
+      "why": "What-clause + is + focus clause."
+    },
+    {
+      "q": "What I want is ___ you to be honest.",
+      "o": [
+        "that",
+        "for",
+        "to",
+        "what"
+      ],
+      "a": 1,
+      "why": "A new subject: for + object + to-infinitive."
+    },
+    {
+      "q": "Which sentence is a reversed wh-cleft?",
+      "o": [
+        "What I need is coffee.",
+        "It's coffee that I need.",
+        "Coffee is what I need.",
+        "I need coffee."
+      ],
+      "a": 2,
+      "why": "Focus first + is + what-clause."
+    },
+    {
+      "q": "What we should do ___ book early.",
+      "o": [
+        "are",
+        "is we should",
+        "was we",
+        "is"
+      ],
+      "a": 3,
+      "why": "What ... do + is + bare infinitive."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "What surprised me was how calm she was.",
+        "What surprised me were how calm she was.",
+        "What did surprise me was how calm was she.",
+        "What surprised me it was how calm she was."
+      ],
+      "a": 0,
+      "why": "What-clause + was + wh-clause."
+    },
+    {
+      "q": "___ is it that you want me to do?",
+      "o": [
+        "Which",
+        "What",
+        "That",
+        "Who"
+      ],
+      "a": 1,
+      "why": "What is it that ...? is a cleft question."
+    },
+    {
+      "q": "Which sentence focuses on 'the people'?",
+      "o": [
+        "I love the people here.",
+        "The people here love me.",
+        "What I love here is the people.",
+        "Here I love what people."
+      ],
+      "a": 2,
+      "why": "The focus comes after is."
+    },
+    {
+      "q": "Which version is the most emphatic way to say 'I just want to sleep'?",
+      "o": [
+        "I want to sleep just.",
+        "Just sleep I want.",
+        "To sleep is I want.",
+        "All I want is to sleep."
+      ],
+      "a": 3,
+      "why": "All I want is ... emphasises one simple wish."
+    }
+  ],
+  "video": {
+    "hook": "What makes a sentence unforgettable? A little suspense before the big reveal. Let's learn the wh-cleft!",
+    "story": "A magician walks on stage. 'What I have in this box...' he whispers. The audience leans forward. '...is a live rabbit!' That pause is everything. If he had said, 'I have a rabbit,' nobody would care. The wh-cleft is your magic box: open it slowly, and the last word gets all the applause.",
+    "mnemonic": "What + clause + is + the big reveal!",
+    "outro": "What you need is a wh-cleft: build suspense, then reveal the focus."
+  }
+}

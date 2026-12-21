@@ -1,0 +1,506 @@
+{
+  "id": "passive-all-tenses",
+  "title": "Passive: all tenses",
+  "level": "B2",
+  "cat": "Passive",
+  "summary": "Every tense has a passive form: keep the tense in the verb be and add the past participle, for example is being built, has been sold, will be sent.",
+  "teacher": [
+    "Imagine you're reading a progress report at work: 'The new website is being designed. The budget has been approved. The launch will be announced next month.' Three different tenses, all passive, all perfectly natural. At B2 level, you need to move confidently between tenses in the passive, because reports, news, emails and academic writing use them all the time.",
+    "Here's the secret that makes everything easy: the meaning of each tense stays exactly the same in the passive. Present continuous still means 'happening now', present perfect still connects the past to now, future still means later. The only difference is the focus: the thing affected becomes the subject. 'They are repairing the road' becomes 'The road is being repaired.' Same time, new focus.",
+    "Now for the one golden rule: the tense lives in the verb 'be', and the main verb is always the past participle. So you just put 'be' into the tense you need. Present simple: is done. Present continuous: is being done. Past simple: was done. Past continuous: was being done. Present perfect: has been done. Past perfect: had been done. Future: will be done. Going to: is going to be done. Modals: can be done. Build the 'be' first, then add the V3.",
+    "There are some details to watch. Perfect continuous passives, like 'has been being built', exist but sound clumsy, so natives avoid them and use another structure. In continuous passives, don't forget 'being': 'The room is cleaned' is a routine, but 'The room is being cleaned' is happening right now. In perfect passives, don't forget 'been'. And as always, only verbs with an object can be passive. Keep 'by + doer' for when the doer really matters.",
+    "A great way to practise is to describe changes in your city or workplace: 'A new metro line is being built. Several parks have been renovated. A new hospital will be opened next year.' This is exactly the kind of language that scores well in IELTS Writing and Speaking. Take one tense at a time, and soon you'll switch between them without thinking."
+  ],
+  "uses": [
+    {
+      "t": "Present continuous passive",
+      "d": "An action in progress now, focus on the thing affected.",
+      "e": "Your order is being prepared right now."
+    },
+    {
+      "t": "Present perfect passive",
+      "d": "A past action with a result now; news and updates.",
+      "e": "Your password has been changed successfully."
+    },
+    {
+      "t": "Past continuous passive",
+      "d": "An action in progress at a past moment.",
+      "e": "The kitchen was being painted when we arrived."
+    },
+    {
+      "t": "Past perfect passive",
+      "d": "An action completed before another past moment.",
+      "e": "By the time I got there, all the tickets had been sold."
+    },
+    {
+      "t": "Future passive",
+      "d": "Plans, promises and predictions.",
+      "e": "The results will be published on Friday."
+    },
+    {
+      "t": "Going to passive",
+      "d": "Plans and predictions based on evidence.",
+      "e": "The old stadium is going to be demolished."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Subject + be (in the correct tense) + past participle",
+      "e": "The hotel has been renovated recently."
+    },
+    {
+      "k": "-",
+      "f": "Subject + be (in the tense) + not + past participle",
+      "e": "The problem hasn't been fixed yet."
+    },
+    {
+      "k": "?",
+      "f": "First auxiliary + subject + rest of be + past participle?",
+      "e": "Will the report be finished by Monday?"
+    }
+  ],
+  "table": {
+    "head": [
+      "Tense",
+      "Active",
+      "Passive"
+    ],
+    "rows": [
+      [
+        "Present simple",
+        "They clean it.",
+        "It is cleaned."
+      ],
+      [
+        "Present continuous",
+        "They are cleaning it.",
+        "It is being cleaned."
+      ],
+      [
+        "Past simple",
+        "They cleaned it.",
+        "It was cleaned."
+      ],
+      [
+        "Past continuous",
+        "They were cleaning it.",
+        "It was being cleaned."
+      ],
+      [
+        "Present perfect",
+        "They have cleaned it.",
+        "It has been cleaned."
+      ],
+      [
+        "Past perfect",
+        "They had cleaned it.",
+        "It had been cleaned."
+      ],
+      [
+        "Future (will)",
+        "They will clean it.",
+        "It will be cleaned."
+      ],
+      [
+        "Going to",
+        "They are going to clean it.",
+        "It is going to be cleaned."
+      ]
+    ]
+  },
+  "signals": [
+    "now",
+    "at the moment",
+    "already",
+    "yet",
+    "just",
+    "by the time",
+    "tomorrow",
+    "next year",
+    "recently",
+    "since"
+  ],
+  "examples": {
+    "pos": [
+      "A new bridge is being built across the river.",
+      "Your parcel has been dispatched and will arrive tomorrow.",
+      "When I visited, the castle was being restored.",
+      "The suspect had been released before the evidence was found.",
+      "All passengers will be asked to show their passports.",
+      "The old factory is going to be turned into luxury flats.",
+      "Over fifty trees have been planted in our street this year."
+    ],
+    "neg": [
+      "The final decision hasn't been made yet.",
+      "The car wasn't being used, so I borrowed it.",
+      "The invitations won't be sent until next week.",
+      "The rooms hadn't been cleaned when the guests arrived.",
+      "This road isn't being repaired at the moment.",
+      "The documents haven't been signed by the director.",
+      "The concert isn't going to be cancelled after all."
+    ],
+    "q": [
+      "Has the new manager been chosen yet?",
+      "Is the website being updated right now?",
+      "When will the winners be announced?",
+      "Had the money been transferred before the deadline?",
+      "Was the match being shown live on TV?",
+      "Is the old library going to be closed?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "The road is being repair.",
+      "r": "The road is being repaired.",
+      "why": "The main verb must be the past participle."
+    },
+    {
+      "w": "The house is building at the moment.",
+      "r": "The house is being built at the moment.",
+      "why": "Present continuous passive needs being + participle."
+    },
+    {
+      "w": "All the tickets have been sell.",
+      "r": "All the tickets have been sold.",
+      "why": "After been, use the past participle sold."
+    },
+    {
+      "w": "The email has sent.",
+      "r": "The email has been sent.",
+      "why": "Present perfect passive needs been."
+    },
+    {
+      "w": "The results will published tomorrow.",
+      "r": "The results will be published tomorrow.",
+      "why": "Future passive needs will + be."
+    },
+    {
+      "w": "The room was been cleaned when I arrived.",
+      "r": "The room was being cleaned when I arrived.",
+      "why": "Past continuous passive: was being, not was been."
+    },
+    {
+      "w": "The thief had arrested before we called.",
+      "r": "The thief had been arrested before we called.",
+      "why": "Past perfect passive: had been + participle."
+    },
+    {
+      "w": "The new law is going to introduce next year.",
+      "r": "The new law is going to be introduced next year.",
+      "why": "Add be after going to."
+    },
+    {
+      "w": "Has been the decision made?",
+      "r": "Has the decision been made?",
+      "why": "Only the first auxiliary goes before the subject."
+    },
+    {
+      "w": "The windows are been washed now.",
+      "r": "The windows are being washed now.",
+      "why": "Use being for continuous passives."
+    },
+    {
+      "w": "My car has being stolen.",
+      "r": "My car has been stolen.",
+      "why": "Perfect passives use been, not being."
+    },
+    {
+      "w": "The meeting will be hold online.",
+      "r": "The meeting will be held online.",
+      "why": "The past participle of hold is held."
+    },
+    {
+      "w": "The flats have been builded quickly.",
+      "r": "The flats have been built quickly.",
+      "why": "Build is irregular: built."
+    },
+    {
+      "w": "The film was being shot when the actor was injure.",
+      "r": "The film was being shot when the actor was injured.",
+      "why": "Each passive verb needs a past participle."
+    },
+    {
+      "w": "The package has been delivered yesterday.",
+      "r": "The package was delivered yesterday.",
+      "why": "Yesterday needs the past simple, not the present perfect."
+    },
+    {
+      "w": "Is the report will be ready?",
+      "r": "Will the report be ready?",
+      "why": "Start the question with will."
+    },
+    {
+      "w": "The patients are being treat by volunteers.",
+      "r": "The patients are being treated by volunteers.",
+      "why": "Treated is the past participle."
+    },
+    {
+      "w": "The decision hasn't make yet.",
+      "r": "The decision hasn't been made yet.",
+      "why": "Use been + past participle made."
+    },
+    {
+      "w": "The bags were being check when I arrived.",
+      "r": "The bags were being checked when I arrived.",
+      "why": "Being must be followed by the past participle."
+    },
+    {
+      "w": "The prize will be gave to the winner.",
+      "r": "The prize will be given to the winner.",
+      "why": "Given is the past participle of give."
+    }
+  ],
+  "tips": [
+    "The tense lives in BE; the main verb is always V3.",
+    "Continuous = BEING. Perfect = BEEN. Future = WILL BE.",
+    "Change the active to passive in two steps: write 'be' in the same tense, then add V3.",
+    "In questions, move only the first auxiliary: Has it been done? Will it be done?",
+    "Avoid perfect continuous passives; native speakers rarely use them."
+  ],
+  "compare": [
+    {
+      "a": "The room is cleaned every day.",
+      "b": "The room is being cleaned now.",
+      "n": "Routine versus an action in progress."
+    },
+    {
+      "a": "The car was repaired.",
+      "b": "The car has been repaired.",
+      "n": "Finished past (often with a time) versus a result that matters now."
+    },
+    {
+      "a": "The bridge was built when I arrived.",
+      "b": "The bridge had been built when I arrived.",
+      "n": "Built at the moment of arrival versus already finished before it."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "The road ___ at the moment, so take another route.",
+      "o": [
+        "is repaired",
+        "is being repaired",
+        "has repaired",
+        "repairs"
+      ],
+      "a": 1,
+      "why": "In progress now: is being + participle."
+    },
+    {
+      "q": "Your password ___ successfully.",
+      "o": [
+        "has been changed",
+        "has changed been",
+        "is changing",
+        "has being changed"
+      ],
+      "a": 0,
+      "why": "Present perfect passive: has been + participle."
+    },
+    {
+      "q": "The results ___ next Monday.",
+      "o": [
+        "will publish",
+        "are publishing",
+        "will be published",
+        "will been published"
+      ],
+      "a": 2,
+      "why": "Future passive: will be + participle."
+    },
+    {
+      "q": "When we arrived, the food ___.",
+      "o": [
+        "was serving",
+        "was being served",
+        "was been served",
+        "has been served"
+      ],
+      "a": 1,
+      "why": "Action in progress in the past: was being + participle."
+    },
+    {
+      "q": "By the time the police came, the money ___.",
+      "o": [
+        "had been stolen",
+        "has been stolen",
+        "was stealing",
+        "had stolen"
+      ],
+      "a": 0,
+      "why": "Earlier past action: had been + participle."
+    },
+    {
+      "q": "The old cinema ___ into a gym.",
+      "o": [
+        "is going to turn",
+        "is going to be turned",
+        "going to be turned",
+        "is going to been turned"
+      ],
+      "a": 1,
+      "why": "Going to + be + participle."
+    },
+    {
+      "q": "___ the new manager been appointed yet?",
+      "o": [
+        "Is",
+        "Was",
+        "Had",
+        "Has"
+      ],
+      "a": 3,
+      "why": "Present perfect passive question with yet: Has."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "The decision hasn't made yet.",
+        "The decision hasn't been made yet.",
+        "The decision isn't been made yet.",
+        "The decision hasn't being made yet."
+      ],
+      "a": 1,
+      "why": "Hasn't + been + participle."
+    },
+    {
+      "q": "Which form is the past continuous passive?",
+      "o": [
+        "was built",
+        "has been built",
+        "was being built",
+        "had been built"
+      ],
+      "a": 2,
+      "why": "Was/were + being + participle."
+    },
+    {
+      "q": "The match ___ live on TV tonight.",
+      "o": [
+        "will be shown",
+        "will show",
+        "will be showing by",
+        "is show"
+      ],
+      "a": 0,
+      "why": "The match doesn't show anything; it will be shown."
+    },
+    {
+      "q": "These photos ___ on my phone for years.",
+      "o": [
+        "were kept",
+        "are keeping",
+        "have kept",
+        "have been kept"
+      ],
+      "a": 3,
+      "why": "From the past until now: have been + participle."
+    },
+    {
+      "q": "Is your car ___ at the garage this week?",
+      "o": [
+        "being serviced",
+        "been serviced",
+        "serviced being",
+        "service"
+      ],
+      "a": 0,
+      "why": "Present continuous passive question: Is + subject + being + participle."
+    },
+    {
+      "q": "The parcel ___ yesterday afternoon.",
+      "o": [
+        "has been delivered",
+        "was delivered",
+        "is delivered",
+        "had delivered"
+      ],
+      "a": 1,
+      "why": "Yesterday = finished past: past simple passive."
+    },
+    {
+      "q": "Which is the passive of 'They will hold the meeting online'?",
+      "o": [
+        "The meeting will hold online.",
+        "The meeting will be holding online.",
+        "The meeting will be held online.",
+        "The meeting will been held online."
+      ],
+      "a": 2,
+      "why": "Will + be + held."
+    },
+    {
+      "q": "The guests hadn't ___ about the change of venue.",
+      "o": [
+        "told",
+        "being told",
+        "be told",
+        "been told"
+      ],
+      "a": 3,
+      "why": "Past perfect passive: had been + participle."
+    },
+    {
+      "q": "Which sentence is NOT correct?",
+      "o": [
+        "It is being done.",
+        "It has been done.",
+        "It will be done.",
+        "It is been done."
+      ],
+      "a": 3,
+      "why": "Is been is not a valid form."
+    },
+    {
+      "q": "More homes ___ in our area right now than ever before.",
+      "o": [
+        "are being built",
+        "are built",
+        "have built",
+        "were being built"
+      ],
+      "a": 0,
+      "why": "Right now = present continuous passive."
+    },
+    {
+      "q": "The suspect ___ when he was trying to leave the country.",
+      "o": [
+        "arrested",
+        "was arrested",
+        "has been arrested",
+        "had arrested"
+      ],
+      "a": 1,
+      "why": "A single past event: past simple passive."
+    },
+    {
+      "q": "Hundreds of jobs ___ by the end of next year.",
+      "o": [
+        "will cut",
+        "are cut",
+        "will have been cut",
+        "have been cut"
+      ],
+      "a": 2,
+      "why": "Future perfect passive: completed before a future time."
+    },
+    {
+      "q": "Where ___ the next Olympic Games be held?",
+      "o": [
+        "are",
+        "have",
+        "do",
+        "will"
+      ],
+      "a": 3,
+      "why": "Future passive question: will + subject + be + participle."
+    }
+  ],
+  "video": {
+    "hook": "Twelve tenses, one passive trick. Ready to learn them all in sixty seconds?",
+    "story": "Think of the verb BE as a chameleon and V3 as a rock. The chameleon changes colour for every tense: is, is being, was, has been, will be. The rock never changes. Sit the chameleon on the rock and you get a passive: 'The cake is being baked, has been eaten, will be remembered.' Colourful chameleon, solid rock.",
+    "mnemonic": "BE changes, V3 stays: that's the passive, every day.",
+    "outro": "Put BE in your tense, add V3, and every passive is yours."
+  }
+}

@@ -1,0 +1,500 @@
+{
+  "id": "whether-vs-if",
+  "title": "Whether vs if",
+  "level": "B2",
+  "cat": "Clauses",
+  "summary": "Both whether and if can introduce indirect yes/no questions, but only whether works after prepositions, before to-infinitives, at the start of a sentence and directly before or not.",
+  "teacher": [
+    "You're writing an email to a hotel: 'Could you tell me if breakfast is included?' Perfect. Then you want to add: 'I'm also thinking about if I should book a second night.' Something feels wrong, doesn't it? That's because if and whether are close friends, but they're not twins. Knowing when only whether works will make your writing more accurate and your formal emails and essays much more polished.",
+    "Let's start with what they share. Both can introduce an indirect yes/no question, a question hidden inside a sentence: 'I don't know if she's coming' and 'I don't know whether she's coming' mean exactly the same. You'll hear if much more in everyday conversation, and whether more in formal or written English. Both are followed by statement word order: 'whether she is', never 'whether is she'.",
+    "Now the places where only whether is correct. After a preposition: 'We talked about whether to move.' Before a to-infinitive: 'I can't decide whether to go.' At the beginning of a sentence as the subject: 'Whether he'll accept is uncertain.' Directly before or not: 'whether or not you agree'. After verbs like discuss and consider, and after nouns like question and decision: 'the question of whether it's legal'.",
+    "There's one more key difference: if is also the conditional word. 'Tell me if you need help' could mean 'tell me in case you need help' rather than 'tell me whether you need it or not'. Whether removes that confusion. And whether ... or can mean 'it doesn't matter which': 'Whether you like it or not, the meeting is at eight.' You can't use if in that pattern.",
+    "Here's an easy test: whenever you're unsure, try whether. It works in almost every case where if is possible, plus all the cases where if is wrong. Use if when you're chatting casually, and choose whether in essays, reports and formal emails. That simple strategy will keep you safe and sound professional."
+  ],
+  "uses": [
+    {
+      "t": "Indirect yes/no questions",
+      "d": "Both whether and if are possible.",
+      "e": "Could you check whether the parcel has arrived?"
+    },
+    {
+      "t": "After prepositions",
+      "d": "Only whether is possible.",
+      "e": "It depends on whether the weather improves."
+    },
+    {
+      "t": "Before a to-infinitive",
+      "d": "Only whether is possible.",
+      "e": "She's still deciding whether to study abroad."
+    },
+    {
+      "t": "As the subject at the start",
+      "d": "Only whether can begin a subject clause.",
+      "e": "Whether the plan will work remains to be seen."
+    },
+    {
+      "t": "Whether or not",
+      "d": "Only whether can be directly followed by or not.",
+      "e": "Let me know whether or not you can come."
+    },
+    {
+      "t": "It doesn't matter which",
+      "d": "Whether ... or means in either case.",
+      "e": "Whether it rains or shines, the match will go ahead."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Verb (ask / know / wonder) + whether / if + subject + verb",
+      "e": "I wonder whether she got my message."
+    },
+    {
+      "k": "-",
+      "f": "Negative verb + whether / if + subject + verb",
+      "e": "I'm not sure if the shop is still open."
+    },
+    {
+      "k": "?",
+      "f": "Question + whether / if + subject + verb (statement order)?",
+      "e": "Do you know whether the flight is delayed?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "whether",
+      "if"
+    ],
+    "rows": [
+      [
+        "Indirect yes/no question",
+        "yes",
+        "yes"
+      ],
+      [
+        "After a preposition",
+        "yes",
+        "no"
+      ],
+      [
+        "Before to-infinitive",
+        "yes",
+        "no"
+      ],
+      [
+        "Subject at start of sentence",
+        "yes",
+        "no"
+      ],
+      [
+        "Directly before or not",
+        "yes",
+        "no"
+      ],
+      [
+        "Conditional meaning",
+        "no",
+        "yes"
+      ],
+      [
+        "Style",
+        "more formal",
+        "more informal"
+      ]
+    ]
+  },
+  "signals": [
+    "whether or not",
+    "whether to",
+    "about whether",
+    "on whether",
+    "the question of whether",
+    "I wonder if",
+    "ask if",
+    "not sure whether",
+    "whether ... or"
+  ],
+  "examples": {
+    "pos": [
+      "I asked the receptionist whether breakfast was included.",
+      "She wonders if she should change her career.",
+      "We're discussing whether to hire another designer.",
+      "Whether we win or lose, we'll celebrate tonight.",
+      "The decision depends on whether the budget is approved.",
+      "Let me know whether or not you'll need a lift.",
+      "He asked me if I'd ever been to Japan."
+    ],
+    "neg": [
+      "I don't know whether he's joking.",
+      "We aren't sure if the restaurant takes reservations.",
+      "She couldn't decide whether to accept the offer.",
+      "It isn't clear whether the new law will help.",
+      "I can't remember if I turned off the oven.",
+      "They haven't said whether or not the event is cancelled.",
+      "Whether he apologises or not doesn't matter to me any more."
+    ],
+    "q": [
+      "Do you know if the museum is open on Mondays?",
+      "Have you decided whether to buy the flat?",
+      "Could you tell me whether this train stops at York?",
+      "Did she say if she was coming to the party?",
+      "Have they asked whether we need visas?",
+      "Can you check if the printer is working?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "I'm thinking about if I should move.",
+      "r": "I'm thinking about whether I should move.",
+      "why": "After a preposition, only whether is possible."
+    },
+    {
+      "w": "I can't decide if to go or stay.",
+      "r": "I can't decide whether to go or stay.",
+      "why": "Before a to-infinitive, use whether."
+    },
+    {
+      "w": "If he'll come is not clear.",
+      "r": "Whether he'll come is not clear.",
+      "why": "A subject clause at the start needs whether."
+    },
+    {
+      "w": "Tell me if or not you agree.",
+      "r": "Tell me whether or not you agree.",
+      "why": "Only whether goes directly before or not."
+    },
+    {
+      "w": "I don't know whether is she ready.",
+      "r": "I don't know whether she is ready.",
+      "why": "Use statement word order after whether."
+    },
+    {
+      "w": "Can you tell me if does the shop open on Sunday?",
+      "r": "Can you tell me if the shop opens on Sunday?",
+      "why": "No do-inversion in an indirect question."
+    },
+    {
+      "w": "If you like it or not, we're leaving.",
+      "r": "Whether you like it or not, we're leaving.",
+      "why": "Whether ... or means 'in either case'."
+    },
+    {
+      "w": "It depends on if they have time.",
+      "r": "It depends on whether they have time.",
+      "why": "Depend on + whether, not if."
+    },
+    {
+      "w": "She asked me that whether I was hungry.",
+      "r": "She asked me whether I was hungry.",
+      "why": "Don't add that before whether."
+    },
+    {
+      "w": "We discussed if to cancel the trip.",
+      "r": "We discussed whether to cancel the trip.",
+      "why": "Discuss + whether to + verb."
+    },
+    {
+      "w": "The question of if it's legal is important.",
+      "r": "The question of whether it's legal is important.",
+      "why": "After of, only whether."
+    },
+    {
+      "w": "I wonder whether will it rain tomorrow.",
+      "r": "I wonder whether it will rain tomorrow.",
+      "why": "Statement order: it will."
+    },
+    {
+      "w": "He asked whether I am free yesterday.",
+      "r": "He asked whether I was free yesterday.",
+      "why": "Backshift the tense in reported questions."
+    },
+    {
+      "w": "I'm not sure weather he's right.",
+      "r": "I'm not sure whether he's right.",
+      "why": "Weather is about rain and sun; the conjunction is whether."
+    },
+    {
+      "w": "Let me know if or no you can come.",
+      "r": "Let me know whether or not you can come.",
+      "why": "The correct phrase is whether or not."
+    },
+    {
+      "w": "Do you know if is the bank open?",
+      "r": "Do you know if the bank is open?",
+      "why": "No question order after if."
+    },
+    {
+      "w": "Whether it rains, we'll go out.",
+      "r": "Whether or not it rains, we'll go out.",
+      "why": "This meaning needs whether ... or not."
+    },
+    {
+      "w": "There was a debate on if we should ban cars.",
+      "r": "There was a debate on whether we should ban cars.",
+      "why": "After on, use whether."
+    },
+    {
+      "w": "I asked him did he want tea.",
+      "r": "I asked him if he wanted tea.",
+      "why": "Use if or whether to report a yes/no question."
+    },
+    {
+      "w": "Whether you'll pass or not it depends on you.",
+      "r": "Whether you'll pass or not depends on you.",
+      "why": "The whether-clause is the subject; don't add it."
+    }
+  ],
+  "tips": [
+    "When in doubt, choose whether: it works everywhere if does, and in more places.",
+    "Five whether-only zones: after prepositions, before to, at the start as subject, before or not, after discuss.",
+    "Statement order after both: whether she is, if it works.",
+    "Use if when chatting; whether in essays and formal emails.",
+    "Spelling trap: whether (choice) is not weather (rain)!"
+  ],
+  "compare": [
+    {
+      "a": "Let me know if you need help.",
+      "b": "Let me know whether you need help.",
+      "n": "If can mean 'in case you need help'; whether means 'tell me yes or no'."
+    },
+    {
+      "a": "I don't know if she's coming.",
+      "b": "I don't know whether she's coming.",
+      "n": "Same meaning; whether is slightly more formal."
+    },
+    {
+      "a": "If it rains, we'll stay in.",
+      "b": "Whether it rains or not, we'll go out.",
+      "n": "Condition versus 'it doesn't matter'."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "I can't decide ___ to take the job.",
+      "o": [
+        "whether",
+        "if",
+        "that",
+        "weather"
+      ],
+      "a": 0,
+      "why": "Before a to-infinitive, only whether."
+    },
+    {
+      "q": "We talked about ___ we should sell the car.",
+      "o": [
+        "if",
+        "that",
+        "what",
+        "whether"
+      ],
+      "a": 3,
+      "why": "After a preposition, only whether."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "If he'll agree is uncertain.",
+        "That if he'll agree is uncertain.",
+        "Whether he'll agree is uncertain.",
+        "Whether will he agree is uncertain."
+      ],
+      "a": 2,
+      "why": "A subject clause at the start needs whether."
+    },
+    {
+      "q": "Please tell me ___ or not you're coming.",
+      "o": [
+        "if",
+        "whether",
+        "what",
+        "that"
+      ],
+      "a": 1,
+      "why": "Only whether goes directly before or not."
+    },
+    {
+      "q": "Do you know ___ the bank is open today?",
+      "o": [
+        "that",
+        "if",
+        "what",
+        "weather"
+      ],
+      "a": 1,
+      "why": "If works for an indirect yes/no question."
+    },
+    {
+      "q": "___ you like it or not, you have to wear a uniform.",
+      "o": [
+        "If",
+        "That",
+        "Whether",
+        "Even"
+      ],
+      "a": 2,
+      "why": "Whether ... or not = it doesn't matter."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "I wonder whether is it true.",
+        "I wonder whether it is true.",
+        "I wonder whether it true is.",
+        "I wonder whether true it is."
+      ],
+      "a": 1,
+      "why": "Statement order after whether."
+    },
+    {
+      "q": "It all depends on ___ we get the funding.",
+      "o": [
+        "whether",
+        "if",
+        "that",
+        "if or not"
+      ],
+      "a": 0,
+      "why": "Depend on + whether."
+    },
+    {
+      "q": "Which sentence is NOT correct?",
+      "o": [
+        "I asked if she was okay.",
+        "I asked whether she was okay.",
+        "I'm worried about whether she's okay.",
+        "I'm worried about if she's okay."
+      ],
+      "a": 3,
+      "why": "If can't follow a preposition."
+    },
+    {
+      "q": "The committee will discuss ___ to raise the fees.",
+      "o": [
+        "whether",
+        "if",
+        "that",
+        "what if"
+      ],
+      "a": 0,
+      "why": "Discuss + whether + to."
+    },
+    {
+      "q": "Which sentence has a conditional meaning?",
+      "o": [
+        "I wonder if it's true.",
+        "Ask him if he's free.",
+        "She asked if I was ready.",
+        "Call me if you get lost."
+      ],
+      "a": 3,
+      "why": "Call me in case you get lost: a condition."
+    },
+    {
+      "q": "Can you check ___ the parcel has arrived?",
+      "o": [
+        "that if",
+        "weather",
+        "about if",
+        "if"
+      ],
+      "a": 3,
+      "why": "Check if / whether for a yes/no question."
+    },
+    {
+      "q": "The question of ___ it's ethical remains open.",
+      "o": [
+        "if",
+        "that",
+        "what",
+        "whether"
+      ],
+      "a": 3,
+      "why": "After of, only whether."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Can you tell me if does it work?",
+        "Can you tell me if works it?",
+        "Can you tell me if it works?",
+        "Can you tell me does it work if?"
+      ],
+      "a": 2,
+      "why": "Indirect question: if + statement order."
+    },
+    {
+      "q": "Which word is more formal?",
+      "o": [
+        "if",
+        "both are equally formal",
+        "whether",
+        "neither"
+      ],
+      "a": 2,
+      "why": "Whether is preferred in formal English."
+    },
+    {
+      "q": "She asked me ___ I had finished the report.",
+      "o": [
+        "that",
+        "whether",
+        "what",
+        "if that"
+      ],
+      "a": 1,
+      "why": "A reported yes/no question uses whether or if."
+    },
+    {
+      "q": "There's been a long debate on ___ homework is useful.",
+      "o": [
+        "if",
+        "that",
+        "whether",
+        "what if"
+      ],
+      "a": 2,
+      "why": "After on, only whether."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Let me know if or not you agree.",
+        "Let me know whether or not you agree.",
+        "Let me know whether or no you agree.",
+        "Let me know that whether you agree."
+      ],
+      "a": 1,
+      "why": "Whether or not is the fixed phrase."
+    },
+    {
+      "q": "I'm not sure ___ he's telling the truth.",
+      "o": [
+        "whether",
+        "weather",
+        "that whether",
+        "about if"
+      ],
+      "a": 0,
+      "why": "Not sure whether: spelled with wh-."
+    },
+    {
+      "q": "___ to accept the offer is a difficult decision.",
+      "o": [
+        "Whether",
+        "That",
+        "What",
+        "If"
+      ],
+      "a": 0,
+      "why": "Whether + to at the start of a sentence."
+    }
+  ],
+  "video": {
+    "hook": "If and whether look like twins. But one of them can go places the other can't!",
+    "story": "If and Whether go to a party. At the door marked 'Yes/No Questions', both get in. But then they reach doors marked 'about', 'to', 'or not' and 'Start of Sentence'. The bouncer lets Whether through every time and stops If: 'Sorry, mate, you're on the guest list for conditionals only.' If shrugs and heads to the 'In case' room next door.",
+    "mnemonic": "Prepositions, to, or not, or first in line: whether is fine, if crosses the line.",
+    "outro": "If and whether share yes/no questions. Everywhere else, whether wins!"
+  }
+}

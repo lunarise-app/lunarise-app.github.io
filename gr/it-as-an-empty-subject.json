@@ -1,0 +1,127 @@
+{
+  "id": "it-as-an-empty-subject",
+  "title": "It as an empty subject",
+  "level": "B1",
+  "cat": "Nouns & pronouns",
+  "summary": "English sentences need a subject, so we use an 'empty' it for weather, time, distance and opinions: It's raining. It's late. It's hard to say.",
+  "teacher": [
+    "Here is a fact that surprises many learners: in English, almost every sentence must have a subject. In many languages you can simply say 'Is raining' or 'Is important to sleep', but English refuses. So when there is no real person or thing doing the action, English brings in a little helper: it. You will use this helper every single day, from 'It's cold' in the morning to 'It's late' at night.",
+    "What does this it mean? Nothing at all, and that is the beauty of it. It doesn't point to a thing like 'the book' or 'the car'. It simply fills the subject position. We use it for weather ('It's sunny'), time and dates ('It's half past six', 'It's Monday'), distance ('It's two kilometres to the station'), temperature, and situations in general ('It's really noisy in here').",
+    "There is a second, very useful pattern. Instead of starting with a long subject like 'To learn a language quickly is difficult', English prefers to say 'It's difficult to learn a language quickly.' The empty it goes first, and the real subject moves to the end. You can do the same with that-clauses: 'It's clear that he's tired.' Learn the frame: It + be + adjective + to-infinitive or that-clause.",
+    "A few more natural patterns: 'It takes twenty minutes to get there', 'It seems that the shop is closed', 'It looks like rain', and 'It doesn't matter.' The tricky point is that learners often forget it completely ('Is very hot today') or use there instead ('There is raining'). Remember: there is tells us something exists; it describes the conditions. 'There's a storm' but 'It's stormy.'",
+    "Try this tonight: look out of the window and describe the weather, the time and how far your home is from work or school, all starting with it. Then give three opinions with 'It's important to ...', 'It's easy to ...' and 'It's a shame that ...'. Once this pattern is automatic, your sentences will instantly sound more English. Well done for getting this far!"
+  ],
+  "uses": [
+    {"t": "Weather and temperature", "d": "It describes the weather and how hot or cold it is.", "e": "It's freezing outside, so take a scarf."},
+    {"t": "Time, days and dates", "d": "It tells the time, day, date or season.", "e": "It's nearly midnight and I'm still working."},
+    {"t": "Distance", "d": "It says how far one place is from another.", "e": "It's about five minutes' walk to the bus stop."},
+    {"t": "It + be + adjective + to / that", "d": "It stands in for a long subject that comes later.", "e": "It's important to drink enough water."},
+    {"t": "It takes / it seems / it looks", "d": "Fixed patterns for time needed and impressions.", "e": "It takes me an hour to get to the office."},
+    {"t": "General situations", "d": "It describes how a place or situation feels.", "e": "It's very quiet in the library today."}
+  ],
+  "forms": [
+    {"k": "+", "f": "It + verb (be / takes / seems) + complement", "e": "It's sunny today."},
+    {"k": "-", "f": "It + isn't / doesn't / wasn't + complement", "e": "It isn't easy to find a cheap flat in London."},
+    {"k": "?", "f": "Is / Does / How far is + it + ...?", "e": "Is it far to the airport?"}
+  ],
+  "table": {
+    "head": ["", "Pattern", "Example"],
+    "rows": [
+      ["Weather", "It + be / verb", "It's windy. It's snowing."],
+      ["Time / date", "It + be + time", "It's ten o'clock. It's my birthday."],
+      ["Distance", "It + be + distance + to", "It's 3 km to the beach."],
+      ["Opinion", "It + be + adjective + to / that", "It's nice to meet you."],
+      ["Time needed", "It + takes + (person) + time + to", "It took us two hours to cook."],
+      ["Impression", "It + seems / looks + like / that", "It looks like it's going to rain."]
+    ]
+  },
+  "signals": ["It's raining", "It's late", "It's far", "It takes", "It seems", "It looks like", "It's important to", "It doesn't matter"],
+  "examples": {
+    "pos": [
+      "It's quite cloudy this morning, but it'll clear up later.",
+      "It was my sister's wedding last Saturday.",
+      "It's about two hundred kilometres from here to the coast.",
+      "It's really hard to concentrate with all this noise.",
+      "It took her three years to finish her degree.",
+      "It seems that nobody read the email.",
+      "It's a shame that you can't come to the party."
+    ],
+    "neg": [
+      "It isn't raining any more, so we can go out.",
+      "It wasn't easy to say goodbye to my colleagues.",
+      "It doesn't take long to learn the basics.",
+      "It isn't far to the hotel; we can walk.",
+      "It didn't snow at all last winter.",
+      "It doesn't matter if you're a few minutes late.",
+      "It's not worth waiting for the next bus."
+    ],
+    "q": [
+      "What time is it?",
+      "Is it still raining outside?",
+      "How far is it from your house to the university?",
+      "How long does it take to get to the city centre?",
+      "Is it possible to change my booking?",
+      "Was it difficult to find a job after graduation?"
+    ]
+  },
+  "mistakes": [
+    {"w": "Is very hot today.", "r": "It's very hot today.", "why": "English sentences need a subject; use empty it for weather."},
+    {"w": "There is raining.", "r": "It's raining.", "why": "Use it, not there, for weather verbs."},
+    {"w": "Is ten o'clock.", "r": "It's ten o'clock.", "why": "Time expressions need it as the subject."},
+    {"w": "Is important to sleep well.", "r": "It's important to sleep well.", "why": "It must come before be + adjective + to."},
+    {"w": "To find parking here is difficult.", "r": "It's difficult to find parking here.", "why": "English prefers it at the start and the long subject at the end."},
+    {"w": "It takes to me one hour to get to work.", "r": "It takes me one hour to get to work.", "why": "No to before the person: it takes me."},
+    {"w": "Takes two hours to drive there.", "r": "It takes two hours to drive there.", "why": "It takes needs the subject it."},
+    {"w": "How far is from here to the station?", "r": "How far is it from here to the station?", "why": "Distance questions need it."},
+    {"w": "How long does take to cook rice?", "r": "How long does it take to cook rice?", "why": "Put it after does in the question."},
+    {"w": "It's too much traffic today.", "r": "There's too much traffic today.", "why": "To say something exists, use there is, not it is."},
+    {"w": "Seems that she's angry.", "r": "It seems that she's angry.", "why": "Seems needs the empty subject it."},
+    {"w": "It is snow outside.", "r": "It is snowing outside.", "why": "Use it is + snowing, or it snows, not it is snow."},
+    {"w": "Doesn't matter.", "r": "It doesn't matter.", "why": "In full sentences, keep the subject it."},
+    {"w": "It's easy learn this game.", "r": "It's easy to learn this game.", "why": "After it + be + adjective, use to + verb."},
+    {"w": "This is cold today.", "r": "It's cold today.", "why": "For weather, use it, not this."},
+    {"w": "It's three kilometres from here until the lake.", "r": "It's three kilometres from here to the lake.", "why": "Distance uses from ... to."},
+    {"w": "It is nice that meet you.", "r": "It's nice to meet you.", "why": "Use to + verb after the adjective here."},
+    {"w": "Was a beautiful day yesterday.", "r": "It was a beautiful day yesterday.", "why": "Past sentences also need it as the subject."},
+    {"w": "It looks like is going to rain.", "r": "It looks like it's going to rain.", "why": "The second clause also needs its subject it."},
+    {"w": "Is it possible change the date?", "r": "Is it possible to change the date?", "why": "It + be + adjective + to-infinitive."}
+  ],
+  "tips": [
+    "No subject? Put in it. English never leaves the subject seat empty.",
+    "There = something exists (There's a storm). It = the conditions (It's stormy).",
+    "Long subject? Move it to the end and start with It's + adjective + to.",
+    "Learn the chunk: It takes me + time + to + verb."
+  ],
+  "compare": [
+    {"a": "It's foggy this morning.", "b": "There's a lot of fog this morning.", "n": "It + adjective describes conditions; there is + noun says that something exists."},
+    {"a": "It's hard to learn Chinese.", "b": "To learn Chinese is hard.", "n": "Both are correct, but the it-pattern is far more natural in everyday English."}
+  ],
+  "quiz": [
+    {"q": "___ raining again!", "o": ["There's", "It's", "Is", "This is"], "a": 1, "why": "Weather uses empty it."},
+    {"q": "How far ___ to the station?", "o": ["is it", "it is", "is", "there is"], "a": 0, "why": "Distance questions: How far is it ...?"},
+    {"q": "Which sentence is correct?", "o": ["Is important to be on time.", "It's important be on time.", "It's important to be on time.", "This is important to be on time."], "a": 2, "why": "It + be + adjective + to-infinitive."},
+    {"q": "It ___ me forty minutes to get home yesterday.", "o": ["took", "takes to", "was taking to", "took to"], "a": 0, "why": "It took + person + time + to."},
+    {"q": "___ a lot of people at the concert.", "o": ["It was", "It were", "There were", "Was"], "a": 2, "why": "To say people existed, use there were."},
+    {"q": "What day is ___ today?", "o": ["this", "there", "-", "it"], "a": 3, "why": "Days and dates use it."},
+    {"q": "Which sentence is correct?", "o": ["Seems that the shop is closed.", "It seems that the shop is closed.", "There seems the shop is closed.", "Is seems that the shop is closed."], "a": 1, "why": "Seems needs the empty subject it."},
+    {"q": "It's not easy ___ a new language as an adult.", "o": ["learn", "learning to", "to learn", "for learn"], "a": 2, "why": "It + be + adjective + to + verb."},
+    {"q": "How long does ___ take to boil an egg?", "o": ["there", "it", "-", "this"], "a": 1, "why": "How long does it take ...?"},
+    {"q": "Which sentence is correct?", "o": ["Was very cold last night.", "There was very cold last night.", "It was very cold last night.", "It very cold last night."], "a": 2, "why": "Past weather still needs it + was."},
+    {"q": "'Sorry I'm late!' 'Don't worry, it doesn't ___.'", "o": ["mind", "matter", "care", "problem"], "a": 1, "why": "The fixed phrase is it doesn't matter."},
+    {"q": "It ___ like it's going to snow.", "o": ["looks", "sees", "watches", "is look"], "a": 0, "why": "It looks like + clause shows an impression."},
+    {"q": "Which sentence uses empty it?", "o": ["I lost my wallet and found it later.", "It's a lovely dress; I'll buy it.", "Where's the cat? It's in the garden.", "It's five o'clock already."], "a": 3, "why": "In 'It's five o'clock', it refers to nothing; it just fills the subject."},
+    {"q": "___ three hundred metres from the hotel to the beach.", "o": ["There's", "Has", "It's", "Is"], "a": 2, "why": "Distance uses it's."},
+    {"q": "Which sentence is correct?", "o": ["It takes to me an hour.", "It takes me an hour.", "Takes me an hour.", "It take me an hour."], "a": 1, "why": "It takes + person, no to, and -s on takes."},
+    {"q": "___ a pity that you missed the trip.", "o": ["This is", "There's", "Is", "It's"], "a": 3, "why": "It's a pity that + clause."},
+    {"q": "Is ___ possible to pay by card?", "o": ["it", "there", "this", "-"], "a": 0, "why": "Is it possible to ...?"},
+    {"q": "Which sentence is correct?", "o": ["It is snow a lot here in January.", "There snows a lot here in January.", "Snows a lot here in January.", "It snows a lot here in January."], "a": 3, "why": "Weather verb snow with it, -s for present simple."},
+    {"q": "___ getting dark; let's go home.", "o": ["It's", "There's", "Is", "This"], "a": 0, "why": "Light and darkness use it."},
+    {"q": "Which sentence is correct?", "o": ["It was difficult find the address.", "It was difficult to find the address.", "Was difficult to find the address.", "There was difficult to find the address."], "a": 1, "why": "It + be + adjective + to-infinitive."}
+  ],
+  "video": {
+    "hook": "What is the 'it' in 'It's raining'? Who or what is actually raining? The answer is... nobody!",
+    "story": "English has a strict seating rule: every sentence needs someone in the subject chair. But who sits there when we talk about rain, time or distance? Nobody wants the job. So English hires a tiny stand-in actor called It. It has no lines and no meaning; it just sits in the chair so the sentence can begin. 'It's cold. It's late. It's far.' Best-paid actor in English.",
+    "mnemonic": "Weather, time, how far, how hard: It sits in the subject card.",
+    "outro": "No real subject? Call in It: It's late, it's cold, it's easy to learn."
+  }
+}

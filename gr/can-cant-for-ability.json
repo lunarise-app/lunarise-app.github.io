@@ -1,0 +1,466 @@
+{
+  "id": "can-cant-for-ability",
+  "title": "Can / can't for ability",
+  "level": "A1",
+  "cat": "Basics",
+  "summary": "Can and can't + base verb describe what someone is able or not able to do: I can swim, she can't drive.",
+  "teacher": [
+    "Think about a job interview or a first date. Sooner or later, someone asks, 'What can you do?' You want to say, 'I can speak two languages' or 'I can cook really well.' The little word can is your key to talking about your skills and talents. It is one of the most useful words in English, and the good news is that it is also one of the easiest.",
+    "Can shows ability: something you know how to do or are able to do. 'I can ride a bike.' 'My grandmother can use a smartphone.' Can't, or cannot, shows that someone is not able: 'I can't sing.' 'Penguins can't fly.' We use it for skills, for physical ability and for things that are possible in a situation: 'I can't see the screen from here.'",
+    "The form is wonderfully simple, because can never changes. It is the same for every person: I can, you can, he can, she can, they can. No -s, ever. After can, use the base verb with no to: 'She can dance', never 'She can to dance' or 'She cans dance'. For negatives, add not: cannot, usually shortened to can't. For questions, put can first: 'Can you drive?' Short answers repeat can: 'Yes, I can' or 'No, I can't.'",
+    "Now listen carefully, because pronunciation matters here. In positive sentences, native speakers say can very quickly and softly, almost like 'kn': 'I kn swim.' But can't is strong and clear, with a long 'a' in British English: 'I CAHN'T swim.' So if you hear a stressed word, it is probably can't. Note also that cannot is written as one word. To add detail, use well or very well: 'He can play the piano very well.'",
+    "Now make your own talent list. Write five things you can do and five things you can't do yet. That little word 'yet' is powerful: 'I can't speak Japanese yet.' It means one day you will. Keep practising, and soon your can list will be much longer than your can't list!"
+  ],
+  "uses": [
+    {
+      "t": "Skills and talents",
+      "d": "Things you have learnt to do.",
+      "e": "My sister can play the violin."
+    },
+    {
+      "t": "Physical ability",
+      "d": "What the body is able to do.",
+      "e": "Cheetahs can run very fast."
+    },
+    {
+      "t": "Lack of ability",
+      "d": "Can't shows that someone is not able to do something.",
+      "e": "I can't swim, so I always stay in the shallow end."
+    },
+    {
+      "t": "Ability in a situation",
+      "d": "Whether something is possible right now.",
+      "e": "I can't hear you; the music is too loud."
+    },
+    {
+      "t": "Asking about ability",
+      "d": "Questions with can about skills.",
+      "e": "Can you use Excel?"
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Subject + can + base verb",
+      "e": "He can speak three languages."
+    },
+    {
+      "k": "-",
+      "f": "Subject + can't / cannot + base verb",
+      "e": "They can't come to the party."
+    },
+    {
+      "k": "?",
+      "f": "Can + subject + base verb?",
+      "e": "Can you ride a motorbike?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "All persons (I, you, he, she, it, we, they)"
+    ],
+    "rows": [
+      [
+        "+",
+        "can swim"
+      ],
+      [
+        "-",
+        "can't (cannot) swim"
+      ],
+      [
+        "?",
+        "Can ... swim?"
+      ],
+      [
+        "Short answers",
+        "Yes, ... can. / No, ... can't."
+      ]
+    ]
+  },
+  "signals": [
+    "well",
+    "very well",
+    "a little",
+    "not at all",
+    "yet",
+    "now"
+  ],
+  "examples": {
+    "pos": [
+      "I can type really fast on a keyboard.",
+      "My little brother can count to a hundred.",
+      "She can fix almost any computer problem.",
+      "We can see the sea from our hotel room.",
+      "Dolphins can hold their breath for a long time.",
+      "My grandfather can still run five kilometres.",
+      "You can speak English much better than last year."
+    ],
+    "neg": [
+      "I can't find my keys anywhere.",
+      "My dad can't cook, so my mum makes dinner.",
+      "We can't hear the teacher at the back of the room.",
+      "She cannot drive because she doesn't have a licence.",
+      "Babies can't walk when they are born.",
+      "He can't read without his glasses.",
+      "They can't swim very well yet."
+    ],
+    "q": [
+      "Can you play a musical instrument?",
+      "Can your children ride bikes?",
+      "Can she speak Arabic?",
+      "What languages can you speak?",
+      "Can you see the screen from there?",
+      "Can your dog do any tricks?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "She cans swim.",
+      "r": "She can swim.",
+      "why": "Can never takes -s."
+    },
+    {
+      "w": "I can to drive.",
+      "r": "I can drive.",
+      "why": "No to after can."
+    },
+    {
+      "w": "He can speaks French.",
+      "r": "He can speak French.",
+      "why": "Use the base verb after can."
+    },
+    {
+      "w": "Do you can cook?",
+      "r": "Can you cook?",
+      "why": "Can makes questions by itself; no do."
+    },
+    {
+      "w": "I don't can dance.",
+      "r": "I can't dance.",
+      "why": "Make the negative with can't, not don't."
+    },
+    {
+      "w": "You can play the guitar?",
+      "r": "Can you play the guitar?",
+      "why": "Put can before the subject in questions."
+    },
+    {
+      "w": "She can not to come.",
+      "r": "She can't come.",
+      "why": "No to after can't."
+    },
+    {
+      "w": "I can not swim.",
+      "r": "I cannot swim.",
+      "why": "Cannot is written as one word."
+    },
+    {
+      "w": "'Can you sing?' 'Yes, I do.'",
+      "r": "'Can you sing?' 'Yes, I can.'",
+      "why": "Answer with can, the same helper."
+    },
+    {
+      "w": "'Can he drive?' 'No, he doesn't.'",
+      "r": "'Can he drive?' 'No, he can't.'",
+      "why": "The short answer repeats can't."
+    },
+    {
+      "w": "My son can reading.",
+      "r": "My son can read.",
+      "why": "Use the base verb, not -ing, after can."
+    },
+    {
+      "w": "They can swam last year.",
+      "r": "They could swim last year.",
+      "why": "For past ability, use could."
+    },
+    {
+      "w": "I can very well cook.",
+      "r": "I can cook very well.",
+      "why": "Put very well after the verb and object."
+    },
+    {
+      "w": "Can you to help me?",
+      "r": "Can you help me?",
+      "why": "No to after can."
+    },
+    {
+      "w": "She can't plays tennis.",
+      "r": "She can't play tennis.",
+      "why": "After can't, use the base verb."
+    },
+    {
+      "w": "We can't to understand him.",
+      "r": "We can't understand him.",
+      "why": "No to after can't."
+    },
+    {
+      "w": "He is can ski.",
+      "r": "He can ski.",
+      "why": "Don't add is before can."
+    },
+    {
+      "w": "I will can drive next year.",
+      "r": "I will be able to drive next year.",
+      "why": "Can has no future form; use will be able to."
+    },
+    {
+      "w": "What you can do?",
+      "r": "What can you do?",
+      "why": "In Wh- questions, can goes before the subject."
+    },
+    {
+      "w": "Can she speak English? Yes, she can speak.",
+      "r": "Can she speak English? Yes, she can.",
+      "why": "The short answer ends with can."
+    }
+  ],
+  "tips": [
+    "Can is lazy: it never changes. No -s, no -ing, no to after it.",
+    "Listen for stress: a strong, clear word is usually can't; a quick, soft 'kn' is can.",
+    "Make the 'can list' and the 'can't yet list' about yourself and read them aloud.",
+    "For the past, switch to could: I could swim when I was five."
+  ],
+  "compare": [
+    {
+      "a": "I can swim.",
+      "b": "I could swim when I was six.",
+      "n": "Can is present ability; could is past ability."
+    },
+    {
+      "a": "I can't come today.",
+      "b": "I don't come on Fridays.",
+      "n": "Can't = not able or not possible; don't = habit."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "My sister ___ speak Italian.",
+      "o": [
+        "cans",
+        "can to",
+        "can",
+        "is can"
+      ],
+      "a": 2,
+      "why": "Can + base verb, no -s."
+    },
+    {
+      "q": "___ you play the piano?",
+      "o": [
+        "Can",
+        "Do",
+        "Are",
+        "Does"
+      ],
+      "a": 0,
+      "why": "Questions about ability start with can."
+    },
+    {
+      "q": "I can't ___ the TV. It's too quiet.",
+      "o": [
+        "hearing",
+        "to hear",
+        "hears",
+        "hear"
+      ],
+      "a": 3,
+      "why": "Base verb after can't."
+    },
+    {
+      "q": "'Can your dad drive?' 'Yes, he ___.'",
+      "o": [
+        "does",
+        "can",
+        "drives",
+        "is"
+      ],
+      "a": 1,
+      "why": "Repeat can in the short answer."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "She can to dance.",
+        "She cans dance.",
+        "She can dance.",
+        "She can dances."
+      ],
+      "a": 2,
+      "why": "Can + base verb."
+    },
+    {
+      "q": "Penguins ___ fly.",
+      "o": [
+        "don't can",
+        "can't",
+        "not can",
+        "can't to"
+      ],
+      "a": 1,
+      "why": "The negative is can't + base verb."
+    },
+    {
+      "q": "Which question is correct?",
+      "o": [
+        "What you can cook?",
+        "What can you cook?",
+        "What do you can cook?",
+        "What can you to cook?"
+      ],
+      "a": 1,
+      "why": "Wh-word + can + subject + base verb."
+    },
+    {
+      "q": "'Can you ski?' 'No, I ___.'",
+      "o": [
+        "don't",
+        "not",
+        "am not",
+        "can't"
+      ],
+      "a": 3,
+      "why": "Repeat can't."
+    },
+    {
+      "q": "Which word is written correctly?",
+      "o": [
+        "can not",
+        "cann't",
+        "cannot",
+        "ca'nt"
+      ],
+      "a": 2,
+      "why": "Cannot is one word; the contraction is can't."
+    },
+    {
+      "q": "He can ___ very well.",
+      "o": [
+        "sings",
+        "sing",
+        "singing",
+        "to sing"
+      ],
+      "a": 1,
+      "why": "Base verb after can."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "I can cook very well.",
+        "I can very well cook.",
+        "I very well can cook.",
+        "Very well I can cook."
+      ],
+      "a": 0,
+      "why": "Very well goes after the verb."
+    },
+    {
+      "q": "When I was five, I ___ swim.",
+      "o": [
+        "can",
+        "cans",
+        "can't to",
+        "could"
+      ],
+      "a": 3,
+      "why": "Past ability uses could."
+    },
+    {
+      "q": "We ___ see the mountains from our window. It's beautiful!",
+      "o": [
+        "can't",
+        "cans",
+        "can to",
+        "can"
+      ],
+      "a": 3,
+      "why": "Positive ability: can + base verb."
+    },
+    {
+      "q": "Which question is NOT correct?",
+      "o": [
+        "Can she swim?",
+        "Can they come?",
+        "Do you can help?",
+        "Can he drive?"
+      ],
+      "a": 2,
+      "why": "Can never uses do in questions."
+    },
+    {
+      "q": "'Can they speak English?' '___, they can.'",
+      "o": [
+        "No",
+        "Not",
+        "Don't",
+        "Yes"
+      ],
+      "a": 3,
+      "why": "They can is positive, so the answer starts with Yes."
+    },
+    {
+      "q": "Sorry, I ___ come to the meeting tomorrow.",
+      "o": [
+        "don't can",
+        "not can",
+        "can't",
+        "cannot to"
+      ],
+      "a": 2,
+      "why": "Can't + base verb."
+    },
+    {
+      "q": "Which sentence shows lack of ability?",
+      "o": [
+        "She can't use a computer.",
+        "She can use a computer.",
+        "Can she use a computer?",
+        "She uses a computer."
+      ],
+      "a": 0,
+      "why": "Can't shows she is not able."
+    },
+    {
+      "q": "Next year I will ___ drive.",
+      "o": [
+        "can",
+        "be able to",
+        "could",
+        "cans"
+      ],
+      "a": 1,
+      "why": "Can has no future form; use will be able to."
+    },
+    {
+      "q": "My baby brother can ___ now!",
+      "o": [
+        "walking",
+        "walks",
+        "to walk",
+        "walk"
+      ],
+      "a": 3,
+      "why": "Base verb after can."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "He doesn't can swim.",
+        "He can't swim.",
+        "He can't swims.",
+        "He not can swim."
+      ],
+      "a": 1,
+      "why": "Can't + base verb."
+    }
+  ],
+  "video": {
+    "hook": "What is the laziest word in English? It never changes, never adds -s, and never wants 'to'.",
+    "story": "Meet Can, a sleepy cat on a sofa. Everybody asks him to change: 'Add an -s for she!' 'Take a to!' Can just yawns: 'No thanks. She can dance. He can sing. They can cook.' And when he truly can't do something, he says it loud and proud: 'I CAN'T climb that tree!'",
+    "mnemonic": "Can stays the same: no -s, no to, just the verb!",
+    "outro": "Can + base verb for skills. Can't for no. Easy, lazy, and always the same."
+  }
+}

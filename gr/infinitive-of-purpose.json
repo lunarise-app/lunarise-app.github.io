@@ -1,0 +1,129 @@
+{
+  "id": "infinitive-of-purpose",
+  "title": "Infinitive of purpose",
+  "level": "B1",
+  "cat": "Verb patterns",
+  "summary": "We use to + verb (or in order to / so as to) to explain why someone does something: I went to the shop to buy bread.",
+  "teacher": [
+    "Every day people ask you 'Why?': why you're learning English, why you went to town, why you called. The most natural, elegant way to answer is with the infinitive of purpose. 'I'm learning English to get a better job.' 'I went to town to meet a friend.' It's short, clear and very common, and it will instantly make your explanations sound more fluent.",
+    "The meaning is simple: to + verb tells us the purpose or reason for an action. It answers the question 'Why?' or 'What for?'. 'She saved money to buy a car' means the purpose of saving was buying a car. Many learners use 'for' here because of their first language, but in English we say 'to buy', not 'for buy' or 'for to buy'.",
+    "To build it, take a complete sentence and add to + base verb: 'I got up early to catch the first train.' In more formal writing, you can use in order to or so as to: 'The company cut prices in order to attract new customers.' The negative purpose is special: we don't usually say 'to not' alone. Instead, use in order not to or so as not to: 'He whispered so as not to wake the baby.'",
+    "Here are the finer points. Use for + noun for purpose, but to + verb: 'I went out for a walk' and 'I went out to walk the dog.' Use for + -ing to describe the function of a thing: 'A corkscrew is for opening bottles.' And when the subject changes, use so that + a clause: 'I'll leave the key under the mat so that you can get in.' Native speakers often answer 'Why?' with just the infinitive: 'Why are you here?' 'To see the manager.'",
+    "Try this simple challenge today: every time you do something, explain the purpose in your head in English. 'I'm opening the fridge to get some juice.' It sounds funny, but it trains your brain to use this structure automatically. Before long you'll do it without thinking."
+  ],
+  "uses": [
+    {"t": "Basic purpose with to", "d": "To + base verb explains why someone does something.", "e": "I called the clinic to make an appointment."},
+    {"t": "Formal purpose", "d": "In order to and so as to are more formal and emphatic.", "e": "The government raised taxes in order to fund new hospitals."},
+    {"t": "Negative purpose", "d": "Use in order not to or so as not to.", "e": "She left early so as not to miss the train."},
+    {"t": "Short answers to why", "d": "The infinitive alone can answer a why-question.", "e": "Why did you go to the bank? To change some money."},
+    {"t": "For + noun", "d": "Use for with a noun, not with a verb.", "e": "We stopped at a café for a quick lunch."},
+    {"t": "So that + clause", "d": "Use so that when the subject changes or with modals.", "e": "I'll speak slowly so that everyone can understand."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Main clause + to / in order to / so as to + base verb", "e": "He went to the library to borrow some books."},
+    {"k": "-", "f": "Main clause + in order not to / so as not to + base verb", "e": "We spoke quietly in order not to disturb the other guests."},
+    {"k": "?", "f": "Why/What ... + main clause? Did ... + to + base verb?", "e": "Did you come here to see the exhibition?"}
+  ],
+  "table": {
+    "head": ["", "Structure", "Example"],
+    "rows": [
+      ["Neutral", "to + verb", "I came to help."],
+      ["Formal", "in order to + verb", "We met in order to discuss the budget."],
+      ["Formal", "so as to + verb", "He trained hard so as to win."],
+      ["Negative", "in order not to / so as not to", "I left early so as not to be late."],
+      ["With a noun", "for + noun", "She went out for a run."],
+      ["New subject", "so that + clause", "I wrote it down so that you wouldn't forget."]
+    ]
+  },
+  "signals": ["to", "in order to", "so as to", "in order not to", "so as not to", "so that", "why", "what for"],
+  "examples": {
+    "pos": [
+      "I'm learning English to study abroad.",
+      "She went to the market to buy fresh vegetables.",
+      "We got up early to watch the sunrise.",
+      "He turned on the lights to see better.",
+      "They moved to the city in order to find work.",
+      "I set two alarms so as to be sure I'd wake up.",
+      "My sister called me to wish me a happy birthday."
+    ],
+    "neg": [
+      "I took a taxi so as not to be late for the interview.",
+      "She wrote the date down in order not to forget it.",
+      "He didn't go to the party to meet new people; he went to see his old friends.",
+      "We walked on tiptoe so as not to wake the children.",
+      "They didn't move abroad to earn more money.",
+      "I turned off my phone in order not to be distracted.",
+      "She didn't come here to argue with you."
+    ],
+    "q": [
+      "Why did you go to the post office?",
+      "Did you come to London to work or to study?",
+      "What did you save all that money to buy?",
+      "Did she call to ask about the job?",
+      "What do people use this app to do?",
+      "Are you here to see the doctor?"
+    ]
+  },
+  "mistakes": [
+    {"w": "I went to the shop for buy milk.", "r": "I went to the shop to buy milk.", "why": "Use to + verb for purpose, not for + verb."},
+    {"w": "She came here for to learn English.", "r": "She came here to learn English.", "why": "Never use for to; just to + verb."},
+    {"w": "He went out for buying a newspaper.", "r": "He went out to buy a newspaper.", "why": "Purpose of a person's action: to + verb."},
+    {"w": "I saved money for a buying car.", "r": "I saved money to buy a car.", "why": "Use to + base verb for purpose."},
+    {"w": "She left early to not miss the bus.", "r": "She left early so as not to miss the bus.", "why": "For negative purpose, use so as not to or in order not to."},
+    {"w": "We met in order discuss the plan.", "r": "We met in order to discuss the plan.", "why": "In order must be followed by to."},
+    {"w": "He trained hard so as win the race.", "r": "He trained hard so as to win the race.", "why": "So as must be followed by to."},
+    {"w": "I went to the gym for to lose weight.", "r": "I went to the gym to lose weight.", "why": "Remove for; use only to."},
+    {"w": "They came to visiting us.", "r": "They came to visit us.", "why": "Use the base verb after to."},
+    {"w": "I study hard for pass the exam.", "r": "I study hard to pass the exam.", "why": "Purpose with a verb uses to."},
+    {"w": "We went to the beach to a swim.", "r": "We went to the beach for a swim.", "why": "Before a noun, use for."},
+    {"w": "She whispered in order to not wake him.", "r": "She whispered in order not to wake him.", "why": "Not goes before to: in order not to."},
+    {"w": "I'll give you my number to you can call me.", "r": "I'll give you my number so that you can call me.", "why": "With a new subject and can, use so that."},
+    {"w": "He went to the bank for to get a loan.", "r": "He went to the bank to get a loan.", "why": "For to is never correct in modern English."},
+    {"w": "I'm here for see the manager.", "r": "I'm here to see the manager.", "why": "Use to + verb to explain purpose."},
+    {"w": "She uses her phone to taking photos.", "r": "She uses her phone to take photos.", "why": "To + base verb, not to + -ing."},
+    {"w": "We left at six so as to not get stuck in traffic.", "r": "We left at six so as not to get stuck in traffic.", "why": "The correct order is so as not to."},
+    {"w": "He borrowed money for start a business.", "r": "He borrowed money to start a business.", "why": "Purpose with a verb uses to."},
+    {"w": "I opened the window for let in some air.", "r": "I opened the window to let in some air.", "why": "Use to, not for, before a verb."},
+    {"w": "Why did you go? For meet my cousin.", "r": "Why did you go? To meet my cousin.", "why": "A short answer to why uses to + verb."}
+  ],
+  "tips": [
+    "To answer 'Why?', start with to: To get a better job.",
+    "For + noun, to + verb: for a coffee, to drink coffee.",
+    "Never write 'for to' or 'for + base verb' for purpose.",
+    "Negative purpose: so as not to or in order not to, with not before to.",
+    "Different subject? Switch to so that: so that you can see."
+  ],
+  "compare": [
+    {"a": "I went out for a coffee.", "b": "I went out to get a coffee.", "n": "For + noun; to + verb. Both show purpose."},
+    {"a": "I left early to catch the train.", "b": "I left early so that my brother could catch the train.", "n": "Same subject: to; different subject: so that."},
+    {"a": "This knife is for cutting bread.", "b": "I used this knife to cut the bread.", "n": "For + -ing describes a thing's function; to + verb describes a person's purpose."}
+  ],
+  "quiz": [
+    {"q": "I went to the bakery ___ some bread.", "o": ["for buy", "to buy", "for to buy", "buying"], "a": 1, "why": "Purpose with a verb: to + base verb."},
+    {"q": "She called the hotel ___ a room.", "o": ["to book", "for book", "booking", "for booking"], "a": 0, "why": "To + verb explains her purpose."},
+    {"q": "We stopped at the café ___ a quick snack.", "o": ["to", "in order", "so as", "for"], "a": 3, "why": "Before a noun, use for."},
+    {"q": "He left quietly ___ wake the baby.", "o": ["to not", "so as not to", "for not", "not for"], "a": 1, "why": "Negative purpose: so as not to."},
+    {"q": "The company cut costs ___ survive the crisis.", "o": ["in order to", "for", "in order", "so as"], "a": 0, "why": "In order to + base verb."},
+    {"q": "Which sentence is correct?", "o": ["I came here for to study.", "I came here for study.", "I came here to studying.", "I came here to study."], "a": 3, "why": "To + base verb only."},
+    {"q": "Why did you go to the pharmacy? ___ some painkillers.", "o": ["For get", "Getting", "To get", "For to get"], "a": 2, "why": "Short answer: to + verb."},
+    {"q": "I'll write it down ___ I don't forget.", "o": ["to", "so that", "in order to", "for"], "a": 1, "why": "A full clause follows, so use so that."},
+    {"q": "She wore a hat ___ to protect herself from the sun.", "o": ["so as", "for", "so that", "in order for"], "a": 0, "why": "So as to + base verb."},
+    {"q": "Which sentence is correct?", "o": ["We met in order discuss it.", "We met in order to discuss it.", "We met in order for discuss it.", "We met for in order to discuss it."], "a": 1, "why": "In order must be followed by to."},
+    {"q": "They moved to Dubai ___ better jobs.", "o": ["to finding", "for find", "to find", "finding"], "a": 2, "why": "To + base verb."},
+    {"q": "He went jogging ___ fit.", "o": ["for keep", "for keeping to", "keeping", "to keep"], "a": 3, "why": "Purpose: to + verb."},
+    {"q": "I took notes ___ forget anything.", "o": ["in order not to", "in order to not", "not in order to", "for not"], "a": 0, "why": "Negative purpose: in order not to."},
+    {"q": "A key is used ___ doors.", "o": ["for open", "to opening", "for opening", "for to open"], "a": 2, "why": "Function of a thing: for + -ing (or to open)."},
+    {"q": "Which sentence is correct?", "o": ["She left early to not be late.", "She left early so as not to be late.", "She left early for not being late.", "She left early so as to not late."], "a": 1, "why": "So as not to + base verb is the standard negative purpose."},
+    {"q": "We went to the park ___ a picnic.", "o": ["to", "for", "so as", "in order"], "a": 1, "why": "Before a noun (a picnic), use for."},
+    {"q": "I'm saving money ___ a new laptop.", "o": ["for buying to", "for buy", "to buying", "to buy"], "a": 3, "why": "To + base verb."},
+    {"q": "Did you go to the station ___ your aunt?", "o": ["to meet", "for meet", "meeting", "for to meet"], "a": 0, "why": "Purpose: to + verb."},
+    {"q": "Speak louder ___ everyone can hear you.", "o": ["to", "so that", "in order to", "for"], "a": 1, "why": "A new subject (everyone) needs so that."},
+    {"q": "He studied all night ___ the exam.", "o": ["for pass", "to passing", "to pass", "for to pass"], "a": 2, "why": "Purpose: to + base verb."}
+  ],
+  "video": {
+    "hook": "Why are you watching this video? Answer in English, and you've just used today's grammar.",
+    "story": "Aziz walks into a shop. The shopkeeper asks, 'Why are you here?' Aziz says, 'For buy bread.' The shopkeeper frowns. Aziz tries again: 'For to buy bread?' The shopkeeper shakes his head. Finally Aziz smiles: 'To buy bread!' The shopkeeper hands him a fresh loaf. Purpose unlocked!",
+    "mnemonic": "Why? Use TO! For goes with a noun, to goes with a verb you do.",
+    "outro": "Explain your reason with to + verb. For a noun, use for."
+  }
+}

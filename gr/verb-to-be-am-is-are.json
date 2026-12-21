@@ -1,0 +1,126 @@
+{
+  "id": "verb-to-be-am-is-are",
+  "title": "Verb to be: am, is, are",
+  "level": "A1",
+  "cat": "Basics",
+  "summary": "The verb to be (am, is, are) connects a subject to information about it: who it is, what it is like, where it is and how it feels.",
+  "teacher": [
+    "Welcome to the most important verb in English. Before you can say your name, your job, your age or how you feel, you need the verb to be. 'I'm Aziz.' 'I'm a student.' 'I'm twenty.' 'I'm tired.' Every first conversation you will ever have in English is built on three tiny words: am, is and are. Learn them well today and you open the door to everything else.",
+    "So what does to be do? It works like an equals sign. It joins the subject to a description. 'My sister is a nurse' means my sister = a nurse. We use it for names, jobs, nationalities, ages, feelings, colours, places and descriptions: 'The coffee is hot', 'We are in London', 'They are friendly.' Notice that English always needs this verb. You cannot say 'She happy'; you must say 'She is happy.'",
+    "Building it is a simple matching game. I goes with am: 'I am'. He, she and it go with is: 'he is', 'it is'. You, we and they go with are: 'you are', 'they are'. In everyday speech we almost always use short forms: I'm, he's, she's, it's, you're, we're, they're. For the negative, just add not: 'I'm not', 'he isn't', 'they aren't'. For a question, swap the order: 'Are you ready?' 'Is she at home?'",
+    "Now a few tricky points. There is no short form 'amn't' in standard English, so we say 'I'm not'. In questions you can answer briefly: 'Are you hungry?' 'Yes, I am.' Do not use the short form at the end of a positive answer: 'Yes, I am', never 'Yes, I'm.' Also remember that with age we use be, not have: 'I am nineteen', not 'I have nineteen.' And plural nouns like 'my friends' or 'the shoes' always take are.",
+    "My advice is to introduce yourself out loud right now: your name, your age, your city, your job and how you feel today. Then describe a friend with he or she. You will use am, is and are hundreds of times every day, so a little practice now makes your English sound natural very quickly. You are ready, so let's go!"
+  ],
+  "uses": [
+    {"t": "Names and identity", "d": "To say who someone is.", "e": "I'm Lola, and this is my brother Tim."},
+    {"t": "Jobs and nationalities", "d": "To say what someone does or where they are from.", "e": "Her parents are doctors from Brazil."},
+    {"t": "Age", "d": "To say how old someone or something is.", "e": "My grandmother is eighty-two."},
+    {"t": "Feelings and states", "d": "To describe how someone feels right now.", "e": "We're really excited about the trip."},
+    {"t": "Descriptions", "d": "To describe people, things and places with adjectives.", "e": "The new phone is light and fast."},
+    {"t": "Location", "d": "To say where someone or something is.", "e": "The keys are on the kitchen table."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Subject + am / is / are + noun, adjective or place", "e": "She is a software engineer."},
+    {"k": "-", "f": "Subject + am not / isn't / aren't + noun, adjective or place", "e": "They aren't at home right now."},
+    {"k": "?", "f": "Am / Is / Are + subject + noun, adjective or place?", "e": "Are you from Samarkand?"}
+  ],
+  "table": {
+    "head": ["", "Positive", "Negative", "Question"],
+    "rows": [
+      ["I", "I am (I'm)", "I am not (I'm not)", "Am I ...?"],
+      ["you", "you are (you're)", "you aren't", "Are you ...?"],
+      ["he / she / it", "he is (he's)", "he isn't", "Is he ...?"],
+      ["we", "we are (we're)", "we aren't", "Are we ...?"],
+      ["they", "they are (they're)", "they aren't", "Are they ...?"]
+    ]
+  },
+  "signals": ["now", "today", "at the moment", "here", "there", "years old", "from"],
+  "examples": {
+    "pos": [
+      "I'm a first-year student at the university.",
+      "My best friend is very funny.",
+      "It's cold and windy today.",
+      "We're in the meeting room on the second floor.",
+      "You're right about the price.",
+      "The children are in the garden.",
+      "Our teacher is from Canada."
+    ],
+    "neg": [
+      "I'm not hungry, thanks.",
+      "The museum isn't open on Mondays.",
+      "They aren't brothers; they're cousins.",
+      "She isn't at work today because she's ill.",
+      "We aren't late for the film.",
+      "My laptop isn't new, but it's fast.",
+      "You aren't alone in this."
+    ],
+    "q": [
+      "Are you ready for the exam?",
+      "Is your flat near the station?",
+      "Where are my headphones?",
+      "How old is your little sister?",
+      "Am I in the right room?",
+      "Why are they so quiet today?"
+    ]
+  },
+  "mistakes": [
+    {"w": "She happy today.", "r": "She is happy today.", "why": "English always needs the verb be before an adjective."},
+    {"w": "I is a student.", "r": "I am a student.", "why": "I always goes with am."},
+    {"w": "They is my friends.", "r": "They are my friends.", "why": "They takes are."},
+    {"w": "He are from Spain.", "r": "He is from Spain.", "why": "He, she and it take is."},
+    {"w": "I have twenty years.", "r": "I am twenty years old.", "why": "English uses be, not have, for age."},
+    {"w": "You is very kind.", "r": "You are very kind.", "why": "You always takes are, even for one person."},
+    {"w": "I amn't tired.", "r": "I'm not tired.", "why": "There is no short form amn't; use I'm not."},
+    {"w": "Yes, I'm.", "r": "Yes, I am.", "why": "Don't use short forms at the end of a positive short answer."},
+    {"w": "You are a teacher?", "r": "Are you a teacher?", "why": "In questions, put am, is or are before the subject."},
+    {"w": "Where you are from?", "r": "Where are you from?", "why": "After a question word, put the verb before the subject."},
+    {"w": "My parents is at home.", "r": "My parents are at home.", "why": "Plural subjects take are."},
+    {"w": "She not is at school.", "r": "She isn't at school.", "why": "Not comes after the verb be."},
+    {"w": "Is cold today.", "r": "It's cold today.", "why": "English sentences need a subject; use it for weather."},
+    {"w": "The weather are nice.", "r": "The weather is nice.", "why": "Weather is uncountable and takes is."},
+    {"w": "Are your brother a doctor?", "r": "Is your brother a doctor?", "why": "Your brother means he, so use is."},
+    {"w": "I am agree with you.", "r": "I agree with you.", "why": "Agree is a normal verb; don't add am."},
+    {"w": "We is in the same class.", "r": "We are in the same class.", "why": "We always takes are."},
+    {"w": "Is your friends here?", "r": "Are your friends here?", "why": "Your friends is plural, so the question starts with are."},
+    {"w": "Is they at the cinema?", "r": "Are they at the cinema?", "why": "Questions with they use are."},
+    {"w": "My phone are on the desk.", "r": "My phone is on the desk.", "why": "A singular noun takes is."}
+  ],
+  "tips": [
+    "Learn the three pairs as a chant: I am, he-she-it is, you-we-they are.",
+    "If a sentence has an adjective like happy, tired or cold, check that am, is or are is there.",
+    "For a question, simply jump the verb to the front: She is ready becomes Is she ready?",
+    "Use short forms when you speak (I'm, it's, they're) and full forms in short answers (Yes, I am)."
+  ],
+  "compare": [
+    {"a": "I am hungry.", "b": "I have a sandwich.", "n": "Be describes a state or feeling; have shows possession."},
+    {"a": "She is a teacher.", "b": "She teaches English.", "n": "Be + noun says what she is; a normal verb says what she does."}
+  ],
+  "quiz": [
+    {"q": "I ___ from Uzbekistan.", "o": ["am", "is", "are", "be"], "a": 0, "why": "I always goes with am."},
+    {"q": "My brother ___ a pilot.", "o": ["am", "are", "is", "be"], "a": 2, "why": "My brother means he, so use is."},
+    {"q": "We ___ very tired after the match.", "o": ["is", "am", "be", "are"], "a": 3, "why": "We takes are."},
+    {"q": "___ you a new student here?", "o": ["Is", "Are", "Am", "Be"], "a": 1, "why": "Questions with you start with are."},
+    {"q": "Which sentence is correct?", "o": ["She is twenty-five years old.", "She has twenty-five years.", "She twenty-five years old.", "She are twenty-five."], "a": 0, "why": "English uses be for age."},
+    {"q": "The shops ___ open on Sundays.", "o": ["isn't", "aren't", "amn't", "not"], "a": 1, "why": "The shops is plural, so use aren't."},
+    {"q": "'Are you busy?' 'Yes, I ___.'", "o": ["'m", "is", "am", "are"], "a": 2, "why": "Short positive answers use the full form am."},
+    {"q": "It ___ sunny today.", "o": ["are", "am", "be", "is"], "a": 3, "why": "It takes is."},
+    {"q": "Which sentence is correct?", "o": ["I amn't ready.", "I not am ready.", "I'm not ready.", "I isn't ready."], "a": 2, "why": "The negative of I am is I'm not."},
+    {"q": "Where ___ my glasses?", "o": ["are", "is", "am", "be"], "a": 0, "why": "Glasses is plural, so use are."},
+    {"q": "My mother ___ at work right now.", "o": ["aren't", "isn't", "amn't", "don't"], "a": 1, "why": "My mother means she, so use isn't."},
+    {"q": "Which question is correct?", "o": ["Your sister is at home?", "Is at home your sister?", "Are your sister at home?", "Is your sister at home?"], "a": 3, "why": "Is + subject + rest of the sentence."},
+    {"q": "You ___ late again!", "o": ["is", "are", "am", "be"], "a": 1, "why": "You always takes are."},
+    {"q": "The weather ___ terrible this week.", "o": ["is", "are", "am", "be"], "a": 0, "why": "Weather is uncountable and takes is."},
+    {"q": "'Is he Italian?' 'No, he ___.'", "o": ["aren't", "not", "isn't", "doesn't"], "a": 2, "why": "Short negative answers use isn't with he."},
+    {"q": "Which sentence is correct?", "o": ["They is in class.", "They in class.", "They be in class.", "They're in class."], "a": 3, "why": "They're is the short form of they are."},
+    {"q": "How old ___ your children?", "o": ["is", "am", "are", "be"], "a": 2, "why": "Children is plural, so use are."},
+    {"q": "___ I in the right place?", "o": ["Am", "Is", "Are", "Be"], "a": 0, "why": "Questions with I start with am."},
+    {"q": "This coffee ___ hot enough.", "o": ["aren't", "amn't", "don't", "isn't"], "a": 3, "why": "This coffee means it, so use isn't."},
+    {"q": "Which sentence is correct?", "o": ["He happy with his job.", "He is happy with his job.", "He are happy with his job.", "He am happy with his job."], "a": 1, "why": "He + is + adjective."}
+  ],
+  "video": {
+    "hook": "Three tiny words, a million sentences. Can you guess the busiest verb in the English language?",
+    "story": "Imagine a party with three doors. Door AM lets in only one guest: I. Door IS welcomes he, she and it, one at a time. Door ARE is the big double door for you, we and they. Tonight someone tries to sneak 'I' through the ARE door, and the bouncer shouts, 'Sorry, mate, you're on the AM list!'",
+    "mnemonic": "I am, he-she-it is, you-we-they are: say it once and you'll go far!",
+    "outro": "Am for I, is for one, are for the rest: now you're ready to say who you are."
+  }
+}

@@ -1,0 +1,486 @@
+{
+  "id": "cleft-sentences-it-is-that",
+  "title": "Cleft sentences: It is ... that",
+  "level": "C1",
+  "cat": "Advanced & emphasis",
+  "summary": "It-cleft sentences (It was Sara who found the error) split a sentence in two to put strong focus on one element, often to correct or contrast information.",
+  "teacher": [
+    "Sometimes the facts are right but the focus is wrong. Your colleague says, 'I hear Mark found the mistake in the budget.' You want to set the record straight: 'Actually, it was Sara who found it.' That small restructuring, known as an it-cleft, is one of the most elegant tools for emphasis in English. It lets you spotlight exactly the piece of information that matters, and it is especially valuable in debates, presentations and academic writing.",
+    "A cleft sentence takes one simple sentence and 'cleaves', or splits, it into two parts. 'Sara found the mistake on Monday' can become 'It was Sara who found the mistake on Monday' or 'It was on Monday that Sara found the mistake.' The meaning of the facts does not change, but the focus does. The highlighted element is usually new, contrastive or corrective information: not Mark, but Sara; not Tuesday, but Monday.",
+    "The structure is: It + be + focused element + that/who + the rest of the sentence. The verb be agrees with the time of the situation: it is for present, it was for past, and modals are possible: 'It might be the weather that's causing the delays.' Use who or that for people, and that for things, times, places and reasons. You can focus almost anything: a subject, an object, an adverbial or even a whole clause: 'It was because the data was incomplete that the project failed.'",
+    "A few finer points. Be is always singular here, even with a plural focus: 'It is the students who complain', not 'They are the students who'. The verb in the that-clause agrees with the focus: 'It is I who am responsible' is very formal; in normal speech we say 'It's me who's responsible.' You cannot use which for people or what instead of that. And a negative cleft is common for correction: 'It wasn't the price that put me off; it was the service.'",
+    "Try this exercise: write one ordinary sentence about your week, then rewrite it three or four times, each time focusing on a different element: the person, the object, the time, the reason. Read them aloud and stress the focused word. You will feel how each version answers a different hidden question. Once you master this, your arguments will sound sharper and more persuasive. It is practice that makes the difference!"
+  ],
+  "uses": [
+    {
+      "t": "Focusing on a person",
+      "d": "Highlights who did something, often to correct.",
+      "e": "It was my grandmother who taught me to bake bread."
+    },
+    {
+      "t": "Focusing on a thing",
+      "d": "Highlights what was involved.",
+      "e": "It's the noise that bothers me, not the size of the flat."
+    },
+    {
+      "t": "Focusing on time or place",
+      "d": "Highlights when or where something happened.",
+      "e": "It was in Istanbul that they first met."
+    },
+    {
+      "t": "Focusing on a reason",
+      "d": "Highlights why something happened.",
+      "e": "It was because of the strike that the flights were cancelled."
+    },
+    {
+      "t": "Correcting with not ... but",
+      "d": "Negative clefts reject one idea and offer another.",
+      "e": "It isn't money that motivates her; it's the challenge."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "It + is/was + focused element + that/who + rest of the clause",
+      "e": "It was the marketing team that came up with the slogan."
+    },
+    {
+      "k": "-",
+      "f": "It + isn't/wasn't + focused element + that/who + clause (, it's/it was + alternative)",
+      "e": "It wasn't Daniel who broke the printer; it was the intern."
+    },
+    {
+      "k": "?",
+      "f": "Is/Was it + focused element + that/who + clause? / Wh- + is/was it + that + clause?",
+      "e": "Was it you who left the window open?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "Neutral sentence",
+      "It-cleft"
+    ],
+    "rows": [
+      [
+        "Subject",
+        "Anna won the prize.",
+        "It was Anna who won the prize."
+      ],
+      [
+        "Object",
+        "Anna won the prize.",
+        "It was the prize that Anna won."
+      ],
+      [
+        "Time",
+        "We met in 2019.",
+        "It was in 2019 that we met."
+      ],
+      [
+        "Place",
+        "I lost it at the gym.",
+        "It was at the gym that I lost it."
+      ],
+      [
+        "Reason",
+        "He left because he was ill.",
+        "It was because he was ill that he left."
+      ],
+      [
+        "Question",
+        "Who called?",
+        "Who was it that called?"
+      ]
+    ]
+  },
+  "signals": [
+    "It is ... that",
+    "It was ... who",
+    "It wasn't ... that",
+    "Was it ... that?",
+    "Who was it that ...?",
+    "It's ... that"
+  ],
+  "examples": {
+    "pos": [
+      "It was my history teacher who inspired me to study politics.",
+      "It's the second chapter that most readers find difficult.",
+      "It was only last year that I finally learned to swim.",
+      "It's in the small details that good design really shows.",
+      "It was the lack of sleep that made me so irritable.",
+      "It is the government that must take responsibility for this.",
+      "It was because she spoke four languages that she got the job."
+    ],
+    "neg": [
+      "It wasn't the price that worried me; it was the quality.",
+      "It isn't you who should apologise.",
+      "It wasn't until midnight that the guests finally left.",
+      "It isn't the heat that I mind but the humidity.",
+      "It wasn't in Rome that we lost the passport, it was in Florence.",
+      "It isn't technology that makes people lonely, in my view.",
+      "It wasn't the manager who made the decision."
+    ],
+    "q": [
+      "Was it your brother who called earlier?",
+      "Is it the battery that's causing the problem?",
+      "Who was it that recommended this restaurant?",
+      "Why is it that people always arrive late to these meetings?",
+      "What was it that made you change your mind?",
+      "Where was it that you first heard this song?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "It was Sara which found the mistake.",
+      "r": "It was Sara who found the mistake.",
+      "why": "Use who or that for people, not which."
+    },
+    {
+      "w": "They were the students who complained.",
+      "r": "It was the students who complained.",
+      "why": "A cleft always starts with it, even with a plural focus."
+    },
+    {
+      "w": "It were my parents who helped me.",
+      "r": "It was my parents who helped me.",
+      "why": "Be after it is singular: it was."
+    },
+    {
+      "w": "It was in 2010 when I moved to Seoul.",
+      "r": "It was in 2010 that I moved to Seoul.",
+      "why": "With a prepositional phrase of time, use that."
+    },
+    {
+      "w": "It is the weather what makes me sad.",
+      "r": "It is the weather that makes me sad.",
+      "why": "Use that, not what, in an it-cleft."
+    },
+    {
+      "w": "It was John that he fixed the car.",
+      "r": "It was John that fixed the car.",
+      "why": "Don't repeat the subject in the that-clause."
+    },
+    {
+      "w": "It is because the rain that the match stopped.",
+      "r": "It is because of the rain that the match stopped.",
+      "why": "Before a noun, use because of."
+    },
+    {
+      "w": "Is it you that left the door open yesterday?",
+      "r": "Was it you that left the door open yesterday?",
+      "why": "For a past event, use was it."
+    },
+    {
+      "w": "It was at the airport where I lost my bag.",
+      "r": "It was at the airport that I lost my bag.",
+      "why": "After a prepositional phrase of place, use that."
+    },
+    {
+      "w": "It's the noise that bother me.",
+      "r": "It's the noise that bothers me.",
+      "why": "The verb agrees with the singular focus: bothers."
+    },
+    {
+      "w": "It was the managers who was responsible.",
+      "r": "It was the managers who were responsible.",
+      "why": "The verb in the clause agrees with the plural focus."
+    },
+    {
+      "w": "It's Maria who are in charge of the project.",
+      "r": "It's Maria who is in charge of the project.",
+      "why": "The verb in the clause agrees with the singular focus."
+    },
+    {
+      "w": "Who it was that called you?",
+      "r": "Who was it that called you?",
+      "why": "In a question, invert: was it."
+    },
+    {
+      "w": "It was yesterday that I have seen him.",
+      "r": "It was yesterday that I saw him.",
+      "why": "A finished past time needs the past simple."
+    },
+    {
+      "w": "It is her that she won the award.",
+      "r": "It is she who won the award.",
+      "why": "No repeated pronoun; formal style uses she who (or her who in speech)."
+    },
+    {
+      "w": "It was the book that I told you it.",
+      "r": "It was the book that I told you about.",
+      "why": "Don't add an object pronoun; keep the preposition."
+    },
+    {
+      "w": "It was until midnight that he called.",
+      "r": "It wasn't until midnight that he called.",
+      "why": "The fixed pattern is It wasn't until ... that."
+    },
+    {
+      "w": "That was my sister who planned the trip.",
+      "r": "It was my sister who planned the trip.",
+      "why": "It-clefts begin with it, not that."
+    },
+    {
+      "w": "It was last summer which we went to Spain.",
+      "r": "It was last summer that we went to Spain.",
+      "why": "Use that after a time expression."
+    },
+    {
+      "w": "Why it is that prices keep rising?",
+      "r": "Why is it that prices keep rising?",
+      "why": "Invert be and it in wh- questions."
+    }
+  ],
+  "tips": [
+    "Ask: which word would I stress in speech? Put that word between It was and that.",
+    "It + singular be every time: It is / It was, never They were.",
+    "Who or that for people; that for everything else. Never which or what.",
+    "Use negative clefts to correct politely: It wasn't X that ...; it was Y."
+  ],
+  "compare": [
+    {
+      "a": "Sara found the error.",
+      "b": "It was Sara who found the error.",
+      "n": "Neutral statement versus strong focus on Sara (not someone else)."
+    },
+    {
+      "a": "It was on Friday that we signed the deal.",
+      "b": "It was the deal that we signed on Friday.",
+      "n": "Same facts; the first highlights the time, the second the thing."
+    },
+    {
+      "a": "It was Sara who called.",
+      "b": "What I need is a holiday.",
+      "n": "It-cleft focuses with it + be; wh-cleft focuses with what + clause."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "It was my uncle ___ taught me chess.",
+      "o": [
+        "which",
+        "who",
+        "what",
+        "whose"
+      ],
+      "a": 1,
+      "why": "Who (or that) for a person."
+    },
+    {
+      "q": "It was in Paris ___ they got engaged.",
+      "o": [
+        "that",
+        "where it",
+        "which",
+        "what"
+      ],
+      "a": 0,
+      "why": "After a prepositional phrase, use that."
+    },
+    {
+      "q": "Which sentence focuses on the time?",
+      "o": [
+        "It was Tom who arrived at six.",
+        "It was the bus that Tom took at six.",
+        "It was at six that Tom arrived.",
+        "Tom arrived, which was at six."
+      ],
+      "a": 2,
+      "why": "The focused element is at six."
+    },
+    {
+      "q": "___ the students who organised the protest.",
+      "o": [
+        "They were",
+        "There were",
+        "That were",
+        "It was"
+      ],
+      "a": 3,
+      "why": "Clefts begin with It + singular be."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "It's the traffic that drives me crazy.",
+        "It's the traffic what drives me crazy.",
+        "It's the traffic which it drives me crazy.",
+        "Is the traffic that drives me crazy."
+      ],
+      "a": 0,
+      "why": "It + be + focus + that + clause."
+    },
+    {
+      "q": "It ___ my parents who paid for the wedding.",
+      "o": [
+        "were",
+        "was",
+        "are",
+        "been"
+      ],
+      "a": 1,
+      "why": "It + singular be."
+    },
+    {
+      "q": "Which question is correct?",
+      "o": [
+        "Who it was that broke the vase?",
+        "Who was that it broke the vase?",
+        "Who was it that broke the vase?",
+        "Who it that broke the vase?"
+      ],
+      "a": 2,
+      "why": "Wh- + was + it + that."
+    },
+    {
+      "q": "It wasn't the food that disappointed us; ___ the service.",
+      "o": [
+        "but it",
+        "it wasn't",
+        "and was",
+        "it was"
+      ],
+      "a": 3,
+      "why": "Correction: it was + alternative."
+    },
+    {
+      "q": "It's the long hours that ___ me tired.",
+      "o": [
+        "make",
+        "makes",
+        "making",
+        "is make"
+      ],
+      "a": 0,
+      "why": "The verb agrees with the plural focus (hours)."
+    },
+    {
+      "q": "It was because of the fog ___ the plane was diverted.",
+      "o": [
+        "why",
+        "that",
+        "so",
+        "which"
+      ],
+      "a": 1,
+      "why": "Reason clefts use that."
+    },
+    {
+      "q": "Which sentence emphasises the object?",
+      "o": [
+        "It was Lena who painted the portrait.",
+        "It was in 2015 that Lena painted it.",
+        "It was the portrait that Lena painted.",
+        "Lena painted the portrait carefully."
+      ],
+      "a": 2,
+      "why": "The portrait (object) is in focus."
+    },
+    {
+      "q": "___ you who sent me the flowers?",
+      "o": [
+        "Is it",
+        "It was",
+        "Were it",
+        "Was it"
+      ],
+      "a": 3,
+      "why": "Past cleft question: Was it ...?"
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "It was last spring that we moved here.",
+        "It was last spring when that we moved here.",
+        "It was last spring which we moved here.",
+        "It was last spring we have moved here."
+      ],
+      "a": 0,
+      "why": "Time expression + that + past simple."
+    },
+    {
+      "q": "It might be the cables ___ are faulty.",
+      "o": [
+        "what",
+        "that",
+        "where",
+        "who they"
+      ],
+      "a": 1,
+      "why": "Modal clefts are possible; use that for things."
+    },
+    {
+      "q": "Which sentence corrects 'Mark cooked dinner'?",
+      "o": [
+        "It was dinner that Mark cooked.",
+        "Mark did cook dinner.",
+        "It wasn't Mark who cooked dinner; it was Lisa.",
+        "It is Mark who cooks dinner."
+      ],
+      "a": 2,
+      "why": "A negative cleft corrects the person."
+    },
+    {
+      "q": "Why is it ___ some people never feel jet lag?",
+      "o": [
+        "what",
+        "who",
+        "which",
+        "that"
+      ],
+      "a": 3,
+      "why": "Why is it that ...? is a fixed cleft question."
+    },
+    {
+      "q": "It was at the gym ___ I met my husband.",
+      "o": [
+        "that",
+        "where that",
+        "which",
+        "what"
+      ],
+      "a": 0,
+      "why": "Place phrase + that."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "It were the neighbours who called the police.",
+        "It was the neighbours who called the police.",
+        "It was the neighbours which called the police.",
+        "They was the neighbours who called the police."
+      ],
+      "a": 1,
+      "why": "It was + people + who."
+    },
+    {
+      "q": "It ___ until I left home that I appreciated my parents.",
+      "o": [
+        "was",
+        "didn't",
+        "wasn't",
+        "isn't"
+      ],
+      "a": 2,
+      "why": "It wasn't until ... that is a common cleft."
+    },
+    {
+      "q": "Which word is NOT possible: 'It was the manager ___ approved it'?",
+      "o": [
+        "who",
+        "that",
+        "who personally",
+        "which"
+      ],
+      "a": 3,
+      "why": "Which can't refer to a person."
+    }
+  ],
+  "video": {
+    "hook": "Who ate the last cookie? Not me! It was the cat that ate it. Let's learn how to point the finger in English!",
+    "story": "Imagine a theatre stage in darkness. The sentence 'The cat ate the cookie' is the whole cast standing in a line. 'It was ... that' is a spotlight operator. Point the spotlight at the cat: 'It was the cat that ate the cookie.' Swing it to the cookie: 'It was the cookie that the cat ate.' Same play, different star.",
+    "mnemonic": "It was + STAR + that + the rest of the story.",
+    "outro": "It + be + focus + that: shine the spotlight where you want it."
+  }
+}

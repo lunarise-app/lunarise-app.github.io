@@ -1,0 +1,488 @@
+{
+  "id": "another-other-the-other-others",
+  "title": "Another, other, the other, others",
+  "level": "B1",
+  "cat": "Articles & determiners",
+  "summary": "Another means one more or a different one; other is used before plural or uncountable nouns; the other means the last or remaining one(s); others is a pronoun meaning other people or things.",
+  "teacher": [
+    "Imagine you're in a shoe shop. You say, 'Can I try another size?' Then, holding one shoe, you ask, 'Where's the other one?' Later you tell a friend, 'Some shoes were cheap, but others were really expensive.' These little words help you talk about extra, different and remaining things, and they appear constantly in shopping, work, stories and essays. They are small, but they are easy to mix up.",
+    "Let's start with 'another'. It is really 'an + other', written as one word, so it goes with a singular countable noun: 'another coffee', 'another chance'. It means either 'one more' ('Would you like another biscuit?') or 'a different one' ('Let's meet another day'). Because it already contains 'an', never say 'an another' or 'the another'.",
+    "Next, 'other' without an article. It goes before plural nouns or uncountable nouns: 'other people', 'other information'. It means 'different' or 'additional': 'I have other plans tonight.' On its own as a pronoun, it changes to 'others': 'Some students like online classes; others prefer face-to-face.' Remember: 'other' before a noun never takes -s, because it acts like an adjective.",
+    "Now 'the other' and 'the others'. 'The' makes it specific: it means the remaining one or ones in a known group. With two things: 'One twin is called Ali; the other is called Vali.' With a group: 'Three friends came, but the others stayed at home.' 'The other' + plural noun is also possible: 'the other students'. And don't forget useful phrases: 'each other' (between two or more people), 'the other day' (a few days ago), and 'every other week' (alternate weeks).",
+    "My advice: ask yourself two quick questions. Is it singular or plural? Is it specific (the last ones in a known set) or not? Singular and not specific: 'another'. Plural with a noun: 'other'. Plural without a noun: 'others'. The remaining one or ones: 'the other' or 'the others'. Practise with your hands, your shoes or your classmates, and it will all click. You're doing great!"
+  ],
+  "uses": [
+    {
+      "t": "Another + singular noun",
+      "d": "One more, or a different one.",
+      "e": "Can I have another slice of pizza?"
+    },
+    {
+      "t": "Other + plural / uncountable noun",
+      "d": "Different or additional, not specific.",
+      "e": "Do you have other colours?"
+    },
+    {
+      "t": "Others (pronoun)",
+      "d": "Other people or things, without a noun after it.",
+      "e": "Some people love winter; others hate it."
+    },
+    {
+      "t": "The other (one)",
+      "d": "The second of two, or the last remaining one.",
+      "e": "I've lost one earring. Have you seen the other?"
+    },
+    {
+      "t": "The others / the other + plural",
+      "d": "The rest of a specific group.",
+      "e": "Two guests arrived early; the others came at nine."
+    },
+    {
+      "t": "Fixed phrases",
+      "d": "each other, the other day, every other, one after another.",
+      "e": "I saw your sister the other day."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "another + singular noun / other + plural noun / the other(s)",
+      "e": "I'll take this bag and the other one too."
+    },
+    {
+      "k": "-",
+      "f": "Negative verb + another / other / the other(s)",
+      "e": "We don't have any other options."
+    },
+    {
+      "k": "?",
+      "f": "Question + another / other / the others?",
+      "e": "Where are the others?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "With a noun",
+      "Without a noun (pronoun)"
+    ],
+    "rows": [
+      [
+        "One more / different (singular)",
+        "another book",
+        "another (one)"
+      ],
+      [
+        "Different (plural)",
+        "other books",
+        "others"
+      ],
+      [
+        "The remaining one",
+        "the other book",
+        "the other (one)"
+      ],
+      [
+        "The remaining ones",
+        "the other books",
+        "the others"
+      ],
+      [
+        "Uncountable",
+        "other information",
+        "—"
+      ]
+    ]
+  },
+  "signals": [
+    "one ... the other",
+    "some ... others",
+    "each other",
+    "the other day",
+    "every other",
+    "one after another",
+    "on the other hand"
+  ],
+  "examples": {
+    "pos": [
+      "Let's meet another day; I'm busy on Friday.",
+      "She has two sons: one is a doctor and the other is a pilot.",
+      "Some apps are free, while others cost a lot.",
+      "I'd love another cup of tea, please.",
+      "My friends and I help each other with homework.",
+      "We visited Bukhara, Khiva and other historic cities.",
+      "Three of the guests left early, and the others stayed until midnight."
+    ],
+    "neg": [
+      "I don't want another argument about money.",
+      "We don't have any other sizes in stock.",
+      "She didn't invite the others to her birthday.",
+      "There isn't another bus until tomorrow morning.",
+      "I can't find the other sock anywhere.",
+      "He doesn't care what others think of him.",
+      "They haven't told the other students about the change."
+    ],
+    "q": [
+      "Would you like another piece of cake?",
+      "Do you have any other questions?",
+      "Where are the others?",
+      "Is there another way to the station?",
+      "What did the other members of the team say?",
+      "Have you got the other half of this ticket?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "Can I have an another coffee?",
+      "r": "Can I have another coffee?",
+      "why": "Another already contains an."
+    },
+    {
+      "w": "I need another books.",
+      "r": "I need other books.",
+      "why": "Another goes with a singular noun; use other with plurals."
+    },
+    {
+      "w": "Some people like tea; other like coffee.",
+      "r": "Some people like tea; others like coffee.",
+      "why": "Without a noun, use the pronoun others."
+    },
+    {
+      "w": "I have two cats. One is black and another is white.",
+      "r": "I have two cats. One is black and the other is white.",
+      "why": "The second of two is the other."
+    },
+    {
+      "w": "Do you have others colours?",
+      "r": "Do you have other colours?",
+      "why": "Other before a noun has no -s."
+    },
+    {
+      "w": "Where are the other?",
+      "r": "Where are the others?",
+      "why": "Plural pronoun without a noun: the others."
+    },
+    {
+      "w": "The another day I saw Lola.",
+      "r": "The other day I saw Lola.",
+      "why": "The fixed phrase is the other day."
+    },
+    {
+      "w": "They love each others.",
+      "r": "They love each other.",
+      "why": "Each other never takes -s."
+    },
+    {
+      "w": "We need another information.",
+      "r": "We need other information.",
+      "why": "Information is uncountable; another needs a singular countable noun."
+    },
+    {
+      "w": "I go to the gym every another day.",
+      "r": "I go to the gym every other day.",
+      "why": "The phrase is every other day."
+    },
+    {
+      "w": "One of my sisters lives in Paris and the others lives in Rome.",
+      "r": "One of my sisters lives in Paris and the other lives in Rome.",
+      "why": "With two sisters, the second is the other."
+    },
+    {
+      "w": "I don't like this shirt. Show me other one.",
+      "r": "I don't like this shirt. Show me another one.",
+      "why": "Singular: another one."
+    },
+    {
+      "w": "Others students agreed with me.",
+      "r": "Other students agreed with me.",
+      "why": "Other + noun, without -s."
+    },
+    {
+      "w": "Three people came; the other stayed home.",
+      "r": "Three people came; the others stayed home.",
+      "why": "Plural meaning: the others."
+    },
+    {
+      "w": "There must be other way to do this.",
+      "r": "There must be another way to do this.",
+      "why": "Singular countable noun: another."
+    },
+    {
+      "w": "Be kind to the others people.",
+      "r": "Be kind to other people.",
+      "why": "Other + noun, no -s, usually without the for people in general."
+    },
+    {
+      "w": "Another students were late too.",
+      "r": "Other students were late too.",
+      "why": "Plural noun: other."
+    },
+    {
+      "w": "I'll stay for another two week.",
+      "r": "I'll stay for another two weeks.",
+      "why": "Another + number takes a plural noun: another two weeks."
+    },
+    {
+      "w": "One day after other, it kept raining.",
+      "r": "One day after another, it kept raining.",
+      "why": "The fixed phrase is one after another."
+    },
+    {
+      "w": "On other hand, it's expensive.",
+      "r": "On the other hand, it's expensive.",
+      "why": "The phrase is on the other hand."
+    }
+  ],
+  "tips": [
+    "Another = an + other: singular noun only, never 'an another'.",
+    "Other before a noun never takes -s; others stands alone.",
+    "The other = the remaining one; the others = the remaining ones.",
+    "With two things: one ... the other. With a group: some ... others.",
+    "Another can come before a number + plural for 'extra': another ten minutes."
+  ],
+  "compare": [
+    {
+      "a": "Some students passed; others failed.",
+      "b": "Some students passed; the others failed.",
+      "n": "Others = some of the rest; the others = all the rest of a known group."
+    },
+    {
+      "a": "Can I have another pen?",
+      "b": "Can I have the other pen?",
+      "n": "One more or a different pen versus the remaining specific pen."
+    },
+    {
+      "a": "We help each other.",
+      "b": "We help other people.",
+      "n": "Mutual help inside the group versus help for people outside."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Would you like ___ glass of water?",
+      "o": [
+        "other",
+        "another",
+        "others",
+        "the others"
+      ],
+      "a": 1,
+      "why": "Singular noun, one more: another."
+    },
+    {
+      "q": "I have two brothers. One is a teacher and ___ is a chef.",
+      "o": [
+        "another",
+        "other",
+        "the other",
+        "others"
+      ],
+      "a": 2,
+      "why": "The second of two: the other."
+    },
+    {
+      "q": "Some people like cats; ___ prefer dogs.",
+      "o": [
+        "others",
+        "other",
+        "another",
+        "the other"
+      ],
+      "a": 0,
+      "why": "Pronoun, plural, non-specific: others."
+    },
+    {
+      "q": "Do you have any ___ suggestions?",
+      "o": [
+        "another",
+        "others",
+        "the others",
+        "other"
+      ],
+      "a": 3,
+      "why": "Other + plural noun."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Can I have an another try?",
+        "Can I have another try?",
+        "Can I have other try?",
+        "Can I have others try?"
+      ],
+      "a": 1,
+      "why": "Another + singular noun."
+    },
+    {
+      "q": "Only five of the students came to class. ___ were ill.",
+      "o": [
+        "The others",
+        "The other",
+        "Another",
+        "Other"
+      ],
+      "a": 0,
+      "why": "The rest of a known group: the others."
+    },
+    {
+      "q": "We send messages to each ___ every day.",
+      "o": [
+        "others",
+        "another",
+        "other",
+        "the other"
+      ],
+      "a": 2,
+      "why": "Fixed phrase: each other."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Others students agreed.",
+        "Another students agreed.",
+        "Other students agreed.",
+        "The another students agreed."
+      ],
+      "a": 2,
+      "why": "Other + plural noun, no -s."
+    },
+    {
+      "q": "I met your cousin ___ day at the market.",
+      "o": [
+        "another",
+        "other",
+        "the others",
+        "the other"
+      ],
+      "a": 3,
+      "why": "Fixed phrase: the other day."
+    },
+    {
+      "q": "This doesn't work. Let's try ___ way.",
+      "o": [
+        "other",
+        "another",
+        "others",
+        "the others"
+      ],
+      "a": 1,
+      "why": "Singular, a different one: another."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Where are the other?",
+        "Where are others?",
+        "Where are the others?",
+        "Where are another?"
+      ],
+      "a": 2,
+      "why": "The remaining people: the others."
+    },
+    {
+      "q": "We need ___ information before we decide.",
+      "o": [
+        "another",
+        "other",
+        "others",
+        "an other"
+      ],
+      "a": 1,
+      "why": "Uncountable noun: other."
+    },
+    {
+      "q": "I've found one glove. Where's ___ ?",
+      "o": [
+        "the other",
+        "another",
+        "other",
+        "others"
+      ],
+      "a": 0,
+      "why": "The second of a pair."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "We meet every another week.",
+        "We meet every others week.",
+        "We meet each other week.",
+        "We meet every other week."
+      ],
+      "a": 3,
+      "why": "Every other = alternate."
+    },
+    {
+      "q": "The film was long, but ___ hand, it was beautiful.",
+      "o": [
+        "on other",
+        "on the other",
+        "on another",
+        "on others"
+      ],
+      "a": 1,
+      "why": "Fixed phrase: on the other hand."
+    },
+    {
+      "q": "Some of the guests danced, while ___ just talked.",
+      "o": [
+        "other",
+        "another",
+        "others",
+        "the other"
+      ],
+      "a": 2,
+      "why": "Pronoun, plural: others."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Don't worry about what others think.",
+        "Don't worry about what other think.",
+        "Don't worry about what another think.",
+        "Don't worry about what the other think."
+      ],
+      "a": 0,
+      "why": "Others = other people (pronoun)."
+    },
+    {
+      "q": "Can you wait ___ ten minutes?",
+      "o": [
+        "other",
+        "others",
+        "the other",
+        "another"
+      ],
+      "a": 3,
+      "why": "Another + number + plural = extra."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "They looked at each others.",
+        "They looked at each other.",
+        "They looked at the each other.",
+        "They looked at another each."
+      ],
+      "a": 1,
+      "why": "Each other never takes -s."
+    },
+    {
+      "q": "Only two people passed; all ___ students failed.",
+      "o": [
+        "another",
+        "others",
+        "the others",
+        "the other"
+      ],
+      "a": 3,
+      "why": "The other + plural noun = the rest of the group."
+    }
+  ],
+  "video": {
+    "hook": "Another, other, the other, others: four words, one family, and lots of confusion. Let's sort them out!",
+    "story": "You're at a sock drawer. You pull out one sock and want 'another', just one more, any one. You find a blue pair: one sock in your hand, the other on the floor. Your sister has her own socks: 'other socks'. When she says, 'Some socks are clean, others are smelly!', everyone runs away.",
+    "mnemonic": "Another: one more. Other: before a noun. The other: the last one. Others: on their own.",
+    "outro": "Another + singular, other + plural, the other = the remaining one, others = alone."
+  }
+}

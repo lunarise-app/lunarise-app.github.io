@@ -1,0 +1,126 @@
+{
+  "id": "as-as",
+  "title": "As ... as",
+  "level": "A2",
+  "cat": "Adjectives & adverbs",
+  "summary": "As + adjective/adverb + as shows that two things are equal (as tall as), and not as ... as shows that the first is less than the second (not as cheap as).",
+  "teacher": [
+    "Sometimes two things are the same: your phone is as good as mine, your brother is as tall as your father. And sometimes you want to say something politely, without sounding too negative: 'The hotel wasn't as nice as the photos.' That is the magic of as ... as. It helps you compare in a softer, more balanced way, and native speakers use it constantly in conversation and reviews.",
+    "The meaning has two sides. In positive sentences, as ... as means equal: 'Tom is as old as Sara' means they are the same age. In negative sentences, not as ... as means less: 'The train isn't as fast as the plane' means the train is slower. This negative form is very popular because it sounds kinder than using a direct comparative like 'slower' or 'worse'.",
+    "Building it is easy because the adjective does not change. No -er, no more. Just put the normal adjective or adverb between the two as's: as big as, as expensive as, as quickly as. After the second as, put a noun, a pronoun or a clause: 'as tall as my dad', 'as tall as him', 'as tall as I thought'. For negatives, use isn't, aren't, wasn't or doesn't: 'She doesn't drive as carefully as her sister.'",
+    "Let's look at the tricky points. Don't mix comparative and equal forms: 'as taller as' and 'as more expensive as' are wrong. In negative sentences, you may also hear not so ... as, especially in older or formal English, but not as ... as is the normal modern choice. You can make it stronger or softer: 'nearly as good as', 'just as good as', 'twice as expensive as', 'not quite as big as'. And there are fun fixed expressions: as soon as possible, as cold as ice, as busy as a bee.",
+    "Your practice: compare yourself with a family member in five ways using as ... as and not as ... as. 'I'm as tall as my brother, but I'm not as patient as him.' It's personal, memorable and fun. Soon you'll use this structure as naturally as a native speaker. Keep going!"
+  ],
+  "uses": [
+    {"t": "Equality", "d": "Two things are the same in some way.", "e": "My new laptop is as fast as the old one."},
+    {"t": "Not as ... as = less", "d": "The first thing has less of the quality.", "e": "This summer isn't as hot as last summer."},
+    {"t": "With adverbs", "d": "Comparing how actions are done.", "e": "Can you speak as slowly as possible, please?"},
+    {"t": "Modified comparisons", "d": "Just, nearly, almost, twice, half + as ... as.", "e": "The new flat is twice as big as our old one."},
+    {"t": "Fixed expressions", "d": "Idioms and set phrases.", "e": "Please reply as soon as possible."}
+  ],
+  "forms": [
+    {"k": "+", "f": "A + be / verb + as + adjective / adverb + as + B", "e": "My sister is as tall as my mother."},
+    {"k": "-", "f": "A + isn't / doesn't + as + adjective / adverb + as + B", "e": "This café isn't as busy as the one next door."},
+    {"k": "?", "f": "Is / Does + A + as + adjective / adverb + as + B?", "e": "Is Tashkent as big as Almaty?"}
+  ],
+  "table": {
+    "head": ["", "Structure", "Meaning"],
+    "rows": [
+      ["Equal", "as cheap as", "the same price"],
+      ["Less", "not as cheap as", "more expensive"],
+      ["Almost equal", "nearly / almost as cheap as", "a little different"],
+      ["Exactly equal", "just as cheap as", "completely the same"],
+      ["Multiples", "twice / three times as cheap as", "x times difference"]
+    ]
+  },
+  "signals": ["as ... as", "not as ... as", "just as", "nearly as", "almost as", "twice as", "as soon as possible", "as much as", "as many as"],
+  "examples": {
+    "pos": [
+      "Your English is as good as a native speaker's.",
+      "The second book was just as exciting as the first.",
+      "She works as hard as anyone in the office.",
+      "The tickets were twice as expensive as last year.",
+      "My son is almost as tall as me now.",
+      "Come back as quickly as you can.",
+      "This homemade bread tastes as good as the bakery's."
+    ],
+    "neg": [
+      "The film wasn't as good as the book.",
+      "I'm not as fit as I used to be.",
+      "Buses aren't as reliable as trains in this city.",
+      "He doesn't cook as well as his father.",
+      "The beach wasn't nearly as crowded as we expected.",
+      "My new job isn't as stressful as my old one.",
+      "Online lessons aren't always as effective as face-to-face classes."
+    ],
+    "q": [
+      "Is the new iPhone as good as people say?",
+      "Are you as tired as I am?",
+      "Is the exam as difficult as last year's?",
+      "Does your brother play chess as well as you?",
+      "Is Samarkand as beautiful as everyone says?",
+      "Was the concert as loud as you expected?"
+    ]
+  },
+  "mistakes": [
+    {"w": "He is as taller as his brother.", "r": "He is as tall as his brother.", "why": "Use the normal adjective between as and as."},
+    {"w": "This bag is as more expensive as that one.", "r": "This bag is as expensive as that one.", "why": "Don't use more inside as ... as."},
+    {"w": "She is as clever than her sister.", "r": "She is as clever as her sister.", "why": "As ... as, not as ... than."},
+    {"w": "My car is so fast as yours.", "r": "My car is as fast as yours.", "why": "In positive sentences, use as ... as, not so ... as."},
+    {"w": "The film wasn't as good like the book.", "r": "The film wasn't as good as the book.", "why": "The second word is as, not like."},
+    {"w": "He doesn't run as fast that me.", "r": "He doesn't run as fast as me.", "why": "Use as, not that."},
+    {"w": "She speaks English as good as a native.", "r": "She speaks English as well as a native.", "why": "After a verb, use the adverb well."},
+    {"w": "Please call me as soon as possibly.", "r": "Please call me as soon as possible.", "why": "The fixed phrase is as soon as possible."},
+    {"w": "The flat is two times as big than ours.", "r": "The flat is twice as big as ours.", "why": "Use twice and as ... as."},
+    {"w": "My room is as big as your.", "r": "My room is as big as yours.", "why": "Use the possessive pronoun yours."},
+    {"w": "I'm not as young as I am used to be.", "r": "I'm not as young as I used to be.", "why": "Used to be, without am."},
+    {"w": "He is as old me.", "r": "He is as old as me.", "why": "Don't forget the second as."},
+    {"w": "She drives as careful as her mother.", "r": "She drives as carefully as her mother.", "why": "Use an adverb to describe how she drives."},
+    {"w": "This test wasn't as difficulter as the last one.", "r": "This test wasn't as difficult as the last one.", "why": "No comparative form inside as ... as."},
+    {"w": "It isn't as cold like yesterday.", "r": "It isn't as cold as yesterday.", "why": "Use as, not like."},
+    {"w": "I have as much books as you.", "r": "I have as many books as you.", "why": "Use as many with countable plural nouns."},
+    {"w": "She doesn't have as many free time as me.", "r": "She doesn't have as much free time as me.", "why": "Use as much with uncountable nouns."},
+    {"w": "Is your sister tall as you?", "r": "Is your sister as tall as you?", "why": "The structure needs as before the adjective too."},
+    {"w": "My phone is as same as yours.", "r": "My phone is the same as yours.", "why": "Say the same as, not as same as."},
+    {"w": "The new model is twice as cheaper as the old one.", "r": "The new model is half as expensive as the old one.", "why": "Use the base adjective; twice as cheap is unnatural, half as expensive is clear."}
+  ],
+  "tips": [
+    "Make a sandwich: as + plain adjective + as. No -er and no more inside!",
+    "Not as ... as is a polite way to say less: 'not as good as' sounds kinder than 'worse'.",
+    "After a verb, use an adverb: as quickly as, as well as.",
+    "Add power words in front: just, nearly, almost, twice, half."
+  ],
+  "compare": [
+    {"a": "The train isn't as fast as the plane.", "b": "The train is slower than the plane.", "n": "Same idea; not as ... as is softer and more polite."},
+    {"a": "She's as tall as me.", "b": "She's taller than me.", "n": "As ... as = equal; comparative + than = different."},
+    {"a": "I have as many friends as you.", "b": "I have as much time as you.", "n": "As many for countable nouns; as much for uncountable nouns."}
+  ],
+  "quiz": [
+    {"q": "My brother is ___ my father now.", "o": ["as tall than", "as tall as", "as taller as", "so tall than"], "a": 1, "why": "As + adjective + as."},
+    {"q": "The film wasn't ___ the book.", "o": ["as good as", "as better as", "good as", "as good than"], "a": 0, "why": "Not as + adjective + as."},
+    {"q": "Which sentence is correct?", "o": ["She sings as beautiful as a bird.", "She sings as beautifully than a bird.", "She sings as beautifully as a bird.", "She sings beautifully as a bird as."], "a": 2, "why": "After a verb, use an adverb: as beautifully as."},
+    {"q": "Please send me the report as soon as ___.", "o": ["possibly", "possibility", "can", "possible"], "a": 3, "why": "Fixed phrase: as soon as possible."},
+    {"q": "'The bus isn't as fast as the metro.' This means the bus is ___.", "o": ["faster", "slower", "the same speed", "the fastest"], "a": 1, "why": "Not as fast as = slower."},
+    {"q": "I don't have ___ money as my friends.", "o": ["as much", "as many", "so many", "as more"], "a": 0, "why": "Money is uncountable: as much."},
+    {"q": "Which sentence is correct?", "o": ["Our house is as big as your.", "Our house is as big than yours.", "Our house is as big as yours.", "Our house is as bigger as yours."], "a": 2, "why": "As big as + yours."},
+    {"q": "She has ___ followers as a celebrity!", "o": ["as much", "so much", "as more", "as many"], "a": 3, "why": "Followers is countable: as many."},
+    {"q": "The new flat is ___ as our old one; it's 120 m² compared with 60 m².", "o": ["two as big", "twice as big", "twice bigger", "as twice big"], "a": 1, "why": "Twice + as + adjective + as."},
+    {"q": "Which sentence is correct?", "o": ["He doesn't drive as carefully as his wife.", "He doesn't drive as careful as his wife.", "He doesn't drive so careful than his wife.", "He doesn't drive as more carefully as his wife."], "a": 0, "why": "Adverb inside as ... as."},
+    {"q": "Is Bukhara ___ Samarkand?", "o": ["as old than", "older as", "as old as", "so old like"], "a": 2, "why": "Question: Is A as + adjective + as B?"},
+    {"q": "My phone is ___ yours; we bought the same model.", "o": ["as same as", "same than", "the same like", "the same as"], "a": 3, "why": "The fixed phrase is the same as."},
+    {"q": "This year's exam was ___ difficult as last year's — exactly the same level.", "o": ["just as", "nearly as", "not as", "twice as"], "a": 0, "why": "Just as = exactly equal."},
+    {"q": "Which sentence is correct?", "o": ["I'm not as fit like before.", "I'm not as fit as I used to be.", "I'm not as fitter as before.", "I'm not fit as I used to be as."], "a": 1, "why": "Not as + adjective + as + clause."},
+    {"q": "He speaks French ___ his teacher.", "o": ["as good as", "as better as", "as well as", "so well than"], "a": 2, "why": "After a verb, use the adverb well."},
+    {"q": "This hotel isn't ___ the one we stayed in last year.", "o": ["as comfortable like", "as more comfortable as", "comfortable as", "as comfortable as"], "a": 3, "why": "Not as + adjective + as."},
+    {"q": "Which sentence means 'almost equal'?", "o": ["She's nearly as tall as me.", "She's twice as tall as me.", "She isn't as tall as me.", "She's taller than me."], "a": 0, "why": "Nearly as ... as = almost equal."},
+    {"q": "Which sentence is correct?", "o": ["Is he as old you?", "Is he as old as you?", "Is he old as you?", "Is he as older as you?"], "a": 1, "why": "Both as words are needed."},
+    {"q": "The weather today is ___ yesterday — still freezing!", "o": ["as cold like", "colder as", "as cold as", "so colder as"], "a": 2, "why": "As cold as = equally cold."},
+    {"q": "My grandad isn't ___ he was twenty years ago.", "o": ["as strong than", "as stronger as", "strong as", "as strong as"], "a": 3, "why": "Not as + adjective + as."}
+  ],
+  "video": {
+    "hook": "How do you tell your friend their cooking isn't great... without hurting their feelings?",
+    "story": "Your friend Mike cooks plov and asks, 'Is it as good as your mum's?' You panic. 'It's worse' would break his heart. So you smile and say, 'It's not quite as good as my mum's, but it's really tasty!' Mike is happy, your mum is happy, and you've just used English's most diplomatic structure. As ... as is the peacekeeper of comparisons.",
+    "mnemonic": "As ... as is a sandwich: plain adjective in the middle, no -er filling!",
+    "outro": "As ... as means equal; not as ... as means less, and sounds kinder too."
+  }
+}

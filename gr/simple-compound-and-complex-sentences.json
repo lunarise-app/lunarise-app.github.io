@@ -1,0 +1,490 @@
+{
+  "id": "simple-compound-and-complex-sentences",
+  "title": "Simple, compound and complex sentences",
+  "level": "B1",
+  "cat": "Clauses",
+  "summary": "Simple sentences have one clause, compound sentences join equal clauses with and, but or so, and complex sentences add a dependent clause with because, when or although.",
+  "teacher": [
+    "Have you ever read a text where every sentence was short? 'I woke up. I had breakfast. I went to work.' It sounds like a robot. Now compare: 'I woke up late, so I grabbed a quick breakfast before I ran to work.' Same information, but much more natural. Knowing how to build simple, compound and complex sentences gives your writing rhythm and variety, and in IELTS it is officially part of your grammar score.",
+    "Let's start with the key idea: a clause. A clause is a group of words with a subject and a verb. A simple sentence has one independent clause: 'My cousin lives in Dubai.' A compound sentence joins two independent clauses of equal importance with a coordinating conjunction like and, but, or, so or yet: 'My cousin lives in Dubai, and she works for an airline.'",
+    "A complex sentence has one independent clause and at least one dependent clause. A dependent clause cannot stand alone; it begins with a word like because, when, although, if, after, before or who. 'She moved to Dubai because she got a job offer.' You can put the dependent clause first, followed by a comma: 'When I finish work, I'll call you.' If it comes second, you usually don't need a comma: 'I'll call you when I finish work.'",
+    "Watch out for two classic problems. The first is the fragment, a dependent clause standing alone: 'Because I was tired.' That is not a full sentence. The second is the comma splice, two full sentences joined only by a comma: 'I was tired, I went to bed.' Fix it with a full stop, a conjunction or a semicolon. In compound sentences, put a comma before the conjunction when both clauses are long; with short clauses, natives often leave it out.",
+    "Good writers mix all three types. Short simple sentences create impact; compound sentences connect ideas; complex sentences show reasons, time and conditions. Try this: take a paragraph you have written and count your sentence types. If they are all the same, combine some and shorten others. You will be amazed at how professional your writing suddenly sounds. Keep building!"
+  ],
+  "uses": [
+    {
+      "t": "Simple sentence",
+      "d": "One independent clause with a subject and a verb.",
+      "e": "The train leaves at noon."
+    },
+    {
+      "t": "Compound sentence",
+      "d": "Two independent clauses joined by and, but, or, so or yet.",
+      "e": "I wanted to go out, but it was pouring with rain."
+    },
+    {
+      "t": "Complex sentence",
+      "d": "An independent clause plus a dependent clause with because, when, if, although and similar words.",
+      "e": "Although the app is free, it has lots of adverts."
+    },
+    {
+      "t": "Compound-complex sentence",
+      "d": "At least two independent clauses and one dependent clause.",
+      "e": "When the alarm rang, I got up, but my brother stayed in bed."
+    },
+    {
+      "t": "Short sentences for impact",
+      "d": "A simple sentence after longer ones adds drama or emphasis.",
+      "e": "We had planned everything carefully for months. Then the storm arrived."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Simple: S + V. / Compound: S + V, and/but/so + S + V. / Complex: S + V + because/when/if + S + V.",
+      "e": "I stayed at home because I had a cold."
+    },
+    {
+      "k": "-",
+      "f": "S + don't/didn't + V, but/so + S + V. / Although + S + V, S + negative V.",
+      "e": "Although the hotel was cheap, it wasn't very clean."
+    },
+    {
+      "k": "?",
+      "f": "Auxiliary + S + V + when/if/because ...? / Question, or + question?",
+      "e": "Will you call me when you land at the airport?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "Clauses",
+      "Example"
+    ],
+    "rows": [
+      [
+        "Simple",
+        "1 independent",
+        "She plays the violin."
+      ],
+      [
+        "Compound",
+        "2+ independent",
+        "She plays the violin, and her brother sings."
+      ],
+      [
+        "Complex",
+        "1 independent + 1+ dependent",
+        "She plays the violin when she feels stressed."
+      ],
+      [
+        "Compound-complex",
+        "2+ independent + 1+ dependent",
+        "When she's stressed, she plays the violin, and she feels better."
+      ],
+      [
+        "Coordinating words",
+        "FANBOYS",
+        "for, and, nor, but, or, yet, so"
+      ],
+      [
+        "Subordinating words",
+        "start dependent clauses",
+        "because, when, if, although, since, after"
+      ]
+    ]
+  },
+  "signals": [
+    "and",
+    "but",
+    "or",
+    "so",
+    "yet",
+    "because",
+    "when",
+    "although",
+    "if",
+    "after"
+  ],
+  "examples": {
+    "pos": [
+      "My neighbour grows tomatoes on her balcony.",
+      "I finished the report, and my manager sent it to the client.",
+      "We can take the metro, or we can share a taxi.",
+      "When the film ended, everyone stood up and clapped.",
+      "She learned to code because she wanted to build her own app.",
+      "The shop was closed, so we ordered the groceries online.",
+      "If you have any questions, I'll be in my office until five."
+    ],
+    "neg": [
+      "Our teacher doesn't give homework at weekends.",
+      "I called him twice, but he didn't answer.",
+      "Although we left early, we didn't find a parking space.",
+      "He doesn't eat meat, so we booked a vegetarian restaurant.",
+      "The printer didn't work because nobody had replaced the ink.",
+      "I won't sign the contract until I've read every page.",
+      "She wasn't hungry, yet she ordered a large dessert."
+    ],
+    "q": [
+      "Do you want tea, or would you prefer coffee?",
+      "Will you text me when you arrive?",
+      "Why did you leave before the meeting finished?",
+      "Can we meet after you finish your shift?",
+      "Did she accept the offer although the salary was low?",
+      "What will you do if the flight is delayed?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "I was tired, I went to bed early.",
+      "r": "I was tired, so I went to bed early.",
+      "why": "Two independent clauses need a conjunction, not just a comma."
+    },
+    {
+      "w": "Because I missed the bus.",
+      "r": "I was late because I missed the bus.",
+      "why": "A dependent clause alone is a fragment; add a main clause."
+    },
+    {
+      "w": "Although it was cold but we went swimming.",
+      "r": "Although it was cold, we went swimming.",
+      "why": "Don't use although and but in the same sentence."
+    },
+    {
+      "w": "When I arrive, I will to call you.",
+      "r": "When I arrive, I will call you.",
+      "why": "After will, use the base verb without to."
+    },
+    {
+      "w": "When I will arrive, I'll call you.",
+      "r": "When I arrive, I'll call you.",
+      "why": "Use the present tense in future time clauses after when."
+    },
+    {
+      "w": "She likes pizza and she likes pasta and she likes sushi and she likes curry.",
+      "r": "She likes pizza, pasta, sushi and curry.",
+      "why": "Avoid long chains of and; combine the ideas."
+    },
+    {
+      "w": "If it rains we stay at home.",
+      "r": "If it rains, we stay at home.",
+      "why": "Put a comma after an if-clause that starts the sentence."
+    },
+    {
+      "w": "Because of I was ill, I stayed home.",
+      "r": "Because I was ill, I stayed home.",
+      "why": "Because of takes a noun; because takes a clause."
+    },
+    {
+      "w": "The film was long however it was good.",
+      "r": "The film was long, but it was good.",
+      "why": "However can't join two clauses like a conjunction."
+    },
+    {
+      "w": "Which was a big surprise.",
+      "r": "She passed the exam, which was a big surprise.",
+      "why": "A relative clause can't stand alone as a sentence."
+    },
+    {
+      "w": "I stayed at home. Because it was raining.",
+      "r": "I stayed at home because it was raining.",
+      "why": "Join the because-clause to its main clause."
+    },
+    {
+      "w": "She is rich but because she works hard.",
+      "r": "She is rich because she works hard.",
+      "why": "Don't put but before because; one conjunction is enough."
+    },
+    {
+      "w": "I like cooking, and.",
+      "r": "I like cooking.",
+      "why": "A conjunction must be followed by another clause or word."
+    },
+    {
+      "w": "After finished work, I went home.",
+      "r": "After I finished work, I went home.",
+      "why": "The dependent clause needs a subject: After I finished."
+    },
+    {
+      "w": "I want to travel but I don't have money but I will save.",
+      "r": "I want to travel, but I don't have any money, so I will save.",
+      "why": "Use different conjunctions to show the right relationships."
+    },
+    {
+      "w": "She is clever, she is also kind.",
+      "r": "She is clever, and she is also kind.",
+      "why": "A comma alone can't join two full sentences."
+    },
+    {
+      "w": "Although she studied hard. She failed the test.",
+      "r": "Although she studied hard, she failed the test.",
+      "why": "The although-clause must attach to the main clause."
+    },
+    {
+      "w": "If you will need help, call me.",
+      "r": "If you need help, call me.",
+      "why": "Use the present tense in an if-clause about the future."
+    },
+    {
+      "w": "We went to the beach, but because it was sunny.",
+      "r": "We went to the beach because it was sunny.",
+      "why": "But shows contrast; here you only need because."
+    },
+    {
+      "w": "My brother who lives in Rome. He is a chef.",
+      "r": "My brother, who lives in Rome, is a chef.",
+      "why": "Combine the relative clause with its main clause."
+    }
+  ],
+  "tips": [
+    "Remember FANBOYS (for, and, nor, but, or, yet, so) for compound sentences.",
+    "Test a clause: can it stand alone? If not, it's dependent and needs a partner.",
+    "Dependent clause first? Add a comma. Dependent clause second? Usually no comma.",
+    "Mix lengths: long sentences explain, short sentences punch."
+  ],
+  "compare": [
+    {
+      "a": "It was late, and we were hungry.",
+      "b": "Because it was late, we were hungry.",
+      "n": "Compound: two equal facts. Complex: one fact depends on the other."
+    },
+    {
+      "a": "I was tired, I went home.",
+      "b": "I was tired, so I went home.",
+      "n": "The first is a comma splice; the second is a correct compound sentence."
+    },
+    {
+      "a": "When it rains, I take the bus.",
+      "b": "I take the bus when it rains.",
+      "n": "Same complex sentence; comma only when the dependent clause comes first."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Which sentence is simple?",
+      "o": [
+        "I ran, and I won.",
+        "My uncle drives a lorry.",
+        "When I ran, I won.",
+        "I ran because I was late."
+      ],
+      "a": 1,
+      "why": "It has only one clause."
+    },
+    {
+      "q": "Which sentence is compound?",
+      "o": [
+        "I like jazz, but my wife prefers pop.",
+        "I like jazz because it's relaxing.",
+        "Although I like jazz, I rarely listen to it.",
+        "I like jazz."
+      ],
+      "a": 0,
+      "why": "Two independent clauses joined by but."
+    },
+    {
+      "q": "Which sentence is complex?",
+      "o": [
+        "She sings and dances.",
+        "She sings, and he dances.",
+        "She sings when she's happy.",
+        "She sings beautifully."
+      ],
+      "a": 2,
+      "why": "It contains a dependent clause with when."
+    },
+    {
+      "q": "Which sentence is a comma splice?",
+      "o": [
+        "It was cold, so I wore a coat.",
+        "Because it was cold, I wore a coat.",
+        "It was cold. I wore a coat.",
+        "It was cold, I wore a coat."
+      ],
+      "a": 3,
+      "why": "Two full sentences joined only by a comma."
+    },
+    {
+      "q": "I wanted to buy the jacket, ___ it was too expensive.",
+      "o": [
+        "because",
+        "but",
+        "although",
+        "when"
+      ],
+      "a": 1,
+      "why": "But shows contrast between two independent clauses."
+    },
+    {
+      "q": "___ I finish this email, I'll join you for lunch.",
+      "o": [
+        "As soon as",
+        "And",
+        "But",
+        "So"
+      ],
+      "a": 0,
+      "why": "A subordinating word starts the dependent clause."
+    },
+    {
+      "q": "Which is a fragment?",
+      "o": [
+        "I left early.",
+        "Because the traffic was terrible.",
+        "I left early because the traffic was terrible.",
+        "The traffic was terrible, so I left early."
+      ],
+      "a": 1,
+      "why": "A because-clause alone is incomplete."
+    },
+    {
+      "q": "The café was full, ___ we went somewhere else.",
+      "o": [
+        "because",
+        "although",
+        "so",
+        "if"
+      ],
+      "a": 2,
+      "why": "So shows a result and joins independent clauses."
+    },
+    {
+      "q": "Which sentence needs a comma?",
+      "o": [
+        "I'll call you when I get home",
+        "I stayed in because it rained",
+        "She smiled when she saw us",
+        "If you need help call me"
+      ],
+      "a": 3,
+      "why": "An introductory if-clause is followed by a comma."
+    },
+    {
+      "q": "Which word starts a dependent clause?",
+      "o": [
+        "and",
+        "but",
+        "although",
+        "so"
+      ],
+      "a": 2,
+      "why": "Although is a subordinating conjunction."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "When I will see her, I'll tell her.",
+        "When I see her, I'll tell her.",
+        "When I see her I will to tell her.",
+        "When see her, I'll tell her."
+      ],
+      "a": 1,
+      "why": "Present tense in the time clause, will + base verb in the main clause."
+    },
+    {
+      "q": "Which sentence is compound-complex?",
+      "o": [
+        "After the match ended, we went home, but Sam stayed.",
+        "After the match ended, we went home.",
+        "We went home, and Sam stayed.",
+        "We went home."
+      ],
+      "a": 0,
+      "why": "Two independent clauses plus one dependent clause."
+    },
+    {
+      "q": "We can walk, ___ we can take a taxi.",
+      "o": [
+        "because",
+        "although",
+        "or",
+        "when"
+      ],
+      "a": 2,
+      "why": "Or offers an alternative between two equal clauses."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Although it was late, but we kept talking.",
+        "Although it was late we kept talking, but.",
+        "Although it was late. We kept talking.",
+        "Although it was late, we kept talking."
+      ],
+      "a": 3,
+      "why": "Although-clause + comma + main clause."
+    },
+    {
+      "q": "She was exhausted, ___ she finished the marathon.",
+      "o": [
+        "yet",
+        "because",
+        "if",
+        "when"
+      ],
+      "a": 0,
+      "why": "Yet shows an unexpected contrast."
+    },
+    {
+      "q": "Which sentence is NOT a complete sentence?",
+      "o": [
+        "Who lives next door.",
+        "My friend lives next door.",
+        "The man who lives next door is a pilot.",
+        "He lives next door."
+      ],
+      "a": 0,
+      "why": "A relative clause alone is a fragment."
+    },
+    {
+      "q": "How many independent clauses are in: 'I cooked, and Maria cleaned'?",
+      "o": [
+        "One",
+        "Three",
+        "Two",
+        "None"
+      ],
+      "a": 2,
+      "why": "I cooked / Maria cleaned: two independent clauses."
+    },
+    {
+      "q": "Which correctly joins 'It rained.' and 'The match was cancelled.'?",
+      "o": [
+        "It rained, the match was cancelled.",
+        "It rained so, the match was cancelled.",
+        "Because it rained the match, was cancelled.",
+        "Because it rained, the match was cancelled."
+      ],
+      "a": 3,
+      "why": "Dependent clause first, followed by a comma."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "After finished dinner, we watched TV.",
+        "After we finished dinner, we watched TV.",
+        "After we finished dinner we, watched TV.",
+        "After dinner finished we, watched TV."
+      ],
+      "a": 1,
+      "why": "The dependent clause needs a subject and verb."
+    },
+    {
+      "q": "Which sentence is complex?",
+      "o": [
+        "Tom plays guitar, and Ana sings.",
+        "Tom plays guitar.",
+        "Tom plays guitar if he has time.",
+        "Tom plays guitar, but Ana doesn't."
+      ],
+      "a": 2,
+      "why": "It has a dependent if-clause."
+    }
+  ],
+  "video": {
+    "hook": "Why do some writers sound like robots and others sound like storytellers? The secret is sentence types!",
+    "story": "Think of sentences as trains. A simple sentence is a single carriage: 'I'm hungry.' A compound sentence links two equal carriages with an 'and', 'but' or 'so' coupling. A complex sentence pulls a little trailer that can't move alone: 'because I skipped lunch'. Forget the coupling, and your carriages crash: that's a comma splice!",
+    "mnemonic": "FANBOYS join equals; because, when and if bring a dependent friend.",
+    "outro": "Simple for punch, compound for balance, complex for reasons. Mix all three!"
+  }
+}

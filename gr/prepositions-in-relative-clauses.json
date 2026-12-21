@@ -1,0 +1,481 @@
+{
+  "id": "prepositions-in-relative-clauses",
+  "title": "Prepositions in relative clauses",
+  "level": "B2",
+  "cat": "Clauses",
+  "summary": "When a relative clause contains a preposition, it goes at the end (informal: the man I spoke to) or before whom / which (formal: the man to whom I spoke).",
+  "teacher": [
+    "Here's a sentence you might say at work: 'That's the client I told you about.' And here's one you might read in an official letter: 'This is the matter to which I referred.' Both use a preposition inside a relative clause, but in very different styles. Mastering this lets you switch between friendly conversation and formal writing, which is exactly what IELTS, business emails and academic essays require.",
+    "The key idea is that many verbs, adjectives and nouns come with a fixed preposition: talk about, depend on, interested in, the reason for. When you build a relative clause around them, the preposition doesn't disappear; it has to go somewhere. English gives you two places: at the end of the clause, or at the very front, right before the relative pronoun.",
+    "Let's build both. Start with: 'I work with a woman. She is from Ghana.' Informal: 'The woman (who / that) I work with is from Ghana.' Here the preposition goes to the end and the pronoun is often dropped. Formal: 'The woman with whom I work is from Ghana.' Here the preposition jumps to the front, and you must use whom for people or which for things. With things: 'the project (which) I'm working on' or 'the project on which I'm working'.",
+    "Now the rules that trip people up. After a preposition, never use that or who: 'the man with that I work' and 'the man with who I work' are wrong. Some phrasal verbs can't be split: 'the problem which we looked into', not 'into which we looked', because look into is one unit. Quantity phrases are very elegant: 'I have three brothers, all of whom are older than me', 'She gave two talks, neither of which I attended.' And whose works too: 'the author with whose ideas I disagree'.",
+    "My tip: write one sentence in both styles every day, a chatty version and a formal version. 'The hotel we stayed in was lovely' and 'The hotel in which we stayed was lovely.' You'll start to feel when each fits. Use the end position when you speak, and the front position when you want to impress an examiner or a manager."
+  ],
+  "uses": [
+    {
+      "t": "Informal: preposition at the end",
+      "d": "Natural in speech; the pronoun is often left out.",
+      "e": "That's the guy I was telling you about."
+    },
+    {
+      "t": "Formal: preposition + whom",
+      "d": "For people in formal writing.",
+      "e": "The colleague with whom I share an office is on leave."
+    },
+    {
+      "t": "Formal: preposition + which",
+      "d": "For things in formal writing.",
+      "e": "The company for which she works has offices in Tokyo."
+    },
+    {
+      "t": "Quantity + of whom / of which",
+      "d": "Expresses part of a group elegantly.",
+      "e": "We interviewed ten candidates, two of whom were excellent."
+    },
+    {
+      "t": "Preposition + whose",
+      "d": "Possession with a preposition in formal style.",
+      "e": "The scientist on whose research this is based won a Nobel Prize."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Noun + (that / which / who) + clause + preposition / Noun + preposition + whom / which + clause",
+      "e": "The flat in which they live overlooks the river."
+    },
+    {
+      "k": "-",
+      "f": "Noun + preposition + which / whom + subject + negative verb",
+      "e": "That's a topic about which I don't know much."
+    },
+    {
+      "k": "?",
+      "f": "Question + noun + clause + preposition?",
+      "e": "Is this the file you were looking for?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "Informal (spoken)",
+      "Formal (written)"
+    ],
+    "rows": [
+      [
+        "People",
+        "the man I spoke to",
+        "the man to whom I spoke"
+      ],
+      [
+        "Things",
+        "the job I applied for",
+        "the job for which I applied"
+      ],
+      [
+        "Places",
+        "the city I live in",
+        "the city in which I live"
+      ],
+      [
+        "Quantity",
+        "(rare)",
+        "most of whom / some of which"
+      ],
+      [
+        "Never",
+        "the man to that I spoke",
+        "the man to who I spoke"
+      ]
+    ]
+  },
+  "signals": [
+    "to whom",
+    "with whom",
+    "for which",
+    "in which",
+    "on which",
+    "of which",
+    "all of whom",
+    "some of which",
+    "neither of which",
+    "about which"
+  ],
+  "examples": {
+    "pos": [
+      "The course I signed up for starts next week.",
+      "The person to whom this email is addressed has left the company.",
+      "She owns three cars, all of which are electric.",
+      "The project on which we are working is due in June.",
+      "That's the song we danced to at our wedding.",
+      "The conference, at which over 500 people spoke, was a huge success.",
+      "He has two daughters, both of whom are doctors."
+    ],
+    "neg": [
+      "The colleagues I don't get on with are in another department.",
+      "There are several issues about which we have not yet agreed.",
+      "This is the kind of film I'm not interested in.",
+      "I bought two phones, neither of which works properly.",
+      "The manager to whom I complained never replied.",
+      "The tools without which we couldn't work still haven't arrived.",
+      "It's a subject I don't know much about."
+    ],
+    "q": [
+      "Is this the book you were looking for?",
+      "Who's the woman you were talking to?",
+      "Is there anyone with whom I could discuss my results?",
+      "What's the company you work for called?",
+      "Is this the platform from which the Leeds train departs?",
+      "Is that the party you were invited to?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "The man with who I work is from Peru.",
+      "r": "The man with whom I work is from Peru.",
+      "why": "After a preposition, use whom for people."
+    },
+    {
+      "w": "The house in that I live is old.",
+      "r": "The house in which I live is old.",
+      "why": "That can't follow a preposition."
+    },
+    {
+      "w": "The job I applied is in Madrid.",
+      "r": "The job I applied for is in Madrid.",
+      "why": "Apply for: the preposition must stay."
+    },
+    {
+      "w": "The girl I talked to her is my cousin.",
+      "r": "The girl I talked to is my cousin.",
+      "why": "Don't add her after the preposition."
+    },
+    {
+      "w": "The chair on which I sat on was broken.",
+      "r": "The chair on which I sat was broken.",
+      "why": "Use the preposition only once."
+    },
+    {
+      "w": "I have two sisters, both of them are nurses.",
+      "r": "I have two sisters, both of whom are nurses.",
+      "why": "Use of whom to join the clauses."
+    },
+    {
+      "w": "He wrote three books, all of them which are bestsellers.",
+      "r": "He wrote three books, all of which are bestsellers.",
+      "why": "The pattern is all of which."
+    },
+    {
+      "w": "The problem into which we looked was serious.",
+      "r": "The problem which we looked into was serious.",
+      "why": "Phrasal verbs like look into are not split."
+    },
+    {
+      "w": "The person whom I spoke was polite.",
+      "r": "The person to whom I spoke was polite.",
+      "why": "Speak to: keep the preposition."
+    },
+    {
+      "w": "The music I'm listening is relaxing.",
+      "r": "The music I'm listening to is relaxing.",
+      "why": "Listen to: the preposition stays at the end."
+    },
+    {
+      "w": "The friends with which I travelled were great.",
+      "r": "The friends with whom I travelled were great.",
+      "why": "Use whom for people."
+    },
+    {
+      "w": "The pen with whom I write is blue.",
+      "r": "The pen with which I write is blue.",
+      "why": "Use which for things."
+    },
+    {
+      "w": "That's the topic about I wrote my essay.",
+      "r": "That's the topic I wrote my essay about.",
+      "why": "A preposition at the front needs which."
+    },
+    {
+      "w": "The city in where I was born is small.",
+      "r": "The city in which I was born is small.",
+      "why": "Use in which or where, not in where."
+    },
+    {
+      "w": "She has many friends, most of who live abroad.",
+      "r": "She has many friends, most of whom live abroad.",
+      "why": "After of, use whom."
+    },
+    {
+      "w": "Is this the bus I should get?",
+      "r": "Is this the bus I should get on?",
+      "why": "Get on a bus: keep the preposition."
+    },
+    {
+      "w": "The reason of which he left is unknown.",
+      "r": "The reason for which he left is unknown.",
+      "why": "The noun reason takes for."
+    },
+    {
+      "w": "The people who I depend are my parents.",
+      "r": "The people I depend on are my parents.",
+      "why": "Depend on: keep the preposition."
+    },
+    {
+      "w": "The company which she works is in Seoul.",
+      "r": "The company which she works for is in Seoul.",
+      "why": "Work for a company: keep for."
+    },
+    {
+      "w": "The keys, without them I can't drive, are lost.",
+      "r": "The keys, without which I can't drive, are lost.",
+      "why": "Use preposition + which, not them."
+    }
+  ],
+  "tips": [
+    "Speak it with the preposition at the end; write it with the preposition before whom / which.",
+    "After a preposition, only whom (people) or which (things). Never that, never who.",
+    "Check the verb's partner: depend ON, listen TO, apply FOR. It must appear once.",
+    "Phrasal verbs stay together: the issue we looked into, not into which we looked.",
+    "Learn the elegant trio: all of whom, some of which, neither of which."
+  ],
+  "compare": [
+    {
+      "a": "The hotel we stayed at was lovely.",
+      "b": "The hotel at which we stayed was lovely.",
+      "n": "Same meaning: conversational versus formal."
+    },
+    {
+      "a": "I have two cars, both of which are red.",
+      "b": "I have two cars, and both of them are red.",
+      "n": "Of which joins the clauses; with them you need and."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "The woman with ___ I work is very talented.",
+      "o": [
+        "who",
+        "whom",
+        "that",
+        "which"
+      ],
+      "a": 1,
+      "why": "After a preposition, whom for people."
+    },
+    {
+      "q": "The flat in ___ they live is tiny.",
+      "o": [
+        "that",
+        "who",
+        "where",
+        "which"
+      ],
+      "a": 3,
+      "why": "Preposition + which for things."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "The job I applied is in Rome.",
+        "The job I applied for it is in Rome.",
+        "The job for I applied is in Rome.",
+        "The job I applied for is in Rome."
+      ],
+      "a": 3,
+      "why": "Apply for, preposition at the end."
+    },
+    {
+      "q": "I have three brothers, all of ___ live in Tashkent.",
+      "o": [
+        "them",
+        "whom",
+        "which",
+        "who"
+      ],
+      "a": 1,
+      "why": "All of whom for people."
+    },
+    {
+      "q": "She bought two dresses, neither of ___ fitted her.",
+      "o": [
+        "them",
+        "whom",
+        "which",
+        "that"
+      ],
+      "a": 2,
+      "why": "Neither of which for things."
+    },
+    {
+      "q": "Which sentence is formal?",
+      "o": [
+        "The man to whom I spoke was helpful.",
+        "The man I spoke to was helpful.",
+        "The man that I spoke to was helpful.",
+        "The man who I spoke to was helpful."
+      ],
+      "a": 0,
+      "why": "Preposition + whom is formal."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "The chair on which I sat on broke.",
+        "The chair on that I sat broke.",
+        "The chair which on I sat broke.",
+        "The chair on which I sat broke."
+      ],
+      "a": 3,
+      "why": "The preposition appears once, before which."
+    },
+    {
+      "q": "Who's the guy you were talking ___?",
+      "o": [
+        "about him",
+        "to",
+        "with him",
+        "at whom"
+      ],
+      "a": 1,
+      "why": "Talk to: preposition at the end without a pronoun."
+    },
+    {
+      "q": "The issue ___ is complicated.",
+      "o": [
+        "we looked into",
+        "into which we looked",
+        "into we looked",
+        "we looked into it"
+      ],
+      "a": 0,
+      "why": "Phrasal verb look into stays together."
+    },
+    {
+      "q": "Which sentence is NOT correct?",
+      "o": [
+        "The house I grew up in is gone.",
+        "The house in that I grew up is gone.",
+        "The house where I grew up is gone.",
+        "The house in which I grew up is gone."
+      ],
+      "a": 1,
+      "why": "That cannot follow a preposition."
+    },
+    {
+      "q": "The friends with ___ I travelled were from Spain.",
+      "o": [
+        "whom",
+        "that",
+        "who",
+        "which"
+      ],
+      "a": 0,
+      "why": "Preposition + whom for people."
+    },
+    {
+      "q": "This is the knife with ___ I cut the bread.",
+      "o": [
+        "whom",
+        "that",
+        "which",
+        "who"
+      ],
+      "a": 2,
+      "why": "Preposition + which for things."
+    },
+    {
+      "q": "The people I depend ___ are my family.",
+      "o": [
+        "of",
+        "from",
+        "to",
+        "on"
+      ],
+      "a": 3,
+      "why": "Depend on."
+    },
+    {
+      "q": "We received 200 applications, most of ___ were from abroad.",
+      "o": [
+        "them",
+        "whom",
+        "which",
+        "that"
+      ],
+      "a": 2,
+      "why": "Applications are things: most of which."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "The music I'm listening is great.",
+        "The music I'm listening to is great.",
+        "The music to I'm listening is great.",
+        "The music I'm listening to it is great."
+      ],
+      "a": 1,
+      "why": "Listen to, preposition at the end."
+    },
+    {
+      "q": "The company ___ my father works is based in Dubai.",
+      "o": [
+        "for which",
+        "which",
+        "for whom",
+        "for that"
+      ],
+      "a": 0,
+      "why": "Work for + which for a company."
+    },
+    {
+      "q": "The author on ___ novel the film is based is French.",
+      "o": [
+        "whom",
+        "who's",
+        "which",
+        "whose"
+      ],
+      "a": 3,
+      "why": "Preposition + whose + noun."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "She has two sons, both of whom are engineers.",
+        "She has two sons, both of them are engineers.",
+        "She has two sons, both of who are engineers.",
+        "She has two sons, both of which are engineers."
+      ],
+      "a": 0,
+      "why": "Both of whom for people."
+    },
+    {
+      "q": "Is this the bus I should get ___?",
+      "o": [
+        "on it",
+        "in it",
+        "on",
+        "at"
+      ],
+      "a": 2,
+      "why": "Get on a bus; no extra it."
+    },
+    {
+      "q": "There are some questions about ___ I'm still unsure.",
+      "o": [
+        "that",
+        "them",
+        "which",
+        "whom"
+      ],
+      "a": 2,
+      "why": "Preposition + which for things."
+    }
+  ],
+  "video": {
+    "hook": "Where does the preposition go: at the end, or at the front? Both! It depends who you're talking to.",
+    "story": "Meet Preposition Pete. At home in his pyjamas, he relaxes at the end of the sentence: 'the friend I live with'. But on Monday he puts on a suit and walks to the front: 'the colleague with whom I work'. He has one rule: in a suit, he only shakes hands with Whom and Which. That and Who aren't on the guest list!",
+    "mnemonic": "Pyjamas at the end, a suit up front with whom or which, my friend.",
+    "outro": "Informal: preposition at the end. Formal: preposition + whom / which. Never + that!"
+  }
+}

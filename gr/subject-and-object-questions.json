@@ -1,0 +1,127 @@
+{
+  "id": "subject-and-object-questions",
+  "title": "Subject and object questions",
+  "level": "B1",
+  "cat": "Questions",
+  "summary": "Subject questions ask who or what did the action and use normal word order (Who called you?), while object questions ask about the receiver and need an auxiliary (Who did you call?).",
+  "teacher": [
+    "Here is a puzzle that confuses even advanced learners. 'Who called you?' and 'Who did you call?' look almost the same, but they ask completely different things. In the first, someone called you and you want to know who. In the second, you called someone. Getting this right is essential in everyday life, in the office and in detective stories, so let's solve it together.",
+    "Think about any sentence: 'Maria called Tom.' Maria is the subject, the person who does the action. Tom is the object, the person who receives it. If you don't know the subject, you ask a subject question: 'Who called Tom?' Answer: Maria. If you don't know the object, you ask an object question: 'Who did Maria call?' Answer: Tom. The question word simply replaces the missing information.",
+    "The grammar follows from this. In a subject question, the question word is the subject, so the sentence keeps normal statement order and we do not use do, does or did: 'Who lives here?' 'What happened?' 'Which team won?' In an object question, we use the normal question pattern with a helper verb: 'What did you buy?' 'Who does she live with?' 'Which film did they watch?'",
+    "Two traps catch many learners. First, never add did to a subject question: 'Who did break the window?' is wrong unless you are being very emphatic; say 'Who broke the window?' Second, in subject questions with who and what, use a singular verb in the present even if you expect more than one answer: 'Who wants coffee?', not 'Who want coffee?' Also note that 'What happened?' never takes did.",
+    "Here is a quick test. Before you ask, find the answer in your head. Is the answer the doer of the action? Then no helper. Is it the receiver? Then use do, does or did. Try it with your own life: 'Who taught you to drive?' and 'Who did you teach?' Practise a few pairs every day and this tricky topic will become one of your strengths."
+  ],
+  "uses": [
+    {"t": "Subject question with who", "d": "Asks which person did the action; no auxiliary.", "e": "Who sent you these flowers?"},
+    {"t": "Subject question with what", "d": "Asks which thing or event caused something.", "e": "What made that loud noise?"},
+    {"t": "Subject question with which / whose / how many", "d": "These words plus a noun can also be the subject.", "e": "How many people came to the meeting?"},
+    {"t": "Object question", "d": "Asks about the receiver of the action and needs do, does or did.", "e": "Who did you invite to the wedding?"},
+    {"t": "Object of a preposition", "d": "Asks about the person or thing after a preposition, which stays at the end.", "e": "Who are you talking to?"}
+  ],
+  "forms": [
+    {"k": "+", "f": "Subject question: Who / What / Which + noun + verb (statement order) + object?", "e": "Who ate the last piece of cake?"},
+    {"k": "-", "f": "Subject question: Who / What + doesn't / didn't + base verb?", "e": "Who didn't sign the form?"},
+    {"k": "?", "f": "Object question: Who / What + do / does / did + subject + base verb?", "e": "What did your manager say?"}
+  ],
+  "table": {
+    "head": ["", "Statement", "Question"],
+    "rows": [
+      ["Subject question", "Ali helped Sara.", "Who helped Sara? (Ali)"],
+      ["Object question", "Ali helped Sara.", "Who did Ali help? (Sara)"],
+      ["Subject question", "The storm damaged the roof.", "What damaged the roof?"],
+      ["Object question", "The storm damaged the roof.", "What did the storm damage?"],
+      ["Subject question", "Three students failed.", "How many students failed?"],
+      ["Object question", "She bought three books.", "How many books did she buy?"]
+    ]
+  },
+  "signals": ["who", "what", "which", "whose", "how many", "what happened", "who else"],
+  "examples": {
+    "pos": [
+      "Who wrote this song?",
+      "What happened at the meeting yesterday?",
+      "Which team won the final?",
+      "Whose phone is ringing?",
+      "How many people live in your building?",
+      "Who knows the Wi-Fi password?",
+      "What caused the delay?"
+    ],
+    "neg": [
+      "Who didn't finish the homework?",
+      "Which students didn't come to class today?",
+      "Who doesn't eat meat in your family?",
+      "What didn't work in the old system?",
+      "How many guests didn't reply to the invitation?",
+      "Who hasn't paid for the trip yet?",
+      "Which apps don't work on your phone?"
+    ],
+    "q": [
+      "Who did you meet at the conference?",
+      "What does your brother do for a living?",
+      "Which hotel did you choose?",
+      "Who do you live with?",
+      "What did the doctor tell you?",
+      "How many messages did you send today?"
+    ]
+  },
+  "mistakes": [
+    {"w": "Who did call you last night?", "r": "Who called you last night?", "why": "In a subject question, don't add did."},
+    {"w": "What did happen?", "r": "What happened?", "why": "What is the subject; no auxiliary is needed."},
+    {"w": "Who you saw at the party?", "r": "Who did you see at the party?", "why": "Object questions need did + base verb."},
+    {"w": "Who want a cup of tea?", "r": "Who wants a cup of tea?", "why": "Who as a subject takes a singular verb."},
+    {"w": "What you bought yesterday?", "r": "What did you buy yesterday?", "why": "Object question: add did and use the base verb."},
+    {"w": "Who does live in that house?", "r": "Who lives in that house?", "why": "Subject question: statement order, no does."},
+    {"w": "Which team did win the match?", "r": "Which team won the match?", "why": "Which team is the subject; no did."},
+    {"w": "Who did you called?", "r": "Who did you call?", "why": "After did, use the base verb."},
+    {"w": "What made you to change your mind?", "r": "What made you change your mind?", "why": "Make + object + base verb, without to."},
+    {"w": "How many people did come?", "r": "How many people came?", "why": "How many people is the subject; no did."},
+    {"w": "Who told it you?", "r": "Who told you that?", "why": "Use the natural object order: tell + person + thing."},
+    {"w": "What does she wants?", "r": "What does she want?", "why": "After does, use the base verb."},
+    {"w": "Who broken the window?", "r": "Who broke the window?", "why": "Use the past simple, not the past participle."},
+    {"w": "Who are you waiting?", "r": "Who are you waiting for?", "why": "Wait needs for; keep the preposition at the end."},
+    {"w": "Whose car did block the gate?", "r": "Whose car blocked the gate?", "why": "Whose car is the subject; no did."},
+    {"w": "What did cause the accident?", "r": "What caused the accident?", "why": "What is the subject; use the past verb directly."},
+    {"w": "Who does your sister married?", "r": "Who did your sister marry?", "why": "Past object question: did + base verb."},
+    {"w": "Who know the answer?", "r": "Who knows the answer?", "why": "Use the -s form with who as subject."},
+    {"w": "What your teacher said?", "r": "What did your teacher say?", "why": "Object question needs did + base verb."},
+    {"w": "Who did make dinner tonight?", "r": "Who made dinner tonight?", "why": "Subject question: no auxiliary."}
+  ],
+  "tips": [
+    "Imagine the answer: if it's the doer, no do/does/did; if it's the receiver, add the helper.",
+    "'What happened?' never takes did: memorise it as a fixed phrase.",
+    "Who and what as subjects take a singular verb: Who lives here? Who knows?",
+    "Check with a statement: Who called? → Somebody called. Who did you call? → You called somebody."
+  ],
+  "compare": [
+    {"a": "Who loves Anna?", "b": "Who does Anna love?", "n": "First: someone loves Anna. Second: Anna loves someone."},
+    {"a": "What hit the car?", "b": "What did the car hit?", "n": "First asks about the thing that hit; second asks about what the car hit."},
+    {"a": "Which player scored?", "b": "Which goal did he score?", "n": "Subject question versus object question with which."}
+  ],
+  "quiz": [
+    {"q": "Who ___ the window? Tom broke it.", "o": ["did break", "broke", "did broke", "breaks did"], "a": 1, "why": "The answer is the doer: subject question, no did."},
+    {"q": "Who ___ at the station? I met my cousin.", "o": ["did you meet", "met you", "you met", "did you met"], "a": 0, "why": "The answer is the receiver: object question with did."},
+    {"q": "What ___ last night? There was a fire.", "o": ["did happen", "did it happen", "happened", "happens did"], "a": 2, "why": "What is the subject: What happened?"},
+    {"q": "Which question asks about the person who phoned?", "o": ["Who did you phone?", "Who you phoned?", "Who did phone you?", "Who phoned you?"], "a": 3, "why": "Subject question: Who + past verb."},
+    {"q": "What ___ your boss say about the report?", "o": ["did", "does said", "was", "do"], "a": 0, "why": "Object question in the past: did + base verb."},
+    {"q": "Who ___ coffee? Raise your hand!", "o": ["want", "does want", "wants", "do want"], "a": 2, "why": "Who as subject takes a singular verb."},
+    {"q": "How many people ___ the concert?", "o": ["did attend", "attended", "did attended", "attending"], "a": 1, "why": "How many people is the subject."},
+    {"q": "Which question is correct?", "o": ["Who you are talking to?", "Who are you talking?", "To who you are talking?", "Who are you talking to?"], "a": 3, "why": "Object of a preposition: preposition at the end."},
+    {"q": "'Sam invited Lucy.' Which question has the answer 'Lucy'?", "o": ["Who did Sam invite?", "Who invited Sam?", "Who invited Lucy?", "Who did invite Lucy?"], "a": 0, "why": "Lucy is the object: Who did Sam invite?"},
+    {"q": "'Sam invited Lucy.' Which question has the answer 'Sam'?", "o": ["Who did Lucy invite?", "Who invited Lucy?", "Who did Sam invite?", "Whom invited Lucy?"], "a": 1, "why": "Sam is the subject: Who invited Lucy?"},
+    {"q": "Which team ___ the cup last year?", "o": ["did win", "did won", "won", "wins did"], "a": 2, "why": "Which team is the subject."},
+    {"q": "What ___ you buy at the market?", "o": ["did", "do did", "were", "have did"], "a": 0, "why": "Object question: did + subject + base verb."},
+    {"q": "Which question is correct?", "o": ["What did cause the problem?", "What caused the problem?", "What did caused the problem?", "What the problem caused?"], "a": 1, "why": "What is the subject: no did."},
+    {"q": "Whose dog ___ all night?", "o": ["did bark", "barking", "did barked", "barked"], "a": 3, "why": "Whose dog is the subject."},
+    {"q": "Who ___ your sister live with?", "o": ["is", "does", "do", "did she"], "a": 1, "why": "Object of a preposition: does + subject + base verb."},
+    {"q": "Which question is correct?", "o": ["Who did eat my sandwich?", "Who eat my sandwich?", "Who ate my sandwich?", "Who did ate my sandwich?"], "a": 2, "why": "Subject question in the past: Who ate."},
+    {"q": "What ___ you laugh so much?", "o": ["made", "did make", "made to", "did made"], "a": 0, "why": "What is the subject: What made you laugh?"},
+    {"q": "Which question asks about the receiver?", "o": ["Who taught Maria?", "Who did Maria teach?", "Who teaches Maria?", "Who taught?"], "a": 1, "why": "The answer is the person Maria taught."},
+    {"q": "Who ___ the answer to question five?", "o": ["know", "does know", "knowing", "knows"], "a": 3, "why": "Subject question, singular verb."},
+    {"q": "Which film ___ you watch last weekend?", "o": ["was", "did", "have", "do"], "a": 1, "why": "Object question in the past: did."}
+  ],
+  "video": {
+    "hook": "'Who loves you?' and 'Who do you love?' Two tiny words change everything. Let's crack the code!",
+    "story": "Detective Doo arrives at a crime scene: someone ate the cake. He asks, 'Who ate the cake?' No helper needed, because he is hunting the eater. Then he looks at the guilty dog and asks, 'And what did you eat?' Now he needs did, because the dog is the subject and the cake is the mystery.",
+    "mnemonic": "Hunting the doer? No do. Hunting the done-to? Bring in do.",
+    "outro": "Subject questions: no helper. Object questions: do, does or did."
+  }
+}

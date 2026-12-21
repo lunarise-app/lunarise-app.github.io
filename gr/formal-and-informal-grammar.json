@@ -1,0 +1,130 @@
+{
+  "id": "formal-and-informal-grammar",
+  "title": "Formal and informal grammar",
+  "level": "B2",
+  "cat": "Advanced & emphasis",
+  "summary": "Formal and informal grammar are different choices of structure, such as contractions, passives, prepositions and phrasal verbs, used to match the situation and the reader.",
+  "teacher": [
+    "Picture yourself writing two messages on the same day: a quick text to a friend saying 'Can't make it tonight, sorry!' and an email to a university admissions office. If you write to the university the way you text your friend, you will sound careless; if you text your friend like a university, you will sound strange and cold. Good English is not just correct English; it is appropriate English. Choosing the right level of formality is a skill examiners and employers notice immediately.",
+    "Formality is not only about vocabulary. Grammar changes too. Informal English uses contractions (I'm, don't, won't), phrasal verbs (find out, put off), ellipsis ('Sounds good!'), question tags and active sentences with I and you. Formal English uses full forms (I am, do not), single-word verbs (discover, postpone), the passive ('Applications must be submitted'), impersonal structures ('It is recommended that...') and longer, complete sentences.",
+    "Here are some key grammar switches. Contractions become full forms: 'We can't' becomes 'We cannot'. A preposition at the end of a question or clause can move to the front: 'Who did you speak to?' becomes 'To whom did you speak?' and 'the person I work with' becomes 'the person with whom I work'. Informal linkers become formal ones: but becomes however, so becomes therefore, also becomes furthermore. Direct questions become indirect: 'When does it start?' becomes 'Could you tell me when it starts?'",
+    "Now some traps. Never mix registers in one text: 'Dear Sir, I'm gonna be late' is a disaster. Don't start formal sentences with And, But or So; use In addition, However or Therefore. Avoid informal words like gonna, wanna, kinda, stuff and things in formal writing. On the other hand, don't over-formalise conversation: saying 'To whom are you speaking?' to a friend sounds comic. In IELTS Writing Task 2 and formal letters, avoid contractions completely.",
+    "My advice is simple: before you write, ask yourself two questions. Who is reading this? And what is my relationship with them? Then choose your grammar to match. Practise by rewriting one informal message into formal English each day, and vice versa. Very soon you will switch between the two styles as easily as changing clothes for the gym or for a job interview."
+  ],
+  "uses": [
+    {"t": "Contractions vs full forms", "d": "Use contractions in friendly speech and messages, full forms in formal writing.", "e": "Informal: I won't be there. Formal: I will not be able to attend."},
+    {"t": "Phrasal verbs vs single verbs", "d": "Phrasal verbs feel conversational; Latin-based verbs feel formal.", "e": "Informal: They put off the meeting. Formal: The meeting was postponed."},
+    {"t": "Active vs passive and impersonal", "d": "Formal texts often hide the person with passive or it-structures.", "e": "Formal: It has been decided that the office will close at 5 p.m."},
+    {"t": "Preposition position", "d": "Formal English can put the preposition before whom or which.", "e": "Formal: The colleague with whom I share an office is very helpful."},
+    {"t": "Direct vs indirect questions", "d": "Indirect questions sound more polite and formal.", "e": "Formal: Could you let me know whether the room is available?"},
+    {"t": "Linking words", "d": "Informal: but, so, also. Formal: however, therefore, furthermore.", "e": "Formal: The plan is ambitious; however, it is affordable."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Formal: full forms, passive / impersonal structures, formal linkers; Informal: contractions, phrasal verbs, active I / you", "e": "Formal: Payment must be received by 30 June. Informal: You've got to pay by the end of June."},
+    {"k": "-", "f": "Formal: do not / cannot / will not + verb; Informal: don't / can't / won't + verb", "e": "Formal: We regret that we cannot offer you a refund. Informal: Sorry, we can't give you your money back."},
+    {"k": "?", "f": "Formal: Could you tell me / I would be grateful if + statement order; Informal: direct question", "e": "Formal: Could you tell me what time the conference begins? Informal: What time does it start?"}
+  ],
+  "table": {
+    "head": ["", "Informal", "Formal"],
+    "rows": [
+      ["Contractions", "We don't know yet.", "We do not yet know."],
+      ["Phrasal verbs", "We need to look into it.", "We need to investigate the matter."],
+      ["Passive", "We'll send your order soon.", "Your order will be dispatched shortly."],
+      ["Prepositions", "Who did you talk to?", "To whom did you speak?"],
+      ["Linkers", "But it's expensive.", "However, it is costly."],
+      ["Questions", "Is it free?", "Could you confirm whether there is a charge?"],
+      ["Requests", "Send me the file.", "I would be grateful if you could send me the file."]
+    ]
+  },
+  "signals": ["however", "therefore", "furthermore", "whom", "I would be grateful if", "could you tell me", "gonna", "anyway", "by the way"],
+  "examples": {
+    "pos": [
+      "I am writing to enquire about the position advertised on your website.",
+      "Hey Sam, just wanted to say thanks for yesterday!",
+      "The results will be announced at the end of the month.",
+      "Furthermore, the new system has reduced waiting times considerably.",
+      "The manager to whom you sent your complaint has now replied.",
+      "I'd love to come, but I've got a dentist appointment.",
+      "I would be grateful if you could send me further information."
+    ],
+    "neg": [
+      "We regret to inform you that your application has not been successful.",
+      "I can't believe it's already Friday!",
+      "Smoking is not permitted anywhere on the premises.",
+      "Don't worry about the money; pay me back whenever.",
+      "The company cannot accept responsibility for lost items.",
+      "Unfortunately, I will not be able to attend the meeting on Monday.",
+      "Nah, I'm not really into horror films."
+    ],
+    "q": [
+      "Could you tell me whether the course includes accommodation?",
+      "Fancy grabbing a coffee after work?",
+      "Would it be possible to reschedule the interview?",
+      "Who did you go to the concert with?",
+      "With whom should I discuss my concerns?",
+      "Would you mind confirming the delivery date?"
+    ]
+  },
+  "mistakes": [
+    {"w": "Dear Sir, I'm gonna be late for the interview.", "r": "Dear Sir, I am afraid I will be late for the interview.", "why": "Avoid contractions and slang in formal letters."},
+    {"w": "Could you tell me when does the course start?", "r": "Could you tell me when the course starts?", "why": "Indirect questions use statement word order."},
+    {"w": "But, the plan has some disadvantages. (formal essay)", "r": "However, the plan has some disadvantages.", "why": "Use However, not But, to start a formal sentence."},
+    {"w": "The person whom I spoke to him was helpful.", "r": "The person to whom I spoke was helpful.", "why": "Don't repeat the object; move the preposition before whom."},
+    {"w": "To who should I address the letter?", "r": "To whom should I address the letter?", "why": "After a preposition, use whom."},
+    {"w": "I want you to send me the brochure. (formal email)", "r": "I would be grateful if you could send me the brochure.", "why": "Formal requests are indirect and polite."},
+    {"w": "Dear Ms Patel, Thanks a lot for your stuff.", "r": "Dear Ms Patel, Thank you very much for the documents.", "why": "Stuff and thanks a lot are too informal."},
+    {"w": "In conclusion, there's loads of reasons to recycle.", "r": "In conclusion, there are many reasons to recycle.", "why": "Use full forms and formal quantifiers in essays."},
+    {"w": "Furthermore, it's kinda expensive.", "r": "Furthermore, it is rather expensive.", "why": "Kinda is slang; don't mix it with formal linkers."},
+    {"w": "I would be grateful if you can reply soon.", "r": "I would be grateful if you could reply soon.", "why": "I would be grateful if is followed by could."},
+    {"w": "Hey Professor, what's the deadline?", "r": "Dear Professor Brown, could you please confirm the deadline?", "why": "Hey and direct questions are too casual for a professor."},
+    {"w": "The meeting was put off by the manager. (formal report)", "r": "The meeting was postponed by the manager.", "why": "Formal reports prefer single-word verbs over phrasal verbs."},
+    {"w": "Customers mustn't to smoke inside.", "r": "Customers must not smoke inside.", "why": "No to after must; use the full form in notices."},
+    {"w": "I am writing in order to complain about the noise, you know.", "r": "I am writing to complain about the noise.", "why": "You know is conversational filler."},
+    {"w": "It is recommend that staff arrive early.", "r": "It is recommended that staff arrive early.", "why": "The impersonal passive needs the past participle."},
+    {"w": "Looking forward to hear from you.", "r": "I look forward to hearing from you.", "why": "Look forward to + -ing; formal letters keep the subject."},
+    {"w": "The flat which I live in it is small.", "r": "The flat in which I live is small.", "why": "Don't repeat it; formal style puts in before which."},
+    {"w": "Thanks for your letter, I'll reply ASAP. (to a client)", "r": "Thank you for your letter. I will reply as soon as possible.", "why": "Avoid abbreviations and comma splices in formal writing."},
+    {"w": "Moreover, I wanna say thank you.", "r": "Moreover, I would like to express my gratitude.", "why": "Wanna is slang; use would like to."},
+    {"w": "Yo, can I get a refund or what?", "r": "I would like to request a refund, please.", "why": "Use polite, complete forms with businesses."}
+  ],
+  "tips": [
+    "Ask two questions before writing: who is reading, and what is our relationship?",
+    "Formal toolkit: full forms, passive, It is ... that, however / therefore, could you / I would be grateful if.",
+    "Never mix registers in one text: one gonna can ruin a perfect formal letter.",
+    "Move the preposition: Who did you speak to? becomes To whom did you speak? in very formal style.",
+    "In IELTS essays and formal letters, write zero contractions."
+  ],
+  "compare": [
+    {"a": "Can you send me the report?", "b": "I would be grateful if you could send me the report.", "n": "Direct request versus polite, indirect formal request."},
+    {"a": "We've found out that the data was wrong.", "b": "It has been discovered that the data was incorrect.", "n": "Active with phrasal verb versus impersonal passive with formal verb."},
+    {"a": "That's the man I work for.", "b": "That is the man for whom I work.", "n": "Natural everyday style versus very formal style with the preposition first."}
+  ],
+  "quiz": [
+    {"q": "Which opening is best for a formal email?", "o": ["Hi there, what's up?", "I am writing to request information about your courses.", "So, I wanna know about courses.", "Hey, quick question!"], "a": 1, "why": "It uses full forms and a formal purpose statement."},
+    {"q": "Formal: 'Could you tell me ___?'", "o": ["when the train leaves", "when does the train leave", "when leaves the train", "the train leaves when"], "a": 0, "why": "Indirect questions use statement word order."},
+    {"q": "Formal equivalent of 'find out':", "o": ["look for", "get out", "discover", "put out"], "a": 2, "why": "Discover is the formal single-word verb."},
+    {"q": "To ___ should I send my application?", "o": ["who", "which", "that", "whom"], "a": 3, "why": "After a preposition, formal English uses whom."},
+    {"q": "Which linker is best to start a sentence in a formal essay?", "o": ["But", "However", "Anyway", "So"], "a": 1, "why": "However is the formal contrast linker."},
+    {"q": "I would be grateful if you ___ reply by Friday.", "o": ["could", "can", "will", "are"], "a": 0, "why": "The fixed pattern is I would be grateful if you could."},
+    {"q": "Which sentence is informal?", "o": ["The event has been cancelled.", "Applicants must register online.", "Can't make it, sorry!", "We regret any inconvenience caused."], "a": 2, "why": "It uses a contraction and ellipsis."},
+    {"q": "It is ___ that passengers arrive two hours early.", "o": ["recommend", "recommending", "recommends", "recommended"], "a": 3, "why": "Impersonal passive: It is recommended that."},
+    {"q": "Formal: 'The hotel ___ we stayed was excellent.'", "o": ["which we stayed at it", "in which", "where at", "that in"], "a": 1, "why": "Preposition + which in formal relative clauses."},
+    {"q": "Which ending suits a formal letter?", "o": ["I look forward to hearing from you.", "Speak soon!", "Cheers!", "Catch you later."], "a": 0, "why": "It is the standard formal closing sentence."},
+    {"q": "Formal equivalent of 'put off the meeting':", "o": ["cancel up the meeting", "delay off the meeting", "postpone the meeting", "set off the meeting"], "a": 2, "why": "Postpone is the formal verb."},
+    {"q": "Which sentence mixes registers badly?", "o": ["Dear Mr Lee, I am writing to apply.", "Hi Tom, thanks for the help!", "Yours sincerely, Anna Novak", "Dear Mr Lee, I wanna apply for the job."], "a": 3, "why": "Wanna is slang and clashes with Dear Mr Lee."},
+    {"q": "Formal version: 'We can't refund you.'", "o": ["We can't give you back money.", "We are unable to offer a refund.", "No refund, sorry.", "We not can refund you."], "a": 1, "why": "Full forms and formal vocabulary."},
+    {"q": "Formal: '___, the proposal is too expensive.' (adding a point)", "o": ["Furthermore", "Plus", "And also", "Also,"], "a": 0, "why": "Furthermore is a formal additive linker."},
+    {"q": "Which is the most natural informal question?", "o": ["With whom did you go?", "Could you inform me who accompanied you?", "Who did you go with?", "Whom with did you go?"], "a": 2, "why": "Ending with a preposition is natural in informal speech."},
+    {"q": "Which sentence is formal and correct?", "o": ["Smoking ain't allowed here.", "Don't smoke here, OK?", "No smoking, guys.", "Smoking is not permitted on the premises."], "a": 3, "why": "Passive, full form and formal vocabulary."},
+    {"q": "I look forward to ___ from you.", "o": ["hear", "hearing", "heard", "be hearing"], "a": 1, "why": "Look forward to + -ing."},
+    {"q": "Which is more polite and formal?", "o": ["I was wondering if you could help me.", "Help me.", "You gotta help me.", "Can you help me or not?"], "a": 0, "why": "I was wondering if is a softened, indirect request."},
+    {"q": "Formal equivalent of 'so' at the start of a conclusion sentence:", "o": ["Anyway", "Like", "Therefore", "Well"], "a": 2, "why": "Therefore is the formal result linker."},
+    {"q": "Which sentence is NOT appropriate in an IELTS essay?", "o": ["It is widely believed that...", "This has resulted in...", "However, there are drawbacks.", "Loads of people reckon it's dead good."], "a": 3, "why": "Loads, reckon and dead good are very informal."}
+  ],
+  "video": {
+    "hook": "Would you wear pyjamas to a job interview? Then why write 'gonna' in a formal email?",
+    "story": "Grammar has a wardrobe. On Saturday, it wears trainers and a hoodie: 'Can't come, sorry! Wanna catch up later?' On Monday, it puts on a suit and tie: 'I regret that I will not be able to attend. Could we arrange another time?' Same person, same message, different outfit. The trouble starts when it wears a tie with flip-flops.",
+    "mnemonic": "Suit for the boss, hoodie for the friend: match your grammar from start to end.",
+    "outro": "Know your reader, choose your outfit: formal or informal, never both at once."
+  }
+}

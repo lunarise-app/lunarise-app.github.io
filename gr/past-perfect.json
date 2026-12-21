@@ -1,0 +1,127 @@
+{
+  "id": "past-perfect",
+  "title": "Past Perfect",
+  "level": "B1",
+  "cat": "Tenses",
+  "summary": "The Past Perfect (had + past participle) shows that one past action happened before another past action or time: When I arrived, the film had started.",
+  "teacher": [
+    "Have you ever arrived at the station just as your train was disappearing into the distance? When you tell that story later, you say, 'When I got to the platform, the train had already left.' Notice how English shows the order of events: the train left first, then you arrived. That 'earlier past' is the Past Perfect, and it's the secret ingredient that makes stories clear and exciting.",
+    "So what does it mean? The Past Perfect looks back from a point in the past to something that happened even earlier. Think of it as 'the past of the past'. 'By the time the police arrived, the thieves had escaped.' Two past events, and had escaped clearly happened first. We also use it to talk about experiences before a past moment: 'Before I moved to London, I had never seen snow.'",
+    "The form is wonderfully easy, because it never changes: had + past participle, for every person. 'I had finished', 'she had finished', 'they had finished'. In speech, had becomes 'd: 'I'd finished', 'She'd gone'. Negatives use hadn't: 'We hadn't eaten all day.' Questions put had first: 'Had you met him before?' Learn your irregular past participles — gone, seen, taken, written — because they appear here too.",
+    "Now the tricky points. First, don't overuse it. If events are told in order, the Past Simple is enough: 'I woke up, had a shower and left.' Use the Past Perfect when you need to jump back in time or when the order might be unclear. Second, 'd can mean had or would: 'I'd gone' is had; 'I'd go' is would — check the next word. Third, the Past Perfect is common after when, by the time, before, after, already and never, and in reported speech: 'She said she had lost her phone.'",
+    "Try this: think of a day when something went wrong because you were too late or too early. Tell the story out loud, and every time you jump back in time, use had + past participle. 'When I opened the fridge, someone had eaten my birthday cake.' You'll notice how much more dramatic and clear your stories become. Great storytellers do this naturally — and now you can too."
+  ],
+  "uses": [
+    {"t": "The earlier of two past actions", "d": "Shows which past action happened first.", "e": "When we got to the cinema, the film had already started."},
+    {"t": "Before a past time", "d": "Something completed before a specific moment in the past.", "e": "By 2010, she had published five books."},
+    {"t": "Past experiences up to a past moment", "d": "Like the Present Perfect, but looking back from the past.", "e": "I had never flown before my trip to Dubai."},
+    {"t": "Reported speech", "d": "Reporting something that was said in the Past Simple or Present Perfect.", "e": "He told me he had lost his job."},
+    {"t": "Explaining a past situation", "d": "Giving the cause of a past result.", "e": "She was upset because she had failed her driving test."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Subject + had ('d) + past participle", "e": "By the time I woke up, my parents had gone to work."},
+    {"k": "-", "f": "Subject + had not (hadn't) + past participle", "e": "We hadn't booked a table, so we couldn't get in."},
+    {"k": "?", "f": "Had + subject + past participle?", "e": "Had you ever been to Italy before that trip?"}
+  ],
+  "table": {
+    "head": ["", "All persons", "Example"],
+    "rows": [
+      ["+", "had ('d) + V3", "She'd left."],
+      ["-", "hadn't + V3", "They hadn't arrived."],
+      ["?", "Had + subject + V3?", "Had he eaten?"],
+      ["Short answer", "Yes, I had. / No, I hadn't.", "Yes, she had."],
+      ["Timeline", "earlier past → later past → now", "had left → arrived → now"]
+    ]
+  },
+  "signals": ["already", "by the time", "before", "after", "when", "never ... before", "just", "until", "by then"],
+  "examples": {
+    "pos": [
+      "When I arrived at the party, most of the guests had left.",
+      "She had worked as a nurse before she became a doctor.",
+      "By midnight, we had finished the whole project.",
+      "I recognised him because I had seen his photo online.",
+      "They had just sat down to dinner when the phone rang.",
+      "After he had saved enough money, he bought a motorbike.",
+      "The shop had closed by the time we got there."
+    ],
+    "neg": [
+      "I hadn't studied, so I didn't do well in the test.",
+      "She hadn't seen the sea until she was twenty.",
+      "We hadn't expected so many people to come.",
+      "He hadn't eaten anything all day, so he was starving.",
+      "They hadn't met before the wedding.",
+      "The plane hadn't landed when the storm began.",
+      "I hadn't heard the news until my sister called."
+    ],
+    "q": [
+      "Had you ever tried skiing before last winter?",
+      "Had the meeting started when you arrived?",
+      "Why had she left so early?",
+      "Had they finished the work by Friday?",
+      "What had you done to make him so angry?",
+      "Had he already paid when you offered?"
+    ]
+  },
+  "mistakes": [
+    {"w": "When I arrived, the train already left.", "r": "When I arrived, the train had already left.", "why": "The earlier action needs the Past Perfect."},
+    {"w": "She had went home before I called.", "r": "She had gone home before I called.", "why": "Use the past participle gone, not went."},
+    {"w": "I have never seen snow before I moved to Moscow.", "r": "I had never seen snow before I moved to Moscow.", "why": "Looking back from a past moment needs had, not have."},
+    {"w": "He had finish his work by six.", "r": "He had finished his work by six.", "why": "Had + past participle."},
+    {"w": "They hadn't saw the film.", "r": "They hadn't seen the film.", "why": "See - saw - seen."},
+    {"w": "Did you had eaten before the meeting?", "r": "Had you eaten before the meeting?", "why": "Questions start with had; don't add did."},
+    {"w": "She has had left when I arrived.", "r": "She had left when I arrived.", "why": "The Past Perfect is simply had + V3."},
+    {"w": "By the time we got there, the shop closed. (closed earlier)", "r": "By the time we got there, the shop had closed.", "why": "By the time signals the earlier past action."},
+    {"w": "I woke up, I had had a shower and I had left.", "r": "I woke up, had a shower and left.", "why": "Events in order only need the Past Simple."},
+    {"w": "He told me he has lost his wallet.", "r": "He told me he had lost his wallet.", "why": "Reported speech after told shifts back to the Past Perfect."},
+    {"w": "I was tired because I didn't sleep the night before.", "r": "I was tired because I hadn't slept the night before.", "why": "The earlier cause is in the Past Perfect."},
+    {"w": "Had you ever went abroad before?", "r": "Had you ever been abroad before?", "why": "Use the past participle been."},
+    {"w": "We had arrive late.", "r": "We had arrived late.", "why": "Had + past participle (arrived)."},
+    {"w": "She was hungry because she hadn't ate.", "r": "She was hungry because she hadn't eaten.", "why": "Eat - ate - eaten."},
+    {"w": "After I finished had my homework, I went out.", "r": "After I had finished my homework, I went out.", "why": "Word order: had + past participle."},
+    {"w": "The film had started when we will arrive.", "r": "The film had started when we arrived.", "why": "Both events are in the past."},
+    {"w": "I hadn't never seen such a big dog.", "r": "I had never seen such a big dog.", "why": "Never is negative; don't add not."},
+    {"w": "Had she wrote the letter?", "r": "Had she written the letter?", "why": "Write - wrote - written."},
+    {"w": "When she had arrived, we had eaten dinner. (we ate after she came)", "r": "When she arrived, we ate dinner.", "why": "Actions in sequence don't need the Past Perfect."},
+    {"w": "I knew him because we had meet at university.", "r": "I knew him because we had met at university.", "why": "Meet - met - met."}
+  ],
+  "tips": [
+    "Draw a timeline: if you jump backwards from a past moment, use had + V3.",
+    "Had never changes: I had, she had, they had. Easy!",
+    "Telling events in order? Past Simple is enough. Jumping back? Past Perfect.",
+    "Check 'd: 'd + past participle = had (I'd gone); 'd + base verb = would (I'd go).",
+    "Watch for by the time, already, before and never...before: they often invite the Past Perfect."
+  ],
+  "compare": [
+    {"a": "When I arrived, she left.", "b": "When I arrived, she had left.", "n": "She left as I arrived (or just after) versus she was already gone before I arrived."},
+    {"a": "I have never been to Paris.", "b": "Before 2020, I had never been to Paris.", "n": "Experience up to now versus experience up to a past moment."},
+    {"a": "The match started at 8.", "b": "By 8:15, the match had started.", "n": "A simple past fact versus completed before a past reference time."}
+  ],
+  "quiz": [
+    {"q": "When we arrived, the concert ___.", "o": ["had already start", "had already started", "has already started", "already starts"], "a": 1, "why": "The concert started before we arrived."},
+    {"q": "She ___ never seen the ocean before her trip to Spain.", "o": ["has", "have", "had", "was"], "a": 2, "why": "Experience up to a past moment: had + V3."},
+    {"q": "Had you ___ him before the party?", "o": ["met", "meet", "meeting", "meets"], "a": 0, "why": "Had + past participle met."},
+    {"q": "Which sentence is correct?", "o": ["He had went to bed.", "He had gone to bed.", "He has had gone to bed.", "He had go to bed."], "a": 1, "why": "Had + past participle gone."},
+    {"q": "I was nervous because I ___ in public before.", "o": ["never spoke", "have never spoken", "never speak", "had never spoken"], "a": 3, "why": "Experience before a past moment."},
+    {"q": "By the time the ambulance arrived, the man ___ consciousness.", "o": ["had lost", "was lose", "loses", "has lost"], "a": 0, "why": "By the time + earlier past action."},
+    {"q": "Which sentence tells events in simple order (no Past Perfect needed)?", "o": ["When I arrived, they had eaten.", "I got up, made coffee and read the news.", "She had left before I called.", "By noon we had finished."], "a": 1, "why": "Sequential events need only the Past Simple."},
+    {"q": "'Had they finished?' 'No, they ___.'", "o": ["didn't", "haven't", "hadn't", "weren't"], "a": 2, "why": "Short answer: No, they hadn't."},
+    {"q": "He told me he ___ his phone.", "o": ["has lost", "loses", "had lost", "is losing"], "a": 2, "why": "Reported speech: back-shift to the Past Perfect."},
+    {"q": "In 'She'd already eaten', 'd means:", "o": ["would", "did", "had", "could"], "a": 2, "why": "'d + past participle = had."},
+    {"q": "We couldn't get in because we ___ our tickets at home.", "o": ["had leave", "had left", "have left", "leave"], "a": 1, "why": "The earlier cause of a past problem."},
+    {"q": "Which question is correct?", "o": ["Had she wrote the email?", "Did she had written the email?", "Had she written the email?", "Has she had written the email?"], "a": 2, "why": "Had + subject + past participle?"},
+    {"q": "After they ___ dinner, they went for a walk.", "o": ["had", "had had", "have had", "having"], "a": 1, "why": "Had + had (past participle of have)."},
+    {"q": "When I opened the door, I saw that someone ___ into the flat.", "o": ["has broken", "breaks", "was breaking", "had broken"], "a": 3, "why": "The break-in happened before I opened the door."},
+    {"q": "Which sentence is NOT correct?", "o": ["I hadn't seen her for years.", "They had already gone.", "She had never flew before.", "Had you heard the news?"], "a": 2, "why": "Fly - flew - flown: had never flown."},
+    {"q": "The streets were wet because it ___ during the night.", "o": ["had rained", "rains", "has rained", "rain"], "a": 0, "why": "The rain happened before the past moment."},
+    {"q": "I ___ my homework, so the teacher was angry.", "o": ["hadn't did", "hadn't done", "haven't done", "don't do"], "a": 1, "why": "Hadn't done explains the earlier cause."},
+    {"q": "By 2015, my parents ___ in five different countries.", "o": ["lived", "have lived", "live", "had lived"], "a": 3, "why": "By + past time: Past Perfect."},
+    {"q": "She was surprised. She ___ such a beautiful view before.", "o": ["had never seen", "never sees", "has never seen", "didn't ever see"], "a": 0, "why": "Experience up to a past moment."},
+    {"q": "Choose the correct order: 'When Tom ___ home, his wife ___ dinner already.'", "o": ["got / cooked", "had got / cooked", "got / had cooked", "has got / had cooked"], "a": 2, "why": "The cooking happened first: had cooked."}
+  ],
+  "video": {
+    "hook": "Your story has two past events. Which happened first? One little word — had — tells your listener instantly.",
+    "story": "Zara rushes to the airport, runs to gate 12, out of breath... and sees the plane rising into the sky. 'When I got to the gate, the plane had taken off!' Then she discovers her passport is in her other bag. Even worse: she had left it at home before she even started running! Had takes you back one more step in time.",
+    "mnemonic": "Two past events in a row? Had shows which one came first to go.",
+    "outro": "Past Perfect = had + past participle: the past before the past."
+  }
+}

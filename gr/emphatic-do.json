@@ -1,0 +1,127 @@
+{
+  "id": "emphatic-do",
+  "title": "Emphatic do",
+  "level": "B2",
+  "cat": "Advanced & emphasis",
+  "summary": "Emphatic do adds stressed do, does or did before a base verb in a positive sentence to insist, contrast, correct someone or show strong feeling: I do like it!",
+  "teacher": [
+    "Imagine a friend says, 'You never listen to me!' You want to protest strongly. 'I listen to you' sounds flat. But 'I do listen to you!' — with a strong stress on do — instantly shows that you disagree and that you mean it. That little word is emphatic do, and it is one of the easiest ways to make your spoken and written English sound more natural, more emotional and more persuasive.",
+    "So what does it mean? Normally we do not use do in positive Present Simple or Past Simple sentences. When we add it, we create emphasis. We use it to contradict someone ('But I did send the email!'), to confirm something that was in doubt ('She said she'd come, and she did come'), to show contrast ('I don't speak French, but I do understand a little'), and to sound warm or insistent ('Do sit down', 'I do hope you're feeling better').",
+    "Building it is simple. Take a positive sentence in the Present Simple or Past Simple. Put do, does or did before the main verb, and change the main verb back to its base form. 'She works hard' becomes 'She does work hard.' 'I enjoyed the film' becomes 'I did enjoy the film.' Notice that the -s and the -ed move to the helper: does work, did enjoy. In speech, do carries the main stress; in writing, the word itself shows the emphasis.",
+    "Now the tricky points. Emphatic do only works with simple tenses and imperatives; with other auxiliaries you stress the auxiliary itself: 'I have finished!', 'She is coming!' Never double the marking: 'He does works' and 'I did went' are wrong. With the verb be, we do not use do in statements ('I am tired', not 'I do be tired'), although 'Do be careful' is fine as a polite imperative. And remember that emphatic do is positive: in negatives, do is already there, so you simply stress not or never.",
+    "Here is a practical idea. Next time you disagree with someone or want to sound sincerely grateful, try it: 'I do appreciate your help.' 'We did try to call you.' In formal emails, 'I do apologise for the delay' sounds polished and genuine. Use it sparingly, though; if you emphasise everything, nothing sounds special. Used at the right moment, it makes you sound like a confident, fluent speaker."
+  ],
+  "uses": [
+    {"t": "Contradicting someone", "d": "Insist that something is true when someone says it is not.", "e": "You didn't call me! — I did call you; check your phone."},
+    {"t": "Contrast", "d": "Highlight a positive point after a negative one.", "e": "I don't eat meat, but I do eat fish."},
+    {"t": "Confirming an expectation", "d": "Show that something expected or doubted really happened.", "e": "He promised to fix the printer, and he did fix it."},
+    {"t": "Strong feelings and sincerity", "d": "Make feelings, hopes or apologies sound stronger.", "e": "I do hope the interview goes well for you."},
+    {"t": "Polite, warm imperatives", "d": "Make an invitation or request sound friendly and insistent.", "e": "Do help yourself to some more cake."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Subject + do / does / did (stressed) + base verb", "e": "She does speak Spanish; she's just shy."},
+    {"k": "-", "f": "Negatives already contain do: stress not / never instead (Subject + do/does/did + NOT + base verb)", "e": "I did NOT take your charger, I promise."},
+    {"k": "?", "f": "Questions do not use emphatic do; use a negative question or question tag to check: Don't you + base verb? / ..., don't you?", "e": "You do remember her, don't you?"}
+  ],
+  "table": {
+    "head": ["", "Normal sentence", "Emphatic sentence"],
+    "rows": [
+      ["Present (I/you/we/they)", "I like your idea.", "I do like your idea."],
+      ["Present (he/she/it)", "He works hard.", "He does work hard."],
+      ["Past", "We tried.", "We did try."],
+      ["Imperative", "Come in.", "Do come in."],
+      ["Other auxiliaries", "I have finished.", "I HAVE finished. (stress, no do)"]
+    ]
+  },
+  "signals": ["but", "actually", "really", "honestly", "I promise", "after all", "in fact", "though"],
+  "examples": {
+    "pos": [
+      "I do understand how frustrating this must be for you.",
+      "She doesn't say much in meetings, but she does have great ideas.",
+      "We did book a table; the restaurant must have lost our reservation.",
+      "He does look tired today, doesn't he?",
+      "Do take a seat; the manager will be with you shortly.",
+      "I did enjoy the course, even though the exams were tough.",
+      "The new app does save a lot of time once you get used to it."
+    ],
+    "neg": [
+      "I don't like big parties, but I do like small dinners with friends.",
+      "He didn't win the race, but he did beat his personal best.",
+      "She doesn't live in London any more, though she does visit often.",
+      "I did not copy anyone's essay; I wrote every word myself.",
+      "We don't have a car, but we do have excellent public transport nearby.",
+      "They didn't reply to my first message, but they did answer the second one.",
+      "My grandfather doesn't use social media, but he does send voice messages."
+    ],
+    "q": [
+      "You do know the meeting has moved to Thursday, don't you?",
+      "He did pay you back in the end, didn't he?",
+      "Don't you think she does deserve the promotion?",
+      "If you didn't take my umbrella, who did take it?",
+      "She does speak English, doesn't she?",
+      "So you did get my email after all?"
+    ]
+  },
+  "mistakes": [
+    {"w": "He does works really hard.", "r": "He does work really hard.", "why": "After does, use the base verb without -s."},
+    {"w": "I did went to the meeting.", "r": "I did go to the meeting.", "why": "After did, use the base form, not the past form."},
+    {"w": "She do like her new job.", "r": "She does like her new job.", "why": "With he, she and it, use does."},
+    {"w": "I do am tired.", "r": "I am tired. / I AM tired.", "why": "Don't use do with be in statements; stress am instead."},
+    {"w": "We did have finished the report.", "r": "We HAVE finished the report.", "why": "With perfect tenses, stress have; don't add did."},
+    {"w": "I do can swim.", "r": "I CAN swim.", "why": "Modal verbs don't take do; stress the modal."},
+    {"w": "They did called us yesterday.", "r": "They did call us yesterday.", "why": "Did already shows the past, so the verb stays base form."},
+    {"w": "She does speaks four languages.", "r": "She does speak four languages.", "why": "The -s goes on does, not on the main verb."},
+    {"w": "I do loved that film.", "r": "I did love that film.", "why": "For the past, use did + base verb."},
+    {"w": "He did not went home early.", "r": "He did not go home early.", "why": "After did not, use the base verb."},
+    {"w": "Does sit down, please.", "r": "Do sit down, please.", "why": "Emphatic imperatives always use do."},
+    {"w": "I do appreciating your help.", "r": "I do appreciate your help.", "why": "Use the base verb after do, not the -ing form."},
+    {"w": "My brother does plays the guitar.", "r": "My brother does play the guitar.", "why": "Only one -s: on does, not on play."},
+    {"w": "We do are ready.", "r": "We ARE ready.", "why": "With be, stress the verb itself instead of adding do."},
+    {"w": "She did knew the answer.", "r": "She did know the answer.", "why": "Did + base form, never did + past form."},
+    {"w": "I did to send the file.", "r": "I did send the file.", "why": "Don't put to between did and the verb."},
+    {"w": "He is do working on it.", "r": "He IS working on it.", "why": "In continuous tenses, stress is; don't add do."},
+    {"w": "You do remember him, do you?", "r": "You do remember him, don't you?", "why": "A positive statement takes a negative question tag."},
+    {"w": "Do you do like it?", "r": "Do you like it?", "why": "Questions already use do; don't add a second emphatic do."},
+    {"w": "I does hope you're well.", "r": "I do hope you're well.", "why": "With I, use do, not does."}
+  ],
+  "tips": [
+    "Move the tense to the helper: works becomes does work, worked becomes did work.",
+    "Only one -s and only one past marker per verb phrase: the helper takes them, the main verb stays bare.",
+    "No do with be, modals or perfect and continuous tenses: just stress am, can, have or is.",
+    "In speech, say do, does or did louder and slightly longer; that stress is what carries the meaning.",
+    "Use it in formal emails for sincerity: I do apologise, I do appreciate, I do hope."
+  ],
+  "compare": [
+    {"a": "I like your new haircut.", "b": "I do like your new haircut.", "n": "The second sounds more sincere, often answering doubt."},
+    {"a": "She came to the party.", "b": "She did come to the party.", "n": "The second confirms something that someone doubted or expected not to happen."},
+    {"a": "Sit down.", "b": "Do sit down.", "n": "The second is a warmer, more polite and insistent invitation."}
+  ],
+  "quiz": [
+    {"q": "You never help at home! — That's not true. I ___ the dishes every night.", "o": ["do washing", "do wash", "does wash", "do washed"], "a": 1, "why": "I + do + base verb."},
+    {"q": "Which sentence is correct?", "o": ["He does work very hard.", "He does works very hard.", "He do works very hard.", "He did works very hard."], "a": 0, "why": "Does + base verb, with only one -s."},
+    {"q": "I didn't enjoy the food, but I ___ the music.", "o": ["did enjoyed", "do enjoy", "did enjoy", "does enjoy"], "a": 2, "why": "Past contrast: did + base verb."},
+    {"q": "Which sentence correctly emphasises 'I am sorry'?", "o": ["I do am sorry.", "I does be sorry.", "I did am sorry.", "I AM sorry."], "a": 3, "why": "With be, we stress the verb itself; we don't add do."},
+    {"q": "___ come in and make yourself at home.", "o": ["Does", "Do", "Did", "Doing"], "a": 1, "why": "Emphatic imperatives use do."},
+    {"q": "She doesn't cook often, but when she does, she ___ amazing meals.", "o": ["does make", "do make", "does makes", "did makes"], "a": 0, "why": "She + does + base verb."},
+    {"q": "Which sentence is correct?", "o": ["We did have finished.", "We do have finish.", "We HAVE finished.", "We did finished."], "a": 2, "why": "With the present perfect, stress have; no extra do."},
+    {"q": "I told you he would call, and he ___!", "o": ["did called", "does called", "did calls", "did call"], "a": 3, "why": "Did + base verb confirms what was expected."},
+    {"q": "What is the main purpose of 'I do apologise for the delay'?", "o": ["To ask a question", "To make the apology sound sincere", "To show the future", "To make it negative"], "a": 1, "why": "Emphatic do adds sincerity and strength."},
+    {"q": "Which sentence is correct?", "o": ["I do can drive.", "I CAN drive.", "I did can drive.", "I do canning drive."], "a": 1, "why": "Modals don't take do; stress the modal instead."},
+    {"q": "My sister ___ like spiders, though she pretends not to.", "o": ["does", "do", "is", "did does"], "a": 0, "why": "My sister = she, so does."},
+    {"q": "You didn't lock the door! — I ___ lock it! I checked twice.", "o": ["do", "does", "did", "done"], "a": 2, "why": "Contradicting a past statement: did + base verb."},
+    {"q": "Which sentence uses emphatic do for contrast?", "o": ["Do you like tea?", "I don't like tea.", "I do the shopping.", "I don't like tea, but I do like coffee."], "a": 3, "why": "Do highlights the positive point after a negative one."},
+    {"q": "Which sentence is correct?", "o": ["She did knew it.", "She did know it.", "She does knew it.", "She do know it."], "a": 1, "why": "Did + base verb know."},
+    {"q": "In 'I DID send it', which word normally carries the stress?", "o": ["did", "I", "send", "it"], "a": 0, "why": "The emphatic auxiliary is stressed in speech."},
+    {"q": "You do know the way, ___?", "o": ["do you", "don't you", "aren't you", "did you"], "a": 1, "why": "Positive statement, negative tag: don't you."},
+    {"q": "The medicine tastes awful, but it ___ work.", "o": ["do", "is", "does", "did works"], "a": 2, "why": "It + does + base verb."},
+    {"q": "Which sentence is NOT correct?", "o": ["I do hope so.", "Do be careful.", "They did try.", "He does is busy."], "a": 3, "why": "Do is not used with be in statements; say He IS busy."},
+    {"q": "We ___ invite them; they just didn't come.", "o": ["did", "do invited", "did invited", "does"], "a": 0, "why": "Did + base verb invite for past emphasis."},
+    {"q": "Which reply sounds most insistent? 'You don't care about me.'", "o": ["I care about you.", "I caring about you.", "I do care about you!", "I am care about you."], "a": 2, "why": "Emphatic do strongly contradicts the statement."}
+  ],
+  "video": {
+    "hook": "One tiny word can turn 'I listen' into a passionate defence. Want to sound more convincing in English instantly?",
+    "story": "Tom's girlfriend says, 'You never remember our anniversary!' Tom panics, then pulls out a cake and shouts, 'I DID remember!' The did grabs the past tense, the verb relaxes back to remember, and Tom is saved. Emphatic do is his superhero cape: it swoops in, takes the -s or -ed, and makes the sentence fight back.",
+    "mnemonic": "Do steals the tense, the verb stays bare; stress it loud and show you care!",
+    "outro": "Do, does, did plus a bare verb: your instant power-up for emphasis."
+  }
+}

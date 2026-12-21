@@ -1,0 +1,483 @@
+{
+  "id": "in-case",
+  "title": "In case",
+  "level": "B2",
+  "cat": "Conditionals",
+  "summary": "In case explains why we do something now as a precaution against something that might happen later: Take an umbrella in case it rains.",
+  "teacher": [
+    "Why do you carry a phone charger, a spare key or a bottle of water? Not because something will definitely happen, but because it might. English has a perfect phrase for these precautions: in case. 'I always carry a power bank in case my battery dies.' You use it for planning, packing, travelling, preparing for exams and giving sensible advice. It is short, natural and extremely common.",
+    "The key to in case is understanding that it is NOT the same as if. If tells us when something happens: 'I'll open the window if it gets hot' means I'll wait, and only open it when it's hot. In case tells us why we do something before: 'I'll open the window in case it gets hot' means I'm opening it now, just to be prepared. With in case, the action happens whether or not the possible event happens.",
+    "The structure is: action + in case + subject + present simple (for present or future). 'Take a jacket in case it gets cold.' Just like if, we don't use will after in case: 'in case it rains', not 'in case it will rain'. For the past, use the past simple: 'I took a jacket in case it got cold.' In slightly more formal or emphatic English, you can use should: 'in case it should rain'. The in case-clause can also come first: 'In case you need me, I'll be in my office.'",
+    "Two related phrases are useful too. 'Just in case' adds emphasis and is very common in speech: 'I'll bring some extra cash, just in case.' It can even stand alone at the end of a sentence. 'In case of' + noun is formal and appears on signs and instructions: 'In case of fire, use the stairs.' Note that 'in case of' actually means 'if there is', so it behaves more like if than like in case.",
+    "To practise, pack an imaginary suitcase for a trip and explain each item. 'I'm taking sunglasses in case it's sunny, an umbrella in case it rains, and some snacks in case I get hungry on the plane.' This creates lots of natural sentences, and you'll soon feel the difference between in case and if without thinking."
+  ],
+  "uses": [
+    {
+      "t": "Precautions",
+      "d": "Doing something now because something might happen.",
+      "e": "I'll save a copy of the file in case the computer crashes."
+    },
+    {
+      "t": "Packing and preparing",
+      "d": "Explaining why you take or prepare things.",
+      "e": "Pack some medicine in case you feel ill on holiday."
+    },
+    {
+      "t": "Past precautions",
+      "d": "In case + past simple for past preparations.",
+      "e": "She wrote down the address in case she forgot it."
+    },
+    {
+      "t": "Just in case",
+      "d": "An emphatic phrase, often at the end of a sentence.",
+      "e": "I'll bring an extra charger, just in case."
+    },
+    {
+      "t": "In case of + noun",
+      "d": "Formal instructions meaning 'if there is'.",
+      "e": "In case of emergency, press the red button."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Subject + verb + in case + subject + present simple (past: past simple)",
+      "e": "I'll take my umbrella in case it rains."
+    },
+    {
+      "k": "-",
+      "f": "Subject + verb + in case + subject + don't/doesn't + verb",
+      "e": "Write down my number in case you don't find me."
+    },
+    {
+      "k": "?",
+      "f": "Should / Shall + subject + base verb + in case + present simple?",
+      "e": "Should we book a table in case the restaurant is busy?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "Meaning",
+      "Example"
+    ],
+    "rows": [
+      [
+        "in case + clause",
+        "as a precaution",
+        "Take a map in case you get lost."
+      ],
+      [
+        "if + clause",
+        "only when it happens",
+        "Use the map if you get lost."
+      ],
+      [
+        "just in case",
+        "emphatic precaution",
+        "I'll bring a coat, just in case."
+      ],
+      [
+        "in case of + noun",
+        "if there is (formal)",
+        "In case of fire, do not use the lift."
+      ],
+      [
+        "past",
+        "in case + past simple",
+        "I left early in case there was traffic."
+      ]
+    ]
+  },
+  "signals": [
+    "just in case",
+    "in case of",
+    "spare",
+    "extra",
+    "backup",
+    "precaution",
+    "to be safe"
+  ],
+  "examples": {
+    "pos": [
+      "I always keep some cash in my wallet in case the card machine doesn't work.",
+      "Let's buy an extra bottle of water in case we get thirsty on the hike.",
+      "She took her laptop to the meeting in case they needed to see the slides.",
+      "I'll give you my address in case you want to visit.",
+      "We left home early in case there was heavy traffic.",
+      "Make a backup of your photos in case you lose your phone.",
+      "I'll cook a bit more pasta in case your brother joins us."
+    ],
+    "neg": [
+      "I'll text you the details in case you don't remember them.",
+      "Bring a book in case the train doesn't leave on time.",
+      "She set two alarms in case the first one didn't wake her up.",
+      "Don't throw away the receipt in case the shoes don't fit.",
+      "We printed our tickets in case the app didn't work.",
+      "Take a snack in case there isn't a café at the station.",
+      "I'll write it down in case I don't see you tomorrow."
+    ],
+    "q": [
+      "Should I bring a jacket in case it gets cold?",
+      "Shall we take a taxi number in case we miss the last bus?",
+      "Do you keep a spare key somewhere in case you lose yours?",
+      "Why did you buy two tickets? In case Sam came?",
+      "Have you saved the document in case the power goes off?",
+      "Should we call the hotel in case they've lost our booking?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "Take an umbrella in case it will rain.",
+      "r": "Take an umbrella in case it rains.",
+      "why": "Use the present simple after in case, not will."
+    },
+    {
+      "w": "I'll take a coat if it gets cold. (meaning: as a precaution)",
+      "r": "I'll take a coat in case it gets cold.",
+      "why": "For a precaution done now, use in case, not if."
+    },
+    {
+      "w": "In case of it rains, we'll stay inside.",
+      "r": "In case it rains, we'll stay inside.",
+      "why": "In case of + noun; in case + clause."
+    },
+    {
+      "w": "In case fire, use the stairs.",
+      "r": "In case of fire, use the stairs.",
+      "why": "Before a noun, use in case of."
+    },
+    {
+      "w": "I bought extra food in case my friends come.",
+      "r": "I bought extra food in case my friends came.",
+      "why": "For past precautions, use the past simple."
+    },
+    {
+      "w": "Write down the code incase you forget it.",
+      "r": "Write down the code in case you forget it.",
+      "why": "In case is two words."
+    },
+    {
+      "w": "Bring your passport in case they would ask for ID.",
+      "r": "Bring your passport in case they ask for ID.",
+      "why": "Use the present simple, not would."
+    },
+    {
+      "w": "I'll call you in case I will be late.",
+      "r": "I'll call you if I'm late.",
+      "why": "Calling happens only when late, so use if; and no will."
+    },
+    {
+      "w": "Save your work in case the computer crash.",
+      "r": "Save your work in case the computer crashes.",
+      "why": "The computer = it, so add -s."
+    },
+    {
+      "w": "I'll bring snacks, just in the case.",
+      "r": "I'll bring snacks, just in case.",
+      "why": "The phrase is just in case, without the."
+    },
+    {
+      "w": "She took a map in case she gets lost.",
+      "r": "She took a map in case she got lost.",
+      "why": "Keep the tenses in the past."
+    },
+    {
+      "w": "Keep the receipt in case of the shirt doesn't fit.",
+      "r": "Keep the receipt in case the shirt doesn't fit.",
+      "why": "No of before a clause."
+    },
+    {
+      "w": "In case you will need help, call me.",
+      "r": "In case you need help, call me.",
+      "why": "No will after in case."
+    },
+    {
+      "w": "I'll charge my phone in case the battery die.",
+      "r": "I'll charge my phone in case the battery dies.",
+      "why": "Third person singular: dies."
+    },
+    {
+      "w": "We booked early in case the hotel is full.",
+      "r": "We booked early in case the hotel was full.",
+      "why": "A past precaution uses the past simple."
+    },
+    {
+      "w": "Take some money in case you're needing it.",
+      "r": "Take some money in case you need it.",
+      "why": "Need is not usually used in the continuous."
+    },
+    {
+      "w": "In case of emergency, you press this button.",
+      "r": "In case of emergency, press this button.",
+      "why": "Instructions use the imperative."
+    },
+    {
+      "w": "Take your gloves in case it snow.",
+      "r": "Take your gloves in case it snows.",
+      "why": "It needs the -s form: snows."
+    },
+    {
+      "w": "Leave a note in case she come back early.",
+      "r": "Leave a note in case she comes back early.",
+      "why": "She needs the -s form: comes."
+    },
+    {
+      "w": "I'll give you my number in case you would need it.",
+      "r": "I'll give you my number in case you need it.",
+      "why": "Present simple after in case."
+    }
+  ],
+  "tips": [
+    "In case = to be prepared. If = only when it happens.",
+    "Test: does the action happen anyway? Yes = in case. No = if.",
+    "No will after in case: in case it rains, not in case it will rain.",
+    "Clause after it? in case. Noun after it? in case of.",
+    "Add just for extra safety: just in case. It can end a sentence alone."
+  ],
+  "compare": [
+    {
+      "a": "I'll buy some food in case Tom comes.",
+      "b": "I'll buy some food if Tom comes.",
+      "n": "In case = I buy it now anyway; if = I buy it only when Tom comes."
+    },
+    {
+      "a": "In case it rains, take an umbrella.",
+      "b": "In case of rain, the concert will be cancelled.",
+      "n": "In case + clause = precaution; in case of + noun = if there is (formal)."
+    },
+    {
+      "a": "I took a coat in case it got cold.",
+      "b": "I'll take a coat in case it gets cold.",
+      "n": "Past precaution vs present/future precaution."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Take an umbrella in case it ___.",
+      "o": [
+        "will rain",
+        "rains",
+        "rained",
+        "would rain"
+      ],
+      "a": 1,
+      "why": "Present simple after in case."
+    },
+    {
+      "q": "___ fire, do not use the lift.",
+      "o": [
+        "In case of",
+        "In case",
+        "If of",
+        "Just case"
+      ],
+      "a": 0,
+      "why": "In case of + noun."
+    },
+    {
+      "q": "I'll write the address down in case I ___ it.",
+      "o": [
+        "will forget",
+        "forgot",
+        "forgetting",
+        "forget"
+      ],
+      "a": 3,
+      "why": "Present simple after in case."
+    },
+    {
+      "q": "Which sentence describes a precaution?",
+      "o": [
+        "I'll call a taxi if it rains.",
+        "I'll leave if you shout.",
+        "I'll take a raincoat in case it rains.",
+        "I'll stay if you want."
+      ],
+      "a": 2,
+      "why": "In case = doing something now to be prepared."
+    },
+    {
+      "q": "She took her charger in case her phone ___.",
+      "o": [
+        "dies",
+        "died",
+        "will die",
+        "would die"
+      ],
+      "a": 1,
+      "why": "Past precaution: past simple."
+    },
+    {
+      "q": "'I'll buy extra milk in case Ali visits.' When do I buy the milk?",
+      "o": [
+        "Only if Ali visits",
+        "After Ali leaves",
+        "Never",
+        "Now, whether Ali visits or not"
+      ],
+      "a": 3,
+      "why": "In case = the action happens anyway."
+    },
+    {
+      "q": "I'll bring some extra cash, just ___.",
+      "o": [
+        "in case",
+        "in case of",
+        "if",
+        "incase of"
+      ],
+      "a": 0,
+      "why": "Just in case can end a sentence."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Save it in case of the system crashes.",
+        "Save it in case the system will crash.",
+        "Save it in case the system crashes.",
+        "Save it incase the system crash."
+      ],
+      "a": 2,
+      "why": "In case + clause with present simple."
+    },
+    {
+      "q": "Call me ___ you need help. (only when you need it)",
+      "o": [
+        "in case",
+        "if",
+        "in case of",
+        "just in case"
+      ],
+      "a": 1,
+      "why": "Action only when it happens: if."
+    },
+    {
+      "q": "We left early in case there ___ traffic.",
+      "o": [
+        "is",
+        "will be",
+        "was",
+        "be"
+      ],
+      "a": 2,
+      "why": "Past precaution: was."
+    },
+    {
+      "q": "Keep the box in case you ___ to return the TV.",
+      "o": [
+        "need",
+        "will need",
+        "needed to",
+        "needing"
+      ],
+      "a": 0,
+      "why": "Present simple after in case."
+    },
+    {
+      "q": "___ emergency, break the glass.",
+      "o": [
+        "In case",
+        "If of",
+        "Just in case",
+        "In case of"
+      ],
+      "a": 3,
+      "why": "In case of + noun."
+    },
+    {
+      "q": "Which word is correct? 'Bring a map ___ you get lost.'",
+      "o": [
+        "incase",
+        "in case",
+        "in case of",
+        "in the case"
+      ],
+      "a": 1,
+      "why": "In case is two words, followed by a clause."
+    },
+    {
+      "q": "I'll set two alarms in case the first one ___ ring.",
+      "o": [
+        "won't",
+        "isn't",
+        "doesn't",
+        "didn't"
+      ],
+      "a": 2,
+      "why": "Present negative: doesn't."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Take water in case you get thirsty.",
+        "Take water in case you will get thirsty.",
+        "Take water in case of you get thirsty.",
+        "Take water in case you got thirsty."
+      ],
+      "a": 0,
+      "why": "In case + present simple for the future."
+    },
+    {
+      "q": "'In case of rain, the match will be postponed.' This means...",
+      "o": [
+        "The match is postponed now.",
+        "We'll play anyway.",
+        "Rain is certain.",
+        "If it rains, the match will be postponed."
+      ],
+      "a": 3,
+      "why": "In case of + noun = if there is."
+    },
+    {
+      "q": "I made extra sandwiches in case the kids ___ hungry.",
+      "o": [
+        "get",
+        "will get",
+        "got",
+        "gets"
+      ],
+      "a": 2,
+      "why": "Past simple for a past precaution."
+    },
+    {
+      "q": "Should I bring my laptop in case they ___ to see the report?",
+      "o": [
+        "want",
+        "will want",
+        "wanting",
+        "would want"
+      ],
+      "a": 0,
+      "why": "Present simple after in case."
+    },
+    {
+      "q": "Which sentence uses 'if' correctly instead of 'in case'?",
+      "o": [
+        "I'll take a coat if it might be cold.",
+        "I'll wear a coat if it's cold when I leave.",
+        "I took a coat if it got cold.",
+        "Take a coat if of cold."
+      ],
+      "a": 1,
+      "why": "If = only when the condition is true."
+    },
+    {
+      "q": "Make a copy of your passport ___ you lose it.",
+      "o": [
+        "if of",
+        "in case of",
+        "unless",
+        "in case"
+      ],
+      "a": 3,
+      "why": "Precaution + clause: in case."
+    }
+  ],
+  "video": {
+    "hook": "Why does your mum always pack snacks, plasters and an umbrella for a sunny picnic? Two words: in case.",
+    "story": "Captain Ready never leaves the house unprepared. He carries a torch in case the lights go out, a sandwich in case he gets hungry and a rubber duck in case he meets a sad child. His friend says, 'But nothing happened today!' Captain Ready smiles: 'Exactly. In case means I'm ready, not that it happens.'",
+    "mnemonic": "In case: prepare in advance. If: wait for the chance.",
+    "outro": "In case + present simple: do it now, just to be ready. Never will after in case!"
+  }
+}

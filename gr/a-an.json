@@ -1,0 +1,129 @@
+{
+  "id": "a-an",
+  "title": "A / an",
+  "level": "A1",
+  "cat": "Articles & determiners",
+  "summary": "A and an mean 'one' and go before singular countable nouns; use a before a consonant sound (a cat) and an before a vowel sound (an apple).",
+  "teacher": [
+    "A and an are tiny words, but you will use them in almost every sentence. 'I have a brother.' 'She's an engineer.' 'Can I have a coffee, please?' When you introduce yourself, order food or describe your home, you need them. Getting them right is one of the first steps to sounding natural in English.",
+    "What do they mean? A and an mean 'one' or 'any one'. We use them with singular countable nouns, things we can count, when we mention something for the first time or when it isn't important which one. 'I saw a dog in the park' means one dog, not a specific one we already know about. We also use a or an to say someone's job: 'My mum is a nurse.'",
+    "How do you choose between a and an? Listen to the sound at the start of the next word, not the letter. Before a consonant sound, use a: a book, a car, a big house. Before a vowel sound, use an: an egg, an orange, an old house. Notice that an adjective can change the choice: 'an apple' but 'a red apple'.",
+    "Here are the tricky ones. Some words start with a vowel letter but a consonant sound: a university, a uniform, a European city, a one-way ticket. Some start with a consonant letter but a vowel sound, because the h is silent: an hour, an honest man. Also remember: don't use a or an with plural nouns (dogs, not a dogs) or with uncountable nouns (water, information, advice, not a water).",
+    "Practise by looking around your room and naming things out loud: a chair, a lamp, an umbrella, an old photo. Say them quickly, and listen to the first sound each time. In a few days, choosing a or an will feel completely automatic. Great job!"
+  ],
+  "uses": [
+    {"t": "One thing (first mention)", "d": "Use a/an when you mention a singular thing for the first time.", "e": "There's a new café on my street."},
+    {"t": "Jobs", "d": "Use a/an to say what someone does.", "e": "My brother is an architect."},
+    {"t": "Describing with There is", "d": "There is + a/an + singular noun.", "e": "There's an old church in the village."},
+    {"t": "Any one, not a specific one", "d": "It doesn't matter which one.", "e": "Can I borrow a pen, please?"},
+    {"t": "Frequency and prices", "d": "Once a week, three times a day, two pounds a kilo.", "e": "I go to the gym three times a week."},
+    {"t": "What a...! exclamations", "d": "What + a/an + (adjective) + singular noun!", "e": "What a beautiful day!"}
+  ],
+  "forms": [
+    {"k": "+", "f": "a + consonant sound / an + vowel sound + singular countable noun", "e": "She has a cat and an old bicycle."},
+    {"k": "-", "f": "Subject + don't/doesn't have / isn't + a/an + singular noun", "e": "I don't have a car."},
+    {"k": "?", "f": "Do/Does + subject + have + a/an + noun? / Is there + a/an + noun?", "e": "Is there an ATM near here?"}
+  ],
+  "table": {
+    "head": ["", "a (consonant sound)", "an (vowel sound)"],
+    "rows": [
+      ["Normal", "a book, a dog, a table", "an apple, an egg, an idea"],
+      ["With adjectives", "a big apple, a new idea", "an old book, an expensive car"],
+      ["Letter u", "a university, a uniform (you-)", "an umbrella, an uncle (uh-)"],
+      ["Letter h", "a house, a hotel (h sound)", "an hour, an honest man (silent h)"],
+      ["Letter o / e", "a one-way street, a European (w-, you-)", "an orange, an elephant"],
+      ["Jobs", "a doctor, a teacher", "an engineer, an artist"]
+    ]
+  },
+  "signals": ["one", "there is", "what a", "once a week", "per", "I have", "she is", "a lot of"],
+  "examples": {
+    "pos": [
+      "I have a sister and a brother.",
+      "She's an English teacher.",
+      "There's an umbrella in the car.",
+      "He bought a new phone yesterday.",
+      "We waited for an hour at the station.",
+      "My dad drinks a cup of tea every morning.",
+      "There is a big university near my house."
+    ],
+    "neg": [
+      "I don't have a laptop at home.",
+      "He isn't an actor; he's a singer.",
+      "There isn't a bank in this village.",
+      "She doesn't need an umbrella today.",
+      "We didn't have a good time at the party.",
+      "It isn't an easy question.",
+      "They don't have a garden."
+    ],
+    "q": [
+      "Do you have a pen?",
+      "Is your mother a doctor?",
+      "Is there an elevator in this building?",
+      "Can I have an orange juice, please?",
+      "Did you see a black cat outside?",
+      "Is it a good idea?"
+    ]
+  },
+  "mistakes": [
+    {"w": "I have a apple.", "r": "I have an apple.", "why": "Use an before a vowel sound."},
+    {"w": "She is an teacher.", "r": "She is a teacher.", "why": "Use a before a consonant sound."},
+    {"w": "He is doctor.", "r": "He is a doctor.", "why": "Use a/an with jobs."},
+    {"w": "I waited for a hour.", "r": "I waited for an hour.", "why": "The h in hour is silent, so it starts with a vowel sound."},
+    {"w": "She studies at an university.", "r": "She studies at a university.", "why": "University starts with a 'you' sound, a consonant sound."},
+    {"w": "I have a dogs.", "r": "I have a dog.", "why": "Don't use a/an with plural nouns."},
+    {"w": "Can I have a water?", "r": "Can I have some water?", "why": "Water is uncountable; use some."},
+    {"w": "He gave me an advice.", "r": "He gave me some advice.", "why": "Advice is uncountable; no a/an."},
+    {"w": "It's a old house.", "r": "It's an old house.", "why": "Old starts with a vowel sound."},
+    {"w": "She's an beautiful girl.", "r": "She's a beautiful girl.", "why": "The next word, beautiful, starts with a consonant sound."},
+    {"w": "There is a elephant in the zoo.", "r": "There is an elephant in the zoo.", "why": "Elephant starts with a vowel sound."},
+    {"w": "He wears an uniform at work.", "r": "He wears a uniform at work.", "why": "Uniform starts with a 'you' sound."},
+    {"w": "I need a umbrella.", "r": "I need an umbrella.", "why": "Umbrella starts with a vowel sound."},
+    {"w": "He is an honest man and a honest friend.", "r": "He is an honest man and an honest friend.", "why": "The h in honest is silent."},
+    {"w": "I go swimming two times in week.", "r": "I go swimming twice a week.", "why": "Use a for frequency: twice a week."},
+    {"w": "What beautiful day!", "r": "What a beautiful day!", "why": "What + a + adjective + singular noun."},
+    {"w": "My sister is a engineer.", "r": "My sister is an engineer.", "why": "Engineer starts with a vowel sound."},
+    {"w": "I bought an new car.", "r": "I bought a new car.", "why": "New starts with a consonant sound."},
+    {"w": "We have an information for you.", "r": "We have some information for you.", "why": "Information is uncountable."},
+    {"w": "It's an one-way street.", "r": "It's a one-way street.", "why": "One starts with a 'w' sound, a consonant sound."}
+  ],
+  "tips": [
+    "Listen, don't look: choose by the first SOUND, not the first letter.",
+    "An hour, an honest man (silent h); a university, a uniform ('you' sound).",
+    "The adjective decides: an apple, but a red apple.",
+    "No a/an with plurals or uncountable nouns: water, advice, information.",
+    "Always use a/an with jobs: I'm a student. She's an artist."
+  ],
+  "compare": [
+    {"a": "an apple", "b": "a green apple", "n": "The first sound of the next word decides: a before green."},
+    {"a": "an hour", "b": "a house", "n": "Hour has a silent h (vowel sound); house has an h sound."},
+    {"a": "an umbrella", "b": "a university", "n": "Umbrella starts with 'uh'; university starts with 'you'."}
+  ],
+  "quiz": [
+    {"q": "I eat ___ egg every morning.", "o": ["a", "an", "the two", "some a"], "a": 1, "why": "Egg starts with a vowel sound."},
+    {"q": "She's ___ nurse.", "o": ["a", "an", "one an", "the an"], "a": 0, "why": "Nurse starts with a consonant sound; jobs take a/an."},
+    {"q": "We waited for ___ hour.", "o": ["a", "the a", "a one", "an"], "a": 3, "why": "The h in hour is silent."},
+    {"q": "He goes to ___ university in London.", "o": ["an", "a", "a an", "an a"], "a": 1, "why": "University starts with a 'you' sound."},
+    {"q": "Which is correct?", "o": ["an big house", "a old house", "an old house", "a old big house"], "a": 2, "why": "Old starts with a vowel sound: an old house."},
+    {"q": "Can I borrow ___ umbrella?", "o": ["a", "an", "the a", "two an"], "a": 1, "why": "Umbrella starts with a vowel sound."},
+    {"q": "Which sentence is correct?", "o": ["My father is engineer.", "My father is a engineer.", "My father is an engineer.", "My father is the an engineer."], "a": 2, "why": "Jobs need a/an; engineer takes an."},
+    {"q": "It's ___ beautiful day!", "o": ["a", "an", "a an", "some"], "a": 0, "why": "Beautiful starts with a consonant sound."},
+    {"q": "Which sentence is correct?", "o": ["I have a cats.", "I have an cat.", "I have cats a.", "I have a cat."], "a": 3, "why": "A + singular countable noun."},
+    {"q": "There's ___ orange on the table.", "o": ["a", "an", "a one", "an a"], "a": 1, "why": "Orange starts with a vowel sound."},
+    {"q": "Which word needs AN?", "o": ["dog", "hotel", "idea", "chair"], "a": 2, "why": "Idea starts with a vowel sound."},
+    {"q": "He's ___ honest man.", "o": ["a", "an", "the a", "one a"], "a": 1, "why": "The h in honest is silent."},
+    {"q": "Which sentence is correct?", "o": ["Can I have a water?", "Can I have an water?", "Can I have some water?", "Can I have waters a?"], "a": 2, "why": "Water is uncountable."},
+    {"q": "I go to the gym three times ___ week.", "o": ["a", "an", "the a", "in"], "a": 0, "why": "Frequency: three times a week."},
+    {"q": "She wears ___ uniform at school.", "o": ["an", "the an", "a", "one an"], "a": 2, "why": "Uniform starts with a 'you' sound."},
+    {"q": "Which word needs A?", "o": ["apple", "elephant", "hour", "house"], "a": 3, "why": "House starts with an h sound, a consonant sound."},
+    {"q": "Is there ___ ATM near here?", "o": ["a", "an", "a an", "the a"], "a": 1, "why": "ATM is said 'ay-tee-em', a vowel sound."},
+    {"q": "I bought ___ new laptop.", "o": ["a", "an", "an a", "a an"], "a": 0, "why": "New starts with a consonant sound."},
+    {"q": "Which sentence is correct?", "o": ["What an nice surprise!", "What nice surprise!", "What a nice surprise an!", "What a nice surprise!"], "a": 3, "why": "What + a + adjective + singular noun."},
+    {"q": "It's ___ one-way ticket.", "o": ["an", "a", "the an", "some"], "a": 1, "why": "One starts with a 'w' sound, a consonant sound."}
+  ],
+  "video": {
+    "hook": "A apple or an apple? Your ears know the answer better than your eyes.",
+    "story": "A and An are twins who hate bumping into vowels. A walks happily before a cat, a dog, a house. But when A meets an apple, he trips: 'a-apple' sounds clumsy! So his brother An steps in with an extra N, like a little bridge: an apple, an egg, an hour. Smooth! Remember: the twins listen to sounds, not letters.",
+    "mnemonic": "Consonant sound? A is found. Vowel sound? An comes round!",
+    "outro": "Listen to the first sound: a for consonant sounds, an for vowel sounds."
+  }
+}

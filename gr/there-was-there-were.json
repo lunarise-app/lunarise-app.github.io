@@ -1,0 +1,124 @@
+{
+  "id": "there-was-there-were",
+  "title": "There was / There were",
+  "level": "A1",
+  "cat": "Basics",
+  "summary": "There was and there were say that something existed or was present in a place in the past: there was a storm, there were lots of people.",
+  "teacher": [
+    "When you tell someone about a trip, a party or your childhood, you often need to say what was there. 'There was a huge queue at the airport.' 'There were so many people at the concert!' 'There wasn't a single taxi.' There was and there were are the past versions of there is and there are, and they make your stories clear and vivid.",
+    "The meaning is the same as in the present, just in the past. We use there was and there were to introduce something that existed or happened at a past time, usually something the listener does not know about yet. 'There was a problem with my booking.' 'When I was a child, there were no smartphones.' After introducing it, we continue with it or they: 'There was a small shop. It sold everything.'",
+    "Building it follows one easy rule. Use there was with singular and uncountable nouns: 'There was a cat', 'There was some rain.' Use there were with plural nouns: 'There were three exams.' For the negative, add not: there wasn't, there weren't, often with any or a. For questions, swap the words: 'Was there a lift?' 'Were there any problems?' Short answers: 'Yes, there was.' 'No, there weren't.'",
+    "Now the tricky bits. Don't say 'It had a lot of people' to mean existence; say 'There were a lot of people.' With uncountable nouns like traffic, money, rain and furniture, always use was. For number questions, use How many + plural + were there: 'How many guests were there?' In fast speech, natives sometimes say 'there was' with plurals, but in writing and exams always use there were with plural nouns.",
+    "Here is your practice task: think about your last birthday or holiday and say five sentences about what was there and what wasn't. 'There was a cake. There were balloons. There wasn't any rain.' Then ask a friend three questions with Was there and Were there. You'll be telling great stories in no time!"
+  ],
+  "uses": [
+    {"t": "Past existence", "d": "To say something existed at a time in the past.", "e": "There was a cinema here when I was a child."},
+    {"t": "Describing past events", "d": "To describe what was at a party, trip or event.", "e": "There were fireworks at midnight."},
+    {"t": "Past quantity", "d": "With numbers, some, any, a lot of and how many.", "e": "There were over a thousand runners in the marathon."},
+    {"t": "Past problems and news", "d": "To report something that happened.", "e": "There was an accident on the motorway this morning."},
+    {"t": "Comparing then and now", "d": "To show how places or life have changed.", "e": "Fifty years ago there weren't any shopping centres in our town."}
+  ],
+  "forms": [
+    {"k": "+", "f": "There was + singular / uncountable noun; There were + plural noun", "e": "There was a lot of snow last winter."},
+    {"k": "-", "f": "There wasn't (a / any) + noun; There weren't (any) + plural noun", "e": "There weren't any free seats on the train."},
+    {"k": "?", "f": "Was there + a / any + noun? Were there + any + plural noun?", "e": "Was there a good view from your room?"}
+  ],
+  "table": {
+    "head": ["", "Singular / uncountable", "Plural"],
+    "rows": [
+      ["+", "There was a storm.", "There were two storms."],
+      ["-", "There wasn't a storm.", "There weren't any storms."],
+      ["?", "Was there a storm?", "Were there any storms?"],
+      ["Short answer", "Yes, there was. / No, there wasn't.", "Yes, there were. / No, there weren't."]
+    ]
+  },
+  "signals": ["yesterday", "last night", "last year", "ago", "in the past", "when I was a child", "at the party", "How many"],
+  "examples": {
+    "pos": [
+      "There was a power cut in our building last night.",
+      "There were hundreds of people at the festival.",
+      "There was some cake left after the party.",
+      "There were three questions about grammar in the test.",
+      "There was a lovely smell of coffee in the kitchen.",
+      "When my dad was young, there were no mobile phones.",
+      "There was a lot of traffic on the way to work."
+    ],
+    "neg": [
+      "There wasn't a cloud in the sky all day.",
+      "There weren't any taxis at the station.",
+      "There wasn't enough time to finish the exam.",
+      "There weren't many people at the meeting.",
+      "There wasn't any hot water in the hotel.",
+      "There weren't any mistakes in her report.",
+      "There was no signal in the mountains."
+    ],
+    "q": [
+      "Was there a pool at your hotel?",
+      "Were there any interesting talks at the conference?",
+      "How many guests were there at the wedding?",
+      "Was there any food left?",
+      "Were there a lot of tourists in Venice?",
+      "What was there in the box?"
+    ]
+  },
+  "mistakes": [
+    {"w": "There was many people at the party.", "r": "There were many people at the party.", "why": "People is plural, so use there were."},
+    {"w": "There were a big storm last night.", "r": "There was a big storm last night.", "why": "One storm takes there was."},
+    {"w": "It had a lot of people at the concert.", "r": "There were a lot of people at the concert.", "why": "Use there was/were, not it had, for past existence."},
+    {"w": "There is a problem yesterday.", "r": "There was a problem yesterday.", "why": "Yesterday is past, so use there was."},
+    {"w": "There were a lot of traffic.", "r": "There was a lot of traffic.", "why": "Traffic is uncountable, so use there was."},
+    {"w": "There was a hotel near the beach?", "r": "Was there a hotel near the beach?", "why": "In questions, put was before there."},
+    {"w": "Did there be any problems?", "r": "Were there any problems?", "why": "Don't use did with be."},
+    {"w": "There wasn't some bread.", "r": "There wasn't any bread.", "why": "Use any in negatives."},
+    {"w": "How many people there were?", "r": "How many people were there?", "why": "After how many + noun, put were before there."},
+    {"w": "There weren't no seats.", "r": "There weren't any seats.", "why": "Don't use two negatives."},
+    {"w": "Was there any trains on Sunday?", "r": "Were there any trains on Sunday?", "why": "Trains is plural, so use were there."},
+    {"w": "Yes, there were. (answer to 'Was there a lift?')", "r": "Yes, there was.", "why": "The short answer repeats the same verb: was."},
+    {"w": "Their was a mistake in the bill.", "r": "There was a mistake in the bill.", "why": "Their shows possession; use there."},
+    {"w": "At the party was a famous singer.", "r": "At the party there was a famous singer.", "why": "Introduce the new thing with there was."},
+    {"w": "There was a lot of cars on the road.", "r": "There were a lot of cars on the road.", "why": "Cars is plural, so use there were."},
+    {"w": "There had three rooms in the cottage.", "r": "There were three rooms in the cottage.", "why": "Use be, not have, after there."},
+    {"w": "There weren't any money in my wallet.", "r": "There wasn't any money in my wallet.", "why": "Money is uncountable, so use wasn't."},
+    {"w": "Was there a lot of people? Yes, it was.", "r": "Were there a lot of people? Yes, there were.", "why": "People is plural, and short answers repeat there."},
+    {"w": "There didn't was any milk.", "r": "There wasn't any milk.", "why": "The negative is simply wasn't, without did."},
+    {"w": "There were an earthquake in 2023.", "r": "There was an earthquake in 2023.", "why": "An earthquake is singular, so use there was."}
+  ],
+  "tips": [
+    "It is just there is/are moved into the past: is becomes was, are becomes were.",
+    "Check the noun: one thing or uncountable means was, plural means were.",
+    "No did with be: Were there any problems? not Did there be any problems?",
+    "Use it to compare then and now: There was no internet; now there is Wi-Fi everywhere."
+  ],
+  "compare": [
+    {"a": "There is a café on the corner.", "b": "There was a café on the corner.", "n": "There is = it exists now; there was = it existed in the past (maybe not now)."},
+    {"a": "There were lots of people.", "b": "The people were very friendly.", "n": "There were introduces people; the people were describes people we know about."}
+  ],
+  "quiz": [
+    {"q": "There ___ a great band at the party.", "o": ["was", "were", "is", "had"], "a": 0, "why": "One band, past: there was."},
+    {"q": "There ___ lots of children in the park yesterday.", "o": ["was", "is", "were", "had"], "a": 2, "why": "Children is plural, so use were."},
+    {"q": "___ any problems with your flight?", "o": ["Was there", "Did there", "There were", "Were there"], "a": 3, "why": "Problems is plural: were there."},
+    {"q": "There ___ any milk, so I drank black tea.", "o": ["weren't", "wasn't", "didn't", "isn't"], "a": 1, "why": "Milk is uncountable and the time is past: wasn't."},
+    {"q": "Which sentence is correct?", "o": ["There were a lot of rain.", "There was a lot of rain.", "It had a lot of rain.", "There was many rain."], "a": 1, "why": "Rain is uncountable: there was a lot of."},
+    {"q": "How many students ___ at the lecture?", "o": ["were there", "there were", "was there", "did there be"], "a": 0, "why": "How many + noun + were there?"},
+    {"q": "'Was there a TV in the room?' 'No, there ___.'", "o": ["weren't", "didn't", "wasn't", "isn't"], "a": 2, "why": "Short answer: No, there wasn't."},
+    {"q": "Fifty years ago, there ___ any computers in schools.", "o": ["wasn't", "didn't", "isn't", "weren't"], "a": 3, "why": "Computers is plural: weren't."},
+    {"q": "Which question is correct?", "o": ["Did there be a party?", "Was there a party?", "There was a party?", "Were there a party?"], "a": 1, "why": "Was there + a + singular noun?"},
+    {"q": "There ___ an accident on the main road this morning.", "o": ["was", "were", "had", "did"], "a": 0, "why": "One accident: there was."},
+    {"q": "There ___ no tickets left for the show.", "o": ["was", "had", "were", "did"], "a": 2, "why": "Tickets is plural: there were no."},
+    {"q": "'Were there any good shops?' 'Yes, there ___.'", "o": ["was", "had", "did", "were"], "a": 3, "why": "Short answer: Yes, there were."},
+    {"q": "Which sentence is correct?", "o": ["There was a lot of cars.", "There were a lot of cars.", "There were a lot of traffic.", "It had a lot of cars."], "a": 1, "why": "Cars is plural: there were."},
+    {"q": "___ a lift in the old building?", "o": ["Was there", "Were there", "Did there", "There was"], "a": 0, "why": "A lift is singular: was there."},
+    {"q": "There ___ enough chairs for everyone.", "o": ["wasn't", "didn't", "weren't", "isn't"], "a": 2, "why": "Chairs is plural: weren't."},
+    {"q": "Last week there ___ a strike, so the trains stopped.", "o": ["were", "is", "had", "was"], "a": 3, "why": "A strike is singular and past."},
+    {"q": "There ___ some interesting people at the dinner.", "o": ["were", "was", "had", "is"], "a": 0, "why": "People is plural: there were."},
+    {"q": "Which sentence talks about the past?", "o": ["There's a lot of snow.", "There was a lot of snow.", "There will be snow.", "Is there snow?"], "a": 1, "why": "There was is the past form."},
+    {"q": "What ___ in the box? A new phone!", "o": ["were there", "had it", "was there", "there was"], "a": 2, "why": "What + was there? for one unknown thing."},
+    {"q": "There ___ any furniture in the new flat when we moved in.", "o": ["weren't", "didn't", "isn't", "wasn't"], "a": 3, "why": "Furniture is uncountable: wasn't."}
+  ],
+  "video": {
+    "hook": "Can you describe your best party ever in just one sentence? Start with 'There was...' and watch the magic.",
+    "story": "Grandpa sits by the fire. 'When I was a boy, there was one TV in the whole village, and there were fifty kids in front of it!' The kids gasp. 'There weren't any phones?' 'No phones, no internet... but there was a lot of fun!' One TV, was. Fifty kids, were.",
+    "mnemonic": "One was, more were: back in time, keep the pair.",
+    "outro": "Telling a story? There was one, there were many, and the past comes alive."
+  }
+}

@@ -1,0 +1,479 @@
+{
+  "id": "otherwise-or-else",
+  "title": "Otherwise / or else",
+  "level": "B2",
+  "cat": "Conditionals",
+  "summary": "Otherwise and or else mean 'if not': they introduce the result that will happen, or would have happened, if the first situation is not true.",
+  "teacher": [
+    "Every day you give warnings and reasons: 'Leave now, or you'll miss the bus.' 'Wear a coat, otherwise you'll freeze.' These little words, otherwise and or else, are hidden conditionals. They let you say 'if you don't do this, that will happen' without building a full if-sentence. Natives use them constantly at work, at home and in emails, so mastering them makes your English faster and more natural.",
+    "So what do they mean? Both mean 'if not' or 'if that doesn't happen'. 'Save your file, otherwise you might lose it' means 'If you don't save your file, you might lose it.' They can also look back at the past: 'I had an umbrella; otherwise I would have got soaked' means 'If I hadn't had an umbrella, I would have got soaked.' Or else is more informal and can even stand alone as a threat: 'Tidy your room, or else!'",
+    "Here's how to build them. Put the condition first, usually as an instruction or a fact. Then add otherwise or or else, then the result. For future results use will, might or could: 'Book now, otherwise there won't be any seats.' For unreal present results use would: 'He loves his job; otherwise he would leave.' For unreal past results use would have + participle: 'We left early; or else we would have been stuck in traffic.' Otherwise is an adverb, so in writing you often see a semicolon or full stop before it.",
+    "Some tricky points. First, don't use 'if' after otherwise: 'otherwise if you don't...' doubles the meaning. Second, otherwise has other meanings too: 'in other ways' ('The hotel was noisy, but otherwise perfect') and 'differently' ('I think otherwise'). Or else usually connects two clauses directly, and it is rarely used at the very start of a sentence. In formal writing, 'otherwise' is the safer choice; in conversation, 'or else' and simply 'or' are very common.",
+    "Here is a fun practice idea: write five warnings for a younger brother, a colleague or a new student using otherwise and or else. 'Back up your phone, otherwise you'll lose your photos.' Real, useful, and you'll remember the grammar because you'll remember the advice. Well done for getting this far, otherwise you wouldn't be reading this!"
+  ],
+  "uses": [
+    {
+      "t": "Warning about a future result",
+      "d": "If the first thing doesn't happen, this will happen.",
+      "e": "Charge your phone, otherwise it'll die during the trip."
+    },
+    {
+      "t": "Unreal present result",
+      "d": "Explains why a present situation is as it is.",
+      "e": "She has a car; otherwise she'd have to take two buses to work."
+    },
+    {
+      "t": "Unreal past result",
+      "d": "Shows what would have happened in the past.",
+      "e": "We checked the weather; otherwise we would have gone hiking in the storm."
+    },
+    {
+      "t": "Threat with or else",
+      "d": "Informal; can stand alone at the end.",
+      "e": "Give me back my charger, or else!"
+    },
+    {
+      "t": "Otherwise = in other ways",
+      "d": "A different meaning: apart from that.",
+      "e": "The food was a bit salty, but otherwise the meal was excellent."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Instruction / fact + otherwise / or else + result (will / would / would have)",
+      "e": "Hurry up, or else we'll miss the start of the film."
+    },
+    {
+      "k": "-",
+      "f": "Instruction / fact + otherwise / or else + negative result",
+      "e": "Write the address down, otherwise you won't remember it."
+    },
+    {
+      "k": "?",
+      "f": "Question + otherwise? / Otherwise, + question?",
+      "e": "Why do I need to register? What will happen otherwise?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "Time",
+      "Example"
+    ],
+    "rows": [
+      [
+        "will / might",
+        "Real future",
+        "Study hard, otherwise you'll fail."
+      ],
+      [
+        "would",
+        "Unreal present",
+        "I'm busy; otherwise I'd come."
+      ],
+      [
+        "would have",
+        "Unreal past",
+        "I set an alarm; otherwise I'd have overslept."
+      ],
+      [
+        "or else!",
+        "Informal threat",
+        "Stop that, or else!"
+      ]
+    ]
+  },
+  "signals": [
+    "otherwise",
+    "or else",
+    "or",
+    "if not",
+    "unless",
+    "in case",
+    "you'd better",
+    "make sure"
+  ],
+  "examples": {
+    "pos": [
+      "Book your tickets early, otherwise they'll be much more expensive.",
+      "Put some sun cream on, or else you'll get burned.",
+      "I'm on a tight budget; otherwise I'd buy the new laptop.",
+      "Luckily, Sara called me; otherwise I would have forgotten the meeting.",
+      "Add the password to your notes, or else you might get locked out.",
+      "The flat is small, but otherwise it's perfect for us.",
+      "We need to leave by six, otherwise we'll hit the rush hour."
+    ],
+    "neg": [
+      "Write it in your calendar, otherwise you won't remember.",
+      "Turn the oven down, or else the cake won't rise properly.",
+      "He has a scholarship; otherwise he couldn't afford the course.",
+      "I took a taxi; otherwise I wouldn't have arrived on time.",
+      "Speak up in the meeting, or else nobody will hear your ideas.",
+      "Keep the receipt, otherwise the shop won't give you a refund.",
+      "They stopped for petrol; otherwise they wouldn't have reached the coast."
+    ],
+    "q": [
+      "Why should I back up my phone? What will happen otherwise?",
+      "We need to leave by seven, or else we'll be late, won't we?",
+      "Did you set an alarm? Otherwise, how will you wake up on time?",
+      "Thank goodness you came. What would I have done otherwise?",
+      "Shouldn't we book a table? Otherwise, where will we eat?",
+      "She has a part-time job, but how would she pay her rent otherwise?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "Hurry, otherwise if you don't, you'll be late.",
+      "r": "Hurry, otherwise you'll be late.",
+      "why": "Otherwise already means 'if not'; don't add another if-clause."
+    },
+    {
+      "w": "I had a map; otherwise I would get lost.",
+      "r": "I had a map; otherwise I would have got lost.",
+      "why": "An unreal past result needs would have + participle."
+    },
+    {
+      "w": "I'm busy; otherwise I will come.",
+      "r": "I'm busy; otherwise I would come.",
+      "why": "An unreal present result needs would."
+    },
+    {
+      "w": "Take a coat, otherwise you would be cold.",
+      "r": "Take a coat, otherwise you'll be cold.",
+      "why": "A real future warning uses will."
+    },
+    {
+      "w": "Save your work, otherwise you lose it.",
+      "r": "Save your work, otherwise you'll lose it.",
+      "why": "The result is in the future, so use will or might."
+    },
+    {
+      "w": "Study hard or otherwise you fail.",
+      "r": "Study hard, otherwise you'll fail.",
+      "why": "Use otherwise or or else, not 'or otherwise', and add will."
+    },
+    {
+      "w": "Or else take your umbrella, you'll get wet.",
+      "r": "Take your umbrella, or else you'll get wet.",
+      "why": "Or else comes between the condition and the result."
+    },
+    {
+      "w": "Leave now, unless you'll miss the train.",
+      "r": "Leave now, otherwise you'll miss the train.",
+      "why": "Unless doesn't work here; use otherwise or or else."
+    },
+    {
+      "w": "She studied hard; otherwise she will have failed.",
+      "r": "She studied hard; otherwise she would have failed.",
+      "why": "Unreal past: would have, not will have."
+    },
+    {
+      "w": "Be careful, otherwise you might to fall.",
+      "r": "Be careful, otherwise you might fall.",
+      "why": "After might, use the base verb."
+    },
+    {
+      "w": "Call her, or else she would worry.",
+      "r": "Call her, or else she'll worry.",
+      "why": "A real future consequence uses will."
+    },
+    {
+      "w": "The hotel was dirty, but otherwise was great.",
+      "r": "The hotel was dirty, but otherwise it was great.",
+      "why": "The clause after otherwise needs a subject."
+    },
+    {
+      "w": "He wears glasses; otherwise he can't saw anything.",
+      "r": "He wears glasses; otherwise he can't see anything.",
+      "why": "After can't, use the base verb."
+    },
+    {
+      "w": "Wear a helmet, otherwise you'd hurt yourself.",
+      "r": "Wear a helmet, otherwise you might hurt yourself.",
+      "why": "A real warning about the future uses will or might."
+    },
+    {
+      "w": "I remembered the code; or else we would stay outside.",
+      "r": "I remembered the code; or else we would have stayed outside.",
+      "why": "A past situation needs would have + participle."
+    },
+    {
+      "w": "Otherwise you hurry, we'll be late.",
+      "r": "Hurry, otherwise we'll be late.",
+      "why": "Otherwise introduces the result, not the condition."
+    },
+    {
+      "w": "Drink water, otherwise you will getting a headache.",
+      "r": "Drink water, otherwise you will get a headache.",
+      "why": "Will + base verb."
+    },
+    {
+      "w": "I have a job; otherwise I would can't pay rent.",
+      "r": "I have a job; otherwise I couldn't pay the rent.",
+      "why": "Use couldn't, not would can't."
+    },
+    {
+      "w": "Turn off the tap or else the floor would flood.",
+      "r": "Turn off the tap, or else the floor will flood.",
+      "why": "A real future result uses will."
+    },
+    {
+      "w": "We left early, otherwise we would of missed it.",
+      "r": "We left early; otherwise we would have missed it.",
+      "why": "Would have, never would of."
+    }
+  ],
+  "tips": [
+    "Read otherwise and or else as 'if not' and the meaning becomes clear.",
+    "Instruction now + otherwise + will. Fact now + otherwise + would. Past fact + otherwise + would have.",
+    "Or else is chatty; otherwise is safe for essays and emails.",
+    "Never add 'if' after otherwise: it already contains the condition.",
+    "Remember the second meaning: 'but otherwise' = 'apart from that'."
+  ],
+  "compare": [
+    {
+      "a": "Leave now, otherwise you'll be late.",
+      "b": "If you don't leave now, you'll be late.",
+      "n": "Same meaning; otherwise is shorter and more natural in speech."
+    },
+    {
+      "a": "Hurry, or else you'll miss it.",
+      "b": "Hurry unless you want to miss it.",
+      "n": "Or else introduces the result; unless introduces a condition."
+    },
+    {
+      "a": "Take a map, otherwise you'll get lost.",
+      "b": "The room was small, but otherwise fine.",
+      "n": "Otherwise = if not, versus otherwise = in other ways."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Set an alarm, ___ you'll oversleep.",
+      "o": [
+        "unless",
+        "otherwise",
+        "if",
+        "so that"
+      ],
+      "a": 1,
+      "why": "Otherwise = if you don't."
+    },
+    {
+      "q": "I was ill; otherwise I ___ to the party.",
+      "o": [
+        "will come",
+        "would come",
+        "would have come",
+        "came"
+      ],
+      "a": 2,
+      "why": "Unreal past result: would have + participle."
+    },
+    {
+      "q": "She lives near the office; otherwise she ___ a car.",
+      "o": [
+        "would need",
+        "will need",
+        "needs",
+        "would have needed"
+      ],
+      "a": 0,
+      "why": "Unreal present result: would + base verb."
+    },
+    {
+      "q": "Hurry up, ___ else we'll miss the bus.",
+      "o": [
+        "and",
+        "but",
+        "so",
+        "or"
+      ],
+      "a": 3,
+      "why": "The phrase is or else."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Call me, otherwise if not I'll worry.",
+        "Call me, otherwise I'll worry.",
+        "Otherwise call me, I'll worry.",
+        "Call me, otherwise I worried."
+      ],
+      "a": 1,
+      "why": "Instruction + otherwise + will."
+    },
+    {
+      "q": "Keep your passport safe, otherwise you ___ able to fly.",
+      "o": [
+        "won't be",
+        "wouldn't have been",
+        "aren't",
+        "weren't"
+      ],
+      "a": 0,
+      "why": "A real future warning: will/won't."
+    },
+    {
+      "q": "The film was a bit long, but ___ it was brilliant.",
+      "o": [
+        "or else",
+        "unless",
+        "otherwise",
+        "instead"
+      ],
+      "a": 2,
+      "why": "Otherwise here means 'in other ways'."
+    },
+    {
+      "q": "We had GPS; ___ we would have got lost.",
+      "o": [
+        "unless",
+        "so",
+        "however",
+        "otherwise"
+      ],
+      "a": 3,
+      "why": "Otherwise = if we hadn't had GPS."
+    },
+    {
+      "q": "Which word can stand alone as an informal threat at the end?",
+      "o": [
+        "Otherwise!",
+        "Unless!",
+        "Or else!",
+        "If not!"
+      ],
+      "a": 2,
+      "why": "'..., or else!' is a common threat."
+    },
+    {
+      "q": "Turn the music down, or else the neighbours ___.",
+      "o": [
+        "will complain",
+        "would have complained",
+        "complained",
+        "complaining"
+      ],
+      "a": 0,
+      "why": "Future warning with will."
+    },
+    {
+      "q": "He works two jobs; otherwise he ___ pay his rent.",
+      "o": [
+        "can't",
+        "couldn't",
+        "won't",
+        "couldn't have"
+      ],
+      "a": 1,
+      "why": "Unreal present: couldn't + base verb."
+    },
+    {
+      "q": "Otherwise has the same meaning as ___ in: 'Take a jacket, otherwise you'll be cold.'",
+      "o": [
+        "if you take one",
+        "because",
+        "if you don't",
+        "although"
+      ],
+      "a": 2,
+      "why": "Otherwise = if not."
+    },
+    {
+      "q": "Luckily I checked the date; otherwise I ___ the exam.",
+      "o": [
+        "would miss",
+        "will miss",
+        "missed",
+        "would have missed"
+      ],
+      "a": 3,
+      "why": "Past situation: would have + participle."
+    },
+    {
+      "q": "Which sentence is NOT correct?",
+      "o": [
+        "Eat something, or else you'll faint.",
+        "Eat something, otherwise you'll faint.",
+        "Otherwise eat something, you'll faint.",
+        "Eat something, or you'll faint."
+      ],
+      "a": 2,
+      "why": "Otherwise must come before the result, not the instruction."
+    },
+    {
+      "q": "Wear gloves, otherwise your hands ___ freeze.",
+      "o": [
+        "might",
+        "would have",
+        "had",
+        "were"
+      ],
+      "a": 0,
+      "why": "Might + base verb for a possible future result."
+    },
+    {
+      "q": "I'm allergic to cats; otherwise I ___ one.",
+      "o": [
+        "will adopt",
+        "would adopt",
+        "adopted",
+        "would have adopted"
+      ],
+      "a": 1,
+      "why": "Unreal present: would + base verb."
+    },
+    {
+      "q": "Which is the most formal choice for an essay?",
+      "o": [
+        "or else",
+        "or",
+        "otherwise",
+        "else"
+      ],
+      "a": 2,
+      "why": "Otherwise is neutral to formal."
+    },
+    {
+      "q": "Make a backup, ___ you could lose everything.",
+      "o": [
+        "unless",
+        "because",
+        "although",
+        "or else"
+      ],
+      "a": 3,
+      "why": "Or else = if not."
+    },
+    {
+      "q": "They booked early; otherwise the hotel ___ full.",
+      "o": [
+        "would have been",
+        "will be",
+        "is",
+        "would be being"
+      ],
+      "a": 0,
+      "why": "Unreal past result."
+    },
+    {
+      "q": "'Please water the plants, ___ they'll die.'",
+      "o": [
+        "so",
+        "otherwise",
+        "unless",
+        "if"
+      ],
+      "a": 1,
+      "why": "Otherwise introduces the negative consequence."
+    }
+  ],
+  "video": {
+    "hook": "One word can replace a whole if-sentence. Want to know which?",
+    "story": "Every morning, a mother penguin gives her chick the same speech: 'Eat your fish, otherwise you'll be hungry. Stay near the group, or else the seals will get you.' One day the chick ignores her and wanders off. A seal appears! He waddles back just in time. 'I stayed close at the end,' he gasps, 'otherwise I would have been lunch!'",
+    "mnemonic": "Otherwise = if not. Say it twice and it's never forgot.",
+    "outro": "Do it now, otherwise... you know what happens. Or else means the same!"
+  }
+}

@@ -1,0 +1,480 @@
+{
+  "id": "present-continuous",
+  "title": "Present Continuous",
+  "level": "A1",
+  "cat": "Tenses",
+  "summary": "The Present Continuous (am/is/are + verb-ing) describes actions happening now, temporary situations, changes in progress and fixed future arrangements.",
+  "teacher": [
+    "Your phone rings. 'Hi! What are you doing?' 'I'm cooking dinner.' 'I'm sitting on the bus.' 'I'm working on a report.' Whenever you describe what is happening at this moment, you need the Present Continuous. It's the tense of live action, like a camera filming your life right now. You will use it on the phone, in messages, and every time you describe a picture in an exam.",
+    "So what does it mean? First, actions in progress now: 'Look! It's snowing.' Second, temporary situations around now, even if not this second: 'I'm reading a great book this week.' 'She's staying with her cousin until Friday.' Third, changing or developing situations: 'Prices are going up.' 'Your English is getting better.' And fourth, fixed plans for the future: 'I'm meeting Sara tomorrow at six.'",
+    "Building it takes two pieces. First, the right form of be: I am, he/she/it is, you/we/they are. Second, the main verb + -ing: 'I am working', 'They are playing'. In speech we contract: I'm, he's, they're. For negatives, add not: 'She isn't listening.' 'We aren't going.' For questions, move be to the front: 'Are you coming?' 'What is he doing?' Short answers: 'Yes, I am.' 'No, she isn't.'",
+    "Now the spelling and the traps. Verbs ending in -e lose it: make, making. Short verbs with consonant-vowel-consonant double the last letter: sit, sitting; run, running; stop, stopping. Verbs ending in -ie change to -y: lie, lying; die, dying. The biggest mistake is forgetting be: 'I working' is wrong; you need 'I am working'. Also, some verbs, called stative verbs, such as know, like, want and believe, don't normally use this tense: 'I know', not 'I'm knowing'.",
+    "Here's a fun practice idea: stand at your window or look at a photo and describe everything that's happening. 'A man is walking his dog. Two kids are laughing. It's starting to rain.' You'll train your brain to think in this tense. You are making great progress, and right now you are learning something really useful!"
+  ],
+  "uses": [
+    {
+      "t": "Actions happening now",
+      "d": "Things in progress at the moment of speaking.",
+      "e": "Shh! The baby is sleeping."
+    },
+    {
+      "t": "Temporary situations",
+      "d": "Situations around now that will not last for ever.",
+      "e": "I'm working from home this month."
+    },
+    {
+      "t": "Changing situations",
+      "d": "Trends and things that are developing.",
+      "e": "The city is becoming more expensive."
+    },
+    {
+      "t": "Future arrangements",
+      "d": "Fixed plans with a time and place.",
+      "e": "We're flying to Rome on Saturday."
+    },
+    {
+      "t": "Annoying habits (with always)",
+      "d": "Repeated actions that irritate the speaker.",
+      "e": "He's always leaving his socks on the floor!"
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Subject + am / is / are + verb-ing",
+      "e": "They're watching a football match."
+    },
+    {
+      "k": "-",
+      "f": "Subject + am not / isn't / aren't + verb-ing",
+      "e": "She isn't answering her phone."
+    },
+    {
+      "k": "?",
+      "f": "Am / Is / Are + subject + verb-ing?",
+      "e": "Are you listening to me?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "I",
+      "he / she / it",
+      "you / we / they"
+    ],
+    "rows": [
+      [
+        "+",
+        "I'm working",
+        "she's working",
+        "they're working"
+      ],
+      [
+        "-",
+        "I'm not working",
+        "she isn't working",
+        "they aren't working"
+      ],
+      [
+        "?",
+        "Am I working?",
+        "Is she working?",
+        "Are they working?"
+      ],
+      [
+        "Short answer",
+        "Yes, I am. / No, I'm not.",
+        "Yes, she is. / No, she isn't.",
+        "Yes, they are. / No, they aren't."
+      ]
+    ]
+  },
+  "signals": [
+    "now",
+    "right now",
+    "at the moment",
+    "currently",
+    "today",
+    "this week",
+    "Look!",
+    "Listen!",
+    "these days",
+    "tonight"
+  ],
+  "examples": {
+    "pos": [
+      "I'm writing an email to my manager right now.",
+      "Look! The children are building a snowman.",
+      "My brother is studying for his final exams this month.",
+      "The number of electric cars is growing fast.",
+      "We're having a barbecue on Sunday. Do you want to come?",
+      "She's wearing a beautiful blue dress today.",
+      "Listen! Someone is knocking at the door."
+    ],
+    "neg": [
+      "I'm not feeling very well today.",
+      "He isn't working at the moment; he's on holiday.",
+      "They aren't watching TV; they're playing a board game.",
+      "It isn't raining any more, so let's go out.",
+      "We aren't going to the party tonight.",
+      "My laptop isn't charging. I think the cable is broken.",
+      "You aren't listening to a word I'm saying!"
+    ],
+    "q": [
+      "What are you doing at the moment?",
+      "Is it still raining outside?",
+      "Are your parents staying with you this week?",
+      "Why is the baby crying?",
+      "Who are you talking to on the phone?",
+      "Are you coming to the meeting this afternoon?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "I working now.",
+      "r": "I'm working now.",
+      "why": "Don't forget the verb be: am, is or are."
+    },
+    {
+      "w": "She is work at the moment.",
+      "r": "She is working at the moment.",
+      "why": "The main verb needs -ing."
+    },
+    {
+      "w": "They is playing football.",
+      "r": "They are playing football.",
+      "why": "Use are with they."
+    },
+    {
+      "w": "He's siting on the sofa.",
+      "r": "He's sitting on the sofa.",
+      "why": "Sit doubles the t: sitting."
+    },
+    {
+      "w": "I'm makeing a cake.",
+      "r": "I'm making a cake.",
+      "why": "Drop the final -e: making."
+    },
+    {
+      "w": "You are listen to music?",
+      "r": "Are you listening to music?",
+      "why": "Put be first and add -ing."
+    },
+    {
+      "w": "What you are doing?",
+      "r": "What are you doing?",
+      "why": "Wh-word + be + subject + verb-ing."
+    },
+    {
+      "w": "I'm knowing the answer.",
+      "r": "I know the answer.",
+      "why": "Know is a stative verb; it doesn't use -ing."
+    },
+    {
+      "w": "She don't working today.",
+      "r": "She isn't working today.",
+      "why": "Make the negative with be + not."
+    },
+    {
+      "w": "The dog is lieing on the floor.",
+      "r": "The dog is lying on the floor.",
+      "why": "-ie changes to -y: lying."
+    },
+    {
+      "w": "I'm not liking this film.",
+      "r": "I don't like this film.",
+      "why": "Like is usually stative: use the Present Simple."
+    },
+    {
+      "w": "Look! It snows.",
+      "r": "Look! It's snowing.",
+      "why": "For something happening now, use the Present Continuous."
+    },
+    {
+      "w": "We're swiming in the lake.",
+      "r": "We're swimming in the lake.",
+      "why": "Swim doubles the m: swimming."
+    },
+    {
+      "w": "Are they come tonight?",
+      "r": "Are they coming tonight?",
+      "why": "After are, use verb-ing."
+    },
+    {
+      "w": "He is studing English.",
+      "r": "He is studying English.",
+      "why": "Keep the y: studying."
+    },
+    {
+      "w": "'Are you busy?' 'Yes, I'm.'",
+      "r": "'Are you busy?' 'Yes, I am.'",
+      "why": "Don't contract positive short answers."
+    },
+    {
+      "w": "I'm wanting a coffee.",
+      "r": "I want a coffee.",
+      "why": "Want is a stative verb."
+    },
+    {
+      "w": "Is she cooking? No, she not.",
+      "r": "Is she cooking? No, she isn't.",
+      "why": "The short answer needs isn't."
+    },
+    {
+      "w": "My mother cooks dinner now.",
+      "r": "My mother is cooking dinner now.",
+      "why": "Now signals the Present Continuous."
+    },
+    {
+      "w": "Why the baby is crying?",
+      "r": "Why is the baby crying?",
+      "why": "Put is before the subject in questions."
+    }
+  ],
+  "tips": [
+    "Two pieces, always: BE + -ING. If one is missing, the sentence is broken.",
+    "Signal words like now, Look!, Listen! and at the moment shout 'Present Continuous!'",
+    "Stative verbs (know, like, want, need, believe) normally stay in the Present Simple.",
+    "Double the last letter for short CVC verbs: sit, sitting; run, running; shop, shopping."
+  ],
+  "compare": [
+    {
+      "a": "I'm reading a book about space.",
+      "b": "I read a book every month.",
+      "n": "Present Continuous = in progress or temporary; Present Simple = habit."
+    },
+    {
+      "a": "I'm meeting Ali at 5 tomorrow.",
+      "b": "The train leaves at 5 tomorrow.",
+      "n": "Personal arrangement versus a timetable."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Listen! Someone ___ the piano.",
+      "o": [
+        "plays",
+        "is playing",
+        "play",
+        "playing"
+      ],
+      "a": 1,
+      "why": "Listen! signals an action happening now."
+    },
+    {
+      "q": "I ___ dinner at the moment.",
+      "o": [
+        "am cooking",
+        "cooking",
+        "cook",
+        "is cooking"
+      ],
+      "a": 0,
+      "why": "I + am + verb-ing."
+    },
+    {
+      "q": "They ___ TV right now.",
+      "o": [
+        "is watching",
+        "watching",
+        "watches",
+        "are watching"
+      ],
+      "a": 3,
+      "why": "They + are + verb-ing."
+    },
+    {
+      "q": "Which spelling is correct?",
+      "o": [
+        "runing",
+        "runeing",
+        "running",
+        "runnning"
+      ],
+      "a": 2,
+      "why": "Run doubles the n."
+    },
+    {
+      "q": "___ you coming to the party?",
+      "o": [
+        "Do",
+        "Are",
+        "Is",
+        "Does"
+      ],
+      "a": 1,
+      "why": "Questions in this tense start with be."
+    },
+    {
+      "q": "She ___ her phone. It's in her bag.",
+      "o": [
+        "isn't using",
+        "doesn't using",
+        "not using",
+        "aren't using"
+      ],
+      "a": 0,
+      "why": "She + isn't + verb-ing."
+    },
+    {
+      "q": "What ___ he doing?",
+      "o": [
+        "are",
+        "does",
+        "is",
+        "do"
+      ],
+      "a": 2,
+      "why": "He + is."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "I'm knowing her well.",
+        "I know her well.",
+        "I knowing her well.",
+        "I am know her well."
+      ],
+      "a": 1,
+      "why": "Know is stative: Present Simple."
+    },
+    {
+      "q": "Prices ___ every month.",
+      "o": [
+        "going up",
+        "is going up",
+        "goes up are",
+        "are going up"
+      ],
+      "a": 3,
+      "why": "A changing situation; plural subject: are."
+    },
+    {
+      "q": "'Is it raining?' 'No, it ___.'",
+      "o": [
+        "isn't",
+        "doesn't",
+        "not",
+        "aren't"
+      ],
+      "a": 0,
+      "why": "Short answer: it isn't."
+    },
+    {
+      "q": "Which spelling is correct?",
+      "o": [
+        "lieing",
+        "lying",
+        "liing",
+        "lyeing"
+      ],
+      "a": 1,
+      "why": "-ie becomes -y: lying."
+    },
+    {
+      "q": "We ___ to Paris next Friday. We have the tickets.",
+      "o": [
+        "flies",
+        "flying",
+        "are flying",
+        "is flying"
+      ],
+      "a": 2,
+      "why": "A fixed future arrangement."
+    },
+    {
+      "q": "Look! The bus ___.",
+      "o": [
+        "comes",
+        "come",
+        "is coming",
+        "coming"
+      ],
+      "a": 2,
+      "why": "Look! signals now."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Why you are laughing?",
+        "Why are you laughing?",
+        "Why do you laughing?",
+        "Why you laughing are?"
+      ],
+      "a": 1,
+      "why": "Wh-word + be + subject + verb-ing."
+    },
+    {
+      "q": "I ___ at my aunt's house this week while my flat is being repaired.",
+      "o": [
+        "stays",
+        "is staying",
+        "am staying",
+        "staying"
+      ],
+      "a": 2,
+      "why": "A temporary situation."
+    },
+    {
+      "q": "He ___ to music. He's doing his homework.",
+      "o": [
+        "isn't listening",
+        "doesn't listen",
+        "not listen",
+        "isn't listen"
+      ],
+      "a": 0,
+      "why": "Isn't + verb-ing for now."
+    },
+    {
+      "q": "Which sentence describes an action now?",
+      "o": [
+        "She works in a bank.",
+        "She worked yesterday.",
+        "She will work tomorrow.",
+        "She is working in the garden."
+      ],
+      "a": 3,
+      "why": "Be + -ing = in progress now."
+    },
+    {
+      "q": "'Are you sleeping?' 'Yes, I ___.'",
+      "o": [
+        "'m",
+        "do",
+        "sleep",
+        "am"
+      ],
+      "a": 3,
+      "why": "Positive short answers aren't contracted."
+    },
+    {
+      "q": "My sister ___ a lot of coffee these days.",
+      "o": [
+        "is drinking",
+        "drinking",
+        "are drinking",
+        "drink"
+      ],
+      "a": 0,
+      "why": "These days = a temporary situation."
+    },
+    {
+      "q": "Which spelling is correct?",
+      "o": [
+        "writting",
+        "writeing",
+        "wrriting",
+        "writing"
+      ],
+      "a": 3,
+      "why": "Drop the -e: writing."
+    }
+  ],
+  "video": {
+    "hook": "Grab your phone and press record. Everything you film right now needs one tense. Which one?",
+    "story": "A news reporter is live on TV: 'I'm standing in the town square. People are dancing. A dog is chasing a pigeon. Oh no, it's starting to rain!' Every sentence is live action: am, is or are plus -ing. The moment she stops filming, the action is over. Live camera, live tense.",
+    "mnemonic": "BE plus -ING: the live action thing!",
+    "outro": "Am, is, are plus -ing: your live camera on the world. Now go and describe what's happening!"
+  }
+}

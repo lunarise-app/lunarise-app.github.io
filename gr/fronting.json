@@ -1,0 +1,497 @@
+{
+  "id": "fronting",
+  "title": "Fronting",
+  "level": "C1",
+  "cat": "Advanced & emphasis",
+  "summary": "Fronting moves an object, complement, adverbial or verb phrase to the start of a sentence to create emphasis, contrast or smooth links between ideas: That film I'll never forget.",
+  "teacher": [
+    "In English, the usual order is subject, verb, then everything else. But skilled speakers and writers sometimes break that order on purpose. 'I can handle the cooking, but the washing-up I refuse to do.' 'Strange as it may seem, I actually enjoy exams.' 'Into the room walked the president.' This is fronting: moving an element to the beginning of the sentence for emphasis, contrast or style. It's subtle, elegant and very C1.",
+    "Why front something? First, for contrast: 'Coffee I can live without; chocolate I cannot.' Second, to link back to what was just said, so the sentence flows: 'We visited three museums. The last one I found particularly moving.' Third, for drama and description, especially with place and movement: 'Down came the rain.' 'On the hill stood an old castle.' Fourth, in concessive structures: 'Hard as he tried, he couldn't open the jar.'",
+    "There are several patterns. Fronted object or complement, with normal order afterwards: 'That decision I will never understand.' 'Brilliant, the concert was.' Fronted adverbial of place or direction, often with full inversion of the subject and an intransitive verb: 'Here comes the bus.' 'Round the corner came a huge lorry.' Note: if the subject is a pronoun, no inversion: 'Here it comes.' Concessive fronting with as or though: 'Tired as she was, she kept working.' And fronted verb phrases: 'I promised to finish it, and finish it I will.'",
+    "Watch the traps. Don't invert with an auxiliary after fronted objects: 'That film did I never forget' is wrong. With place inversion, only use simple intransitive verbs like be, come, go, stand, lie, sit: 'On the table lay a letter', not 'On the table read a man a book.' In concessive fronting, use as or though, not although, and no article before the adjective or noun: 'Child as he was', not 'A child as he was'. Fronting is also mostly a written and rhetorical device; overuse makes speech sound odd.",
+    "To practise, read a paragraph from a quality novel or newspaper and underline any sentence that doesn't start with its subject. Ask yourself why the writer fronted that element. Then try it in your own writing: one fronted object for contrast, one place inversion for description and one 'adjective + as + subject + verb' for concession. Hard as it may seem at first, fronting will soon become one of your favourite stylistic tools!"
+  ],
+  "uses": [
+    {
+      "t": "Fronted object for contrast",
+      "d": "Puts an object first to contrast it with another.",
+      "e": "Football I can watch for hours; tennis bores me."
+    },
+    {
+      "t": "Fronted object for linking",
+      "d": "Connects to the previous sentence by putting known information first.",
+      "e": "We received forty applications. Most of them we rejected immediately."
+    },
+    {
+      "t": "Place / direction + inversion",
+      "d": "Describes scenes dramatically with intransitive verbs like come, stand, lie.",
+      "e": "At the end of the garden stood an ancient oak tree."
+    },
+    {
+      "t": "Concession with as / though",
+      "d": "Adjective / adverb / noun + as/though + subject + verb means 'although'.",
+      "e": "Expensive as it was, the course changed my life."
+    },
+    {
+      "t": "Fronted verb phrase",
+      "d": "Repeats a verb for strong confirmation.",
+      "e": "They told him he'd never win, but win he did."
+    },
+    {
+      "t": "Fronted complement",
+      "d": "Emphasises a quality or description, often in speech.",
+      "e": "Lovely people, my new neighbours are."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Object/complement + subject + verb / Adverbial of place + intransitive verb + noun subject",
+      "e": "Out of the cave flew hundreds of bats."
+    },
+    {
+      "k": "-",
+      "f": "Fronted object + subject + negative verb",
+      "e": "That kind of behaviour I will not accept."
+    },
+    {
+      "k": "?",
+      "f": "Fronting is rare in questions; it appears inside embedded clauses or with tags",
+      "e": "Strange as it sounds, you really enjoy cleaning, don't you?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "Normal order",
+      "Fronted"
+    ],
+    "rows": [
+      [
+        "Object",
+        "I'll never forget that day.",
+        "That day I'll never forget."
+      ],
+      [
+        "Complement",
+        "The food was amazing.",
+        "Amazing, the food was."
+      ],
+      [
+        "Place + inversion",
+        "An old man sat on the bench.",
+        "On the bench sat an old man."
+      ],
+      [
+        "Direction + inversion",
+        "The rain came down.",
+        "Down came the rain."
+      ],
+      [
+        "Pronoun subject",
+        "It comes here.",
+        "Here it comes. (no inversion)"
+      ],
+      [
+        "Concession",
+        "Although he was tired, ...",
+        "Tired as he was, ..."
+      ],
+      [
+        "Verb phrase",
+        "I said I'd win, and I won.",
+        "I said I'd win, and win I did."
+      ]
+    ]
+  },
+  "signals": [
+    "Here comes",
+    "There goes",
+    "On the ... stood",
+    "Into the ... walked",
+    "Down came",
+    "adjective + as + subject",
+    "and + verb + subject + did"
+  ],
+  "examples": {
+    "pos": [
+      "Some of his ideas I agree with completely.",
+      "Into the classroom walked a tall man with a guitar.",
+      "Here comes our taxi at last.",
+      "Beside the lake stood a small wooden cabin.",
+      "Cold as it was, the children insisted on swimming.",
+      "She said she would finish the marathon, and finish it she did.",
+      "The first chapter I found slow, but the rest was gripping."
+    ],
+    "neg": [
+      "That kind of rudeness I simply won't tolerate.",
+      "Horror films I can't watch alone.",
+      "Hard as we tried, we couldn't persuade him to stay.",
+      "Spicy food my children won't touch.",
+      "Much as I like her, I don't trust her with money.",
+      "Why he left, nobody really knows.",
+      "His name I can't remember, but his face I'll never forget."
+    ],
+    "q": [
+      "Hard as it may be, can you try to forgive him?",
+      "Brilliant as the plan sounds, will it actually work?",
+      "Strange as it may seem, do you really prefer winter to summer?",
+      "This report, could you check it before Friday?",
+      "Tired as you were, how did you manage to finish the race?",
+      "Much as I'd love to help, couldn't someone else do it this time?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "That film did I never forget.",
+      "r": "That film I never forgot.",
+      "why": "A fronted object keeps normal order; don't add an auxiliary."
+    },
+    {
+      "w": "Here the bus comes.",
+      "r": "Here comes the bus.",
+      "why": "With a noun subject after here, invert: Here comes the bus."
+    },
+    {
+      "w": "Here comes it.",
+      "r": "Here it comes.",
+      "why": "With a pronoun subject, don't invert."
+    },
+    {
+      "w": "Although tired as she was, she kept working.",
+      "r": "Tired as she was, she kept working.",
+      "why": "Don't combine although with the as-concession pattern."
+    },
+    {
+      "w": "A child as he was, he understood everything.",
+      "r": "Child as he was, he understood everything.",
+      "why": "No article before the noun in this pattern."
+    },
+    {
+      "w": "On the table lay there a letter.",
+      "r": "On the table lay a letter.",
+      "why": "Don't add there after a fronted place phrase."
+    },
+    {
+      "w": "Into the room he walked slowly a man.",
+      "r": "Into the room walked a man.",
+      "why": "Keep it simple: place + verb + noun subject."
+    },
+    {
+      "w": "Down the rain came.",
+      "r": "Down came the rain.",
+      "why": "After a fronted direction word, invert the verb and the noun subject."
+    },
+    {
+      "w": "Hard as he tried, but he failed.",
+      "r": "Hard as he tried, he failed.",
+      "why": "Don't add but after a concessive as-clause."
+    },
+    {
+      "w": "Much as I like him, so I can't trust him.",
+      "r": "Much as I like him, I can't trust him.",
+      "why": "Don't add so after a concessive much as-clause."
+    },
+    {
+      "w": "Tired though was she, she drove home.",
+      "r": "Tired though she was, she drove home.",
+      "why": "Normal order after though: she was."
+    },
+    {
+      "w": "Coffee I can't live without it.",
+      "r": "Coffee I can't live without.",
+      "why": "Don't repeat the fronted object with a pronoun."
+    },
+    {
+      "w": "Win did she, as she promised.",
+      "r": "She promised to win, and win she did.",
+      "why": "Fronted verb phrases need the pattern and + verb + subject + did."
+    },
+    {
+      "w": "There goes he again.",
+      "r": "There he goes again.",
+      "why": "With a pronoun subject, no inversion."
+    },
+    {
+      "w": "On the hill was standing a castle old.",
+      "r": "On the hill stood an old castle.",
+      "why": "Use a simple verb and normal adjective order."
+    },
+    {
+      "w": "Strange as it may seems, I love maths.",
+      "r": "Strange as it may seem, I love maths.",
+      "why": "After may, use the base verb."
+    },
+    {
+      "w": "That decision I don't understand it.",
+      "r": "That decision I don't understand.",
+      "why": "The fronted object isn't repeated."
+    },
+    {
+      "w": "Amazing as the hotel, we didn't stay long.",
+      "r": "Amazing as the hotel was, we didn't stay long.",
+      "why": "The as-clause needs a subject and verb."
+    },
+    {
+      "w": "Out ran the children of the school.",
+      "r": "Out of the school ran the children.",
+      "why": "Keep the full place phrase together at the front."
+    },
+    {
+      "w": "Here are coming the guests.",
+      "r": "Here come the guests.",
+      "why": "Use the simple present after here in this pattern."
+    }
+  ],
+  "tips": [
+    "Fronted object? Keep normal order after it: That song I love.",
+    "Place or direction + simple verb + NOUN subject inverts; a pronoun subject does not: Here comes Tom / Here he comes.",
+    "Adjective + as + subject + verb = although: Tired as I was ...",
+    "Use fronting sparingly for contrast, links and drama; it's a spice, not the main dish."
+  ],
+  "compare": [
+    {
+      "a": "I don't like jazz, but I love blues.",
+      "b": "Jazz I don't like, but blues I love.",
+      "n": "Normal order versus fronted objects for sharp contrast."
+    },
+    {
+      "a": "Although it was cold, we swam.",
+      "b": "Cold as it was, we swam.",
+      "n": "Same meaning; the fronted version is more literary."
+    },
+    {
+      "a": "Here comes the train.",
+      "b": "Here it comes.",
+      "n": "Noun subject inverts; pronoun subject does not."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Here ___ the bride!",
+      "o": [
+        "the bride comes",
+        "comes",
+        "is coming she",
+        "she comes"
+      ],
+      "a": 1,
+      "why": "Here + verb + noun subject: Here comes the bride."
+    },
+    {
+      "q": "Look! The taxi's here. Here ___.",
+      "o": [
+        "it comes",
+        "comes it",
+        "is coming it",
+        "comes the it"
+      ],
+      "a": 0,
+      "why": "Pronoun subject: no inversion."
+    },
+    {
+      "q": "___ as she was, she finished the race.",
+      "o": [
+        "Although exhausted",
+        "An exhausted",
+        "Exhausted",
+        "So exhausted"
+      ],
+      "a": 2,
+      "why": "Adjective + as + subject + verb."
+    },
+    {
+      "q": "On the hill ___ an old windmill.",
+      "o": [
+        "an old windmill stood",
+        "did stand",
+        "it stood",
+        "stood"
+      ],
+      "a": 3,
+      "why": "Place + verb + noun subject."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "That film I'll never forget.",
+        "That film will I never forget.",
+        "That film I'll never forget it.",
+        "That film never I'll forget."
+      ],
+      "a": 0,
+      "why": "Fronted object + normal order."
+    },
+    {
+      "q": "She said she'd pass, and pass ___.",
+      "o": [
+        "did she",
+        "she did",
+        "she passed",
+        "has she"
+      ],
+      "a": 1,
+      "why": "Fronted verb phrase: and pass she did."
+    },
+    {
+      "q": "Down ___ the rain, and everyone ran inside.",
+      "o": [
+        "the rain came",
+        "it came",
+        "came",
+        "did come"
+      ],
+      "a": 2,
+      "why": "Direction word + verb + noun subject."
+    },
+    {
+      "q": "Which sentence is NOT correct?",
+      "o": [
+        "Into the room walked the teacher.",
+        "Into the room she walked.",
+        "Here comes the teacher.",
+        "Here comes she."
+      ],
+      "a": 3,
+      "why": "With a pronoun, no inversion: Here she comes."
+    },
+    {
+      "q": "___ as I like him, I can't lend him money again.",
+      "o": [
+        "Much",
+        "Although",
+        "So much",
+        "Very"
+      ],
+      "a": 0,
+      "why": "Much as = although (very much)."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "A child as she was, she was brave.",
+        "Child as she was, she was brave.",
+        "Child as was she, she was brave.",
+        "Child though was she, she was brave."
+      ],
+      "a": 1,
+      "why": "No article; normal order after as."
+    },
+    {
+      "q": "Coffee I can live without; chocolate ___.",
+      "o": [
+        "I cannot it",
+        "cannot I",
+        "I cannot",
+        "do I not"
+      ],
+      "a": 2,
+      "why": "Fronted object + normal order."
+    },
+    {
+      "q": "Strange as it may ___, I enjoy doing my taxes.",
+      "o": [
+        "seems",
+        "seeming",
+        "to seem",
+        "seem"
+      ],
+      "a": 3,
+      "why": "After may, use the base verb."
+    },
+    {
+      "q": "Which sentence uses fronting to link to the previous sentence?",
+      "o": [
+        "We saw five films. The last one I really enjoyed.",
+        "We saw five films and enjoyed them.",
+        "We really enjoyed the last film.",
+        "Did we enjoy the films?"
+      ],
+      "a": 0,
+      "why": "The last one (known info) comes first to link back."
+    },
+    {
+      "q": "There ___ again, complaining about the weather!",
+      "o": [
+        "goes he",
+        "he goes",
+        "is going he",
+        "go he"
+      ],
+      "a": 1,
+      "why": "Pronoun subject: There he goes."
+    },
+    {
+      "q": "Out of the box ___ a tiny kitten.",
+      "o": [
+        "did jump",
+        "a tiny kitten jumped",
+        "jumped",
+        "it jumped"
+      ],
+      "a": 2,
+      "why": "Place phrase + verb + noun subject."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Hard as he tried, but he failed.",
+        "Although hard as he tried, he failed.",
+        "Hard as tried he, he failed.",
+        "Hard as he tried, he failed."
+      ],
+      "a": 3,
+      "why": "Adjective/adverb + as + subject + verb, then main clause."
+    },
+    {
+      "q": "Which sentence means 'Although it was expensive, the trip was worth it'?",
+      "o": [
+        "Expensive as it was, the trip was worth it.",
+        "Expensive was it, the trip was worth it.",
+        "So expensive the trip was worth it.",
+        "Expensive it, the trip was worth it."
+      ],
+      "a": 0,
+      "why": "Expensive as it was = although it was expensive."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "That rule I don't agree with it.",
+        "That rule I don't agree with.",
+        "That rule don't I agree with.",
+        "That rule I agree not with."
+      ],
+      "a": 1,
+      "why": "Fronted object, no repeated pronoun."
+    },
+    {
+      "q": "Here ___ the results of the survey.",
+      "o": [
+        "is",
+        "are they",
+        "are",
+        "they are"
+      ],
+      "a": 2,
+      "why": "Plural noun subject: Here are the results."
+    },
+    {
+      "q": "Which use of fronting is mainly for dramatic description?",
+      "o": [
+        "Football I like; golf I don't.",
+        "Tired as I was, I went out.",
+        "I promised, and promise I did.",
+        "Through the door burst a crowd of reporters."
+      ],
+      "a": 3,
+      "why": "Place/direction + inversion creates vivid scenes."
+    }
+  ],
+  "video": {
+    "hook": "Here comes a secret of great writers: they don't always start with the subject. Want to know why?",
+    "story": "Imagine a film director yelling 'Action!' Normal English is a boring wide shot: 'A dragon flew over the castle.' But the director wants drama, so the camera starts on the castle: 'Over the castle flew a dragon!' Later, the hero says, 'Swords I can handle. Dragons I cannot.' Same words, new camera angle, much more excitement.",
+    "mnemonic": "Front it to stress it: what goes first gets the spotlight.",
+    "outro": "Move it to the front for contrast, links and drama, but use it like spice."
+  }
+}

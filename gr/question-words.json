@@ -1,0 +1,130 @@
+{
+  "id": "question-words",
+  "title": "Question words",
+  "level": "A1",
+  "cat": "Basics",
+  "summary": "Question words (what, where, when, who, why, which, whose, how) start questions that ask for specific information rather than a yes or no answer.",
+  "teacher": [
+    "Think about your first day in a new city or a new job. You need to ask lots of questions: 'Where is the station?' 'What time does the shop close?' 'Who is my manager?' 'How much is this?' Question words are your keys to information. With just a handful of them, you can find your way, make friends, solve problems and keep a conversation going. They are some of the most useful words you will ever learn.",
+    "Each question word asks for a different kind of information. What asks about things and actions. Where asks about places. When asks about time. Who asks about people. Why asks for reasons, and the answer often starts with because. Which asks us to choose from a limited group. Whose asks about the owner. How asks about the way or the condition, and it makes useful combinations: how much, how many, how old, how often, how long, how far.",
+    "The order of a question is the most important part. Use this pattern: question word + auxiliary + subject + main verb. 'Where do you live?' 'What did she say?' 'When are you leaving?' With the verb be, it's question word + be + subject: 'Where is the bathroom?' 'How old are you?' The auxiliary can be do, does, did, am, is, are, was, were, have, will, can and so on, depending on the tense.",
+    "Now an important exception. When who or what is the subject of the question, we don't use do, does or did: 'Who called you?' (someone called), 'What happened?' (something happened). Compare 'Who did you call?', where who is the object. Another tip: what is for open choices ('What's your favourite colour?'), while which is for a small set ('Which colour, red or blue?'). And natives often put prepositions at the end: 'Where are you from?' 'Who are you talking to?'",
+    "Here's a great way to practise: imagine you're interviewing your favourite celebrity and write ten questions, using a different question word each time. Then ask a friend or classmate the same questions and listen to the answers. Curiosity is the fastest way to learn a language, so keep asking questions. Why? Because you're doing brilliantly!"
+  ],
+  "uses": [
+    {"t": "What", "d": "Asks about things, actions and information.", "e": "What are you reading?"},
+    {"t": "Where / When", "d": "Ask about places and times.", "e": "When does the concert start?"},
+    {"t": "Who / Whose", "d": "Ask about people and owners.", "e": "Whose phone is ringing?"},
+    {"t": "Why", "d": "Asks for a reason.", "e": "Why are you studying English?"},
+    {"t": "Which", "d": "Asks for a choice from a limited group.", "e": "Which bus goes to the airport?"},
+    {"t": "How + adjective / adverb", "d": "Asks about manner, amount, age, frequency, length and distance.", "e": "How often do you visit your grandparents?"}
+  ],
+  "forms": [
+    {"k": "+", "f": "Answer: Subject + verb + specific information", "e": "I live in Samarkand, near the old city."},
+    {"k": "-", "f": "Question word + auxiliary + n't + subject + verb? / I don't know + question word + subject + verb", "e": "Why didn't you tell me?"},
+    {"k": "?", "f": "Question word + auxiliary / be + subject + (main verb)?", "e": "Where do your cousins live?"}
+  ],
+  "table": {
+    "head": ["Question word", "Asks about", "Example"],
+    "rows": [
+      ["What", "things, actions", "What do you do?"],
+      ["Where", "places", "Where is the bank?"],
+      ["When", "time", "When is your birthday?"],
+      ["Who", "people", "Who is your teacher?"],
+      ["Why", "reasons", "Why are you late?"],
+      ["Which", "a choice", "Which seat is mine?"],
+      ["Whose", "owners", "Whose bag is this?"],
+      ["How", "manner, condition", "How are you?"]
+    ]
+  },
+  "signals": ["what", "where", "when", "who", "why", "which", "whose", "how", "how much", "how many"],
+  "examples": {
+    "pos": [
+      "I know where the station is.",
+      "She asked me what time it was.",
+      "Tell me why you're upset.",
+      "I'll find out when the shop opens.",
+      "Who wants another slice of pizza?",
+      "What happened at the meeting?",
+      "He explained how the app works."
+    ],
+    "neg": [
+      "Why didn't you call me last night?",
+      "I don't know where my keys are.",
+      "Who didn't finish the homework?",
+      "She can't remember what his name is.",
+      "Why isn't the lift working?",
+      "We don't know when the results will be ready.",
+      "I'm not sure which bus goes to the museum."
+    ],
+    "q": [
+      "What do you usually have for breakfast?",
+      "Where did you buy that jacket?",
+      "How long does it take to get to work?",
+      "Who are you going to the party with?",
+      "Which flavour would you like, vanilla or chocolate?",
+      "How much does this T-shirt cost?"
+    ]
+  },
+  "mistakes": [
+    {"w": "Where you live?", "r": "Where do you live?", "why": "Question word + auxiliary + subject + verb."},
+    {"w": "What time the train leaves?", "r": "What time does the train leave?", "why": "Use does + subject + base verb."},
+    {"w": "Where is living your brother?", "r": "Where is your brother living?", "why": "The subject comes after the auxiliary, before the main verb."},
+    {"w": "Who did call you?", "r": "Who called you?", "why": "When who is the subject, don't use did."},
+    {"w": "What did happen?", "r": "What happened?", "why": "When what is the subject, don't use did."},
+    {"w": "How many money do you need?", "r": "How much money do you need?", "why": "Use how much with uncountable nouns."},
+    {"w": "How much brothers do you have?", "r": "How many brothers do you have?", "why": "Use how many with countable plurals."},
+    {"w": "How old you are?", "r": "How old are you?", "why": "Put be before the subject."},
+    {"w": "Why you are sad?", "r": "Why are you sad?", "why": "Put be before the subject."},
+    {"w": "Who is this bag?", "r": "Whose bag is this?", "why": "Use whose to ask about the owner."},
+    {"w": "What one do you want, the red one or the blue one?", "r": "Which one do you want, the red one or the blue one?", "why": "Use which for a choice between a few options."},
+    {"w": "When did you went there?", "r": "When did you go there?", "why": "After did, use the base verb."},
+    {"w": "Where are you come from?", "r": "Where do you come from?", "why": "Come is a normal verb; use do."},
+    {"w": "How is called your sister?", "r": "What is your sister called?", "why": "Use what to ask about names."},
+    {"w": "What means this word?", "r": "What does this word mean?", "why": "Use does + subject + base verb."},
+    {"w": "How long time does it take?", "r": "How long does it take?", "why": "How long already means how much time."},
+    {"w": "I don't know where is the bank.", "r": "I don't know where the bank is.", "why": "In indirect questions, use normal statement order."},
+    {"w": "With who are you going?", "r": "Who are you going with?", "why": "In everyday English, the preposition goes at the end."},
+    {"w": "How often you go swimming?", "r": "How often do you go swimming?", "why": "Questions need an auxiliary."},
+    {"w": "Why did she not came?", "r": "Why didn't she come?", "why": "Use didn't + base verb."}
+  ],
+  "tips": [
+    "Remember QUASI: Question word, Auxiliary, Subject, Infinitive. Where do you live?",
+    "Who or what as the subject? No do/does/did: Who broke it? What happened?",
+    "Which = a small choice; what = an open question.",
+    "How + one more word unlocks many questions: how much, how many, how old, how often, how far."
+  ],
+  "compare": [
+    {"a": "Who called Anna?", "b": "Who did Anna call?", "n": "In the first, who is the subject; in the second, who is the object, so we need did."},
+    {"a": "What colour do you like?", "b": "Which colour do you want, red or blue?", "n": "What = open choice; which = choice from a small set."},
+    {"a": "Where is the station?", "b": "Do you know where the station is?", "n": "Direct question versus polite indirect question with normal word order."}
+  ],
+  "quiz": [
+    {"q": "___ do you live? In London.", "o": ["Where", "When", "Who", "What"], "a": 0, "why": "The answer is a place."},
+    {"q": "___ is your birthday? On 3rd May.", "o": ["Where", "Why", "When", "Who"], "a": 2, "why": "The answer is a time."},
+    {"q": "___ is your best friend? Ali.", "o": ["What", "Who", "Whose", "Which"], "a": 1, "why": "The answer is a person."},
+    {"q": "___ are you crying? Because I lost my phone.", "o": ["What", "How", "Where", "Why"], "a": 3, "why": "The answer gives a reason."},
+    {"q": "___ jacket is this? It's Lola's.", "o": ["Whose", "Who", "Who's", "Which"], "a": 0, "why": "Whose asks about the owner."},
+    {"q": "___ brothers have you got?", "o": ["How much", "How old", "How many", "How long"], "a": 2, "why": "Brothers is countable: how many."},
+    {"q": "Which question is correct?", "o": ["Where you work?", "Where do you work?", "Where work you?", "Where you do work?"], "a": 1, "why": "Question word + do + subject + verb."},
+    {"q": "___ does this bag cost?", "o": ["How many", "How long", "How often", "How much"], "a": 3, "why": "Asking about price: how much."},
+    {"q": "Which question is correct?", "o": ["What happened?", "What did happen?", "What does happened?", "What happen?"], "a": 0, "why": "What is the subject, so no did."},
+    {"q": "___ do you go to the gym? Three times a week.", "o": ["How long", "How often", "How far", "How much"], "a": 1, "why": "The answer is a frequency."},
+    {"q": "___ one do you want, the red or the blue?", "o": ["What", "Who", "Which", "Whose"], "a": 2, "why": "Which for a choice from a small set."},
+    {"q": "Which question is correct?", "o": ["How old you are?", "How old do you are?", "How are you old?", "How old are you?"], "a": 3, "why": "How old + be + subject."},
+    {"q": "___ is it from here to the beach? About two kilometres.", "o": ["How far", "How long", "How much", "How often"], "a": 0, "why": "The answer is a distance."},
+    {"q": "Which question is correct?", "o": ["Who did break the window?", "Who broke the window?", "Who breaks did the window?", "Who did broke the window?"], "a": 1, "why": "Who is the subject, so no did."},
+    {"q": "___ does the film last? About two hours.", "o": ["How far", "How often", "How long", "How many"], "a": 2, "why": "The answer is a length of time."},
+    {"q": "Which question is correct?", "o": ["What means 'busy'?", "What does mean 'busy'?", "What 'busy' means?", "What does 'busy' mean?"], "a": 3, "why": "What + does + subject + base verb."},
+    {"q": "___ did you do last weekend? I went hiking.", "o": ["What", "Which", "Who", "Where"], "a": 0, "why": "The answer is an activity."},
+    {"q": "Which sentence is correct?", "o": ["I don't know where is she.", "I don't know where she is.", "I don't know where does she is.", "I don't know where is she going."], "a": 1, "why": "Indirect questions use statement order."},
+    {"q": "___ are you going with? With my cousins.", "o": ["Where", "What", "Who", "Whose"], "a": 2, "why": "The answer is people."},
+    {"q": "___ was your holiday? It was amazing!", "o": ["What", "Which", "Who", "How"], "a": 3, "why": "How asks about the condition or quality."}
+  ],
+  "video": {
+    "hook": "Who, what, where, when, why and how: six tiny words every journalist, detective and toddler uses all day.",
+    "story": "A four-year-old girl follows her dad around the kitchen. 'What are you making?' 'Soup.' 'Why?' 'Because we're hungry.' 'Who's coming?' 'Grandma.' 'When?' 'At six.' 'How do you make soup?' Dad finally laughs: 'You ask more questions than a detective!' She smiles: 'Whose soup is the best?' 'Grandma's.' Curious kids learn fastest, and so do curious learners.",
+    "mnemonic": "QUASI: Question word, Auxiliary, Subject, Infinitive. Where do you live?",
+    "outro": "Pick the right question word, then add the auxiliary and the subject."
+  }
+}

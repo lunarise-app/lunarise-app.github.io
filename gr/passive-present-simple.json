@@ -1,0 +1,480 @@
+{
+  "id": "passive-present-simple",
+  "title": "Passive: present simple",
+  "level": "B1",
+  "cat": "Passive",
+  "summary": "The present simple passive (am/is/are + past participle) describes regular actions, facts and processes when the action matters more than who does it.",
+  "teacher": [
+    "Look at the label on your T-shirt: 'Made in Bangladesh.' Read a café sign: 'Breakfast is served until 11.' Check a news app: 'Millions of emails are sent every second.' In all of these, nobody tells you who does the action, because it doesn't matter or everybody knows. That is the passive voice, and the present simple passive is the one you'll see most often in everyday life, signs, instructions and reports.",
+    "What does it mean? In an active sentence, the subject does the action: 'The chef cooks the pasta.' In a passive sentence, the subject receives the action: 'The pasta is cooked by the chef.' We choose the passive when the action or the result is more important than the person, when we don't know who did it, or when the doer is obvious. 'English is spoken in many countries' is much more natural than 'People speak English in many countries.'",
+    "Building it is simple. Take the verb be in the present (am, is or are) and add the past participle, the third form of the verb: 'is made', 'are cleaned', 'am paid'. Choose am, is or are to match the new subject: 'The office is cleaned every evening', 'The rooms are cleaned every evening.' For negatives, add not: 'Tips aren't included.' For questions, move be to the front: 'Is breakfast included?' If you want to mention who does the action, add 'by': 'The prize is given by the mayor.'",
+    "Watch out for a few traps. Irregular verbs need the correct past participle: 'written', 'built', 'sold', 'chosen'. Don't forget be: 'The shop open at nine' is fine as active, but 'The shop opened by the manager' is not a present passive. Only verbs with an object can become passive, so 'happen', 'arrive' and 'die' can't. And use 'by' only when the doer is important or new information; most passive sentences in real English have no 'by' at all.",
+    "Here's a challenge for this week: read labels, signs and instructions around you and spot the passive. 'Batteries not included', 'Smoking is not permitted', 'Your call is important to us'. Then describe a process you know, such as how tea is made or how your university is organised. Once you start seeing the passive, you'll realise it's everywhere, and you'll use it confidently."
+  ],
+  "uses": [
+    {
+      "t": "The doer is unknown or unimportant",
+      "d": "We focus on the action, not the person.",
+      "e": "My bike is stored in the garage."
+    },
+    {
+      "t": "Facts and general truths",
+      "d": "Common in descriptions of the world.",
+      "e": "Spanish is spoken in over twenty countries."
+    },
+    {
+      "t": "Processes and instructions",
+      "d": "Describing how something is made or done.",
+      "e": "The coffee beans are roasted and then ground."
+    },
+    {
+      "t": "Rules, signs and notices",
+      "d": "Formal, impersonal language in public places.",
+      "e": "Photography is not allowed inside the museum."
+    },
+    {
+      "t": "Mentioning the doer with by",
+      "d": "When the doer is important new information.",
+      "e": "The school is run by a charity."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Subject + am / is / are + past participle (+ by ...)",
+      "e": "These cars are made in Japan."
+    },
+    {
+      "k": "-",
+      "f": "Subject + am not / isn't / aren't + past participle",
+      "e": "Service isn't included in the price."
+    },
+    {
+      "k": "?",
+      "f": "Am / Is / Are + subject + past participle?",
+      "e": "Is this room cleaned every day?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "Active",
+      "Passive"
+    ],
+    "rows": [
+      [
+        "I",
+        "They pay me monthly.",
+        "I am paid monthly."
+      ],
+      [
+        "he / she / it",
+        "They clean the room daily.",
+        "The room is cleaned daily."
+      ],
+      [
+        "we / you / they",
+        "They check the bags.",
+        "The bags are checked."
+      ],
+      [
+        "-",
+        "They don't allow pets.",
+        "Pets aren't allowed."
+      ],
+      [
+        "?",
+        "Do they include breakfast?",
+        "Is breakfast included?"
+      ]
+    ]
+  },
+  "signals": [
+    "every day",
+    "usually",
+    "always",
+    "by",
+    "made in",
+    "is called",
+    "is known as",
+    "is used for",
+    "is not allowed"
+  ],
+  "examples": {
+    "pos": [
+      "Millions of photos are uploaded to social media every day.",
+      "The museum is visited by thousands of tourists each summer.",
+      "My salary is paid on the last day of the month.",
+      "The rubbish is collected on Tuesdays.",
+      "Our products are tested carefully before they go on sale.",
+      "This dish is cooked with rice, carrots and lamb.",
+      "I am often asked about my accent."
+    ],
+    "neg": [
+      "Credit cards aren't accepted at this market.",
+      "The road isn't cleared of snow very quickly here.",
+      "Mobile phones are not allowed in the exam room.",
+      "I'm not paid for overtime, unfortunately.",
+      "This medicine isn't sold without a prescription.",
+      "The windows aren't cleaned very often.",
+      "Breakfast isn't served after half past ten."
+    ],
+    "q": [
+      "Is Wi-Fi included in the price?",
+      "Where are these phones manufactured?",
+      "How is your name pronounced?",
+      "Are the exam results published online?",
+      "What is this tool used for?",
+      "Is the city centre closed to cars on Sundays?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "English speaks in many countries.",
+      "r": "English is spoken in many countries.",
+      "why": "English doesn't do the action; use is + past participle."
+    },
+    {
+      "w": "The letters is delivered every morning.",
+      "r": "The letters are delivered every morning.",
+      "why": "Plural subject: use are."
+    },
+    {
+      "w": "This car made in Germany.",
+      "r": "This car is made in Germany.",
+      "why": "The passive needs the verb be."
+    },
+    {
+      "w": "The house is build of wood.",
+      "r": "The house is built of wood.",
+      "why": "Use the past participle built, not the base form."
+    },
+    {
+      "w": "Is the rooms cleaned daily?",
+      "r": "Are the rooms cleaned daily?",
+      "why": "Rooms is plural, so use are."
+    },
+    {
+      "w": "Coffee is grew in Brazil.",
+      "r": "Coffee is grown in Brazil.",
+      "why": "The past participle of grow is grown."
+    },
+    {
+      "w": "Pets don't allowed in the flat.",
+      "r": "Pets aren't allowed in the flat.",
+      "why": "Passive negatives use be + not, not do."
+    },
+    {
+      "w": "Does breakfast included?",
+      "r": "Is breakfast included?",
+      "why": "Passive questions start with be, not do."
+    },
+    {
+      "w": "The book is written from a famous author.",
+      "r": "The book is written by a famous author.",
+      "why": "Use by to introduce the doer."
+    },
+    {
+      "w": "The accident is happened every winter.",
+      "r": "Accidents happen every winter.",
+      "why": "Happen has no object, so it can't be passive."
+    },
+    {
+      "w": "I am pay every Friday.",
+      "r": "I am paid every Friday.",
+      "why": "Use the past participle paid."
+    },
+    {
+      "w": "The windows are clean every week.",
+      "r": "The windows are cleaned every week.",
+      "why": "Add -ed to make the past participle."
+    },
+    {
+      "w": "Where is made this phone?",
+      "r": "Where is this phone made?",
+      "why": "Word order: question word + be + subject + participle."
+    },
+    {
+      "w": "The tickets are sold by people online.",
+      "r": "The tickets are sold online.",
+      "why": "Don't add by when the doer is obvious or general."
+    },
+    {
+      "w": "Is your car wash every week?",
+      "r": "Is your car washed every week?",
+      "why": "The passive needs the past participle washed."
+    },
+    {
+      "w": "The food are cooked fresh.",
+      "r": "The food is cooked fresh.",
+      "why": "Food is uncountable, so use is."
+    },
+    {
+      "w": "These shoes are maked in Italy.",
+      "r": "These shoes are made in Italy.",
+      "why": "Make is irregular: made."
+    },
+    {
+      "w": "Our homework checks by the teacher.",
+      "r": "Our homework is checked by the teacher.",
+      "why": "Homework receives the action: is + participle."
+    },
+    {
+      "w": "The news are broadcast at six.",
+      "r": "The news is broadcast at six.",
+      "why": "News is singular and takes is."
+    },
+    {
+      "w": "What is call this in English?",
+      "r": "What is this called in English?",
+      "why": "Use the participle called and correct word order."
+    }
+  ],
+  "tips": [
+    "Passive = BE + V3. If either part is missing, the sentence breaks.",
+    "Choose am, is or are by looking at the new subject, not the old one.",
+    "Leave out 'by...' unless the doer is surprising or important.",
+    "Learn the irregular past participles: made, built, written, sold, grown, spoken.",
+    "Look for passives on signs and labels: 'Made in...', 'Not allowed', 'Included'."
+  ],
+  "compare": [
+    {
+      "a": "The mechanic repairs the car.",
+      "b": "The car is repaired by the mechanic.",
+      "n": "Active focuses on the doer; passive focuses on the thing affected."
+    },
+    {
+      "a": "The shop is closed on Sundays.",
+      "b": "The shop closes at six.",
+      "n": "Closed here describes a state; closes is an active routine."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Coffee ___ in Colombia.",
+      "o": [
+        "grows",
+        "is grown",
+        "is grow",
+        "grown"
+      ],
+      "a": 1,
+      "why": "Passive: is + past participle grown."
+    },
+    {
+      "q": "The rooms ___ every morning.",
+      "o": [
+        "are cleaned",
+        "is cleaned",
+        "clean",
+        "are clean"
+      ],
+      "a": 0,
+      "why": "Plural subject + are + cleaned."
+    },
+    {
+      "q": "___ breakfast included in the price?",
+      "o": [
+        "Does",
+        "Do",
+        "Are",
+        "Is"
+      ],
+      "a": 3,
+      "why": "Passive questions start with be."
+    },
+    {
+      "q": "Pets ___ allowed in this building.",
+      "o": [
+        "don't",
+        "doesn't",
+        "aren't",
+        "isn't"
+      ],
+      "a": 2,
+      "why": "Plural subject: aren't + participle."
+    },
+    {
+      "q": "Which sentence is passive?",
+      "o": [
+        "They speak French here.",
+        "French is spoken here.",
+        "French speaks here.",
+        "People speaking French here."
+      ],
+      "a": 1,
+      "why": "Be + past participle."
+    },
+    {
+      "q": "This bridge ___ of steel.",
+      "o": [
+        "is build",
+        "is building",
+        "builds",
+        "is built"
+      ],
+      "a": 3,
+      "why": "Built is the past participle."
+    },
+    {
+      "q": "The novel is written ___ a young Kenyan author.",
+      "o": [
+        "by",
+        "from",
+        "with",
+        "of"
+      ],
+      "a": 0,
+      "why": "By introduces the doer."
+    },
+    {
+      "q": "I ___ every two weeks.",
+      "o": [
+        "am pay",
+        "am paid",
+        "paid",
+        "pay by"
+      ],
+      "a": 1,
+      "why": "I + am + paid."
+    },
+    {
+      "q": "Which verb cannot be used in the passive?",
+      "o": [
+        "make",
+        "send",
+        "happen",
+        "clean"
+      ],
+      "a": 2,
+      "why": "Happen has no object."
+    },
+    {
+      "q": "Where ___ these watches made?",
+      "o": [
+        "is",
+        "do",
+        "does",
+        "are"
+      ],
+      "a": 3,
+      "why": "Watches is plural: are."
+    },
+    {
+      "q": "The news ___ every hour on this channel.",
+      "o": [
+        "is updated",
+        "are updated",
+        "updates",
+        "is update"
+      ],
+      "a": 0,
+      "why": "News is singular: is + updated."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "This cake made with honey.",
+        "This cake is make with honey.",
+        "This cake is made with honey.",
+        "This cake are made with honey."
+      ],
+      "a": 2,
+      "why": "Is + made."
+    },
+    {
+      "q": "Rice ___ in many Asian countries.",
+      "o": [
+        "eats",
+        "is eaten",
+        "is ate",
+        "eaten"
+      ],
+      "a": 1,
+      "why": "Eaten is the past participle of eat."
+    },
+    {
+      "q": "How ___ your surname spelt?",
+      "o": [
+        "is",
+        "does",
+        "are",
+        "do"
+      ],
+      "a": 0,
+      "why": "Your surname = singular, passive question with is."
+    },
+    {
+      "q": "Smoking ___ permitted anywhere on the campus.",
+      "o": [
+        "doesn't",
+        "don't",
+        "aren't",
+        "isn't"
+      ],
+      "a": 3,
+      "why": "Smoking is singular: isn't."
+    },
+    {
+      "q": "Which is the passive of 'They check our bags at the airport'?",
+      "o": [
+        "Our bags check at the airport.",
+        "Our bags are checking at the airport.",
+        "Our bags are checked at the airport.",
+        "Our bags is checked at the airport."
+      ],
+      "a": 2,
+      "why": "Are + checked, without by because 'they' is obvious."
+    },
+    {
+      "q": "The parcels ___ by drone in some cities.",
+      "o": [
+        "deliver",
+        "are delivered",
+        "is delivered",
+        "delivering"
+      ],
+      "a": 1,
+      "why": "Plural subject + are + participle."
+    },
+    {
+      "q": "These songs ___ by millions of people.",
+      "o": [
+        "are streamed",
+        "is streamed",
+        "streams",
+        "are stream"
+      ],
+      "a": 0,
+      "why": "Are + streamed."
+    },
+    {
+      "q": "What ___ this button used for?",
+      "o": [
+        "does",
+        "are",
+        "do",
+        "is"
+      ],
+      "a": 3,
+      "why": "Singular passive question: is."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "The email is sended automatically.",
+        "The email sent automatically every day.",
+        "The email is sent automatically.",
+        "The email are sent automatically."
+      ],
+      "a": 2,
+      "why": "Is + sent (irregular participle)."
+    }
+  ],
+  "video": {
+    "hook": "Read the label on your clothes right now. 'Made in...' Congratulations, you just read a passive sentence!",
+    "story": "Meet Tim the T-shirt. Tim is grown as cotton in Uzbekistan, spun into thread in Turkey, sewn in Bangladesh and sold in London. Tim never does anything himself. Everything is done TO him. That's the passive: the subject just sits there while the world works on it, like a very relaxed T-shirt.",
+    "mnemonic": "Be plus V3, things are done to me!",
+    "outro": "Present passive: am, is, are plus V3. The action matters, not who did it."
+  }
+}

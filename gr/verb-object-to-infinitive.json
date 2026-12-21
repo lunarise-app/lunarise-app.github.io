@@ -1,0 +1,129 @@
+{
+  "id": "verb-object-to-infinitive",
+  "title": "Verb + object + to-infinitive",
+  "level": "B1",
+  "cat": "Verb patterns",
+  "summary": "Verbs like want, ask, tell, advise, allow and expect can take a person (object) followed by to + verb: She wants me to call her.",
+  "teacher": [
+    "So much of daily life is about what we want other people to do. Your boss asks you to finish a report, your parents want you to visit more often, your doctor advises you to exercise. To express this in English, you need the pattern verb + object + to-infinitive. It's incredibly common at work, at home and in IELTS speaking, whenever you describe rules, requests or advice.",
+    "The meaning is that one person influences another person's action. In 'I want to go', the same person wants and goes. In 'I want you to go', I do the wanting, but you do the going. The object, the person in the middle, is the one who performs the second action. That small change makes a big difference, so always ask yourself: who actually does the action?",
+    "To build it, use the verb, then the person as an object, then to + base verb. Remember that pronouns must be object pronouns: me, you, him, her, us, them. 'My mother asked me to help.' 'The manager expects us to arrive on time.' Common verbs with this pattern include want, would like, ask, tell, advise, allow, encourage, expect, invite, remind, persuade, teach, warn and force.",
+    "Here are the classic errors. Many languages use a 'that' clause after want, but English does not: 'I want that you come' is wrong, while 'I want you to come' is right. Don't use subject pronouns: 'She wants I help' is wrong. For a negative instruction, put not before to: 'He told me not to worry.' Also note that make and let are different: they take an object but no to, as in 'She made me laugh' and 'They let us leave early.'",
+    "A great way to practise is to think about your family or workplace rules. What do your parents expect you to do? What does your boss allow you to do? Write five sentences, and you'll have this pattern ready for any conversation."
+  ],
+  "uses": [
+    {"t": "Wanting others to act", "d": "Want and would like + person + to-infinitive.", "e": "I'd like you to meet my colleague, Sara."},
+    {"t": "Requests and orders", "d": "Ask, tell and order + person + to-infinitive.", "e": "The pilot told the passengers to fasten their seatbelts."},
+    {"t": "Advice and encouragement", "d": "Advise, encourage, persuade and remind + person + to-infinitive.", "e": "My tutor encouraged me to apply for the scholarship."},
+    {"t": "Permission and rules", "d": "Allow, permit, force and expect + person + to-infinitive.", "e": "The school doesn't allow students to use phones in class."},
+    {"t": "Invitations and teaching", "d": "Invite and teach + person + to-infinitive.", "e": "My grandfather taught me to play chess."},
+    {"t": "Warnings", "d": "Warn + person + (not) to-infinitive.", "e": "The guide warned us not to feed the monkeys."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Subject + verb + object (me, you, him...) + to + base verb", "e": "My manager wants me to lead the next meeting."},
+    {"k": "-", "f": "Subject + don't/didn't + verb + object + to + base verb | Subject + verb + object + not to + base verb", "e": "The doctor told him not to lift anything heavy."},
+    {"k": "?", "f": "Do/Did + subject + verb + object + to + base verb?", "e": "Did your teacher ask you to rewrite the essay?"}
+  ],
+  "table": {
+    "head": ["", "Verb", "Object", "to-infinitive"],
+    "rows": [
+      ["Wish", "want / would like", "me / you", "to help"],
+      ["Request", "ask / tell", "him / her", "to wait"],
+      ["Advice", "advise / encourage", "us", "to apply"],
+      ["Permission", "allow / expect", "them", "to leave"],
+      ["Reminder", "remind / warn", "the staff", "(not) to forget"],
+      ["Different!", "make / let", "me", "go (no to)"]
+    ]
+  },
+  "signals": ["want", "ask", "tell", "advise", "allow", "expect", "remind", "encourage", "invite", "persuade"],
+  "examples": {
+    "pos": [
+      "My parents want me to study engineering.",
+      "The receptionist asked us to wait in the lobby.",
+      "Our teacher reminded us to bring a calculator.",
+      "The new policy allows employees to work from home twice a week.",
+      "Friends persuaded her to enter the competition.",
+      "I'd like you to send me the final version by Monday.",
+      "The coach expects every player to train on Saturdays."
+    ],
+    "neg": [
+      "My boss doesn't want us to stay late.",
+      "The landlord didn't allow them to keep a dog.",
+      "She told her son not to touch the oven.",
+      "The police advised drivers not to use the main road.",
+      "I didn't ask you to clean my room.",
+      "Our parents never forced us to study medicine.",
+      "The airline doesn't expect passengers to print their tickets anymore."
+    ],
+    "q": [
+      "Do you want me to pick you up from the station?",
+      "Who taught you to cook like this?",
+      "Did the manager ask you to change the presentation?",
+      "What did the doctor advise you to do?",
+      "Does your company allow you to wear jeans?",
+      "Would you like me to help you with your bags?"
+    ]
+  },
+  "mistakes": [
+    {"w": "I want that you come with me.", "r": "I want you to come with me.", "why": "Want takes object + to-infinitive, not a that-clause."},
+    {"w": "She wants I help her.", "r": "She wants me to help her.", "why": "Use an object pronoun and to-infinitive."},
+    {"w": "My boss asked me finish the report.", "r": "My boss asked me to finish the report.", "why": "Ask + object + to-infinitive."},
+    {"w": "The teacher told us to not talk.", "r": "The teacher told us not to talk.", "why": "Put not before to."},
+    {"w": "He advised me going to the doctor.", "r": "He advised me to go to the doctor.", "why": "Advise + object + to-infinitive, not -ing."},
+    {"w": "They allowed to us leave early.", "r": "They allowed us to leave early.", "why": "The object comes directly after allow, then to + verb."},
+    {"w": "My mum made me to tidy my room.", "r": "My mum made me tidy my room.", "why": "Make + object + base verb, without to."},
+    {"w": "Let me to explain.", "r": "Let me explain.", "why": "Let + object + base verb, without to."},
+    {"w": "I'd like that you meet my wife.", "r": "I'd like you to meet my wife.", "why": "Would like + object + to-infinitive."},
+    {"w": "She reminded to call the bank.", "r": "She reminded me to call the bank.", "why": "Remind needs an object."},
+    {"w": "Our guide warned us not touching the animals.", "r": "Our guide warned us not to touch the animals.", "why": "Warn + object + not to-infinitive."},
+    {"w": "The manager expects us arrive at nine.", "r": "The manager expects us to arrive at nine.", "why": "Expect + object needs to before the verb."},
+    {"w": "He wanted his son became a lawyer.", "r": "He wanted his son to become a lawyer.", "why": "Use to + base verb after the object."},
+    {"w": "Do you want I open the window?", "r": "Do you want me to open the window?", "why": "Use object pronoun + to-infinitive in questions too."},
+    {"w": "She encouraged me for applying.", "r": "She encouraged me to apply.", "why": "Encourage + object + to-infinitive."},
+    {"w": "They invited us joining the party.", "r": "They invited us to join the party.", "why": "Invite + object + to-infinitive."},
+    {"w": "My father taught to me to drive.", "r": "My father taught me to drive.", "why": "No to before the object."},
+    {"w": "The rules don't allow smoke inside.", "r": "The rules don't allow people to smoke inside.", "why": "Allow + object + to-infinitive (or allow smoking)."},
+    {"w": "I asked him to helped me.", "r": "I asked him to help me.", "why": "After to, use the base verb."},
+    {"w": "She persuaded that I stay.", "r": "She persuaded me to stay.", "why": "Persuade + object + to-infinitive."}
+  ],
+  "tips": [
+    "Ask 'Who does the action?' If it's a different person, put them between the verb and to.",
+    "Object pronouns only: me, you, him, her, it, us, them.",
+    "Never 'want that' in English: want someone to do something.",
+    "Make and let are rebels: make me laugh, let me go, no to.",
+    "Negative instruction? Object + not to: told me not to worry."
+  ],
+  "compare": [
+    {"a": "I want to go.", "b": "I want you to go.", "n": "In the first I go; in the second you go."},
+    {"a": "She asked me to stay.", "b": "She made me stay.", "n": "Ask takes to-infinitive; make takes the base verb and shows stronger pressure."},
+    {"a": "He told me not to call.", "b": "He didn't tell me to call.", "n": "The first is a clear instruction not to call; the second means no instruction was given."}
+  ],
+  "quiz": [
+    {"q": "My parents want ___ a doctor.", "o": ["that I become", "me to become", "I become", "me becoming"], "a": 1, "why": "Want + object + to-infinitive."},
+    {"q": "The teacher asked us ___ quietly.", "o": ["to work", "work", "working", "worked"], "a": 0, "why": "Ask + object + to-infinitive."},
+    {"q": "He told me ___ about the exam.", "o": ["to not worry", "not worry", "don't worry", "not to worry"], "a": 3, "why": "Negative: object + not to."},
+    {"q": "Which sentence is correct?", "o": ["She wants that I call her.", "She wants I call her.", "She wants me to call her.", "She wants me call her."], "a": 2, "why": "Want + object + to-infinitive."},
+    {"q": "The doctor advised him ___ more water.", "o": ["drinking", "to drink", "drink", "drank"], "a": 1, "why": "Advise + object + to-infinitive."},
+    {"q": "My boss made me ___ the report again.", "o": ["to write", "writing", "write", "wrote"], "a": 2, "why": "Make + object + base verb."},
+    {"q": "Would you like me ___ you a lift?", "o": ["to give", "give", "giving", "gave"], "a": 0, "why": "Would like + object + to-infinitive."},
+    {"q": "The museum doesn't allow visitors ___ photos.", "o": ["take", "taking", "took", "to take"], "a": 3, "why": "Allow + object + to-infinitive."},
+    {"q": "She reminded ___ the door.", "o": ["me lock", "me to lock", "to me lock", "me locking"], "a": 1, "why": "Remind + object + to-infinitive."},
+    {"q": "Our neighbours invited us ___ dinner with them.", "o": ["have", "having", "to have", "had"], "a": 2, "why": "Invite + object + to-infinitive."},
+    {"q": "Which sentence is correct?", "o": ["Let me to help you.", "Let me help you.", "Let me helping you.", "Let to me help you."], "a": 1, "why": "Let + object + base verb."},
+    {"q": "The coach encouraged ___ harder.", "o": ["us to train", "us train", "to us train", "we to train"], "a": 0, "why": "Encourage + object pronoun + to-infinitive."},
+    {"q": "Do you want ___ the window?", "o": ["I open", "that I open", "me opening", "me to open"], "a": 3, "why": "Want + object + to-infinitive in questions too."},
+    {"q": "The police warned people ___ near the river.", "o": ["not to go", "to not going", "don't go", "not going"], "a": 0, "why": "Warn + object + not to-infinitive."},
+    {"q": "My grandmother taught me ___ bread.", "o": ["bake", "to bake", "baking to", "baked"], "a": 1, "why": "Teach + object + to-infinitive."},
+    {"q": "Which sentence is correct?", "o": ["They expect we finish today.", "They expect us finish today.", "They expect us finishing today.", "They expect us to finish today."], "a": 3, "why": "Expect + object + to-infinitive."},
+    {"q": "I persuaded my brother ___ the job offer.", "o": ["accepting", "accept", "to accept", "accepted"], "a": 2, "why": "Persuade + object + to-infinitive."},
+    {"q": "Choose the correct pronoun: She asked ___ to help.", "o": ["I", "me", "my", "mine"], "a": 1, "why": "After the verb, use an object pronoun."},
+    {"q": "The new rule forces drivers ___ slower in the city.", "o": ["to drive", "drive", "driving", "drove"], "a": 0, "why": "Force + object + to-infinitive."},
+    {"q": "Our teacher lets us ___ dictionaries in class.", "o": ["to use", "using", "used", "use"], "a": 3, "why": "Let + object + base verb."}
+  ],
+  "video": {
+    "hook": "'I want that you come' sounds natural in many languages. In English, it's a mistake. Here's the fix.",
+    "story": "Imagine a puppet show. The puppeteer is the subject: Mum, Boss, Doctor. The puppet in the middle is the object: me, you, him. The string is to, and it makes the puppet move: Mum wants me to tidy, Boss asks us to work, Doctor tells him to rest. No string, no movement!",
+    "mnemonic": "Verb, person, to, action: that's the puppet-string reaction.",
+    "outro": "Someone else does the action? Put them in the middle, then to + verb."
+  }
+}

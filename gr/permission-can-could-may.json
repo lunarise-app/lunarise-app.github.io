@@ -1,0 +1,489 @@
+{
+  "id": "permission-can-could-may",
+  "title": "Permission: can, could, may",
+  "level": "A2",
+  "cat": "Modals",
+  "summary": "We use can, could and may + base verb to ask for, give and refuse permission; can is informal, could is polite, and may is formal.",
+  "teacher": [
+    "Every day you ask for permission, often without noticing. 'Can I sit here?' 'Could I borrow your charger?' 'May I come in?' Asking politely is one of the most important social skills in any language, and in English the word you choose shows how polite or formal you are being. Today you will learn to choose the perfect word for friends, colleagues, teachers and strangers.",
+    "Here is the simple idea. All three words ask whether something is allowed. Can is the everyday, friendly choice: 'Can I use your phone?' Could is softer and more polite: 'Could I leave a bit early today?' May is the most formal and very polite: 'May I ask you a question?' When we give or refuse permission, we normally use can or may, not could: 'Yes, of course you can.' 'I'm afraid you can't.'",
+    "The form is easy, because all three are modal verbs. Modal + base verb, the same for every person: 'Can I...?', 'Could we...?', 'May I...?' No -s, no to, no do. Negatives: can't, couldn't, may not. 'You may not use dictionaries in the exam.' In the past, we use could or was allowed to for general permission: 'When I was a child, I could stay up late at weekends.'",
+    "Let's look at some useful details. Answers to could questions use can, not could: 'Could I open the window?' 'Yes, of course you can.' Polite phrases to agree include 'Sure', 'Of course', 'Go ahead' and 'No problem'. To refuse kindly, say 'I'm sorry, but...' or 'I'm afraid not.' May is used in signs and rules: 'Guests may use the pool until 10 p.m.' Also, you can add please to make any request even friendlier: 'Could I please have the bill?'",
+    "Now practise with real situations: imagine you're in a café, at a job interview and at your friend's house. Ask for one thing in each place, choosing can, could or may. 'May I see the menu?' 'Could I ask about the salary?' 'Can I take a selfie with your cat?' You'll be ready for any situation. Of course you can do it!"
+  ],
+  "uses": [
+    {
+      "t": "Informal permission (can)",
+      "d": "Asking friends, family or people you know well.",
+      "e": "Can I have the last slice of pizza?"
+    },
+    {
+      "t": "Polite permission (could)",
+      "d": "Asking more politely, for example at work or with strangers.",
+      "e": "Could I use your pen for a second?"
+    },
+    {
+      "t": "Formal permission (may)",
+      "d": "Very polite or official situations.",
+      "e": "May I speak to the manager, please?"
+    },
+    {
+      "t": "Giving and refusing permission",
+      "d": "Use can/can't or may/may not, not could.",
+      "e": "Yes, you can park here after six."
+    },
+    {
+      "t": "Rules and notices",
+      "d": "May and can in official rules and signs.",
+      "e": "Passengers may not use mobile phones during take-off."
+    },
+    {
+      "t": "Past permission",
+      "d": "Could or was allowed to for general permission in the past.",
+      "e": "At my old school, we could wear our own clothes on Fridays."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Subject + can / may + base verb (giving permission)",
+      "e": "You can borrow my bike tomorrow."
+    },
+    {
+      "k": "-",
+      "f": "Subject + can't / may not + base verb (refusing permission)",
+      "e": "You can't use your phone in the exam room."
+    },
+    {
+      "k": "?",
+      "f": "Can / Could / May + I / we + base verb?",
+      "e": "Could I ask you a quick question?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "Can",
+      "Could",
+      "May"
+    ],
+    "rows": [
+      [
+        "Style",
+        "informal",
+        "polite",
+        "formal"
+      ],
+      [
+        "Asking",
+        "Can I go?",
+        "Could I go?",
+        "May I go?"
+      ],
+      [
+        "Giving",
+        "Yes, you can.",
+        "Yes, you can. (not could)",
+        "Yes, you may."
+      ],
+      [
+        "Refusing",
+        "No, you can't.",
+        "I'm afraid you can't.",
+        "No, you may not."
+      ]
+    ]
+  },
+  "signals": [
+    "please",
+    "Is it OK if...?",
+    "Sure",
+    "Of course",
+    "Go ahead",
+    "I'm afraid not",
+    "I'm sorry, but",
+    "No problem"
+  ],
+  "examples": {
+    "pos": [
+      "You can use my laptop while I'm out.",
+      "Students may leave once they have finished the test.",
+      "Of course you can stay for dinner!",
+      "Guests may bring one friend to the event.",
+      "When I was a teenager, I could go out until ten.",
+      "You can take photos, but please don't use the flash.",
+      "Visitors may use the car park free of charge."
+    ],
+    "neg": [
+      "I'm sorry, but you can't smoke in here.",
+      "Candidates may not leave the room during the first hour.",
+      "You can't bring drinks into the cinema.",
+      "Children under 12 may not use the gym.",
+      "We couldn't use our phones at my old school.",
+      "I'm afraid you can't park in front of the gate.",
+      "Passengers may not stand while the bus is moving."
+    ],
+    "q": [
+      "Can I borrow your charger?",
+      "Could I leave work an hour early today?",
+      "May I come in?",
+      "Could we change the date of the meeting?",
+      "Can my sister come to the party too?",
+      "May I see your passport, please?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "Can I to open the window?",
+      "r": "Can I open the window?",
+      "why": "No to after can."
+    },
+    {
+      "w": "May I comes in?",
+      "r": "May I come in?",
+      "why": "Use the base verb after may."
+    },
+    {
+      "w": "Do I can use your phone?",
+      "r": "Can I use your phone?",
+      "why": "Can forms its own questions; don't use do."
+    },
+    {
+      "w": "Could I open the window? - Yes, you could.",
+      "r": "Could I open the window? - Yes, you can.",
+      "why": "Give permission with can, not could."
+    },
+    {
+      "w": "Could I borrowing your book?",
+      "r": "Could I borrow your book?",
+      "why": "Use the base verb after could."
+    },
+    {
+      "w": "You don't can park here.",
+      "r": "You can't park here.",
+      "why": "The negative is can't."
+    },
+    {
+      "w": "I can use your computer?",
+      "r": "Can I use your computer?",
+      "why": "Put can before the subject in questions."
+    },
+    {
+      "w": "May I to ask a question?",
+      "r": "May I ask a question?",
+      "why": "No to after may."
+    },
+    {
+      "w": "You mayn't take photos here.",
+      "r": "You may not take photos here.",
+      "why": "Don't contract may not."
+    },
+    {
+      "w": "Can I have a coffee, please? - Yes, you have.",
+      "r": "Can I have a coffee, please? - Yes, of course.",
+      "why": "Answer with of course or you can."
+    },
+    {
+      "w": "Coulds I go now?",
+      "r": "Could I go now?",
+      "why": "Could never takes -s."
+    },
+    {
+      "w": "Last year we can wear jeans to work.",
+      "r": "Last year we could wear jeans to work.",
+      "why": "Use could for general permission in the past."
+    },
+    {
+      "w": "Can she to come with us?",
+      "r": "Can she come with us?",
+      "why": "No to after can."
+    },
+    {
+      "w": "May I went outside?",
+      "r": "May I go outside?",
+      "why": "Use the base verb, not the past form."
+    },
+    {
+      "w": "Is it OK if I can sit here?",
+      "r": "Is it OK if I sit here?",
+      "why": "After Is it OK if, use the present simple."
+    },
+    {
+      "w": "You can to go home now.",
+      "r": "You can go home now.",
+      "why": "No to after can."
+    },
+    {
+      "w": "Could I to have the bill, please?",
+      "r": "Could I have the bill, please?",
+      "why": "No to after could."
+    },
+    {
+      "w": "Guests may to use the pool.",
+      "r": "Guests may use the pool.",
+      "why": "No to after may."
+    },
+    {
+      "w": "Can I please to sit down?",
+      "r": "Can I please sit down?",
+      "why": "Please doesn't change the verb; use the base form."
+    },
+    {
+      "w": "Yesterday I could leave early because my boss said yes.",
+      "r": "Yesterday I was allowed to leave early because my boss said yes.",
+      "why": "For permission on one specific past occasion, use was allowed to."
+    }
+  ],
+  "tips": [
+    "Friendly = can. Polite = could. Very formal = may.",
+    "Ask with could, but answer with can: 'Could I...?' 'Yes, you can.'",
+    "Modal + base verb: no to, no -s, no do.",
+    "For one specific past occasion, say was allowed to: I was allowed to leave early yesterday.",
+    "Add please and a smile, and almost any request sounds lovely."
+  ],
+  "compare": [
+    {
+      "a": "Can I use your phone?",
+      "b": "May I use your phone?",
+      "n": "Same meaning; can is informal and may is formal."
+    },
+    {
+      "a": "Could I sit here?",
+      "b": "Could you help me?",
+      "n": "Could I = asking for permission; could you = asking someone to do something."
+    },
+    {
+      "a": "When I was young, I could go out alone.",
+      "b": "Yesterday I was allowed to go out alone.",
+      "n": "Could = general past permission; was allowed to = one specific occasion."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Which is the most formal way to ask?",
+      "o": [
+        "Can I come in?",
+        "May I come in?",
+        "Could I come in?",
+        "I come in?"
+      ],
+      "a": 1,
+      "why": "May is the most formal."
+    },
+    {
+      "q": "'Could I borrow your pen?' 'Yes, of course you ___.'",
+      "o": [
+        "could",
+        "may to",
+        "can",
+        "do"
+      ],
+      "a": 2,
+      "why": "Give permission with can, not could."
+    },
+    {
+      "q": "___ I use your bathroom, please?",
+      "o": [
+        "Could",
+        "Do",
+        "Am",
+        "Have"
+      ],
+      "a": 0,
+      "why": "Could I...? is a polite request for permission."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "May I to sit here?",
+        "May I sits here?",
+        "Do I may sit here?",
+        "May I sit here?"
+      ],
+      "a": 3,
+      "why": "May + subject + base verb."
+    },
+    {
+      "q": "Sorry, you ___ take photos in the museum.",
+      "o": [
+        "can't",
+        "don't can",
+        "couldn't to",
+        "mayn't"
+      ],
+      "a": 0,
+      "why": "Refusing permission: can't."
+    },
+    {
+      "q": "Candidates ___ use calculators in this exam. (an official rule)",
+      "o": [
+        "don't may",
+        "may not",
+        "mayn't",
+        "not may"
+      ],
+      "a": 1,
+      "why": "Formal prohibition: may not."
+    },
+    {
+      "q": "When I was little, I ___ watch TV only at weekends.",
+      "o": [
+        "can",
+        "may",
+        "could",
+        "am allowed"
+      ],
+      "a": 2,
+      "why": "General past permission: could."
+    },
+    {
+      "q": "Which word is wrong? 'Can I to have some water?'",
+      "o": [
+        "Can",
+        "I",
+        "have",
+        "to"
+      ],
+      "a": 3,
+      "why": "No to after can."
+    },
+    {
+      "q": "You're talking to your best friend. Which is most natural?",
+      "o": [
+        "May I borrow your hoodie?",
+        "Can I borrow your hoodie?",
+        "I may borrow your hoodie?",
+        "Do I can borrow your hoodie?"
+      ],
+      "a": 1,
+      "why": "Can is informal and natural with friends."
+    },
+    {
+      "q": "Yesterday my boss said I ___ leave at three.",
+      "o": [
+        "could",
+        "can to",
+        "may to",
+        "coulds"
+      ],
+      "a": 0,
+      "why": "Reported past permission: could."
+    },
+    {
+      "q": "Which reply refuses permission politely?",
+      "o": [
+        "Go ahead.",
+        "Sure.",
+        "No problem.",
+        "I'm afraid you can't."
+      ],
+      "a": 3,
+      "why": "I'm afraid... is a polite way to say no."
+    },
+    {
+      "q": "Which reply gives permission?",
+      "o": [
+        "I'm afraid not.",
+        "Sorry, no.",
+        "Of course, go ahead.",
+        "You can't."
+      ],
+      "a": 2,
+      "why": "Of course, go ahead = yes."
+    },
+    {
+      "q": "Last Friday, we ___ leave work early because of the snow.",
+      "o": [
+        "can",
+        "were allowed to",
+        "may",
+        "allowed to"
+      ],
+      "a": 1,
+      "why": "Specific past occasion: were allowed to."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Could I have the menu, please?",
+        "Could I to have the menu, please?",
+        "Could I having the menu, please?",
+        "Could I has the menu, please?"
+      ],
+      "a": 0,
+      "why": "Could + I + base verb."
+    },
+    {
+      "q": "Is it OK if I ___ the window?",
+      "o": [
+        "can open",
+        "may open",
+        "opening",
+        "open"
+      ],
+      "a": 3,
+      "why": "Is it OK if + present simple."
+    },
+    {
+      "q": "Hotel guests ___ use the spa until 9 p.m.",
+      "o": [
+        "may",
+        "mays",
+        "may to",
+        "are may"
+      ],
+      "a": 0,
+      "why": "Formal rule: may + base verb."
+    },
+    {
+      "q": "Which question asks for permission, not help?",
+      "o": [
+        "Could you open the door?",
+        "Can you help me?",
+        "Could I open the door?",
+        "Would you carry this?"
+      ],
+      "a": 2,
+      "why": "Could I...? asks for permission for yourself."
+    },
+    {
+      "q": "'May I leave the table?' 'Yes, you ___.'",
+      "o": [
+        "could",
+        "may",
+        "do",
+        "will"
+      ],
+      "a": 1,
+      "why": "Answer may with may (or can)."
+    },
+    {
+      "q": "Which sentence is NOT correct?",
+      "o": [
+        "Can I sit down?",
+        "May I sit down?",
+        "Could I sit down?",
+        "Do I can sit down?"
+      ],
+      "a": 3,
+      "why": "Don't use do with can."
+    },
+    {
+      "q": "You ___ stay at our flat while we're away. We don't mind.",
+      "o": [
+        "can",
+        "can't",
+        "may not",
+        "couldn't"
+      ],
+      "a": 0,
+      "why": "Giving permission: can."
+    }
+  ],
+  "video": {
+    "hook": "Three doors, three keys: Can, Could and May. Which key opens which door?",
+    "story": "Behind the first door is your best friend's kitchen: you just say, 'Can I grab a snack?' Behind the second is your office: 'Could I leave a bit early today?' Behind the third, a royal palace. You bow: 'May I enter, Your Majesty?' The Queen smiles: 'You may.' Same question, three keys, depending on who's behind the door.",
+    "mnemonic": "Can for friends, could for the boss, may for the Queen: you'll never be lost!",
+    "outro": "Can = friendly, could = polite, may = formal. Answer with can or may."
+  }
+}

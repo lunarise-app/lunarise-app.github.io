@@ -1,0 +1,484 @@
+{
+  "id": "adjectives-position-and-use",
+  "title": "Adjectives: position and use",
+  "level": "A1",
+  "cat": "Basics",
+  "summary": "Adjectives describe nouns; in English they come before the noun (a red car) or after verbs like be, look and feel (the car is red), and never take -s.",
+  "teacher": [
+    "Imagine describing your new flat to a friend without adjectives: 'I have a flat. It has a kitchen.' Boring! Now add some colour: 'I have a small but bright flat with a modern kitchen.' Suddenly your friend can see it. Adjectives are the paint of language. They help you describe people, places, food, feelings and opinions, and you need them in every conversation, review and IELTS essay.",
+    "An adjective is a word that describes a noun: big, old, happy, delicious, expensive, interesting. It tells us what something is like. In English, adjectives can go in two main places. The first is before the noun: 'a fast car', 'an interesting book'. The second is after the verb be and similar verbs like look, seem, feel, taste, sound and get: 'The car is fast.' 'You look tired.' 'This soup tastes amazing.'",
+    "Here is the golden rule: English adjectives never change. There is no plural form and no masculine or feminine form. One red apple, three red apples. A tall man, a tall woman. Never say 'reds apples'. When you use a before an adjective that starts with a vowel sound, change it to an: 'an old house', 'an easy test'. You can make adjectives stronger with very or really: 'a very cold day', 'She's really kind.'",
+    "Now some tricky points. Don't put an adjective after the noun as many languages do: say 'a black cat', not 'a cat black'. When you use two or more adjectives, opinion usually comes before fact: 'a beautiful old house', 'a lovely little café'. With be, you don't need a noun at all: 'The test was easy.' And don't add a noun word where English uses be + adjective: say 'I am hungry', not 'I have hunger'.",
+    "Here's a challenge for today: choose five things around you and describe each with two adjectives, once before the noun and once after be. 'I have a comfortable chair. My chair is comfortable.' Practise like this and your descriptions will become rich, natural and vivid. Wonderful work!"
+  ],
+  "uses": [
+    {
+      "t": "Before a noun",
+      "d": "The adjective comes directly before the noun it describes.",
+      "e": "She drives a small electric car."
+    },
+    {
+      "t": "After be",
+      "d": "The adjective follows am, is, are, was or were.",
+      "e": "The museum was really interesting."
+    },
+    {
+      "t": "After linking verbs",
+      "d": "After look, feel, seem, taste, smell, sound and get.",
+      "e": "You look happy today."
+    },
+    {
+      "t": "With very / really",
+      "d": "Adverbs of degree make adjectives stronger.",
+      "e": "It's a very busy street."
+    },
+    {
+      "t": "Two or more adjectives",
+      "d": "Opinion adjectives usually come before fact adjectives.",
+      "e": "We stayed in a lovely old hotel."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "a/an + adjective + noun / Subject + be + adjective",
+      "e": "It's a beautiful day. The weather is beautiful."
+    },
+    {
+      "k": "-",
+      "f": "Subject + be + not + adjective / Subject + don't/doesn't + verb + adjective + noun",
+      "e": "The hotel wasn't expensive."
+    },
+    {
+      "k": "?",
+      "f": "Be + subject + adjective? / Is it a(n) + adjective + noun?",
+      "e": "Is the water cold?"
+    }
+  ],
+  "table": {
+    "head": [
+      "Position",
+      "Pattern",
+      "Example"
+    ],
+    "rows": [
+      [
+        "Before noun",
+        "a/an + adj + noun",
+        "an expensive phone"
+      ],
+      [
+        "Plural noun",
+        "adj + plural noun (no -s on adj)",
+        "expensive phones"
+      ],
+      [
+        "After be",
+        "noun + be + adj",
+        "The phone is expensive."
+      ],
+      [
+        "After linking verb",
+        "noun + look/feel/taste + adj",
+        "The cake looks delicious."
+      ],
+      [
+        "With very",
+        "very / really + adj",
+        "a really expensive phone"
+      ]
+    ]
+  },
+  "signals": [
+    "very",
+    "really",
+    "quite",
+    "too",
+    "look",
+    "feel",
+    "seem",
+    "taste",
+    "sound"
+  ],
+  "examples": {
+    "pos": [
+      "We had a delicious meal at a small Italian restaurant.",
+      "My grandmother has beautiful grey eyes.",
+      "This new laptop is very light.",
+      "You look really tired today.",
+      "It was an easy exam, so everyone passed.",
+      "The flowers in your garden smell wonderful.",
+      "They live in a lovely old house near the sea."
+    ],
+    "neg": [
+      "The film wasn't very interesting.",
+      "This coffee isn't hot any more.",
+      "My phone isn't new; it's three years old.",
+      "The questions weren't difficult at all.",
+      "I don't want an expensive hotel; a cheap one is fine.",
+      "He doesn't seem happy in his new job.",
+      "The streets aren't safe at night here."
+    ],
+    "q": [
+      "Is your new boss friendly?",
+      "Was the concert good?",
+      "Are these shoes comfortable?",
+      "Does the soup taste salty to you?",
+      "Is it a big company?",
+      "Why do you look so sad?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "I have a car red.",
+      "r": "I have a red car.",
+      "why": "Adjectives go before the noun."
+    },
+    {
+      "w": "They are talls.",
+      "r": "They are tall.",
+      "why": "Adjectives never take -s."
+    },
+    {
+      "w": "She has beautifuls eyes.",
+      "r": "She has beautiful eyes.",
+      "why": "Adjectives don't change for plural nouns."
+    },
+    {
+      "w": "It's a interesting book.",
+      "r": "It's an interesting book.",
+      "why": "Use an before a vowel sound."
+    },
+    {
+      "w": "He is a man very kind.",
+      "r": "He is a very kind man.",
+      "why": "Very + adjective go before the noun."
+    },
+    {
+      "w": "The food is very deliciously.",
+      "r": "The food is very delicious.",
+      "why": "After be, use an adjective, not an adverb."
+    },
+    {
+      "w": "You look happily.",
+      "r": "You look happy.",
+      "why": "Look as a linking verb takes an adjective."
+    },
+    {
+      "w": "I am hunger.",
+      "r": "I am hungry.",
+      "why": "Use the adjective hungry after be."
+    },
+    {
+      "w": "I have cold. (feeling)",
+      "r": "I am cold.",
+      "why": "Use be + adjective for feelings."
+    },
+    {
+      "w": "She is very beautiful woman.",
+      "r": "She is a very beautiful woman.",
+      "why": "A singular countable noun needs a or an."
+    },
+    {
+      "w": "It is a old building.",
+      "r": "It is an old building.",
+      "why": "Use an before a vowel sound."
+    },
+    {
+      "w": "The weather is very well today.",
+      "r": "The weather is very nice today.",
+      "why": "Use an adjective like nice to describe the weather."
+    },
+    {
+      "w": "We stayed in an old lovely hotel.",
+      "r": "We stayed in a lovely old hotel.",
+      "why": "Opinion comes before fact."
+    },
+    {
+      "w": "This soup tastes well.",
+      "r": "This soup tastes good.",
+      "why": "Taste takes an adjective: good."
+    },
+    {
+      "w": "My brother is very much tall.",
+      "r": "My brother is very tall.",
+      "why": "Use very, not very much, with adjectives."
+    },
+    {
+      "w": "The childrens are happy.",
+      "r": "The children are happy.",
+      "why": "Children is already plural."
+    },
+    {
+      "w": "It's a problem big.",
+      "r": "It's a big problem.",
+      "why": "The adjective goes before the noun."
+    },
+    {
+      "w": "I am boring in this class. (I feel bored)",
+      "r": "I am bored in this class.",
+      "why": "Bored describes your feeling; boring describes the class."
+    },
+    {
+      "w": "Is expensive the hotel?",
+      "r": "Is the hotel expensive?",
+      "why": "Question: be + subject + adjective."
+    },
+    {
+      "w": "She seems a nicely person.",
+      "r": "She seems a nice person.",
+      "why": "Use an adjective before a noun, not an adverb."
+    }
+  ],
+  "tips": [
+    "Adjectives are frozen: never add -s, never change for he or she.",
+    "Adjective first, noun second: a red car, not a car red.",
+    "After be, look, feel, taste, smell, sound and seem, use an adjective, not an adverb.",
+    "Opinion before fact: a nice big flat, a beautiful old church."
+  ],
+  "compare": [
+    {
+      "a": "an expensive car",
+      "b": "The car is expensive.",
+      "n": "Same adjective, two positions: before the noun or after be."
+    },
+    {
+      "a": "I'm bored.",
+      "b": "The lesson is boring.",
+      "n": "-ed adjectives describe feelings; -ing adjectives describe the thing that causes them."
+    },
+    {
+      "a": "She looks happy.",
+      "b": "She looks happily at the photo.",
+      "n": "Look + adjective = seem; look + adverb = the way she looks at something."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "I have a car new.",
+        "I have a new car.",
+        "I have new a car.",
+        "I have a news car."
+      ],
+      "a": 1,
+      "why": "Adjective before the noun."
+    },
+    {
+      "q": "These shoes are ___.",
+      "o": [
+        "comfortables",
+        "comfortably",
+        "comfortable",
+        "a comfortable"
+      ],
+      "a": 2,
+      "why": "Adjectives don't take -s."
+    },
+    {
+      "q": "It's ___ easy question.",
+      "o": [
+        "a",
+        "an",
+        "the very",
+        "-"
+      ],
+      "a": 1,
+      "why": "Easy starts with a vowel sound: an."
+    },
+    {
+      "q": "You look ___ today!",
+      "o": [
+        "beautifully",
+        "beauty",
+        "beautifuls",
+        "beautiful"
+      ],
+      "a": 3,
+      "why": "Look takes an adjective."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "She is a girl very clever.",
+        "She is very a clever girl.",
+        "She is a clever very girl.",
+        "She is a very clever girl."
+      ],
+      "a": 3,
+      "why": "a + very + adjective + noun."
+    },
+    {
+      "q": "This cake tastes ___.",
+      "o": [
+        "good",
+        "well",
+        "goodly",
+        "nicely"
+      ],
+      "a": 0,
+      "why": "Taste takes an adjective: good."
+    },
+    {
+      "q": "We stayed in a ___ hotel.",
+      "o": [
+        "old lovely",
+        "lovely old",
+        "lovelies old",
+        "old and lovely very"
+      ],
+      "a": 1,
+      "why": "Opinion before fact."
+    },
+    {
+      "q": "I'm ___. Can we eat now?",
+      "o": [
+        "hunger",
+        "hungrily",
+        "hungry",
+        "a hungry"
+      ],
+      "a": 2,
+      "why": "Be + adjective."
+    },
+    {
+      "q": "My sisters are very ___.",
+      "o": [
+        "talls",
+        "tallly",
+        "a tall",
+        "tall"
+      ],
+      "a": 3,
+      "why": "Adjectives never take -s."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Is the test difficult?",
+        "Is difficult the test?",
+        "The test difficult is?",
+        "Difficult is the test?"
+      ],
+      "a": 0,
+      "why": "Be + subject + adjective?"
+    },
+    {
+      "q": "The film was so long. I was really ___.",
+      "o": [
+        "boring",
+        "bore",
+        "bored",
+        "boredly"
+      ],
+      "a": 2,
+      "why": "Bored describes how you feel."
+    },
+    {
+      "q": "It was ___ day, so we went to the beach.",
+      "o": [
+        "a sunny",
+        "sunny a",
+        "an sunny",
+        "sunny"
+      ],
+      "a": 0,
+      "why": "a + adjective + noun."
+    },
+    {
+      "q": "This music sounds ___.",
+      "o": [
+        "greatly",
+        "great",
+        "a great",
+        "greats"
+      ],
+      "a": 1,
+      "why": "Sound takes an adjective."
+    },
+    {
+      "q": "Which word is an adjective?",
+      "o": [
+        "quickly",
+        "happiness",
+        "run",
+        "quiet"
+      ],
+      "a": 3,
+      "why": "Quiet describes a noun."
+    },
+    {
+      "q": "The streets aren't ___ at night.",
+      "o": [
+        "safely",
+        "safe",
+        "safety",
+        "safes"
+      ],
+      "a": 1,
+      "why": "After be, use an adjective."
+    },
+    {
+      "q": "She has ___ hair.",
+      "o": [
+        "long dark",
+        "dark long",
+        "longs dark",
+        "long darks"
+      ],
+      "a": 0,
+      "why": "Size usually comes before colour, and adjectives take no -s."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "It's an amazing view.",
+        "It's a amazing view.",
+        "It's view amazing.",
+        "It's amazing a view."
+      ],
+      "a": 0,
+      "why": "an + vowel-sound adjective + noun."
+    },
+    {
+      "q": "The coffee is ___ hot. Be careful!",
+      "o": [
+        "very much",
+        "much",
+        "very",
+        "a very"
+      ],
+      "a": 2,
+      "why": "Use very with adjectives."
+    },
+    {
+      "q": "Those are ___ ideas!",
+      "o": [
+        "interestings",
+        "interested",
+        "interestingly",
+        "interesting"
+      ],
+      "a": 3,
+      "why": "Interesting describes the ideas; no -s."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "He seems a kindly man nicely.",
+        "He seems kind man.",
+        "He seems a kind man.",
+        "He seems kindness."
+      ],
+      "a": 2,
+      "why": "Seem + a + adjective + noun."
+    }
+  ],
+  "video": {
+    "hook": "What turns a boring sentence into a movie scene in your head? One small type of word.",
+    "story": "A detective asks a witness: 'Describe the thief.' 'A man. With a bag.' Useless! A second witness says: 'A tall, nervous man with a shiny red bag.' The detective catches him in five minutes. Notice: the adjectives stand before the noun, and they never take an -s, even if there are two thieves!",
+    "mnemonic": "Adjective first, noun behind; never add -s, that's the kind!",
+    "outro": "Adjective before the noun or after be. No -s, no changes, just colour!"
+  }
+}

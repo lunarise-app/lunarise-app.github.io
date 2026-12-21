@@ -1,0 +1,489 @@
+{
+  "id": "stative-verbs",
+  "title": "Stative verbs",
+  "level": "B1",
+  "cat": "Tenses",
+  "summary": "Stative verbs describe states such as thoughts, feelings, possession and senses rather than actions, so they are not normally used in continuous tenses: I know, not I'm knowing.",
+  "teacher": [
+    "Have you ever heard a learner say, 'I'm knowing him for years' or 'I'm wanting a coffee'? Native speakers understand, but it sounds instantly foreign. The reason is a small group of verbs called stative verbs. They describe states, not actions, and English treats them differently. Once you understand this group, a whole category of common mistakes disappears from your speaking and writing.",
+    "Let's start with the difference. Dynamic verbs describe actions or processes that start, continue and finish: run, eat, build, write. You can watch them happening, so they work naturally in continuous tenses: 'She's writing a report.' Stative verbs describe conditions that simply exist: what we think, feel, own or perceive. 'I believe you.' 'This book belongs to Sam.' There's no visible action in progress, so we normally use simple forms, even when we're talking about right now.",
+    "It helps to learn them in families. Mind verbs: know, believe, understand, remember, forget, mean, realise, suppose, recognise. Feeling verbs: like, love, hate, prefer, want, need, wish. Possession: have (own), own, belong, possess. Senses and perception: see, hear, smell, taste, feel (when they describe what reaches you). Being and seeming: be, seem, appear, look (resemble), consist, contain, cost, weigh, matter. So: 'This bag costs fifty pounds', not 'is costing'.",
+    "Here's where it gets interesting. Several verbs can be stative or dynamic, with a change in meaning. 'I think it's a great plan' is an opinion, but 'I'm thinking about the offer' describes a mental process. 'She has a sports car' is possession, but 'She's having a party' is an activity. 'This soup tastes salty' is a quality, but 'The chef is tasting the soup' is an action. Similarly, 'I see what you mean' (understand) contrasts with 'I'm seeing the dentist tomorrow' (meeting). Note too that modern informal English sometimes bends the rule for emphasis, as in the famous slogan 'I'm loving it', but in exams and formal writing, stick to the standard pattern.",
+    "My advice: make a personal list of the stative verbs you use most often, and whenever you're about to add -ing to one of them, pause for half a second. Ask yourself, 'Is this an action I could film, or a state inside someone's head, heart or wallet?' That quick check will make your English sound noticeably more polished. You understand this already, and that's a state worth keeping!"
+  ],
+  "uses": [
+    {
+      "t": "Mental states",
+      "d": "Knowledge, beliefs and understanding.",
+      "e": "I don't remember her surname."
+    },
+    {
+      "t": "Emotions and desires",
+      "d": "Likes, dislikes, wants and needs.",
+      "e": "We need a bigger flat."
+    },
+    {
+      "t": "Possession",
+      "d": "Owning or belonging.",
+      "e": "Who does this umbrella belong to?"
+    },
+    {
+      "t": "Senses and perception",
+      "d": "What we perceive without trying.",
+      "e": "I can smell something burning."
+    },
+    {
+      "t": "Qualities and measurements",
+      "d": "Appearance, cost, weight and content.",
+      "e": "This suitcase weighs twenty-three kilos."
+    },
+    {
+      "t": "Verbs with two meanings",
+      "d": "Some verbs become dynamic with a different meaning.",
+      "e": "I'm having a great time, but I don't have much money."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Subject + stative verb in a simple form (not -ing)",
+      "e": "I understand your point of view."
+    },
+    {
+      "k": "-",
+      "f": "Subject + don't / doesn't / didn't + stative verb",
+      "e": "She doesn't believe a word he says."
+    },
+    {
+      "k": "?",
+      "f": "Do / Does / Did + subject + stative verb?",
+      "e": "Do you recognise this song?"
+    }
+  ],
+  "table": {
+    "head": [
+      "Group",
+      "Common stative verbs"
+    ],
+    "rows": [
+      [
+        "Mind",
+        "know, believe, understand, remember, forget, realise, mean, suppose"
+      ],
+      [
+        "Feelings",
+        "like, love, hate, prefer, want, need, wish, mind"
+      ],
+      [
+        "Possession",
+        "have (own), own, belong, possess"
+      ],
+      [
+        "Senses",
+        "see, hear, smell, taste, feel, sound"
+      ],
+      [
+        "Being / qualities",
+        "be, seem, appear, look (resemble), cost, weigh, contain, consist, matter"
+      ]
+    ]
+  },
+  "signals": [
+    "know",
+    "believe",
+    "understand",
+    "want",
+    "need",
+    "belong",
+    "seem",
+    "cost",
+    "contain",
+    "prefer"
+  ],
+  "examples": {
+    "pos": [
+      "I know exactly what you mean.",
+      "This jacket belongs to my brother.",
+      "She prefers working in the mornings.",
+      "The new phone costs over a thousand dollars.",
+      "You seem a bit stressed today.",
+      "This cake tastes like my grandmother's.",
+      "I'm tasting the sauce to see if it needs more salt."
+    ],
+    "neg": [
+      "I don't understand why the flight was cancelled.",
+      "He doesn't own a car; he cycles everywhere.",
+      "We don't need any more chairs, thanks.",
+      "I don't recognise the person in this photo.",
+      "It doesn't matter if you're a few minutes late.",
+      "She didn't realise how late it was.",
+      "This box doesn't contain anything fragile."
+    ],
+    "q": [
+      "Do you believe in luck?",
+      "What does this word mean?",
+      "Does this bag belong to you?",
+      "How much does a ticket to Seoul cost?",
+      "Do you remember the name of that restaurant?",
+      "What are you thinking about?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "I'm knowing the answer.",
+      "r": "I know the answer.",
+      "why": "Know is a mental state, not an action."
+    },
+    {
+      "w": "She is wanting to leave.",
+      "r": "She wants to leave.",
+      "why": "Want is a stative feeling verb."
+    },
+    {
+      "w": "Are you understanding me?",
+      "r": "Do you understand me?",
+      "why": "Understand is stative."
+    },
+    {
+      "w": "This car is belonging to my dad.",
+      "r": "This car belongs to my dad.",
+      "why": "Belong describes possession."
+    },
+    {
+      "w": "I'm needing a holiday.",
+      "r": "I need a holiday.",
+      "why": "Need is stative."
+    },
+    {
+      "w": "The ticket is costing fifty euros.",
+      "r": "The ticket costs fifty euros.",
+      "why": "Cost describes a quality, not an action."
+    },
+    {
+      "w": "He is having a big house.",
+      "r": "He has a big house.",
+      "why": "Have for possession is stative."
+    },
+    {
+      "w": "I'm believing you.",
+      "r": "I believe you.",
+      "why": "Believe is a mental state."
+    },
+    {
+      "w": "This soup is tasting delicious.",
+      "r": "This soup tastes delicious.",
+      "why": "Taste as a quality is stative."
+    },
+    {
+      "w": "Are you seeing that bird? (perception)",
+      "r": "Can you see that bird?",
+      "why": "For perception now, use can + see."
+    },
+    {
+      "w": "I'm thinking you're right.",
+      "r": "I think you're right.",
+      "why": "Think meaning opinion is stative."
+    },
+    {
+      "w": "The box is containing old letters.",
+      "r": "The box contains old letters.",
+      "why": "Contain is stative."
+    },
+    {
+      "w": "She's seeming tired.",
+      "r": "She seems tired.",
+      "why": "Seem is stative."
+    },
+    {
+      "w": "I'm preferring tea to coffee.",
+      "r": "I prefer tea to coffee.",
+      "why": "Prefer is stative."
+    },
+    {
+      "w": "We are owning two flats.",
+      "r": "We own two flats.",
+      "why": "Own describes possession."
+    },
+    {
+      "w": "I'm not remembering his name.",
+      "r": "I don't remember his name.",
+      "why": "Remember is a mental state."
+    },
+    {
+      "w": "He is weighing eighty kilos.",
+      "r": "He weighs eighty kilos.",
+      "why": "Weigh as a measurement is stative."
+    },
+    {
+      "w": "I'm hearing music upstairs.",
+      "r": "I can hear music upstairs.",
+      "why": "Hear (perception) is stative; use can hear."
+    },
+    {
+      "w": "It's not mattering.",
+      "r": "It doesn't matter.",
+      "why": "Matter is stative."
+    },
+    {
+      "w": "I've been knowing her since school.",
+      "r": "I've known her since school.",
+      "why": "Stative verbs use the simple perfect, not continuous."
+    }
+  ],
+  "tips": [
+    "Ask: could I film it? If not (it lives in your head, heart, wallet or senses), it's probably stative.",
+    "Learn the families: mind, feelings, possession, senses, qualities.",
+    "Watch the double-agents: think, have, taste, see, smell, weigh, look can be dynamic with a new meaning.",
+    "For perception happening now, use can: I can see, I can hear, I can smell."
+  ],
+  "compare": [
+    {
+      "a": "I think it's expensive.",
+      "b": "I'm thinking of selling my car.",
+      "n": "Opinion (stative) versus considering (dynamic)."
+    },
+    {
+      "a": "She has two children.",
+      "b": "She's having a baby in May.",
+      "n": "Possession versus an event or experience."
+    },
+    {
+      "a": "The soup smells good.",
+      "b": "The chef is smelling the soup.",
+      "n": "A quality versus a deliberate action."
+    },
+    {
+      "a": "He weighs 70 kilos.",
+      "b": "He's weighing the flour for the cake.",
+      "n": "A measurement versus the action of measuring."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "I ___ what you're saying.",
+      "o": [
+        "am understanding",
+        "understanding",
+        "am understand",
+        "understand"
+      ],
+      "a": 3,
+      "why": "Understand is stative."
+    },
+    {
+      "q": "This laptop ___ to the company.",
+      "o": [
+        "belongs",
+        "is belonging",
+        "belong",
+        "belonging"
+      ],
+      "a": 0,
+      "why": "Belong is stative."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "I'm wanting a new phone.",
+        "I wanting a new phone.",
+        "I am want a new phone.",
+        "I want a new phone."
+      ],
+      "a": 3,
+      "why": "Want is stative."
+    },
+    {
+      "q": "Be quiet! I ___ about the problem.",
+      "o": [
+        "think",
+        "thinks",
+        "am thinking",
+        "thought of"
+      ],
+      "a": 2,
+      "why": "Think = considering, a process."
+    },
+    {
+      "q": "How much ___ these headphones ___?",
+      "o": [
+        "are / costing",
+        "do / cost",
+        "is / cost",
+        "does / costs"
+      ],
+      "a": 1,
+      "why": "Cost is stative: do + cost."
+    },
+    {
+      "q": "Right now she ___ a wonderful time at the festival.",
+      "o": [
+        "has",
+        "have",
+        "having",
+        "is having"
+      ],
+      "a": 3,
+      "why": "Have a time = experience: dynamic."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "This milk is smelling strange.",
+        "This milk smelling strange.",
+        "This milk smell strange.",
+        "This milk smells strange."
+      ],
+      "a": 3,
+      "why": "Smell as a quality is stative."
+    },
+    {
+      "q": "I ___ him since we were children.",
+      "o": [
+        "have known",
+        "am knowing",
+        "have been knowing",
+        "know"
+      ],
+      "a": 0,
+      "why": "Stative verbs use simple forms, even in the perfect."
+    },
+    {
+      "q": "Which verb is NOT usually stative?",
+      "o": [
+        "believe",
+        "own",
+        "run",
+        "seem"
+      ],
+      "a": 2,
+      "why": "Run is a physical action."
+    },
+    {
+      "q": "Look! The chef ___ the sauce.",
+      "o": [
+        "tastes",
+        "is tasting",
+        "taste",
+        "are tasting"
+      ],
+      "a": 1,
+      "why": "Taste here is a deliberate action."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "You're seeming worried.",
+        "You seeming worried.",
+        "You seem worried.",
+        "You are seem worried."
+      ],
+      "a": 2,
+      "why": "Seem is stative."
+    },
+    {
+      "q": "I ___ the dentist at 3 tomorrow.",
+      "o": [
+        "see",
+        "am seeing",
+        "saw",
+        "sees"
+      ],
+      "a": 1,
+      "why": "See = meet: dynamic, a future arrangement."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "I'm hearing a strange noise.",
+        "I hearing a strange noise.",
+        "I hears a strange noise.",
+        "I can hear a strange noise."
+      ],
+      "a": 3,
+      "why": "Perception now: can + hear."
+    },
+    {
+      "q": "This box ___ all my old photos.",
+      "o": [
+        "contains",
+        "is containing",
+        "contain",
+        "containing"
+      ],
+      "a": 0,
+      "why": "Contain is stative."
+    },
+    {
+      "q": "'What ___ you ___ of my idea?' 'It's brilliant!'",
+      "o": [
+        "are / thinking",
+        "do / think",
+        "do / thinking",
+        "are / think"
+      ],
+      "a": 1,
+      "why": "Asking for an opinion: do you think."
+    },
+    {
+      "q": "Which sentence uses 'have' dynamically?",
+      "o": [
+        "We have a garden.",
+        "They have two dogs.",
+        "I'm having lunch with Sam.",
+        "She has blue eyes."
+      ],
+      "a": 2,
+      "why": "Having lunch is an activity."
+    },
+    {
+      "q": "It ___ if you can't come. Don't worry.",
+      "o": [
+        "isn't mattering",
+        "not matters",
+        "don't matter",
+        "doesn't matter"
+      ],
+      "a": 3,
+      "why": "Matter is stative; it + doesn't."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Do you remember me?",
+        "Are you remembering me?",
+        "Are you remember me?",
+        "Do you remembering me?"
+      ],
+      "a": 0,
+      "why": "Remember is stative."
+    },
+    {
+      "q": "Look! The nurse ___ the baby on the scales.",
+      "o": [
+        "weighs",
+        "is weighing",
+        "weigh",
+        "weighing"
+      ],
+      "a": 1,
+      "why": "Weighing as an action in progress."
+    },
+    {
+      "q": "Which group contains ONLY stative verbs?",
+      "o": [
+        "run, know, cost",
+        "like, build, own",
+        "know, own, seem",
+        "eat, prefer, belong"
+      ],
+      "a": 2,
+      "why": "Know, own and seem are all states."
+    }
+  ],
+  "video": {
+    "hook": "Why can't you say 'I'm knowing' in English? The answer lives inside your head.",
+    "story": "A film director shouts 'Action!' at an actor called Know. 'Show me knowing!' Know just stands there. 'I can't,' he says. 'I'm not an action. I'm a state. I live inside people's heads.' The director turns to Run: 'Show me running!' Run sprints away. That's the difference: if the camera can't film it, don't add -ing.",
+    "mnemonic": "Can't film it? Don't -ing it!",
+    "outro": "States live in the head, the heart, the wallet and the senses. Keep them simple!"
+  }
+}

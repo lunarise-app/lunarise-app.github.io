@@ -1,0 +1,128 @@
+{
+  "id": "possessive-adjectives",
+  "title": "Possessive adjectives",
+  "level": "A1",
+  "cat": "Basics",
+  "summary": "Possessive adjectives (my, your, his, her, its, our, their) go before a noun to show who something belongs to: my phone, their house.",
+  "teacher": [
+    "When you introduce yourself, you probably say 'My name is...' straight away. That little word my is a possessive adjective, and English speakers use these words in almost every conversation: 'my family', 'your job', 'his car', 'our team', 'their wedding'. They answer the question 'Whose is it?' and help you talk about your life, your things and the people around you.",
+    "A possessive adjective shows that something belongs to someone or is connected to them. There are seven: my, your, his, her, its, our and their. Each one matches a subject pronoun: I and my, you and your, he and his, she and her, it and its, we and our, they and their. We also use them for body parts and relationships, where some languages use the: 'She broke her arm', 'I love my parents.'",
+    "The rule is easy: possessive adjective + noun. They always come before a noun and never stand alone: 'This is my bag.' They never change for singular or plural nouns: 'my book', 'my books'. The important thing is to choose the word that matches the owner, not the thing. If the owner is a man, use his; if the owner is a woman, use her, whatever the noun is: 'Tom loves his mother', 'Anna loves her father.'",
+    "Now for the classic traps. Its (no apostrophe) is possessive: 'The cat licked its paw.' It's (with an apostrophe) means it is or it has. In the same way, your is possessive, but you're means you are; their is possessive, but they're means they are and there means a place. Don't use the together with a possessive: say 'my car', not 'the my car'. And remember we say 'my own room', not 'an own room'.",
+    "Here's a fun task: take a family photo and describe it. 'This is my mum. Her name is Dilnoza. Her hair is long. This is my dad and his car.' Then describe your friend's room or your classroom. With practice, his and her will stop being confusing and will come out naturally. Well done, keep it up!"
+  ],
+  "uses": [
+    {"t": "Ownership", "d": "To show who something belongs to.", "e": "Is this your umbrella?"},
+    {"t": "Family and relationships", "d": "To talk about relatives, friends and colleagues.", "e": "Their daughter is studying in Germany."},
+    {"t": "Body parts and clothes", "d": "English uses possessives where some languages use the.", "e": "He hurt his knee playing football."},
+    {"t": "Names and personal details", "d": "To give names, ages, addresses and numbers.", "e": "What's your phone number?"},
+    {"t": "Things connected to animals or objects", "d": "Its for animals, places, companies and things.", "e": "The company changed its logo last year."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Possessive adjective + noun (my, your, his, her, its, our, their)", "e": "Our flat is on the fifth floor."},
+    {"k": "-", "f": "Subject + auxiliary + not + verb + possessive adjective + noun", "e": "I can't find my glasses."},
+    {"k": "?", "f": "Question with possessive adjective + noun", "e": "What's her surname?"}
+  ],
+  "table": {
+    "head": ["", "Subject pronoun", "Possessive adjective", "Example"],
+    "rows": [
+      ["1st singular", "I", "my", "my bag"],
+      ["2nd", "you", "your", "your bag"],
+      ["3rd masculine", "he", "his", "his bag"],
+      ["3rd feminine", "she", "her", "her bag"],
+      ["3rd thing", "it", "its", "its colour"],
+      ["1st plural", "we", "our", "our bag"],
+      ["3rd plural", "they", "their", "their bag"]
+    ]
+  },
+  "signals": ["my", "your", "his", "her", "its", "our", "their", "Whose?"],
+  "examples": {
+    "pos": [
+      "My best friend lives next door.",
+      "Your English is getting better every day.",
+      "Sardor is washing his car.",
+      "My aunt loves her garden.",
+      "The dog is wagging its tail.",
+      "We painted our kitchen yellow.",
+      "The students handed in their essays."
+    ],
+    "neg": [
+      "I don't remember his name.",
+      "She didn't bring her laptop to class.",
+      "We can't afford our rent this month.",
+      "They don't like their new manager.",
+      "Don't forget your passport!",
+      "The hotel isn't famous for its food.",
+      "He hasn't called his parents this week."
+    ],
+    "q": [
+      "What's your favourite film?",
+      "Is that her brother?",
+      "Where is their office?",
+      "How old is his son?",
+      "Have you seen my keys?",
+      "When is our next lesson?"
+    ]
+  },
+  "mistakes": [
+    {"w": "Me name is Laylo.", "r": "My name is Laylo.", "why": "Use the possessive adjective my before a noun."},
+    {"w": "Anna loves his father.", "r": "Anna loves her father.", "why": "The owner is a woman, so use her."},
+    {"w": "Tom called her mother.", "r": "Tom called his mother.", "why": "The owner is a man, so use his."},
+    {"w": "The cat is eating it's food.", "r": "The cat is eating its food.", "why": "Its is possessive; it's means it is."},
+    {"w": "Is this you're bag?", "r": "Is this your bag?", "why": "Your is possessive; you're means you are."},
+    {"w": "They love there children.", "r": "They love their children.", "why": "Their is possessive; there is a place."},
+    {"w": "I washed the my hands.", "r": "I washed my hands.", "why": "Don't use the with a possessive adjective."},
+    {"w": "She broke the arm.", "r": "She broke her arm.", "why": "English uses possessives with body parts."},
+    {"w": "We visited ours grandparents.", "r": "We visited our grandparents.", "why": "Before a noun, use our, not ours."},
+    {"w": "This is mine car.", "r": "This is my car.", "why": "Use my before a noun; mine stands alone."},
+    {"w": "Mys friends are here.", "r": "My friends are here.", "why": "Possessive adjectives never take -s."},
+    {"w": "Their's house is big.", "r": "Their house is big.", "why": "Their has no apostrophe or -s before a noun."},
+    {"w": "What is you name?", "r": "What is your name?", "why": "Use the possessive your before name."},
+    {"w": "He lives with he's parents.", "r": "He lives with his parents.", "why": "He's means he is; the possessive is his."},
+    {"w": "The company pays her employees well.", "r": "The company pays its employees well.", "why": "Use its for companies and things."},
+    {"w": "I have an own room.", "r": "I have my own room.", "why": "Own needs a possessive adjective before it."},
+    {"w": "The children are playing with his toys.", "r": "The children are playing with their toys.", "why": "The owners are plural, so use their."},
+    {"w": "My sister and I share my room.", "r": "My sister and I share our room.", "why": "The owners are you and another person, so use our."},
+    {"w": "Is she your sister? What's she name?", "r": "Is she your sister? What's her name?", "why": "Use the possessive her before a noun."},
+    {"w": "Ours teacher is from Canada.", "r": "Our teacher is from Canada.", "why": "Before a noun, use our."}
+  ],
+  "tips": [
+    "Match the owner, not the thing: Ali and his sister, Laylo and her brother.",
+    "No apostrophes in possessive adjectives: its, your, their.",
+    "A possessive adjective always needs a noun after it: my book (not just my).",
+    "Use them with body parts and clothes: brush your teeth, put on your coat."
+  ],
+  "compare": [
+    {"a": "It's a big dog.", "b": "Its bed is big.", "n": "It's = it is; its = belonging to it."},
+    {"a": "This is my phone.", "b": "This phone is mine.", "n": "My goes before a noun; mine stands alone."},
+    {"a": "Their car is outside.", "b": "They're outside. Look over there!", "n": "Their = belonging to them; they're = they are; there = a place."}
+  ],
+  "quiz": [
+    {"q": "Hello! ___ name is Daniel.", "o": ["My", "Me", "Mine", "I"], "a": 0, "why": "My goes before the noun name."},
+    {"q": "Malika is talking to ___ mother.", "o": ["his", "their", "her", "its"], "a": 2, "why": "The owner is a woman: her."},
+    {"q": "Aziz forgot ___ keys at home.", "o": ["her", "his", "its", "their"], "a": 1, "why": "The owner is a man: his."},
+    {"q": "The bird built ___ nest in our tree.", "o": ["it's", "her", "their", "its"], "a": 3, "why": "Its is the possessive for animals and things."},
+    {"q": "We love ___ new flat.", "o": ["our", "ours", "us", "we"], "a": 0, "why": "Our goes before a noun."},
+    {"q": "Which sentence is correct?", "o": ["Is this you're coat?", "Is this your coat?", "Is this yours coat?", "Is this you coat?"], "a": 1, "why": "Your is the possessive adjective."},
+    {"q": "My parents sold ___ old car.", "o": ["there", "they're", "their", "theirs"], "a": 2, "why": "Their = belonging to them."},
+    {"q": "Which sentence is correct?", "o": ["He hurt the leg.", "He hurt his leg.", "He hurt him leg.", "He hurt he's leg."], "a": 1, "why": "English uses possessives with body parts."},
+    {"q": "The company has changed ___ name.", "o": ["his", "her", "it's", "its"], "a": 3, "why": "Use its for a company."},
+    {"q": "Sorry, what's ___ email address, sir?", "o": ["your", "you", "yours", "you're"], "a": 0, "why": "Your goes before a noun."},
+    {"q": "The twins are celebrating ___ birthday today.", "o": ["his", "her", "their", "its"], "a": 2, "why": "The owners are plural: their."},
+    {"q": "Which sentence is correct?", "o": ["This is mine bike.", "This is my bike.", "This is me bike.", "This is the my bike."], "a": 1, "why": "My + noun."},
+    {"q": "Lisa and I are cousins. ___ mothers are sisters.", "o": ["Their", "My", "Your", "Our"], "a": 3, "why": "Lisa and I = we, so use our."},
+    {"q": "Which word is a possessive adjective?", "o": ["it's", "you're", "its", "they're"], "a": 2, "why": "Its shows possession; the others are short forms."},
+    {"q": "Does your brother like ___ job?", "o": ["his", "her", "its", "your"], "a": 0, "why": "Your brother is a man: his."},
+    {"q": "I've got ___ own room now!", "o": ["an", "my", "mine", "the"], "a": 1, "why": "Own needs a possessive adjective."},
+    {"q": "Which sentence is correct?", "o": ["Their's house is lovely.", "There house is lovely.", "They're house is lovely.", "Their house is lovely."], "a": 3, "why": "Their + noun, no apostrophe."},
+    {"q": "Mr Lee is here. ___ car is outside.", "o": ["It's", "His", "He's", "Him"], "a": 1, "why": "Mr Lee is a man, so use his."},
+    {"q": "My grandparents live with ___ dog in the countryside.", "o": ["their", "our", "his", "its"], "a": 0, "why": "My grandparents are plural: their."},
+    {"q": "Please write ___ names at the top of the page, everyone.", "o": ["you're", "yours", "your", "you"], "a": 2, "why": "Your is plural and singular: your names."}
+  ],
+  "video": {
+    "hook": "Your name, my phone, her smile, their house. Who owns what? Let's solve the mystery of possession!",
+    "story": "Picture a lost-property office. A man runs in: 'I've lost my wallet!' The clerk asks, 'What colour is its cover?' 'Brown!' A woman follows: 'My son lost his hat and my daughter lost her scarf!' The clerk smiles: 'Whose umbrella is this?' A family shouts together: 'It's our umbrella!' Every owner gets their own little word.",
+    "mnemonic": "My, your, his, her, its, our, their: match the owner, not the item!",
+    "outro": "Put it before the noun, match the owner, and never use an apostrophe."
+  }
+}

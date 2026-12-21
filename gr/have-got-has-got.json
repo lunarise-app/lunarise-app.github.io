@@ -1,0 +1,125 @@
+{
+  "id": "have-got-has-got",
+  "title": "Have got / Has got",
+  "level": "A1",
+  "cat": "Basics",
+  "summary": "Have got and has got mean 'have' or 'possess'; we use them, especially in British English, for possessions, family, appearance and illnesses.",
+  "teacher": [
+    "Imagine you are meeting a new classmate in London. Soon you will hear questions like 'Have you got any brothers or sisters?' or 'Have you got a pen I can borrow?' In British English, have got is an everyday way to talk about what you own, your family, how people look and even a headache. Learning it means you will understand native speakers and sound natural when you talk about your life.",
+    "Have got simply means have in the sense of possess or own. 'I've got a new laptop' means the same as 'I have a new laptop.' We use it for things we own, for family and friends, for physical features like hair and eyes, for illnesses and for appointments: 'She's got a cold', 'We've got a meeting at ten.' It is used in the present only, and it is a little more informal than have.",
+    "The structure is short and logical. I, you, we and they take have got, usually shortened to 've got. He, she and it take has got, shortened to 's got. For negatives, add not: haven't got, hasn't got. For questions, put have or has before the subject: 'Have you got a car?' 'Has she got a dog?' Short answers use only have or has: 'Yes, I have.' 'No, he hasn't.'",
+    "Now the traps. Don't mix the two systems: say 'Have you got...?' or 'Do you have...?', but never 'Do you have got...?' In short answers, don't add got: 'Yes, I have', not 'Yes, I have got.' Be careful with he's got: here 's means has, not is. Also, have got is only for possession, not for actions. We say 'I have breakfast at eight', never 'I've got breakfast at eight' for a routine.",
+    "A fun way to practise is to describe your family and your bag. 'I've got two sisters. My older sister has got curly hair. I've got a phone, a notebook and three pens, but I haven't got an umbrella!' Say ten sentences like this out loud and the pattern will stick. Keep going, you are doing brilliantly!"
+  ],
+  "uses": [
+    {"t": "Possessions", "d": "To talk about things you own.", "e": "I've got a new bike."},
+    {"t": "Family and relationships", "d": "To talk about relatives, friends and pets.", "e": "She's got two older brothers and a cat."},
+    {"t": "Appearance", "d": "To describe hair, eyes and other features.", "e": "My dad has got a beard and green eyes."},
+    {"t": "Illnesses and problems", "d": "To say what is wrong with someone.", "e": "I've got a terrible headache."},
+    {"t": "Plans and appointments", "d": "To mention a fixed arrangement or obligation.", "e": "We've got an exam on Friday."}
+  ],
+  "forms": [
+    {"k": "+", "f": "I / you / we / they + have got ('ve got); he / she / it + has got ('s got)", "e": "My sister has got long dark hair."},
+    {"k": "-", "f": "Subject + haven't got / hasn't got + noun", "e": "I haven't got any cash on me."},
+    {"k": "?", "f": "Have / Has + subject + got + noun?", "e": "Have you got a charger?"}
+  ],
+  "table": {
+    "head": ["", "I / you / we / they", "he / she / it"],
+    "rows": [
+      ["+", "have got ('ve got)", "has got ('s got)"],
+      ["-", "haven't got", "hasn't got"],
+      ["?", "Have ... got?", "Has ... got?"],
+      ["Short answer", "Yes, I have. / No, I haven't.", "Yes, she has. / No, she hasn't."]
+    ]
+  },
+  "signals": ["a / an", "any", "some", "brothers and sisters", "a cold", "a headache", "a minute", "a car"],
+  "examples": {
+    "pos": [
+      "I've got two tickets for the concert.",
+      "My grandmother has got a beautiful garden.",
+      "We've got a lot of homework this week.",
+      "He's got a cough, so he's staying at home.",
+      "They've got a lovely flat near the river.",
+      "Our teacher has got a great sense of humour.",
+      "You've got a message from the bank."
+    ],
+    "neg": [
+      "I haven't got a car, so I cycle to work.",
+      "She hasn't got any brothers or sisters.",
+      "We haven't got enough time for lunch.",
+      "My phone hasn't got much battery left.",
+      "They haven't got a garden.",
+      "He hasn't got a passport yet.",
+      "Sorry, I haven't got any change."
+    ],
+    "q": [
+      "Have you got any pets?",
+      "Has your flat got a balcony?",
+      "How many cousins have you got?",
+      "Has she got a fever?",
+      "Have we got any milk?",
+      "What colour eyes has your baby got?"
+    ]
+  },
+  "mistakes": [
+    {"w": "She have got a dog.", "r": "She has got a dog.", "why": "He, she and it take has got."},
+    {"w": "I has got a laptop.", "r": "I have got a laptop.", "why": "I takes have got."},
+    {"w": "Do you have got a pen?", "r": "Have you got a pen?", "why": "Don't use do with have got."},
+    {"w": "I don't have got a car.", "r": "I haven't got a car.", "why": "The negative of have got is haven't got."},
+    {"w": "Yes, I have got.", "r": "Yes, I have.", "why": "Short answers don't include got."},
+    {"w": "You have got a sister?", "r": "Have you got a sister?", "why": "In questions, put have before the subject."},
+    {"w": "We has got a big kitchen.", "r": "We have got a big kitchen.", "why": "We takes have got, not has got."},
+    {"w": "Has got your brother a job?", "r": "Has your brother got a job?", "why": "Got comes after the subject."},
+    {"w": "I've got breakfast at 7 every day.", "r": "I have breakfast at 7 every day.", "why": "Have got is for possession, not routine actions."},
+    {"w": "My parents has got a shop.", "r": "My parents have got a shop.", "why": "Plural subjects take have got."},
+    {"w": "She's got not any money.", "r": "She hasn't got any money.", "why": "Not goes after has: hasn't got."},
+    {"w": "How many children you have got?", "r": "How many children have you got?", "why": "Put have before the subject in questions."},
+    {"w": "Has she got a cold? Yes, she's got.", "r": "Has she got a cold? Yes, she has.", "why": "Short answers use only has."},
+    {"w": "I had got a headache yesterday.", "r": "I had a headache yesterday.", "why": "Have got is present only; use had for the past."},
+    {"w": "We haven't got some bread.", "r": "We haven't got any bread.", "why": "Use any in negatives."},
+    {"w": "It have got four wheels.", "r": "It has got four wheels.", "why": "It takes has got."},
+    {"w": "Have you got a brother? No, I haven't got.", "r": "Have you got a brother? No, I haven't.", "why": "Short answers don't include got."},
+    {"w": "I got a big family.", "r": "I've got a big family.", "why": "Don't drop have; got alone sounds very informal or means received."},
+    {"w": "Has they got a garden?", "r": "Have they got a garden?", "why": "They takes have."},
+    {"w": "She is got blue eyes.", "r": "She has got blue eyes.", "why": "The full form of she's got is she has got, not she is got."}
+  ],
+  "tips": [
+    "Think 'have got = have' for possession, family, looks and illness.",
+    "In short answers, cut got off: Yes, I have. / No, she hasn't.",
+    "Choose one system: Have you got...? or Do you have...? Never mix them.",
+    "In he's got and she's got, the 's always means has."
+  ],
+  "compare": [
+    {"a": "I've got a car.", "b": "I have a car.", "n": "Same meaning; have got is more informal and British."},
+    {"a": "Have you got a pen?", "b": "Do you have a pen?", "n": "Two correct ways to ask; don't combine do with got."},
+    {"a": "She's got a cat.", "b": "She's a cat lover.", "n": "'s = has before got; 's = is before a noun or adjective."}
+  ],
+  "quiz": [
+    {"q": "I ___ two brothers.", "o": ["have got", "has got", "am got", "got have"], "a": 0, "why": "I takes have got."},
+    {"q": "My cousin ___ a beautiful voice.", "o": ["have got", "is got", "has got", "haves got"], "a": 2, "why": "My cousin means he or she, so use has got."},
+    {"q": "___ you got a minute?", "o": ["Do", "Are", "Has", "Have"], "a": 3, "why": "You takes have in questions."},
+    {"q": "We ___ any coffee left.", "o": ["hasn't got", "haven't got", "don't have got", "not have got"], "a": 1, "why": "We takes haven't got."},
+    {"q": "'Has your sister got a car?' 'Yes, she ___.'", "o": ["has", "has got", "have", "does"], "a": 0, "why": "Short answers use only has."},
+    {"q": "Which sentence is correct?", "o": ["Do you have got a pet?", "You have got a pet?", "Have you got a pet?", "Have got you a pet?"], "a": 2, "why": "Have + subject + got + noun?"},
+    {"q": "He ___ a passport, so he can't travel.", "o": ["haven't got", "don't have got", "isn't got", "hasn't got"], "a": 3, "why": "He takes hasn't got."},
+    {"q": "Which sentence is correct?", "o": ["She hasn't got any money.", "She hasn't got some money.", "She doesn't have got money.", "She has got not money."], "a": 0, "why": "hasn't got + any."},
+    {"q": "How many rooms ___ your house got?", "o": ["have", "has", "does", "is"], "a": 1, "why": "Your house means it, so use has."},
+    {"q": "'Have they got a garden?' 'No, they ___.'", "o": ["haven't got", "hasn't", "haven't", "don't got"], "a": 2, "why": "Short answers drop got: No, they haven't."},
+    {"q": "In 'She's got green eyes', 's means ___.", "o": ["is", "was", "does", "has"], "a": 3, "why": "Before got, 's always means has."},
+    {"q": "I ___ a bad cold, so I can't come.", "o": ["'ve got", "'s got", "am got", "has got"], "a": 0, "why": "I've got = I have got."},
+    {"q": "Which sentence is correct?", "o": ["My parents has got a shop.", "My parents have got a shop.", "My parents is got a shop.", "My parents got have a shop."], "a": 1, "why": "Plural subject takes have got."},
+    {"q": "Which sentence is NOT correct?", "o": ["I have a car.", "I've got a car.", "I don't have got a car.", "I haven't got a car."], "a": 2, "why": "Do and have got never go together."},
+    {"q": "___ your phone got a good camera?", "o": ["Have", "Does", "Is", "Has"], "a": 3, "why": "Your phone means it, so use has."},
+    {"q": "They ___ a lot of friends in the city.", "o": ["have got", "has got", "is got", "are got"], "a": 0, "why": "They takes have got."},
+    {"q": "Which sentence uses have got correctly?", "o": ["I've got lunch at one every day.", "I've got a meeting at one today.", "I've got a shower every morning.", "I've got a walk after dinner."], "a": 1, "why": "Have got is for possession or arrangements, not routine actions."},
+    {"q": "She ___ long hair now; it's short.", "o": ["haven't got", "isn't got", "hasn't got", "don't have got"], "a": 2, "why": "She takes hasn't got."},
+    {"q": "What ___ you got in your bag?", "o": ["has", "do", "are", "have"], "a": 3, "why": "Questions with you use have."},
+    {"q": "Which is the correct past form of 'I've got a headache'?", "o": ["I had a headache.", "I had got a headache.", "I've got a headache yesterday.", "I did have got a headache."], "a": 0, "why": "Have got has no simple past form; use had."}
+  ],
+  "video": {
+    "hook": "What's in your bag right now? In British English, the answer probably starts with 'I've got...'",
+    "story": "Meet Gary the Goat, who has got everything: he's got a phone, he's got sunglasses, he's got a skateboard. His friend asks, 'Have you got a sandwich?' Gary checks his pockets. 'No, I haven't.' Notice: in short answers Gary drops got, and he never, ever says 'Do you have got.' Gary is a very correct goat.",
+    "mnemonic": "Has with he, she, it; have with the rest. In short answers, leave got out!",
+    "outro": "I've got it, she's got it, and now you've got it too!"
+  }
+}

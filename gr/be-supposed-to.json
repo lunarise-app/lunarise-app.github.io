@@ -1,0 +1,127 @@
+{
+  "id": "be-supposed-to",
+  "title": "Be supposed to",
+  "level": "B1",
+  "cat": "Modals",
+  "summary": "Be supposed to talks about what is expected, arranged or required by rules or other people, and about what people say is true.",
+  "teacher": [
+    "Have you ever looked at the clock and thought, 'The bus should be here by now'? English has a perfect expression for that feeling: 'The bus is supposed to arrive at 8:10.' Be supposed to is the language of plans, rules and expectations, and it is everywhere in real life: at work, at school, on trains and in family arguments. Once you notice it, you will hear it every day.",
+    "So what does it mean? It describes what someone expects or what has been arranged. 'I'm supposed to call my mum tonight' means it is my duty or the plan. 'You're not supposed to park here' means a rule says no. It can also mean 'people say': 'This restaurant is supposed to be excellent.' Very often there is a hidden message: the expected thing is not actually happening. 'He was supposed to be here at nine' suggests he is late.",
+    "Building it is simple. Take the verb be, change it for the subject and time, then add 'supposed to' and the base verb: 'I am supposed to work', 'She was supposed to call.' For the negative, put 'not' after be: 'You aren't supposed to eat in the lab.' For questions, move be before the subject: 'What am I supposed to do?' That last question is one natives use constantly when they feel confused or a bit annoyed.",
+    "Watch out for two traps. First, never forget be: 'I supposed to go' is wrong. Second, in speech the 'd' of supposed almost disappears, so it sounds like 'suppose-to', but in writing you must keep the 'd'. Also notice the time: 'was supposed to' talks about a past plan that usually failed. 'The parcel was supposed to come yesterday' tells everyone it didn't. Compared with must or have to, be supposed to is softer: it reports the rule rather than giving the order yourself.",
+    "Here is a quick exercise: think of three things you are supposed to do this week and one thing you were supposed to do but didn't. Say them aloud. You will instantly have real, natural sentences about your own life, and that is the fastest way to make any structure stick."
+  ],
+  "uses": [
+    {"t": "Rules and regulations", "d": "What is allowed or required by rules.", "e": "You're supposed to wear a helmet on the building site."},
+    {"t": "Plans and arrangements", "d": "What has been planned or scheduled.", "e": "The concert is supposed to start at eight."},
+    {"t": "Duties and responsibilities", "d": "What someone is expected to do.", "e": "I'm supposed to send the report before lunch."},
+    {"t": "Expectations that failed", "d": "Was/were supposed to for things that did not happen.", "e": "She was supposed to call me, but she forgot."},
+    {"t": "Reputation and what people say", "d": "Something people generally believe.", "e": "This new phone is supposed to have an amazing camera."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Subject + am/is/are/was/were + supposed to + base verb", "e": "We're supposed to check in two hours before the flight."},
+    {"k": "-", "f": "Subject + am not/isn't/aren't/wasn't/weren't + supposed to + base verb", "e": "You aren't supposed to use your phone during the exam."},
+    {"k": "?", "f": "Am/Is/Are/Was/Were + subject + supposed to + base verb?", "e": "Are we supposed to bring our own laptops?"}
+  ],
+  "table": {
+    "head": ["", "Present", "Past"],
+    "rows": [
+      ["I", "am supposed to", "was supposed to"],
+      ["he / she / it", "is supposed to", "was supposed to"],
+      ["you / we / they", "are supposed to", "were supposed to"],
+      ["Negative", "isn't / aren't supposed to", "wasn't / weren't supposed to"],
+      ["Question", "Is she supposed to ...?", "Were they supposed to ...?"]
+    ]
+  },
+  "signals": ["rules", "deadline", "by now", "but", "actually", "officially", "apparently"],
+  "examples": {
+    "pos": [
+      "I'm supposed to pick my sister up from school at three.",
+      "The new shopping centre is supposed to open next month.",
+      "Employees are supposed to wear their ID badges at all times.",
+      "We were supposed to have a team meeting this morning, but it was cancelled.",
+      "This hiking trail is supposed to have the best views in the region.",
+      "You're supposed to drink plenty of water when you exercise.",
+      "He was supposed to finish the project yesterday."
+    ],
+    "neg": [
+      "You're not supposed to take photos inside the museum.",
+      "Students aren't supposed to use calculators in this test.",
+      "I wasn't supposed to tell anyone about the surprise party.",
+      "Dogs aren't supposed to eat chocolate.",
+      "We weren't supposed to start without the manager.",
+      "She isn't supposed to lift heavy things after her operation.",
+      "The package wasn't supposed to arrive until Friday."
+    ],
+    "q": [
+      "What time are we supposed to be at the airport?",
+      "Is this film supposed to be funny?",
+      "Weren't you supposed to be at work today?",
+      "Who is supposed to clean the kitchen this week?",
+      "Am I supposed to fill in this form online?",
+      "Was the train supposed to stop here?"
+    ]
+  },
+  "mistakes": [
+    {"w": "I supposed to call him.", "r": "I'm supposed to call him.", "why": "You need the verb be before supposed to."},
+    {"w": "She is suppose to arrive at six.", "r": "She is supposed to arrive at six.", "why": "Write supposed with -d, even though we don't hear it."},
+    {"w": "You are supposed to wearing a mask.", "r": "You are supposed to wear a mask.", "why": "Supposed to is followed by the base verb."},
+    {"w": "We are supposed to went there yesterday.", "r": "We were supposed to go there yesterday.", "why": "Change be for the past, and keep the base verb."},
+    {"w": "You don't supposed to park here.", "r": "You aren't supposed to park here.", "why": "Make the negative with be + not, not do."},
+    {"w": "Do we supposed to bring food?", "r": "Are we supposed to bring food?", "why": "Questions invert be, not do."},
+    {"w": "He is supposed go to the meeting.", "r": "He is supposed to go to the meeting.", "why": "Don't forget to after supposed."},
+    {"w": "They supposed to be here by now.", "r": "They're supposed to be here by now.", "why": "Be is required: they are supposed to."},
+    {"w": "I was supposed to finished it last night.", "r": "I was supposed to finish it last night.", "why": "Only be shows the past; the main verb stays in base form."},
+    {"w": "What I am supposed to do?", "r": "What am I supposed to do?", "why": "In questions, be goes before the subject."},
+    {"w": "The film supposes to be great.", "r": "The film is supposed to be great.", "why": "Use the passive-like form be supposed to, not suppose."},
+    {"w": "You are not suppose to smoke here.", "r": "You are not supposed to smoke here.", "why": "Keep the -d in writing."},
+    {"w": "She were supposed to call me.", "r": "She was supposed to call me.", "why": "Use was with she."},
+    {"w": "Are you supposed to working today?", "r": "Are you supposed to be working today?", "why": "Use base verb, or be + -ing for an action in progress."},
+    {"w": "It's supposed to rains tomorrow.", "r": "It's supposed to rain tomorrow.", "why": "No -s on the verb after to."},
+    {"w": "I am not supposed tell you.", "r": "I am not supposed to tell you.", "why": "To is part of the expression."},
+    {"w": "We was supposed to meet at noon.", "r": "We were supposed to meet at noon.", "why": "Use were with we."},
+    {"w": "Is supposed the bus to come at ten?", "r": "Is the bus supposed to come at ten?", "why": "Word order: be + subject + supposed to."},
+    {"w": "He supposed to be a great cook.", "r": "He is supposed to be a great cook.", "why": "Reputation meaning also needs be."},
+    {"w": "They are supposing to finish today.", "r": "They are supposed to finish today.", "why": "The form is supposed, not supposing."}
+  ],
+  "tips": [
+    "Think 'be + supposed + to + verb': four parts, never skip be.",
+    "Say it 'suppose-to', but write the -d: supposed.",
+    "Was/were supposed to usually means the plan failed: The bus was supposed to come... but it didn't.",
+    "Use it to report rules politely: You're not supposed to... sounds softer than You mustn't...",
+    "Learn the classic confused question: What am I supposed to do now?"
+  ],
+  "compare": [
+    {"a": "You must wear a seatbelt.", "b": "You're supposed to wear a seatbelt.", "n": "Must = the speaker's strong order; supposed to = reporting a rule or expectation."},
+    {"a": "He should be here.", "b": "He was supposed to be here.", "n": "Should = advice or likelihood; was supposed to = an arrangement that did not happen."},
+    {"a": "I suppose he's right.", "b": "He's supposed to be right.", "n": "I suppose = I think; be supposed to = expected or said to."}
+  ],
+  "quiz": [
+    {"q": "I ___ supposed to call the doctor today.", "o": ["am", "do", "have", "be"], "a": 0, "why": "Be supposed to needs be: I am."},
+    {"q": "You aren't supposed ___ in the library.", "o": ["eat", "eating", "to eat", "to eating"], "a": 2, "why": "Supposed to + base verb."},
+    {"q": "Which sentence is correct?", "o": ["She suppose to work today.", "She is suppose to work today.", "She supposes to work today.", "She is supposed to work today."], "a": 3, "why": "Be + supposed (with -d) + to + verb."},
+    {"q": "The meeting ___ supposed to start at ten, but it started at eleven.", "o": ["is", "was", "were", "has"], "a": 1, "why": "A past arrangement that failed: was supposed to."},
+    {"q": "___ we supposed to bring a gift?", "o": ["Do", "Have", "Are", "Does"], "a": 2, "why": "Questions invert be."},
+    {"q": "This book is supposed ___ really good.", "o": ["to be", "be", "being", "been"], "a": 0, "why": "Reputation: supposed to be."},
+    {"q": "Which sentence suggests something did NOT happen?", "o": ["He is supposed to come.", "He was supposed to come.", "He comes.", "He will come."], "a": 1, "why": "Was supposed to often shows a failed plan."},
+    {"q": "They ___ supposed to use their phones at work.", "o": ["don't", "doesn't", "isn't", "aren't"], "a": 3, "why": "Negative with be: aren't."},
+    {"q": "What am I supposed ___ with this form?", "o": ["doing", "to do", "do", "did"], "a": 1, "why": "Supposed to + base verb do."},
+    {"q": "Which sentence is correct?", "o": ["We were supposed to leave at six.", "We was supposed to leave at six.", "We supposed to leave at six.", "We were suppose leave at six."], "a": 0, "why": "We + were + supposed to + base verb."},
+    {"q": "It's supposed to ___ sunny this weekend.", "o": ["is", "being", "be", "been"], "a": 2, "why": "Base verb be after to."},
+    {"q": "'You're not supposed to park here.' This sentence talks about...", "o": ["a past plan", "an ability", "a prediction", "a rule"], "a": 3, "why": "Not supposed to often reports a rule."},
+    {"q": "She ___ supposed to tell anyone, but she did.", "o": ["wasn't", "didn't", "isn't", "doesn't"], "a": 0, "why": "Past negative with be: wasn't."},
+    {"q": "Which sentence is correct?", "o": ["Do I supposed to sign here?", "Am I supposed to sign here?", "I am supposed sign here?", "Am I suppose sign here?"], "a": 1, "why": "Am + I + supposed to + sign."},
+    {"q": "The train is supposed to ___ at 7:45.", "o": ["arrives", "arriving", "arrived", "arrive"], "a": 3, "why": "Base verb after to."},
+    {"q": "Choose the best meaning: 'This café is supposed to have great cakes.'", "o": ["The café must have cakes.", "People say its cakes are great.", "The café had cakes yesterday.", "I want cakes."], "a": 1, "why": "Supposed to can report reputation."},
+    {"q": "Who ___ supposed to buy the milk yesterday?", "o": ["is", "was", "were", "did"], "a": 1, "why": "Who + was for a past expectation."},
+    {"q": "You ___ supposed to be at school right now!", "o": ["do", "were", "are", "has"], "a": 2, "why": "Present expectation with you: are."},
+    {"q": "Which word is missing? 'He supposed to help us.'", "o": ["to", "is", "do", "be to"], "a": 1, "why": "He is supposed to help us."},
+    {"q": "Which sentence is most polite for reporting a rule?", "o": ["You must not run!", "Don't run!", "You're not supposed to run here.", "Stop running!"], "a": 2, "why": "Supposed to reports a rule softly."}
+  ],
+  "video": {
+    "hook": "Your friend said 'I'll be there at eight.' It's now nine. What's the perfect English sentence for this moment?",
+    "story": "Meet Max, the world's most unreliable flatmate. Max was supposed to buy milk. Max was supposed to pay the rent. Max was supposed to feed the goldfish. Now the fridge is empty, the landlord is angry and the goldfish is writing a strongly worded letter. Every 'was supposed to' is a promise Max broke.",
+    "mnemonic": "Be + supposed + to: the plan, the rule, the thing to do!",
+    "outro": "Rules, plans, expectations: be supposed to. And was supposed to? It probably didn't happen."
+  }
+}

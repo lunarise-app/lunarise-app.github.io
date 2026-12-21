@@ -1,0 +1,480 @@
+{
+  "id": "deduction-in-the-present-must-might-cant",
+  "title": "Deduction in the present: must, might, can't",
+  "level": "B1",
+  "cat": "Modals",
+  "summary": "We use must, might/may/could and can't + base verb to make logical guesses about the present: must = I'm sure it's true; can't = I'm sure it isn't; might = it's possible.",
+  "teacher": [
+    "Every day you play detective. Your colleague isn't at her desk and her coat is gone: she must be at lunch. Your friend isn't answering his phone: he might be driving. Someone says they're 20 but they look 40: they can't be 20! When you use evidence to make a guess about the present, English gives you three magic words: must, might and can't. They make your opinions sound logical and natural.",
+    "Think of a certainty scale. Must means you are almost 100% sure something is true, because the evidence is strong: 'The lights are on. They must be home.' Can't means you are almost 100% sure something is NOT true: 'He can't be hungry; he's just eaten a huge pizza.' In the middle, might, may and could mean it's possible, about 50%: 'She might be in a meeting.' The key is evidence: you're guessing, but your guess is based on what you see or know.",
+    "The form is modal + base verb. For states, use be: 'You must be tired.' 'That can't be right.' For actions happening now, use be + -ing: 'They must be watching the match; I can hear cheering.' 'She might be sleeping.' For permanent facts, use the base verb: 'He must know the answer; he's a doctor.' The same form works for every person: no -s, no to.",
+    "Now the big trap: the opposite of must here is can't, NOT mustn't. 'He mustn't be at home' is wrong for deduction; say 'He can't be at home.' Mustn't is only for rules. Also, could works for possibility ('It could be true'), but couldn't means certainty, like can't: 'It couldn't be him.' Natives use 'must be' a lot to show sympathy: 'You must be exhausted after that flight!' It's a lovely, warm phrase.",
+    "Here's a detective game: look around you, or at a photo on your phone, and make five guesses. 'This person must be on holiday; there's a beach. She might be a teacher. She can't be cold.' It's a brilliant speaking exercise, especially for IELTS picture descriptions. You must be enjoying this lesson, I can tell!"
+  ],
+  "uses": [
+    {
+      "t": "Must: strong positive certainty",
+      "d": "You're almost sure something is true because of the evidence.",
+      "e": "The streets are wet. It must be raining."
+    },
+    {
+      "t": "Can't / couldn't: strong negative certainty",
+      "d": "You're almost sure something is not true.",
+      "e": "That can't be Tom; he's in Canada this week."
+    },
+    {
+      "t": "Might / may / could: possibility",
+      "d": "Something is possibly true, but you aren't sure.",
+      "e": "She isn't answering. She might be at the gym."
+    },
+    {
+      "t": "Actions in progress",
+      "d": "Modal + be + -ing for things happening now.",
+      "e": "The baby is quiet. He must be sleeping."
+    },
+    {
+      "t": "Showing sympathy or understanding",
+      "d": "Must be + adjective to react to someone's situation.",
+      "e": "You've worked twelve hours? You must be exhausted!"
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Subject + must / might / may / could + base verb (or be + -ing)",
+      "e": "He must be really tired after the marathon."
+    },
+    {
+      "k": "-",
+      "f": "Subject + can't / couldn't / might not / may not + base verb",
+      "e": "It can't be midnight already!"
+    },
+    {
+      "k": "?",
+      "f": "Could + subject + base verb? / Do you think + subject + might...? / Can it be...?",
+      "e": "Could she be stuck in traffic?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "Certainty",
+      "Example"
+    ],
+    "rows": [
+      [
+        "must",
+        "about 95% yes",
+        "She must be at work."
+      ],
+      [
+        "might / may / could",
+        "about 50%",
+        "She might be at work."
+      ],
+      [
+        "might not / may not",
+        "about 50% no",
+        "She may not be at work."
+      ],
+      [
+        "can't / couldn't",
+        "about 95% no",
+        "She can't be at work."
+      ]
+    ]
+  },
+  "signals": [
+    "I'm sure",
+    "I'm certain",
+    "probably",
+    "perhaps",
+    "maybe",
+    "I bet",
+    "obviously",
+    "judging by",
+    "it looks like"
+  ],
+  "examples": {
+    "pos": [
+      "You've been travelling all day; you must be starving.",
+      "Their car isn't outside, so they must be out.",
+      "Kamol isn't in class today. He might be ill.",
+      "That woman speaks perfect Italian. She could be from Rome.",
+      "The phone keeps ringing. It must be something important.",
+      "I can smell popcorn. Someone must be watching a film.",
+      "Take an umbrella. It may be raining when you get there."
+    ],
+    "neg": [
+      "That can't be the right address; it's a car park.",
+      "You can't be serious! You quit your job?",
+      "She can't be hungry; she's just had lunch.",
+      "He might not know about the meeting; nobody told him.",
+      "This bag can't be mine; mine is blue.",
+      "They may not be home yet; their flight was delayed.",
+      "It couldn't be easier; just press the green button."
+    ],
+    "q": [
+      "Could that be our taxi outside?",
+      "Who can that be at the door at this time of night?",
+      "Do you think she might be lost?",
+      "Could he be telling the truth?",
+      "What might be causing the noise in the engine?",
+      "Can this really be the right answer?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "He mustn't be at home; the lights are off.",
+      "r": "He can't be at home; the lights are off.",
+      "why": "For negative deduction, use can't, not mustn't."
+    },
+    {
+      "w": "She must to be tired.",
+      "r": "She must be tired.",
+      "why": "No to after must."
+    },
+    {
+      "w": "They must are on holiday.",
+      "r": "They must be on holiday.",
+      "why": "Use be after a modal, not are."
+    },
+    {
+      "w": "He might sleeps now.",
+      "r": "He might be sleeping now.",
+      "why": "For an action in progress, use might be + -ing."
+    },
+    {
+      "w": "That can't to be true.",
+      "r": "That can't be true.",
+      "why": "No to after can't."
+    },
+    {
+      "w": "You must being joking!",
+      "r": "You must be joking!",
+      "why": "Use must be + -ing."
+    },
+    {
+      "w": "It musts be expensive.",
+      "r": "It must be expensive.",
+      "why": "Modal verbs never take -s."
+    },
+    {
+      "w": "She don't can be Spanish; she doesn't speak Spanish.",
+      "r": "She can't be Spanish; she doesn't speak Spanish.",
+      "why": "Use can't + be; don't add do."
+    },
+    {
+      "w": "He must is the new manager.",
+      "r": "He must be the new manager.",
+      "why": "After must, use be."
+    },
+    {
+      "w": "They can be at home; the car is outside. (meaning: I'm sure)",
+      "r": "They must be at home; the car is outside.",
+      "why": "For strong positive certainty, use must."
+    },
+    {
+      "w": "It must rain; the ground is wet.",
+      "r": "It must be raining; the ground is wet.",
+      "why": "For an action happening now, use must be + -ing."
+    },
+    {
+      "w": "Maybe she must be busy.",
+      "r": "She must be busy.",
+      "why": "Maybe and must express different certainty; don't mix them."
+    },
+    {
+      "w": "He can't knows the answer.",
+      "r": "He can't know the answer.",
+      "why": "Use the base verb after can't."
+    },
+    {
+      "w": "She might is at the library.",
+      "r": "She might be at the library.",
+      "why": "Use be after might, not is."
+    },
+    {
+      "w": "You must be work very hard.",
+      "r": "You must be working very hard.",
+      "why": "Use be + -ing for an action in progress."
+    },
+    {
+      "w": "That mustn't be right; check again.",
+      "r": "That can't be right; check again.",
+      "why": "Mustn't is for rules; for deduction use can't."
+    },
+    {
+      "w": "It may to be true.",
+      "r": "It may be true.",
+      "why": "No to after may."
+    },
+    {
+      "w": "They could are lost.",
+      "r": "They could be lost.",
+      "why": "Use be after could."
+    },
+    {
+      "w": "He must have be very rich.",
+      "r": "He must be very rich.",
+      "why": "For the present, use must + be."
+    },
+    {
+      "w": "Who it can be at this hour?",
+      "r": "Who can it be at this hour?",
+      "why": "In questions, put can before the subject."
+    }
+  ],
+  "tips": [
+    "Must = I'm sure YES. Can't = I'm sure NO. Might/may/could = maybe.",
+    "The opposite of must (deduction) is can't, never mustn't.",
+    "Action now? Use modal + be + -ing: He must be working.",
+    "Show sympathy with 'You must be...': You must be so proud!",
+    "Always look for the evidence: I can hear music, so they must be having a party."
+  ],
+  "compare": [
+    {
+      "a": "He must be at home.",
+      "b": "He has to be at home.",
+      "n": "Must be here = I'm sure (deduction); has to be = he is obliged to be there."
+    },
+    {
+      "a": "She can't be tired.",
+      "b": "She mustn't be late.",
+      "n": "Can't = I'm sure it's not true; mustn't = it's not allowed."
+    },
+    {
+      "a": "He might be at work.",
+      "b": "He must be at work.",
+      "n": "Might = possible; must = almost certain."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "The lights are off and nobody's answering. They ___ be out.",
+      "o": [
+        "must",
+        "can't",
+        "mustn't",
+        "have"
+      ],
+      "a": 0,
+      "why": "Strong evidence: must."
+    },
+    {
+      "q": "That ___ be Anna. She's in Tokyo this week.",
+      "o": [
+        "must",
+        "mustn't",
+        "can't",
+        "might"
+      ],
+      "a": 2,
+      "why": "Sure it's not true: can't."
+    },
+    {
+      "q": "I'm not sure where Lee is. He ___ be in the canteen.",
+      "o": [
+        "must",
+        "can't",
+        "mustn't",
+        "might"
+      ],
+      "a": 3,
+      "why": "Possibility: might."
+    },
+    {
+      "q": "You've just run 20 km? You ___ be exhausted!",
+      "o": [
+        "can't",
+        "must",
+        "might not",
+        "mustn't"
+      ],
+      "a": 1,
+      "why": "Strong certainty and sympathy: must."
+    },
+    {
+      "q": "Listen! They ___ a party next door.",
+      "o": [
+        "must have",
+        "must be having",
+        "must having",
+        "must to have"
+      ],
+      "a": 1,
+      "why": "An action in progress: must be + -ing."
+    },
+    {
+      "q": "What is the opposite of 'He must be rich'?",
+      "o": [
+        "He can't be rich.",
+        "He mustn't be rich.",
+        "He doesn't must be rich.",
+        "He must not rich."
+      ],
+      "a": 0,
+      "why": "The opposite of must (deduction) is can't."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "She must is tired.",
+        "She must to be tired.",
+        "She must be tired.",
+        "She musts be tired."
+      ],
+      "a": 2,
+      "why": "Must + be."
+    },
+    {
+      "q": "The phone is ringing. It ___ be Mum; she always calls at seven.",
+      "o": [
+        "can't",
+        "mustn't",
+        "couldn't",
+        "must"
+      ],
+      "a": 3,
+      "why": "Strong evidence (she always calls): must."
+    },
+    {
+      "q": "He ___ be French. His accent sounds French, but I'm not sure.",
+      "o": [
+        "could",
+        "must",
+        "can't",
+        "mustn't"
+      ],
+      "a": 0,
+      "why": "Not sure: could."
+    },
+    {
+      "q": "You won the lottery? You ___ be serious!",
+      "o": [
+        "must",
+        "can't",
+        "might",
+        "mustn't"
+      ],
+      "a": 1,
+      "why": "Surprise and disbelief: can't be serious."
+    },
+    {
+      "q": "Which word is wrong? 'He mustn't be hungry; he just ate.'",
+      "o": [
+        "He",
+        "mustn't",
+        "hungry",
+        "ate"
+      ],
+      "a": 1,
+      "why": "For negative deduction, use can't."
+    },
+    {
+      "q": "She isn't answering. She ___ be driving.",
+      "o": [
+        "may",
+        "mustn't",
+        "can",
+        "is"
+      ],
+      "a": 0,
+      "why": "Possibility: may."
+    },
+    {
+      "q": "Which sentence expresses about 50% certainty?",
+      "o": [
+        "It must be true.",
+        "It can't be true.",
+        "It might be true.",
+        "It is true."
+      ],
+      "a": 2,
+      "why": "Might = possible."
+    },
+    {
+      "q": "This ___ be the right bus. It says 'Airport' on the front.",
+      "o": [
+        "can't",
+        "mustn't",
+        "might not",
+        "must"
+      ],
+      "a": 3,
+      "why": "Clear evidence: must."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "He might sleeps.",
+        "He might be sleeping.",
+        "He might sleeping.",
+        "He might is sleeping."
+      ],
+      "a": 1,
+      "why": "Might + be + -ing for an action now."
+    },
+    {
+      "q": "That ___ be the new teacher; she's only about fifteen!",
+      "o": [
+        "must",
+        "might",
+        "can't",
+        "may"
+      ],
+      "a": 2,
+      "why": "Sure it's not true: can't."
+    },
+    {
+      "q": "Who ___ that be at the door so late?",
+      "o": [
+        "can",
+        "must",
+        "mustn't",
+        "has"
+      ],
+      "a": 0,
+      "why": "Questions about possibility often use can: Who can that be?"
+    },
+    {
+      "q": "Your hands are freezing. It ___ be really cold outside.",
+      "o": [
+        "can't",
+        "mustn't",
+        "must",
+        "couldn't"
+      ],
+      "a": 2,
+      "why": "Evidence points to cold: must."
+    },
+    {
+      "q": "'Is that Paul's car?' 'It ___ be. He has a red one too.'",
+      "o": [
+        "mustn't",
+        "can't to",
+        "might",
+        "must to"
+      ],
+      "a": 2,
+      "why": "Possibility: might."
+    },
+    {
+      "q": "He ___ know the answer; he's never studied this topic.",
+      "o": [
+        "must",
+        "can't",
+        "might",
+        "mustn't"
+      ],
+      "a": 1,
+      "why": "Strong negative certainty: can't."
+    }
+  ],
+  "video": {
+    "hook": "Wet umbrella, muddy boots, a sneeze at the door. What can you tell? Time to play detective!",
+    "story": "Detective Holmes walks into a room. A cold cup of coffee: 'Someone must be very busy.' A window is open: 'It might be the cat.' A giant footprint: 'It can't be the cat!' His assistant gasps. Holmes smiles: 'Must for sure, might for maybe, can't for impossible. Elementary!'",
+    "mnemonic": "Must is sure, can't is no; might sits in the middle, so-so.",
+    "outro": "Must = sure yes. Can't = sure no. Might/may/could = maybe."
+  }
+}

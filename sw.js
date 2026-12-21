@@ -2,7 +2,7 @@
    and the page itself kept for offline use (this also lets the browser offer "Install app").
    A call alert rings (sound + vibration) every few seconds until the call is answered, ends or times out.
    A reminder is one friendly notification; it is skipped if LunaRise is already open on screen. */
-const VERSION = 'lr-sw-283';
+const VERSION = 'lr-sw-284';
 const PAGES = 'lr-pages-1';
 const ICON = './icon-192.png?v=7';
 const BADGE = './badge-96.png?v=7';   // the small white moon in the phone's status bar
@@ -44,6 +44,16 @@ self.addEventListener('fetch', (e) => {
                 const copy = res.clone();
                 e.waitUntil((async () => { await c.put(req, copy); const keys = await c.keys(); for (const k of keys) { const ku = new URL(k.url); if (ku.pathname === u0.pathname && ku.search !== u0.search) await c.delete(k); } })().catch(() => { }));
             }
+            return res;
+        })());
+        return;
+    }
+    /* grammar lessons (gr/<topic>.json?v=…): kept on the phone after the first open, so a studied topic opens at once, even offline */
+    if (u0.origin === self.location.origin && /\/gr\/[\w-]+\.json$/.test(u0.pathname) && u0.searchParams.get('v')) {
+        e.respondWith((async () => {
+            const c = await caches.open('lr-gram-1'); const hit = await c.match(req); if (hit) return hit;
+            const res = await fetch(req);
+            if (res && res.ok) { const copy = res.clone(); e.waitUntil(c.put(req, copy).then(async () => { for (const k of await c.keys()) { const ku = new URL(k.url); if (ku.search !== u0.search) await c.delete(k); } }).catch(() => { })); }
             return res;
         })());
         return;

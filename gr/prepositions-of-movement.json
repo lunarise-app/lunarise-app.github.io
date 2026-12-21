@@ -1,0 +1,504 @@
+{
+  "id": "prepositions-of-movement",
+  "title": "Prepositions of movement",
+  "level": "A2",
+  "cat": "Basics",
+  "summary": "Prepositions of movement such as to, into, out of, across, through, along, past, up and down show the direction in which someone or something moves.",
+  "teacher": [
+    "Have you ever tried to give directions to a tourist? 'Go along this road, walk past the church, go across the bridge and through the park.' Without prepositions of movement, directions are impossible. They are also everywhere in stories, sports commentary and everyday life: 'The cat jumped onto the table.' 'She ran out of the room.' These words make your English move.",
+    "Prepositions of place tell us where something is. Prepositions of movement tell us where something is going. To shows the destination: go to work. Into means moving inside: walk into the shop. Out of is the opposite: get out of the car. Onto means moving to a surface: jump onto the bed. Across means from one side to the other: swim across the lake. Through means inside something from one end to the other: drive through the tunnel.",
+    "More useful ones: along means following a line, like a road or river: walk along the beach. Past means going by something without stopping: drive past the school. Up and down show movement higher or lower: climb up the hill, run down the stairs. Over means above and to the other side: jump over the fence. Around means in a circle or to the other side: walk around the lake. Towards means in the direction of: walk towards the door.",
+    "To build a sentence, use a movement verb such as go, walk, run, drive, fly, swim, climb, jump or come, then the preposition and the place: 'We walked along the river.' A few traps: we say go home, not go to home. We get into and out of cars and taxis, but on and off buses, trains and planes. Across is for flat surfaces like a road or a field; through is for spaces with sides, like a tunnel, a forest or a crowd.",
+    "A great way to practise is to describe your journey to school or work, step by step: 'I walk out of my building, go along the street, cross the road and get on the bus.' Draw it like a map. Each preposition becomes an arrow in your mind, and soon you will use them as naturally as you walk. Keep moving forward!"
+  ],
+  "uses": [
+    {
+      "t": "To / towards",
+      "d": "The destination, or the direction of movement.",
+      "e": "She ran towards the exit."
+    },
+    {
+      "t": "Into / out of",
+      "d": "Moving inside or outside something.",
+      "e": "He jumped into the pool."
+    },
+    {
+      "t": "Across / through",
+      "d": "From one side to the other on a surface, or inside a space with sides.",
+      "e": "We drove through a long tunnel."
+    },
+    {
+      "t": "Along / past",
+      "d": "Following a line, or going by something.",
+      "e": "Walk along this street and past the bank."
+    },
+    {
+      "t": "Up / down / over",
+      "d": "Moving higher, lower, or above and to the other side.",
+      "e": "The horse jumped over the wall."
+    },
+    {
+      "t": "Onto / off",
+      "d": "Moving to a surface, or away from it.",
+      "e": "The cat jumped onto the roof."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Subject + movement verb + preposition + place",
+      "e": "The children ran across the field."
+    },
+    {
+      "k": "-",
+      "f": "Subject + auxiliary + not + movement verb + preposition + place",
+      "e": "Don't walk through the park at night."
+    },
+    {
+      "k": "?",
+      "f": "Auxiliary + subject + movement verb + preposition + place?",
+      "e": "Did you swim across the river?"
+    }
+  ],
+  "table": {
+    "head": [
+      "Preposition",
+      "Movement",
+      "Example"
+    ],
+    "rows": [
+      [
+        "into / out of",
+        "in / out",
+        "get into the car"
+      ],
+      [
+        "onto / off",
+        "to a surface / away",
+        "step off the bus"
+      ],
+      [
+        "across",
+        "side to side (flat)",
+        "across the road"
+      ],
+      [
+        "through",
+        "inside, end to end",
+        "through the forest"
+      ],
+      [
+        "along",
+        "following a line",
+        "along the river"
+      ],
+      [
+        "past",
+        "go by",
+        "past the museum"
+      ],
+      [
+        "up / down",
+        "higher / lower",
+        "up the stairs"
+      ],
+      [
+        "over / around",
+        "above / in a circle",
+        "over the bridge"
+      ]
+    ]
+  },
+  "signals": [
+    "go",
+    "walk",
+    "run",
+    "drive",
+    "fly",
+    "climb",
+    "jump",
+    "turn",
+    "cross"
+  ],
+  "examples": {
+    "pos": [
+      "Walk along the river until you see a red bridge.",
+      "The firefighter climbed up the ladder very quickly.",
+      "We drove through the mountains on our way to the coast.",
+      "She jumped out of bed when the alarm rang.",
+      "The ball rolled across the floor and under the sofa.",
+      "Go past the cinema and turn left at the lights.",
+      "Our plane flew over the Alps."
+    ],
+    "neg": [
+      "Don't run down the stairs; it's dangerous!",
+      "We didn't walk through the forest because it was getting dark.",
+      "He didn't get off the train at the right station.",
+      "Please don't jump onto the furniture.",
+      "The bus doesn't go past my house any more.",
+      "They couldn't swim across the lake; it was too far.",
+      "I didn't go into the shop; I waited outside."
+    ],
+    "q": [
+      "Did you walk across the bridge or take the ferry?",
+      "Does this road go through the city centre?",
+      "Can you climb up that tree?",
+      "Why did the dog run out of the house?",
+      "Does the number 12 bus go past the hospital?",
+      "Which way do I go to the station?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "I go to home at six.",
+      "r": "I go home at six.",
+      "why": "Home takes no preposition after go."
+    },
+    {
+      "w": "She walked in the room and sat down.",
+      "r": "She walked into the room and sat down.",
+      "why": "For movement inside, use into."
+    },
+    {
+      "w": "Get out the car, please.",
+      "r": "Get out of the car, please.",
+      "why": "Out needs of before a noun."
+    },
+    {
+      "w": "We walked across the forest.",
+      "r": "We walked through the forest.",
+      "why": "A space with sides (trees) takes through."
+    },
+    {
+      "w": "He swam through the river.",
+      "r": "He swam across the river.",
+      "why": "From one side to the other: across."
+    },
+    {
+      "w": "I got off the car.",
+      "r": "I got out of the car.",
+      "why": "Cars and taxis: get into and out of."
+    },
+    {
+      "w": "She got in the bus.",
+      "r": "She got on the bus.",
+      "why": "Buses, trains and planes: get on and off."
+    },
+    {
+      "w": "Walk across the river bank to the bridge.",
+      "r": "Walk along the river bank to the bridge.",
+      "why": "Following a line: along."
+    },
+    {
+      "w": "The cat jumped on to the table.",
+      "r": "The cat jumped onto the table.",
+      "why": "Onto is one word when it shows movement to a surface."
+    },
+    {
+      "w": "We drove pass the school.",
+      "r": "We drove past the school.",
+      "why": "The preposition is past; pass is a verb."
+    },
+    {
+      "w": "He climbed the stairs up.",
+      "r": "He climbed up the stairs.",
+      "why": "The preposition goes before the place."
+    },
+    {
+      "w": "I arrived to London yesterday.",
+      "r": "I arrived in London yesterday.",
+      "why": "Arrive takes in for cities, not to."
+    },
+    {
+      "w": "She ran to towards the door.",
+      "r": "She ran towards the door.",
+      "why": "Use only one direction word."
+    },
+    {
+      "w": "The horse jumped above the fence.",
+      "r": "The horse jumped over the fence.",
+      "why": "Movement above and to the other side: over."
+    },
+    {
+      "w": "Go through the road at the zebra crossing.",
+      "r": "Go across the road at the zebra crossing.",
+      "why": "A road is a flat surface: across."
+    },
+    {
+      "w": "We walked around of the lake.",
+      "r": "We walked around the lake.",
+      "why": "Around doesn't take of."
+    },
+    {
+      "w": "Come in my office, please.",
+      "r": "Come into my office, please.",
+      "why": "Use into for movement inside a room."
+    },
+    {
+      "w": "He fell from the stairs down.",
+      "r": "He fell down the stairs.",
+      "why": "Fall down + the stairs."
+    },
+    {
+      "w": "I'm going to downtown.",
+      "r": "I'm going downtown.",
+      "why": "Downtown, like home, takes no to."
+    },
+    {
+      "w": "The train went across the tunnel.",
+      "r": "The train went through the tunnel.",
+      "why": "A tunnel has sides: through."
+    }
+  ],
+  "tips": [
+    "Think of arrows: into = arrow inside, out of = arrow outside, across = arrow over a flat surface.",
+    "Through needs walls around you: a tunnel, a forest, a crowd. Across needs only a surface: a road, a field.",
+    "Small vehicles: into / out of. Big vehicles you can walk on: on / off.",
+    "Go home, go downtown, go abroad: no to!"
+  ],
+  "compare": [
+    {
+      "a": "She is in the kitchen.",
+      "b": "She walked into the kitchen.",
+      "n": "In = position; into = movement to the inside."
+    },
+    {
+      "a": "We walked across the park.",
+      "b": "We walked through the park.",
+      "n": "Across = over the open surface; through = among trees and paths, inside it."
+    },
+    {
+      "a": "The cat is on the table.",
+      "b": "The cat jumped onto the table.",
+      "n": "On = position; onto = movement to the surface."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Walk ___ the bridge to the other side of the river.",
+      "o": [
+        "across",
+        "into",
+        "through",
+        "out of"
+      ],
+      "a": 0,
+      "why": "From one side to the other on a surface."
+    },
+    {
+      "q": "The train went ___ a long dark tunnel.",
+      "o": [
+        "across",
+        "over",
+        "through",
+        "onto"
+      ],
+      "a": 2,
+      "why": "A tunnel has sides: through."
+    },
+    {
+      "q": "She jumped ___ the swimming pool.",
+      "o": [
+        "out",
+        "into",
+        "along",
+        "past"
+      ],
+      "a": 1,
+      "why": "Movement inside: into."
+    },
+    {
+      "q": "Please get ___ the car carefully.",
+      "o": [
+        "off",
+        "out",
+        "out of",
+        "down"
+      ],
+      "a": 2,
+      "why": "Get out of a car."
+    },
+    {
+      "q": "We walked ___ the beach for hours, watching the waves.",
+      "o": [
+        "along",
+        "through",
+        "into",
+        "over"
+      ],
+      "a": 0,
+      "why": "Following a line: along."
+    },
+    {
+      "q": "Go ___ the supermarket and turn right.",
+      "o": [
+        "pass",
+        "past",
+        "passed",
+        "into of"
+      ],
+      "a": 1,
+      "why": "Going by something: past."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "I go to home.",
+        "I go at home.",
+        "I go in home.",
+        "I go home."
+      ],
+      "a": 3,
+      "why": "Home takes no preposition after go."
+    },
+    {
+      "q": "The cat jumped ___ the fence and ran away.",
+      "o": [
+        "above",
+        "under of",
+        "over",
+        "through"
+      ],
+      "a": 2,
+      "why": "Above and to the other side: over."
+    },
+    {
+      "q": "Hurry! We need to get ___ the bus now.",
+      "o": [
+        "on",
+        "in",
+        "at",
+        "onto of"
+      ],
+      "a": 0,
+      "why": "Get on a bus."
+    },
+    {
+      "q": "He climbed ___ the mountain in six hours.",
+      "o": [
+        "into",
+        "out of",
+        "off",
+        "up"
+      ],
+      "a": 3,
+      "why": "Movement higher: up."
+    },
+    {
+      "q": "The ball rolled ___ the hill to the bottom.",
+      "o": [
+        "up",
+        "down",
+        "onto",
+        "into"
+      ],
+      "a": 1,
+      "why": "Movement lower: down."
+    },
+    {
+      "q": "We drove ___ the forest on a narrow road between the trees.",
+      "o": [
+        "across",
+        "along of",
+        "past of",
+        "through"
+      ],
+      "a": 3,
+      "why": "Inside a space with sides: through."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "The dog ran out the house.",
+        "The dog ran out of the house.",
+        "The dog ran of the house.",
+        "The dog ran outside of to the house."
+      ],
+      "a": 1,
+      "why": "Out of + place."
+    },
+    {
+      "q": "She walked slowly ___ the door and opened it.",
+      "o": [
+        "over",
+        "off",
+        "through of",
+        "towards"
+      ],
+      "a": 3,
+      "why": "In the direction of: towards."
+    },
+    {
+      "q": "The children ran ___ the tree in a circle.",
+      "o": [
+        "across",
+        "through",
+        "around",
+        "into"
+      ],
+      "a": 2,
+      "why": "In a circle: around."
+    },
+    {
+      "q": "Get ___ the train at the next stop.",
+      "o": [
+        "out",
+        "off",
+        "down of",
+        "out to"
+      ],
+      "a": 1,
+      "why": "Get off a train."
+    },
+    {
+      "q": "The bird flew ___ the window into the room.",
+      "o": [
+        "across",
+        "along",
+        "past",
+        "through"
+      ],
+      "a": 3,
+      "why": "Through an opening."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "The cat jumped onto the sofa.",
+        "The cat jumped into the sofa.",
+        "The cat jumped at onto the sofa.",
+        "The cat jumped onto of the sofa."
+      ],
+      "a": 0,
+      "why": "Movement to a surface: onto."
+    },
+    {
+      "q": "Look both ways before you walk ___ the street.",
+      "o": [
+        "through",
+        "into",
+        "across",
+        "along of"
+      ],
+      "a": 2,
+      "why": "A street is a flat surface to cross."
+    },
+    {
+      "q": "My boss walked ___ my desk without saying hello.",
+      "o": [
+        "past",
+        "pass",
+        "passed by of",
+        "into of"
+      ],
+      "a": 0,
+      "why": "Going by without stopping: past."
+    }
+  ],
+  "video": {
+    "hook": "Can you guide a lost tourist with just a few tiny words? Let's go on an adventure!",
+    "story": "A tiny ant called Arlo needs to reach a picnic. He climbs up a rock, slides down the other side, walks along a branch, marches across a road, crawls through a tunnel of grass, tiptoes past a sleeping frog and finally jumps into a jam jar. Delicious! Every step of his trip is a preposition of movement.",
+    "mnemonic": "Up, down, along, across, through, past and into: follow the arrow!",
+    "outro": "Position is in, on, at. Movement is into, onto, across, through. Keep your English moving!"
+  }
+}

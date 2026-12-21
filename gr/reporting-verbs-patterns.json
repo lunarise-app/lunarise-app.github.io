@@ -1,0 +1,128 @@
+{
+  "id": "reporting-verbs-patterns",
+  "title": "Reporting verbs: patterns",
+  "level": "B2",
+  "cat": "Reported speech",
+  "summary": "Reporting verbs such as advise, promise, deny, suggest and accuse summarise what someone said, and each verb follows its own fixed grammatical pattern.",
+  "teacher": [
+    "Imagine you are telling a colleague about a long meeting. You could repeat every line: 'He said, \"You should check the figures again.\"' But fluent speakers compress it: 'He advised me to check the figures again.' One verb captures the speaker's intention, and your English suddenly sounds more mature and efficient. That is the power of reporting verbs, and it is exactly what examiners look for in IELTS writing and speaking.",
+    "The key idea is that a reporting verb does two jobs at once. It tells us what was said and also how it was said: as a promise, a warning, a refusal, an apology or a complaint. 'She said she would call' is neutral, but 'She promised to call' tells us she made a commitment. Choosing the right verb shows that you understand the speaker's purpose, not just their words.",
+    "The difficulty is that every verb has its own pattern, and you simply have to learn them in groups. Verb + to-infinitive: agree, offer, promise, refuse, threaten. Verb + object + to-infinitive: advise, ask, encourage, persuade, remind, warn. Verb + -ing: admit, deny, recommend, suggest. Verb + preposition + -ing: apologise for, insist on, accuse someone of, blame someone for, congratulate someone on. Verb + that-clause: explain, claim, complain, admit, suggest.",
+    "Now the traps. 'Suggest' never takes an object + infinitive, so 'He suggested me to go' is wrong; say 'He suggested going' or 'He suggested that I go'. 'Explain' needs 'to' before the listener: 'She explained to me', not 'She explained me'. Negatives also have a fixed position: 'He warned me not to touch it', with 'not' right before 'to'. And verbs like 'deny' and 'admit' can take a perfect -ing to stress the past: 'She denied having taken the money.'",
+    "My advice is to build your own mini-dictionary of these verbs, with one personal example for each pattern. When you read news articles, underline the reporting verbs and notice what follows them. Within a few weeks the patterns will start to feel automatic, and your reported speech will move from basic to genuinely advanced."
+  ],
+  "uses": [
+    {"t": "Verb + to-infinitive", "d": "Agree, offer, promise, refuse and threaten are followed directly by to + verb.", "e": "My landlord refused to fix the heating."},
+    {"t": "Verb + object + to-infinitive", "d": "Advise, ask, encourage, persuade, remind and warn need a person before the infinitive.", "e": "The doctor advised me to get more sleep."},
+    {"t": "Verb + -ing", "d": "Admit, deny, recommend and suggest are followed by a gerund.", "e": "He admitted forgetting the password."},
+    {"t": "Verb + preposition + -ing", "d": "Apologise for, insist on, accuse of, blame for and congratulate on take a preposition and a gerund.", "e": "She apologised for arriving so late."},
+    {"t": "Verb + that-clause", "d": "Explain, claim, complain, insist and admit can introduce a full clause.", "e": "The manager explained that the system was down."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Subject + reporting verb + (object) + to-infinitive / -ing / preposition + -ing / that-clause", "e": "Our teacher reminded us to submit the essays by Friday."},
+    {"k": "-", "f": "Subject + reporting verb + (object) + not + to-infinitive / not + -ing", "e": "The guide warned us not to swim after dark."},
+    {"k": "?", "f": "Did + subject + base reporting verb + (object) + pattern?", "e": "Did he apologise for breaking your laptop?"}
+  ],
+  "table": {
+    "head": ["", "Pattern", "Verbs", "Example"],
+    "rows": [
+      ["1", "verb + to do", "agree, offer, promise, refuse, threaten", "She offered to help."],
+      ["2", "verb + someone + to do", "advise, ask, encourage, persuade, remind, warn", "He persuaded me to stay."],
+      ["3", "verb + doing", "admit, deny, recommend, suggest", "They denied cheating."],
+      ["4", "verb + preposition + doing", "apologise for, insist on", "I insisted on paying."],
+      ["5", "verb + someone + preposition + doing", "accuse of, blame for, congratulate on", "She accused him of lying."],
+      ["6", "verb + that-clause", "explain, claim, complain, admit", "He claimed that he was ill."]
+    ]
+  },
+  "signals": ["advise", "promise", "refuse", "deny", "admit", "suggest", "accuse of", "apologise for", "insist on", "warn"],
+  "examples": {
+    "pos": [
+      "My boss agreed to let me work from home on Fridays.",
+      "The coach encouraged the team to keep trying.",
+      "The suspect admitted stealing the bike.",
+      "Our neighbours complained that the music was too loud.",
+      "She congratulated me on passing my driving test.",
+      "The waiter recommended trying the local fish.",
+      "He threatened to cancel the contract."
+    ],
+    "neg": [
+      "The politician denied receiving any money.",
+      "My mum reminded me not to forget my passport.",
+      "The company refused to give us a refund.",
+      "He didn't apologise for interrupting the meeting.",
+      "The pharmacist warned her not to drive after taking the pills.",
+      "They didn't persuade me to change my mind.",
+      "She insisted on not telling anyone about the surprise."
+    ],
+    "q": [
+      "Did your manager offer to pay for the course?",
+      "Who suggested booking the hotel online?",
+      "Did the teacher accuse you of copying?",
+      "What did the doctor advise you to do?",
+      "Did they blame the driver for the accident?",
+      "Has anyone explained to you how the system works?"
+    ]
+  },
+  "mistakes": [
+    {"w": "He suggested me to apply for the job.", "r": "He suggested that I apply for the job.", "why": "Suggest does not take object + infinitive; use -ing or a that-clause."},
+    {"w": "She explained me the rules.", "r": "She explained the rules to me.", "why": "Explain needs to before the listener."},
+    {"w": "The doctor advised to me to rest.", "r": "The doctor advised me to rest.", "why": "Advise takes a direct object without to."},
+    {"w": "He denied to take the money.", "r": "He denied taking the money.", "why": "Deny is followed by -ing, not an infinitive."},
+    {"w": "They apologised to be late.", "r": "They apologised for being late.", "why": "Apologise takes for + -ing."},
+    {"w": "She accused him for lying.", "r": "She accused him of lying.", "why": "The preposition after accuse is of."},
+    {"w": "He warned me to not touch the wire.", "r": "He warned me not to touch the wire.", "why": "Not goes before to in a negative infinitive."},
+    {"w": "I promised calling her tomorrow.", "r": "I promised to call her tomorrow.", "why": "Promise is followed by a to-infinitive."},
+    {"w": "She insisted to pay for dinner.", "r": "She insisted on paying for dinner.", "why": "Insist takes on + -ing."},
+    {"w": "My friend recommended me to visit Samarkand.", "r": "My friend recommended visiting Samarkand.", "why": "Recommend is usually followed by -ing or a that-clause."},
+    {"w": "They congratulated us for our wedding.", "r": "They congratulated us on our wedding.", "why": "Congratulate takes on, not for."},
+    {"w": "He refused helping us.", "r": "He refused to help us.", "why": "Refuse is followed by a to-infinitive."},
+    {"w": "The teacher reminded to bring our books.", "r": "The teacher reminded us to bring our books.", "why": "Remind needs an object before the infinitive."},
+    {"w": "She admitted to break the vase.", "r": "She admitted breaking the vase.", "why": "Admit is followed by -ing or to + -ing, never to + base verb."},
+    {"w": "He offered me helping with the move.", "r": "He offered to help me with the move.", "why": "Offer takes to-infinitive, and the person comes after the verb inside the phrase."},
+    {"w": "They blamed the weather on the delay.", "r": "They blamed the delay on the weather.", "why": "Blame something on the cause, or blame the cause for something."},
+    {"w": "She persuaded me buying a new phone.", "r": "She persuaded me to buy a new phone.", "why": "Persuade takes object + to-infinitive."},
+    {"w": "He complained me that the food was cold.", "r": "He complained to me that the food was cold.", "why": "Complain needs to before the listener."},
+    {"w": "The manager agreed me to leave early.", "r": "The manager agreed to let me leave early.", "why": "Agree cannot take an object + infinitive."},
+    {"w": "I was encouraged studying abroad.", "r": "I was encouraged to study abroad.", "why": "Encourage takes a to-infinitive, also in the passive."}
+  ],
+  "tips": [
+    "Learn reporting verbs in pattern families, not alphabetically: the 'to' family, the 'someone to' family and the '-ing' family.",
+    "Suggest and recommend hate 'someone to': say suggest doing or suggest that someone do.",
+    "If the verb has a preposition (for, on, of), the next verb must be -ing.",
+    "For negatives, put not right before to or before the -ing: warned me not to go, denied not knowing.",
+    "Ask yourself what the speaker was doing: promising, warning, refusing? Then pick the verb that names that action."
+  ],
+  "compare": [
+    {"a": "He said he would help me.", "b": "He promised to help me.", "n": "Said is neutral; promised shows a commitment and is more concise."},
+    {"a": "She suggested going to the cinema.", "b": "She suggested that we go to the cinema.", "n": "Both are correct; the that-clause names who should do the action."},
+    {"a": "He admitted taking the files.", "b": "He denied taking the files.", "n": "Admit means saying it is true; deny means saying it is not true. Both take -ing."}
+  ],
+  "quiz": [
+    {"q": "The manager advised ___ the report again.", "o": ["to check", "me to check", "me checking", "checking me"], "a": 1, "why": "Advise takes object + to-infinitive."},
+    {"q": "He denied ___ the window.", "o": ["breaking", "to break", "break", "that break"], "a": 0, "why": "Deny is followed by -ing."},
+    {"q": "Which sentence is correct?", "o": ["She suggested me to rest.", "She suggested to rest me.", "She suggested that I rest.", "She suggested me resting."], "a": 2, "why": "Suggest takes a that-clause or -ing, not object + infinitive."},
+    {"q": "They apologised ___ the delay.", "o": ["of", "on", "to", "for"], "a": 3, "why": "Apologise for something."},
+    {"q": "My brother offered ___ me to the airport.", "o": ["to drive", "driving", "drive", "for driving"], "a": 0, "why": "Offer is followed by a to-infinitive."},
+    {"q": "She accused her colleague ___ her idea.", "o": ["for stealing", "to steal", "of stealing", "stealing"], "a": 2, "why": "Accuse someone of + -ing."},
+    {"q": "The guide warned us ___ the cliff edge.", "o": ["to not go near", "not going near", "don't go near", "not to go near"], "a": 3, "why": "Negative infinitive: not to + verb."},
+    {"q": "Which verb fits? 'I'll definitely be there,' he said. He ___ to be there.", "o": ["denied", "promised", "accused", "apologised"], "a": 1, "why": "A firm commitment is a promise."},
+    {"q": "He insisted ___ the bill.", "o": ["to pay", "paying", "on paying", "for paying"], "a": 2, "why": "Insist on + -ing."},
+    {"q": "Which sentence is correct?", "o": ["She explained me the problem.", "She explained the problem to me.", "She explained to me the problem me.", "She explained for me the problem."], "a": 1, "why": "Explain something to someone."},
+    {"q": "The company refused ___ the faulty product.", "o": ["to replace", "replacing", "replace", "on replacing"], "a": 0, "why": "Refuse takes a to-infinitive."},
+    {"q": "'Don't forget your keys,' Mum said. Mum reminded me ___ my keys.", "o": ["not forgetting", "to forget not", "don't forget", "not to forget"], "a": 3, "why": "Remind someone not to do something."},
+    {"q": "They congratulated her ___ the award.", "o": ["for winning", "on winning", "to win", "of winning"], "a": 1, "why": "Congratulate someone on + -ing."},
+    {"q": "The waiter recommended ___ the soup.", "o": ["us to try", "trying", "to try", "try"], "a": 1, "why": "Recommend is followed by -ing (or a that-clause)."},
+    {"q": "'Yes, I took your charger,' Tom said. Tom ___ taking my charger.", "o": ["admitted", "refused", "promised", "agreed"], "a": 0, "why": "Admit + -ing means confessing something is true."},
+    {"q": "Which sentence is correct?", "o": ["He threatened calling the police.", "He threatened me calling the police.", "He threatened for calling the police.", "He threatened to call the police."], "a": 3, "why": "Threaten is followed by a to-infinitive."},
+    {"q": "My friends persuaded me ___ the marathon.", "o": ["entering", "to enter", "enter", "on entering"], "a": 1, "why": "Persuade + object + to-infinitive."},
+    {"q": "She blamed her brother ___ the mess.", "o": ["of", "on", "for", "about"], "a": 2, "why": "Blame someone for something."},
+    {"q": "The minister claimed ___ the documents.", "o": ["never seeing", "him never seeing", "that never saw", "that he had never seen"], "a": 3, "why": "Claim + that-clause works naturally here; the others are wrong or unnatural."},
+    {"q": "Which sentence is correct?", "o": ["We agreed to meet at six.", "We agreed meeting at six.", "We agreed us to meet at six.", "We agreed on meet at six."], "a": 0, "why": "Agree is followed by a to-infinitive."}
+  ],
+  "video": {
+    "hook": "Why say ten words when one smart verb can say it all? Meet the reporting verbs.",
+    "story": "Picture a courtroom. The witness admitted seeing the car, the driver denied speeding, the lawyer accused him of lying, and the judge warned everyone not to shout. Four verbs, four patterns, one dramatic scene. Each character carries a different tool: an -ing, an of, a not to. Pick the wrong tool and the case collapses.",
+    "mnemonic": "Promise TO, admit -ING, accuse OF, apologise FOR: every verb has its own door.",
+    "outro": "Choose the verb that names the action, then open the right door: to, -ing, or a preposition."
+  }
+}

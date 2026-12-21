@@ -1,0 +1,484 @@
+{
+  "id": "its-time-past",
+  "title": "It's time + past",
+  "level": "B2",
+  "cat": "Conditionals",
+  "summary": "It's time + subject + past simple says that something should already be happening now, often with criticism or urgency: It's time you went to bed.",
+  "teacher": [
+    "Picture a parent at 11 p.m. looking at a teenager still playing video games: 'It's time you went to bed!' Or a manager looking at an old website: 'It's high time we updated this.' The verb is in the past, but the meaning is about now. This structure expresses that something should happen now, or should have happened already. It's a natural, slightly emotional way to push for action, and it impresses examiners at B2 and above.",
+    "There are actually two patterns, and they feel a little different. 'It's time to go' (it's time + to-infinitive) is neutral: it simply says the moment has arrived. 'It's time we went' (it's time + subject + past simple) adds a feeling that we are a bit late, that we should already be doing it. You can also use 'It's time for + person + to-infinitive': 'It's time for the children to go to bed.'",
+    "To build the stronger pattern, use: It's time / It's about time / It's high time + subject + past simple. 'It's time you got a job.' 'It's about time they fixed this road.' 'It's high time the government took action on pollution.' About time and high time add even more emphasis and often a hint of irritation or criticism. Remember that the past simple here doesn't refer to the past at all; like in the second conditional, it creates an unreal, 'should be happening' meaning.",
+    "Some common pitfalls. Don't use the present tense: 'It's time you go' is incorrect in careful English. Don't use would: 'It's time we would leave' is wrong. With be, both 'It's time I was' and 'It's time I were' are possible, but was is much more common here. And don't confuse this with simple statements about time: 'It's time for lunch' just means lunchtime has arrived. Also note: 'It's high time' is mostly used with the subject + past simple pattern.",
+    "Try this: look around your home, your phone or your life and find things that are overdue. 'It's time I cleaned my car. It's about time I deleted some old photos. It's high time I booked a dentist appointment!' You'll practise the structure and maybe even get motivated to finally do those things."
+  ],
+  "uses": [
+    {
+      "t": "Something should happen now",
+      "d": "Saying the right moment has come, with a sense of delay.",
+      "e": "It's time we left; the taxi is waiting."
+    },
+    {
+      "t": "Criticism and complaints",
+      "d": "Saying someone is late in doing something.",
+      "e": "It's about time you apologised to her."
+    },
+    {
+      "t": "Urgent action in society",
+      "d": "High time for things that are long overdue.",
+      "e": "It's high time the city improved public transport."
+    },
+    {
+      "t": "Neutral timing (to-infinitive)",
+      "d": "It's time + to-infinitive just says the moment has come.",
+      "e": "It's time to start the meeting."
+    },
+    {
+      "t": "Time for someone to act",
+      "d": "It's time for + person + to-infinitive.",
+      "e": "It's time for the kids to brush their teeth."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "It's (about / high) time + subject + past simple",
+      "e": "It's time you got a new phone."
+    },
+    {
+      "k": "-",
+      "f": "It's time + subject + stopped + -ing / weren't (less common: didn't + verb)",
+      "e": "It's time you stopped worrying about what others think."
+    },
+    {
+      "k": "?",
+      "f": "Isn't it time + subject + past simple?",
+      "e": "Isn't it time we booked our summer holiday?"
+    }
+  ],
+  "table": {
+    "head": [
+      "Pattern",
+      "Feeling",
+      "Example"
+    ],
+    "rows": [
+      [
+        "It's time + to + verb",
+        "neutral",
+        "It's time to go."
+      ],
+      [
+        "It's time for + person + to + verb",
+        "neutral",
+        "It's time for us to go."
+      ],
+      [
+        "It's time + subject + past simple",
+        "a bit late",
+        "It's time we went."
+      ],
+      [
+        "It's about time + subject + past simple",
+        "late, annoyed",
+        "It's about time you called."
+      ],
+      [
+        "It's high time + subject + past simple",
+        "very late, urgent",
+        "It's high time they acted."
+      ]
+    ]
+  },
+  "signals": [
+    "it's time",
+    "it's about time",
+    "it's high time",
+    "already",
+    "finally",
+    "now",
+    "overdue",
+    "at last"
+  ],
+  "examples": {
+    "pos": [
+      "It's time I started saving for a new car.",
+      "It's about time you cleaned your room.",
+      "It's high time the company invested in new computers.",
+      "It's time we had a serious conversation about money.",
+      "It's late; it's time the children were in bed.",
+      "It's about time they repaired the lift in our building.",
+      "It's high time I learnt to cook something more than pasta."
+    ],
+    "neg": [
+      "It's time you stopped making excuses.",
+      "It's about time he stopped borrowing money from his parents.",
+      "It's high time we stopped wasting so much plastic.",
+      "It's time you stopped relying on your parents for everything.",
+      "It's time she stopped working until midnight every day.",
+      "It's about time people stopped believing everything they read online.",
+      "It's time we stopped arguing about such small things."
+    ],
+    "q": [
+      "Isn't it time we went home?",
+      "Isn't it about time you found a job?",
+      "Don't you think it's time we got a dog?",
+      "Isn't it high time the government did something about traffic?",
+      "Don't you think it's time you told her the truth?",
+      "Isn't it time you replaced those old trainers?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "It's time you go to bed.",
+      "r": "It's time you went to bed.",
+      "why": "Use the past simple after It's time + subject."
+    },
+    {
+      "w": "It's high time to we left.",
+      "r": "It's high time we left.",
+      "why": "High time + subject + past simple, without to."
+    },
+    {
+      "w": "It's time we would leave.",
+      "r": "It's time we left.",
+      "why": "Don't use would; use the past simple."
+    },
+    {
+      "w": "It's about time you will call your mother.",
+      "r": "It's about time you called your mother.",
+      "why": "Use the past simple, not will."
+    },
+    {
+      "w": "It's time for we to start.",
+      "r": "It's time for us to start.",
+      "why": "After for, use the object pronoun us + to-infinitive."
+    },
+    {
+      "w": "It's time you have had a haircut.",
+      "r": "It's time you had a haircut.",
+      "why": "Use the past simple, not the present perfect."
+    },
+    {
+      "w": "It's high time we fix the roof.",
+      "r": "It's high time we fixed the roof.",
+      "why": "High time + subject + past simple."
+    },
+    {
+      "w": "It's time to we go.",
+      "r": "It's time to go. / It's time we went.",
+      "why": "Choose to + verb or subject + past simple, not both."
+    },
+    {
+      "w": "It's about time he finds a job.",
+      "r": "It's about time he found a job.",
+      "why": "Past simple after about time."
+    },
+    {
+      "w": "It's time you are more careful.",
+      "r": "It's time you were more careful.",
+      "why": "Use the past form of be."
+    },
+    {
+      "w": "It's time I start studying.",
+      "r": "It's time I started studying.",
+      "why": "Past simple after It's time + subject."
+    },
+    {
+      "w": "It's time going home.",
+      "r": "It's time to go home.",
+      "why": "Use to-infinitive, not -ing, after It's time."
+    },
+    {
+      "w": "Isn't it time we leave?",
+      "r": "Isn't it time we left?",
+      "why": "The question form also uses the past simple."
+    },
+    {
+      "w": "It's about time they builded a new school.",
+      "r": "It's about time they built a new school.",
+      "why": "The past simple of build is built."
+    },
+    {
+      "w": "It's high time the city does something.",
+      "r": "It's high time the city did something.",
+      "why": "Past simple did, not present does."
+    },
+    {
+      "w": "It's time you stopped to complain.",
+      "r": "It's time you stopped complaining.",
+      "why": "Stop + -ing means quit doing something."
+    },
+    {
+      "w": "It's time you had went to the doctor.",
+      "r": "It's time you went to the doctor.",
+      "why": "Use the simple past only."
+    },
+    {
+      "w": "It's time for the kids go to sleep.",
+      "r": "It's time for the kids to go to sleep.",
+      "why": "It's time for + person + to-infinitive."
+    },
+    {
+      "w": "Its time we left.",
+      "r": "It's time we left.",
+      "why": "It's = it is; its is possessive."
+    },
+    {
+      "w": "It's about time she gets a promotion.",
+      "r": "It's about time she got a promotion.",
+      "why": "Past simple after about time."
+    }
+  ],
+  "tips": [
+    "Past form, present meaning: It's time you went = you should go now.",
+    "Neutral: It's time to go. Pushy: It's time we went. Very pushy: It's high time we went!",
+    "Never will or would after It's time + subject.",
+    "For negatives, the natural choice is stopped + -ing: It's time you stopped complaining.",
+    "Remember the family: it's time, it's about time, it's high time."
+  ],
+  "compare": [
+    {
+      "a": "It's time to leave.",
+      "b": "It's time we left.",
+      "n": "Neutral announcement vs a feeling that we are a bit late."
+    },
+    {
+      "a": "It's time for lunch.",
+      "b": "It's time we had lunch.",
+      "n": "Lunchtime has arrived vs we should already be having lunch."
+    },
+    {
+      "a": "It's time you went to bed.",
+      "b": "It's high time you went to bed.",
+      "n": "High time adds stronger urgency or irritation."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "It's time you ___ to bed.",
+      "o": [
+        "go",
+        "went",
+        "will go",
+        "going"
+      ],
+      "a": 1,
+      "why": "It's time + subject + past simple."
+    },
+    {
+      "q": "It's high time the council ___ the roads.",
+      "o": [
+        "repaired",
+        "repairs",
+        "will repair",
+        "repairing"
+      ],
+      "a": 0,
+      "why": "Past simple after high time."
+    },
+    {
+      "q": "Which sentence is neutral, without criticism?",
+      "o": [
+        "It's high time you left.",
+        "It's about time you left.",
+        "It's time to leave.",
+        "It's time you left."
+      ],
+      "a": 2,
+      "why": "It's time + to-infinitive is neutral."
+    },
+    {
+      "q": "It's about time you ___ me back the money.",
+      "o": [
+        "give",
+        "will give",
+        "given",
+        "gave"
+      ],
+      "a": 3,
+      "why": "Past simple after about time."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "It's time we would go.",
+        "It's time we go.",
+        "It's time we went.",
+        "It's time we going."
+      ],
+      "a": 2,
+      "why": "Subject + past simple."
+    },
+    {
+      "q": "It's time ___ the children to have a bath.",
+      "o": [
+        "for",
+        "to",
+        "that",
+        "of"
+      ],
+      "a": 0,
+      "why": "It's time for + person + to-infinitive."
+    },
+    {
+      "q": "Isn't it time you ___ a new laptop?",
+      "o": [
+        "buy",
+        "bought",
+        "will buy",
+        "have bought"
+      ],
+      "a": 1,
+      "why": "Questions also use the past simple."
+    },
+    {
+      "q": "'It's time you went' refers to...",
+      "o": [
+        "the past",
+        "the distant future",
+        "a past habit",
+        "now"
+      ],
+      "a": 3,
+      "why": "Past form, present meaning."
+    },
+    {
+      "q": "It's time you ___ more careful with money.",
+      "o": [
+        "were",
+        "are",
+        "be",
+        "will be"
+      ],
+      "a": 0,
+      "why": "Past form of be."
+    },
+    {
+      "q": "Which shows the strongest urgency?",
+      "o": [
+        "It's time to go.",
+        "It's high time we went.",
+        "It's time for us to go.",
+        "Let's go."
+      ],
+      "a": 1,
+      "why": "High time = very overdue."
+    },
+    {
+      "q": "It's time I ___ smoking.",
+      "o": [
+        "stop",
+        "will stop",
+        "stopped",
+        "stopping"
+      ],
+      "a": 2,
+      "why": "Past simple after It's time + I."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "It's time going.",
+        "It's time to going.",
+        "It's time for go.",
+        "It's time to go."
+      ],
+      "a": 3,
+      "why": "It's time + to-infinitive."
+    },
+    {
+      "q": "It's about time they ___ a new stadium.",
+      "o": [
+        "built",
+        "build",
+        "builded",
+        "will build"
+      ],
+      "a": 0,
+      "why": "Past simple of build: built."
+    },
+    {
+      "q": "It's high time the government ___ action.",
+      "o": [
+        "takes",
+        "took",
+        "will take",
+        "taken"
+      ],
+      "a": 1,
+      "why": "Past simple after high time."
+    },
+    {
+      "q": "Which is the best negative form?",
+      "o": [
+        "It's time you don't complain.",
+        "It's time you won't complain.",
+        "It's time you stopped complaining.",
+        "It's time you not complain."
+      ],
+      "a": 2,
+      "why": "Stopped + -ing is the natural negative idea."
+    },
+    {
+      "q": "It's late. It's time we ___ home.",
+      "o": [
+        "go",
+        "going",
+        "will go",
+        "went"
+      ],
+      "a": 3,
+      "why": "Subject + past simple."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "It's time for us to start.",
+        "It's time for we to start.",
+        "It's time for us start.",
+        "It's time us to start."
+      ],
+      "a": 0,
+      "why": "For + object pronoun + to-infinitive."
+    },
+    {
+      "q": "Isn't it about time she ___ her parents?",
+      "o": [
+        "visits",
+        "visited",
+        "will visit",
+        "visiting"
+      ],
+      "a": 1,
+      "why": "Past simple after about time."
+    },
+    {
+      "q": "It's time you ___ the truth.",
+      "o": [
+        "tell",
+        "will tell",
+        "told",
+        "telling"
+      ],
+      "a": 2,
+      "why": "Past simple after It's time + you."
+    },
+    {
+      "q": "Which sentence contains a mistake?",
+      "o": [
+        "It's time we left.",
+        "It's about time he called.",
+        "It's high time they acted.",
+        "It's time you will study."
+      ],
+      "a": 3,
+      "why": "No will after It's time + subject."
+    }
+  ],
+  "video": {
+    "hook": "It's 11 p.m. Your teenager is still gaming. What's the one perfect English sentence to say? It's time you...",
+    "story": "Grandpa Joe has a magic clock. When it strikes, it shouts the truth in the past tense. 'Ding! It's time you went to bed!' 'Ding! It's about time you cleaned your room!' 'DING DING! It's high time you called your grandmother!' The clock always uses the past, because the right moment has already arrived, and maybe passed.",
+    "mnemonic": "Time's up? Use the past! It's time you went, and fast!",
+    "outro": "It's time + subject + past simple: it should be happening now. It's time you practised!"
+  }
+}

@@ -1,0 +1,501 @@
+{
+  "id": "noun-preposition",
+  "title": "Noun + preposition",
+  "level": "B2",
+  "cat": "Verb patterns",
+  "summary": "Many nouns are followed by a fixed preposition, such as a reason for, an increase in, a solution to and an advantage of, which links them to what follows.",
+  "teacher": [
+    "At upper-intermediate level, much of your accuracy depends on small words. In IELTS essays, reports and business emails, you'll constantly write phrases like 'the reason for the delay', 'a rise in prices', 'a solution to the problem' and 'the cause of the accident'. One wrong preposition, such as 'a solution of the problem', and an examiner immediately notices. Mastering noun + preposition collocations is one of the clearest steps from good to excellent English.",
+    "The principle is simple: certain nouns have a preferred preposition that connects them to their complement. Sometimes there's logic. Nouns of change, such as increase, decrease, rise, fall, drop and growth, take in before the thing that changes: 'an increase in unemployment'. When we give the amount, we use of: 'an increase of 5%'. Nouns of relationship take with or between: 'a relationship with my manager', 'the difference between two options'.",
+    "Other groups are worth learning together. Nouns with for: reason, demand, need, request, responsibility, respect. Nouns with to: solution, answer, key, access, approach, attitude, damage, invitation, reaction. Nouns with of: cause, example, advantage, disadvantage, lack. Nouns with on: effect, impact, influence, ban, tax, focus. Nouns with in: interest, belief, change, difficulty, experience. Nouns with about: information, advice, question, story.",
+    "A few subtleties make you sound truly advanced. Effect takes on, but cause takes of: 'the effect of smoking on health' uses both. Damage to a thing, but damage caused by something. An advantage of something, but an advantage over a competitor. A connection with or between, but a link between. When a verb follows the preposition, use -ing: 'There's no point in waiting.' 'Her reason for leaving was personal.' Also note that the verb form may differ: we 'discuss' something, but have a 'discussion about' it.",
+    "My recommendation: whenever you meet a useful noun in reading, notice and copy the whole chunk, not just the noun: 'demand for', 'impact on', 'attitude to'. Build a collocation notebook for essay writing. With twenty or thirty of these chunks at your fingertips, your writing will sound polished, precise and genuinely academic."
+  ],
+  "uses": [
+    {
+      "t": "Change nouns + in",
+      "d": "Increase, rise, fall, drop, change + in + the thing that changes.",
+      "e": "There has been a sharp rise in housing prices."
+    },
+    {
+      "t": "Amount + of",
+      "d": "Change nouns + of + the amount.",
+      "e": "Sales showed an increase of 12% last year."
+    },
+    {
+      "t": "Nouns + for",
+      "d": "Reason, demand, need, respect, responsibility + for.",
+      "e": "There is a growing demand for electric cars."
+    },
+    {
+      "t": "Nouns + to",
+      "d": "Solution, answer, key, access, attitude, damage + to.",
+      "e": "Education is the key to success."
+    },
+    {
+      "t": "Nouns + on",
+      "d": "Effect, impact, influence, ban, tax + on.",
+      "e": "Social media has a huge impact on teenagers."
+    },
+    {
+      "t": "Nouns + of / with / between",
+      "d": "Cause of, advantage of, relationship with, difference between.",
+      "e": "What's the main cause of air pollution in cities?"
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "(Article) + noun + preposition + noun / pronoun / verb-ing",
+      "e": "Her reason for resigning was a better offer."
+    },
+    {
+      "k": "-",
+      "f": "There is no / There isn't a(n) + noun + preposition + noun / verb-ing",
+      "e": "There's no solution to this problem yet."
+    },
+    {
+      "k": "?",
+      "f": "Is there a(n) + noun + preposition + noun? / What is the + noun + preposition?",
+      "e": "What is the reason for the delay?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "Preposition",
+      "Nouns"
+    ],
+    "rows": [
+      [
+        "in",
+        "in",
+        "increase, rise, fall, drop, change, interest, difficulty"
+      ],
+      [
+        "for",
+        "for",
+        "reason, demand, need, request, respect, responsibility"
+      ],
+      [
+        "to",
+        "to",
+        "solution, answer, key, access, attitude, damage, reaction"
+      ],
+      [
+        "on",
+        "on",
+        "effect, impact, influence, ban, tax, focus"
+      ],
+      [
+        "of",
+        "of",
+        "cause, example, advantage, lack, increase of (+ amount)"
+      ],
+      [
+        "with / between",
+        "with, between",
+        "relationship, contact, problem / difference, link"
+      ],
+      [
+        "about",
+        "about",
+        "information, advice, question, story"
+      ]
+    ]
+  },
+  "signals": [
+    "reason for",
+    "increase in",
+    "solution to",
+    "effect on",
+    "cause of",
+    "advantage of",
+    "demand for",
+    "relationship with",
+    "difference between",
+    "lack of"
+  ],
+  "examples": {
+    "pos": [
+      "There has been a dramatic increase in online shopping.",
+      "The main reason for the delay was bad weather.",
+      "Scientists are looking for a solution to plastic pollution.",
+      "Regular exercise has a positive effect on mental health.",
+      "One advantage of living in the city is good public transport.",
+      "I have a great relationship with my colleagues.",
+      "Can you explain the difference between these two contracts?"
+    ],
+    "neg": [
+      "There's no excuse for being rude to customers.",
+      "The storm didn't cause much damage to the buildings.",
+      "There isn't enough demand for this product.",
+      "We have no information about the new schedule.",
+      "Many villages still don't have access to clean water.",
+      "There's been no change in his condition overnight.",
+      "His lack of experience wasn't a problem for the company."
+    ],
+    "q": [
+      "What's the main cause of the problem?",
+      "Is there any need for a second meeting?",
+      "What was your reaction to the news?",
+      "Has there been an increase in crime in your area?",
+      "What impact will the new law have on small businesses?",
+      "Do you have any advice about moving abroad?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "The reason of the delay was a strike.",
+      "r": "The reason for the delay was a strike.",
+      "why": "Reason for."
+    },
+    {
+      "w": "We need a solution of this problem.",
+      "r": "We need a solution to this problem.",
+      "why": "Solution to."
+    },
+    {
+      "w": "There was an increase of crime last year.",
+      "r": "There was an increase in crime last year.",
+      "why": "Increase in + the thing that changes."
+    },
+    {
+      "w": "There was an increase in 10% in sales.",
+      "r": "There was an increase of 10% in sales.",
+      "why": "Increase of + the amount; in + the thing that changes."
+    },
+    {
+      "w": "Smoking has a bad effect to your health.",
+      "r": "Smoking has a bad effect on your health.",
+      "why": "Effect on."
+    },
+    {
+      "w": "What is the cause for the fire?",
+      "r": "What is the cause of the fire?",
+      "why": "Cause of."
+    },
+    {
+      "w": "Social media has a big impact to young people.",
+      "r": "Social media has a big impact on young people.",
+      "why": "Impact on."
+    },
+    {
+      "w": "The storm caused damage on many houses.",
+      "r": "The storm caused damage to many houses.",
+      "why": "Damage to."
+    },
+    {
+      "w": "There is a big demand of nurses.",
+      "r": "There is a big demand for nurses.",
+      "why": "Demand for."
+    },
+    {
+      "w": "I have a good relationship to my boss.",
+      "r": "I have a good relationship with my boss.",
+      "why": "Relationship with a person."
+    },
+    {
+      "w": "What's the difference among these two phones?",
+      "r": "What's the difference between these two phones?",
+      "why": "Difference between two things."
+    },
+    {
+      "w": "One advantage in this job is the salary.",
+      "r": "One advantage of this job is the salary.",
+      "why": "Advantage of."
+    },
+    {
+      "w": "The key of success is hard work.",
+      "r": "The key to success is hard work.",
+      "why": "Key to."
+    },
+    {
+      "w": "He has a lack in confidence.",
+      "r": "He has a lack of confidence.",
+      "why": "Lack of."
+    },
+    {
+      "w": "Students need access for the library at night.",
+      "r": "Students need access to the library at night.",
+      "why": "Access to."
+    },
+    {
+      "w": "There's no point to wait.",
+      "r": "There's no point in waiting.",
+      "why": "No point in + -ing."
+    },
+    {
+      "w": "Her reason for leave was family problems.",
+      "r": "Her reason for leaving was family problems.",
+      "why": "After a preposition, use -ing."
+    },
+    {
+      "w": "Can you give me some information of the course?",
+      "r": "Can you give me some information about the course?",
+      "why": "Information about (or on)."
+    },
+    {
+      "w": "What was his reaction on the news?",
+      "r": "What was his reaction to the news?",
+      "why": "Reaction to."
+    },
+    {
+      "w": "There has been a sharp fall of unemployment.",
+      "r": "There has been a sharp fall in unemployment.",
+      "why": "Fall in + the thing that changes."
+    }
+  ],
+  "tips": [
+    "Change nouns: in + what changes, of + the amount: a rise in prices of 5%.",
+    "Effect and impact go ON; cause and lack go OF.",
+    "Solution, key, answer, access and attitude go TO.",
+    "Reason, demand and need go FOR.",
+    "Copy whole chunks from articles into a collocation notebook for essays."
+  ],
+  "compare": [
+    {
+      "a": "an increase in sales",
+      "b": "an increase of 20%",
+      "n": "In + the thing that changes; of + the size of the change."
+    },
+    {
+      "a": "the cause of the problem",
+      "b": "the effect of the problem on families",
+      "n": "Cause of; effect of something on something else."
+    },
+    {
+      "a": "a relationship with my sister",
+      "b": "the relationship between my sister and me",
+      "n": "With one person; between two people or things."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "What was the reason ___ your absence?",
+      "o": [
+        "of",
+        "for",
+        "to",
+        "about"
+      ],
+      "a": 1,
+      "why": "Reason for."
+    },
+    {
+      "q": "There has been a sharp increase ___ food prices.",
+      "o": [
+        "in",
+        "of",
+        "on",
+        "for"
+      ],
+      "a": 0,
+      "why": "Increase in + the thing that changes."
+    },
+    {
+      "q": "We still haven't found a solution ___ the problem.",
+      "o": [
+        "of",
+        "at",
+        "on",
+        "to"
+      ],
+      "a": 3,
+      "why": "Solution to."
+    },
+    {
+      "q": "Stress can have a negative effect ___ sleep.",
+      "o": [
+        "to",
+        "in",
+        "on",
+        "of"
+      ],
+      "a": 2,
+      "why": "Effect on."
+    },
+    {
+      "q": "Sales showed an increase ___ 15% last year.",
+      "o": [
+        "of",
+        "in",
+        "on",
+        "to"
+      ],
+      "a": 0,
+      "why": "Increase of + amount."
+    },
+    {
+      "q": "Which phrase is correct?",
+      "o": [
+        "the cause for the accident",
+        "the cause of the accident",
+        "the cause to the accident",
+        "the cause on the accident"
+      ],
+      "a": 1,
+      "why": "Cause of."
+    },
+    {
+      "q": "There's a huge demand ___ English teachers.",
+      "o": [
+        "of",
+        "to",
+        "on",
+        "for"
+      ],
+      "a": 3,
+      "why": "Demand for."
+    },
+    {
+      "q": "Hard work is the key ___ success.",
+      "o": [
+        "to",
+        "of",
+        "for",
+        "in"
+      ],
+      "a": 0,
+      "why": "Key to."
+    },
+    {
+      "q": "The earthquake caused serious damage ___ the bridge.",
+      "o": [
+        "on",
+        "to",
+        "of",
+        "at"
+      ],
+      "a": 1,
+      "why": "Damage to."
+    },
+    {
+      "q": "What's the difference ___ a crocodile and an alligator?",
+      "o": [
+        "among",
+        "of",
+        "between",
+        "with"
+      ],
+      "a": 2,
+      "why": "Difference between two things."
+    },
+    {
+      "q": "Which phrase is correct?",
+      "o": [
+        "a relationship with my parents",
+        "a relationship to my parents",
+        "a relationship of my parents with",
+        "a relationship on my parents"
+      ],
+      "a": 0,
+      "why": "Relationship with."
+    },
+    {
+      "q": "The new tax will have a big impact ___ small businesses.",
+      "o": [
+        "to",
+        "for",
+        "in",
+        "on"
+      ],
+      "a": 3,
+      "why": "Impact on."
+    },
+    {
+      "q": "One advantage ___ online learning is flexibility.",
+      "o": [
+        "of",
+        "in",
+        "for",
+        "on"
+      ],
+      "a": 0,
+      "why": "Advantage of."
+    },
+    {
+      "q": "The project failed because of a lack ___ funding.",
+      "o": [
+        "in",
+        "of",
+        "for",
+        "on"
+      ],
+      "a": 1,
+      "why": "Lack of."
+    },
+    {
+      "q": "Many people still don't have access ___ the internet.",
+      "o": [
+        "for",
+        "on",
+        "to",
+        "in"
+      ],
+      "a": 2,
+      "why": "Access to."
+    },
+    {
+      "q": "There's no point ___ about it now.",
+      "o": [
+        "to argue",
+        "in arguing",
+        "for argue",
+        "of argue"
+      ],
+      "a": 1,
+      "why": "No point in + -ing."
+    },
+    {
+      "q": "There has been a fall ___ the number of visitors.",
+      "o": [
+        "of",
+        "on",
+        "for",
+        "in"
+      ],
+      "a": 3,
+      "why": "Fall in + the thing that changes."
+    },
+    {
+      "q": "What was her reaction ___ the surprise?",
+      "o": [
+        "to",
+        "on",
+        "of",
+        "for"
+      ],
+      "a": 0,
+      "why": "Reaction to."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "His reason for leave was unclear.",
+        "His reason of leaving was unclear.",
+        "His reason for leaving was unclear.",
+        "His reason to leaving was unclear."
+      ],
+      "a": 2,
+      "why": "Reason for + -ing."
+    },
+    {
+      "q": "Could you give me some advice ___ choosing a university?",
+      "o": [
+        "of",
+        "about",
+        "to",
+        "at"
+      ],
+      "a": 1,
+      "why": "Advice about (or on)."
+    }
+  ],
+  "video": {
+    "hook": "A rise IN prices, a rise OF 5%. Same noun, two prepositions. Do you know why?",
+    "story": "Imagine a newsroom. The reporter shouts: 'Breaking news! An increase IN prices!' The editor asks, 'How much?' 'An increase OF ten percent!' 'What's the cause OF it?' 'Oil!' 'And the effect ON families?' 'Huge!' 'Is there a solution TO it?' Silence. Every headline is a noun with its own preposition, ready for your next essay.",
+    "mnemonic": "Rise IN, cause OF, effect ON, solution TO, reason FOR: learn the chunk, score more!",
+    "outro": "Don't learn nouns alone. Learn the noun with its preposition partner."
+  }
+}

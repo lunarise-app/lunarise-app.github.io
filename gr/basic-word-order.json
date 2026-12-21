@@ -1,0 +1,125 @@
+{
+  "id": "basic-word-order",
+  "title": "Basic word order",
+  "level": "A1",
+  "cat": "Basics",
+  "summary": "English sentences usually follow a fixed order: Subject + Verb + Object, then Place and Time (SVOPT); questions move the auxiliary before the subject.",
+  "teacher": [
+    "In many languages, you can move words around freely and the meaning stays the same. English is different. 'The dog bit the man' and 'The man bit the dog' tell two very different stories! In English, word order shows who does what, so getting it right is essential for being understood. Good news: the basic pattern is simple, and once you learn it, your sentences will instantly sound clearer and more natural.",
+    "The heart of every English sentence is Subject + Verb + Object. The subject is who or what does the action, the verb is the action, and the object is who or what receives it: 'Sara (S) loves (V) chocolate (O).' After that, we usually add extra information in a fixed order: first manner (how), then place (where), then time (when): 'She studied hard at the library yesterday.' A helpful formula is S-V-O-P-T.",
+    "Let's build sentences step by step. Start with the subject: 'My brother'. Add the verb: 'My brother plays'. Add the object: 'My brother plays football'. Add the place: 'My brother plays football in the park'. Finally, add the time: 'My brother plays football in the park every Saturday.' For negatives, add an auxiliary + not before the main verb: 'He doesn't play.' For questions, put the auxiliary before the subject: 'Does he play football?'",
+    "Now a few important details. Frequency adverbs like always, usually and never go before the main verb but after be: 'I always walk', 'I am always tired.' Don't put an adverb between the verb and its object: say 'I like coffee very much', not 'I like very much coffee.' Time can also go at the very beginning for emphasis: 'Yesterday, I met an old friend.' And English always needs a subject, even for weather: 'It's raining.'",
+    "Here's my challenge for you: write five sentences about your weekly routine using the full S-V-O-P-T pattern, like 'I meet my friends at a café on Fridays.' Then turn each one into a negative and a question. This one habit will make your English clearer than ever. You're building a rock-solid foundation, so be proud!"
+  ],
+  "uses": [
+    {"t": "Subject + Verb + Object", "d": "The core order of a statement.", "e": "My sister drinks green tea."},
+    {"t": "Place before time", "d": "Where comes before when at the end of the sentence.", "e": "We had dinner at a Turkish restaurant last night."},
+    {"t": "Frequency adverbs", "d": "Before the main verb, after be.", "e": "I usually take the metro to work."},
+    {"t": "Questions", "d": "Auxiliary + subject + main verb.", "e": "Where do your parents live?"},
+    {"t": "Indirect objects", "d": "Verb + person + thing, or verb + thing + to + person.", "e": "I sent my friend a photo."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Subject + Verb + Object + Place + Time", "e": "I met Aziz at the station this morning."},
+    {"k": "-", "f": "Subject + auxiliary + not + Verb + Object + Place + Time", "e": "She doesn't watch TV in the evening."},
+    {"k": "?", "f": "(Question word) + auxiliary + Subject + Verb + Object + ...?", "e": "Did you see the match on TV last night?"}
+  ],
+  "table": {
+    "head": ["Subject", "Verb", "Object", "Place + Time"],
+    "rows": [
+      ["I", "eat", "breakfast", "at home every day."],
+      ["My friends", "played", "tennis", "in the park yesterday."],
+      ["She", "will meet", "her boss", "at the office tomorrow."],
+      ["We", "are watching", "a film", "at the cinema now."]
+    ]
+  },
+  "signals": ["always", "usually", "never", "every day", "yesterday", "at home", "in the park", "tomorrow"],
+  "examples": {
+    "pos": [
+      "I read the news on my phone every morning.",
+      "My parents bought a new car last month.",
+      "We always have lunch together on Sundays.",
+      "She speaks English very well.",
+      "The children are playing football in the garden.",
+      "He gave his mum flowers for her birthday.",
+      "They opened a café in the city centre in 2021."
+    ],
+    "neg": [
+      "I don't drink coffee in the evening.",
+      "My brother didn't go to school yesterday.",
+      "We never eat fast food at home.",
+      "She can't find her keys anywhere.",
+      "They don't speak Russian very well.",
+      "He isn't working at the bank now.",
+      "I won't see you at the office tomorrow."
+    ],
+    "q": [
+      "Do you like spicy food?",
+      "Where does your sister work?",
+      "What did you do at the weekend?",
+      "Are you coming to the party tonight?",
+      "How often do you go to the gym?",
+      "Can you send me the file today?"
+    ]
+  },
+  "mistakes": [
+    {"w": "I like very much chocolate.", "r": "I like chocolate very much.", "why": "Don't put an adverb between the verb and the object."},
+    {"w": "Football plays my brother.", "r": "My brother plays football.", "why": "Subject first, then verb, then object."},
+    {"w": "I yesterday went to the cinema.", "r": "I went to the cinema yesterday.", "why": "Time usually goes at the end (or the beginning)."},
+    {"w": "We go every day to school.", "r": "We go to school every day.", "why": "Place comes before time."},
+    {"w": "She goes always to bed late.", "r": "She always goes to bed late.", "why": "Frequency adverbs go before the main verb."},
+    {"w": "He always is happy.", "r": "He is always happy.", "why": "Frequency adverbs go after be."},
+    {"w": "Where you live?", "r": "Where do you live?", "why": "Questions need an auxiliary before the subject."},
+    {"w": "You are a student?", "r": "Are you a student?", "why": "In questions, put the verb be before the subject."},
+    {"w": "What time the film starts?", "r": "What time does the film start?", "why": "Use does + subject + base verb."},
+    {"w": "Is very cold today.", "r": "It's very cold today.", "why": "English sentences need a subject."},
+    {"w": "I bought yesterday a new phone.", "r": "I bought a new phone yesterday.", "why": "The object comes directly after the verb."},
+    {"w": "She speaks very well English.", "r": "She speaks English very well.", "why": "Put the adverb after the object."},
+    {"w": "I gave to my sister a present.", "r": "I gave my sister a present.", "why": "Verb + person + thing, without to."},
+    {"w": "He not likes tea.", "r": "He doesn't like tea.", "why": "Negatives need an auxiliary + not."},
+    {"w": "Every morning drink I coffee.", "r": "Every morning I drink coffee.", "why": "Keep subject + verb together, even after a time phrase."},
+    {"w": "I every day drink coffee.", "r": "I drink coffee every day.", "why": "Time phrases like every day go at the end, not between subject and verb."},
+    {"w": "Why she is crying?", "r": "Why is she crying?", "why": "Put is before the subject in questions."},
+    {"w": "My mother a teacher is.", "r": "My mother is a teacher.", "why": "The verb comes right after the subject."},
+    {"w": "Did you saw the news?", "r": "Did you see the news?", "why": "After did, use the base verb."},
+    {"w": "I can speak well English.", "r": "I can speak English well.", "why": "The object comes before the adverb."}
+  ],
+  "tips": [
+    "Remember S-V-O-P-T: Subject, Verb, Object, Place, Time.",
+    "Keep the verb and its object together like best friends: nothing between them.",
+    "Questions: QUASI order = Question word, Auxiliary, Subject, Infinitive (main verb).",
+    "Always-type words go before the main verb but after am, is, are."
+  ],
+  "compare": [
+    {"a": "The cat chased the mouse.", "b": "The mouse chased the cat.", "n": "Swapping subject and object completely changes the meaning."},
+    {"a": "I saw Tom at the gym yesterday.", "b": "Yesterday, I saw Tom at the gym.", "n": "Time can go at the start for emphasis; both are correct."},
+    {"a": "She is often late.", "b": "She often arrives late.", "n": "Adverb after be, but before other main verbs."}
+  ],
+  "quiz": [
+    {"q": "Which sentence is correct?", "o": ["I like football very much.", "I like very much football.", "I very much football like.", "Football I like very much it."], "a": 0, "why": "Verb + object, then the adverb."},
+    {"q": "Which sentence is correct?", "o": ["We every day go to work.", "We go every day to work.", "We go to work every day.", "Every day we to work go."], "a": 2, "why": "Place (to work) before time (every day)."},
+    {"q": "Which sentence is correct?", "o": ["She goes never to the gym.", "She never goes to the gym.", "Never she goes to the gym.", "She goes to the gym never."], "a": 1, "why": "Frequency adverbs go before the main verb."},
+    {"q": "Which question is correct?", "o": ["Where you work?", "Where you do work?", "Where works you?", "Where do you work?"], "a": 3, "why": "Question word + auxiliary + subject + verb."},
+    {"q": "Which sentence is correct?", "o": ["He is always late.", "He always is late.", "Always he is late.", "He is late always is."], "a": 0, "why": "Frequency adverbs go after be."},
+    {"q": "Put in order: (a new laptop / bought / last week / my dad)", "o": ["Last week bought my dad a new laptop.", "My dad bought last week a new laptop.", "My dad bought a new laptop last week.", "A new laptop my dad bought last week."], "a": 2, "why": "S + V + O + Time."},
+    {"q": "Which sentence is correct?", "o": ["Is raining.", "It's raining.", "Raining it is.", "Is it raining it."], "a": 1, "why": "English needs a subject, even for weather."},
+    {"q": "Which sentence is correct?", "o": ["She speaks very well Spanish.", "She very well speaks Spanish.", "Very well she speaks Spanish.", "She speaks Spanish very well."], "a": 3, "why": "Object before the adverb."},
+    {"q": "Which question is correct?", "o": ["What time does the shop open?", "What time the shop opens?", "What time does the shop opens?", "What time opens the shop?"], "a": 0, "why": "Does + subject + base verb."},
+    {"q": "Put in order: (at the airport / we / at 6 a.m. / arrived)", "o": ["We at 6 a.m. arrived at the airport.", "At the airport we at 6 a.m. arrived.", "We arrived at the airport at 6 a.m.", "Arrived we at the airport at 6 a.m."], "a": 2, "why": "Place before time."},
+    {"q": "Which sentence is correct?", "o": ["I gave to Anna the book.", "I gave Anna the book.", "I gave the book Anna.", "I Anna gave the book."], "a": 1, "why": "Verb + person + thing."},
+    {"q": "Which sentence is correct?", "o": ["He not eat meat.", "He doesn't eats meat.", "He no eat meat.", "He doesn't eat meat."], "a": 3, "why": "Doesn't + base verb."},
+    {"q": "Which question is correct?", "o": ["Why is she angry?", "Why she is angry?", "Why angry is she?", "She is angry why?"], "a": 0, "why": "Question word + be + subject."},
+    {"q": "Which sentence is correct?", "o": ["Yesterday I saw a great film.", "I yesterday saw a great film.", "I saw yesterday a great film.", "Saw I a great film yesterday."], "a": 0, "why": "Time can go at the start; don't separate verb and object."},
+    {"q": "Which sentence is correct?", "o": ["My grandmother a nurse was.", "Was my grandmother a nurse.", "My grandmother was a nurse.", "A nurse my grandmother was."], "a": 2, "why": "Subject + verb + complement."},
+    {"q": "Put in order: (usually / I / to bed / go / at 11)", "o": ["I go usually to bed at 11.", "I usually go to bed at 11.", "Usually go I to bed at 11.", "I go to bed usually at 11."], "a": 1, "why": "Adverb before the main verb, place before time."},
+    {"q": "Which question is correct?", "o": ["Did you finished your homework?", "You did finish your homework?", "Finished you your homework?", "Did you finish your homework?"], "a": 3, "why": "Did + subject + base verb."},
+    {"q": "Which sentence is correct?", "o": ["I can play the piano well.", "I can play well the piano.", "I well can play the piano.", "I can well play the piano."], "a": 0, "why": "Verb + object + adverb."},
+    {"q": "Which sentence is correct?", "o": ["They every summer visit Italy.", "They visit every summer Italy.", "They visit Italy every summer.", "Every summer visit they Italy."], "a": 2, "why": "S + V + O + Time."},
+    {"q": "Which question is correct?", "o": ["You are ready?", "Ready are you?", "Are ready you?", "Are you ready?"], "a": 3, "why": "Be + subject + complement."}
+  ],
+  "video": {
+    "hook": "The dog bit the man. The man bit the dog. Same words, very different news story! Why?",
+    "story": "English sentences are a train. The engine is the Subject, pulling everything. Right behind it is the Verb carriage, then the Object carriage, tightly coupled. Then come the Place and Time carriages at the end. Once, a cheeky adverb tried to squeeze between Verb and Object. The train came off the rails: 'I like very much coffee!' Now the adverb rides at the back.",
+    "mnemonic": "S-V-O-P-T: Subject, Verb, Object, Place, Time. Keep the train in line!",
+    "outro": "Who, does what, to what, where and when: that's English word order."
+  }
+}

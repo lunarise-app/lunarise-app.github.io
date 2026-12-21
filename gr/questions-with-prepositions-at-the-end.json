@@ -1,0 +1,498 @@
+{
+  "id": "questions-with-prepositions-at-the-end",
+  "title": "Questions with prepositions at the end",
+  "level": "B1",
+  "cat": "Questions",
+  "summary": "In natural English, when a question word is the object of a preposition, the preposition usually goes at the end: Who are you talking to? What is it about?",
+  "teacher": [
+    "Many learners are surprised when they first hear questions like 'Where are you from?' or 'What are you looking at?' The sentence ends with a small word like from or at, and in some languages that would sound strange. In English, it is completely normal. In fact, it is the most natural way to ask these questions, and you will hear it every day in films, shops, offices and classrooms.",
+    "Why does this happen? Many verbs and adjectives in English come with a fixed preposition: listen to, wait for, look at, talk about, be interested in, be afraid of. When we make a question about the object of that preposition, the question word moves to the front, but the preposition stays with its verb. 'You are waiting for someone.' becomes 'Who are you waiting for?'",
+    "To build these questions, start with the full phrase in your head: depend on, belong to, worry about. Then form a normal question with a helper verb, and leave the preposition at the end. 'What does it depend on?' 'Who does this bag belong to?' 'What are you worried about?' The pattern is: question word + helper + subject + verb (+ object) + preposition. It works with all tenses.",
+    "There is also a formal alternative: putting the preposition before the question word. 'To whom did you speak?' 'About what are you concerned?' This sounds very formal or old-fashioned and is mostly used in legal or academic writing. Notice that after a preposition we use whom, not who. In everyday English, though, the preposition at the end with who is natural. A common error is to forget the preposition entirely: 'Who are you waiting?' is wrong.",
+    "The best way to learn this is to collect verb + preposition pairs and turn each one into a question. Listen to → What are you listening to? Apply for → Which job did you apply for? Do this with ten pairs, say them out loud, and notice how natural you sound. Soon you will catch yourself ending questions with prepositions without thinking. What are you waiting for? Let's go!"
+  ],
+  "uses": [
+    {
+      "t": "Verb + preposition",
+      "d": "Questions with verbs like listen to, look for, wait for.",
+      "e": "What are you looking for?"
+    },
+    {
+      "t": "Adjective + preposition",
+      "d": "Questions with phrases like interested in, afraid of, good at.",
+      "e": "What are you most afraid of?"
+    },
+    {
+      "t": "Origin and destination",
+      "d": "Common questions with from and to.",
+      "e": "Where did you fly from?"
+    },
+    {
+      "t": "What ... for? (purpose)",
+      "d": "Asks why or for what purpose.",
+      "e": "What do you need all these boxes for?"
+    },
+    {
+      "t": "What ... like? (description)",
+      "d": "Asks someone to describe a person, place or thing.",
+      "e": "What's your new flat like?"
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Statement: Subject + verb + preposition + object",
+      "e": "She is talking to her manager."
+    },
+    {
+      "k": "-",
+      "f": "Question word + negative helper + subject + verb + preposition?",
+      "e": "Who didn't you say goodbye to?"
+    },
+    {
+      "k": "?",
+      "f": "Question word + helper + subject + verb + preposition?",
+      "e": "Who is she talking to?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "Phrase",
+      "Question"
+    ],
+    "rows": [
+      [
+        "verb + prep",
+        "listen to",
+        "What are you listening to?"
+      ],
+      [
+        "verb + prep",
+        "wait for",
+        "Who are you waiting for?"
+      ],
+      [
+        "verb + prep",
+        "depend on",
+        "What does it depend on?"
+      ],
+      [
+        "adjective + prep",
+        "interested in",
+        "What are you interested in?"
+      ],
+      [
+        "adjective + prep",
+        "worried about",
+        "What's she worried about?"
+      ],
+      [
+        "origin",
+        "come from",
+        "Where do you come from?"
+      ],
+      [
+        "description",
+        "be like",
+        "What was the hotel like?"
+      ],
+      [
+        "formal style",
+        "speak to",
+        "To whom did you speak?"
+      ]
+    ]
+  },
+  "signals": [
+    "Who ... to?",
+    "What ... about?",
+    "Where ... from?",
+    "What ... for?",
+    "What ... like?",
+    "Who ... with?",
+    "What ... on?",
+    "Which ... in?"
+  ],
+  "examples": {
+    "pos": [
+      "Tell me what you're so excited about.",
+      "That's the colleague I was telling you about.",
+      "I'd love to know who she's going to the party with.",
+      "Guess which city my parents come from.",
+      "This is the app I keep all my notes in.",
+      "I wonder what this button is for.",
+      "Ask him which company he works for."
+    ],
+    "neg": [
+      "Who haven't you sent the invitation to?",
+      "What aren't you happy with?",
+      "Which topic didn't you write about?",
+      "Who didn't you get a reply from?",
+      "What don't you agree with?",
+      "Which friends aren't you going out with tonight?",
+      "What weren't they prepared for?"
+    ],
+    "q": [
+      "Where are you from?",
+      "What are you thinking about?",
+      "Who did you go to the cinema with?",
+      "Which university did she apply to?",
+      "What's the weather like in Tashkent in April?",
+      "What do you use this tool for?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "Who are you waiting?",
+      "r": "Who are you waiting for?",
+      "why": "Wait needs for; keep the preposition at the end."
+    },
+    {
+      "w": "Where are you? (asking origin)",
+      "r": "Where are you from?",
+      "why": "To ask about origin, add from at the end."
+    },
+    {
+      "w": "What are you listening?",
+      "r": "What are you listening to?",
+      "why": "Listen needs to."
+    },
+    {
+      "w": "To who did you give the keys?",
+      "r": "Who did you give the keys to?",
+      "why": "Natural English puts the preposition at the end; formal style needs whom."
+    },
+    {
+      "w": "What is this book? (asking the topic)",
+      "r": "What is this book about?",
+      "why": "Ask about the topic with about at the end."
+    },
+    {
+      "w": "With who do you live?",
+      "r": "Who do you live with?",
+      "why": "In everyday English, the preposition goes at the end."
+    },
+    {
+      "w": "What are you interested?",
+      "r": "What are you interested in?",
+      "why": "Interested needs in."
+    },
+    {
+      "w": "How is your new boss like?",
+      "r": "What is your new boss like?",
+      "why": "Use What ... like?, not How ... like?"
+    },
+    {
+      "w": "What are you afraid?",
+      "r": "What are you afraid of?",
+      "why": "Afraid needs of."
+    },
+    {
+      "w": "Who does this phone belong?",
+      "r": "Who does this phone belong to?",
+      "why": "Belong needs to."
+    },
+    {
+      "w": "What you are looking at?",
+      "r": "What are you looking at?",
+      "why": "Put the helper are before the subject."
+    },
+    {
+      "w": "Which hotel did you stay?",
+      "r": "Which hotel did you stay at?",
+      "why": "Stay at a hotel: keep at at the end."
+    },
+    {
+      "w": "What does it depend?",
+      "r": "What does it depend on?",
+      "why": "Depend needs on."
+    },
+    {
+      "w": "For what do you need money?",
+      "r": "What do you need the money for?",
+      "why": "In normal speech, use What ... for? with the preposition at the end."
+    },
+    {
+      "w": "Who did you speak to him?",
+      "r": "Who did you speak to?",
+      "why": "Don't add an extra object; who is the object."
+    },
+    {
+      "w": "What are you worried?",
+      "r": "What are you worried about?",
+      "why": "Worried needs about."
+    },
+    {
+      "w": "Who is she married?",
+      "r": "Who is she married to?",
+      "why": "Married needs to."
+    },
+    {
+      "w": "What are you laughing?",
+      "r": "What are you laughing at?",
+      "why": "Laugh at something: keep at."
+    },
+    {
+      "w": "To whom are you waiting for?",
+      "r": "Who are you waiting for?",
+      "why": "Don't use the preposition twice."
+    },
+    {
+      "w": "What is she good?",
+      "r": "What is she good at?",
+      "why": "Good needs at; keep it at the end."
+    }
+  ],
+  "tips": [
+    "Learn verbs with their prepositions as one unit: listen to, wait for, depend on.",
+    "Say the statement first in your head, then move the question word to the front and leave the preposition behind.",
+    "What ... like? asks for a description; What ... for? asks for a purpose.",
+    "Formal writing: preposition + whom/which at the start. Everyday English: preposition at the end."
+  ],
+  "compare": [
+    {
+      "a": "Who did you speak to?",
+      "b": "To whom did you speak?",
+      "n": "Natural everyday English versus very formal style."
+    },
+    {
+      "a": "What does she like?",
+      "b": "What is she like?",
+      "n": "First asks about her preferences; second asks for a description of her."
+    },
+    {
+      "a": "What did you do that for?",
+      "b": "Why did you do that?",
+      "n": "Same meaning; What ... for? is more informal and can sound critical."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Who are you waiting ___?",
+      "o": [
+        "to",
+        "for",
+        "on",
+        "at"
+      ],
+      "a": 1,
+      "why": "Wait for someone."
+    },
+    {
+      "q": "Where do you come ___?",
+      "o": [
+        "from",
+        "to",
+        "of",
+        "at"
+      ],
+      "a": 0,
+      "why": "Come from a place."
+    },
+    {
+      "q": "What are you talking ___?",
+      "o": [
+        "for",
+        "on",
+        "about",
+        "with"
+      ],
+      "a": 2,
+      "why": "Talk about a topic."
+    },
+    {
+      "q": "Which question is natural in everyday English?",
+      "o": [
+        "With who did you go?",
+        "Who did you go?",
+        "With whom you went?",
+        "Who did you go with?"
+      ],
+      "a": 3,
+      "why": "Preposition at the end is natural."
+    },
+    {
+      "q": "What's the new restaurant ___?",
+      "o": [
+        "like",
+        "as",
+        "for",
+        "about"
+      ],
+      "a": 0,
+      "why": "What ... like? asks for a description."
+    },
+    {
+      "q": "What are you so afraid ___?",
+      "o": [
+        "from",
+        "of",
+        "about",
+        "with"
+      ],
+      "a": 1,
+      "why": "Afraid of something."
+    },
+    {
+      "q": "Who does this umbrella belong ___?",
+      "o": [
+        "for",
+        "with",
+        "to",
+        "of"
+      ],
+      "a": 2,
+      "why": "Belong to someone."
+    },
+    {
+      "q": "Which formal question is correct?",
+      "o": [
+        "To who did you write?",
+        "Whom did you write to whom?",
+        "To whom you wrote?",
+        "To whom did you write?"
+      ],
+      "a": 3,
+      "why": "Formal: preposition + whom + question order."
+    },
+    {
+      "q": "What does the price depend ___?",
+      "o": [
+        "on",
+        "of",
+        "from",
+        "in"
+      ],
+      "a": 0,
+      "why": "Depend on something."
+    },
+    {
+      "q": "What did you buy that ___? We already have one!",
+      "o": [
+        "about",
+        "for",
+        "to",
+        "with"
+      ],
+      "a": 1,
+      "why": "What ... for? asks about purpose."
+    },
+    {
+      "q": "Which question is correct?",
+      "o": [
+        "What are you interested?",
+        "What you are interested in?",
+        "What are you interested in?",
+        "In what you are interested?"
+      ],
+      "a": 2,
+      "why": "Question order with in at the end."
+    },
+    {
+      "q": "Who is your sister married ___?",
+      "o": [
+        "with",
+        "for",
+        "by",
+        "to"
+      ],
+      "a": 3,
+      "why": "Married to someone."
+    },
+    {
+      "q": "What are you laughing ___?",
+      "o": [
+        "at",
+        "on",
+        "for",
+        "in"
+      ],
+      "a": 0,
+      "why": "Laugh at something."
+    },
+    {
+      "q": "Which question asks for a description?",
+      "o": [
+        "What does your teacher like?",
+        "What is your teacher like?",
+        "How is your teacher like?",
+        "What likes your teacher?"
+      ],
+      "a": 1,
+      "why": "What + be + subject + like?"
+    },
+    {
+      "q": "Which hotel are you staying ___?",
+      "o": [
+        "on",
+        "in",
+        "at",
+        "to"
+      ],
+      "a": 2,
+      "why": "Stay at a hotel."
+    },
+    {
+      "q": "Which question is correct?",
+      "o": [
+        "Who are you looking?",
+        "Who you are looking for?",
+        "For who you are looking?",
+        "Who are you looking for?"
+      ],
+      "a": 3,
+      "why": "Look for someone, preposition at the end."
+    },
+    {
+      "q": "What are you worried ___?",
+      "o": [
+        "about",
+        "for",
+        "in",
+        "with"
+      ],
+      "a": 0,
+      "why": "Worried about something."
+    },
+    {
+      "q": "Which university did she apply ___?",
+      "o": [
+        "for",
+        "to",
+        "at",
+        "in"
+      ],
+      "a": 1,
+      "why": "Apply to a university (apply for a job)."
+    },
+    {
+      "q": "What kind of music do you listen ___?",
+      "o": [
+        "at",
+        "for",
+        "to",
+        "on"
+      ],
+      "a": 2,
+      "why": "Listen to music."
+    },
+    {
+      "q": "Which question is NOT correct?",
+      "o": [
+        "Who did you speak to?",
+        "What is it about?",
+        "Where are you from?",
+        "Who are you waiting?"
+      ],
+      "a": 3,
+      "why": "Wait needs for."
+    }
+  ],
+  "video": {
+    "hook": "Where are you from? Yes, that tiny word 'from' at the end is perfectly correct. Here's why!",
+    "story": "Imagine verbs and prepositions are married couples: Listen and To, Wait and For, Depend and On. When a question word arrives and runs to the front of the sentence, the couple refuses to split up. So the preposition stays right next to its partner at the end: 'What are you listening to?' True love in grammar!",
+    "mnemonic": "The question word runs to the front; the preposition stays with its verb.",
+    "outro": "Keep the preposition with its partner, at the end. What are you waiting for?"
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "id": "would-for-past-habits",
+  "title": "Would for past habits",
+  "level": "B2",
+  "cat": "Tenses",
+  "summary": "Would + base verb describes repeated actions and typical behaviour in the past, often in nostalgic storytelling: Every summer we would swim in the river.",
+  "teacher": [
+    "Listen to someone telling a story about their childhood and you will hear something beautiful: 'On Sunday mornings, my dad would make pancakes, and we would sit in the kitchen in our pyjamas.' That 'would' is not about the future or about imaginary situations. It paints a picture of a repeated scene from the past, and it gives your storytelling a warm, almost cinematic quality that native speakers love.",
+    "So what exactly does it mean? Would describes actions that happened again and again in the past, usually as part of a routine or someone's typical behaviour. It is very close to used to, but with one crucial difference: would only works with actions, never with states. You can say 'We would walk to school', but not 'We would live in a small flat.' For states such as live, have, be, know or like, you need used to or the Past Simple.",
+    "The form is refreshingly easy. Use would, or its contraction 'd, followed by the base verb, and it never changes for different people: 'I'd', 'she'd', 'they'd'. The negative is would not or wouldn't: 'He wouldn't eat anything green.' Questions are possible but much less common: 'What would you do after school?' In practice, natives usually set the scene with used to or the Past Simple first, and then continue the story with would.",
+    "Here are the subtle points that separate a good B2 speaker from an excellent one. First, the past time must be clear from the context, otherwise would sounds conditional: 'I would play tennis' alone sounds like 'if I could'. So anchor it: 'When I lived in Rome, I would play tennis every evening.' Second, stressed would can express annoyance about typical behaviour: 'Of course he'd forget my birthday — he always does!' Third, avoid would for a single event or an exact number of times.",
+    "My advice: write a short paragraph about a place from your childhood. Start with one used to sentence to open the memory, then let the habits flow with would. 'We used to spend August in the mountains. Every morning my uncle would wake us at dawn, and we'd walk to the spring.' You'll find your English suddenly sounds richer and more natural — like a real storyteller."
+  ],
+  "uses": [
+    {"t": "Repeated past actions", "d": "Routines and actions that happened many times in the past.", "e": "Every evening, my grandmother would tell us stories."},
+    {"t": "Nostalgic storytelling", "d": "Describing a scene from memory in a vivid, narrative style.", "e": "In winter we'd build snowmen and then drink hot chocolate."},
+    {"t": "Typical behaviour", "d": "What a person characteristically did.", "e": "My first boss would always arrive ten minutes early."},
+    {"t": "Past refusal or annoyance", "d": "Wouldn't for repeated refusal; stressed would for irritating behaviour.", "e": "The old printer wouldn't work unless you hit it."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Subject + would ('d) + base verb (actions only)", "e": "On Fridays we would order pizza and watch a film."},
+    {"k": "-", "f": "Subject + would not (wouldn't) + base verb", "e": "My little brother wouldn't go to bed without his teddy."},
+    {"k": "?", "f": "(Wh-) + would + subject + base verb?", "e": "What would you do during the long summer holidays?"}
+  ],
+  "table": {
+    "head": ["", "Used to", "Would"],
+    "rows": [
+      ["Past actions", "Yes: I used to swim.", "Yes: I would swim."],
+      ["Past states (be, have, live, like)", "Yes: I used to have a bike.", "No: I would have a bike."],
+      ["Needs clear past context", "No", "Yes"],
+      ["Style", "Neutral, everyday", "Narrative, nostalgic"]
+    ]
+  },
+  "signals": ["every summer", "on Sundays", "when I was a child", "in those days", "back then", "always", "often", "whenever", "after school"],
+  "examples": {
+    "pos": [
+      "When we were kids, we would spend hours playing in the street.",
+      "My grandfather would sit on the balcony and read the newspaper every morning.",
+      "During exams, I'd study in the library until it closed.",
+      "Whenever it rained, our teacher would let us stay inside.",
+      "My mum would sing while she cooked dinner.",
+      "At university, my flatmate would leave dirty dishes everywhere.",
+      "Every New Year, the whole family would gather at my aunt's house."
+    ],
+    "neg": [
+      "My sister wouldn't eat anything with onions in it.",
+      "Our old car wouldn't start on cold mornings.",
+      "As a teenager, he wouldn't tell his parents where he was going.",
+      "The teacher wouldn't accept late homework under any circumstances.",
+      "My grandmother wouldn't let us watch TV during dinner.",
+      "In those days, people wouldn't think twice about smoking indoors.",
+      "Our cat wouldn't come inside until we called her name three times."
+    ],
+    "q": [
+      "What would you do after school when you were a child?",
+      "Where would your family go on holiday back then?",
+      "Would your parents read to you at bedtime?",
+      "How would you get to school in winter?",
+      "Who would cook on Sundays in your house?",
+      "Would you and your friends play outside every day?"
+    ]
+  },
+  "mistakes": [
+    {"w": "When I was young, I would have a red bicycle.", "r": "When I was young, I used to have a red bicycle.", "why": "Have (possession) is a state; would only works with actions."},
+    {"w": "We would live in a small village.", "r": "We used to live in a small village.", "why": "Live here is a state; use used to."},
+    {"w": "My father would be a doctor.", "r": "My father used to be a doctor.", "why": "Be is a state verb; would cannot describe past states."},
+    {"w": "I would like chocolate a lot as a child.", "r": "I used to like chocolate a lot as a child.", "why": "Like is a state verb, so use used to."},
+    {"w": "She would knew everyone in the town.", "r": "She used to know everyone in the town.", "why": "Know is a state verb, and would needs a base verb."},
+    {"w": "We would went to the beach every summer.", "r": "We would go to the beach every summer.", "why": "Would is followed by the base verb."},
+    {"w": "I would to walk my dog every evening.", "r": "I would walk my dog every evening.", "why": "No to after would."},
+    {"w": "Last Saturday I would visit my aunt.", "r": "Last Saturday I visited my aunt.", "why": "A single past event needs the Past Simple."},
+    {"w": "I would go to Italy three times when I was a student.", "r": "I went to Italy three times when I was a student.", "why": "Exact numbers of times need the Past Simple."},
+    {"w": "He would playing football after school.", "r": "He would play football after school.", "why": "Would + base verb, not -ing."},
+    {"w": "I would play the violin. (out of context, meaning a past habit)", "r": "When I was at school, I would play the violin every day.", "why": "Without clear past context, would sounds conditional."},
+    {"w": "We would have a dog called Rex.", "r": "We used to have a dog called Rex.", "why": "Owning something is a state, not a repeated action."},
+    {"w": "My brother wouldn't to share his toys.", "r": "My brother wouldn't share his toys.", "why": "No to after wouldn't."},
+    {"w": "Every summer we would stayed with our cousins.", "r": "Every summer we would stay with our cousins.", "why": "Base verb after would."},
+    {"w": "In those days, the town would be very quiet.", "r": "In those days, the town used to be very quiet.", "why": "Describing what something was like is a state."},
+    {"w": "My teacher would believe in strict discipline.", "r": "My teacher used to believe in strict discipline.", "why": "Believe is a state verb."},
+    {"w": "What you would do on Sundays?", "r": "What would you do on Sundays?", "why": "In questions, would comes before the subject."},
+    {"w": "She'd always forgot her keys.", "r": "She'd always forget her keys.", "why": "Would ('d) + base verb."},
+    {"w": "I would own a motorbike when I lived in Rome.", "r": "I used to own a motorbike when I lived in Rome.", "why": "Own is a state verb; use used to."},
+    {"w": "Yesterday my boss would shout at me twice.", "r": "Yesterday my boss shouted at me twice.", "why": "A specific occasion needs the Past Simple, not would."}
+  ],
+  "tips": [
+    "Ask yourself: can I see it happening like a scene in a film? If yes, would works. If it's a state (be, have, live, know, like), use used to.",
+    "Open the memory with used to or the Past Simple, then continue with would: it sounds natural and avoids confusion.",
+    "Would never counts: 'three times' or 'last Monday' means Past Simple.",
+    "Wouldn't is perfect for stubborn people and machines: 'The door wouldn't open.'",
+    "The contraction 'd is very common in speech: 'We'd sit by the fire for hours.'"
+  ],
+  "compare": [
+    {"a": "We used to live near the sea.", "b": "We would swim in the sea every morning.", "n": "Used to works for states and actions; would only for repeated actions."},
+    {"a": "When I was a kid, I would ride my bike to school.", "b": "If I had a bike, I would ride it to work.", "n": "Past habit with clear past context versus an imaginary present situation (conditional)."},
+    {"a": "My dad would cook on Sundays.", "b": "My dad cooked on Sunday.", "n": "A repeated past habit versus one single occasion."}
+  ],
+  "quiz": [
+    {"q": "When I was little, my grandmother ___ bake bread every Friday.", "o": ["would", "will", "was", "has"], "a": 0, "why": "Would + base verb for a repeated past action."},
+    {"q": "Which sentence is correct?", "o": ["We would have a cottage in the hills.", "We used to have a cottage in the hills.", "We would had a cottage in the hills.", "We would to have a cottage in the hills."], "a": 1, "why": "Have (possession) is a state, so use used to."},
+    {"q": "Our old TV ___ work unless you hit it on the side.", "o": ["didn't use", "would", "wouldn't", "won't"], "a": 2, "why": "Wouldn't expresses repeated refusal in the past."},
+    {"q": "Which verb CANNOT follow would for a past habit?", "o": ["walk", "cook", "visit", "know"], "a": 3, "why": "Know is a state verb; use used to know."},
+    {"q": "Every summer we ___ in the lake until sunset.", "o": ["would swim", "would swam", "would swimming", "would to swim"], "a": 0, "why": "Would + base verb."},
+    {"q": "Which sentence is correct?", "o": ["Last Tuesday I would call my mum.", "Last Tuesday I called my mum.", "Last Tuesday I would called my mum.", "Last Tuesday I would calling my mum."], "a": 1, "why": "A single event needs the Past Simple."},
+    {"q": "My brother ___ very tall even as a child.", "o": ["would be", "would being", "used to be", "would been"], "a": 2, "why": "Be is a state; would is not possible."},
+    {"q": "Which sentence is the best way to start a childhood story?", "o": ["I would live in a village.", "I would be a quiet child.", "I would have many friends.", "I used to live in a village."], "a": 3, "why": "Set the scene with used to; would cannot describe states."},
+    {"q": "Whenever we visited, my uncle ___ us magic tricks.", "o": ["would show", "would showed", "would to show", "was show"], "a": 0, "why": "Repeated past action: would + base verb."},
+    {"q": "Which sentence is NOT correct?", "o": ["We'd walk to school together.", "She'd always bring sweets.", "They'd own a big house.", "He'd read until midnight."], "a": 2, "why": "Own is a state verb; would is not possible."},
+    {"q": "What ___ you do after school when you were ten?", "o": ["did use", "would", "were", "will"], "a": 1, "why": "Question with would for past habits: What would you do?"},
+    {"q": "In 'He would always forget my name!', stressed would shows:", "o": ["a future plan", "politeness", "annoyance at typical behaviour", "an imaginary situation"], "a": 2, "why": "Stressed would can show irritation about typical behaviour."},
+    {"q": "Which sentence is correct?", "o": ["I would go to Paris twice in 2019.", "I would went to Paris twice.", "I would going to Paris twice.", "I went to Paris twice in 2019."], "a": 3, "why": "An exact number of times needs the Past Simple."},
+    {"q": "In those days, my father ___ believe in luck.", "o": ["used to", "would", "would to", "was use to"], "a": 0, "why": "Believe is a state verb, so use used to."},
+    {"q": "On rainy days, my sister and I ___ build forts out of blankets.", "o": ["would to", "used", "would", "will"], "a": 2, "why": "Would + base verb for a repeated past action."},
+    {"q": "Why does 'I would play tennis.' alone sound strange as a past habit?", "o": ["It needs -ing.", "Tennis is a state.", "Would is always future.", "There is no clear past context, so it sounds conditional."], "a": 3, "why": "Would for past habits needs a clear past time frame."},
+    {"q": "As a child, I ___ broccoli, but now I love it.", "o": ["used to hate", "would hate", "would hated", "would hating"], "a": 0, "why": "Hate is a state verb; use used to."},
+    {"q": "Which sentence uses would for a past habit?", "o": ["I would buy it if I had money.", "Every morning, she would jog by the river.", "Would you open the window?", "He said he would call."], "a": 1, "why": "Every morning signals a repeated past action."},
+    {"q": "Our teacher ___ let us leave early, no matter how hard we begged.", "o": ["wouldn't", "wouldn't to", "didn't used to", "won't"], "a": 0, "why": "Wouldn't for repeated refusal in the past."},
+    {"q": "Which pair is BOTH possible?", "o": ["would live / used to live", "would have / used to have", "would walk / used to walk", "would be / used to be"], "a": 2, "why": "Walk is an action, so both would and used to work."}
+  ],
+  "video": {
+    "hook": "Close your eyes and remember a Sunday morning from childhood. Hear that word? Would. It's the sound of memories.",
+    "story": "A film director shouts 'Flashback!' The screen turns sepia. 'Every Sunday, Dad would burn the pancakes. Mum would open all the windows. The dog would eat the burnt ones.' Then the director tries 'We would have a dog' — and the film snaps! Would only plays actions; states like have, be and live break the camera.",
+    "mnemonic": "Would plays the action reel; states need used to for real.",
+    "outro": "Would = repeated past actions in a story. States? Switch to used to."
+  }
+}

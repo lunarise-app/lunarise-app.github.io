@@ -1,0 +1,127 @@
+{
+  "id": "be-used-to-get-used-to",
+  "title": "Be used to / Get used to",
+  "level": "B1",
+  "cat": "Tenses",
+  "summary": "Be used to means something is familiar and normal for you; get used to describes the process of it becoming familiar. Both are followed by a noun or -ing.",
+  "teacher": [
+    "Imagine you move to London. On day one, everything feels strange: people drive on the left, it gets dark at four in winter, and the tea comes with milk. You say, 'I'm not used to this!' Six months later, you hardly notice it: 'I've got used to it.' These two expressions are perfect for talking about change, travel, new jobs and new habits — exactly the topics people discuss in real life and in exams.",
+    "Let's look at the meaning. Be used to something means it is familiar, normal, no longer strange or difficult: 'I'm used to working long hours.' Get used to something describes the process of it becoming normal: 'It took me a month to get used to the new software.' Notice that neither expression is about a past habit. That's a completely different structure — used to + verb — and mixing them up is one of the most famous mistakes in English.",
+    "Now the form, and here is the golden rule: in both expressions, 'to' is a preposition, not part of an infinitive. So it must be followed by a noun, a pronoun, or a verb in the -ing form: 'I'm used to the noise', 'I'm used to it', 'I'm used to getting up early.' Never 'I'm used to get up early.' The verbs be and get change for tense and person: 'She is used to', 'They were used to', 'You'll get used to', 'I'm getting used to', 'He has got used to'.",
+    "A few tricky points. Get used to works in every tense, so it's very flexible: 'Don't worry, you'll soon get used to it' is something natives say all the time to newcomers. In negatives and questions, the auxiliary changes, but 'used' always keeps its -d: 'I'm not used to', 'Are you used to?', 'Did you get used to?' Also, in American English 'get accustomed to' is a more formal alternative, with exactly the same -ing rule.",
+    "Here's an easy way to practise: think about something new in your life — a job, a city, a gadget, a diet. Make three sentences: one about how strange it was ('At first, I wasn't used to...'), one about the process ('I'm getting used to...'), and one about now ('Now I'm used to...'). Keep that little -ing after 'to' and you'll sound confident and natural."
+  ],
+  "uses": [
+    {"t": "Something is familiar (be used to)", "d": "A situation is normal for you and no longer difficult.", "e": "I'm used to the cold because I grew up in Siberia."},
+    {"t": "Something is not familiar (not be used to)", "d": "A situation still feels strange or hard.", "e": "She isn't used to speaking in front of large groups."},
+    {"t": "The process of adapting (get used to)", "d": "Something is becoming normal over time.", "e": "I'm slowly getting used to my new glasses."},
+    {"t": "Advice and reassurance", "d": "Telling someone a difficulty will become easier.", "e": "Don't worry, you'll get used to the accent."},
+    {"t": "Completed adaptation", "d": "Get used to in the present perfect or past simple.", "e": "It took him a year, but he's got used to living alone."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Subject + be / get (any tense) + used to + noun / pronoun / verb-ing", "e": "My kids are used to sharing a room."},
+    {"k": "-", "f": "Subject + be not / didn't get / can't get + used to + noun / verb-ing", "e": "I'm not used to driving on the left."},
+    {"k": "?", "f": "Be / Did / Have + subject + (get) used to + noun / verb-ing?", "e": "Have you got used to the new timetable yet?"}
+  ],
+  "table": {
+    "head": ["", "be used to", "get used to"],
+    "rows": [
+      ["Present", "I'm used to it.", "I'm getting used to it."],
+      ["Past", "I was used to it.", "I got used to it."],
+      ["Present perfect", "I've been used to it for years.", "I've got used to it."],
+      ["Future", "I'll be used to it soon.", "I'll get used to it."],
+      ["After 'to'", "noun / pronoun / -ing", "noun / pronoun / -ing"]
+    ]
+  },
+  "signals": ["at first", "now", "soon", "slowly", "gradually", "still", "yet", "already", "it took me", "after a while"],
+  "examples": {
+    "pos": [
+      "Nurses are used to working night shifts.",
+      "I've finally got used to my new phone.",
+      "After a few weeks, she got used to the spicy food.",
+      "We're used to the noise from the street now.",
+      "You'll get used to the cold weather after your first winter.",
+      "My dad is used to waking up at five because he's a baker.",
+      "I'm getting used to working from home."
+    ],
+    "neg": [
+      "I'm not used to wearing a suit every day.",
+      "He wasn't used to such a big city at first.",
+      "They can't get used to the new manager's style.",
+      "My grandmother isn't used to paying by card.",
+      "I never got used to the hot summers in Dubai.",
+      "We aren't used to eating dinner so late.",
+      "She hasn't got used to living without her parents yet."
+    ],
+    "q": [
+      "Are you used to the time difference yet?",
+      "Did it take you long to get used to the new job?",
+      "Is your son used to sleeping in his own room?",
+      "How long did it take you to get used to driving on the right?",
+      "Have you got used to the British weather?",
+      "Do you think you'll ever get used to the noise?"
+    ]
+  },
+  "mistakes": [
+    {"w": "I'm used to get up early.", "r": "I'm used to getting up early.", "why": "To is a preposition here, so use verb-ing."},
+    {"w": "I'm used to live alone.", "r": "I'm used to living alone.", "why": "Be used to + -ing, not the base verb."},
+    {"w": "You'll soon get used to work here.", "r": "You'll soon get used to working here.", "why": "Get used to + -ing."},
+    {"w": "I used to working late, so it's not a problem.", "r": "I'm used to working late, so it's not a problem.", "why": "For 'familiar', you need be: I'm used to."},
+    {"w": "She is use to the noise.", "r": "She is used to the noise.", "why": "Always write used, with -d."},
+    {"w": "I'm not use to spicy food.", "r": "I'm not used to spicy food.", "why": "Keep the -d in negatives too."},
+    {"w": "Are you use to the climate?", "r": "Are you used to the climate?", "why": "Questions also keep used with -d."},
+    {"w": "I can't get use to this keyboard.", "r": "I can't get used to this keyboard.", "why": "Get used to always has -d."},
+    {"w": "It took me months to get used to speak English at work.", "r": "It took me months to get used to speaking English at work.", "why": "Get used to + verb-ing."},
+    {"w": "I am used to drive on the left.", "r": "I am used to driving on the left.", "why": "Be used to + verb-ing."},
+    {"w": "He is getting used to wake up early.", "r": "He is getting used to waking up early.", "why": "Getting used to + verb-ing."},
+    {"w": "Did you got used to the food?", "r": "Did you get used to the food?", "why": "After did, use the base form get."},
+    {"w": "I'm used to it the noise.", "r": "I'm used to the noise.", "why": "Use either it or the noun, not both."},
+    {"w": "We are used to work in teams.", "r": "We are used to working in teams.", "why": "To + -ing after be used to."},
+    {"w": "She doesn't used to the heat.", "r": "She isn't used to the heat.", "why": "The negative of be used to uses be, not do."},
+    {"w": "Do you used to the new office?", "r": "Are you used to the new office?", "why": "Questions with be used to start with be."},
+    {"w": "I have get used to it.", "r": "I have got used to it.", "why": "Present perfect needs the past participle got (or gotten in AmE)."},
+    {"w": "I'm used to to cook for my family.", "r": "I'm used to cooking for my family.", "why": "Only one to, followed by -ing."},
+    {"w": "Don't worry, you get used it.", "r": "Don't worry, you'll get used to it.", "why": "Don't forget to; will gives reassurance about the future."},
+    {"w": "My parents aren't used to use smartphones.", "r": "My parents aren't used to using smartphones.", "why": "Be used to + verb-ing."}
+  ],
+  "tips": [
+    "Remember 'to + ing': in be used to and get used to, the word to is like 'with', so the verb takes -ing.",
+    "Be used to = it's normal now (a state). Get used to = it's becoming normal (a process).",
+    "Test the -d: if there's be or get before it, it's always used, never use.",
+    "Different from used to + base verb (past habit): 'I used to live here' vs 'I'm used to living here'.",
+    "A natural phrase for newcomers: 'Don't worry, you'll get used to it.'"
+  ],
+  "compare": [
+    {"a": "I used to work at night.", "b": "I'm used to working at night.", "n": "Past habit that stopped versus a situation that is familiar now."},
+    {"a": "I'm used to the noise.", "b": "I'm getting used to the noise.", "n": "Already familiar versus in the process of becoming familiar."},
+    {"a": "She wasn't used to the cold.", "b": "She didn't get used to the cold.", "n": "It wasn't familiar at that time versus she never managed to adapt."}
+  ],
+  "quiz": [
+    {"q": "I'm used to ___ up early.", "o": ["get", "getting", "got", "gets"], "a": 1, "why": "Be used to + verb-ing."},
+    {"q": "Don't worry, you'll soon get used ___ the new system.", "o": ["with", "for", "to", "at"], "a": 2, "why": "The expression is get used to."},
+    {"q": "Which sentence means 'it is normal for me now'?", "o": ["I used to drive in snow.", "I'm used to driving in snow.", "I use to drive in snow.", "I'm getting used to drive in snow."], "a": 1, "why": "Be used to + -ing = familiar now."},
+    {"q": "She ___ used to living in a big city yet.", "o": ["isn't", "doesn't", "didn't", "hasn't been"], "a": 0, "why": "The negative of be used to uses be: isn't."},
+    {"q": "It took me ages to ___ the British accent.", "o": ["used to", "be use to", "get used to", "getting used"], "a": 2, "why": "It took me + to + get used to (process)."},
+    {"q": "Which sentence is correct?", "o": ["Are you use to the heat?", "Do you used to the heat?", "Are you used to the heat?", "You used to the heat?"], "a": 2, "why": "Be + subject + used to + noun."},
+    {"q": "I'm slowly ___ used to my new job.", "o": ["get", "got", "gets", "getting"], "a": 3, "why": "Present continuous of get used to: I'm getting."},
+    {"q": "Which sentence describes a past habit that stopped?", "o": ["I used to smoke.", "I'm used to smoking.", "I'm getting used to smoking.", "I got used to smoking."], "a": 0, "why": "Used to + base verb = past habit."},
+    {"q": "Have you ___ used to the time difference?", "o": ["get", "got", "getting", "gets"], "a": 1, "why": "Present perfect: have got used to."},
+    {"q": "Which sentence is NOT correct?", "o": ["I'm used to it.", "I'm used to the noise.", "I'm used to wake up late.", "I'm used to waking up late."], "a": 2, "why": "After be used to, the verb needs -ing."},
+    {"q": "When I first arrived, I ___ used to the food.", "o": ["didn't", "wasn't", "don't", "haven't"], "a": 1, "why": "Past of be used to: wasn't used to."},
+    {"q": "My grandad can't get used to ___ a smartphone.", "o": ["use", "used", "uses", "using"], "a": 3, "why": "Get used to + verb-ing."},
+    {"q": "Did you ___ used to the noise in the end?", "o": ["get", "got", "getting", "be"], "a": 0, "why": "After did, use the base form get."},
+    {"q": "Which word best completes it? 'Pilots ___ used to flying at night.'", "o": ["do", "are", "get to", "have"], "a": 1, "why": "Be used to: pilots are used to."},
+    {"q": "Which sentence describes a process?", "o": ["I'm used to the cold.", "I was used to the cold.", "I'm getting used to the cold.", "I used to feel cold."], "a": 2, "why": "Getting used to shows a change in progress."},
+    {"q": "Which sentence is correct?", "o": ["I'm not use to it.", "I'm not used to it.", "I don't used to it.", "I'm not used it."], "a": 1, "why": "Negative: be not + used to + noun/pronoun."},
+    {"q": "Teachers ___ answering lots of questions.", "o": ["used to be", "use to", "are use to", "are used to"], "a": 3, "why": "Be used to + -ing for something familiar."},
+    {"q": "Which sentence is correct?", "o": ["He used to live in Rome, but now he lives in Milan.", "He is used to live in Rome.", "He is use to living in Rome.", "He get used to living in Rome."], "a": 0, "why": "Used to + base verb correctly describes a past situation."},
+    {"q": "You'll never get used to ___ so late at night!", "o": ["eat", "ate", "eating", "eaten"], "a": 2, "why": "Get used to + verb-ing."},
+    {"q": "I ___ used to working with children because I was a teacher for years.", "o": ["'m", "did", "do", "had"], "a": 0, "why": "Be used to: I'm used to."}
+  ],
+  "video": {
+    "hook": "Moved to a new city? New job? New phone? There's a phrase for that 'Huh, this is weird' feeling.",
+    "story": "Aziz moves to London. Week one: cars on the left, rain every day. 'I'm not used to this!' Week ten: he's getting used to carrying an umbrella. Month six: he jumps out of the way of a car on the left without thinking. He's used to it now. His umbrella, by the way, is called To-ING, because it always holds an -ing.",
+    "mnemonic": "Be or get before used to? Then ING comes through!",
+    "outro": "Be used to = normal now. Get used to = becoming normal. Both + noun or -ing."
+  }
+}

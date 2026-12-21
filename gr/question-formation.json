@@ -1,0 +1,127 @@
+{
+  "id": "question-formation",
+  "title": "Question formation",
+  "level": "A1",
+  "cat": "Questions",
+  "summary": "English questions put an auxiliary verb (be, do, have, can, will) before the subject, and wh- words like what, where and when go at the very start.",
+  "teacher": [
+    "Questions are how you make friends, find the station, order food and get a job. 'Where are you from?' 'What do you do?' 'Can I pay by card?' If you can ask good questions, you can keep any conversation going. The great news is that almost all English questions follow one simple pattern, and once you see it, you will be able to ask about anything.",
+    "Here is the big idea: in a question, a helper verb jumps in front of the subject. In a statement we say 'You are tired.' In a question we say 'Are you tired?' The helper verbs are be (am, is, are, was, were), do (do, does, did), have, and modals like can, will and should. 'She can swim.' becomes 'Can she swim?'",
+    "If the sentence has no helper verb, we add do, does or did. 'You like pizza.' becomes 'Do you like pizza?' 'He works here.' becomes 'Does he work here?' 'They went home.' becomes 'Did they go home?' After do, does and did, the main verb goes back to its base form. For wh- questions, put the question word first and keep the same order: question word + helper + subject + verb. 'Where do you live?' 'What is she doing?'",
+    "Now the tricky parts. Don't forget the helper: 'Where you live?' is a very common mistake. Don't double the past: 'Did you went?' should be 'Did you go?' Remember that does already has the -s, so 'Does she likes' is wrong. And with be, we never use do: 'Are you happy?', not 'Do you are happy?' In real conversation, people use rising intonation for yes/no questions and falling intonation for wh- questions.",
+    "Your challenge: write ten questions you would ask a new friend, such as their name, job, hobbies and family. Then check each one with the formula: question word, helper, subject, verb. Say them aloud. With a little practice, questions will become automatic, and you will be ready for every conversation. Well done!"
+  ],
+  "uses": [
+    {"t": "Yes/No questions with be", "d": "Put am, is, are, was or were before the subject.", "e": "Is your brother a doctor?"},
+    {"t": "Yes/No questions with do/does/did", "d": "Add do, does or did when there is no other helper.", "e": "Do you speak Russian?"},
+    {"t": "Questions with modals", "d": "Put can, will, should or must before the subject.", "e": "Can you help me with this bag?"},
+    {"t": "Wh- questions", "d": "Start with what, where, when, why, who or how, then use the question order.", "e": "Where does your sister work?"},
+    {"t": "Questions with How + adjective", "d": "How old, how much, how many, how long ask for amounts and details.", "e": "How much does this jacket cost?"}
+  ],
+  "forms": [
+    {"k": "+", "f": "Statement: Subject + (helper) + verb", "e": "You live in Samarkand."},
+    {"k": "-", "f": "Negative question: Don't / Doesn't / Isn't + subject + verb?", "e": "Don't you like ice cream?"},
+    {"k": "?", "f": "(Question word) + helper (be / do / does / did / can / will) + subject + main verb?", "e": "What time do you finish work?"}
+  ],
+  "table": {
+    "head": ["", "Statement", "Question"],
+    "rows": [
+      ["be", "She is busy.", "Is she busy?"],
+      ["do (present)", "They play tennis.", "Do they play tennis?"],
+      ["does (he/she/it)", "He drives.", "Does he drive?"],
+      ["did (past)", "You called.", "Did you call?"],
+      ["can", "We can park here.", "Can we park here?"],
+      ["will", "It will rain.", "Will it rain?"],
+      ["wh- question", "You live in Rome.", "Where do you live?"]
+    ]
+  },
+  "signals": ["what", "where", "when", "why", "who", "how", "which", "how much", "how many", "how often"],
+  "examples": {
+    "pos": [
+      "Are you a student?",
+      "Does your father work in a bank?",
+      "Can you swim?",
+      "Did you watch the match last night?",
+      "Where do your grandparents live?",
+      "What are you doing this weekend?",
+      "How many languages does she speak?"
+    ],
+    "neg": [
+      "Don't you remember me?",
+      "Isn't it cold today?",
+      "Doesn't he like his new job?",
+      "Didn't they call you yesterday?",
+      "Can't you find your keys?",
+      "Why don't we go to the cinema?",
+      "Aren't you hungry?"
+    ],
+    "q": [
+      "What's your name?",
+      "How old is your daughter?",
+      "When did you arrive in London?",
+      "Will you be at home tonight?",
+      "Which bus goes to the city centre?",
+      "Why is the shop closed today?"
+    ]
+  },
+  "mistakes": [
+    {"w": "Where you live?", "r": "Where do you live?", "why": "Wh- questions need a helper verb: do, does or did."},
+    {"w": "You like coffee?", "r": "Do you like coffee?", "why": "In standard questions, put do before the subject."},
+    {"w": "Does she likes music?", "r": "Does she like music?", "why": "After does, use the base verb without -s."},
+    {"w": "Did you went to the party?", "r": "Did you go to the party?", "why": "After did, use the base verb, not the past form."},
+    {"w": "Do you are happy?", "r": "Are you happy?", "why": "With be, don't add do; just invert."},
+    {"w": "What you are doing?", "r": "What are you doing?", "why": "Put the helper are before the subject."},
+    {"w": "Where is living your sister?", "r": "Where is your sister living?", "why": "Only the helper goes before the subject; the main verb stays after it."},
+    {"w": "Can you to help me?", "r": "Can you help me?", "why": "After can, use the base verb without to."},
+    {"w": "Do he work here?", "r": "Does he work here?", "why": "Use does with he, she and it."},
+    {"w": "How much costs this phone?", "r": "How much does this phone cost?", "why": "Add does and keep subject + base verb."},
+    {"w": "What time the film starts?", "r": "What time does the film start?", "why": "Add does before the subject; the verb loses -s."},
+    {"w": "Is she speak English?", "r": "Does she speak English?", "why": "Speak is a main verb; use does, not is."},
+    {"w": "Why you didn't come?", "r": "Why didn't you come?", "why": "Didn't goes before the subject."},
+    {"w": "How old you are?", "r": "How old are you?", "why": "Put are before the subject."},
+    {"w": "Will you can come tomorrow?", "r": "Will you be able to come tomorrow?", "why": "Two modals can't go together; use be able to."},
+    {"w": "Where did she went?", "r": "Where did she go?", "why": "Did + base verb."},
+    {"w": "What means this word?", "r": "What does this word mean?", "why": "Use does + subject + base verb."},
+    {"w": "Have you a car?", "r": "Do you have a car?", "why": "In modern English, use do with have for possession."},
+    {"w": "When you will finish?", "r": "When will you finish?", "why": "Will goes before the subject."},
+    {"w": "Are you like football?", "r": "Do you like football?", "why": "Like is a main verb, so the helper is do."}
+  ],
+  "tips": [
+    "Use the QHSV formula: Question word + Helper + Subject + Verb.",
+    "No helper in the sentence? Call do, does or did to help.",
+    "Does and did already carry the -s and the past, so the main verb stays in its base form.",
+    "With be and modals, just swap the order: She is → Is she? You can → Can you?"
+  ],
+  "compare": [
+    {"a": "Are you a teacher?", "b": "Do you teach English?", "n": "Use be with nouns and adjectives; use do with main verbs."},
+    {"a": "Does she work here?", "b": "Did she work here?", "n": "Does asks about the present; did asks about the past."}
+  ],
+  "quiz": [
+    {"q": "___ you from Spain?", "o": ["Do", "Are", "Does", "Is"], "a": 1, "why": "With be: Are you ...?"},
+    {"q": "___ your brother play the guitar?", "o": ["Does", "Do", "Is", "Are"], "a": 0, "why": "Your brother = he: does."},
+    {"q": "Where ___ you go last summer?", "o": ["do", "were", "did", "are"], "a": 2, "why": "Past question: did + base verb."},
+    {"q": "Which question is correct?", "o": ["What you want?", "What do you wants?", "What you do want?", "What do you want?"], "a": 3, "why": "Question word + do + subject + base verb."},
+    {"q": "Did she ___ the email?", "o": ["sent", "send", "sends", "sending"], "a": 1, "why": "After did, use the base verb."},
+    {"q": "___ you swim?", "o": ["Can", "Do can", "Are", "Does"], "a": 0, "why": "Modal questions: Can + subject + verb."},
+    {"q": "Which question is correct?", "o": ["How old you are?", "How you are old?", "How old are you?", "How are old you?"], "a": 2, "why": "How old + be + subject."},
+    {"q": "What time ___ the bank open?", "o": ["do", "is", "are", "does"], "a": 3, "why": "The bank = it: does."},
+    {"q": "___ they at home now?", "o": ["Are", "Do", "Is", "Does"], "a": 0, "why": "They + are."},
+    {"q": "Which question is correct?", "o": ["Does he likes tea?", "Does he like tea?", "Do he like tea?", "He likes tea does?"], "a": 1, "why": "Does + subject + base verb."},
+    {"q": "How much ___ these shoes cost?", "o": ["does", "is", "do", "are"], "a": 2, "why": "These shoes = they: do."},
+    {"q": "___ you call me tomorrow?", "o": ["Do", "Are", "Did", "Will"], "a": 3, "why": "Future question: will."},
+    {"q": "Which question is correct?", "o": ["Where is working your father?", "Where works your father?", "Where does your father work?", "Where your father works?"], "a": 2, "why": "Where + does + subject + base verb."},
+    {"q": "___ is your favourite colour?", "o": ["Who", "What", "Where", "When"], "a": 1, "why": "We ask about a thing with what."},
+    {"q": "___ do you live? In Bukhara.", "o": ["Where", "When", "What", "Who"], "a": 0, "why": "The answer is a place, so where."},
+    {"q": "Which question is correct?", "o": ["Do you are tired?", "You are tired?", "Are tired you?", "Are you tired?"], "a": 3, "why": "Be + subject."},
+    {"q": "___ did you leave the party? Because I was tired.", "o": ["When", "Why", "Where", "How"], "a": 1, "why": "The answer gives a reason, so why."},
+    {"q": "What ___ she doing at the moment?", "o": ["is", "does", "do", "are"], "a": 0, "why": "Present continuous: is + she + -ing."},
+    {"q": "___ often do you go to the gym?", "o": ["What", "Which", "How", "When"], "a": 2, "why": "How often asks about frequency."},
+    {"q": "Which question is correct?", "o": ["What does mean this word?", "What means this word?", "What this word means?", "What does this word mean?"], "a": 3, "why": "What + does + subject + base verb."}
+  ],
+  "video": {
+    "hook": "Want to start a conversation with anyone in the world? You only need one magic formula: Q-H-S-V!",
+    "story": "Imagine a nightclub called Question. At the door stands a bouncer: Helper. Nobody gets in unless Helper walks in first. Subject says, 'I live here!' and tries to enter. Helper stops him: 'No, no. Do goes first: Do you live here?' And when Did comes in, the main verb has to leave its past-tense jacket at the door.",
+    "mnemonic": "Question, Helper, Subject, Verb: QHSV, the key to every question.",
+    "outro": "Put the helper before the subject, and you can ask anything!"
+  }
+}

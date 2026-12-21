@@ -1,0 +1,486 @@
+{
+  "id": "reported-questions",
+  "title": "Reported questions",
+  "level": "B1",
+  "cat": "Reported speech",
+  "summary": "Reported questions use asked/wanted to know + if/whether or a question word, with normal statement word order: 'Where do you live?' becomes She asked where I lived.",
+  "teacher": [
+    "After a job interview, your friend asks, 'So, what did they ask you?' And you answer: 'They asked me why I wanted the job, whether I could work weekends and where I saw myself in five years.' That's reported questions, and you need them whenever you tell someone about an interview, a conversation with a customer, a visit to the doctor or a chat with a curious grandmother.",
+    "The meaning is straightforward: you report a question someone asked, but you don't repeat it as a question. That's the key idea. The reported question becomes part of a statement, so it loses its question form: no question mark, no auxiliary 'do', no inversion. Direct: 'Where do you work?' Reported: He asked me where I worked. Look carefully: 'where I worked', not 'where did I work'.",
+    "There are two types. For wh- questions, keep the question word: who, what, where, when, why, how. 'What time does the train leave?' → She asked what time the train left. For yes/no questions, add if or whether: 'Are you hungry?' → He asked if I was hungry. 'Have you finished?' → She asked whether I had finished. Then use subject + verb order, and apply the same backshift as in reported statements: present to past, will to would, can to could, past to past perfect.",
+    "The most common mistakes are with word order and 'do'. Never write 'She asked where did I live' or 'He asked what was my name' in careful English; say 'She asked where I lived' and 'He asked what my name was'. Also, 'ask' can be followed directly by a person, without 'to': 'She asked me...', not 'She asked to me...'. Useful reporting verbs include ask, want to know, wonder and enquire (formal). And remember: the full stop replaces the question mark at the end.",
+    "Here's a fun task: think of the most annoying questions relatives ask you at family dinners. 'They asked me when I was getting married. My aunt asked whether I had found a better job. Grandad wanted to know why I didn't call more often.' Laugh, practise, repeat. You'll never forget the word order again."
+  ],
+  "uses": [
+    {
+      "t": "Reporting wh- questions",
+      "d": "Keep the question word, then subject + verb.",
+      "e": "She asked me where I had bought my jacket."
+    },
+    {
+      "t": "Reporting yes/no questions",
+      "d": "Use if or whether.",
+      "e": "The officer asked whether we were carrying any liquids."
+    },
+    {
+      "t": "Interviews and official conversations",
+      "d": "Telling others what you were asked.",
+      "e": "The interviewer asked how long I had worked in sales."
+    },
+    {
+      "t": "Wondering and wanting to know",
+      "d": "Verbs like wonder and want to know.",
+      "e": "I wondered why nobody had replied to my email."
+    },
+    {
+      "t": "Polite indirect questions (related)",
+      "d": "Same word order in Could you tell me...? questions.",
+      "e": "Could you tell me where the station is?"
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Subject + asked (+ person) + question word / if / whether + subject + verb (backshifted)",
+      "e": "He asked me what time the film started."
+    },
+    {
+      "k": "-",
+      "f": "Subject + asked + if / question word + subject + negative verb",
+      "e": "She asked why I hadn't called her."
+    },
+    {
+      "k": "?",
+      "f": "What / Did + subject + ask (+ person)?",
+      "e": "What did the customs officer ask you?"
+    }
+  ],
+  "table": {
+    "head": [
+      "Direct question",
+      "Reported question"
+    ],
+    "rows": [
+      [
+        "'Where do you live?'",
+        "She asked where I lived."
+      ],
+      [
+        "'What are you doing?'",
+        "He asked what I was doing."
+      ],
+      [
+        "'Why did you leave?'",
+        "She asked why I had left."
+      ],
+      [
+        "'Can you help me?'",
+        "He asked if I could help him."
+      ],
+      [
+        "'Will you come?'",
+        "She asked whether I would come."
+      ],
+      [
+        "'Have you eaten?'",
+        "He asked if I had eaten."
+      ],
+      [
+        "'Who called?'",
+        "She asked who had called."
+      ]
+    ]
+  },
+  "signals": [
+    "asked",
+    "asked me",
+    "wanted to know",
+    "wondered",
+    "enquired",
+    "if",
+    "whether",
+    "whether or not"
+  ],
+  "examples": {
+    "pos": [
+      "The interviewer asked me why I wanted to work for them.",
+      "My neighbour asked if I could water her plants while she was away.",
+      "The doctor wanted to know how long I had had the headaches.",
+      "A tourist asked us where the nearest metro station was.",
+      "Mum asked whether I would be home for dinner.",
+      "The teacher asked who had written the best essay.",
+      "She asked me how much I had paid for my flight."
+    ],
+    "neg": [
+      "He asked me why I hadn't replied to his message.",
+      "My boss asked why I hadn't finished the presentation.",
+      "She wanted to know why the parcel hadn't arrived.",
+      "The teacher asked who hadn't done the homework.",
+      "My friend asked why I wasn't answering my phone.",
+      "I asked her why she wasn't coming to the party.",
+      "He asked whether or not I had received the invoice."
+    ],
+    "q": [
+      "What did the interviewer ask you?",
+      "Did she ask where we were staying?",
+      "Did anyone ask if the meeting was still on?",
+      "What did your parents want to know?",
+      "Did the police ask how the accident had happened?",
+      "Who asked whether we needed a taxi?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "She asked where did I live.",
+      "r": "She asked where I lived.",
+      "why": "No did and no inversion in reported questions."
+    },
+    {
+      "w": "He asked what was my name.",
+      "r": "He asked what my name was.",
+      "why": "Use subject + verb order: my name was."
+    },
+    {
+      "w": "They asked me do I like sushi.",
+      "r": "They asked me if I liked sushi.",
+      "why": "Use if/whether for yes/no questions."
+    },
+    {
+      "w": "She asked me where I lived?",
+      "r": "She asked me where I lived.",
+      "why": "A reported question ends with a full stop."
+    },
+    {
+      "w": "He asked to me if I was ready.",
+      "r": "He asked me if I was ready.",
+      "why": "Ask takes a person directly, without to."
+    },
+    {
+      "w": "She asked if I can drive.",
+      "r": "She asked if I could drive.",
+      "why": "Backshift can to could."
+    },
+    {
+      "w": "He asked me why was I late.",
+      "r": "He asked me why I was late.",
+      "why": "Statement order: I was."
+    },
+    {
+      "w": "They asked where we are going.",
+      "r": "They asked where we were going.",
+      "why": "Backshift are going to were going."
+    },
+    {
+      "w": "She asked me that I was married.",
+      "r": "She asked me if I was married.",
+      "why": "Use if or whether, not that, for yes/no questions."
+    },
+    {
+      "w": "He asked when will the train arrive.",
+      "r": "He asked when the train would arrive.",
+      "why": "Use statement order and backshift will to would."
+    },
+    {
+      "w": "I asked her how old is she.",
+      "r": "I asked her how old she was.",
+      "why": "Subject before verb, and backshift."
+    },
+    {
+      "w": "She wanted to know have I finished.",
+      "r": "She wanted to know if I had finished.",
+      "why": "Add if and use statement order."
+    },
+    {
+      "w": "He asked me what did I buy.",
+      "r": "He asked me what I had bought.",
+      "why": "No did; past simple becomes past perfect."
+    },
+    {
+      "w": "She said me where I worked.",
+      "r": "She asked me where I worked.",
+      "why": "Use ask to report questions."
+    },
+    {
+      "w": "They asked if did we need help.",
+      "r": "They asked if we needed help.",
+      "why": "Remove did and backshift the verb."
+    },
+    {
+      "w": "He asked whether I am coming.",
+      "r": "He asked whether I was coming.",
+      "why": "Backshift am to was."
+    },
+    {
+      "w": "I wondered why hadn't she called.",
+      "r": "I wondered why she hadn't called.",
+      "why": "Subject before the auxiliary."
+    },
+    {
+      "w": "She asked me who I had met him.",
+      "r": "She asked me who I had met.",
+      "why": "Who already replaces the object; don't repeat him."
+    },
+    {
+      "w": "The officer asked where was I from.",
+      "r": "The officer asked where I was from.",
+      "why": "Statement order: I was from."
+    },
+    {
+      "w": "He asked me if I will join them.",
+      "r": "He asked me if I would join them.",
+      "why": "Will becomes would."
+    }
+  ],
+  "tips": [
+    "A reported question is NOT a question: no do/did, no inversion, no question mark.",
+    "Wh- question? Keep the wh- word. Yes/no question? Add if or whether.",
+    "Say it like a statement: asked where I lived, asked what my name was.",
+    "Apply the same backshift as in reported statements.",
+    "Ask + person directly: asked me, asked her, never asked to me."
+  ],
+  "compare": [
+    {
+      "a": "'Where do you live?'",
+      "b": "She asked where I lived.",
+      "n": "Direct question with do versus reported question in statement order."
+    },
+    {
+      "a": "She asked if I was tired.",
+      "b": "She asked whether I was tired.",
+      "n": "Same meaning; whether is slightly more formal."
+    },
+    {
+      "a": "He asked who had called.",
+      "b": "He asked who I had called.",
+      "n": "Who as subject (someone called) versus who as object (I called someone)."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "'Where do you work?' → She asked me where I ___.",
+      "o": [
+        "work",
+        "worked",
+        "did work",
+        "do work"
+      ],
+      "a": 1,
+      "why": "Statement order and backshift: worked."
+    },
+    {
+      "q": "'Are you hungry?' → He asked ___ I was hungry.",
+      "o": [
+        "if",
+        "that",
+        "what",
+        "do"
+      ],
+      "a": 0,
+      "why": "Yes/no question: if or whether."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "She asked what was my name.",
+        "She asked what is my name.",
+        "She asked what my name was.",
+        "She asked what was my name?"
+      ],
+      "a": 2,
+      "why": "Statement order: my name was."
+    },
+    {
+      "q": "'Can you help me?' → She asked if I ___ help her.",
+      "o": [
+        "can",
+        "will",
+        "did",
+        "could"
+      ],
+      "a": 3,
+      "why": "Can becomes could."
+    },
+    {
+      "q": "'Why did you leave?' → He asked why I ___.",
+      "o": [
+        "did leave",
+        "had left",
+        "left did",
+        "have left"
+      ],
+      "a": 1,
+      "why": "Past simple becomes past perfect; no did."
+    },
+    {
+      "q": "'Will you be there?' → They asked ___ I would be there.",
+      "o": [
+        "whether",
+        "that",
+        "do",
+        "what"
+      ],
+      "a": 0,
+      "why": "Yes/no question: whether."
+    },
+    {
+      "q": "The officer asked me where ___.",
+      "o": [
+        "was I going",
+        "am I going",
+        "I was going",
+        "I am go"
+      ],
+      "a": 2,
+      "why": "Subject + verb, backshifted."
+    },
+    {
+      "q": "Which sentence is NOT correct?",
+      "o": [
+        "He asked if I was OK.",
+        "He asked me how I was.",
+        "He asked whether I was OK.",
+        "He asked to me if I was OK."
+      ],
+      "a": 3,
+      "why": "Ask takes a person directly, without to."
+    },
+    {
+      "q": "'Have you seen my phone?' → She asked if I ___ her phone.",
+      "o": [
+        "saw",
+        "had seen",
+        "have seen",
+        "did see"
+      ],
+      "a": 1,
+      "why": "Present perfect becomes past perfect."
+    },
+    {
+      "q": "'What are you doing?' → Mum asked what I ___.",
+      "o": [
+        "was doing",
+        "am doing",
+        "did",
+        "was I doing"
+      ],
+      "a": 0,
+      "why": "Present continuous becomes past continuous."
+    },
+    {
+      "q": "How should a reported question end?",
+      "o": [
+        "With a question mark",
+        "With an exclamation mark",
+        "With a full stop",
+        "With a comma"
+      ],
+      "a": 2,
+      "why": "It's a statement, so it ends with a full stop."
+    },
+    {
+      "q": "'How much does it cost?' → He asked how much it ___.",
+      "o": [
+        "does cost",
+        "costs did",
+        "did cost",
+        "cost"
+      ],
+      "a": 3,
+      "why": "Statement order + backshift: it cost."
+    },
+    {
+      "q": "I wondered why she ___ called me.",
+      "o": [
+        "didn't",
+        "hadn't",
+        "hasn't",
+        "doesn't"
+      ],
+      "a": 1,
+      "why": "Backshift of an earlier action: hadn't called."
+    },
+    {
+      "q": "'Who told you?' → She asked who ___ me.",
+      "o": [
+        "had told",
+        "did tell",
+        "told did",
+        "has told"
+      ],
+      "a": 0,
+      "why": "Who is the subject: who had told me."
+    },
+    {
+      "q": "They wanted to know ___ we had any children.",
+      "o": [
+        "that",
+        "what",
+        "whether",
+        "do"
+      ],
+      "a": 2,
+      "why": "Yes/no question: whether."
+    },
+    {
+      "q": "'When will the results come out?' → I asked when the results ___ out.",
+      "o": [
+        "will come",
+        "came",
+        "do come",
+        "would come"
+      ],
+      "a": 3,
+      "why": "Will becomes would."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "He asked me do I speak French.",
+        "He asked me if I spoke French.",
+        "He asked me did I speak French.",
+        "He asked me if did I speak French."
+      ],
+      "a": 1,
+      "why": "If + subject + backshifted verb."
+    },
+    {
+      "q": "'Is it far?' → The tourist asked if it ___ far.",
+      "o": [
+        "was",
+        "is it",
+        "was it",
+        "it was"
+      ],
+      "a": 0,
+      "why": "If + it + was."
+    },
+    {
+      "q": "Which verb is NOT used to report questions?",
+      "o": [
+        "ask",
+        "wonder",
+        "tell",
+        "want to know"
+      ],
+      "a": 2,
+      "why": "Tell is for statements and commands, not questions."
+    },
+    {
+      "q": "'Where have you been?' → My dad asked me where I ___.",
+      "o": [
+        "have been",
+        "was been",
+        "had I been",
+        "had been"
+      ],
+      "a": 3,
+      "why": "Present perfect becomes past perfect, statement order."
+    }
+  ],
+  "video": {
+    "hook": "Reported questions are spies: they look like questions, but they act like statements!",
+    "story": "A question goes undercover. Normally it wears a big question mark hat and walks backwards: 'Where do you live?' But when it's reported, it removes the hat, throws away 'do', turns around and walks normally: 'She asked where I lived.' Perfect disguise! Nobody would ever guess it was once a question.",
+    "mnemonic": "Remove the hat, drop the do, walk like a statement, step back too.",
+    "outro": "She asked if you understood. Now you can tell her: yes, I did!"
+  }
+}

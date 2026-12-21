@@ -1,0 +1,128 @@
+{
+  "id": "adverbs-of-frequency",
+  "title": "Adverbs of frequency",
+  "level": "A1",
+  "cat": "Basics",
+  "summary": "Adverbs of frequency such as always, usually, often, sometimes, rarely and never say how often something happens; they go before the main verb but after be.",
+  "teacher": [
+    "How often do you check your phone? How often do you eat out, exercise or call your parents? Questions about habits come up in small talk, job interviews and the IELTS speaking test all the time. To answer them, you need adverbs of frequency: 'I always check my phone first thing in the morning.' 'I rarely eat fast food.' These words make your routines precise and personal.",
+    "Think of them as a scale from 100% to 0%. Always is 100%. Usually is about 90%. Often is about 70%. Sometimes is about 50%. Occasionally is less, maybe 30%. Rarely and seldom are about 10%. Never is 0%. So 'I usually walk to work' means most days, and 'I hardly ever drive' means almost never. Choosing the right word makes your meaning exact.",
+    "Now the position, which is the key point. With most verbs, the adverb goes before the main verb: 'She often plays tennis.' 'We never watch TV in the morning.' With the verb be, it goes after: 'He is always late.' 'They are rarely at home.' With helper verbs like can, have or don't, it goes between the helper and the main verb: 'I can never remember her name.' 'I don't usually work on Fridays.'",
+    "A few useful details. Sometimes, usually and often can also go at the beginning of a sentence for emphasis: 'Sometimes I work from home.' But always, never, rarely and seldom do not normally start a sentence in everyday English. In questions, the adverb comes after the subject: 'Do you often travel?' Also, never is already negative, so do not use it with not: 'I never smoke', not 'I don't never smoke'. To ask about frequency, use 'How often...?'",
+    "Here's your homework: write seven true sentences about your week, one for each adverb on the scale from always to never. Then ask a friend 'How often do you...?' questions. You will be surprised how much you can talk about with these small words. Practise often, and you will always remember them!"
+  ],
+  "uses": [
+    {"t": "Habits and routines", "d": "How often you do something regularly.", "e": "I usually have breakfast at seven."},
+    {"t": "Describing people", "d": "With be to describe typical behaviour.", "e": "My brother is always hungry."},
+    {"t": "Answering 'How often...?'", "d": "Giving a precise answer about frequency.", "e": "'How often do you swim?' 'I sometimes swim at weekends.'"},
+    {"t": "Negative habits", "d": "Never, rarely and hardly ever for things you almost never do.", "e": "We rarely go to the cinema these days."},
+    {"t": "With helper verbs", "d": "Between can, have or don't and the main verb.", "e": "I can never find my keys."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Subject + adverb + main verb / Subject + be + adverb", "e": "She often works late. She is often tired."},
+    {"k": "-", "f": "Subject + don't/doesn't + usually/often/always + base verb", "e": "I don't usually eat meat."},
+    {"k": "?", "f": "Do/Does + subject + adverb + base verb? / Be + subject + adverb?", "e": "Do you often go abroad?"}
+  ],
+  "table": {
+    "head": ["Adverb", "How often", "Example"],
+    "rows": [
+      ["always", "100%", "I always brush my teeth."],
+      ["usually", "90%", "I usually take the bus."],
+      ["often", "70%", "I often cook pasta."],
+      ["sometimes", "50%", "I sometimes work late."],
+      ["occasionally", "30%", "I occasionally play golf."],
+      ["rarely / seldom", "10%", "I rarely watch TV."],
+      ["hardly ever", "5%", "I hardly ever drink coffee."],
+      ["never", "0%", "I never smoke."]
+    ]
+  },
+  "signals": ["always", "usually", "often", "sometimes", "occasionally", "rarely", "seldom", "hardly ever", "never", "How often...?"],
+  "examples": {
+    "pos": [
+      "I always drink a glass of water when I wake up.",
+      "My sister usually goes to the gym after work.",
+      "We often eat out on Friday evenings.",
+      "He is sometimes late for meetings.",
+      "My grandparents occasionally visit us in summer.",
+      "The trains are usually on time in this country.",
+      "I can always count on my best friend."
+    ],
+    "neg": [
+      "I never eat breakfast on weekdays.",
+      "She rarely checks her emails at the weekend.",
+      "We don't usually go out on Mondays.",
+      "He hardly ever calls his parents.",
+      "They aren't often at home in the evening.",
+      "My boss doesn't always answer the phone.",
+      "I seldom have time to read novels."
+    ],
+    "q": [
+      "How often do you go to the dentist?",
+      "Do you usually walk to school?",
+      "Is your brother always this noisy?",
+      "Does she often work from home?",
+      "Do you ever forget your passwords?",
+      "Are the buses usually crowded in the morning?"
+    ]
+  },
+  "mistakes": [
+    {"w": "I go always to school by bus.", "r": "I always go to school by bus.", "why": "The adverb goes before the main verb."},
+    {"w": "She always is happy.", "r": "She is always happy.", "why": "With be, the adverb goes after it."},
+    {"w": "I don't never eat meat.", "r": "I never eat meat.", "why": "Never is already negative; no double negative."},
+    {"w": "Usually I am usually tired.", "r": "I am usually tired.", "why": "Use the adverb only once."},
+    {"w": "He plays often football.", "r": "He often plays football.", "why": "The adverb goes before the main verb, not after it."},
+    {"w": "Do often you travel?", "r": "Do you often travel?", "why": "In questions, the adverb comes after the subject."},
+    {"w": "I usually don't work on Sundays.", "r": "I don't usually work on Sundays.", "why": "Put usually after don't in negatives."},
+    {"w": "They are late never.", "r": "They are never late.", "why": "Put the adverb directly after be."},
+    {"w": "How much often do you swim?", "r": "How often do you swim?", "why": "The question is How often, without much."},
+    {"w": "I can't never sleep on planes.", "r": "I can never sleep on planes.", "why": "Use can + never, not can't + never."},
+    {"w": "She hardly never cooks.", "r": "She hardly ever cooks.", "why": "The phrase is hardly ever."},
+    {"w": "I sometimes am bored.", "r": "I am sometimes bored.", "why": "With be, the adverb goes after it."},
+    {"w": "Always I drink tea in the morning.", "r": "I always drink tea in the morning.", "why": "Always does not normally start a sentence."},
+    {"w": "We go to the cinema rarely.", "r": "We rarely go to the cinema.", "why": "Rarely normally goes before the main verb."},
+    {"w": "He never doesn't listen.", "r": "He never listens.", "why": "Never + positive verb; don't add doesn't."},
+    {"w": "Do you ever have been to Paris?", "r": "Have you ever been to Paris?", "why": "Ever goes after the subject with the correct helper."},
+    {"w": "I have usually lunch at one.", "r": "I usually have lunch at one.", "why": "Here have is the main verb; the adverb goes before it."},
+    {"w": "She often doesn't is at home.", "r": "She often isn't at home.", "why": "With be, make the negative with isn't."},
+    {"w": "My dad always works late always.", "r": "My dad always works late.", "why": "Use the adverb only once."},
+    {"w": "I visit sometimes my aunt.", "r": "I sometimes visit my aunt.", "why": "Put sometimes before the main verb."}
+  ],
+  "tips": [
+    "Before the action, after the state: I often cook; I am often tired.",
+    "BAD rule: Be + Adverb, but Adverb + Doing verb.",
+    "Never is already a no. Don't add not or don't.",
+    "Ask with How often...? and answer with once a week, twice a month or an adverb."
+  ],
+  "compare": [
+    {"a": "I often go to the gym.", "b": "I am often at the gym.", "n": "Before a main verb, but after be."},
+    {"a": "I don't usually drink coffee.", "b": "I never drink coffee.", "n": "Not usually = sometimes yes; never = 0%."}
+  ],
+  "quiz": [
+    {"q": "Which sentence is correct?", "o": ["I always drink tea.", "I drink always tea.", "Always I tea drink.", "I drink tea always always."], "a": 0, "why": "The adverb goes before the main verb."},
+    {"q": "She ___ late for work.", "o": ["never is", "is never", "never", "does never"], "a": 1, "why": "With be, the adverb goes after it."},
+    {"q": "Which adverb means about 50%?", "o": ["always", "never", "sometimes", "rarely"], "a": 2, "why": "Sometimes is about half the time."},
+    {"q": "___ do you go swimming?", "o": ["How much", "How many", "What often", "How often"], "a": 3, "why": "Ask about frequency with How often."},
+    {"q": "I ___ eat meat. I'm a vegetarian.", "o": ["never", "don't never", "always", "often"], "a": 0, "why": "Vegetarians never eat meat; no double negative."},
+    {"q": "Which sentence is correct?", "o": ["He plays often tennis.", "He often plays tennis.", "Often he tennis plays.", "He plays tennis often often."], "a": 1, "why": "Adverb before the main verb."},
+    {"q": "We ___ go out on Mondays.", "o": ["usually don't", "don't usually", "not usually", "don't usually not"], "a": 1, "why": "Don't + usually + base verb."},
+    {"q": "Which sentence is correct?", "o": ["Do often you travel?", "Often do you travel?", "Do you often travel?", "Do you travel often often?"], "a": 2, "why": "Do + subject + adverb + verb."},
+    {"q": "She ___ cooks. Maybe once a year!", "o": ["always", "usually", "often", "hardly ever"], "a": 3, "why": "Once a year means hardly ever."},
+    {"q": "I can ___ remember his name.", "o": ["never", "not never", "don't never", "nevers"], "a": 0, "why": "Can + never + base verb."},
+    {"q": "Which word is the strongest?", "o": ["often", "always", "usually", "sometimes"], "a": 1, "why": "Always = 100%."},
+    {"q": "They ___ at home in the afternoon.", "o": ["rarely are", "are rarely", "rarely is", "is rarely"], "a": 1, "why": "Be + adverb; they takes are."},
+    {"q": "Which sentence is correct?", "o": ["I don't never smoke.", "I never don't smoke.", "I never smoke.", "Never I smoke."], "a": 2, "why": "Never + positive verb."},
+    {"q": "My dad ___ checks the news before breakfast. Every single day!", "o": ["rarely", "sometimes", "never", "always"], "a": 3, "why": "Every single day = always."},
+    {"q": "Which sentence is correct?", "o": ["She hardly ever calls me.", "She hardly never calls me.", "She ever hardly calls me.", "She calls hardly me ever."], "a": 0, "why": "The phrase is hardly ever."},
+    {"q": "Is he ___ so quiet?", "o": ["always is", "always", "is always", "does always"], "a": 1, "why": "Be + subject + adverb + adjective."},
+    {"q": "Which sentence is correct?", "o": ["I sometimes am tired.", "I am tired sometimes am.", "I am sometimes tired.", "Am I sometimes tired."], "a": 2, "why": "With be, the adverb goes after it."},
+    {"q": "We ___ go to the theatre, maybe twice a year.", "o": ["always", "usually", "often", "rarely"], "a": 3, "why": "Twice a year = rarely."},
+    {"q": "Which word means almost never?", "o": ["seldom", "usually", "often", "always"], "a": 0, "why": "Seldom = rarely."},
+    {"q": "Which sentence is correct?", "o": ["Does she often work late?", "Does often she work late?", "Often does she work late?", "Does she work often late?"], "a": 0, "why": "Does + subject + adverb + verb."}
+  ],
+  "video": {
+    "hook": "How often do you check your phone? Always? Never? Your answer needs the right word in the right place.",
+    "story": "Imagine a lift with eight buttons. Always is the top floor, never is the basement, and sometimes is right in the middle. The lift has one rule: it stops before action verbs, 'I often cook', but it waits after be, 'I am often tired'. Press the right floor, and your English always arrives on time.",
+    "mnemonic": "Be comes first, then the adverb; but the adverb comes before action verbs.",
+    "outro": "Always to never: pick the floor, then park it before the verb, after be."
+  }
+}

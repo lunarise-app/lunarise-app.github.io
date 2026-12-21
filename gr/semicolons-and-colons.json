@@ -1,0 +1,128 @@
+{
+  "id": "semicolons-and-colons",
+  "title": "Semicolons and colons",
+  "level": "B2",
+  "cat": "Writing grammar",
+  "summary": "A semicolon (;) joins two closely related complete sentences or separates complex list items; a colon (:) introduces a list, an explanation, an example or a quotation.",
+  "teacher": [
+    "Many confident writers avoid semicolons and colons completely because they are not sure how to use them. That's a pity, because these two marks can make your writing more elegant, more precise and more varied, which is exactly what examiners and editors reward. Used correctly, they help you show relationships between ideas without long chains of 'and' and 'so'. In this lesson, you'll see that the rules are actually quite logical.",
+    "Let's start with the semicolon. It is stronger than a comma but weaker than a full stop. Its main job is to join two complete sentences that are closely connected in meaning: 'I love Paris; my sister prefers London.' Both sides could stand alone as sentences. It is also often used before linking adverbs such as however, therefore and moreover: 'The hotel was expensive; however, the service was excellent.' Finally, it separates items in a list when those items already contain commas.",
+    "The colon works differently. It is like an arrow saying 'here it comes'. What comes before a colon must be a complete sentence. After it, you can give a list ('You will need three things: a passport, a visa and a return ticket'), an explanation or reason ('She was exhausted: she had worked for twelve hours'), an example, or a quotation. In British English, the word after a colon normally starts with a small letter, unless it is a name or a quotation.",
+    "Now the common traps. Don't put a colon after a verb or preposition that is not a complete sentence: 'My hobbies are: football and chess' is wrong; write 'My hobbies are football and chess' or 'I have two hobbies: football and chess.' Don't use a semicolon where a comma belongs: 'Although it rained; we went out' is wrong, because the first part is not a complete sentence. And remember: after however in the middle of two sentences, you need a semicolon or full stop before it and a comma after it.",
+    "My advice: use these marks with purpose, not decoration. One or two semicolons and colons in an essay show control; ten in one paragraph look forced. A good test is to replace a semicolon with a full stop: if both halves still work as sentences, the semicolon is correct. For a colon, check that the part before it is a full sentence. Practise these tests, and you'll use both marks with confidence."
+  ],
+  "uses": [
+    {"t": "Semicolon: linking related sentences", "d": "Join two complete, closely connected sentences without and or but.", "e": "The museum was crowded; we decided to come back later."},
+    {"t": "Semicolon: before linking adverbs", "d": "Use before however, therefore, moreover, otherwise, with a comma after them.", "e": "The tickets were sold out; therefore, we watched it online."},
+    {"t": "Semicolon: complex lists", "d": "Separate list items that already contain commas.", "e": "We visited Lyon, France; Turin, Italy; and Geneva, Switzerland."},
+    {"t": "Colon: introducing a list", "d": "After a complete sentence, introduce the items.", "e": "Bring the following: a pen, your ID and a calculator."},
+    {"t": "Colon: explanation or result", "d": "The second part explains or expands the first.", "e": "I couldn't sleep: the neighbours were having a party."},
+    {"t": "Colon: quotations and titles", "d": "Introduce a quotation or separate a title from a subtitle.", "e": "My grandmother had one rule: 'Never go to bed angry.'"}
+  ],
+  "forms": [
+    {"k": "+", "f": "Complete sentence ; complete sentence / Complete sentence : list or explanation", "e": "The plan has one big advantage: it costs nothing."},
+    {"k": "-", "f": "Complete sentence ; negative complete sentence / Negative sentence : explanation", "e": "We didn't go to the beach; the weather was terrible."},
+    {"k": "?", "f": "Complete sentence ; question? / Complete sentence : question?", "e": "The real question is this: who will pay for it?"}
+  ],
+  "table": {
+    "head": ["", "Semicolon ;", "Colon :"],
+    "rows": [
+      ["Before it", "A complete sentence", "A complete sentence"],
+      ["After it", "A complete, related sentence", "A list, explanation, example or quote"],
+      ["Strength", "Between a comma and a full stop", "An arrow: here it comes"],
+      ["With however / therefore", "; however,", "Not used"],
+      ["Example", "It's late; let's go home.", "One thing is clear: it's late."]
+    ]
+  },
+  "signals": ["however", "therefore", "moreover", "otherwise", "the following", "as follows", "namely", "for example"],
+  "examples": {
+    "pos": [
+      "Some people love working from home; others miss the office.",
+      "The recipe needs only four ingredients: flour, eggs, sugar and butter.",
+      "Jamal was delighted: he had finally passed his driving test.",
+      "The train was delayed; however, we still arrived on time.",
+      "The panel included Dr Ruiz, a historian; Ms Ito, a journalist; and Mr Okafor, an architect.",
+      "There is only one solution: we need to hire more staff.",
+      "I'd love to come; thank you for inviting me."
+    ],
+    "neg": [
+      "I didn't call him; I sent a message instead.",
+      "We can't afford a new car: our savings went on the house.",
+      "The report wasn't finished; therefore, the meeting was postponed.",
+      "She doesn't eat three things: meat, eggs or dairy.",
+      "The exam wasn't difficult; it was just very long.",
+      "The plan has one problem: nobody wants to pay for it.",
+      "Don't leave anything behind; the room will be locked."
+    ],
+    "q": [
+      "There's just one question left: when do we start?",
+      "You've finished the report; have you sent it to the client?",
+      "I have a confession to make: do you remember your missing pen?",
+      "We've tried everything else; why not ask the manager?",
+      "The choice is simple: do you want the red one or the blue one?",
+      "The budget is tight; can we really afford a new website?"
+    ]
+  },
+  "mistakes": [
+    {"w": "My hobbies are: reading, cooking and tennis.", "r": "My hobbies are reading, cooking and tennis.", "why": "Don't put a colon directly after a verb."},
+    {"w": "Although it rained; we went for a walk.", "r": "Although it rained, we went for a walk.", "why": "The first part isn't a complete sentence, so use a comma."},
+    {"w": "The hotel was nice, however, it was expensive.", "r": "The hotel was nice; however, it was expensive.", "why": "Use a semicolon before however between two sentences."},
+    {"w": "I love tea; and my husband loves coffee.", "r": "I love tea, and my husband loves coffee.", "why": "Don't use a semicolon with and; use a comma."},
+    {"w": "You need: a passport and a visa.", "r": "You need two things: a passport and a visa.", "why": "The part before a colon must be a complete sentence."},
+    {"w": "We visited: Spain, Italy and Greece.", "r": "We visited Spain, Italy and Greece.", "why": "No colon between a verb and its object."},
+    {"w": "The film was long; but exciting.", "r": "The film was long but exciting.", "why": "But exciting is not a complete sentence."},
+    {"w": "She was tired, she had worked all night.", "r": "She was tired: she had worked all night.", "why": "A comma can't join two sentences; a colon shows the reason."},
+    {"w": "The reasons include; cost, time and safety.", "r": "The reasons include cost, time and safety.", "why": "No semicolon before a list."},
+    {"w": "The train was late; therefore we missed the meeting.", "r": "The train was late; therefore, we missed the meeting.", "why": "Put a comma after therefore."},
+    {"w": "I bought: apples and pears.", "r": "I bought apples and pears.", "why": "Don't separate a verb from its object with a colon."},
+    {"w": "We met Ana, a nurse, Leo, a pilot, and Kim, a chef.", "r": "We met Ana, a nurse; Leo, a pilot; and Kim, a chef.", "why": "Use semicolons when list items contain commas."},
+    {"w": "Because the shop was closed; we went home.", "r": "Because the shop was closed, we went home.", "why": "A because-clause isn't a full sentence; use a comma."},
+    {"w": "There is one thing I hate; waiting in queues.", "r": "There is one thing I hate: waiting in queues.", "why": "Use a colon to introduce an example."},
+    {"w": "The course covers topics such as: grammar and vocabulary.", "r": "The course covers topics such as grammar and vocabulary.", "why": "No colon after such as."},
+    {"w": "It's late, let's go home.", "r": "It's late; let's go home.", "why": "Two sentences need a semicolon, not a comma."},
+    {"w": "He gave one piece of advice: Be patient.", "r": "He gave one piece of advice: be patient.", "why": "In British English, start with a small letter after a colon."},
+    {"w": "The results were clear; Sales had doubled.", "r": "The results were clear; sales had doubled.", "why": "After a semicolon, continue with a small letter."},
+    {"w": "I can't come: however, I'll call you.", "r": "I can't come; however, I'll call you.", "why": "Use a semicolon, not a colon, before however."},
+    {"w": "My favourite cities include: Prague and Lisbon.", "r": "My favourite cities include Prague and Lisbon.", "why": "Include is followed directly by the list."}
+  ],
+  "tips": [
+    "Full-stop test: if you can change the semicolon to a full stop and both halves still work, it's correct.",
+    "Colon test: cover everything after the colon; the first part must be a complete sentence.",
+    "Pattern to remember: sentence; however, sentence.",
+    "Colon = arrow pointing forward to a list, reason or example.",
+    "Use them sparingly: one or two per page shows skill; one per sentence shows nerves."
+  ],
+  "compare": [
+    {"a": "It rained; we stayed in.", "b": "It rained: that's why we stayed in.", "n": "The semicolon simply links related ideas; the colon explains."},
+    {"a": "I need eggs, milk and flour.", "b": "I need three things: eggs, milk and flour.", "n": "No colon after need; a colon is fine after a complete sentence."},
+    {"a": "The view was amazing, but the hotel was noisy.", "b": "The view was amazing; the hotel was noisy.", "n": "Comma + but makes the contrast explicit; the semicolon leaves it implied."}
+  ],
+  "quiz": [
+    {"q": "Which sentence is correct?", "o": ["My favourite sports are: tennis and golf.", "I have two favourite sports: tennis and golf.", "I have two favourite sports; tennis and golf.", "My: favourite sports are tennis and golf."], "a": 1, "why": "A colon follows a complete sentence and introduces the list."},
+    {"q": "Which sentence is correct?", "o": ["The bus was late; however, I arrived on time.", "The bus was late, however I arrived on time.", "The bus was late: however I arrived on time.", "The bus was late however; I arrived on time."], "a": 0, "why": "Semicolon before however and comma after it."},
+    {"q": "Which sentence is correct?", "o": ["Although I was tired; I finished the work.", "Although I was tired: I finished the work.", "Although I was tired, I finished the work.", "Although; I was tired, I finished the work."], "a": 2, "why": "The although-clause isn't complete, so use a comma."},
+    {"q": "Which sentence uses a colon to give a reason?", "o": ["I bought: bread and milk.", "Bring: a pen.", "The list: is long.", "She was smiling: she had got the job."], "a": 3, "why": "The second part explains the first."},
+    {"q": "Which sentence is correct?", "o": ["It's cold, put on a coat.", "It's cold; put on a coat.", "It's cold: and put on a coat.", "It's; cold put on a coat."], "a": 1, "why": "Two related sentences: a semicolon joins them."},
+    {"q": "Which sentence is correct?", "o": ["We visited Rome, Italy; Nice, France; and Bern, Switzerland.", "We visited Rome, Italy, Nice, France, and Bern, Switzerland.", "We visited: Rome Italy Nice France and Bern Switzerland.", "We visited Rome; Italy, Nice; France and Bern; Switzerland."], "a": 0, "why": "Semicolons separate list items that contain commas."},
+    {"q": "Which sentence is correct?", "o": ["You will need: a towel.", "You will need; a towel and soap.", "You will need two things: a towel and soap.", "You will: need a towel and soap."], "a": 2, "why": "A complete sentence before the colon."},
+    {"q": "Which is the correct punctuation? 'The shop was closed ___ therefore, we went home.'", "o": [",", ":", "nothing", ";"], "a": 3, "why": "Semicolon before therefore between two sentences."},
+    {"q": "Which sentence is NOT correct?", "o": ["I love jazz; my wife prefers pop.", "I love jazz, and; my wife prefers pop.", "I love jazz, but my wife prefers pop.", "I love jazz. My wife prefers pop."], "a": 1, "why": "Never use a semicolon together with and."},
+    {"q": "Which sentence is correct?", "o": ["He gave me one piece of advice: never give up.", "He gave me one piece of advice; never give up.", "He gave me: one piece of advice never give up.", "He gave me one: piece of advice never give up."], "a": 0, "why": "A colon introduces the explanation."},
+    {"q": "Which sentence is correct?", "o": ["The film was boring; but long.", "The film was: boring and long.", "The film was boring and long.", "The film; was boring and long."], "a": 2, "why": "No semicolon or colon is needed."},
+    {"q": "Which is correct after a colon in British English?", "o": ["Always a capital letter", "A number only", "A semicolon", "Usually a small letter, unless it's a name or quotation"], "a": 3, "why": "British style continues in lower case after a colon."},
+    {"q": "Which sentence is correct?", "o": ["Topics include: health and education.", "Topics include health and education.", "Topics include; health and education.", "Topics: include health and education."], "a": 1, "why": "No punctuation between include and the list."},
+    {"q": "Which sentence is correct?", "o": ["I studied hard; as a result, I passed.", "I studied hard, as a result I passed.", "I studied hard: as a result; I passed.", "I studied; hard as a result I passed."], "a": 0, "why": "Semicolon before the linking phrase, comma after it."},
+    {"q": "Which sentence correctly introduces a quotation?", "o": ["Her motto is; 'Work hard.'", "Her motto is, : 'Work hard.'", "Her motto is simple: 'Work hard, be kind.'", "Her: motto is 'Work hard.'"], "a": 2, "why": "A colon after a complete sentence introduces the quotation."},
+    {"q": "Which sentence is a correct use of a semicolon?", "o": ["Because it snowed; school closed.", "School; closed because it snowed.", "It snowed; because school closed.", "It snowed heavily; the school closed early."], "a": 3, "why": "Two complete, related sentences."},
+    {"q": "Fill the gap: 'There is one thing I can't stand ___ rude drivers.'", "o": [";", ":", "and", "however"], "a": 1, "why": "A colon introduces the example."},
+    {"q": "Which sentence is correct?", "o": ["Some like summer; others prefer winter.", "Some like summer; and others prefer winter.", "Some like summer: and others prefer winter.", "Some like: summer others prefer winter."], "a": 0, "why": "Semicolon joins two balanced sentences."},
+    {"q": "Which sentence is correct?", "o": ["Such as: Paris and Rome.", "We saw cities such as: Paris and Rome.", "We saw cities such as Paris and Rome.", "We saw cities; such as Paris and Rome."], "a": 2, "why": "No colon or semicolon after such as."},
+    {"q": "Which sentence is correct?", "o": ["I'm busy: however, I'll help.", "I'm busy, however, I'll help.", "I'm busy however; I'll help.", "I'm busy; however, I'll help."], "a": 3, "why": "Sentence; however, sentence."}
+  ],
+  "video": {
+    "hook": "Semicolons scare writers. Colons confuse them. In ninety seconds, both will become your friends.",
+    "story": "Picture two train carriages. A semicolon is the bridge between them: two complete carriages, linked, each strong on its own. A colon is the train's horn: 'Attention, here comes the cargo!' and then the list or explanation rolls in. If one carriage is half-built, the bridge collapses; if there's no engine before the horn, nobody hears it.",
+    "mnemonic": "Semicolon joins two whole; colon points to what's to come.",
+    "outro": "Semicolon: sentence; sentence. Colon: sentence: here it comes."
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "id": "future-continuous",
+  "title": "Future Continuous",
+  "level": "B1",
+  "cat": "Future",
+  "summary": "The Future Continuous (will be + verb-ing) describes an action that will be in progress at a particular moment in the future: This time tomorrow I'll be flying.",
+  "teacher": [
+    "Imagine a friend wants to call you tomorrow at eight in the evening, but you know you'll be at the gym. How do you explain that you will be in the middle of something at that exact moment? You say, 'Sorry, at eight I'll be working out.' That is the Future Continuous, and it lets you paint a picture of your future life as if you were watching a film of it.",
+    "The meaning is simple: an action will be in progress, already started and not yet finished, at a certain time in the future. 'At 10 a.m. tomorrow I'll be sitting my exam.' The exam starts before ten and continues after it. We also use it for things that will happen as part of the normal course of events: 'I'll be seeing Anna at work anyway, so I can give her the keys.'",
+    "Building it is very regular. Take will, add be, then the verb with -ing: 'I will be working', 'she will be travelling'. The form is the same for every person, so there are no extra endings to worry about. In the negative, use won't be + -ing: 'We won't be using the car.' For questions, put will before the subject: 'Will you be staying for dinner?'",
+    "Now the clever part that native speakers love. 'Will you be using the printer later?' sounds much softer and more polite than 'Will you use the printer?' because you are asking about someone's plans, not pushing them to decide. Remember that state verbs such as know, like, own and believe are not normally used in continuous forms, so say 'I'll know the results tomorrow', not 'I'll be knowing'.",
+    "Here is a small challenge for you: think about tomorrow and choose three times, maybe 9 a.m., 2 p.m. and 9 p.m. Then say what you will be doing at each one. 'At nine I'll be having breakfast.' It takes one minute, and it will make this tense feel completely natural. You are doing brilliantly!"
+  ],
+  "uses": [
+    {"t": "Action in progress at a future time", "d": "Something that will be happening at a specific future moment.", "e": "This time next week, I'll be lying on a beach in Antalya."},
+    {"t": "Background to another future event", "d": "A longer action interrupted by a shorter one.", "e": "When you arrive, we'll be having dinner."},
+    {"t": "Planned or routine future events", "d": "Things that will happen in the normal course of events.", "e": "I'll be passing the post office on my way home, so I can post your letter."},
+    {"t": "Polite questions about plans", "d": "A soft way to ask what someone intends to do.", "e": "Will you be needing a taxi to the airport?"},
+    {"t": "Predictions about the present or future", "d": "Guessing what someone is probably doing.", "e": "Don't call Jamal now; he'll be driving to work."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Subject + will ('ll) be + verb-ing", "e": "At midnight, I'll be sleeping."},
+    {"k": "-", "f": "Subject + will not (won't) be + verb-ing", "e": "She won't be coming to the meeting tomorrow."},
+    {"k": "?", "f": "Will + subject + be + verb-ing?", "e": "Will you be working this weekend?"}
+  ],
+  "table": {
+    "head": ["", "All persons", "Example"],
+    "rows": [
+      ["+", "will be + -ing", "They'll be waiting for us."],
+      ["-", "won't be + -ing", "I won't be watching the match."],
+      ["?", "Will ... be + -ing?", "Will he be joining us?"],
+      ["Short answer", "Yes, ... will. / No, ... won't.", "Yes, he will. / No, he won't."]
+    ]
+  },
+  "signals": ["this time tomorrow", "this time next week", "at 8 p.m. tomorrow", "at this time next year", "in two hours", "all day tomorrow", "when you arrive", "later"],
+  "examples": {
+    "pos": [
+      "This time tomorrow, I'll be flying over the Alps.",
+      "At nine o'clock, the children will be getting ready for bed.",
+      "We'll be celebrating my grandmother's birthday all weekend.",
+      "In ten years, people will be using AI assistants for almost everything.",
+      "Don't worry, I'll be waiting for you at the station.",
+      "She'll be presenting her research at the conference on Friday.",
+      "When the guests arrive, we'll still be cooking."
+    ],
+    "neg": [
+      "I won't be using my laptop tonight, so you can borrow it.",
+      "They won't be living here next year.",
+      "He won't be playing in Saturday's game because of his injury.",
+      "We won't be staying at the hotel for long.",
+      "She won't be working from home next month.",
+      "I won't be watching the final; I'll be at a wedding.",
+      "The shop won't be selling that model any more."
+    ],
+    "q": [
+      "Will you be using the car this evening?",
+      "What will you be doing at this time next year?",
+      "Will your parents be visiting you this summer?",
+      "Where will we be staying in Rome?",
+      "Will she be coming to the party with her husband?",
+      "How long will you be waiting at the airport?"
+    ]
+  },
+  "mistakes": [
+    {"w": "This time tomorrow I will flying to Dubai.", "r": "This time tomorrow I will be flying to Dubai.", "why": "Don't forget be between will and the -ing verb."},
+    {"w": "At eight I'll be work.", "r": "At eight I'll be working.", "why": "The main verb needs -ing after will be."},
+    {"w": "She wills be studying all night.", "r": "She will be studying all night.", "why": "Will never takes -s."},
+    {"w": "Will you being at home tonight?", "r": "Will you be at home tonight?", "why": "After will, use the base form be."},
+    {"w": "You will be using the printer later?", "r": "Will you be using the printer later?", "why": "Questions put will before the subject."},
+    {"w": "I won't being at work tomorrow.", "r": "I won't be working tomorrow.", "why": "Use won't be + -ing, not won't being."},
+    {"w": "Tomorrow at ten I'll be knowing the results.", "r": "Tomorrow at ten I'll know the results.", "why": "Know is a state verb and is not normally used in continuous forms."},
+    {"w": "This time next week I am lying on a beach.", "r": "This time next week I'll be lying on a beach.", "why": "Use will be + -ing for an action in progress at a future moment."},
+    {"w": "When you will arrive, we'll be eating.", "r": "When you arrive, we'll be eating.", "why": "Use the present simple after when in future time clauses."},
+    {"w": "They'll be wait for us at the gate.", "r": "They'll be waiting for us at the gate.", "why": "Add -ing to the main verb."},
+    {"w": "Will be you working on Saturday?", "r": "Will you be working on Saturday?", "why": "Word order: Will + subject + be + -ing."},
+    {"w": "At midnight I'll be sleep.", "r": "At midnight I'll be sleeping.", "why": "Continuous forms need the -ing verb."},
+    {"w": "I'll be own a house in five years.", "r": "I'll own a house in five years.", "why": "Own is a state verb; use the simple form."},
+    {"w": "He'll be swiming in the sea at noon.", "r": "He'll be swimming in the sea at noon.", "why": "Double the final consonant: swim becomes swimming."},
+    {"w": "We'll be makeing dinner when you call.", "r": "We'll be making dinner when you call.", "why": "Drop the final -e before adding -ing."},
+    {"w": "Will she be come to the meeting?", "r": "Will she be coming to the meeting?", "why": "Use the -ing form after be."},
+    {"w": "Yes, I'll be. (answer to 'Will you be working?')", "r": "Yes, I will.", "why": "Short answers use will or won't only."},
+    {"w": "I will to be travelling next week.", "r": "I will be travelling next week.", "why": "Will is followed by a bare infinitive, never to."},
+    {"w": "They don't will be living here.", "r": "They won't be living here.", "why": "Make the negative with won't, not don't will."},
+    {"w": "Next year at this time I will being in Canada.", "r": "Next year at this time I will be in Canada.", "why": "Use will be, not will being; be is a state here."}
+  ],
+  "tips": [
+    "Picture a video of your future: if you can 'pause' it and see the action happening, use will be + -ing.",
+    "Three pieces, always in the same order: will + be + -ing. No piece can be missing.",
+    "Want to sound polite? Ask 'Will you be using ...?' instead of 'Will you use ...?'",
+    "After when, as soon as and until, use the present simple, not will: When you arrive, I'll be waiting."
+  ],
+  "compare": [
+    {"a": "At 7 p.m. I'll have dinner.", "b": "At 7 p.m. I'll be having dinner.", "n": "Future Simple: dinner starts at seven. Future Continuous: dinner is already in progress at seven."},
+    {"a": "Will you come to the party?", "b": "Will you be coming to the party?", "n": "The first can sound like an invitation or request; the second politely asks about plans."},
+    {"a": "I'm meeting Sara tomorrow.", "b": "I'll be meeting Sara tomorrow anyway.", "n": "Present Continuous stresses a personal arrangement; Future Continuous shows it will happen as a matter of course."}
+  ],
+  "quiz": [
+    {"q": "This time tomorrow, I ___ on a plane to Seoul.", "o": ["will sit", "will be sitting", "am sit", "will sitting"], "a": 1, "why": "An action in progress at a future moment: will be + -ing."},
+    {"q": "Which sentence is correct?", "o": ["She will be working late tonight.", "She will working late tonight.", "She will be work late tonight.", "She wills be working late tonight."], "a": 0, "why": "Will + be + verb-ing, with no -s on will."},
+    {"q": "Don't phone at nine; we ___ the match.", "o": ["watch", "will watching", "are watch", "will be watching"], "a": 3, "why": "The match will be in progress at nine."},
+    {"q": "___ you be using the meeting room this afternoon?", "o": ["Are", "Do", "Will", "Have"], "a": 2, "why": "Future Continuous questions start with Will."},
+    {"q": "I ___ at the office tomorrow, so call my mobile.", "o": ["won't be working", "don't be working", "won't working", "not will work"], "a": 0, "why": "Negative: won't be + -ing."},
+    {"q": "When you arrive, we ___ dinner.", "o": ["will have", "have had", "will be having", "had"], "a": 2, "why": "Dinner will already be in progress when you arrive."},
+    {"q": "Which sentence is NOT natural?", "o": ["I'll be seeing her later.", "I'll be knowing the answer tomorrow.", "I'll be driving at six.", "We'll be waiting outside."], "a": 1, "why": "Know is a state verb; say I'll know."},
+    {"q": "At midnight, most people in the town ___.", "o": ["will be sleep", "will be sleeping", "are sleeping now", "will sleeping"], "a": 1, "why": "Will be + -ing for an action in progress at midnight."},
+    {"q": "'Will you be coming to the party?' 'Yes, I ___.'", "o": ["will be", "am", "do", "will"], "a": 3, "why": "Short answers use only will."},
+    {"q": "Which question is the most polite way to ask about someone's plans?", "o": ["Use the car tonight?", "Do you use the car tonight?", "You use the car tonight?", "Will you be using the car tonight?"], "a": 3, "why": "Will you be + -ing sounds soft and polite."},
+    {"q": "In 2040, people ___ in self-driving cars.", "o": ["will be travelling", "are travelled", "will travelled", "travelling"], "a": 0, "why": "An activity in progress at a future time."},
+    {"q": "This time next month, she ___ her exams.", "o": ["will be take", "will be taking", "takes", "will taking"], "a": 1, "why": "Will be + -ing."},
+    {"q": "Which sentence is correct?", "o": ["Will be they staying long?", "They will be staying long?", "Will they be staying long?", "Will they staying long?"], "a": 2, "why": "Will + subject + be + -ing."},
+    {"q": "I can give Omar the book; I ___ him at work tomorrow anyway.", "o": ["see", "will be seeing", "have seen", "saw"], "a": 1, "why": "Something that will happen in the normal course of events."},
+    {"q": "Don't call Lena now; she ___ the kids to school.", "o": ["will be taking", "takes", "took", "will take"], "a": 0, "why": "A prediction about what she is probably doing at this moment."},
+    {"q": "We ___ in this flat next year; we're moving.", "o": ["will be live", "aren't live", "won't be living", "don't be living"], "a": 2, "why": "Negative future continuous: won't be + -ing."},
+    {"q": "Which word is missing? 'At 3 p.m. I will ___ teaching.'", "o": ["being", "been", "to be", "be"], "a": 3, "why": "Will is followed by the base form be."},
+    {"q": "What ___ you be doing at this time on Sunday?", "o": ["are", "will", "do", "did"], "a": 1, "why": "Wh- question: What + will + subject + be + -ing."},
+    {"q": "Which sentence describes an action in progress in the future?", "o": ["I'll call you tomorrow.", "I called you yesterday.", "At six I'll be cooking.", "I cook every day."], "a": 2, "why": "At six + will be cooking shows an action in progress."},
+    {"q": "The team ___ all night to finish the project.", "o": ["will working", "will be worked", "be working", "will be working"], "a": 3, "why": "Will be + -ing for an ongoing future action."}
+  ],
+  "video": {
+    "hook": "Close your eyes. It's tomorrow at 8 p.m. What will you be doing right at that second?",
+    "story": "Zara owns a time-travel camera. She points it at tomorrow and presses pause. In the photo, her brother is eating pizza, her cat is sleeping on the keyboard, and she is dancing in the kitchen. 'Look,' she laughs, 'this time tomorrow I'll be dancing!' The camera only catches actions in the middle of happening: that's the Future Continuous.",
+    "mnemonic": "Will, be, -ing: press pause on the future thing!",
+    "outro": "Will be + -ing: a future moment, frozen in the middle of the action."
+  }
+}

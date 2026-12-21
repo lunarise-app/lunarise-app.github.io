@@ -1,0 +1,125 @@
+{
+  "id": "there-is-there-are",
+  "title": "There is / There are",
+  "level": "A1",
+  "cat": "Basics",
+  "summary": "There is and there are tell someone that something exists or is present in a place: there is a café, there are two banks.",
+  "teacher": [
+    "Imagine you are showing a friend around your neighbourhood or describing your new flat on a video call. You will say things like 'There's a lovely park near my house' and 'There are three bedrooms.' There is and there are are the words English uses to introduce something new, to say that it exists or that it is in a place. You need them for directions, descriptions, hotel reviews and even IELTS speaking.",
+    "Here the word there does not mean a place over there. It is simply a starter that opens the sentence. The real subject comes after the verb. 'There is a problem' means a problem exists. We use this pattern when the listener does not know about the thing yet. Once it is known, we use it or they: 'There's a new café on my street. It's really cosy.'",
+    "The structure is easy. Use there is (there's) with one thing or with uncountable nouns: 'There's a bus stop', 'There's some milk.' Use there are with plural nouns: 'There are two supermarkets.' For negatives, say there isn't or there aren't, often with any: 'There aren't any chairs.' For questions, swap the words: 'Is there a lift?' 'Are there any good restaurants?' Short answers: 'Yes, there is.' 'No, there aren't.'",
+    "A few things to watch. In a list, the verb usually matches the first item: 'There's a sofa and two chairs.' To ask about number, use How many + plural + are there: 'How many students are there?' Don't mix up there, their and they're, which sound the same. And don't say 'It has a park near my house' to mean existence; English speakers say 'There's a park near my house.' Many learners translate from their language, so this is worth practising.",
+    "Try this tonight: describe your bedroom or your street in five sentences, starting each one with there is or there are. Then ask yourself three questions with Is there or Are there. This small pattern will make your descriptions sound clear and natural, and you will hear it everywhere once you notice it. Great job!"
+  ],
+  "uses": [
+    {"t": "Saying something exists", "d": "To introduce something new to the listener.", "e": "There's a problem with my internet connection."},
+    {"t": "Describing places", "d": "To say what is in a room, building, town or city.", "e": "There are two swimming pools in the hotel."},
+    {"t": "Talking about quantity", "d": "With numbers, some, any, a lot of and how many.", "e": "There are about thirty students in my group."},
+    {"t": "Asking about facilities", "d": "To ask if something is available somewhere.", "e": "Is there a cash machine near here?"},
+    {"t": "Events and schedules", "d": "To say that an event is happening.", "e": "There's a football match on TV tonight."}
+  ],
+  "forms": [
+    {"k": "+", "f": "There is (There's) + singular / uncountable noun; There are + plural noun", "e": "There are three cafés on my street."},
+    {"k": "-", "f": "There isn't (a / any) + noun; There aren't (any) + plural noun", "e": "There isn't any sugar in the cupboard."},
+    {"k": "?", "f": "Is there + a / any + noun? Are there + any + plural noun?", "e": "Are there any parking spaces left?"}
+  ],
+  "table": {
+    "head": ["", "Singular / uncountable", "Plural"],
+    "rows": [
+      ["+", "There is (There's) a park.", "There are two parks."],
+      ["-", "There isn't a park.", "There aren't any parks."],
+      ["?", "Is there a park?", "Are there any parks?"],
+      ["Short answer", "Yes, there is. / No, there isn't.", "Yes, there are. / No, there aren't."]
+    ]
+  },
+  "signals": ["a / an", "some", "any", "a lot of", "many", "How many", "near here", "in the room", "on the table", "no"],
+  "examples": {
+    "pos": [
+      "There's a great bakery at the end of my street.",
+      "There are twelve months in a year.",
+      "There's some juice in the fridge.",
+      "There are a lot of tourists in the city centre in summer.",
+      "There's a message for you on the desk.",
+      "There are two bathrooms in our new flat.",
+      "There's a long queue at the ticket office."
+    ],
+    "neg": [
+      "There isn't a gym in our building.",
+      "There aren't any eggs left.",
+      "There isn't much time before the train leaves.",
+      "There aren't many shops in my village.",
+      "There's no Wi-Fi on this bus.",
+      "There aren't any spelling mistakes in your essay.",
+      "There isn't a cloud in the sky today."
+    ],
+    "q": [
+      "Is there a pharmacy near here?",
+      "Are there any vegetarian dishes on the menu?",
+      "How many people are there in your family?",
+      "Is there any coffee left?",
+      "Are there any questions?",
+      "What is there to do in your town at the weekend?"
+    ]
+  },
+  "mistakes": [
+    {"w": "There is two banks on this street.", "r": "There are two banks on this street.", "why": "Use there are with plural nouns."},
+    {"w": "There are a cat in the garden.", "r": "There is a cat in the garden.", "why": "Use there is with one thing."},
+    {"w": "It has a park near my house.", "r": "There's a park near my house.", "why": "Use there is, not it has, to say something exists."},
+    {"w": "Have a supermarket near here?", "r": "Is there a supermarket near here?", "why": "Ask about existence with Is there."},
+    {"w": "There is many people here.", "r": "There are many people here.", "why": "People is plural, so use there are."},
+    {"w": "There are some water on the floor.", "r": "There is some water on the floor.", "why": "Water is uncountable, so use there is."},
+    {"w": "There isn't some milk.", "r": "There isn't any milk.", "why": "Use any in negatives."},
+    {"w": "There is a lift?", "r": "Is there a lift?", "why": "In questions, put is before there."},
+    {"w": "How many students there are in your class?", "r": "How many students are there in your class?", "why": "After how many + noun, put are before there."},
+    {"w": "Their is a problem with the printer.", "r": "There is a problem with the printer.", "why": "Their means belonging to them; use there."},
+    {"w": "There's not any chairs.", "r": "There aren't any chairs.", "why": "Chairs is plural, so use there aren't."},
+    {"w": "Is there any good restaurants?", "r": "Are there any good restaurants?", "why": "Restaurants is plural, so use are there."},
+    {"w": "Yes, there's.", "r": "Yes, there is.", "why": "Don't use short forms at the end of a positive short answer."},
+    {"w": "In my room is a big window.", "r": "In my room there is a big window.", "why": "English needs there is to introduce the thing."},
+    {"w": "There are a lot of traffic today.", "r": "There is a lot of traffic today.", "why": "Traffic is uncountable, so use there is."},
+    {"w": "There isn't no bread.", "r": "There isn't any bread.", "why": "Don't use two negatives; use any after isn't."},
+    {"w": "There is an apples on the table.", "r": "There are some apples on the table.", "why": "Plural apples need there are and some."},
+    {"w": "Are there a bank near the hotel?", "r": "Is there a bank near the hotel?", "why": "A bank is singular, so use is there."},
+    {"w": "There have three rooms in the flat.", "r": "There are three rooms in the flat.", "why": "Use be, not have, after there."},
+    {"w": "Is there any information? Yes, it is.", "r": "Is there any information? Yes, there is.", "why": "Short answers repeat there, not it."}
+  ],
+  "tips": [
+    "Look at the noun after the gap: one thing or uncountable means is, more than one means are.",
+    "Use there is to introduce something new, then switch to it or they: There's a café. It's cheap.",
+    "Negatives and questions love any: There aren't any... / Are there any...?",
+    "Never translate 'it has' for existence: say There's a park, not It has a park."
+  ],
+  "compare": [
+    {"a": "There's a phone on the table.", "b": "The phone is on the table.", "n": "There is introduces a new thing; the + be talks about a thing we already know."},
+    {"a": "There are two bedrooms.", "b": "My flat has two bedrooms.", "n": "Both are correct: there are focuses on existence, has on possession."},
+    {"a": "There's my bus!", "b": "There is a bus every ten minutes.", "n": "In the first, there points to a place; in the second, it introduces existence."}
+  ],
+  "quiz": [
+    {"q": "___ a big park in the city centre.", "o": ["There is", "There are", "It has", "Is there"], "a": 0, "why": "One park, positive statement: there is."},
+    {"q": "There ___ five people in my family.", "o": ["is", "have", "are", "be"], "a": 2, "why": "People is plural, so use are."},
+    {"q": "___ any milk in the fridge?", "o": ["Are there", "Is there", "There is", "Has it"], "a": 1, "why": "Milk is uncountable, so use is there."},
+    {"q": "There aren't ___ chairs in the classroom.", "o": ["some", "a", "no", "any"], "a": 3, "why": "Use any in negative sentences."},
+    {"q": "Which sentence is correct?", "o": ["It has a museum in my town.", "There is a museum in my town.", "There are a museum in my town.", "Have a museum in my town."], "a": 1, "why": "Use there is to say something exists."},
+    {"q": "How many students ___ in your class?", "o": ["are there", "there are", "is there", "there is"], "a": 0, "why": "How many + noun + are there?"},
+    {"q": "There ___ a lot of noise outside.", "o": ["are", "have", "be", "is"], "a": 3, "why": "Noise is uncountable, so use is."},
+    {"q": "'Is there a lift in the building?' 'No, there ___.'", "o": ["aren't", "isn't", "is", "not"], "a": 1, "why": "Short answer: No, there isn't."},
+    {"q": "___ any good films on TV tonight?", "o": ["Is there", "There are", "Are there", "Have"], "a": 2, "why": "Films is plural, question form: are there."},
+    {"q": "Which sentence is correct?", "o": ["Their is a problem.", "They're is a problem.", "There are a problem.", "There's a problem."], "a": 3, "why": "There's = there is, used with one thing."},
+    {"q": "There ___ some apples and a banana in the bowl.", "o": ["are", "is", "be", "has"], "a": 0, "why": "The verb usually agrees with the first noun: apples is plural."},
+    {"q": "There's ___ bread left. Can you buy some?", "o": ["any", "no", "not", "none"], "a": 1, "why": "There's no + noun is a negative meaning zero."},
+    {"q": "'Are there any messages for me?' 'Yes, there ___.'", "o": ["is", "are", "'re", "have"], "a": 1, "why": "Short answer: Yes, there are."},
+    {"q": "Which question is correct?", "o": ["There is a bank near here?", "Is a bank near here there?", "Is there a bank near here?", "Has it a bank near here?"], "a": 2, "why": "Is there + a + noun?"},
+    {"q": "There ___ a sofa and two armchairs in the living room.", "o": ["is", "are", "be", "have"], "a": 0, "why": "The first item is a sofa (singular), so there is is natural."},
+    {"q": "There isn't ___ water in the bottle.", "o": ["many", "a", "some", "any"], "a": 3, "why": "Use any with uncountable nouns in negatives."},
+    {"q": "Which sentence is correct?", "o": ["There is many cars.", "There are much traffic.", "There are many cars.", "There is many traffic."], "a": 2, "why": "Cars is plural: there are many."},
+    {"q": "What ___ to do in your city?", "o": ["is there", "there is", "are there", "has there"], "a": 0, "why": "What + is there + infinitive for things available."},
+    {"q": "There ___ any buses after midnight.", "o": ["isn't", "aren't", "no", "not"], "a": 1, "why": "Buses is plural, so use aren't."},
+    {"q": "___ a meeting at three o'clock today.", "o": ["It is", "Is there", "There are", "There's"], "a": 3, "why": "There's introduces an event."}
+  ],
+  "video": {
+    "hook": "Your friend asks, 'What's in your fridge?' How do you answer in perfect English? Let's find out.",
+    "story": "Open a magic fridge. 'There's a cake!' you shout, because there is only one. You open it again: 'There are ten cakes!' Now there are many. You open it a third time and it's empty: 'There aren't any cakes!' Your little brother is standing behind you with chocolate all over his face.",
+    "mnemonic": "One is, many are: there's a moon, there are stars.",
+    "outro": "To say something exists, start with there: there's one, there are lots."
+  }
+}

@@ -1,0 +1,475 @@
+{
+  "id": "defining-relative-clauses",
+  "title": "Defining relative clauses",
+  "level": "B1",
+  "cat": "Clauses",
+  "summary": "A defining relative clause gives essential information that tells us exactly which person or thing we mean: the man who lives next door.",
+  "teacher": [
+    "Imagine you're at a busy café and you say, 'Can you pass me the cup?' Your friend looks at ten cups. Which one? So you add, 'the cup that has my name on it.' That extra piece is a defining relative clause. It identifies exactly who or what you are talking about. Without it, the listener is lost. You'll use this structure constantly when you describe people, explain things and write definitions.",
+    "The meaning is simple: the clause defines the noun. 'The woman who called you is my boss' tells us which woman. 'A dentist is a person who looks after your teeth' defines a dentist. If you remove a defining clause, the sentence becomes unclear or even changes meaning. That's why we call the information essential, and that's why we never put commas around it.",
+    "To build one, start with the noun, then add a relative pronoun, then the rest of the clause. Use who for people, which for things and animals, and that for both people and things; that is very common in everyday speech. Use whose for possession: 'the student whose laptop was stolen'. The relative pronoun replaces a word, so don't repeat it: say 'the book that I bought', not 'the book that I bought it'.",
+    "Now the finer points. When the relative pronoun is the object of the clause, you can leave it out: 'the film (that) we watched'. When it's the subject, you must keep it: 'the film that won the award'. Natives often prefer that after words like everything, something, nothing, all and superlatives: 'It's the best pizza that I've ever had.' And remember: no commas in defining clauses, because the information is part of the noun's identity.",
+    "Try this: think of five people in your life and define each one with a relative clause. 'My aunt is the person who taught me to swim.' 'My neighbour is the man whose dog barks all night.' This little exercise builds the habit. Soon you'll be joining sentences smoothly, just like a native speaker, and your writing will flow beautifully."
+  ],
+  "uses": [
+    {
+      "t": "Identifying a person",
+      "d": "Tells us exactly which person we mean.",
+      "e": "The girl who sits next to me is from Brazil."
+    },
+    {
+      "t": "Identifying a thing",
+      "d": "Tells us exactly which thing we mean.",
+      "e": "The phone that I bought last week has stopped working."
+    },
+    {
+      "t": "Definitions",
+      "d": "Explains what a word or job means.",
+      "e": "A pilot is someone who flies planes."
+    },
+    {
+      "t": "Possession",
+      "d": "Whose shows that something belongs to someone.",
+      "e": "I know a man whose son plays for Chelsea."
+    },
+    {
+      "t": "After superlatives and all / everything",
+      "d": "That is preferred after these words.",
+      "e": "It's the funniest film that I've ever seen."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Noun + who / which / that / whose + clause (no commas)",
+      "e": "The teacher who helped me is retiring."
+    },
+    {
+      "k": "-",
+      "f": "Noun + who / which / that + don't / doesn't / didn't + verb",
+      "e": "I need a phone that doesn't break easily."
+    },
+    {
+      "k": "?",
+      "f": "Question + noun + who / which / that + clause?",
+      "e": "Is this the bus that goes to the airport?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "People",
+      "Things / animals"
+    ],
+    "rows": [
+      [
+        "Subject",
+        "who / that",
+        "which / that"
+      ],
+      [
+        "Object",
+        "who / that / (omitted)",
+        "which / that / (omitted)"
+      ],
+      [
+        "Possession",
+        "whose",
+        "whose"
+      ],
+      [
+        "Commas?",
+        "No",
+        "No"
+      ]
+    ]
+  },
+  "signals": [
+    "who",
+    "which",
+    "that",
+    "whose",
+    "the person who",
+    "the thing that",
+    "someone who",
+    "something that",
+    "the place where"
+  ],
+  "examples": {
+    "pos": [
+      "The man who fixed our boiler was very friendly.",
+      "This is the laptop that I use for work.",
+      "A vegan is someone who doesn't eat any animal products.",
+      "I've lost the keys which were on the table.",
+      "She's the colleague whose idea won the competition.",
+      "The app that tracks my sleep is really useful.",
+      "Everything that she said was true."
+    ],
+    "neg": [
+      "I don't like people who talk during films.",
+      "The shop that I usually go to isn't open on Sundays.",
+      "We need a flat that doesn't cost too much.",
+      "He isn't the person who sent you that message.",
+      "That's not the train which stops at Oxford.",
+      "Students who don't hand in their essays will lose marks.",
+      "I can't find the email that you forwarded to me."
+    ],
+    "q": [
+      "Is this the bus that goes to the city centre?",
+      "Who is the woman who's talking to your brother?",
+      "Do you know anyone who speaks Japanese?",
+      "Where's the jacket that I left on the chair?",
+      "What's the name of the film that won the Oscar?",
+      "Have you met the student whose essay won the prize?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "The man which lives next door is a doctor.",
+      "r": "The man who lives next door is a doctor.",
+      "why": "Use who or that for people, not which."
+    },
+    {
+      "w": "The book who I'm reading is great.",
+      "r": "The book that I'm reading is great.",
+      "why": "Use which or that for things, not who."
+    },
+    {
+      "w": "The film that we watched it was boring.",
+      "r": "The film that we watched was boring.",
+      "why": "Don't repeat the object; that already replaces it."
+    },
+    {
+      "w": "The woman, who called you, is my boss.",
+      "r": "The woman who called you is my boss.",
+      "why": "Defining clauses have no commas."
+    },
+    {
+      "w": "The girl lives upstairs is very kind.",
+      "r": "The girl who lives upstairs is very kind.",
+      "why": "You can't omit the pronoun when it's the subject."
+    },
+    {
+      "w": "I know a man who his son is a pilot.",
+      "r": "I know a man whose son is a pilot.",
+      "why": "Use whose for possession, not who his."
+    },
+    {
+      "w": "He's the person who he helped me.",
+      "r": "He's the person who helped me.",
+      "why": "Don't repeat the subject after who."
+    },
+    {
+      "w": "The students who was late missed the test.",
+      "r": "The students who were late missed the test.",
+      "why": "The verb agrees with students, which is plural."
+    },
+    {
+      "w": "It's the best meal which I've ever eaten.",
+      "r": "It's the best meal that I've ever eaten.",
+      "why": "After superlatives, that is preferred."
+    },
+    {
+      "w": "Everything what he said was a lie.",
+      "r": "Everything that he said was a lie.",
+      "why": "After everything, use that, not what."
+    },
+    {
+      "w": "The car what I bought is red.",
+      "r": "The car that I bought is red.",
+      "why": "What is not a relative pronoun after a noun."
+    },
+    {
+      "w": "The people that lives here are noisy.",
+      "r": "The people that live here are noisy.",
+      "why": "People is plural, so live, not lives."
+    },
+    {
+      "w": "This is the house where I was born in.",
+      "r": "This is the house where I was born.",
+      "why": "Where already includes in; don't repeat it."
+    },
+    {
+      "w": "I have a friend who's father is a chef.",
+      "r": "I have a friend whose father is a chef.",
+      "why": "Whose shows possession; who's means who is."
+    },
+    {
+      "w": "A nurse is a person which looks after patients.",
+      "r": "A nurse is a person who looks after patients.",
+      "why": "Use who for people."
+    },
+    {
+      "w": "The phone that it was on the desk has gone.",
+      "r": "The phone that was on the desk has gone.",
+      "why": "Don't repeat the subject it after that."
+    },
+    {
+      "w": "Do you know the man who wear a red hat?",
+      "r": "Do you know the man who wears a red hat?",
+      "why": "The verb after who must agree with the man."
+    },
+    {
+      "w": "The museum who we visited was closed.",
+      "r": "The museum which we visited was closed.",
+      "why": "Use which or that for places and things, not who."
+    },
+    {
+      "w": "That's the woman that her bag was stolen.",
+      "r": "That's the woman whose bag was stolen.",
+      "why": "Use whose, not that her."
+    },
+    {
+      "w": "The report which you sent me it had some errors.",
+      "r": "The report which you sent me had some errors.",
+      "why": "Don't add an extra pronoun after the clause."
+    }
+  ],
+  "tips": [
+    "Test it: remove the clause. If the sentence no longer tells you which one, it's defining, so no commas.",
+    "Who for people, which for things, that for both: when in doubt, that is safe in defining clauses.",
+    "The relative pronoun replaces a word; never repeat it with he, she, it or them.",
+    "Whose = his / her / its / their inside the clause: the man whose car = the man + his car.",
+    "Subject pronoun must stay; object pronoun can go: the film (that) I saw."
+  ],
+  "compare": [
+    {
+      "a": "My brother who lives in Dubai is an engineer.",
+      "b": "My brother, who lives in Dubai, is an engineer.",
+      "n": "Without commas: I have more than one brother. With commas: I have only one brother; extra information."
+    },
+    {
+      "a": "The man who I met was kind.",
+      "b": "The man I met was kind.",
+      "n": "Both are correct: an object pronoun can be left out."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "The woman ___ lives upstairs is a nurse.",
+      "o": [
+        "who",
+        "which",
+        "whose",
+        "what"
+      ],
+      "a": 0,
+      "why": "Who is used for people."
+    },
+    {
+      "q": "This is the laptop ___ I bought last week.",
+      "o": [
+        "who",
+        "what",
+        "whose",
+        "that"
+      ],
+      "a": 3,
+      "why": "That is used for things."
+    },
+    {
+      "q": "I have a friend ___ sister is a famous singer.",
+      "o": [
+        "who",
+        "that",
+        "whose",
+        "which"
+      ],
+      "a": 2,
+      "why": "Whose shows possession."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "The film that we saw it was great.",
+        "The film that we saw was great.",
+        "The film we saw it was great.",
+        "The film what we saw was great."
+      ],
+      "a": 1,
+      "why": "Don't repeat the object after that."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "The boy, who broke the window, ran away.",
+        "The boy which broke the window ran away.",
+        "The boy who broke the window ran away.",
+        "The boy broke the window ran away."
+      ],
+      "a": 2,
+      "why": "A defining clause with who and no commas."
+    },
+    {
+      "q": "In which sentence can you leave out the relative pronoun?",
+      "o": [
+        "The man who called is here.",
+        "The cake that you made was delicious.",
+        "The dog that barked woke me up.",
+        "The bus that goes to town is late."
+      ],
+      "a": 1,
+      "why": "That is the object of made, so it can be omitted."
+    },
+    {
+      "q": "Everything ___ he told us was true.",
+      "o": [
+        "who",
+        "what",
+        "that",
+        "whose"
+      ],
+      "a": 2,
+      "why": "After everything, use that."
+    },
+    {
+      "q": "A dentist is a person ___ looks after your teeth.",
+      "o": [
+        "who",
+        "whose",
+        "what",
+        "which"
+      ],
+      "a": 0,
+      "why": "Who for people in a definition."
+    },
+    {
+      "q": "It's the most beautiful beach ___ I've ever seen.",
+      "o": [
+        "that",
+        "who",
+        "what",
+        "whose"
+      ],
+      "a": 0,
+      "why": "That is preferred after superlatives."
+    },
+    {
+      "q": "The people ___ live next door are very quiet.",
+      "o": [
+        "who",
+        "whose",
+        "which",
+        "what"
+      ],
+      "a": 0,
+      "why": "Who for people, as the subject."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "I know a girl who her father is a pilot.",
+        "I know a girl that father is a pilot.",
+        "I know a girl who's father is a pilot.",
+        "I know a girl whose father is a pilot."
+      ],
+      "a": 3,
+      "why": "Whose + noun for possession."
+    },
+    {
+      "q": "The shoes ___ I wanted were too expensive.",
+      "o": [
+        "who",
+        "which",
+        "whose",
+        "what"
+      ],
+      "a": 1,
+      "why": "Which for things."
+    },
+    {
+      "q": "Do you remember the teacher ___ taught us maths?",
+      "o": [
+        "which",
+        "that",
+        "what",
+        "whose"
+      ],
+      "a": 1,
+      "why": "That can be used for people in defining clauses."
+    },
+    {
+      "q": "In which sentence can the gap stay empty?",
+      "o": [
+        "The man ___ helped me was kind.",
+        "The students ___ passed got prizes.",
+        "The car ___ crashed was red.",
+        "The film ___ we watched was long."
+      ],
+      "a": 3,
+      "why": "The pronoun is the object of watched, so it can be left out."
+    },
+    {
+      "q": "Why are there no commas in 'The phone that I lost was new'?",
+      "o": [
+        "Because it is a question.",
+        "Because it is a non-defining clause.",
+        "Because the clause is essential to identify the phone.",
+        "Because that is never used."
+      ],
+      "a": 2,
+      "why": "Defining clauses carry essential information."
+    },
+    {
+      "q": "The students ___ were late missed the introduction.",
+      "o": [
+        "which",
+        "whose",
+        "what",
+        "who"
+      ],
+      "a": 3,
+      "why": "Who for people, as the subject."
+    },
+    {
+      "q": "This is the restaurant ___ won the award.",
+      "o": [
+        "who",
+        "whose",
+        "what",
+        "that"
+      ],
+      "a": 3,
+      "why": "That for things, as the subject."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "The keys what were on the table have gone.",
+        "The keys which was on the table have gone.",
+        "The keys which were on the table have gone.",
+        "The keys were on the table have gone."
+      ],
+      "a": 2,
+      "why": "Which + plural verb were."
+    },
+    {
+      "q": "I need someone ___ can fix my computer.",
+      "o": [
+        "which",
+        "who",
+        "whose",
+        "what"
+      ],
+      "a": 1,
+      "why": "Someone is a person, so who."
+    },
+    {
+      "q": "She's the author ___ book became a Netflix series.",
+      "o": [
+        "whose",
+        "that",
+        "which",
+        "who"
+      ],
+      "a": 0,
+      "why": "Whose + book: the book belongs to the author."
+    }
+  ],
+  "video": {
+    "hook": "'Pass me the cup.' Which cup? There are ten! How does English point at exactly the right one?",
+    "story": "Detective Defina is looking for a suspect. 'The man,' says the witness. Useless! 'The man who wears a yellow hat.' Better! 'The man who wears a yellow hat and whose dog is a poodle.' Got him! Every relative clause is a clue that shrinks the crowd until only one person is left. No commas: clues are part of the description!",
+    "mnemonic": "Who for people, which for things, that for both, and whose for owning things.",
+    "outro": "Defining clauses tell us WHICH one. Essential information, no commas!"
+  }
+}

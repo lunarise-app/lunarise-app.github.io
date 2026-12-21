@@ -1,0 +1,481 @@
+{
+  "id": "passive-with-two-objects",
+  "title": "Passive with two objects",
+  "level": "B2",
+  "cat": "Passive",
+  "summary": "Verbs like give, send, offer and show have two objects, so they can make two passives: I was given a gift, or A gift was given to me.",
+  "teacher": [
+    "Imagine good news arrives in your inbox: 'You have been offered the job!' Or your friend says, 'I was given a free upgrade on my flight.' In both sentences the person who receives something becomes the subject. This is the passive with two objects, and it's extremely common, because in real life we usually care more about the person who gets something than about the thing itself.",
+    "Some verbs naturally have two objects: a person and a thing. 'The company offered me a contract.' Here 'me' is the indirect object (the person) and 'a contract' is the direct object (the thing). Common verbs like this are give, send, offer, show, tell, teach, lend, pay, promise, award and owe. Because there are two objects, there are two possible passive sentences, and both are correct.",
+    "Here's how it works. Option one, the person becomes the subject: 'I was offered a contract.' This is the most common and natural choice in English. Option two, the thing becomes the subject, and the person comes after 'to' (or sometimes 'for'): 'A contract was offered to me.' We use option two when the thing is the main topic, or when the person is new or important information at the end of the sentence. The tense, as always, sits in the verb 'be'.",
+    "Watch these details. With option two, don't forget 'to': 'The prize was given the winner' is wrong; say 'The prize was given to the winner.' Some verbs, like explain, describe, suggest, announce and deliver, do not allow the person as subject: you can't say 'I was explained the rule'. You must say 'The rule was explained to me.' And with 'buy', 'make' and 'cook', option two uses 'for': 'A cake was made for her.' The person-subject version is possible but less common with these verbs.",
+    "Now make it personal. Think of five things you have been given, sent, taught or shown in your life: 'I was taught to swim by my uncle', 'I was given my first phone at fourteen.' Then try flipping two of them into option two. Practising with your own memories makes the grammar stick, and it gives you great answers for speaking exams too."
+  ],
+  "uses": [
+    {
+      "t": "Person as subject (most common)",
+      "d": "Focus on who receives something.",
+      "e": "We were shown the new office on our first day."
+    },
+    {
+      "t": "Thing as subject + to",
+      "d": "Focus on the thing; the person comes at the end.",
+      "e": "The keys were handed to the new tenant."
+    },
+    {
+      "t": "Thing as subject + for",
+      "d": "With buy, make, cook, find and get.",
+      "e": "A special cake was made for the bride."
+    },
+    {
+      "t": "Verbs that allow only the thing as subject",
+      "d": "Explain, describe, suggest, announce, deliver.",
+      "e": "The new procedure was explained to all the staff."
+    },
+    {
+      "t": "Good news and official messages",
+      "d": "Very common in emails and letters.",
+      "e": "You have been awarded a full scholarship."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Person + be + past participle + thing / Thing + be + past participle + to/for + person",
+      "e": "She was given a bonus. / A bonus was given to her."
+    },
+    {
+      "k": "-",
+      "f": "Person + be + not + past participle + thing",
+      "e": "I wasn't told the truth."
+    },
+    {
+      "k": "?",
+      "f": "Be + person + past participle + thing?",
+      "e": "Were you sent the link?"
+    }
+  ],
+  "table": {
+    "head": [
+      "Active",
+      "Passive 1 (person)",
+      "Passive 2 (thing)"
+    ],
+    "rows": [
+      [
+        "They gave me a gift.",
+        "I was given a gift.",
+        "A gift was given to me."
+      ],
+      [
+        "They sent her an email.",
+        "She was sent an email.",
+        "An email was sent to her."
+      ],
+      [
+        "They offered us a discount.",
+        "We were offered a discount.",
+        "A discount was offered to us."
+      ],
+      [
+        "They showed him the room.",
+        "He was shown the room.",
+        "The room was shown to him."
+      ],
+      [
+        "They explained the rules to us.",
+        "(not possible)",
+        "The rules were explained to us."
+      ]
+    ]
+  },
+  "signals": [
+    "give",
+    "send",
+    "offer",
+    "show",
+    "tell",
+    "teach",
+    "lend",
+    "promise",
+    "award",
+    "pay"
+  ],
+  "examples": {
+    "pos": [
+      "I was offered a place at three universities.",
+      "Each guest was handed a glass of juice on arrival.",
+      "The award was presented to a young scientist from Kenya.",
+      "We were promised a full refund within ten days.",
+      "My grandmother was taught to read by her older brother.",
+      "A new laptop was lent to me while mine was being repaired.",
+      "The new timetable was explained to the students on Monday."
+    ],
+    "neg": [
+      "We weren't given any warning about the strike.",
+      "I wasn't sent the password, so I couldn't log in.",
+      "The money wasn't paid to the workers on time.",
+      "She hasn't been offered a contract yet.",
+      "The children weren't told the real reason for the move.",
+      "No information was given to the passengers.",
+      "He wasn't shown the results until the next day."
+    ],
+    "q": [
+      "Were you given a receipt?",
+      "Has she been sent the final version of the contract?",
+      "What were you told at the interview?",
+      "Was the prize awarded to the right person?",
+      "Have you been offered a pay rise this year?",
+      "Who was the parcel delivered to?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "The prize was given the winner.",
+      "r": "The prize was given to the winner.",
+      "why": "When the thing is the subject, put to before the person."
+    },
+    {
+      "w": "I was explained the problem.",
+      "r": "The problem was explained to me.",
+      "why": "Explain cannot take the person as passive subject."
+    },
+    {
+      "w": "Me was given a book.",
+      "r": "I was given a book.",
+      "why": "The subject must be a subject pronoun: I."
+    },
+    {
+      "w": "She was sent to an invitation.",
+      "r": "She was sent an invitation.",
+      "why": "No to before the thing when the person is the subject."
+    },
+    {
+      "w": "We were suggested a new plan.",
+      "r": "A new plan was suggested to us.",
+      "why": "Suggest cannot take the person as passive subject."
+    },
+    {
+      "w": "I was give a second chance.",
+      "r": "I was given a second chance.",
+      "why": "Use the past participle given."
+    },
+    {
+      "w": "A book was given me by my aunt.",
+      "r": "A book was given to me by my aunt.",
+      "why": "Modern English needs to before the person here."
+    },
+    {
+      "w": "The guests were serve dinner at eight.",
+      "r": "The guests were served dinner at eight.",
+      "why": "After were, use the past participle served."
+    },
+    {
+      "w": "They were teached Spanish at school.",
+      "r": "They were taught Spanish at school.",
+      "why": "Teach is irregular: taught."
+    },
+    {
+      "w": "The news was announced us yesterday.",
+      "r": "The news was announced to us yesterday.",
+      "why": "Announce needs to before the person."
+    },
+    {
+      "w": "I was described the house.",
+      "r": "The house was described to me.",
+      "why": "Describe allows only the thing as passive subject."
+    },
+    {
+      "w": "Was you given a ticket?",
+      "r": "Were you given a ticket?",
+      "why": "You takes were."
+    },
+    {
+      "w": "A cake was made to my birthday.",
+      "r": "A cake was made for my birthday.",
+      "why": "Make uses for, not to."
+    },
+    {
+      "w": "We were offer a discount.",
+      "r": "We were offered a discount.",
+      "why": "Use the past participle offered."
+    },
+    {
+      "w": "The package was delivered me.",
+      "r": "The package was delivered to me.",
+      "why": "Deliver needs to before the person."
+    },
+    {
+      "w": "She was lended some money.",
+      "r": "She was lent some money.",
+      "why": "The past participle of lend is lent."
+    },
+    {
+      "w": "I have been promise a promotion.",
+      "r": "I have been promised a promotion.",
+      "why": "Been must be followed by the past participle."
+    },
+    {
+      "w": "The students was told the results.",
+      "r": "The students were told the results.",
+      "why": "Plural subject: were."
+    },
+    {
+      "w": "Him was paid twice by mistake.",
+      "r": "He was paid twice by mistake.",
+      "why": "Use the subject pronoun he."
+    },
+    {
+      "w": "The letter was sent for the manager.",
+      "r": "The letter was sent to the manager.",
+      "why": "Send uses to for the receiver."
+    }
+  ],
+  "tips": [
+    "Ask 'Who received it?' Put that person first: I was given..., She was sent...",
+    "Thing first? Add to before the person: given to me, sent to her.",
+    "Explain, describe, suggest, announce and deliver: thing first only, with to.",
+    "Buy, make, cook and find usually take for: made for her, bought for me.",
+    "Person-first passives are the natural choice in good-news emails: You have been selected..."
+  ],
+  "compare": [
+    {
+      "a": "I was given a medal.",
+      "b": "A medal was given to me.",
+      "n": "Both correct; the first focuses on the person, the second on the medal."
+    },
+    {
+      "a": "The plan was explained to us.",
+      "b": "We were told the plan.",
+      "n": "Explain only allows the thing as subject; tell allows the person."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "I ___ a new contract last week.",
+      "o": [
+        "offered",
+        "was offered",
+        "was offer",
+        "was offered to"
+      ],
+      "a": 1,
+      "why": "The person as subject: was + offered + thing."
+    },
+    {
+      "q": "The medal was presented ___ the winner.",
+      "o": [
+        "to",
+        "for",
+        "by",
+        "at"
+      ],
+      "a": 0,
+      "why": "Thing as subject: to + person."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "I was explained the rules.",
+        "The rules explained to me.",
+        "The rules were explained to me.",
+        "The rules were explained me."
+      ],
+      "a": 2,
+      "why": "Explain: thing as subject + to + person."
+    },
+    {
+      "q": "We ___ a free upgrade at the hotel.",
+      "o": [
+        "gave",
+        "were giving",
+        "was given",
+        "were given"
+      ],
+      "a": 3,
+      "why": "We + were + given."
+    },
+    {
+      "q": "A birthday cake was made ___ her.",
+      "o": [
+        "to",
+        "for",
+        "by",
+        "at"
+      ],
+      "a": 1,
+      "why": "Make uses for."
+    },
+    {
+      "q": "___ you sent the meeting link?",
+      "o": [
+        "Were",
+        "Did",
+        "Was",
+        "Have"
+      ],
+      "a": 0,
+      "why": "Past passive question with you: Were."
+    },
+    {
+      "q": "Which verb CANNOT take the person as passive subject?",
+      "o": [
+        "give",
+        "send",
+        "describe",
+        "offer"
+      ],
+      "a": 2,
+      "why": "Describe only allows the thing as subject."
+    },
+    {
+      "q": "She has been ___ a scholarship.",
+      "o": [
+        "award",
+        "awarding",
+        "awards",
+        "awarded"
+      ],
+      "a": 3,
+      "why": "Has been + past participle."
+    },
+    {
+      "q": "The keys were handed ___ the new owners.",
+      "o": [
+        "for",
+        "to",
+        "with",
+        "at"
+      ],
+      "a": 1,
+      "why": "Hand + thing + to + person."
+    },
+    {
+      "q": "I ___ the truth until it was too late.",
+      "o": [
+        "wasn't told",
+        "didn't tell",
+        "wasn't telling",
+        "wasn't tell"
+      ],
+      "a": 0,
+      "why": "Person as subject, negative past passive."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "The news was announced us.",
+        "We were announced the news.",
+        "The news was announced to us.",
+        "The news announced to us."
+      ],
+      "a": 2,
+      "why": "Announce: thing + to + person."
+    },
+    {
+      "q": "The children ___ how to plant trees.",
+      "o": [
+        "were teached",
+        "were taught",
+        "was taught",
+        "taught"
+      ],
+      "a": 1,
+      "why": "Plural + were + taught."
+    },
+    {
+      "q": "A free meal ___ to every volunteer.",
+      "o": [
+        "was offered",
+        "were offered",
+        "offered",
+        "was offer"
+      ],
+      "a": 0,
+      "why": "Singular thing as subject: was offered + to."
+    },
+    {
+      "q": "Has the money ___ to the workers yet?",
+      "o": [
+        "paid",
+        "been pay",
+        "being paid",
+        "been paid"
+      ],
+      "a": 3,
+      "why": "Present perfect passive: has + been + paid."
+    },
+    {
+      "q": "Which is the person-subject passive of 'They showed us the flat'?",
+      "o": [
+        "The flat was shown us.",
+        "We showed the flat.",
+        "We were shown the flat.",
+        "Us were shown the flat."
+      ],
+      "a": 2,
+      "why": "We + were + shown + thing."
+    },
+    {
+      "q": "The package was delivered ___ the wrong neighbour.",
+      "o": [
+        "for",
+        "to",
+        "at",
+        "by"
+      ],
+      "a": 1,
+      "why": "Deliver + to + person."
+    },
+    {
+      "q": "He was ___ some money by his brother.",
+      "o": [
+        "lent",
+        "lend",
+        "lended",
+        "lending"
+      ],
+      "a": 0,
+      "why": "Lend becomes lent."
+    },
+    {
+      "q": "Which sentence is NOT correct?",
+      "o": [
+        "I was sent a link.",
+        "A link was sent to me.",
+        "I was sent to a link.",
+        "They sent me a link."
+      ],
+      "a": 2,
+      "why": "No to before the thing when the person is the subject."
+    },
+    {
+      "q": "We ___ a discount if we paid in cash.",
+      "o": [
+        "were promise",
+        "promised",
+        "was promised",
+        "were promised"
+      ],
+      "a": 3,
+      "why": "We + were + promised."
+    },
+    {
+      "q": "A new solution was suggested ___ the team.",
+      "o": [
+        "for",
+        "to",
+        "by to",
+        "at"
+      ],
+      "a": 1,
+      "why": "Suggest + to + person."
+    }
+  ],
+  "video": {
+    "hook": "Who's the star of the sentence: the gift or the person who gets it? In English, you choose!",
+    "story": "On her birthday, Maya receives a puppy. Her diary says: 'I was given a puppy!' The puppy's diary says: 'I was given to Maya!' Same event, two stars. But when Maya's teacher explains maths, nobody writes 'I was explained maths.' Some verbs, like explain, only let the thing be the star: 'Maths was explained to me.'",
+    "mnemonic": "Person first is best; thing first needs TO in the rest.",
+    "outro": "Two objects, two passives. Just remember: thing first, add 'to'."
+  }
+}

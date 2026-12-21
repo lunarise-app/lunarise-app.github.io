@@ -1,0 +1,487 @@
+{
+  "id": "quantifiers-plenty-of-a-great-deal-of-a-number-o",
+  "title": "Quantifiers: plenty of, a great deal of, a number of",
+  "level": "B2",
+  "cat": "Articles & determiners",
+  "summary": "Advanced quantifiers such as plenty of, a great deal of, a large number of and a large amount of express quantity precisely and in a more varied, often more formal, style.",
+  "teacher": [
+    "If you've ever written an essay and noticed that you used 'a lot of' six times in one paragraph, this lesson is for you. Examiners and professional readers love variety and precision. Saying 'a great deal of research', 'a significant number of participants' or 'plenty of opportunities' shows control of register, and it allows you to say exactly what you mean about quantity, not just 'big' or 'small'.",
+    "The first thing to check is the noun. Some quantifiers go only with plural countable nouns: 'a number of', 'a large number of', 'several', 'numerous', 'a majority of'. Others go only with uncountable nouns: 'a great deal of', 'a large amount of', 'a good deal of'. And some are flexible, working with both: 'plenty of', 'a lot of', 'lots of', 'a large quantity of'. Mixing these up is the most common error at this level.",
+    "Next, meaning and tone. 'Plenty of' means more than enough, and it is warm and fairly informal: 'Don't rush, we've got plenty of time.' 'A great deal of' is formal and suits academic or business writing: 'The project required a great deal of effort.' 'A number of' simply means several, and often sounds neutral and polite: 'A number of customers have complained.' Add adjectives to adjust strength: 'a small number of', 'a considerable amount of', 'a vast number of'.",
+    "Now agreement, which catches out even strong students. 'A number of' + plural noun takes a plural verb: 'A number of problems have arisen.' But 'the number of' refers to the figure itself and takes a singular verb: 'The number of students is rising.' Similarly, 'an amount of' + uncountable noun takes a singular verb: 'A large amount of money was stolen.' With 'plenty of' and 'a lot of', the verb agrees with the noun.",
+    "My advice is to build a personal 'quantity toolkit'. Choose two countable expressions, two uncountable ones and one flexible one, and use them in your next piece of writing. Swap one 'a lot of' for 'a significant number of' or 'a great deal of' and see how your style lifts instantly. You're working at an advanced level, and these choices will make you stand out."
+  ],
+  "uses": [
+    {
+      "t": "Plenty of (both types)",
+      "d": "More than enough; friendly and fairly informal.",
+      "e": "There's plenty of food, so invite your friends."
+    },
+    {
+      "t": "A great deal of (uncountable)",
+      "d": "A large amount; formal or written style.",
+      "e": "She has a great deal of experience in marketing."
+    },
+    {
+      "t": "A number of (plural countable)",
+      "d": "Several or quite a few; neutral and polite.",
+      "e": "A number of employees have asked for flexible hours."
+    },
+    {
+      "t": "A large / small amount of (uncountable)",
+      "d": "Precise quantity, common in reports.",
+      "e": "A small amount of sugar is fine for most people."
+    },
+    {
+      "t": "The number of (singular verb)",
+      "d": "Refers to the figure or total itself.",
+      "e": "The number of electric cars has doubled."
+    },
+    {
+      "t": "Numerous / a majority of",
+      "d": "Formal choices with plural nouns.",
+      "e": "Numerous studies support this conclusion."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "plenty of / a lot of + plural or uncountable; a number of + plural; a great deal of + uncountable",
+      "e": "A large number of tourists visit Khiva every spring."
+    },
+    {
+      "k": "-",
+      "f": "Negative verb + much/many, or a small number / amount of",
+      "e": "There wasn't a great deal of interest in the proposal."
+    },
+    {
+      "k": "?",
+      "f": "Is there plenty of ...? / Have a number of ... ?",
+      "e": "Is there plenty of parking near the venue?"
+    }
+  ],
+  "table": {
+    "head": [
+      "",
+      "Plural countable",
+      "Uncountable"
+    ],
+    "rows": [
+      [
+        "Both",
+        "plenty of / a lot of chances",
+        "plenty of / a lot of time"
+      ],
+      [
+        "Countable only",
+        "a (large) number of, several, numerous",
+        "—"
+      ],
+      [
+        "Uncountable only",
+        "—",
+        "a great deal of, a (large) amount of"
+      ],
+      [
+        "Verb with 'a ... of'",
+        "A number of people are ...",
+        "A great deal of money is ..."
+      ],
+      [
+        "The figure itself",
+        "The number of people is ...",
+        "The amount of money is ..."
+      ]
+    ]
+  },
+  "signals": [
+    "considerable",
+    "significant",
+    "vast",
+    "growing",
+    "relatively small",
+    "increasing"
+  ],
+  "examples": {
+    "pos": [
+      "We have plenty of time before the train leaves.",
+      "The new law has caused a great deal of debate.",
+      "A number of students have applied for the scholarship.",
+      "A large amount of plastic ends up in the ocean every year.",
+      "The number of remote workers has grown since 2020.",
+      "Numerous volunteers helped after the earthquake.",
+      "The company spent a considerable amount of money on training."
+    ],
+    "neg": [
+      "There wasn't a great deal of traffic on the way to the airport.",
+      "Only a small number of people didn't receive the email.",
+      "The report doesn't contain a large amount of new data.",
+      "There isn't a large amount of space here, so we'll need a bigger room.",
+      "A number of questions weren't answered at the meeting.",
+      "The number of visitors didn't increase this year.",
+      "We don't need a great deal of equipment for this experiment."
+    ],
+    "q": [
+      "Is there plenty of food for everyone?",
+      "Have a number of customers complained about the delay?",
+      "Does the job require a great deal of travel?",
+      "How has the number of applicants changed?",
+      "Was a large amount of money involved?",
+      "Are there plenty of seats on the evening flight?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "A great deal of people attended.",
+      "r": "A large number of people attended.",
+      "why": "A great deal of goes with uncountable nouns only."
+    },
+    {
+      "w": "A number of students has failed.",
+      "r": "A number of students have failed.",
+      "why": "A number of + plural noun takes a plural verb."
+    },
+    {
+      "w": "The number of cars are increasing.",
+      "r": "The number of cars is increasing.",
+      "why": "The number of refers to one figure: singular verb."
+    },
+    {
+      "w": "A large amount of tourists came.",
+      "r": "A large number of tourists came.",
+      "why": "Amount is for uncountable nouns; tourists are countable."
+    },
+    {
+      "w": "We have plenty time.",
+      "r": "We have plenty of time.",
+      "why": "Plenty needs of before a noun."
+    },
+    {
+      "w": "She has a great deal of experiences in finance.",
+      "r": "She has a great deal of experience in finance.",
+      "why": "Experience (skill) is uncountable."
+    },
+    {
+      "w": "A large number of money was stolen.",
+      "r": "A large amount of money was stolen.",
+      "why": "Money is uncountable: amount."
+    },
+    {
+      "w": "There are a plenty of opportunities.",
+      "r": "There are plenty of opportunities.",
+      "why": "Don't use a before plenty."
+    },
+    {
+      "w": "Numerous of studies show this.",
+      "r": "Numerous studies show this.",
+      "why": "Numerous goes directly before the noun."
+    },
+    {
+      "w": "A great deal of informations is available.",
+      "r": "A great deal of information is available.",
+      "why": "Information is uncountable: no -s."
+    },
+    {
+      "w": "A large amount of money were spent.",
+      "r": "A large amount of money was spent.",
+      "why": "An amount of + uncountable takes a singular verb."
+    },
+    {
+      "w": "The amount of people here is shocking.",
+      "r": "The number of people here is shocking.",
+      "why": "Use number with countable nouns."
+    },
+    {
+      "w": "A number of problem has appeared.",
+      "r": "A number of problems have appeared.",
+      "why": "A number of + plural noun + plural verb."
+    },
+    {
+      "w": "There is plenty of chairs.",
+      "r": "There are plenty of chairs.",
+      "why": "The verb agrees with chairs (plural)."
+    },
+    {
+      "w": "A great many of people agree.",
+      "r": "A great many people agree.",
+      "why": "A great many goes directly before the noun, without of."
+    },
+    {
+      "w": "Several of advice was helpful.",
+      "r": "Several pieces of advice were helpful.",
+      "why": "Several needs a plural countable noun."
+    },
+    {
+      "w": "We had a good deal of problems.",
+      "r": "We had a good number of problems.",
+      "why": "A good deal of is for uncountable nouns."
+    },
+    {
+      "w": "The majority of the money were wasted.",
+      "r": "Most of the money was wasted.",
+      "why": "Majority is best with countable plurals; money is uncountable."
+    },
+    {
+      "w": "A small number of research was done.",
+      "r": "A small amount of research was done.",
+      "why": "Research is uncountable."
+    },
+    {
+      "w": "Plenty of the time was left.",
+      "r": "Plenty of time was left.",
+      "why": "Plenty of normally takes the noun without the."
+    }
+  ],
+  "tips": [
+    "Number for things you count, amount and deal for things you can't.",
+    "A number of = plural verb; the number of = singular verb.",
+    "Plenty of means 'more than enough' and works with both noun types.",
+    "In essays, replace a lot of with a significant number of or a great deal of.",
+    "Adjust strength with adjectives: small, considerable, vast, growing."
+  ],
+  "compare": [
+    {
+      "a": "A number of students are absent.",
+      "b": "The number of students is 250.",
+      "n": "Several students (plural verb) versus the figure itself (singular verb)."
+    },
+    {
+      "a": "We have a lot of time.",
+      "b": "We have plenty of time.",
+      "n": "Plenty of adds the idea of 'more than enough'."
+    },
+    {
+      "a": "A large number of people",
+      "b": "A large amount of water",
+      "n": "Number for countable nouns; amount for uncountable nouns."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "The project needed ___ effort.",
+      "o": [
+        "a great deal of",
+        "a number of",
+        "many",
+        "several"
+      ],
+      "a": 0,
+      "why": "Effort is uncountable."
+    },
+    {
+      "q": "A number of complaints ___ been received.",
+      "o": [
+        "has",
+        "have",
+        "is",
+        "was"
+      ],
+      "a": 1,
+      "why": "A number of + plural takes a plural verb."
+    },
+    {
+      "q": "The number of unemployed people ___ falling.",
+      "o": [
+        "are",
+        "were",
+        "is",
+        "have"
+      ],
+      "a": 2,
+      "why": "The number of = the figure: singular."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "A large amount of people came.",
+        "A great deal of people came.",
+        "A large number of people came.",
+        "A large number of person came."
+      ],
+      "a": 2,
+      "why": "Number + countable plural."
+    },
+    {
+      "q": "Relax, we've got ___ time.",
+      "o": [
+        "plenty",
+        "plenty of",
+        "a plenty of",
+        "numerous"
+      ],
+      "a": 1,
+      "why": "Plenty of + noun."
+    },
+    {
+      "q": "___ studies have reached the same conclusion.",
+      "o": [
+        "A great deal of",
+        "Much",
+        "A large amount of",
+        "Numerous"
+      ],
+      "a": 3,
+      "why": "Studies are countable."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "A large amount of money was lost.",
+        "A large amount of money were lost.",
+        "A large number of money was lost.",
+        "A large number of moneys were lost."
+      ],
+      "a": 0,
+      "why": "Amount + uncountable + singular verb."
+    },
+    {
+      "q": "She has ___ knowledge of Asian history.",
+      "o": [
+        "a number of",
+        "numerous",
+        "a great deal of",
+        "several"
+      ],
+      "a": 2,
+      "why": "Knowledge is uncountable."
+    },
+    {
+      "q": "There ___ plenty of seats at the back.",
+      "o": [
+        "is",
+        "are",
+        "was",
+        "has"
+      ],
+      "a": 1,
+      "why": "Seats are plural."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "A great many of people voted.",
+        "A great many people voted.",
+        "A great much people voted.",
+        "A great deal people voted."
+      ],
+      "a": 1,
+      "why": "A great many + plural noun, without of."
+    },
+    {
+      "q": "Only a small ___ of research has been done on this topic.",
+      "o": [
+        "amount",
+        "number",
+        "many",
+        "few"
+      ],
+      "a": 0,
+      "why": "Research is uncountable."
+    },
+    {
+      "q": "There ___ plenty of information online.",
+      "o": [
+        "are",
+        "were",
+        "is",
+        "have"
+      ],
+      "a": 2,
+      "why": "Information is uncountable: singular."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "The amount of cars has doubled.",
+        "The number of car has doubled.",
+        "The number of cars have doubled.",
+        "The number of cars has doubled."
+      ],
+      "a": 3,
+      "why": "The number of + plural noun + singular verb."
+    },
+    {
+      "q": "Which quantifier works with BOTH countable and uncountable nouns?",
+      "o": [
+        "a number of",
+        "a great deal of",
+        "plenty of",
+        "numerous"
+      ],
+      "a": 2,
+      "why": "Plenty of works with both."
+    },
+    {
+      "q": "We received a large ___ of applications.",
+      "o": [
+        "deal",
+        "amount",
+        "much",
+        "number"
+      ],
+      "a": 3,
+      "why": "Applications are countable."
+    },
+    {
+      "q": "Which sentence is the most formal?",
+      "o": [
+        "There's loads of stuff to do.",
+        "There's tons of work.",
+        "There's a great deal of work to be done.",
+        "There's lots of work."
+      ],
+      "a": 2,
+      "why": "A great deal of is formal."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "We have plenty time.",
+        "We have a plenty of time.",
+        "We have plenty of time.",
+        "We have plenties of time."
+      ],
+      "a": 2,
+      "why": "Plenty of + noun, no a."
+    },
+    {
+      "q": "___ employees have signed the petition.",
+      "o": [
+        "A number of",
+        "A great deal of",
+        "A large amount of",
+        "Much"
+      ],
+      "a": 0,
+      "why": "Employees are countable."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "A great deal of experiences is needed.",
+        "A great deal of experience is needed.",
+        "A great deal of experience are needed.",
+        "A great number of experience is needed."
+      ],
+      "a": 1,
+      "why": "Experience (skill) is uncountable: singular."
+    },
+    {
+      "q": "The number of tourists visiting the city ___ risen sharply.",
+      "o": [
+        "have",
+        "are",
+        "were",
+        "has"
+      ],
+      "a": 3,
+      "why": "The number of = singular verb."
+    }
+  ],
+  "video": {
+    "hook": "Still writing 'a lot of' in every sentence? Let's upgrade your quantity words to expert level!",
+    "story": "Imagine a bakery. The baker counts loaves: 'A large number of loaves.' He can't count flour, so he says, 'A great deal of flour.' His happy customer, seeing shelves full of both, smiles: 'Plenty of bread, plenty of flour!' Then the accountant arrives, points at one figure on the board and says, 'The number of loaves IS 500.' One figure, one verb.",
+    "mnemonic": "Count it? Number. Pour it? Amount or deal. Plenty? Plenty works for every meal.",
+    "outro": "Number for countables, amount and deal for uncountables, plenty for both. A number of ARE; the number of IS."
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "id": "were-to-if-it-were-not-for-but-for",
+  "title": "Were to / if it were not for / but for",
+  "level": "C1",
+  "cat": "Conditionals",
+  "summary": "If + were to imagines unlikely future events, while 'if it were not for' and 'but for' show that one thing alone prevents a different situation.",
+  "teacher": [
+    "Think about the people and things that make your life work. Maybe it's your mum, your morning coffee or the scholarship that pays your fees. To say how important they are, English gives you a beautiful structure: 'If it weren't for my mum, I would never have finished university.' And when you want to imagine something very unlikely, like your boss suddenly resigning, you can say, 'If she were to resign tomorrow, chaos would follow.' These are the tools of persuasive, thoughtful English.",
+    "Let's take the meanings one by one. 'If + subject + were to + verb' describes a hypothetical future action, often unlikely or said very carefully: 'If prices were to fall, we'd buy a house.' It can also make a suggestion sound gentle: 'If you were to move your desk, you'd get more light.' 'If it were not for + noun' means 'without this thing, the situation would be different now'. 'If it had not been for + noun' does the same for the past. 'But for + noun' is a short, formal version of both.",
+    "Here is how to build them. Were to: If + subject + were to + base verb, + would + base verb. 'If the train were to break down, we'd be late.' If it were not for: If it weren't for + noun or -ing, + would + base verb. 'If it weren't for the traffic, I'd be home by now.' Past version: If it hadn't been for + noun, + would have + participle. 'If it hadn't been for the map, we'd have got lost.' But for: But for + noun, + would or would have. 'But for your help, I would have failed.'",
+    "Now the fine details. After 'but for' you need a noun or noun phrase, never a full clause: 'But for the rain' is correct, 'But for it rained' is not. 'Were to' is used for actions, not usually for states such as 'know' or 'like'. In formal writing, these structures invert neatly: 'Were it not for', 'Had it not been for', 'Were prices to fall'. In speech, 'weren't' and 'wasn't' are both heard after 'if it', but 'weren't' is the standard choice. Finally, keep the result clause in a normal second or third conditional form.",
+    "Try this exercise tonight: write three sentences beginning 'If it weren't for...' about people or things you are grateful for. It's grammar practice, but it's also a lovely way to think about your life. Once these structures feel natural, your essays and speaking answers will sound noticeably more sophisticated."
+  ],
+  "uses": [
+    {"t": "Unlikely or imaginary future action", "d": "If + subject + were to + base verb.", "e": "If an asteroid were to hit the Earth, life would change forever."},
+    {"t": "Polite or tentative suggestion", "d": "Were to makes advice softer and more careful.", "e": "If you were to call them directly, they might respond faster."},
+    {"t": "One thing prevents a different present situation", "d": "If it weren't for + noun + would + base verb.", "e": "If it weren't for my glasses, I couldn't read a thing."},
+    {"t": "One thing changed a past outcome", "d": "If it hadn't been for + noun + would have + participle.", "e": "If it hadn't been for the firefighters, the whole building would have burned down."},
+    {"t": "But for (formal short form)", "d": "But for + noun works for both present and past.", "e": "But for the delay, we would have arrived on time."}
+  ],
+  "forms": [
+    {"k": "+", "f": "If + subject + were to + base verb, ... would + base verb / If it weren't for + noun, ... would + verb", "e": "If it weren't for online banking, I'd waste hours in queues."},
+    {"k": "-", "f": "If + subject + were not to + base verb / But for + noun, ... would not + verb", "e": "But for the volunteers, the festival wouldn't happen."},
+    {"k": "?", "f": "What would happen if + subject + were to + verb? / Would ... if it weren't for ...?", "e": "What would you do if you were to lose your job?"}
+  ],
+  "table": {
+    "head": ["", "Present / future result", "Past result"],
+    "rows": [
+      ["were to", "If he were to leave, we'd be lost.", "(not used)"],
+      ["if it were not for", "If it weren't for you, I'd be alone.", "If it hadn't been for you, I'd have failed."],
+      ["inverted", "Were it not for you, I'd be alone.", "Had it not been for you, I'd have failed."],
+      ["but for", "But for you, I'd be alone.", "But for you, I'd have failed."]
+    ]
+  },
+  "signals": ["were to", "if it weren't for", "if it hadn't been for", "but for", "were it not for", "had it not been for", "without"],
+  "examples": {
+    "pos": [
+      "If the company were to relocate, I would have to find a new job.",
+      "If it weren't for my sister, I would never have tried rock climbing.",
+      "If it hadn't been for the seat belt, he would have been seriously injured.",
+      "But for the generous donation, the library would have closed.",
+      "If you were to apologise, I'm sure she would forgive you.",
+      "Were it not for the noise, this would be the perfect flat.",
+      "If it weren't for coffee, I'd never survive Monday mornings."
+    ],
+    "neg": [
+      "If the weather were not to improve, the race would be cancelled.",
+      "If it weren't for the subtitles, I wouldn't understand the film.",
+      "If it hadn't been for your reminder, I wouldn't have paid the bill.",
+      "But for her quick thinking, nobody would have noticed the fire.",
+      "If prices were to rise again, many families couldn't cope.",
+      "Had it not been for the snow, the trains wouldn't have stopped.",
+      "If it weren't for the deadline, I wouldn't be working this late."
+    ],
+    "q": [
+      "What would you do if you were to win a million pounds?",
+      "If it weren't for the internet, how would you study?",
+      "Where would we be if it hadn't been for their support?",
+      "If the boss were to offer you a promotion, would you accept?",
+      "But for the rain, would the match have finished?",
+      "How would people communicate if mobile phones were to disappear?"
+    ]
+  },
+  "mistakes": [
+    {"w": "If he was to leave, we'd struggle.", "r": "If he were to leave, we'd struggle.", "why": "Standard and formal English uses were to for all persons."},
+    {"w": "If it isn't for my dad, I'd be lost.", "r": "If it weren't for my dad, I'd be lost.", "why": "This unreal structure needs weren't, not isn't."},
+    {"w": "But for it rained, we would have won.", "r": "But for the rain, we would have won.", "why": "But for is followed by a noun, not a clause."},
+    {"w": "If it weren't for your help, I would have failed last year.", "r": "If it hadn't been for your help, I would have failed last year.", "why": "For a past result, use hadn't been for."},
+    {"w": "If she were to resigns, we'd panic.", "r": "If she were to resign, we'd panic.", "why": "After to, use the base verb."},
+    {"w": "If it weren't to the rain, we'd go out.", "r": "If it weren't for the rain, we'd go out.", "why": "The fixed phrase uses for, not to."},
+    {"w": "If you were to call her, she will answer.", "r": "If you were to call her, she would answer.", "why": "The result clause needs would."},
+    {"w": "If it hadn't been for the map, we would get lost.", "r": "If it hadn't been for the map, we would have got lost.", "why": "A past result needs would have + participle."},
+    {"w": "Weren't it for you, I'd give up.", "r": "Were it not for you, I'd give up.", "why": "Inverted negatives are not contracted."},
+    {"w": "Hadn't it been for the guide, we'd have died.", "r": "Had it not been for the guide, we'd have died.", "why": "Use Had it not been for, without contraction."},
+    {"w": "If I were to know the answer, I'd tell you.", "r": "If I knew the answer, I'd tell you.", "why": "Were to is for actions, not states like know."},
+    {"w": "But for your helping me, I'd have failed.", "r": "But for your help, I'd have failed.", "why": "A simple noun after but for is more natural and correct here."},
+    {"w": "If it weren't for him, I'd have never met my wife.", "r": "If it hadn't been for him, I'd never have met my wife.", "why": "A past event needs hadn't been for, and never goes after would."},
+    {"w": "If they were to raising prices, sales would fall.", "r": "If they were to raise prices, sales would fall.", "why": "Were to + base verb, not -ing."},
+    {"w": "If it were not for the traffic, I am home now.", "r": "If it were not for the traffic, I would be home now.", "why": "The result clause needs would + verb."},
+    {"w": "If were it not for you, I'd be lonely.", "r": "Were it not for you, I'd be lonely.", "why": "When you invert, delete if."},
+    {"w": "But for the storm, the ship would arrive yesterday.", "r": "But for the storm, the ship would have arrived yesterday.", "why": "Yesterday needs would have + participle."},
+    {"w": "If it wouldn't be for you, I'd quit.", "r": "If it weren't for you, I'd quit.", "why": "Never use would in the if-clause."},
+    {"w": "If the economy were to collapsed, millions would suffer.", "r": "If the economy were to collapse, millions would suffer.", "why": "Use the base verb after to."},
+    {"w": "If it weren't for she, I'd be lost.", "r": "If it weren't for her, I'd be lost.", "why": "After for, use an object pronoun."}
+  ],
+  "tips": [
+    "Were to = a 'what if' button for unlikely future actions: If aliens were to land...",
+    "If it weren't for X = X is the hero of the present situation.",
+    "If it hadn't been for X = X was the hero of a past situation.",
+    "But for is the short formal twin: always follow it with a noun.",
+    "To impress an examiner, invert: Were it not for... / Had it not been for..."
+  ],
+  "compare": [
+    {"a": "If it weren't for you, I'd be lost.", "b": "If it hadn't been for you, I'd have been lost.", "n": "Present situation versus a past situation."},
+    {"a": "If prices rose, we'd sell.", "b": "If prices were to rise, we'd sell.", "n": "Were to sounds more hypothetical, formal or unlikely."},
+    {"a": "But for the rain, we'd have won.", "b": "Without the rain, we'd have won.", "n": "Same meaning; but for is more formal, without is everyday."}
+  ],
+  "quiz": [
+    {"q": "If the CEO ___ resign, the shares would fall.", "o": ["were to", "was", "will", "had"], "a": 0, "why": "If + subject + were to + base verb for an unlikely future action."},
+    {"q": "If it ___ for my teacher, I'd never have loved maths.", "o": ["weren't", "isn't", "hadn't been", "wasn't being"], "a": 2, "why": "A past result needs hadn't been for."},
+    {"q": "___ for the lifeguard, the boy would have drowned.", "o": ["Except", "But", "Without", "Unless"], "a": 1, "why": "But for + noun is the fixed formal phrase."},
+    {"q": "If it weren't for the noise, I ___ this flat.", "o": ["will love", "would have loved", "love", "would love"], "a": 3, "why": "Present unreal result: would + base verb."},
+    {"q": "Which sentence is correct?", "o": ["But for it was late, we'd stay.", "But for the late hour, we'd stay.", "But for being late, we stay.", "But for late, we'd stay."], "a": 1, "why": "But for + noun phrase."},
+    {"q": "If you ___ move to Canada, would you miss home?", "o": ["were to", "are to", "will", "had to"], "a": 0, "why": "Hypothetical future: were to."},
+    {"q": "___ it not for the tourists, the town would be empty.", "o": ["Had", "Should", "Were", "If"], "a": 2, "why": "Inverted present form: Were it not for."},
+    {"q": "Had it not ___ for the alarm, we'd have overslept.", "o": ["be", "were", "being", "been"], "a": 3, "why": "Had it not been for."},
+    {"q": "Which sentence is NOT natural?", "o": ["If I were to know the answer, I'd say.", "If he were to call, I'd answer.", "If it were to snow, we'd stay in.", "If they were to win, we'd celebrate."], "a": 0, "why": "Were to is not normally used with state verbs like know."},
+    {"q": "If it weren't for ___, I wouldn't have a job.", "o": ["he", "his", "him", "himself"], "a": 2, "why": "Object pronoun after for."},
+    {"q": "But for the bad weather, the flight ___ on time yesterday.", "o": ["would land", "would have landed", "will land", "landed"], "a": 1, "why": "Past result: would have + participle."},
+    {"q": "If the bridge were to ___, the village would be cut off.", "o": ["collapsed", "collapsing", "collapses", "collapse"], "a": 3, "why": "Base verb after were to."},
+    {"q": "Which phrase means 'without'?", "o": ["but for", "as for", "for all", "for once"], "a": 0, "why": "But for = without (formal)."},
+    {"q": "If it ___ for my phone's GPS, I'd be lost right now.", "o": ["hadn't been", "weren't", "won't be", "wouldn't be"], "a": 1, "why": "Right now = present: weren't for."},
+    {"q": "Which sentence is correct?", "o": ["Weren't it for you, I'd quit.", "If were it not for you, I'd quit.", "Were it not for you, I'd quit.", "Were not it for you, I'd quit."], "a": 2, "why": "Inversion without contraction and without if."},
+    {"q": "If you were to ___ the manager, she might listen.", "o": ["emailed", "emailing", "emails", "email"], "a": 3, "why": "Base verb after were to."},
+    {"q": "If it hadn't been for the vaccine, millions ___.", "o": ["would have died", "would die", "will die", "had died"], "a": 0, "why": "Third conditional result."},
+    {"q": "What does 'If it weren't for the rain' suggest?", "o": ["It isn't raining.", "The rain is the only problem.", "It will rain soon.", "The rain stopped yesterday."], "a": 1, "why": "It shows the rain alone prevents a different situation."},
+    {"q": "___ the government to ban plastic bags, shops would adapt.", "o": ["If", "Had", "Should", "Were"], "a": 3, "why": "Inverted were to: Were + subject + to-infinitive."},
+    {"q": "If it weren't for the scholarship, she ___ afford university.", "o": ["can't", "couldn't", "couldn't have", "won't"], "a": 1, "why": "Present unreal result: could/couldn't + base verb."}
+  ],
+  "video": {
+    "hook": "Who is the secret hero of your life? English has a special sentence just to thank them.",
+    "story": "Lena's laptop dies the night before her thesis deadline. Her neighbour, a quiet old man called Arthur, lends her his ancient computer. Next morning, she submits at 8:59. At graduation she says: 'If it hadn't been for Arthur, I would have failed.' Arthur just smiles: 'And if you were to need it again, the computer's still here.'",
+    "mnemonic": "But for the hero, the story would be zero.",
+    "outro": "Were to imagines tomorrow. If it weren't for and but for thank your heroes."
+  }
+}

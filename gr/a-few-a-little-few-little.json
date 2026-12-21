@@ -1,0 +1,125 @@
+{
+  "id": "a-few-a-little-few-little",
+  "title": "A few / a little / few / little",
+  "level": "A2",
+  "cat": "Articles & determiners",
+  "summary": "A few and few go with plural countable nouns, a little and little with uncountable nouns; with 'a' the meaning is positive (some), without 'a' it is negative (not enough).",
+  "teacher": [
+    "Imagine two friends after a long trip. One says, 'I have a little money left, so let's get coffee!' The other says, 'I have little money left, so I can't.' They might have almost the same amount, but their feelings are completely different. That is the magic of 'a few' and 'a little' versus 'few' and 'little'. One small letter, 'a', turns a glass half empty into a glass half full.",
+    "Let's sort the nouns first. 'A few' and 'few' go with plural countable nouns: a few friends, few people, a few minutes. 'A little' and 'little' go with uncountable nouns: a little sugar, little time, a little patience. This is the same split as 'many' and 'much': if you can count it, think 'few'; if you can't, think 'little'.",
+    "Now the meaning. With 'a', the idea is positive: a small amount, but enough. 'I've got a few friends in London' means you have some friends there, which is good. Without 'a', the idea is negative: not enough, almost none. 'Few people came to the meeting' means the organiser was disappointed. 'There's little hope' means the situation looks bad.",
+    "In everyday conversation, 'few' and 'little' without 'a' can sound quite formal. Native speakers often say 'not many' or 'not much' instead: 'Not many people came', 'We don't have much time'. You'll see 'few' and 'little' more in writing, news and essays. Also remember useful phrases: 'quite a few' means quite a lot, and 'only a few' or 'only a little' stresses a small number.",
+    "Here's my tip: when you choose, ask two questions. Can I count it? That decides few or little. Am I feeling positive or negative? That decides whether to add 'a'. Practise by describing your week: 'I had a few good days and a little free time.' You'll be surprised how quickly this becomes natural. Keep it up!"
+  ],
+  "uses": [
+    {"t": "A few + plural noun (positive)", "d": "A small number, but enough.", "e": "I've got a few ideas for the presentation."},
+    {"t": "A little + uncountable noun (positive)", "d": "A small amount, but enough.", "e": "Add a little salt to the soup."},
+    {"t": "Few + plural noun (negative)", "d": "Not many, not as many as hoped.", "e": "Few tourists visit the town in winter."},
+    {"t": "Little + uncountable noun (negative)", "d": "Not much, almost none.", "e": "There's little chance of rain today."},
+    {"t": "Quite a few / only a few", "d": "Fixed phrases: quite a lot / a very small number.", "e": "Quite a few of my classmates live in dorms."}
+  ],
+  "forms": [
+    {"k": "+", "f": "a few + plural noun / a little + uncountable noun", "e": "We stayed in Bukhara for a few days."},
+    {"k": "-", "f": "few + plural noun / little + uncountable noun (or not many / not much)", "e": "Few people know the answer to this question."},
+    {"k": "?", "f": "Question + a few / a little + noun?", "e": "Could you give me a little help with this box?"}
+  ],
+  "table": {
+    "head": ["", "Countable (plural)", "Uncountable"],
+    "rows": [
+      ["Positive: some, enough", "a few friends", "a little money"],
+      ["Negative: not enough", "few friends", "little money"],
+      ["Everyday negative", "not many friends", "not much money"],
+      ["Quite a lot", "quite a few friends", "quite a bit of money"]
+    ]
+  },
+  "signals": ["only", "quite", "very few / very little", "just a few", "a little bit"],
+  "examples": {
+    "pos": [
+      "I need a few minutes to finish this email.",
+      "She speaks a little Chinese.",
+      "We invited a few neighbours for dinner.",
+      "There's a little cake left if you want it.",
+      "He has a few close friends he can always trust.",
+      "Can you wait a little longer? I'm almost ready.",
+      "Quite a few students passed the exam with top marks."
+    ],
+    "neg": [
+      "Few people understood the professor's joke.",
+      "There is little evidence for that theory.",
+      "Very few shops are open after ten.",
+      "He showed little interest in the project.",
+      "We had little time to prepare, so the result wasn't perfect.",
+      "Not many people know about this café.",
+      "There isn't much food left, only a little bread."
+    ],
+    "q": [
+      "Can I ask you a few questions?",
+      "Would you like a little more tea?",
+      "Have you got a few minutes to talk?",
+      "Could you speak a little more slowly, please?",
+      "Do you know a few good places to eat around here?",
+      "Is there a little space in your bag for my phone?"
+    ]
+  },
+  "mistakes": [
+    {"w": "I have a little friends in Paris.", "r": "I have a few friends in Paris.", "why": "Friends are countable: a few."},
+    {"w": "Can I have a few milk?", "r": "Can I have a little milk?", "why": "Milk is uncountable: a little."},
+    {"w": "Few people came, so the party was great and busy.", "r": "A lot of people came, so the party was great and busy.", "why": "Few means not enough; it doesn't fit a busy party."},
+    {"w": "Don't worry, we have little time, so let's have a coffee.", "r": "Don't worry, we have a little time, so let's have a coffee.", "why": "Positive meaning (enough) needs a little."},
+    {"w": "I know a few English.", "r": "I know a little English.", "why": "Languages are uncountable: a little."},
+    {"w": "There are a few water in the bottle.", "r": "There is a little water in the bottle.", "why": "Water is uncountable: a little and is."},
+    {"w": "She has a little problems at work.", "r": "She has a few problems at work.", "why": "Problems are countable: a few."},
+    {"w": "Wait a few, please.", "r": "Wait a little, please.", "why": "Without a noun, we say wait a little (or wait a moment)."},
+    {"w": "I bought a few bread.", "r": "I bought a little bread.", "why": "Bread is uncountable."},
+    {"w": "We have few time before the train.", "r": "We have little time before the train.", "why": "Time is uncountable: little."},
+    {"w": "He has little friends, so he feels lonely.", "r": "He has few friends, so he feels lonely.", "why": "Friends are countable: few."},
+    {"w": "A few people knows the truth.", "r": "A few people know the truth.", "why": "People is plural: know."},
+    {"w": "Add a few sugar to the tea.", "r": "Add a little sugar to the tea.", "why": "Sugar is uncountable."},
+    {"w": "I'll be there in a little minutes.", "r": "I'll be there in a few minutes.", "why": "Minutes are countable."},
+    {"w": "She speaks few English, but she can order food.", "r": "She speaks a little English, so she can order food.", "why": "Positive ability needs a little with uncountable English."},
+    {"w": "There's a little hope, sadly; the team will probably lose.", "r": "There's little hope, sadly; the team will probably lose.", "why": "Negative meaning: little without a."},
+    {"w": "I've visited a few country in Europe.", "r": "I've visited a few countries in Europe.", "why": "A few needs a plural noun."},
+    {"w": "Quite few people came; the room was full.", "r": "Quite a few people came; the room was full.", "why": "Quite a few means quite a lot."},
+    {"w": "Can you give me a few advice?", "r": "Can you give me a little advice?", "why": "Advice is uncountable."},
+    {"w": "Very a few students failed.", "r": "Very few students failed.", "why": "Use very few, not very a few."}
+  ],
+  "tips": [
+    "Count it? Few. Can't count it? Little.",
+    "With 'a' the glass is half full (positive); without 'a' it's half empty (negative).",
+    "In conversation, 'not many' and 'not much' often replace few and little.",
+    "Quite a few = quite a lot. It sounds small but it means many!"
+  ],
+  "compare": [
+    {"a": "I have a few friends here.", "b": "I have few friends here.", "n": "Some friends, I'm fine versus not enough friends, I'm lonely."},
+    {"a": "There's a little time left.", "b": "There's little time left.", "n": "Enough time to do something versus we must hurry."},
+    {"a": "A few people came.", "b": "Quite a few people came.", "n": "A small number versus a fairly large number."}
+  ],
+  "quiz": [
+    {"q": "I need ___ eggs for this recipe.", "o": ["a little", "a few", "little", "much"], "a": 1, "why": "Eggs are countable; positive meaning."},
+    {"q": "Could I have ___ milk in my coffee?", "o": ["a few", "few", "a little", "many"], "a": 2, "why": "Milk is uncountable; a request."},
+    {"q": "___ people came to the meeting, so it was cancelled.", "o": ["Few", "A few", "A little", "Little"], "a": 0, "why": "Negative meaning: not enough people."},
+    {"q": "There's ___ hope of finding the lost keys now.", "o": ["a few", "few", "many", "little"], "a": 3, "why": "Negative meaning; hope is uncountable."},
+    {"q": "Which sentence is correct?", "o": ["She speaks a few Spanish.", "She speaks a little Spanish.", "She speaks few Spanishes.", "She speaks a little Spanishes."], "a": 1, "why": "Languages are uncountable."},
+    {"q": "I'll call you back in ___ minutes.", "o": ["a little", "little", "a few", "much"], "a": 2, "why": "Minutes are countable."},
+    {"q": "Don't worry, we still have ___ time. Let's have a snack.", "o": ["a little", "little", "few", "a few"], "a": 0, "why": "Positive: there is enough time."},
+    {"q": "Which sentence is correct?", "o": ["Quite few students passed; most of them did.", "Quite a few students passed.", "Quite a little students passed.", "Quite little students passed."], "a": 1, "why": "Quite a few = quite a lot."},
+    {"q": "He was lonely because he had ___ friends.", "o": ["a few", "a little", "little", "few"], "a": 3, "why": "Negative meaning; friends are countable."},
+    {"q": "Add ___ salt, but not too much.", "o": ["a few", "a little", "few", "many"], "a": 1, "why": "Salt is uncountable."},
+    {"q": "Which sentence is correct?", "o": ["I have a few money.", "I have a little money.", "I have few moneys.", "I have a little moneys."], "a": 1, "why": "Money is uncountable."},
+    {"q": "There were ___ cars on the road, so we arrived early.", "o": ["little", "a little", "few", "much"], "a": 2, "why": "Not many cars (countable), which helped."},
+    {"q": "Can you wait ___ longer?", "o": ["a little", "a few", "few", "many"], "a": 0, "why": "With an adjective/adverb like longer: a little."},
+    {"q": "Which word goes with 'advice'?", "o": ["a few", "few", "many", "a little"], "a": 3, "why": "Advice is uncountable."},
+    {"q": "We visited ___ museums in Rome.", "o": ["a little", "a few", "little", "much"], "a": 1, "why": "Museums are countable; positive."},
+    {"q": "There is ___ evidence to support his claim, so nobody believes him.", "o": ["a few", "few", "a little", "little"], "a": 3, "why": "Negative meaning; evidence is uncountable."},
+    {"q": "Which sentence is correct?", "o": ["Very few people know this.", "Very a few people know this.", "Very little people know this.", "Very a little people know this."], "a": 0, "why": "Very few + countable plural."},
+    {"q": "I've got ___ questions for you.", "o": ["a few", "a little", "little", "much"], "a": 0, "why": "Questions are countable."},
+    {"q": "Which sentence has a NEGATIVE meaning?", "o": ["I have a few ideas.", "There's a little juice left.", "Few students did the homework.", "I know a few people here."], "a": 2, "why": "Few without a = not enough."},
+    {"q": "She drank ___ water and felt better.", "o": ["a few", "few", "a little", "many"], "a": 2, "why": "Water is uncountable; positive result."}
+  ],
+  "video": {
+    "hook": "Is your glass half full or half empty? In English, one tiny 'a' tells everyone how you feel!",
+    "story": "Two pirates find a treasure chest. Captain Happy looks inside and shouts, 'A few coins and a little gold! We're rich enough for a party!' Captain Gloomy looks at the very same chest and sighs, 'Few coins, little gold. We're doomed.' Same treasure, different mood. The only difference? Captain Happy carries the magic letter 'a'.",
+    "mnemonic": "Add an 'a' and the day's okay; take it away, a cloudy day.",
+    "outro": "Few and a few for countables, little and a little for uncountables. The 'a' adds the sunshine."
+  }
+}

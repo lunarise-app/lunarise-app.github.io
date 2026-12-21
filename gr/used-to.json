@@ -1,0 +1,126 @@
+{
+  "id": "used-to",
+  "title": "Used to",
+  "level": "A2",
+  "cat": "Tenses",
+  "summary": "Used to + base verb talks about past habits and past states that are no longer true: I used to live in a village, but now I live in the city.",
+  "teacher": [
+    "Have you ever looked at an old photo and laughed? Long hair, strange clothes, a different city. When you describe that old life, English gives you a perfect little tool: used to. 'I used to have long hair.' 'We used to live by the sea.' With two short words you tell the listener two things at once: this was true in the past, and it is not true now.",
+    "So what does it mean? Used to describes past habits, things you did again and again: 'I used to play football every weekend.' It also describes past states, situations that lasted for a time: 'My grandfather used to own a small shop.' In both cases there is a hidden message: the habit or the situation has stopped. If you still do it, don't use used to.",
+    "Building it is simple. In positive sentences, use used to + the base verb for every person: 'I used to', 'she used to', 'they used to'. It never changes. For negatives and questions, we bring in did, and then the -d disappears: 'I didn't use to like vegetables.' 'Did you use to walk to school?' This is just like the Past Simple: once did appears, the verb goes back to its base form.",
+    "Now the tricky points. First, used to has no present form, so 'I use to get up early' is wrong; for a present habit just say 'I usually get up early.' Second, don't use it for a single event or for an exact number of times: 'I went to Paris three times', not 'I used to go to Paris three times.' Third, in speech the 'd' and 't' join together, so 'used to' sounds like 'yoosta'. Don't let that confuse your spelling!",
+    "Here is a challenge for you: think of five things you used to do as a child and say them out loud. 'I used to watch cartoons every morning. I used to hate broccoli.' Then add how things are now: 'but now I love it.' That contrast between then and now is exactly how natives use this structure. You'll be surprised how often it comes up in conversation."
+  ],
+  "uses": [
+    {"t": "Past habits", "d": "Actions you repeated in the past but don't do now.", "e": "I used to cycle to work, but now I take the metro."},
+    {"t": "Past states", "d": "Situations or feelings that were true for a period and have changed.", "e": "She used to be very shy at school."},
+    {"t": "Past possessions and places", "d": "Things you had or places you lived in before.", "e": "We used to have a big dog called Max."},
+    {"t": "Contrasting past and present", "d": "Showing how life has changed over time.", "e": "This town used to be quiet; now it's full of tourists."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Subject + used to + base verb", "e": "My dad used to work as a taxi driver."},
+    {"k": "-", "f": "Subject + didn't use to + base verb (or: never used to)", "e": "I didn't use to drink coffee."},
+    {"k": "?", "f": "Did + subject + use to + base verb?", "e": "Did you use to live in Samarkand?"}
+  ],
+  "table": {
+    "head": ["", "Form", "Example"],
+    "rows": [
+      ["+", "used to + verb", "I used to play the guitar."],
+      ["-", "didn't use to + verb", "He didn't use to like fish."],
+      ["?", "Did ... use to + verb?", "Did they use to argue?"],
+      ["Short answer", "Yes, I did. / No, I didn't.", "Yes, they did."],
+      ["Present habit", "usually + present simple", "I usually play on Fridays."]
+    ]
+  },
+  "signals": ["when I was a child", "as a teenager", "years ago", "in the past", "before", "at school", "any more", "no longer", "but now"],
+  "examples": {
+    "pos": [
+      "I used to spend every summer at my grandparents' house.",
+      "My sister used to have bright pink hair.",
+      "We used to write letters instead of sending messages.",
+      "He used to be afraid of the dark.",
+      "There used to be a cinema on this street.",
+      "They used to argue a lot, but now they're best friends.",
+      "My mum used to read me a story every night."
+    ],
+    "neg": [
+      "I didn't use to like spicy food.",
+      "She didn't use to wear glasses.",
+      "We didn't use to have a car when I was little.",
+      "My brother never used to help with the cooking.",
+      "People didn't use to carry phones everywhere.",
+      "He didn't use to be so confident.",
+      "This area didn't use to be so expensive."
+    ],
+    "q": [
+      "Did you use to play any sports at school?",
+      "What did you use to do at the weekends?",
+      "Did your parents use to be strict?",
+      "Where did you use to live before you moved here?",
+      "Did he use to work for a bank?",
+      "What kind of music did you use to listen to?"
+    ]
+  },
+  "mistakes": [
+    {"w": "I use to play tennis when I was young.", "r": "I used to play tennis when I was young.", "why": "In positive sentences the form is always used to, with -d."},
+    {"w": "I didn't used to like coffee.", "r": "I didn't use to like coffee.", "why": "After didn't, drop the -d: use to."},
+    {"w": "Did you used to live here?", "r": "Did you use to live here?", "why": "After did, use the base form: use to."},
+    {"w": "I use to get up at seven every day.", "r": "I usually get up at seven every day.", "why": "Used to has no present form; use usually + present simple."},
+    {"w": "She used to went to the gym.", "r": "She used to go to the gym.", "why": "Used to is followed by the base verb."},
+    {"w": "He used to playing chess.", "r": "He used to play chess.", "why": "Use the base verb, not the -ing form, after used to."},
+    {"w": "I used to go to London three times.", "r": "I went to London three times.", "why": "For an exact number of times, use the Past Simple."},
+    {"w": "Last Monday I used to have a meeting.", "r": "Last Monday I had a meeting.", "why": "A single past event needs the Past Simple, not used to."},
+    {"w": "You used to live in Bukhara?", "r": "Did you use to live in Bukhara?", "why": "Questions need did before the subject."},
+    {"w": "Where you used to work?", "r": "Where did you use to work?", "why": "Wh- questions need did + subject + use to."},
+    {"w": "She uses to wear a uniform.", "r": "She used to wear a uniform.", "why": "There is no 'uses to'; used to never changes."},
+    {"w": "I used to living in Spain for two years.", "r": "I lived in Spain for two years.", "why": "For a finished period with a length, use the Past Simple."},
+    {"w": "They didn't used to have the internet.", "r": "They didn't use to have the internet.", "why": "Didn't + use to, without -d."},
+    {"w": "There use to be a park here.", "r": "There used to be a park here.", "why": "Positive form needs used to."},
+    {"w": "I wasn't use to eat meat.", "r": "I didn't use to eat meat.", "why": "The negative of used to is didn't use to, not wasn't."},
+    {"w": "Did she used to be a teacher?", "r": "Did she use to be a teacher?", "why": "Did already shows the past, so use use to."},
+    {"w": "I am used to play the piano as a child.", "r": "I used to play the piano as a child.", "why": "Don't add am; 'be used to' has a different meaning."},
+    {"w": "He used to went fishing with his dad.", "r": "He used to go fishing with his dad.", "why": "Only the base verb follows used to."},
+    {"w": "We used to living near the beach.", "r": "We used to live near the beach.", "why": "Base verb after used to, not -ing."},
+    {"w": "My father use to smoke, but he stopped.", "r": "My father used to smoke, but he stopped.", "why": "Use used to with -d in the positive form."}
+  ],
+  "tips": [
+    "Think 'then, not now': if it was true then but isn't now, used to is perfect.",
+    "Did steals the -d: I used to, but I didn't use to / Did you use to?",
+    "There is no present 'use to'. For today's habits, say usually or every day with the present simple.",
+    "Don't count with used to: 'I visited Rome twice' uses the Past Simple.",
+    "In speech it sounds like 'yoosta', but always write used to."
+  ],
+  "compare": [
+    {"a": "I used to live in Tashkent.", "b": "I lived in Tashkent for five years.", "n": "Used to stresses a past situation that has changed; Past Simple gives a finished fact with a length of time."},
+    {"a": "I used to get up early.", "b": "I usually get up early.", "n": "Used to is a past habit that stopped; usually is a present habit."},
+    {"a": "She used to work at night.", "b": "She worked at night last Friday.", "n": "Repeated past habit versus one single event."}
+  ],
+  "quiz": [
+    {"q": "When I was a child, I ___ climb trees every day.", "o": ["use to", "used to", "am used to", "using to"], "a": 1, "why": "Positive past habit: used to + base verb."},
+    {"q": "I didn't ___ like vegetables.", "o": ["use to", "used to", "uses to", "using to"], "a": 0, "why": "After didn't, use use to without -d."},
+    {"q": "___ you use to walk to school?", "o": ["Do", "Were", "Have", "Did"], "a": 3, "why": "Questions with used to need did."},
+    {"q": "Which sentence is correct?", "o": ["She used to went to ballet.", "She use to go to ballet.", "She used to go to ballet.", "She used to going to ballet."], "a": 2, "why": "Used to + base verb."},
+    {"q": "There ___ a bakery on the corner, but it closed.", "o": ["used to be", "use to be", "used to being", "uses to be"], "a": 0, "why": "A past state that has changed: there used to be."},
+    {"q": "Which sentence is correct for a present habit?", "o": ["I use to drink tea.", "I used to drink tea now.", "I am use to drink tea.", "I usually drink tea."], "a": 3, "why": "Used to has no present form; use usually + present simple."},
+    {"q": "Which sentence is correct?", "o": ["I used to visit Paris twice.", "I visited Paris twice.", "I use to visit Paris twice.", "I was used to visit Paris twice."], "a": 1, "why": "An exact number of times needs the Past Simple."},
+    {"q": "My grandad ___ a farm, but he sold it last year.", "o": ["used to having", "use to have", "used to have", "used have"], "a": 2, "why": "Past possession that has changed: used to have."},
+    {"q": "Where did you ___ live?", "o": ["used to", "use to", "uses to", "using to"], "a": 1, "why": "After did, use use to."},
+    {"q": "'Did you use to play the piano?' 'Yes, I ___.'", "o": ["used", "use", "was", "did"], "a": 3, "why": "Short answers repeat the auxiliary did."},
+    {"q": "Which sentence shows that the habit has stopped?", "o": ["I play chess on Sundays.", "I'm playing chess now.", "I used to play chess on Sundays.", "I'll play chess on Sunday."], "a": 2, "why": "Used to implies the habit is finished."},
+    {"q": "He ___ be so quiet. He used to talk all the time!", "o": ["didn't use to", "didn't used to", "doesn't use to", "not used to"], "a": 0, "why": "Negative: didn't use to + base verb."},
+    {"q": "Which sentence is correct?", "o": ["Last week I used to meet my boss.", "Last week I met my boss.", "Last week I use to meet my boss.", "Last week I was used to meet my boss."], "a": 1, "why": "A single event last week needs the Past Simple."},
+    {"q": "People ___ use maps made of paper before GPS.", "o": ["use to", "are used to", "used to", "using to"], "a": 2, "why": "A past habit that is not common now."},
+    {"q": "Which question is correct?", "o": ["Did she used to be a nurse?", "Used she to be a nurse?", "Does she use to be a nurse?", "Did she use to be a nurse?"], "a": 3, "why": "Did + subject + use to + base verb."},
+    {"q": "We ___ have a TV when I was small, so we played outside.", "o": ["didn't use to", "didn't used to", "weren't use to", "don't use to"], "a": 0, "why": "Negative past state: didn't use to."},
+    {"q": "Which word can replace 'didn't use to' with the same meaning?", "o": ["always used to", "never used to", "still used to", "often used to"], "a": 1, "why": "Never used to is another common negative form."},
+    {"q": "My hair ___ much longer.", "o": ["use to be", "used to being", "was used to be", "used to be"], "a": 3, "why": "Past state that has changed: used to be."},
+    {"q": "Which sentence is NOT correct?", "o": ["I used to live in Andijan.", "Did you use to swim?", "She uses to cook every day.", "They didn't use to travel."], "a": 2, "why": "There is no 'uses to'."},
+    {"q": "As a teenager, I ___ listen to rock music all day.", "o": ["used to", "use to", "was using to", "am used to"], "a": 0, "why": "A repeated past habit."}
+  ],
+  "video": {
+    "hook": "What did you look like ten years ago? Be honest. English has two magic words for that old version of you.",
+    "story": "Grandma opens a dusty photo album. 'Look! Your grandpa used to have hair. He used to dance every Saturday. And he didn't use to snore!' Grandpa, asleep on the sofa, snores loudly. Everyone laughs. Every 'used to' is a little time machine: it shows something that was true then and is gone now.",
+    "mnemonic": "Then, not now? Used to shows how! Did steals the D: didn't use to, you see.",
+    "outro": "Used to: past habits and states that stopped. And with did, drop the d!"
+  }
+}

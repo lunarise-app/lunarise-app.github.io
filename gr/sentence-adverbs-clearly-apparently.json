@@ -1,0 +1,127 @@
+{
+  "id": "sentence-adverbs-clearly-apparently",
+  "title": "Sentence adverbs: clearly, apparently",
+  "level": "B2",
+  "cat": "Adjectives & adverbs",
+  "summary": "Sentence adverbs such as clearly, apparently, frankly and luckily comment on the whole sentence, showing your attitude, how sure you are or where the information comes from.",
+  "teacher": [
+    "Think about how you tell a friend some gossip: 'Apparently, our boss is leaving.' With one word you have said, 'I heard this, but I'm not 100% sure.' That is the magic of sentence adverbs. They don't describe how someone does an action; they describe how you, the speaker, feel about the whole statement. In meetings, essays and IELTS speaking, they make you sound thoughtful, careful and very fluent.",
+    "There are a few families. Some show how certain you are: clearly, obviously, probably, definitely, certainly. Some show where information comes from: apparently, reportedly, allegedly. Some show your feelings or attitude: luckily, unfortunately, surprisingly, hopefully, sadly. And some show how you are speaking: frankly, honestly, personally, basically, admittedly. Each one is like a small sticker you put on the sentence before you hand it over.",
+    "Where do they go? The most common position is at the very beginning, followed by a comma: 'Unfortunately, the flight was cancelled.' Many can also go in the middle, after be or the first auxiliary: 'She has clearly worked very hard.' Some go at the end after a comma, especially in speech: 'He's moving to Canada, apparently.' With negatives, adverbs of certainty usually go before the negative auxiliary: 'He clearly doesn't understand', 'She probably won't come.'",
+    "Here is the tricky part. Many of these words are also normal adverbs of manner, and position changes the meaning. 'Clearly, he spoke' is strange, but 'Clearly, he was nervous' means 'It is obvious that he was nervous'. 'He spoke clearly' means 'He spoke in a way that was easy to hear'. In the same way, 'Honestly, I don't know' is a comment, while 'She answered honestly' describes her answer. Also remember that 'Hopefully' at the start means 'I hope', and that is now completely normal in modern English.",
+    "Here's a challenge for you: next time you tell a story, add one sentence adverb at the start of three sentences. 'Surprisingly, ... Unfortunately, ... Luckily, ...' You'll hear the difference straight away: your story will have shape, emotion and attitude. Native speakers do this all the time, and now you can too."
+  ],
+  "uses": [
+    {"t": "Certainty", "d": "Shows how sure the speaker is.", "e": "Clearly, the plan isn't working."},
+    {"t": "Source of information", "d": "Shows the information comes from someone else.", "e": "Apparently, the new café opens on Monday."},
+    {"t": "Attitude and feelings", "d": "Shows whether the speaker sees the fact as good, bad or surprising.", "e": "Luckily, nobody was hurt in the accident."},
+    {"t": "Way of speaking", "d": "Shows how honest, personal or simple the speaker is being.", "e": "Frankly, I think the price is too high."},
+    {"t": "Admitting a point", "d": "Admittedly concedes a fact before a contrast.", "e": "Admittedly, the hotel was old, but the staff were wonderful."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Sentence adverb + comma + clause / Subject + (auxiliary) + sentence adverb + verb", "e": "Surprisingly, the exam was quite easy."},
+    {"k": "-", "f": "Subject + sentence adverb + negative auxiliary + verb, or Adverb, + negative clause", "e": "He clearly didn't read the instructions."},
+    {"k": "?", "f": "Sentence adverb (honestly, seriously, personally...) + comma + question", "e": "Honestly, do you like my new haircut?"}
+  ],
+  "table": {
+    "head": ["", "Examples", "Meaning"],
+    "rows": [
+      ["Certainty", "clearly, obviously, probably, definitely", "how sure I am"],
+      ["Source", "apparently, reportedly, allegedly", "I heard or read this"],
+      ["Attitude", "luckily, unfortunately, surprisingly, hopefully", "how I feel about it"],
+      ["Speaking style", "frankly, honestly, personally, basically", "how I am saying it"],
+      ["Concession", "admittedly, of course, naturally", "I accept this point"]
+    ]
+  },
+  "signals": ["clearly", "apparently", "obviously", "frankly", "honestly", "luckily", "unfortunately", "surprisingly", "hopefully", "admittedly"],
+  "examples": {
+    "pos": [
+      "Apparently, there's going to be a train strike next week.",
+      "Clearly, you've been practising your pronunciation.",
+      "Luckily, I had an umbrella in my bag.",
+      "She has obviously spent a lot of time on this presentation.",
+      "Hopefully, the weather will improve by the weekend.",
+      "Personally, I prefer studying in the morning.",
+      "He's getting married next month, apparently."
+    ],
+    "neg": [
+      "Unfortunately, the museum isn't open on Mondays.",
+      "He clearly doesn't want to talk about it.",
+      "Frankly, I don't think this idea will work.",
+      "Surprisingly, nobody complained about the delay.",
+      "She probably won't be able to join us tonight.",
+      "Apparently, the new manager doesn't speak any French.",
+      "Honestly, I didn't mean to upset you."
+    ],
+    "q": [
+      "Honestly, do you think I should take the job?",
+      "Seriously, are you really moving to Australia?",
+      "Personally, which option would you choose?",
+      "Realistically, can we finish the project by Friday?",
+      "Frankly, what did you think of the film?",
+      "Basically, what do I need to do first?"
+    ]
+  },
+  "mistakes": [
+    {"w": "Apparently the shop closes at six, I heard.", "r": "Apparently, the shop closes at six.", "why": "Apparently already means 'I heard'; don't repeat it."},
+    {"w": "He doesn't clearly understand the problem.", "r": "He clearly doesn't understand the problem.", "why": "Adverbs of certainty go before the negative auxiliary."},
+    {"w": "She won't probably come.", "r": "She probably won't come.", "why": "Probably goes before won't."},
+    {"w": "Fortunate, the bus was late too.", "r": "Fortunately, the bus was late too.", "why": "Use the adverb form, ending in -ly."},
+    {"w": "Clear, he was very nervous.", "r": "Clearly, he was very nervous.", "why": "A sentence adverb needs the -ly form."},
+    {"w": "Surprising, she passed all her exams.", "r": "Surprisingly, she passed all her exams.", "why": "Use surprisingly, not the adjective surprising."},
+    {"w": "Hopefully that we will see you soon.", "r": "Hopefully, we will see you soon.", "why": "Hopefully is not followed by that."},
+    {"w": "Unfortunately, but the flight was cancelled.", "r": "Unfortunately, the flight was cancelled.", "why": "Don't add but after a sentence adverb."},
+    {"w": "Obvious, the price includes breakfast.", "r": "Obviously, the price includes breakfast.", "why": "Use obviously as a sentence adverb."},
+    {"w": "Personally I think, that it's too expensive.", "r": "Personally, I think that it's too expensive.", "why": "The comma goes after personally, not after think."},
+    {"w": "Apparently, is the meeting cancelled.", "r": "Apparently, the meeting is cancelled.", "why": "After a sentence adverb, keep normal statement word order."},
+    {"w": "Frankly speaking honestly, I'm tired.", "r": "Frankly, I'm tired.", "why": "Use one sentence adverb, not two with the same meaning."},
+    {"w": "He spoke very clear, so everyone understood.", "r": "He spoke very clearly, so everyone understood.", "why": "To describe how he spoke, use the adverb clearly."},
+    {"w": "Clearly, he spoke, so we all heard him.", "r": "He spoke clearly, so we all heard him.", "why": "Here clearly describes the manner, so it goes after the verb."},
+    {"w": "She answered the questions honest.", "r": "She answered the questions honestly.", "why": "Use the adverb honestly after a verb."},
+    {"w": "According to the news, apparently the minister resigned.", "r": "According to the news, the minister resigned.", "why": "Apparently repeats the idea of 'according to'."},
+    {"w": "Luckly, I found my keys.", "r": "Luckily, I found my keys.", "why": "Lucky becomes luckily: y changes to i."},
+    {"w": "Basicly, the plan is simple.", "r": "Basically, the plan is simple.", "why": "Basic + -ally gives basically."},
+    {"w": "Admittedly the hotel was small, the location was perfect.", "r": "Admittedly, the hotel was small, but the location was perfect.", "why": "Admittedly is usually followed by a contrast with but."},
+    {"w": "He will win definitely the race.", "r": "He will definitely win the race.", "why": "Definitely goes after the auxiliary, not between the verb and its object."}
+  ],
+  "tips": [
+    "Front position + comma is the safest choice: Luckily, ... / Apparently, ...",
+    "With a negative, put certainty adverbs first: She probably won't / He clearly doesn't.",
+    "Ask yourself: does the word describe the action or my opinion? Action = after the verb; opinion = sentence adverb.",
+    "Apparently = 'people say'. Use it for news you have heard but can't confirm.",
+    "Learn them in pairs of opposites: luckily / unfortunately, clearly / apparently, frankly / admittedly."
+  ],
+  "compare": [
+    {"a": "Clearly, she was upset.", "b": "She explained the rules clearly.", "n": "Sentence adverb (it is obvious) versus manner adverb (in a clear way)."},
+    {"a": "Apparently, he's quitting.", "b": "Obviously, he's quitting.", "n": "Apparently = I heard it; obviously = everyone can see it."},
+    {"a": "Honestly, I don't know.", "b": "She answered honestly.", "n": "A comment on what I am saying versus how she answered."}
+  ],
+  "quiz": [
+    {"q": "___, the train was delayed, so I missed the start of the meeting.", "o": ["Unfortunately", "Unfortunate", "Unfortunately that", "Fortune"], "a": 0, "why": "A sentence adverb ends in -ly and is followed by a comma."},
+    {"q": "Which word shows the information comes from someone else?", "o": ["clearly", "luckily", "apparently", "frankly"], "a": 2, "why": "Apparently = I heard or read this."},
+    {"q": "He ___ understand the question.", "o": ["doesn't clearly", "clearly doesn't", "doesn't clear", "clear doesn't"], "a": 1, "why": "Certainty adverbs go before the negative auxiliary."},
+    {"q": "She ___ come to the party; she's still ill.", "o": ["won't probably", "probably not will", "won't probable", "probably won't"], "a": 3, "why": "Probably goes before won't."},
+    {"q": "Which sentence uses clearly as a sentence adverb?", "o": ["Please write clearly.", "Clearly, they need more time.", "She speaks clearly.", "Explain it clearly."], "a": 1, "why": "Here clearly comments on the whole situation."},
+    {"q": "___, I think your first idea was better.", "o": ["Frankly", "Frank", "Frankness", "Frankly speaking that"], "a": 0, "why": "Frankly shows you are being direct."},
+    {"q": "___, nobody was injured in the fire.", "o": ["Lucky", "Luckly", "Luck", "Luckily"], "a": 3, "why": "Luckily is the correct spelling of the adverb."},
+    {"q": "Which sentence is correct?", "o": ["Surprising, he won.", "Surprisingly he, won.", "Surprisingly, he won.", "He surprising won."], "a": 2, "why": "Surprisingly + comma + clause."},
+    {"q": "'Is the shop closing?' '___, yes. That's what my neighbour told me.'", "o": ["Clearly", "Apparently", "Honestly", "Definitely"], "a": 1, "why": "The information comes from another person."},
+    {"q": "___, the hotel was a bit noisy, but the view made up for it.", "o": ["Admittedly", "Apparently", "Hopefully", "Personally"], "a": 0, "why": "Admittedly accepts a weak point before a contrast."},
+    {"q": "___, we'll arrive before it gets dark.", "o": ["Apparently", "Admittedly", "Hopefully", "Frankly"], "a": 2, "why": "Hopefully = I hope that."},
+    {"q": "Which sentence is correct?", "o": ["Apparently, is he leaving.", "Apparently, he is leaving.", "Apparently he leaving is.", "Is apparently he leaving."], "a": 1, "why": "Keep statement word order after the adverb."},
+    {"q": "Which adverb shows the speaker's personal opinion?", "o": ["Reportedly", "Allegedly", "Apparently", "Personally"], "a": 3, "why": "Personally introduces your own view."},
+    {"q": "She has ___ worked very hard on this report.", "o": ["obvious", "obviously", "obviousness", "obviously that"], "a": 1, "why": "Mid-position sentence adverb after the auxiliary has."},
+    {"q": "He's moving to Berlin, ___.", "o": ["apparently", "apparent", "appearing", "apparence"], "a": 0, "why": "Apparently can go at the end after a comma."},
+    {"q": "Which sentence means 'It is obvious that she was tired'?", "o": ["She spoke tiredly.", "She was clear and tired.", "She explained it clearly.", "Clearly, she was tired."], "a": 3, "why": "Clearly at the start comments on the situation."},
+    {"q": "___, are you happy with the result?", "o": ["Honest", "Honestly", "Honesty", "Honestly that"], "a": 1, "why": "Honestly can introduce a question."},
+    {"q": "Which sentence is NOT correct?", "o": ["Sadly, the dog died.", "Basically, it's simple.", "Fortunate, it stopped raining.", "Obviously, he's right."], "a": 2, "why": "Fortunate is an adjective; the adverb is fortunately."},
+    {"q": "The minister has ___ accepted money from a company, but this has not been proved.", "o": ["allegedly", "clearly", "obviously", "definitely"], "a": 0, "why": "Allegedly = it is claimed but not proved."},
+    {"q": "He will ___ win; he's the best player by far.", "o": ["apparently", "allegedly", "hopefully not", "definitely"], "a": 3, "why": "Definitely shows strong certainty."}
+  ],
+  "video": {
+    "hook": "One word can turn you from a reporter into a gossip, a judge or a diplomat. Which word will you choose?",
+    "story": "Three friends see the same thing: the boss walks out with a box. Anna says, 'Apparently, he's leaving.' She heard a rumour. Ben says, 'Clearly, he's leaving.' He can see the box! Cara says, 'Luckily, he's leaving.' Now we know how she feels about it. Same news, three very different stickers on it.",
+    "mnemonic": "Stick an adverb on the front: is it sure, heard, or how you feel?",
+    "outro": "Sentence adverbs are stickers on your sentence: certainty, source or feeling. Put a comma after them!"
+  }
+}

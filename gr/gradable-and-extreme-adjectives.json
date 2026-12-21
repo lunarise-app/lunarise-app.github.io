@@ -1,0 +1,128 @@
+{
+  "id": "gradable-and-extreme-adjectives",
+  "title": "Gradable and extreme adjectives",
+  "level": "B2",
+  "cat": "Adjectives & adverbs",
+  "summary": "Gradable adjectives (cold, big) can be stronger or weaker and take very; extreme adjectives (freezing, huge) already mean 'very' and take absolutely or really instead.",
+  "teacher": [
+    "Have you noticed that native speakers rarely say 'very, very good'? They say 'It was amazing!' or 'absolutely brilliant'. Extreme adjectives add colour and emotion to your English, and they are one of the quickest ways to impress an IELTS examiner or simply sound more natural with friends. But they follow special rules about which adverbs you can use with them, and that's what we'll master today.",
+    "Gradable adjectives describe qualities that exist on a scale: something can be a bit cold, quite cold, very cold or extremely cold. Extreme, or non-gradable, adjectives describe the end of that scale: freezing means extremely cold, and you can't be 'a bit freezing'. Other pairs include hot and boiling, tired and exhausted, big and enormous, small and tiny, good and fantastic, bad and terrible, angry and furious, hungry and starving.",
+    "Here is the key rule. With gradable adjectives use very, extremely, a bit, slightly, fairly or incredibly: very tired, extremely angry, a bit cold. With extreme adjectives use absolutely, completely, totally or utterly: absolutely exhausted, absolutely starving, totally ruined. Never say 'very exhausted' or 'absolutely tired'. Really is the friendly exception: it works with both groups, so 'really cold' and 'really freezing' are both fine.",
+    "A few more subtle points. Completely and totally prefer absolute adjectives like impossible, wrong, different, ruined or certain: 'totally different', 'completely impossible'. Quite is tricky: with gradable adjectives in British English it often means 'fairly' ('quite good' = OK), but with extreme adjectives it means 'absolutely' ('quite amazing' = really amazing). Also be careful not to overuse extreme adjectives at work; 'The meeting was absolutely horrendous' may sound too dramatic in a formal report.",
+    "For practice, take five gradable adjectives from your daily life, such as tired, hungry, happy, big and interesting, and find their extreme partners. Then describe your week, using one pair in each sentence: 'I was very tired on Monday, but by Friday I was absolutely exhausted.' You'll sound vivid, natural and confident. That would be absolutely fantastic!"
+  ],
+  "uses": [
+    {"t": "Gradable + very / extremely / a bit", "d": "Show the degree of a normal quality.", "e": "The soup is a bit salty, but it's very tasty."},
+    {"t": "Extreme + absolutely / completely", "d": "Emphasise an adjective that already means 'very'.", "e": "After the hike we were absolutely exhausted."},
+    {"t": "Really with both", "d": "Really works with gradable and extreme adjectives.", "e": "The concert was really loud and really fantastic."},
+    {"t": "Absolute adjectives", "d": "Completely / totally with words like impossible, different, wrong.", "e": "Your answer is completely wrong, I'm afraid."},
+    {"t": "Expressive speech", "d": "Extreme adjectives add emotion and colour.", "e": "The view from the top was absolutely breathtaking."}
+  ],
+  "forms": [
+    {"k": "+", "f": "be + very / extremely + gradable adjective; be + absolutely + extreme adjective", "e": "It was very cold yesterday, but today it's absolutely freezing."},
+    {"k": "-", "f": "be + not + very / particularly + gradable adjective", "e": "The film wasn't very interesting."},
+    {"k": "?", "f": "Was it + really / absolutely + adjective?", "e": "Was the food really that awful?"}
+  ],
+  "table": {
+    "head": ["Gradable (very ...)", "Extreme (absolutely ...)", "Meaning"],
+    "rows": [
+      ["cold", "freezing", "extremely cold"],
+      ["hot", "boiling", "extremely hot"],
+      ["tired", "exhausted", "extremely tired"],
+      ["big", "huge / enormous", "extremely big"],
+      ["small", "tiny", "extremely small"],
+      ["good", "fantastic / brilliant", "extremely good"],
+      ["bad", "awful / terrible", "extremely bad"],
+      ["hungry", "starving", "extremely hungry"]
+    ]
+  },
+  "signals": ["very", "extremely", "a bit", "slightly", "fairly", "absolutely", "completely", "totally", "utterly", "really"],
+  "examples": {
+    "pos": [
+      "It's absolutely boiling in here; can we open a window?",
+      "I'm very hungry, so let's eat soon.",
+      "Their new house is absolutely enormous.",
+      "The hotel staff were extremely helpful.",
+      "Your presentation was absolutely brilliant!",
+      "My grandmother's flat is really tiny.",
+      "The two cities are completely different."
+    ],
+    "neg": [
+      "The exam wasn't very difficult.",
+      "The room isn't particularly big, but it's comfortable.",
+      "The food wasn't absolutely terrible; it was just a bit bland.",
+      "It isn't completely impossible to get tickets.",
+      "I'm not very hungry right now.",
+      "The weather wasn't extremely hot, just pleasantly warm.",
+      "Don't worry, the mistake isn't totally disastrous."
+    ],
+    "q": [
+      "Were you very nervous before the interview?",
+      "Isn't the view absolutely stunning?",
+      "Is the water really freezing, or just cold?",
+      "Are you completely sure about this?",
+      "Was the meal really that awful?",
+      "Is it very far from here?"
+    ]
+  },
+  "mistakes": [
+    {"w": "I'm very exhausted.", "r": "I'm absolutely exhausted.", "why": "Exhausted is extreme; use absolutely, not very."},
+    {"w": "The film was very fantastic.", "r": "The film was absolutely fantastic.", "why": "Fantastic already means very good; use absolutely."},
+    {"w": "It's absolutely cold today.", "r": "It's very cold today.", "why": "Cold is gradable; use very, not absolutely."},
+    {"w": "Their house is very enormous.", "r": "Their house is absolutely enormous.", "why": "Enormous is extreme."},
+    {"w": "I'm a bit starving.", "r": "I'm a bit hungry.", "why": "A bit goes with gradable adjectives, not extreme ones."},
+    {"w": "The pizza was absolutely good.", "r": "The pizza was really good.", "why": "Good is gradable; use really or very."},
+    {"w": "It's very freezing outside.", "r": "It's absolutely freezing outside.", "why": "Freezing is extreme; use absolutely or really."},
+    {"w": "She was extremely furious.", "r": "She was absolutely furious.", "why": "Furious is extreme; extremely goes with angry."},
+    {"w": "That's very impossible.", "r": "That's completely impossible.", "why": "Impossible is absolute; use completely or totally."},
+    {"w": "The room is slightly tiny.", "r": "The room is slightly small.", "why": "Slightly goes with gradable adjectives."},
+    {"w": "The test was absolutely difficult.", "r": "The test was extremely difficult.", "why": "Difficult is gradable; use extremely or very."},
+    {"w": "The soup is very boiling.", "r": "The soup is absolutely boiling.", "why": "Boiling is extreme."},
+    {"w": "I'm totally tired.", "r": "I'm really tired.", "why": "Totally doesn't go with gradable tired; use really or very."},
+    {"w": "The view was very breathtaking.", "r": "The view was absolutely breathtaking.", "why": "Breathtaking is extreme."},
+    {"w": "Your answer is very wrong.", "r": "Your answer is completely wrong.", "why": "Wrong is absolute; completely is the natural partner."},
+    {"w": "The weather was absolutely nice.", "r": "The weather was really nice.", "why": "Nice is gradable; absolutely doesn't fit."},
+    {"w": "He was very terrified of the dog.", "r": "He was absolutely terrified of the dog.", "why": "Terrified is extreme."},
+    {"w": "The flat is extremely tiny.", "r": "The flat is absolutely tiny.", "why": "Tiny is extreme; use absolutely or really."},
+    {"w": "The results were absolutely important.", "r": "The results were extremely important.", "why": "Important is gradable; use extremely."},
+    {"w": "We were very delighted with the service.", "r": "We were absolutely delighted with the service.", "why": "Delighted is extreme; absolutely fits better."}
+  ],
+  "tips": [
+    "Test it: can you say 'a bit ...'? If yes, it's gradable and takes very.",
+    "Extreme adjectives already contain 'very' inside them, so very is redundant.",
+    "When in doubt, use really: it works with both groups.",
+    "Learn pairs together: cold–freezing, tired–exhausted, big–huge, good–fantastic."
+  ],
+  "compare": [
+    {"a": "It's very cold.", "b": "It's absolutely freezing.", "n": "Gradable + very; extreme + absolutely. The second is stronger and more emotional."},
+    {"a": "The film was quite good.", "b": "The film was quite amazing.", "n": "In British English, quite + gradable often means 'fairly'; quite + extreme means 'absolutely'."}
+  ],
+  "quiz": [
+    {"q": "I'm ___ exhausted after that run.", "o": ["very", "absolutely", "a bit", "slightly"], "a": 1, "why": "Exhausted is extreme: absolutely."},
+    {"q": "The soup is ___ salty.", "o": ["a bit", "absolutely", "completely", "utterly"], "a": 0, "why": "Salty is gradable: a bit."},
+    {"q": "Which sentence is correct?", "o": ["It's very freezing.", "It's absolutely cold.", "It's absolutely freezing.", "It's slightly freezing."], "a": 2, "why": "Freezing is extreme: absolutely."},
+    {"q": "Which adverb works with BOTH gradable and extreme adjectives?", "o": ["very", "absolutely", "slightly", "really"], "a": 3, "why": "Really works with both groups."},
+    {"q": "What is the extreme form of 'hungry'?", "o": ["hungrier", "starving", "full", "empty"], "a": 1, "why": "Starving = extremely hungry."},
+    {"q": "That idea is ___ impossible.", "o": ["completely", "very", "a bit", "fairly"], "a": 0, "why": "Impossible is absolute: completely."},
+    {"q": "Which sentence is correct?", "o": ["The house is very huge.", "The house is a bit huge.", "The house is absolutely huge.", "The house is fairly huge."], "a": 2, "why": "Huge is extreme."},
+    {"q": "She was ___ angry when she saw the bill.", "o": ["absolutely", "utterly", "totally", "extremely"], "a": 3, "why": "Angry is gradable: extremely."},
+    {"q": "What is the extreme form of 'small'?", "o": ["smaller", "tiny", "little", "short"], "a": 1, "why": "Tiny = extremely small."},
+    {"q": "Which sentence is correct?", "o": ["The concert was absolutely fantastic.", "The concert was very fantastic.", "The concert was slightly fantastic.", "The concert was a bit fantastic."], "a": 0, "why": "Fantastic is extreme."},
+    {"q": "The weather was ___ warm, but not hot.", "o": ["absolutely", "completely", "fairly", "utterly"], "a": 2, "why": "Warm is gradable: fairly."},
+    {"q": "What is the extreme form of 'angry'?", "o": ["angrier", "annoyed", "upset", "furious"], "a": 3, "why": "Furious = extremely angry."},
+    {"q": "Which sentence is correct?", "o": ["I'm very terrified of spiders.", "I'm absolutely terrified of spiders.", "I'm slightly terrified of spiders.", "I'm a bit terrified of spiders."], "a": 1, "why": "Terrified is extreme."},
+    {"q": "The two versions are ___ different.", "o": ["totally", "slightly very", "a bit very", "fairly very"], "a": 0, "why": "Different is often used with totally/completely."},
+    {"q": "Which pair is correct (gradable – extreme)?", "o": ["hot – warm", "bad – good", "dirty – filthy", "big – small"], "a": 2, "why": "Filthy = extremely dirty."},
+    {"q": "Which sentence is correct?", "o": ["The test was absolutely difficult.", "The test was utterly hard.", "The test was completely hard.", "The test was extremely difficult."], "a": 3, "why": "Difficult is gradable: extremely."},
+    {"q": "It's ___ boiling in this office! Turn on the air conditioning.", "o": ["a bit", "really", "very", "slightly"], "a": 1, "why": "Boiling is extreme; really works with both."},
+    {"q": "What is the extreme form of 'good'?", "o": ["brilliant", "better", "nice", "fine"], "a": 0, "why": "Brilliant = extremely good."},
+    {"q": "Which sentence is correct?", "o": ["We were very delighted.", "We were a bit delighted.", "We were absolutely delighted.", "We were slightly delighted."], "a": 2, "why": "Delighted is extreme."},
+    {"q": "The room was ___ dirty, so we asked for another one.", "o": ["absolutely", "utterly", "completely", "very"], "a": 3, "why": "Dirty is gradable: very."}
+  ],
+  "video": {
+    "hook": "Why does 'very fantastic' sound wrong, but 'absolutely fantastic' sound perfect?",
+    "story": "Imagine a thermometer. Along the middle live the gradable adjectives: cool, warm, hot. You can push them up with 'very'. But at the very top, bursting out of the glass, lives Boiling. Boiling is already at maximum. Push 'very' at it and the thermometer explodes! Only 'absolutely' can stand next to it and cheer.",
+    "mnemonic": "Very for the middle, absolutely for the top; really fits anywhere, so it never stops.",
+    "outro": "Very cold, absolutely freezing. Match the adverb to the adjective and your English comes alive."
+  }
+}

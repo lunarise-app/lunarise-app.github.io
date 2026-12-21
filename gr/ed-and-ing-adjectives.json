@@ -1,0 +1,128 @@
+{
+  "id": "ed-and-ing-adjectives",
+  "title": "-ed and -ing adjectives",
+  "level": "A2",
+  "cat": "Adjectives & adverbs",
+  "summary": "-ed adjectives describe how a person feels (I'm bored), and -ing adjectives describe the thing or person that causes the feeling (The film is boring).",
+  "teacher": [
+    "Here is a mistake that makes English teachers smile: a student says, 'I am very boring today.' What they mean is 'I feel bored', but what they say is 'I make other people feel bored'! Small endings, big difference. Learning -ed and -ing adjectives helps you talk about feelings correctly, at work, at school, on holiday and in every conversation about films, books and people.",
+    "The meaning is simple. Adjectives ending in -ed tell us how someone feels: bored, tired, interested, excited, surprised. Adjectives ending in -ing describe the thing, situation or person that makes us feel that way: boring, tiring, interesting, exciting, surprising. So the lesson is boring, and I am bored. The trip was exciting, and the children were excited.",
+    "How do you build them? Most come from verbs: bore, tire, interest, excite, amaze, confuse, relax, worry. Add -ed for the feeling and -ing for the cause. Watch the spelling: if the verb ends in -e, just add -d (surprise, surprised, surprising). If it ends in consonant + y, change y to i before -ed (worry, worried), but keep y before -ing (worrying).",
+    "The tricky part is people. A person can be both! 'My uncle is interesting' means he makes you interested; he tells great stories. 'My uncle is interested' means he feels interest, maybe in history. So 'She's very boring' is a strong criticism, while 'She's bored' just describes her feeling. Native speakers also add words like really, very, a bit and so before them: 'I'm so tired', 'It was really exciting.'",
+    "Here's your homework: tonight, write three sentences about your day using one -ed and one -ing adjective each, like 'The meeting was boring, so I was bored.' Then tell a friend about a film you liked. Use 'interesting', 'amazing' and 'I was surprised'. You'll quickly feel the difference. Don't be worried; you're doing an amazing job!"
+  ],
+  "uses": [
+    {"t": "-ed: how a person feels", "d": "The feeling inside someone.", "e": "I was really tired after the long flight."},
+    {"t": "-ing: what causes the feeling", "d": "Describes a thing, situation or event.", "e": "The long flight was really tiring."},
+    {"t": "-ing for people", "d": "A person who makes others feel something.", "e": "Our new teacher is very inspiring."},
+    {"t": "With prepositions", "d": "-ed adjectives often take in, about, by, with.", "e": "She's interested in photography."},
+    {"t": "Before a noun", "d": "Both forms can come before a noun.", "e": "It was a confusing message from a confused customer."}
+  ],
+  "forms": [
+    {"k": "+", "f": "Person + be + -ed adjective / Thing + be + -ing adjective", "e": "I'm excited because the holiday will be exciting."},
+    {"k": "-", "f": "Subject + am not / isn't / aren't + -ed / -ing adjective", "e": "The book isn't interesting, so I'm not interested."},
+    {"k": "?", "f": "Are you + -ed adjective? / Is it + -ing adjective?", "e": "Are you bored? Is the lesson boring?"}
+  ],
+  "table": {
+    "head": ["Verb", "-ed (feeling)", "-ing (cause)"],
+    "rows": [
+      ["bore", "bored", "boring"],
+      ["interest", "interested", "interesting"],
+      ["excite", "excited", "exciting"],
+      ["tire", "tired", "tiring"],
+      ["surprise", "surprised", "surprising"],
+      ["worry", "worried", "worrying"],
+      ["confuse", "confused", "confusing"],
+      ["relax", "relaxed", "relaxing"]
+    ]
+  },
+  "signals": ["feel", "be", "get", "very", "really", "so", "a bit", "interested in", "worried about"],
+  "examples": {
+    "pos": [
+      "The kids are excited about the school trip.",
+      "That documentary was fascinating.",
+      "I felt relaxed after my yoga class.",
+      "The test results were very disappointing.",
+      "My brother is interested in robotics.",
+      "Walking in the mountains is tiring but amazing.",
+      "We were shocked by the news."
+    ],
+    "neg": [
+      "The meeting wasn't boring at all.",
+      "I'm not worried about the exam.",
+      "The instructions weren't very confusing.",
+      "She isn't interested in football.",
+      "The hotel wasn't relaxing because of the noise.",
+      "They weren't surprised by the price.",
+      "This game isn't exciting any more."
+    ],
+    "q": [
+      "Are you tired after work?",
+      "Was the film interesting?",
+      "Why are you so annoyed?",
+      "Is your job stressful or relaxing?",
+      "Were you surprised when you heard the news?",
+      "Do you find grammar confusing?"
+    ]
+  },
+  "mistakes": [
+    {"w": "I'm boring in this lesson.", "r": "I'm bored in this lesson.", "why": "Use -ed for how you feel."},
+    {"w": "The film was very bored.", "r": "The film was very boring.", "why": "Use -ing for the thing that causes the feeling."},
+    {"w": "I'm interesting in music.", "r": "I'm interested in music.", "why": "A feeling about something takes -ed."},
+    {"w": "The news was surprised.", "r": "The news was surprising.", "why": "News causes the feeling, so use -ing."},
+    {"w": "She was very exciting about her birthday.", "r": "She was very excited about her birthday.", "why": "Her feeling = -ed."},
+    {"w": "This work is very tired.", "r": "This work is very tiring.", "why": "The work causes tiredness: -ing."},
+    {"w": "I'm worring about my exam.", "r": "I'm worried about my exam.", "why": "Use -ed for the feeling, and the spelling is worried."},
+    {"w": "I feel very relaxing on holiday.", "r": "I feel very relaxed on holiday.", "why": "Feel + -ed adjective for your feeling."},
+    {"w": "The instructions are confused.", "r": "The instructions are confusing.", "why": "Instructions cause confusion: -ing."},
+    {"w": "We were amazing by the view.", "r": "We were amazed by the view.", "why": "People feel amazed; the view is amazing."},
+    {"w": "Are you interesting in art?", "r": "Are you interested in art?", "why": "Use -ed + in for your interests."},
+    {"w": "It was a disappointed result.", "r": "It was a disappointing result.", "why": "The result causes the feeling: -ing."},
+    {"w": "He looks worrying.", "r": "He looks worried.", "why": "His feeling shows on his face: -ed."},
+    {"w": "My job is very stressed.", "r": "My job is very stressful.", "why": "A thing causing stress is stressful, not stressed."},
+    {"w": "I was shocking when I saw the bill.", "r": "I was shocked when I saw the bill.", "why": "Your feeling = -ed."},
+    {"w": "The children are frightening of the dark.", "r": "The children are frightened of the dark.", "why": "Use frightened of for the feeling."},
+    {"w": "I'm very satisfying with my new phone.", "r": "I'm very satisfied with my new phone.", "why": "Your feeling = satisfied with."},
+    {"w": "Learning English is very interested.", "r": "Learning English is very interesting.", "why": "The activity causes interest: -ing."},
+    {"w": "She was embarrassing when she fell.", "r": "She was embarrassed when she fell.", "why": "Her feeling = embarrassed."},
+    {"w": "That was an excited match.", "r": "That was an exciting match.", "why": "The match causes excitement: -ing."}
+  ],
+  "tips": [
+    "-ED = the feeling insiDE you. -ING = the thING that causes it.",
+    "Ask: who feels it? That person is -ed. What makes them feel it? That is -ing.",
+    "Be careful with 'I'm boring' — it means people find you dull!",
+    "Learn the partners: interested in, worried about, bored with, surprised by."
+  ],
+  "compare": [
+    {"a": "I'm bored.", "b": "I'm boring.", "n": "Bored = I feel no interest. Boring = I make other people feel bored."},
+    {"a": "The children were excited.", "b": "The trip was exciting.", "n": "-ed for the people who feel it; -ing for the event that causes it."}
+  ],
+  "quiz": [
+    {"q": "This TV programme is so ___. Let's watch something else.", "o": ["bored", "boring", "bore", "bores"], "a": 1, "why": "The programme causes the feeling: -ing."},
+    {"q": "I'm ___ in learning Spanish.", "o": ["interested", "interesting", "interest", "interests"], "a": 0, "why": "Your feeling: interested in."},
+    {"q": "After the marathon, everyone was ___.", "o": ["exhausting", "exhaust", "exhausted", "exhausts"], "a": 2, "why": "People feel exhausted."},
+    {"q": "Which sentence is correct?", "o": ["The news was shocked.", "I was shocking by the news.", "The news shocking me.", "I was shocked by the news."], "a": 3, "why": "Person = -ed; shocked by."},
+    {"q": "The view from the top was ___.", "o": ["amazed", "amazing", "amaze", "amazes"], "a": 1, "why": "The view causes amazement: -ing."},
+    {"q": "Why are you so ___? Did something happen?", "o": ["worried", "worrying", "worry", "worrys"], "a": 0, "why": "Your feeling: worried."},
+    {"q": "Which sentence is correct?", "o": ["I'm very exciting about the trip.", "The trip is very excited.", "I'm very excited about the trip.", "I very excited about the trip."], "a": 2, "why": "Person feels excited about something."},
+    {"q": "These instructions are really ___. I don't understand them.", "o": ["confused", "confuse", "confusion", "confusing"], "a": 3, "why": "The instructions cause confusion."},
+    {"q": "She felt ___ after a hot bath.", "o": ["relaxing", "relaxed", "relax", "relaxes"], "a": 1, "why": "Feel + -ed for the feeling."},
+    {"q": "Which sentence is correct?", "o": ["My uncle is very interesting; he has travelled everywhere.", "My uncle is very interested; he has travelled everywhere.", "My uncle is very interest; he has travelled everywhere.", "My uncle very interesting; he has travelled everywhere."], "a": 0, "why": "He makes other people interested: -ing."},
+    {"q": "We were ___ that the shop was closed.", "o": ["surprising", "surprise", "surprised", "surprises"], "a": 2, "why": "People feel surprised."},
+    {"q": "Working twelve hours a day is very ___.", "o": ["tired", "tire", "tires", "tiring"], "a": 3, "why": "The activity causes tiredness."},
+    {"q": "Which sentence is correct?", "o": ["I'm satisfying with the service.", "I'm satisfied with the service.", "The service is satisfied.", "I satisfied with the service."], "a": 1, "why": "Your feeling: satisfied with."},
+    {"q": "The match was really ___. Nobody scored.", "o": ["disappointing", "disappointed", "disappoint", "disappoints"], "a": 0, "why": "The match caused the feeling."},
+    {"q": "He was ___ when he forgot his lines on stage.", "o": ["embarrassing", "embarrass", "embarrassed", "embarrasses"], "a": 2, "why": "His feeling: embarrassed."},
+    {"q": "Which sentence means 'people find me dull'?", "o": ["I'm bored.", "I'm boring.", "I'm getting bored.", "I feel bored."], "a": 1, "why": "Boring describes the effect on others."},
+    {"q": "The children are ___ of the big dog.", "o": ["frightening", "fright", "frightens", "frightened"], "a": 3, "why": "Feeling: frightened of."},
+    {"q": "That horror film was really ___.", "o": ["terrifying", "terrified", "terrify", "terrifies"], "a": 0, "why": "The film causes terror."},
+    {"q": "Which sentence is correct?", "o": ["The lesson was bored and I was boring.", "The lesson was boring and I was boring.", "The lesson was boring and I was bored.", "The lesson was bored and I was bored."], "a": 2, "why": "Lesson = -ing; person = -ed."},
+    {"q": "I'm ___ about my job interview tomorrow.", "o": ["nervous", "nervousing", "nervoused", "nerved"], "a": 0, "why": "Nervous is a normal adjective for a feeling; there is no -ed/-ing form."}
+  ],
+  "video": {
+    "hook": "Have you ever told someone 'I'm so boring today'? Oops — you just insulted yourself!",
+    "story": "Meet Ed and Ing. Ed is a person with lots of feelings: he gets bored, tired and excited. Ing is a TV that shows films. When Ing plays a dull film, Ing is boring and Ed is bored. When Ing shows a football final, Ing is exciting and Ed is excited. Ed feels; Ing makes him feel.",
+    "mnemonic": "Ed feels it inside; Ing gives the ride.",
+    "outro": "-ed is your feeling, -ing is the cause. Don't say you're boring when you're just bored!"
+  }
+}

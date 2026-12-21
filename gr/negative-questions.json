@@ -1,0 +1,128 @@
+{
+  "id": "negative-questions",
+  "title": "Negative questions",
+  "level": "B2",
+  "cat": "Questions",
+  "summary": "Negative questions such as Don't you like it? or Isn't she coming? show surprise, ask for confirmation, criticise gently or make suggestions.",
+  "teacher": [
+    "Imagine your friend refuses a slice of your famous chocolate cake. You would probably say, 'Don't you like chocolate?' That little negative question carries a lot of emotion: surprise, perhaps a bit of disappointment. Negative questions are everywhere in natural English, and they are powerful because they reveal what the speaker expected. Learning them will help you understand hidden meanings and express your own feelings more precisely.",
+    "Negative questions have several meanings. They can show surprise: 'Haven't you finished yet?' means 'I expected you to be finished.' They can check something you believe is true: 'Isn't this the right platform?' They can criticise or complain: 'Can't you turn the music down?' They can make warm suggestions or invitations: 'Why don't we eat out tonight?' 'Won't you stay for dinner?' The context and your tone decide which meaning you mean.",
+    "Forming them is straightforward. Take a normal question and use the contracted negative auxiliary: 'Don't you...?', 'Isn't it...?', 'Haven't they...?', 'Can't she...?', 'Didn't we...?' With a question word, it comes first: 'Why didn't you call me?' The full form, 'Do you not...?' or 'Is it not...?', exists but sounds formal or very emphatic, and notice that not then goes after the subject.",
+    "The trickiest part is answering. English answers the facts, not the question's form. If you do like chocolate, say 'Yes, I do', even though the question was negative. If you don't, say 'No, I don't.' Many languages work the other way, so learners often say 'Yes' when they mean 'No, I don't'. A second trap is using full forms in the wrong place: 'Do not you like it?' is wrong; it must be 'Don't you' or 'Do you not'.",
+    "Practise by thinking of small surprises in your day. Your colleague is still at work at nine: 'Aren't you going home?' Your friend hasn't seen a famous film: 'Haven't you seen it?' Then practise the answers: 'Yes, I have' or 'No, I haven't' based only on the real facts. With a bit of practice, you'll catch every hidden emotion in English conversation. Don't you feel more confident already?"
+  ],
+  "uses": [
+    {"t": "Surprise", "d": "Shows that the speaker expected something different.", "e": "Haven't you ever been abroad?"},
+    {"t": "Checking a belief", "d": "The speaker thinks something is true and wants confirmation.", "e": "Isn't this the same restaurant we visited last year?"},
+    {"t": "Criticism or annoyance", "d": "Expresses irritation in a polite-looking form.", "e": "Can't you be quiet for five minutes?"},
+    {"t": "Suggestions with Why don't / Why not", "d": "Proposes an idea in a friendly way.", "e": "Why don't we ask the manager for help?"},
+    {"t": "Polite invitations and offers", "d": "Won't you / Wouldn't you sound warm and persuasive.", "e": "Won't you have another cup of tea?"}
+  ],
+  "forms": [
+    {"k": "+", "f": "Answer about a positive fact: Yes + subject + auxiliary", "e": "'Didn't you get my message?' 'Yes, I did. Sorry I didn't reply.'"},
+    {"k": "-", "f": "Answer about a negative fact: No + subject + auxiliary + n't", "e": "'Aren't you hungry?' 'No, I'm not. I had a big lunch.'"},
+    {"k": "?", "f": "(Question word) + auxiliary + n't + subject + verb? / formal: auxiliary + subject + not + verb?", "e": "Why didn't you tell me about the change?"}
+  ],
+  "table": {
+    "head": ["", "Contracted (normal)", "Full (formal / emphatic)"],
+    "rows": [
+      ["be", "Isn't it ready?", "Is it not ready?"],
+      ["do", "Don't you agree?", "Do you not agree?"],
+      ["did", "Didn't she call?", "Did she not call?"],
+      ["have", "Haven't they arrived?", "Have they not arrived?"],
+      ["can", "Can't he come?", "Can he not come?"],
+      ["will", "Won't you stay?", "Will you not stay?"],
+      ["I am", "Aren't I invited?", "Am I not invited?"]
+    ]
+  },
+  "signals": ["Don't you ...?", "Isn't it ...?", "Haven't you ...?", "Didn't you ...?", "Why don't we ...?", "Why not ...?", "Won't you ...?", "Can't you ...?"],
+  "examples": {
+    "pos": [
+      "'Didn't you enjoy the show?' 'Yes, I did. It was brilliant.'",
+      "'Isn't Rome the capital of Italy?' 'Yes, it is.'",
+      "'Haven't you met my cousin?' 'Yes, I have. We met at your wedding.'",
+      "'Don't you work on Saturdays?' 'Yes, I do, but only in the morning.'",
+      "'Can't she speak Arabic?' 'Yes, she can. She grew up in Cairo.'",
+      "'Aren't you the new manager?' 'Yes, I am. Nice to meet you.'",
+      "'Wasn't the exam easy?' 'Yes, it was.'"
+    ],
+    "neg": [
+      "'Don't you eat fish?' 'No, I don't. I'm allergic.'",
+      "'Haven't you finished the report?' 'No, I haven't. I need another hour.'",
+      "'Isn't the shop open today?' 'No, it isn't. It's a bank holiday.'",
+      "'Didn't they reply to your email?' 'No, they didn't.'",
+      "'Can't you come to the party?' 'No, I can't. I have to work.'",
+      "'Won't he be at the meeting?' 'No, he won't. He's on holiday.'",
+      "'Aren't you cold in that thin jacket?' 'No, I'm not.'"
+    ],
+    "q": [
+      "Why don't we take the train instead of driving?",
+      "Wouldn't it be better to wait until Monday?",
+      "Haven't you heard the news?",
+      "Why didn't you tell me you were in town?",
+      "Doesn't this coat look great on me?",
+      "Shouldn't we call a taxi?"
+    ]
+  },
+  "mistakes": [
+    {"w": "Do not you like it?", "r": "Don't you like it?", "why": "Use the contraction, or Do you not like it?"},
+    {"w": "'Don't you like tea?' 'Yes, I don't.'", "r": "'Don't you like tea?' 'No, I don't.'", "why": "Answer the facts: negative fact = No."},
+    {"w": "'Didn't you see him?' 'No, I did.'", "r": "'Didn't you see him?' 'Yes, I did.'", "why": "If you saw him, the answer is Yes."},
+    {"w": "Isn't you tired?", "r": "Aren't you tired?", "why": "Use the correct form of be for you."},
+    {"w": "Why you didn't call me?", "r": "Why didn't you call me?", "why": "The auxiliary goes before the subject."},
+    {"w": "Amn't I invited?", "r": "Aren't I invited?", "why": "The standard negative question with I is Aren't I."},
+    {"w": "Doesn't they know?", "r": "Don't they know?", "why": "Use don't with they."},
+    {"w": "Didn't you went to the gym?", "r": "Didn't you go to the gym?", "why": "After didn't, use the base verb."},
+    {"w": "Why not we go to the beach?", "r": "Why don't we go to the beach?", "why": "Why not is followed directly by a base verb: Why not go?"},
+    {"w": "Why don't we to order pizza?", "r": "Why don't we order pizza?", "why": "After don't, use the base verb without to."},
+    {"w": "Haven't you finish yet?", "r": "Haven't you finished yet?", "why": "Have + past participle."},
+    {"w": "Is not it beautiful?", "r": "Isn't it beautiful?", "why": "Use isn't, or Is it not beautiful?"},
+    {"w": "Can't you to help me?", "r": "Can't you help me?", "why": "After can't, use the base verb."},
+    {"w": "Don't she live here?", "r": "Doesn't she live here?", "why": "Use doesn't with she."},
+    {"w": "Why not to ask your teacher?", "r": "Why not ask your teacher?", "why": "Why not + base verb, without to."},
+    {"w": "Wasn't they at the party?", "r": "Weren't they at the party?", "why": "They takes were."},
+    {"w": "Didn't you can find it?", "r": "Couldn't you find it?", "why": "Don't combine did with can; use couldn't."},
+    {"w": "'Aren't you French?' 'Yes, I'm not.'", "r": "'Aren't you French?' 'No, I'm not.'", "why": "Negative fact = No + negative verb."},
+    {"w": "Won't you staying for dinner?", "r": "Won't you stay for dinner?", "why": "After won't, use the base verb."},
+    {"w": "Why didn't you told me?", "r": "Why didn't you tell me?", "why": "After didn't, use the base verb."}
+  ],
+  "tips": [
+    "Answer the reality, not the grammar: Yes = it's true, No = it's not true.",
+    "Contractions are normal: Don't you, Isn't it, Haven't they. Full forms move not after the subject.",
+    "Why don't we + verb and Why not + verb are friendly ways to suggest something.",
+    "Listen to the tone: surprise, criticism and invitation can use the same words."
+  ],
+  "compare": [
+    {"a": "Do you like jazz?", "b": "Don't you like jazz?", "n": "Neutral question versus surprise: the speaker expected you to like it."},
+    {"a": "Why don't you come with us?", "b": "Why didn't you come with us?", "n": "An invitation for the future versus a question about the past, often critical."},
+    {"a": "Don't you think so?", "b": "Do you not think so?", "n": "Normal contracted form versus formal or emphatic full form."}
+  ],
+  "quiz": [
+    {"q": "'Don't you like spicy food?' (You don't like it.) '___'", "o": ["Yes, I don't.", "No, I don't.", "Yes, I do.", "No, I do."], "a": 1, "why": "The fact is negative, so No, I don't."},
+    {"q": "'Haven't you seen this film?' (You have seen it.) '___'", "o": ["Yes, I have.", "No, I have.", "Yes, I haven't.", "No, I haven't."], "a": 0, "why": "The fact is positive: Yes, I have."},
+    {"q": "Which question is correct?", "o": ["Do not you agree?", "Do you not agree?", "Don't agree you?", "Not you agree?"], "a": 1, "why": "Full form: Do you not ...?"},
+    {"q": "___ I on the guest list?", "o": ["Amn't", "Isn't", "Aren't", "Don't"], "a": 2, "why": "Aren't I is the standard form."},
+    {"q": "Why ___ we go for a walk?", "o": ["not", "doesn't", "aren't", "don't"], "a": 3, "why": "Why don't we + base verb is a suggestion."},
+    {"q": "Why not ___ the bus?", "o": ["take", "to take", "taking", "we take"], "a": 0, "why": "Why not + base verb."},
+    {"q": "___ she finish the project yesterday?", "o": ["Doesn't", "Wasn't", "Didn't", "Hasn't"], "a": 2, "why": "Past simple: Didn't."},
+    {"q": "Which question shows surprise that someone is still in bed?", "o": ["Do you get up?", "Aren't you up yet?", "Are you up?", "You got up?"], "a": 1, "why": "Aren't you ... yet? expresses surprise."},
+    {"q": "'Isn't the museum free?' (It costs ten pounds.) '___'", "o": ["Yes, it isn't.", "No, it is.", "Yes, it is.", "No, it isn't."], "a": 3, "why": "It isn't free: No, it isn't."},
+    {"q": "___ you stay a little longer? Please!", "o": ["Won't", "Don't", "Aren't", "Didn't"], "a": 0, "why": "Won't you is a warm invitation."},
+    {"q": "Which question is correct?", "o": ["Why you didn't come?", "Why didn't you came?", "Why didn't you come?", "Why not you came?"], "a": 2, "why": "Why + didn't + subject + base verb."},
+    {"q": "___ they live near the airport?", "o": ["Doesn't", "Don't", "Isn't", "Aren't"], "a": 1, "why": "They + don't."},
+    {"q": "'Can't you swim?' (You can swim.) '___'", "o": ["No, I can.", "Yes, I can't.", "No, I can't.", "Yes, I can."], "a": 3, "why": "Positive fact: Yes, I can."},
+    {"q": "Which question expresses annoyance?", "o": ["Can you open the door?", "Can't you ever close the door?", "Could you open the door, please?", "Is the door open?"], "a": 1, "why": "Can't you ever ...? criticises a habit."},
+    {"q": "___ it a beautiful day?", "o": ["Isn't", "Doesn't", "Aren't", "Wasn't it"], "a": 0, "why": "Be + it: Isn't it."},
+    {"q": "Which formal question is correct?", "o": ["Is not it true?", "Isn't it true not?", "Is it not true?", "Not is it true?"], "a": 2, "why": "Formal: auxiliary + subject + not."},
+    {"q": "___ you ever been to Japan? I thought you went last year!", "o": ["Didn't", "Haven't", "Don't", "Weren't"], "a": 1, "why": "Ever been = present perfect: Haven't you."},
+    {"q": "'Weren't you at the concert?' (You were there.) '___'", "o": ["Yes, I was.", "No, I was.", "Yes, I wasn't.", "No, I weren't."], "a": 0, "why": "Positive fact: Yes, I was."},
+    {"q": "Shouldn't we ___ before it gets dark?", "o": ["leaving", "to leave", "left", "leave"], "a": 3, "why": "After a modal, use the base verb."},
+    {"q": "Which sentence is a suggestion, not a complaint?", "o": ["Why didn't you finish it?", "Can't you ever listen?", "Why don't we try the new café?", "Haven't you done it yet?"], "a": 2, "why": "Why don't we ...? suggests a plan."}
+  ],
+  "video": {
+    "hook": "'Don't you like it?' Should you say yes or no? Half the world gets this wrong. Let's fix it today!",
+    "story": "A waiter offers you snails. You shake your head. Shocked, he asks, 'Don't you like snails?' If you say 'Yes', he brings you a double portion! In English, yes always means 'it's true that I like them' and no always means 'it's true that I don't'. Answer the plate, not the question.",
+    "mnemonic": "Answer the truth, not the tune: Yes for true, No for not.",
+    "outro": "Negative questions show surprise, criticism or invitation. Answer the facts!"
+  }
+}

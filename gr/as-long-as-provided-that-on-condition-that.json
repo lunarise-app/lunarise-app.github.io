@@ -1,0 +1,478 @@
+{
+  "id": "as-long-as-provided-that-on-condition-that",
+  "title": "As long as / provided that / on condition that",
+  "level": "B2",
+  "cat": "Conditionals",
+  "summary": "As long as, provided (that), providing (that) and on condition that mean 'only if': they introduce a strict condition that must be met for something to happen.",
+  "teacher": [
+    "Think about negotiations: 'You can borrow my car as long as you fill up the tank.' 'The bank will lend you the money provided that you have a stable income.' 'He was released on condition that he reported to the police every week.' These expressions are like if, but stronger. They say: this is the ONLY way it will happen. They are essential for deals, agreements, rules and contracts, and they make your English sound more precise and mature.",
+    "All of them mean 'only if' or 'but only if'. They emphasise that the condition is a requirement. As long as (and so long as) is the most common in everyday speech. Provided that and providing that are a little more formal and common in business and official writing; 'that' is often left out: 'provided you pay on time'. On condition that is the most formal and strict, often used for legal or official terms.",
+    "Grammatically, they work like if in real conditionals. Use a present tense after them even when you mean the future: 'I'll lend you the book as long as you give it back by Friday', never 'as long as you will give'. The condition clause can come first, with a comma, or second, without one. They can also appear with past forms in reported or hypothetical contexts: 'She agreed to come on condition that we paid for her ticket.'",
+    "There are a few subtleties. First, these expressions are normally used for positive, desired outcomes and permissions, not for warnings: 'You can stay as long as you're quiet' is natural, but 'You'll fail as long as you don't study' sounds strange; use if or unless instead. Second, 'as long as' also has a time meaning: 'You can stay as long as you like' means for as much time as you want. Context makes the meaning clear. Finally, 'on condition that' can be followed by 'you' + present, and in very formal English sometimes by should: 'on condition that the money should be repaid'.",
+    "Try a role-play: you are lending your flat, car or laptop to a friend. List your conditions using all four expressions, from friendly to formal. 'You can use my laptop as long as you don't eat near it. Provided you return it by Monday, there's no problem.' This makes the register difference feel natural, and you'll be ready for any negotiation in English."
+  ],
+  "uses": [
+    {
+      "t": "Everyday conditions (as long as)",
+      "d": "Friendly, spoken conditions and permissions.",
+      "e": "You can borrow my bike as long as you lock it."
+    },
+    {
+      "t": "Business and formal conditions (provided / providing)",
+      "d": "Conditions in work and official contexts.",
+      "e": "Delivery is free provided that the order is over £50."
+    },
+    {
+      "t": "Strict or legal terms (on condition that)",
+      "d": "Formal requirements in agreements and contracts.",
+      "e": "The loan was approved on condition that it was repaid within a year."
+    },
+    {
+      "t": "Reassurance",
+      "d": "Telling someone everything will be fine if one thing is true.",
+      "e": "As long as we stay together, we won't get lost."
+    },
+    {
+      "t": "Negotiating deals",
+      "d": "Setting terms before agreeing.",
+      "e": "I'll accept the job providing I can work from home on Fridays."
+    }
+  ],
+  "forms": [
+    {
+      "k": "+",
+      "f": "Subject + will/can + base verb + as long as / provided (that) / on condition that + present simple",
+      "e": "You can join the trip as long as your parents agree."
+    },
+    {
+      "k": "-",
+      "f": "As long as / provided (that) + subject + don't/doesn't + verb, subject + will/can + base verb",
+      "e": "Provided you don't tell anyone, I'll show you the secret recipe."
+    },
+    {
+      "k": "?",
+      "f": "Will/Can + subject + base verb + as long as / provided (that) + present simple?",
+      "e": "Can I come with you as long as I pay for my own ticket?"
+    }
+  ],
+  "table": {
+    "head": [
+      "Expression",
+      "Register",
+      "Example"
+    ],
+    "rows": [
+      [
+        "as long as / so long as",
+        "neutral, spoken",
+        "You can stay as long as you're quiet."
+      ],
+      [
+        "providing (that)",
+        "neutral to formal",
+        "Providing it's sunny, we'll go sailing."
+      ],
+      [
+        "provided (that)",
+        "formal, business",
+        "Provided that you sign today, the price is fixed."
+      ],
+      [
+        "on condition that",
+        "very formal, legal",
+        "He agreed on condition that his name was kept secret."
+      ]
+    ]
+  },
+  "signals": [
+    "only if",
+    "but only if",
+    "requirement",
+    "terms",
+    "agreement",
+    "deal",
+    "contract"
+  ],
+  "examples": {
+    "pos": [
+      "You can use my car as long as you bring it back with a full tank.",
+      "Provided that the weather is good, the festival will take place outdoors.",
+      "The company will pay for your course on condition that you stay for two more years.",
+      "I'll help you with your essay providing you make the first draft yourself.",
+      "As long as you're honest with me, I'll support you.",
+      "You'll get a full refund provided you return the item within 30 days.",
+      "She agreed to give an interview on condition that no photos were taken."
+    ],
+    "neg": [
+      "You can watch TV as long as you don't stay up too late.",
+      "Provided you don't make any major changes, the design is approved.",
+      "The landlord will return the deposit on condition that the flat isn't damaged.",
+      "As long as it doesn't rain, the match will go ahead.",
+      "You can keep the kitten provided you don't let it outside at night.",
+      "I'll lend you my notes as long as you don't share them online.",
+      "Providing the train isn't delayed, we'll arrive by noon."
+    ],
+    "q": [
+      "Can I bring my dog as long as he stays in the garden?",
+      "Will the bank give us a loan provided we have a guarantor?",
+      "Would you agree to the deal on condition that we paid in advance?",
+      "Is it OK to leave early as long as I finish my tasks?",
+      "Can students retake the exam providing they pay a fee?",
+      "Will you sign the contract provided that the salary is increased?"
+    ]
+  },
+  "mistakes": [
+    {
+      "w": "You can go out as long as you will be back by ten.",
+      "r": "You can go out as long as you're back by ten.",
+      "why": "Use the present simple, not will, after as long as."
+    },
+    {
+      "w": "Provided that you will pay today, you'll get a discount.",
+      "r": "Provided that you pay today, you'll get a discount.",
+      "why": "No will after provided that."
+    },
+    {
+      "w": "On condition you to finish the work, you'll be paid.",
+      "r": "On condition that you finish the work, you'll be paid.",
+      "why": "On condition that + full clause."
+    },
+    {
+      "w": "As long you study, you'll pass.",
+      "r": "As long as you study, you'll pass.",
+      "why": "The expression is as long as."
+    },
+    {
+      "w": "Provide that you sign here, the deal is done.",
+      "r": "Provided that you sign here, the deal is done.",
+      "why": "Use provided or providing, not provide."
+    },
+    {
+      "w": "You'll fail the exam as long as you don't study.",
+      "r": "You'll fail the exam if you don't study.",
+      "why": "As long as is for desired outcomes, not warnings."
+    },
+    {
+      "w": "I'll lend you money on condition you will return it.",
+      "r": "I'll lend you money on condition that you return it.",
+      "why": "Present simple after on condition that."
+    },
+    {
+      "w": "As long as it don't rain, we'll go.",
+      "r": "As long as it doesn't rain, we'll go.",
+      "why": "It + doesn't."
+    },
+    {
+      "w": "Providing you paid on time, there's no fee.",
+      "r": "Providing you pay on time, there's no fee.",
+      "why": "A real present condition uses the present simple."
+    },
+    {
+      "w": "You can stay here as long as you are not make noise.",
+      "r": "You can stay here as long as you don't make noise.",
+      "why": "Make the negative with don't + base verb."
+    },
+    {
+      "w": "Provided that, you agree, we can start.",
+      "r": "Provided that you agree, we can start.",
+      "why": "No comma between provided that and its clause."
+    },
+    {
+      "w": "On the condition you sign, we'll proceed.",
+      "r": "On condition that you sign, we'll proceed.",
+      "why": "The fixed phrase is on condition that."
+    },
+    {
+      "w": "As long as he works hard, he would succeed.",
+      "r": "As long as he works hard, he'll succeed.",
+      "why": "Present condition + will for a real result."
+    },
+    {
+      "w": "So long you're happy, I'm happy.",
+      "r": "So long as you're happy, I'm happy.",
+      "why": "The phrase is so long as."
+    },
+    {
+      "w": "Providing that he will agree, we'll sign tomorrow.",
+      "r": "Providing that he agrees, we'll sign tomorrow.",
+      "why": "Present simple after providing that."
+    },
+    {
+      "w": "You can borrow it as long as you give back it tomorrow.",
+      "r": "You can borrow it as long as you give it back tomorrow.",
+      "why": "With a pronoun object, it goes between give and back."
+    },
+    {
+      "w": "Provided that she studys, she'll get in.",
+      "r": "Provided that she studies, she'll get in.",
+      "why": "Study becomes studies with she."
+    },
+    {
+      "w": "You can stay with us on condition that you helping with the cooking.",
+      "r": "You can stay with us on condition that you help with the cooking.",
+      "why": "On condition that + subject + present simple, not -ing."
+    },
+    {
+      "w": "As long as you not tell her, it's fine.",
+      "r": "As long as you don't tell her, it's fine.",
+      "why": "Use don't to make the verb negative."
+    },
+    {
+      "w": "I'll come provided I don't must work.",
+      "r": "I'll come provided I don't have to work.",
+      "why": "Must has no don't form; use don't have to."
+    }
+  ],
+  "tips": [
+    "All four mean 'only if'. Choose by register: as long as (chat), providing/provided (business), on condition that (contract).",
+    "Present tense after them, even for the future: as long as you call, not as long as you will call.",
+    "Use them for permissions and good outcomes; for warnings, choose if or unless.",
+    "That is optional after provided and providing, but not after on condition (normally on condition that).",
+    "Remember the time meaning too: Stay as long as you like = for as long as you want."
+  ],
+  "compare": [
+    {
+      "a": "You can come if you want.",
+      "b": "You can come as long as you're on time.",
+      "n": "If = a simple condition; as long as = a requirement you must meet."
+    },
+    {
+      "a": "As long as you pay, you can stay.",
+      "b": "Unless you pay, you can't stay.",
+      "n": "Same idea from opposite sides: only if vs if not."
+    },
+    {
+      "a": "You can stay as long as you like.",
+      "b": "You can stay as long as you're quiet.",
+      "n": "Time meaning (duration) vs condition meaning (only if)."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "You can borrow my car as long as you ___ careful.",
+      "o": [
+        "will be",
+        "are",
+        "were",
+        "be"
+      ],
+      "a": 1,
+      "why": "Present simple after as long as."
+    },
+    {
+      "q": "Which is the most formal?",
+      "o": [
+        "as long as",
+        "so long as",
+        "on condition that",
+        "if"
+      ],
+      "a": 2,
+      "why": "On condition that is the most formal."
+    },
+    {
+      "q": "Provided that you ___ the form today, we'll process it this week.",
+      "o": [
+        "will send",
+        "sent",
+        "sending",
+        "send"
+      ],
+      "a": 3,
+      "why": "Present simple after provided that."
+    },
+    {
+      "q": "'As long as' in 'You can stay as long as you like' means...",
+      "o": [
+        "for the time you want",
+        "only if",
+        "because",
+        "although"
+      ],
+      "a": 0,
+      "why": "Here it is about time, not condition."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "As long as you will help, we'll finish.",
+        "As long as you help, we'll finish.",
+        "As long you help, we'll finish.",
+        "As long as you helped, we'll finish."
+      ],
+      "a": 1,
+      "why": "As long as + present simple."
+    },
+    {
+      "q": "The bank will lend you money ___ you have a guarantor.",
+      "o": [
+        "unless",
+        "although",
+        "provided",
+        "even though"
+      ],
+      "a": 2,
+      "why": "Provided = only if."
+    },
+    {
+      "q": "Which sentence sounds unnatural?",
+      "o": [
+        "You'll fail as long as you don't study.",
+        "You'll pass as long as you study.",
+        "You can go as long as you call me.",
+        "We'll win as long as we work together."
+      ],
+      "a": 0,
+      "why": "As long as is not used for negative warnings."
+    },
+    {
+      "q": "He agreed to speak on condition that his name ___ published.",
+      "o": [
+        "won't be",
+        "isn't being",
+        "doesn't",
+        "wasn't"
+      ],
+      "a": 3,
+      "why": "A past report: wasn't."
+    },
+    {
+      "q": "Providing it ___ rain, we'll have the party outside.",
+      "o": [
+        "won't",
+        "doesn't",
+        "isn't",
+        "didn't"
+      ],
+      "a": 1,
+      "why": "Present negative: doesn't."
+    },
+    {
+      "q": "Which word can be left out? 'Provided that you pay, you can enter.'",
+      "o": [
+        "that",
+        "you",
+        "pay",
+        "can"
+      ],
+      "a": 0,
+      "why": "That is optional after provided."
+    },
+    {
+      "q": "I'll go with you ___ we're back before midnight.",
+      "o": [
+        "unless",
+        "as long as",
+        "even if",
+        "in case"
+      ],
+      "a": 1,
+      "why": "Only if we're back before midnight."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "On condition you to sign, we agree.",
+        "On condition that you will sign, we agree.",
+        "On condition that you sign, we agree.",
+        "On condition that sign, we agree."
+      ],
+      "a": 2,
+      "why": "On condition that + subject + present simple."
+    },
+    {
+      "q": "So ___ as everyone agrees, we'll start on Monday.",
+      "o": [
+        "long",
+        "much",
+        "far",
+        "soon"
+      ],
+      "a": 0,
+      "why": "The phrase is so long as."
+    },
+    {
+      "q": "Choose the closest meaning: 'You can use the gym provided you have a membership card.'",
+      "o": [
+        "You can use it even if you don't have a card.",
+        "You can use it because you have a card.",
+        "You can't use it with a card.",
+        "You can use it only if you have a card."
+      ],
+      "a": 3,
+      "why": "Provided = only if."
+    },
+    {
+      "q": "As long as you ___ me the truth, I won't be angry.",
+      "o": [
+        "tell",
+        "will tell",
+        "told",
+        "telling"
+      ],
+      "a": 0,
+      "why": "Present simple after as long as."
+    },
+    {
+      "q": "Which is best for a legal contract?",
+      "o": [
+        "as long as",
+        "on condition that",
+        "if you want",
+        "so long"
+      ],
+      "a": 1,
+      "why": "On condition that is formal and legal."
+    },
+    {
+      "q": "Providing the flight ___ on time, I'll be home by eight.",
+      "o": [
+        "will be",
+        "would be",
+        "is",
+        "was"
+      ],
+      "a": 2,
+      "why": "Present simple: is."
+    },
+    {
+      "q": "Which sentence is correct?",
+      "o": [
+        "Provide you pay, it's fine.",
+        "Provided you pay, it's fine.",
+        "Providing you will pay, it's fine.",
+        "Provided you paying, it's fine."
+      ],
+      "a": 1,
+      "why": "Provided + present simple."
+    },
+    {
+      "q": "You can keep the book as long as you ___ write in it.",
+      "o": [
+        "won't",
+        "aren't",
+        "doesn't",
+        "don't"
+      ],
+      "a": 3,
+      "why": "Negative present: don't."
+    },
+    {
+      "q": "We'll sign the deal ___ they lower the price by 10%.",
+      "o": [
+        "even though",
+        "unless",
+        "provided that",
+        "although"
+      ],
+      "a": 2,
+      "why": "Provided that = only if."
+    }
+  ],
+  "video": {
+    "hook": "Want to borrow my car? Sure, but there's a catch. How do you say 'only if' like a professional negotiator?",
+    "story": "Grandma lends her vintage car to her grandson. 'As long as you drive slowly.' Her lawyer adds, 'Provided that the tank is full on return.' Then her notary reads, 'On condition that the vehicle is returned without a single scratch.' The grandson smiles, takes the bus, and keeps the car keys as a souvenir.",
+    "mnemonic": "Friend says 'as long as', boss says 'provided', lawyer says 'on condition that'.",
+    "outro": "Only if? Say as long as, provided that or on condition that, plus the present tense."
+  }
+}
