@@ -17116,6 +17116,37 @@ html.light body #pf-dmenu>#pf-dpro b,body.light #pf-dmenu>#pf-dpro b{color:#a162
 html.light body #pf-dmenu>.pf-mi[onclick*="pfSignOut"] b,body.light #pf-dmenu>.pf-mi[onclick*="pfSignOut"] b{color:#e11d48}
 @media (prefers-reduced-motion:reduce){#pf-dmenu>.pf-mi::after{animation:none!important;display:none}.pf-drawer.open #pf-dmenu>*{animation:none}}
 html.lite #pf-dmenu>.pf-mi,html.lite #pf-dmenu>.pf-duser{-webkit-backdrop-filter:none;backdrop-filter:none}
+/* side menu v4: one column, slim glass rows */
+html body .pf-drawer{background:radial-gradient(90% 45% at 110% -5%,rgba(34,211,238,.28),transparent 60%),radial-gradient(80% 40% at -10% 40%,rgba(99,102,241,.26),transparent 65%),radial-gradient(90% 45% at 90% 105%,rgba(217,70,239,.22),transparent 60%),linear-gradient(180deg,#0c1230,#060818)!important}
+html.light body .pf-drawer,body.light .pf-drawer{background:radial-gradient(90% 45% at 110% -5%,rgba(103,232,249,.4),transparent 60%),radial-gradient(80% 40% at -10% 40%,rgba(165,180,252,.42),transparent 65%),radial-gradient(90% 45% at 90% 105%,rgba(240,171,252,.38),transparent 60%),linear-gradient(180deg,#f8faff,#eef0fb)!important}
+#pf-dmenu>.pf-mi[onclick*="'skills'"]{--t:#6366f1}#pf-dmenu>.pf-mi[onclick*="'badges'"]{--t:#f59e0b}#pf-dmenu>.pf-mi[onclick*="'activity'"]{--t:#10b981}#pf-dmenu>.pf-mi[onclick*="'progress'"]{--t:#ec4899}#pf-dmenu>.pf-mi[onclick*="'settings'"]{--t:#0ea5e9}#pf-dmenu>.pf-mi[onclick*="'background'"]{--t:#14b8a6}#pf-dmenu>.pf-mi[onclick*="pfShareCard"]{--t:#8b5cf6}
+html body #pf-dmenu{grid-template-columns:1fr!important;gap:7px!important}
+html body #pf-dmenu>.pf-duser{padding:12px 14px;border-radius:20px;margin-bottom:4px}
+html body #pf-dmenu>.pf-duser img{width:44px;height:44px}
+html body #pf-dmenu>.pf-mi,html body #pf-dmenu>.pf-mi:not(#pf-dpro):not(#lu3-pf):not([onclick*="pfShareCard"]):not([onclick*="pfSignOut"]){grid-column:1/-1;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:12px!important;min-height:0!important;padding:8px 12px 8px 9px!important;border-radius:16px!important}
+html body #pf-dmenu>.pf-mi:not(#pf-dpro):not(#lu3-pf):not([onclick*="pfSignOut"]){background:linear-gradient(90deg,color-mix(in srgb,var(--t) 24%,transparent),color-mix(in srgb,var(--t) 4%,transparent) 55%),linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03))!important;border:1px solid rgba(255,255,255,.1)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 6px 18px -12px color-mix(in srgb,var(--t) 80%,#000)!important}
+html body #pf-dmenu>.pf-mi .pf-mi-ic,html body #pf-dmenu>.pf-mi:not(#pf-dpro):not(#lu3-pf):not([onclick*="pfShareCard"]):not([onclick*="pfSignOut"]) .pf-mi-ic{width:34px!important;height:34px!important;font-size:14px!important;flex:none}
+html body #pf-dmenu>.pf-mi .pf-mi-t{flex:1;min-width:0;width:auto!important}
+html body #pf-dmenu>.pf-mi .pf-mi-t b{font-size:14px!important;font-weight:700}
+html body #pf-dmenu>.pf-mi .pf-mi-t small{display:block!important;font-size:11.5px!important;margin-top:1px}
+html body #pf-dmenu>.pf-mi .pf-mi-go{display:block!important;font-size:10px;color:color-mix(in srgb,var(--t) 70%,#fff);opacity:.8;transition:transform .3s}
+html body #pf-dmenu>.pf-mi:hover .pf-mi-go{transform:translateX(3px)}
+html body #pf-dmenu>.pf-mi:hover{transform:translateX(2px)}
+html body #pf-dmenu>.pf-mi:active{transform:scale(.97)!important}
+html body #pf-dmenu>.pf-mi::before{display:none}
+html body #pf-dmenu>.pf-mi::after{width:35%;animation-duration:9s}
+html body #pf-dmenu>#pf-dpro{padding:9px 12px 9px 9px!important;margin-bottom:4px!important;background:linear-gradient(110deg,rgba(251,191,36,.3),rgba(236,72,153,.22) 55%,rgba(139,92,246,.25))!important;border-color:rgba(252,211,77,.4)!important}
+html body #pf-dmenu>.pf-mi[onclick*="pfShareCard"]{margin-top:6px}
+html body #pf-dmenu>.pf-mi[onclick*="pfShareCard"] .pf-mi-ic{background:none}
+html body #pf-dmenu>.pf-mi[onclick*="pfSignOut"]{justify-content:center!important;padding:10px!important;background:transparent!important;border:1px solid rgba(251,113,133,.28)!important;box-shadow:none!important}
+html body #pf-dmenu>.pf-mi[onclick*="pfSignOut"] .pf-mi-t,html body #pf-dmenu>.pf-mi[onclick*="pfShareCard"] .pf-mi-t{flex:1}
+html body #pf-dmenu>.pf-mi[onclick*="pfSignOut"] .pf-mi-t{flex:none}
+html body #pf-dmenu>.pf-mi[onclick*="pfSignOut"] .pf-mi-go,html body #pf-dmenu>.pf-mi[onclick*="pfShareCard"] small{display:none!important}
+html body #pf-dmenu>.pf-mi[onclick*="pfShareCard"] .pf-mi-ic{width:34px!important;height:34px!important}
+html.light body #pf-dmenu>.pf-mi:not(#pf-dpro):not(#lu3-pf):not([onclick*="pfSignOut"]),body.light #pf-dmenu>.pf-mi:not(#pf-dpro):not(#lu3-pf):not([onclick*="pfSignOut"]){background:linear-gradient(90deg,color-mix(in srgb,var(--t) 18%,#fff),rgba(255,255,255,.75) 55%)!important;border-color:rgba(255,255,255,.95)!important;box-shadow:0 6px 16px -12px color-mix(in srgb,var(--t) 70%,rgba(15,23,42,.5))!important}
+html.light body #pf-dmenu>.pf-mi .pf-mi-go,body.light #pf-dmenu>.pf-mi .pf-mi-go{color:var(--t)}
+html.light body #pf-dmenu>#pf-dpro,body.light #pf-dmenu>#pf-dpro{background:linear-gradient(110deg,rgba(251,191,36,.32),rgba(244,114,182,.2) 55%,rgba(167,139,250,.25))!important}
+html body #pf-dmenu>.pf-mi[onclick*="pfSignOut"]{padding:7px!important}html body #pf-dmenu>.pf-mi[onclick*="pfSignOut"] .pf-mi-ic{width:26px!important;height:26px!important;font-size:12px!important}
 </style>
 </body>
 </html>
