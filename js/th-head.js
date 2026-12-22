@@ -240,17 +240,21 @@
     function flip(el, act) { var c = el.__thTwin; if (!c) { if (el.sheet) el.sheet.disabled = false; return; } if (el.sheet) el.sheet.disabled = act; if (c.sheet) c.sheet.disabled = !act; }
     /* sheets of features that are not on screen at the start (games, club, music, …): recoloured in idle time,
        so a theme change (and the first paint) only waits for what is visible */
-    var LAZY = /^(kg-style|club-css|wv-style|spk-css|mu-style|mu-liquid|vx-css|ch-style|lu-css|sh-style|ntk-css|bk-css|gm-style|gl-css|glfix-css|rm-css|ce-style|wr-|ob-style|ob-style2|ob-3d|ob-3d2|net-style|tg-style)/;
+    var LAZY = /^(gs-css|kg-style|club-css|wv-style|spk-css|mu-style|mu-liquid|vx-css|ch-style|lu-css|sh-style|ntk-css|bk-css|gm-style|gl-css|glfix-css|rm-css|ce-style|wr-|ob-style|ob-style2|ob-3d|ob-3d2|net-style|tg-style)/;
+    /* sheets that keep their own colours in Space + Dark but follow every other look (other themes, Light) */
+    var THOK = /^(lc-css|p3-css|dw-css|pr-css|fm-css|cr-css|gw-css|lf-css|mk-css|mg-css|cz-css|ib-css|gs-css)$/;
     var lazyQ = [], lazyT = 0, boot0 = false;
     function lazyRun() {
         lazyT = 0; var idle = window.requestIdleCallback || function (f) { return setTimeout(f, 40); };
         var t0 = performance.now();
         while (lazyQ.length && performance.now() - t0 < 12) { var sh = lazyQ.shift(); if (!on) continue; walk(sh); }
-        if (lazyQ.length) lazyT = idle(lazyRun, { timeout: 300 });
+        if (lazyQ.length) lazyT = idle(lazyRun, { timeout: 300 }); else told();
     }
+    // tell the Light guard (th-guard.js) that colours changed without a change in the page
+    var toldT = 0; function told() { if (toldT) clearTimeout(toldT); toldT = setTimeout(function () { toldT = 0; try { document.dispatchEvent(new Event('lr-recolor')); } catch (e) { } }, 250); }
 
     function sheet(sh) {
-        if (!sh || seen.has(sh)) return; var o = sh.ownerNode; if (o && o.dataset && o.dataset.thSkip != null) return;
+        if (!sh || seen.has(sh)) return; var o = sh.ownerNode; if (o && o.dataset && o.dataset.thSkip != null && !(o.id && THOK.test(o.id))) return;
         var rs; try { rs = sh.cssRules; } catch (e) { return; } seen.add(sh);
         if (o && o.id && LAZY.test(o.id) && !boot0 && !CK[sigOf(sh)]) { lazyQ.push(sh); if (!lazyT) lazyT = (window.requestIdleCallback || setTimeout)(lazyRun, { timeout: 300 }); return; }
         walk(sh);
@@ -269,7 +273,7 @@
     var inl = [], mo = null, pend = [], pt = 0;
     var SKIP = '#lr-bg,#bk-app,.bk-sh-ov,[data-th-skip]';
     function skipEl(n) { try { return n.closest && n.closest(SKIP); } catch (e) { return false; } }
-    function flush() { pt = 0; var a = pend; pend = []; if (!on) return; for (var i = 0; i < a.length; i++) { var n = a[i]; if (n.nodeType !== 1) continue; if (n.tagName === 'STYLE' || n.tagName === 'LINK') { if (n.sheet) sheet(n.sheet); else n.addEventListener('load', function () { if (on) sheet(this.sheet); }, { once: true }); continue; } if (skipEl(n)) continue; inline(n); attrs(n); if (n.querySelectorAll) { var q = n.querySelectorAll('[style]'); for (var j = 0; j < q.length; j++) if (!skipEl(q[j])) inline(q[j]); var qa = n.querySelectorAll(SVGQ); for (var j2 = 0; j2 < qa.length; j2++) if (!skipEl(qa[j2])) attrs(qa[j2]); var s2 = n.querySelectorAll('style'); for (var k = 0; k < s2.length; k++) if (s2[k].sheet) sheet(s2[k].sheet); } } }
+    function flush() { pt = 0; var a = pend; pend = []; if (!on) return; for (var i = 0; i < a.length; i++) { var n = a[i]; if (n.nodeType !== 1) continue; if (n.tagName === 'STYLE' || n.tagName === 'LINK') { told(); if (n.sheet) sheet(n.sheet); else n.addEventListener('load', function () { if (on) sheet(this.sheet); }, { once: true }); continue; } if (skipEl(n)) continue; inline(n); attrs(n); if (n.querySelectorAll) { var q = n.querySelectorAll('[style]'); for (var j = 0; j < q.length; j++) if (!skipEl(q[j])) inline(q[j]); var qa = n.querySelectorAll(SVGQ); for (var j2 = 0; j2 < qa.length; j2++) if (!skipEl(qa[j2])) attrs(qa[j2]); var s2 = n.querySelectorAll('style'); for (var k = 0; k < s2.length; k++) if (s2[k].sheet) sheet(s2[k].sheet); } } }
     function watch() {
         if (mo) return;
         mo = new MutationObserver(function (ms) {
