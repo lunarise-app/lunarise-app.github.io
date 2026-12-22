@@ -178,7 +178,7 @@
         try { if (history.state && history.state.ga) { closedAt = Date.now(); history.back(); } } catch (e) { }
     }
     function close() { closeNow(); if (RET && RET.focus) try { RET.focus({ preventScroll: true }); } catch (e) { } }
-    function onPop() { if (!EL || RUN || Date.now() - closedAt < 1500) return; try { history.pushState({ ga: 1 }, ''); } catch (e) { } back(); }
+    function onPop() { if (EL && RUN && RUN.id === 'galaxy' && Date.now() - closedAt > 1500) { exitGame(true); return; } if (!EL || RUN || Date.now() - closedAt < 1500) return; try { history.pushState({ ga: 1 }, ''); } catch (e) { } back(); }
     function onKey(e) { if (!EL || RUN) return; if (e.key === 'Escape') { if (!$('#ga-sheet', EL).hidden) { sheet(''); return; } back(); } }
     function onKeyIn(e) { const t = e.target; if (e.key === 'Enter' && t.id === 'ga-q') { remember(t.value); t.blur(); } if ((e.key === 'Enter' || e.key === ' ') && t.matches('[data-a][role="link"]')) { e.preventDefault(); t.click(); } }
     function go(v, a, root) { if (VIEW && !root) NAV.push(VIEW); VIEW = { v, a: a || {} }; if (root) NAV = []; paint(true); }
@@ -347,9 +347,11 @@
         const g = GM[id]; if (!g || RUN) return;
         buzz(10);
         const s = st(id), t0 = Date.now(); s.n++; s.l = t0; const d = day(t0); if (!(s.d || (s.d = [])).includes(d)) s.d.push(d); if (s.d.length > 60) s.d = s.d.slice(-60); save();
-        if (id === 'chess') { RUN = null; g.run(); return; }
+        if (id === 'chess') { RUN = null; g.run(); chessWatch(); return; }
         try { g.run(); } catch (e) { s.n--; save(); toast('The game is still loading. Try again in a moment.'); return; }
         RUN = { id, t0, seen: false, n: 0 };
+        if (BK_IDS[id]) bk(true);
+        if (id === 'galaxy') try { history.pushState({ ga: 1, run: 1 }, ''); } catch (e) { }
         EL && EL.classList.add('away');
         const tick = () => {
             if (!RUN) return;
@@ -371,8 +373,44 @@
     function back2() {
         if (!RUN) return;
         const s = st(RUN.id); s.t = (s.t || 0) + Math.min(4 * 3600, Math.round((Date.now() - RUN.t0) / 1000)); save();
-        RUN = null;
+        RUN = null; bk(false);
         if (EL) { EL.classList.remove('away'); paint(false); }
+    }
+
+    /* ---------- one back arrow over every game: always returns to the Arcade ---------- */
+    const BK_IDS = { balloon: 1, dash: 1, typer: 1, swipe: 1, voyage: 1, galaxy: 1 };
+    let BK = null, CHW = 0;
+    function bk(on) {
+        if (!on) { if (BK) { BK.remove(); BK = null; } D.documentElement.classList.remove('ga-run'); return; }
+        if (!$('#ga-bk-css')) { const st = D.createElement('style'); st.id = 'ga-bk-css'; st.textContent = '#ga-bk{position:fixed;left:calc(10px + env(safe-area-inset-left,0px));top:calc(10px + env(safe-area-inset-top,0px));z-index:2147483600;width:44px;height:44px;margin:0;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(14,17,30,.74);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition-property:transform,background-color;transition-duration:.15s;transition-timing-function:ease-out;animation:gaBkIn .25s ease-out}#ga-bk:active{transform:scale(.92);background:rgba(14,17,30,.9)}#ga-bk svg{width:22px;height:22px;margin-left:-2px}html.ga-run .kg-x,html.ga-run .grx-x{visibility:hidden!important;pointer-events:none!important}@keyframes gaBkIn{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}'; D.head.appendChild(st); }
+        D.documentElement.classList.add('ga-run');
+        if (BK) return;
+        BK = D.createElement('button'); BK.type = 'button'; BK.id = 'ga-bk'; BK.setAttribute('aria-label', 'Back to games'); BK.setAttribute('data-no-guard', ''); BK.setAttribute('data-th-skip', '');
+        BK.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+        BK.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); buzz(8); exitGame(); });
+        D.body.appendChild(BK);
+    }
+    function exitGame(popped) {
+        if (CHW) { chessDone(true); return; }
+        if (!RUN) { bk(false); return; }
+        const id = RUN.id;
+        if (id === 'galaxy' && !popped) try { if (history.state && history.state.run) { closedAt = Date.now(); history.back(); } } catch (e) { }
+        try { if (id === 'galaxy') { W.GRX && W.GRX.close(); } else if (W.KGX) { W.KGX.close(); } } catch (e) { }
+        setTimeout(() => { if (RUN && RUN.id === id) back2(); }, 450);
+    }
+    /* chess is a page, not an overlay: show the arrow, and when the player leaves the chess page by any way, open the Arcade again */
+    function chessWatch() {
+        clearInterval(CHW); let seen = false, n = 0;
+        CHW = setInterval(() => {
+            const on = D.body.dataset.view === 'chess';
+            if (on && !seen) { seen = true; bk(true); }
+            if ((seen && !on) || (!seen && ++n > 30)) chessDone(false);
+        }, 400);
+    }
+    function chessDone(leave) {
+        clearInterval(CHW); CHW = 0; bk(false);
+        if (leave && D.body.dataset.view === 'chess') { try { W.navigateTo('dashboard'); } catch (e) { } }
+        setTimeout(() => open(), 60);
     }
 
     /* ---------- events ---------- */
