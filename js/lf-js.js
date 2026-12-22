@@ -701,12 +701,22 @@ void main(){
   vec3 c2=col*dif+rim*vec3(.4,.6,1.)*.35+pow(max(dot(reflect(-L,n),-rd),0.),24.)*.25;
   o=vec4(pow(c2,vec3(.9)),1.);
 }`;
+    const PK = ['ju', 'sq', 'ya', 'fl', 'fr', 'ti', 'sad'];
     class Penguin {
         constructor() {
             this.cv = D.createElement('canvas'); this.cv.className = 'lf-peng'; this.cv.setAttribute('aria-hidden', 'true'); this.ok = false; this.t0 = performance.now();
-            this.mood = 'idle'; this.mt = 0; this.k = { ju: 0, sq: 0, ya: 0, fl: 0, fr: 0, ti: 0, sad: 0 }; this.nb = 2; this.bt = -1; this.raf = 0;
-            let gl = null; try { gl = this.cv.getContext('webgl2', { alpha: true, premultipliedAlpha: false, antialias: true }); } catch (e) { }
-            if (!gl) return;
+            this.mood = 'idle'; this.mt = 0; this.ms = 0; this.k = { ju: 0, sq: 0, ya: 0, fl: 0, fr: 0, ti: 0, sad: 0 }; this.nb = 2; this.bt = -1; this.raf = 0; this.last = 0; this.stopAt = 0; this.w = 0; this.h = 0;
+            /* the size is read only when it changes, not every frame */
+            try { this.ro = new ResizeObserver((es) => { const r = es[es.length - 1].contentRect; this.w = r.width; this.h = r.height; }); this.ro.observe(this.cv); } catch (e) { this.ro = null; }
+            /* phones may drop the graphics while the app is in the background: give them back and go on */
+            this.cv.addEventListener('webglcontextlost', (e) => { try { e.preventDefault(); } catch (x) { } this.ok = false; this.stop(); }, false);
+            this.cv.addEventListener('webglcontextrestored', () => { this.init(); if (this.ok && this.cv.isConnected && !D.hidden) this.loop(); }, false);
+            this.init();
+        }
+        init() {
+            this.ok = false;
+            let gl = this.gl || null; if (!gl) { try { gl = this.cv.getContext('webgl2', { alpha: true, premultipliedAlpha: false, antialias: true }); } catch (e) { } }
+            if (!gl || gl.isContextLost()) return;
             const sh = (t, src) => { const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; };
             const v = sh(gl.VERTEX_SHADER, '#version 300 es\nin vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'), f = sh(gl.FRAGMENT_SHADER, PFS); if (!v || !f) return;
             const pr = gl.createProgram(); gl.attachShader(pr, v); gl.attachShader(pr, f); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return; gl.useProgram(pr);
@@ -716,32 +726,46 @@ void main(){
         }
         mount(h) { h.appendChild(this.cv); this.loop(); }
         set(m, ms) { this.mood = m; this.ms = performance.now(); this.mt = ms ? performance.now() + ms : 0; }
-        loop() { if (!this.ok || this.raf) return; const f = (now) => { this.raf = 0; if (!this.cv.isConnected || D.hidden) return; this.frame(now); this.raf = requestAnimationFrame(f); }; this.raf = requestAnimationFrame(f); }
+        /* after a pause (tab hidden, game closed) the clocks move on by the pause, so Pip goes on where he stopped */
+        shift(d) { if (!(d > 0)) return; this.t0 += d; if (this.ms) this.ms += d; if (this.mt) this.mt += d; }
+        loop() {
+            if (!this.ok || this.raf || D.hidden) return;
+            if (this.stopAt) { this.shift(performance.now() - this.stopAt); this.stopAt = 0; }
+            this.last = 0;
+            const f = (now) => { this.raf = 0; if (!this.cv.isConnected || !this.ok) return; if (D.hidden) { this.stopAt = now; return; } this.frame(now); this.raf = requestAnimationFrame(f); };
+            this.raf = requestAnimationFrame(f);
+        }
         frame(now) {
-            const gl = this.gl, t = (now - this.t0) / 1000, k = this.k, r = this.cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
-            const w = Math.max(60, Math.round(r.width * dpr)), h = Math.max(60, Math.round(r.height * dpr)); if (this.cv.width !== w || this.cv.height !== h) { this.cv.width = w; this.cv.height = h; }
+            /* a long stall between frames (a throttled tab, a frozen phone) is not played as a jump; slow frames still run in real time */
+            if (this.last && now - this.last > 500) this.shift(now - this.last - 16);
+            const dt = this.last ? Math.min(50, Math.max(1, now - this.last)) : 16; this.last = now;
+            const gl = this.gl, t = (now - this.t0) / 1000, k = this.k, dpr = Math.min(2, devicePixelRatio || 1);
+            if (!this.ro || !this.w) { const r = this.cv.getBoundingClientRect(); this.w = r.width; this.h = r.height; }
+            const w = Math.max(60, Math.round(this.w * dpr)), h = Math.max(60, Math.round(this.h * dpr)); if (this.cv.width !== w || this.cv.height !== h) { this.cv.width = w; this.cv.height = h; }
             if (this.mt && now > this.mt) { this.mt = 0; this.mood = 'idle'; }
             const m = this.mood, s = (now - (this.ms || 0)) / 1000, M = REDUCED ? .3 : 1;
             let T = { ju: Math.abs(Math.sin(t * 2)) * .03, sq: 0, ya: Math.sin(t * .7) * .25, fl: .1 + .08 * Math.sin(t * 2.2), fr: .1 + .08 * Math.sin(t * 2.2 + 1), ti: Math.sin(t * .9) * .06, sad: 0 };
             if (m === 'happy') { const j = Math.abs(Math.sin(s * 7)); T = { ju: j * .35, sq: (1 - j) * .12 - .05, ya: s * 7, fl: 1.3 + .5 * Math.sin(s * 18), fr: 1.3 + .5 * Math.sin(s * 18 + 1), ti: 0, sad: 0 }; }
             if (m === 'dance') T = { ju: Math.abs(Math.sin(t * 6)) * .12, sq: 0, ya: Math.sin(t * 3) * .7, fl: .8 + .7 * Math.sin(t * 6), fr: .8 - .7 * Math.sin(t * 6), ti: Math.sin(t * 6) * .25, sad: 0 };
             if (m === 'sad') T = { ju: 0, sq: .06, ya: Math.sin(s * 14) * .35 * Math.max(0, 1 - s), fl: -.15, fr: -.15, ti: .18, sad: 1 };
-            if (m === 'wave') T = Object.assign(T, { fr: 1.8 + .5 * Math.sin(t * 14), ya: .25 });
-            if (m === 'think') T = Object.assign(T, { ti: .3, fr: 1.1 });
-            Object.keys(T).forEach(n => { k[n] += (T[n] * M - k[n]) * .18; });
+            if (m === 'wave') { T.fr = 1.8 + .5 * Math.sin(t * 14); T.ya = .25; }
+            if (m === 'think') { T.ti = .3; T.fr = 1.1; }
+            /* the same easing at any frame rate (it was tuned for 60 frames a second) */
+            const a = 1 - Math.pow(.82, dt / 16.667);
+            for (let i = 0; i < PK.length; i++) { const n = PK[i]; k[n] += (T[n] * M - k[n]) * a; }
             if (this.bt < 0 && t > this.nb) { this.bt = t; this.nb = t + 2 + Math.random() * 3; }
             let bl = 0; if (this.bt >= 0) { const x = (t - this.bt) / .15; bl = x < 1 ? Math.sin(x * Math.PI) : 0; if (x >= 1) this.bt = -1; }
             const u = this.u; gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
             gl.uniform2f(u.R, w, h); gl.uniform1f(u.T, t); gl.uniform1f(u.JU, k.ju); gl.uniform1f(u.SQ, k.sq); gl.uniform1f(u.YA, k.ya); gl.uniform1f(u.FL, k.fl); gl.uniform1f(u.FR, k.fr); gl.uniform1f(u.TI, k.ti); gl.uniform1f(u.HA, m === 'happy' ? 1 : 0); gl.uniform1f(u.BL, bl); gl.uniform1f(u.SAD, k.sad);
             gl.drawArrays(gl.TRIANGLES, 0, 3);
         }
-        stop() { cancelAnimationFrame(this.raf); this.raf = 0; }
+        stop() { if (this.raf) { cancelAnimationFrame(this.raf); this.raf = 0; } if (!this.stopAt) this.stopAt = performance.now(); }
     }
 
     /* ===================== SOUND AND VOICE ===================== */
     let AC = null; const ac = () => { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch (e) { AC = null; } return AC; };
     const sfxOn = () => LS.get('lf_sfx', '1') === '1', voiceOn = () => LS.get('lf_voice', '1') === '1';
-    function beep(f, d, type, vol, at) { const c = ac(); if (!c || !sfxOn()) return; const o = c.createOscillator(), g = c.createGain(), t = c.currentTime + (at || 0); o.type = type || 'sine'; o.frequency.setValueAtTime(f, t); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol || .18, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + d + .02); return o; }
+    function beep(f, d, type, vol, at) { if (D.hidden || !sfxOn()) return; const c = ac(); if (!c) return; const o = c.createOscillator(), g = c.createGain(), t = c.currentTime + (at || 0); o.type = type || 'sine'; o.frequency.setValueAtTime(f, t); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol || .18, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + d + .02); return o; }
     const SFX = {
         tap: () => beep(660, .08, 'triangle', .12),
         good: () => { [523, 659, 784, 1046].forEach((f, i) => beep(f, .25, 'triangle', .16, i * .08)); beep(1568, .4, 'sine', .06, .34); },
@@ -751,6 +775,8 @@ void main(){
     };
     const VC = new Map(), VP = new Map(); let VT = 0, CUR = null;
     async function ttsNet(text) {
+        /* Heart voice: the recorded clips (hv-js.js), joined into one sound */
+        if (window.LRHV) { try { const l = await window.LRHV.bufs(text); if (l) return new Blob(l, { type: 'audio/mpeg' }); } catch (e) { } return null; }
         if (!aiOk()) return null;
         for (const [model, voice] of [['gpt-4o-mini-tts', 'coral'], ['tts-1', 'coral']]) {
             try {
@@ -767,15 +793,15 @@ void main(){
         if (VC.has(text)) return Promise.resolve(VC.get(text));
         if (VP.has(text)) return VP.get(text);
         const p = (async () => {
-            try { const x = typeof lrIDB !== 'undefined' && lrIDB && await lrIDB.get('lfv_' + text); if (x && x.size) return x; } catch (e) { }
-            const b = await ttsNet(text); if (b) { try { lrIDB && lrIDB.set('lfv_' + text, b); } catch (e) { } } return b;
+            try { const x = typeof lrIDB !== 'undefined' && lrIDB && await lrIDB.get('lfh_' + text); if (x && x.size) return x; } catch (e) { }
+            const b = await ttsNet(text); if (b) { try { lrIDB && lrIDB.set('lfh_' + text, b); } catch (e) { } } return b;
         })();
         VP.set(text, p); p.then(b => { VP.delete(text); if (b) VC.set(text, b); });
         return p;
     }
     const LINES = ['Yes! You found it!', 'Well done!', 'Good job!', 'Wow, super!', 'Great job!', 'You are a star!', 'Amazing!', 'Yes! Perfect!', 'Oops! Listen again.', 'Hmm, not this one. Try again!', 'Almost! Look closely.'];
     let linesP = false;
-    async function warmLines() { if (linesP || !aiOk()) return; linesP = true; for (const t of LINES) { if (!EL) return; await ttsBlob(t); } }
+    async function warmLines() { if (linesP || (!aiOk() && !window.LRHV)) return; linesP = true; for (const t of LINES) { if (!EL) return; await ttsBlob(t); } }
     function synth(text, tok, rate) {
         return new Promise(res => {
             try {
@@ -787,7 +813,7 @@ void main(){
     }
     function hush() { VT++; stopStory(); if (CUR) { try { CUR.pause(); if (CUR._done) CUR._done(); } catch (e) { } CUR = null; } try { speechSynthesis.cancel(); } catch (e) { } }
     async function say(text, tok) {
-        if (!voiceOn()) return;
+        if (!voiceOn() || D.hidden) return;
         const b = await Promise.race([ttsBlob(text), sleep(1800).then(() => null)]); if (tok !== VT) return;
         await new Promise(res => {
             if (b) {
@@ -820,12 +846,24 @@ void main(){
         const vm = $('lf-vm'); if (vm) vm.classList.toggle('on', st === 'play');
         if (PG) { if (st === 'play') PG.set('talk'); else if (PG.mood === 'talk') PG.set('idle'); }
     }
-    function hl(i) { EL && EL.querySelectorAll('.lf-sent').forEach((e, k) => e.classList.toggle('now', k === i)); }
+    /* the player runs every frame while the story plays: the elements are found once per round and only what changed is touched */
+    let HLB = null, VMB = null;
+    function hl(i) {
+        const box = HLB && HLB.el.isConnected ? HLB.el : (EL && EL.querySelector('.lf-sents')); if (!box) { HLB = null; return; }
+        if (!HLB || HLB.el !== box) HLB = { el: box, i: -2 };
+        if (HLB.i === i) return; HLB.i = i; const k = box.children; for (let j = 0; j < k.length; j++) k[j].classList.toggle('now', j === i);
+    }
     const clearHl = () => hl(-1);
     function vmProgress(p) {
-        if (!EL) return; const bars = EL.querySelectorAll('#lf-vw i'), n = bars.length; bars.forEach((b, i) => b.classList.toggle('on', i < p * n));
-        const r = PLY.r; if (r && PLY.st === 'play') { const L = r.sents.map(s => s.length + 1), tot = L.reduce((a, b) => a + b, 0); let acc = 0, idx = 0; for (let i = 0; i < L.length; i++) { acc += L[i]; if (p * tot <= acc) { idx = i; break; } idx = i; } hl(idx); }
-        const t = $('lf-vt'); if (t) { const d = PLY.a && PLY.a.duration && isFinite(PLY.a.duration) ? PLY.a.duration / (PLY.a.playbackRate || 1) : 0; t.textContent = d ? mmss(PLY.st === 'end' ? d : (PLY.a.currentTime / (PLY.a.playbackRate || 1))) + ' / ' + mmss(d) : (PLY.st === 'load' ? '…' : ''); }
+        if (!EL) return;
+        const vw = VMB && VMB.el.isConnected ? VMB.el : $('lf-vw');
+        if (vw) {
+            if (!VMB || VMB.el !== vw) VMB = { el: vw, on: -1, t: null, tt: '' };
+            const bars = vw.children, n = bars.length, c = Math.max(0, Math.min(n, Math.ceil(p * n)));
+            if (c !== VMB.on) { VMB.on = c; for (let i = 0; i < n; i++) bars[i].classList.toggle('on', i < c); }
+        }
+        const r = PLY.r; if (r && PLY.st === 'play') { if (!r._L) { r._L = r.sents.map(s => s.length + 1); r._tot = r._L.reduce((a, b) => a + b, 0); } const L = r._L, tot = r._tot; let acc = 0, idx = 0; for (let i = 0; i < L.length; i++) { acc += L[i]; if (p * tot <= acc) { idx = i; break; } idx = i; } hl(idx); }
+        const t = $('lf-vt'); if (t) { const d = PLY.a && PLY.a.duration && isFinite(PLY.a.duration) ? PLY.a.duration / (PLY.a.playbackRate || 1) : 0; const x = d ? mmss(PLY.st === 'end' ? d : (PLY.a.currentTime / (PLY.a.playbackRate || 1))) + ' / ' + mmss(d) : (PLY.st === 'load' ? '…' : ''); if (t.textContent !== x) t.textContent = x; }
     }
     function tick() { cancelAnimationFrame(PLY.raf); const f = () => { if (!PLY.a || PLY.st !== 'play') return; const d = PLY.a.duration; if (d && isFinite(d)) vmProgress(PLY.a.currentTime / d); PLY.raf = requestAnimationFrame(f); }; PLY.raf = requestAnimationFrame(f); }
     function stopStory() { PLY.tok++; cancelAnimationFrame(PLY.raf); try { PLY.a && PLY.a.pause(); } catch (e) { } if (PLY.url) try { URL.revokeObjectURL(PLY.url); } catch (e) { } Object.assign(PLY, { a: null, url: '', r: null, st: 'idle', tts: false, si: 0 }); clearHl(); vmState('idle'); }
@@ -840,7 +878,7 @@ void main(){
         if (PLY.r === r && PLY.a) {
             if (PLY.st === 'play') { PLY.a.pause(); vmState('pause'); clearHl(); return; }
             if (PLY.a.ended || PLY.st === 'end') PLY.a.currentTime = 0;
-            PLY.a.playbackRate = spd(); PLY.a.play().then(() => { vmState('play'); tick(); }).catch(() => vmState('pause')); return;
+            PLY.a.playbackRate = spd(); const a = PLY.a; a.play().then(() => { if (D.hidden) return holdStory(a); vmState('play'); tick(); }).catch(() => vmState('pause')); return;
         }
         if (PLY.r === r && PLY.tts) {
             if (PLY.st === 'play') { PLY.tok++; try { speechSynthesis.cancel(); } catch (e) { } vmState('pause'); clearHl(); return; }
@@ -848,16 +886,21 @@ void main(){
         }
         if (PLY.r === r && PLY.st === 'load') { stopStory(); return; }
         stopStory(); PLY.r = r; vmState('load'); vmProgress(0); const tok = PLY.tok;
-        const b = aiOk() ? await Promise.race([prep(r), sleep(8000).then(() => null)]) : null;
+        const b = (aiOk() || window.LRHV) ? await Promise.race([prep(r), sleep(8000).then(() => null)]) : null;
         if (tok !== PLY.tok || G !== g || g.r !== r) return;
         if (b) {
             const a = new Audio(URL.createObjectURL(b)); PLY.a = a; PLY.url = a.src; a.playbackRate = spd();
             try { a.preservesPitch = true; a.mozPreservesPitch = true; a.webkitPreservesPitch = true; } catch (e) { }
             a.onended = () => { vmState('end'); vmProgress(1); clearHl(); };
             a.onloadedmetadata = () => vmProgress(0);
-            a.play().then(() => { vmState('play'); tick(); }).catch(() => vmState('pause'));
-        } else ttsRun(r, 0);
+            /* the story got ready while the app was in the background: it starts when the child comes back */
+            if (D.hidden) { vmState('pause'); VIS.story = true; return; }
+            a.play().then(() => { if (D.hidden) return holdStory(a); vmState('play'); tick(); }).catch(() => vmState('pause'));
+        } else if (D.hidden) { PLY.tts = true; PLY.si = 0; vmState('pause'); VIS.story = true; }
+        else ttsRun(r, 0);
     }
+    /* the sound started just as the app went to the background: stop it there, it goes on when the child comes back */
+    function holdStory(a) { if (PLY.a !== a) return; try { a.pause(); } catch (e) { } cancelAnimationFrame(PLY.raf); vmState('pause'); clearHl(); VIS.story = true; }
     function setSpeed() {
         const v = SPEEDS[(SPEEDS.indexOf(spd()) + 1) % SPEEDS.length]; LS.set('lf_spd', String(v));
         const b = $('lf-vs'); if (b) b.textContent = v + '×';
@@ -883,6 +926,52 @@ void main(){
     const SEENSAVE = () => { const a = Array.from(SEEN()).slice(-6000); LS.set('lf_seen', JSON.stringify(a)); };
     let EL = null, PG = null, G = null, RET = null, closedAt = 0, OLD = null;
     const ROUNDS = 10, PRE = {};
+    /* the tab or the app goes to the background: Pip, the story and the sounds wait, and go on when the child comes back */
+    const VIS = { story: false, auto: null };
+    function onVis() {
+        if (!EL) return;
+        if (D.hidden) {
+            if (PG) PG.stop();
+            VIS.story = PLY.st === 'play' || !!(PLY.a && !PLY.a.paused);
+            if (VIS.story) {
+                if (PLY.a) { cancelAnimationFrame(PLY.raf); try { PLY.a.pause(); } catch (e) { } }
+                else if (PLY.tts) { PLY.tok++; try { speechSynthesis.cancel(); } catch (e) { } }
+                vmState('pause'); clearHl();
+            }
+            /* a short "well done" line is just stopped: the game moves on as it does when the voice is switched off */
+            VT++; if (CUR) { try { CUR.pause(); if (CUR._done) CUR._done(); } catch (e) { } CUR = null; }
+            try { speechSynthesis.cancel(); } catch (e) { }
+            if (AC && AC.state === 'running') try { AC.suspend().catch(() => { }); } catch (e) { }
+        } else {
+            if (AC && AC.state === 'suspended') try { AC.resume().catch(() => { }); } catch (e) { }
+            if (PG && PG.ok && PG.cv.isConnected) PG.loop();
+            const g = G, story = VIS.story, auto = VIS.auto; VIS.story = false; VIS.auto = null;
+            if (!g || !g.r || !voiceOn()) return;
+            if (story && PLY.r === g.r && PLY.st === 'pause') playStory();
+            else if (auto === g.r && PLY.r !== g.r) playStory();
+        }
+    }
+    /* press feedback: a small, quick squeeze on the big buttons and the pictures (transform and opacity only) */
+    function feel() {
+        if (D.getElementById('lf-feel')) return;
+        const st = D.createElement('style'); st.id = 'lf-feel';
+        const P = 'html #lf .lf-lv, html #lf .lf-pic, html #lf .lf-btn, html #lf .lf-ib, html #lf .lf-chip, html #lf .lf-vs, html #lf .lf-vp';
+        st.textContent = P + ' { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }' +
+            'html #lf .lf-ib, html #lf .lf-btn, html #lf .lf-chip, html #lf .lf-vs, html #lf .lf-vp { transition: transform .16s cubic-bezier(.2, .8, .2, 1), opacity .2s ease; }' +
+            'html #lf .lf-lv { transition: transform .22s cubic-bezier(.34, 1.56, .64, 1), opacity .2s ease; }' +
+            /* the pictures: no filter transition (costly); the pop-in animation keeps only its start, so it never holds the press transform back */
+            'html #lf .lf-pic { transition: transform .22s cubic-bezier(.34, 1.56, .64, 1), opacity .3s ease; animation-fill-mode: backwards; }' +
+            '@media (hover: none) { html #lf .lf-lv:hover, html #lf .lf-pic:hover { transform: none; } }' +
+            'html #lf .lf-lv:active, html #lf .lf-pic:active:not(:disabled), html #lf .lf-ib:active, html #lf .lf-btn:active, html #lf .lf-chip:active:not(:disabled), html #lf .lf-vs:active, html #lf .lf-vp:active { transition-duration: .08s; }' +
+            'html #lf .lf-pic:active:not(:disabled), html #lf .lf-chip:active:not(:disabled), html #lf .lf-vp:active { transform: scale(.96); }' +
+            'html #lf .lf-lv:active { transform: translateY(4px) scale(.96); }' +
+            'html #lf .lf-btn:active { transform: translateY(3px) scale(.96); }' +
+            'html #lf .lf-ib:active { transform: translateY(2px) scale(.96); }' +
+            'html #lf .lf-vs:active { transform: translateY(2px) scale(.96); }' +
+            'html #lf .lf-pic.ok, html #lf .lf-pic.ok:hover, html #lf .lf-pic.ok:active { transform: scale(1.05) rotate(-1.5deg); }' +
+            '@media (prefers-reduced-motion: reduce) { ' + P.split(', ').map(x => x + ':active').join(', ') + ' { transform: none !important; opacity: .8; } }';
+        D.head.appendChild(st);
+    }
     function open() {
         if (OLD) { OLD.remove(); OLD = null; }
         if (EL) return;
@@ -892,7 +981,8 @@ void main(){
         EL.innerHTML = '<div class="lf-sky" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="lf-top"><button type="button" class="lf-ib" data-a="back" aria-label="Back">' + svgI('back') + '</button><div class="lf-tt" id="lf-tt">Listen &amp; Find</div>' +
             '<button type="button" class="lf-ib" data-a="voice" id="lf-voice" aria-pressed="' + voiceOn() + '" aria-label="Pip reads by himself: on or off">' + svgI(voiceOn() ? 'vol' : 'mute') + '</button><button type="button" class="lf-ib" data-a="sfx" id="lf-sfx" aria-pressed="' + sfxOn() + '" aria-label="Sounds on or off">' + svgI(sfxOn() ? 'note' : 'nonote') + '</button></div><div class="lf-main" id="lf-main"></div><div class="lf-pip" id="lf-pip"></div><div class="lf-fx" id="lf-fx" aria-hidden="true"></div>';
         D.body.appendChild(EL); D.documentElement.classList.add('lf-lock');
-        EL.addEventListener('click', onClick); D.addEventListener('keydown', onKey); addEventListener('popstate', onPop);
+        EL.addEventListener('click', onClick); D.addEventListener('keydown', onKey); addEventListener('popstate', onPop); D.addEventListener('visibilitychange', onVis);
+        feel(); VIS.story = false; VIS.auto = null;
         try { history.pushState({ lf: 1 }, ''); } catch (e) { }
         if (!PG) PG = new Penguin(); if (PG.ok) PG.mount($('lf-pip')); else $('lf-pip').innerHTML = '<span class="lf-pip2">🐧</span>';
         requestAnimationFrame(() => requestAnimationFrame(() => EL && EL.classList.add('on')));
@@ -900,7 +990,7 @@ void main(){
     }
     function close() {
         if (!EL) return; hush(); if (PG) PG.stop();
-        EL.classList.remove('on'); D.documentElement.classList.remove('lf-lock'); D.removeEventListener('keydown', onKey); removeEventListener('popstate', onPop);
+        EL.classList.remove('on'); D.documentElement.classList.remove('lf-lock'); D.removeEventListener('keydown', onKey); removeEventListener('popstate', onPop); D.removeEventListener('visibilitychange', onVis);
         const el = EL; EL = null; OLD = el; G = null; setTimeout(() => { if (OLD === el) { el.remove(); OLD = null; } }, REDUCED ? 0 : 320);
         try { if (history.state && history.state.lf) { closedAt = Date.now(); history.back(); } } catch (e) { }
         if (RET && RET.focus) try { RET.focus({ preventScroll: true }); } catch (e) { }
@@ -917,7 +1007,7 @@ void main(){
             (s.stk.length ? '<div class="lf-album"><b>My stickers</b><div>' + s.stk.slice(-12).map(x => '<span class="lf-stk">' + draw(x) + '</span>').join('') + '</div></div>' : '<p class="lf-hint">Finish a level to win a sticker!</p>') + '</section>';
         if (PG) PG.set('wave', 2400);
         /* the first story of every level is made now, so it starts at once */
-        if (aiOk()) Object.keys(LEVELS).forEach((k, i) => { if (!PRE[k]) { PRE[k] = makeRound(k); setTimeout(() => prep(PRE[k]), 600 + i * 400); } });
+        if (aiOk() || window.LRHV) Object.keys(LEVELS).forEach((k, i) => { if (!PRE[k]) { PRE[k] = makeRound(k); setTimeout(() => prep(PRE[k]), 600 + i * 400); } });
         setTimeout(() => { if (!G && EL) { const t = VT; say('Hi! I am Pip. Let’s play Listen and Find!', t); } }, 500);
     }
     function startLevel(k) { G = { k, L: LEVELS[k], i: 0, stars: 0, tries: 0, r: null, next: null, lock: false, firstOk: 0, combo: 0 }; EL.classList.add('play'); nextRound(); setTimeout(warmLines, 4000); }
@@ -935,7 +1025,7 @@ void main(){
         SFX.pop(); if (PG) PG.set('think', 1200);
         paintTr();
         prep(g.r);
-        if (voiceOn()) setTimeout(() => { if (G === g && PLY.r !== g.r) playStory(); }, 300);
+        if (voiceOn()) setTimeout(() => { if (G === g && PLY.r !== g.r) { if (D.hidden) VIS.auto = g.r; else playStory(); } }, 300);
         /* the next story is made while this one plays */
         setTimeout(() => { if (G === g && !g.next && g.i + 1 < ROUNDS) { g.next = makeRound(g.k); prep(g.next); } }, 1200);
     }

@@ -12980,6 +12980,8 @@ html.th-space #view-movies .mv-c{transition:transform .2s var(--ds-ease)}html.th
     </div>
 <script id="lr-space" src="js/lr-space.js?v=a1b9a11f84"></script>
 <script id="ds-js" src="js/ds-js.js?v=6e9b45646f" defer></script>
+<script id="hv-js" src="js/hv-js.js?v=58d2402402" defer></script>
+<script id="ga-js" src="js/ga-js.js?v=4ee60a8f2f" data-dv="4ee60a8f2f" defer></script>
 
 <style id="lr-hdr-pro">html[data-dev=tablet] body>header{display:none!important}
 html body>nav#dv-rail{top:10px!important;bottom:auto!important;height:calc(100vh - 20px)!important;height:calc(100svh - 20px)!important;max-height:none!important}
@@ -14204,7 +14206,7 @@ if (typeof module !== 'undefined') module.exports = LunaChess;
 
     </script>
 
-    <script src="js/part04.js?v=62a80f37ef"></script>
+    <script src="js/part04.js?v=305daccdbb"></script>
 
 <div id="grammar-lesson-modal" class="hidden fixed inset-0 z-[100] bg-slate-950/90 backdrop-blur-md p-3 sm:p-6 overflow-y-auto">
     <div class="grammar-modal-pro max-w-5xl mx-auto my-4 glass-card rounded-3xl border border-violet-500/30 shadow-2xl overflow-hidden">
@@ -14383,9 +14385,9 @@ if (typeof module !== 'undefined') module.exports = LunaChess;
                     
   </div>
 </div>
-<script id="gr-js" src="js/gr-js.js?v=18a43d7ed9"></script>
+<script id="gr-js" src="js/gr-js.js?v=ca4bcd7a0b"></script>
 <script id="kg-lazy">/* the 3D games (1.5 MB) are not needed to open the app: they load quietly once it is up, or at once when Games opens or a game is tapped */
-(function(){var U=['js/wv-script.js?v=6e1e36ba04','js/kg-script.js?v=efcdfa63a2'],p=null;
+(function(){var U=['js/wv-script.js?v=6e1e36ba04','js/kg-script.js?v=a4ac57bdb1'],p=null;
 var i=0;function load(){if(p)return p;p=new Promise(function(res,rej){(function next(){if(i>=U.length)return res();var s=document.createElement('script');s.src=U[i++];s.async=false;s.onload=next;s.onerror=function(){i--;s.remove();p=null;rej(new Error('games failed to load'))};document.head.appendChild(s)})()});return p}
 var stub=function(){var a=arguments,t=this;load().then(function(){if(window.kgOpen!==stub)window.kgOpen.apply(t,a)}).catch(function(){try{showToast('Games need the internet to load. Try again.')}catch(e){}})};
 window.kgOpen=stub;window.LRKG={load:load};
@@ -16373,11 +16375,11 @@ void main(){
 </script>
 
 <!--lf:css-->
-<!--lf:js--><script id="lf-js" src="js/lf-js.js?v=2fd55b7961"></script>
+<!--lf:js--><script id="lf-js" src="js/lf-js.js?v=f24bf1f704"></script>
 <!--mk:css-->
 <!--mk:js--><script id="mk-js" src="js/mk-js.js?v=612dedc890"></script>
 <!--mg:css-->
-<!--mg:js--><script id="mg-js" src="js/mg-js.js?v=3f52a75638"></script>
+<!--mg:js--><script id="mg-js" src="js/mg-js.js?v=df4c1af633"></script>
 <!--/lc:js-->
 <!--p3:js--><script id="p3-js">
 /* Profile, premium: a 3D membership card (gold for PRO), the level-test result with Luna Coach progress,
@@ -16970,7 +16972,7 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){retur
 function pro(){try{return !!state.user.isPro}catch(e){return false}}
 function reg(){try{return !!(state.user&&state.user.registered)}catch(e){return false}}
 function busy(){var h=D.documentElement;if(h.classList.contains('lr-open-on')||h.classList.contains('o3-open')||D.body.classList.contains('spk-lock')||D.body.classList.contains('ws-lock'))return true;
- return !!(D.getElementById('lc-nag')||D.getElementById('lc-pn')||D.getElementById('lr-news')||D.getElementById('lr-gift')||D.getElementById('adm')||D.getElementById('lr-planad')||D.querySelector('#lyt-pick.on,.sc-incall,#spk.open,#mv-play'))}
+ return !!(D.getElementById('lc-nag')||D.getElementById('lc-pn')||D.getElementById('lr-news')||D.getElementById('lr-gift')||D.getElementById('adm')||D.getElementById('lr-planad')||D.querySelector('#lyt-pick.on,.sc-incall,#spk.open,#mv-play,#ga:not(.away),#kg,#lf,#mg,#gr-ovl,#gs'))}
 function flagOff(){try{return window.LR_FLAGS&&window.LR_FLAGS.planAd===false}catch(e){return false}}
 function canShow(){if(window.LR_PLAY||D.hidden||pro()||!reg()||busy()||flagOff()||!window.LR_PLANS)return false;
  var v=D.body&&D.body.getAttribute('data-view');if(v&&v!=='dashboard')return false;
