@@ -2,7 +2,7 @@
    and the page itself kept for offline use (this also lets the browser offer "Install app").
    A call alert rings (sound + vibration) every few seconds until the call is answered, ends or times out.
    A reminder is one friendly notification; it is skipped if LunaRise is already open on screen. */
-const VERSION = 'lr-sw-290';
+const VERSION = 'lr-sw-291';
 const PAGES = 'lr-pages-1';
 const ICON = './icon-192.png?v=7';
 const BADGE = './badge-96.png?v=7';   // the small white moon in the phone's status bar
@@ -58,12 +58,12 @@ self.addEventListener('fetch', (e) => {
         })());
         return;
     }
-    /* the ready-made listening recordings (audio/lx/<key>.mp3): their names never change, so a kept copy answers at once, even offline */
-    if (u0.origin === self.location.origin && /\/audio\/lx\/[\w-]+\.mp3$/.test(u0.pathname) && !req.headers.get('range')) {
+    /* the ready-made recordings (listening audio/lx/<key>.mp3, game voice audio/hv/<2>/<key>.mp3): their names never change, so a kept copy answers at once, even offline */
+    if (u0.origin === self.location.origin && /\/audio\/(lx|hv\/[0-9a-z]{2})\/[\w-]+\.mp3$/.test(u0.pathname) && !req.headers.get('range')) {
         e.respondWith((async () => {
             const c = await caches.open(AUD); const hit = await c.match(req); if (hit) return hit;
             const res = await fetch(req);
-            if (res && res.ok && res.status === 200) { const copy = res.clone(); e.waitUntil(c.put(req, copy).then(async () => { const k = await c.keys(); for (let i = 0; i < k.length - 6000; i++) await c.delete(k[i]); }).catch(() => { })); }
+            if (res && res.ok && res.status === 200) { const copy = res.clone(); e.waitUntil(c.put(req, copy).then(async () => { const k = await c.keys(); for (let i = 0; i < k.length - 12000; i++) await c.delete(k[i]); }).catch(() => { })); }
             return res;
         })());
         return;

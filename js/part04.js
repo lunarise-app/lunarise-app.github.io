@@ -12896,8 +12896,20 @@ const mentorAvatarCache = {};
         const SF = { state: 'idle', worker: null, failedAt: 0 };
         const chEl = id => document.getElementById(id);
 
+        /* chess-view CSS added from here (the page stylesheet is not touched):
+           - phones: the board borrows the page side padding and a slimmer eval bar so every square is >= 40px
+           - moved pieces slide in ~180 ms ease-out; no slide when the user prefers reduced motion */
+        function chCss() {
+            if (document.getElementById('ch-fx-css')) return; const st = document.createElement('style'); st.id = 'ch-fx-css';
+            st.textContent = '#view-chess .cz-p.anim{transition:transform .18s cubic-bezier(.22,.8,.3,1),opacity .2s ease}'
+                + '@media (prefers-reduced-motion:reduce){#view-chess .cz-p.anim{transition:opacity .2s ease}}'
+                + '@media (max-width:480px){#view-chess .ch-main{min-width:0}#view-chess .ch-boardwrap{margin-left:-12px;margin-right:-12px;gap:4px}#view-chess .ch-eval{width:8px}#view-chess .ch-eval b{display:none}}'
+                + '@media (max-width:359px){#view-chess .ch-boardwrap{position:relative;margin-left:-16px;margin-right:-16px;gap:0}#view-chess .ch-eval{position:absolute;left:0;top:0;bottom:0;width:4px;z-index:4;border:0;border-radius:0;pointer-events:none}}';
+            document.head.appendChild(st);
+        }
+        const chReduced = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
         function chInit() {
-            if (CH.ready) return;
+            if (CH.ready) return; try { chCss(); } catch (e) { }
             CH.src = chEl('lr-chess-src').textContent; CH.L = new Function(CH.src + ';return LunaChess;')();
             CH.pos = new CH.L.Pos(); CH.startFen = CH.L.STARTFEN; CH.pos.setFEN(CH.startFen);
             const board = chEl('ch-board'); board.innerHTML = '';
@@ -12913,12 +12925,15 @@ const mentorAvatarCache = {};
             CH.ready = true; setInterval(chTick, 250);
         }
         /* ===== Chess Arena 3D board, spoken moves and Puzzle Rush ===== */
+        /* the 3D board module is optional; without it the 3D button is hidden so no dead control remains */
+        const ch3Has = () => !!(window.CH3D && typeof CH3D.mount === 'function');
         function ch3Mount() {
-            try { const on = localStorage.getItem('lr_ch3d') !== '0'; if (on && window.CH3D && !CH3D.on) CH3D.mount(chEl('ch-board').parentNode, { tap: chTap3D, drop: chDrop3D }); if (!on && window.CH3D && CH3D.on) CH3D.destroy(); const b = chEl('ch-3d'); if (b) b.classList.toggle('on', !!(window.CH3D && CH3D.on)); } catch (e) { }
+            try { const b = chEl('ch-3d'); if (b) { const has = ch3Has(); b.style.display = has ? '' : 'none'; b.setAttribute('aria-hidden', has ? 'false' : 'true'); b.tabIndex = has ? 0 : -1; } } catch (e) { }
+            if (ch3Has()) try { const on = localStorage.getItem('lr_ch3d') !== '0'; if (on && window.CH3D && !CH3D.on) CH3D.mount(chEl('ch-board').parentNode, { tap: chTap3D, drop: chDrop3D }); if (!on && window.CH3D && CH3D.on) CH3D.destroy(); const b = chEl('ch-3d'); if (b) b.classList.toggle('on', !!(window.CH3D && CH3D.on)); } catch (e) { }
             try { CH.sayOn = localStorage.getItem('lr_ch_say') === '1'; const s = chEl('ch-say'); if (s) s.classList.toggle('on', CH.sayOn); } catch (e) { }
         }
         function ch3Sync(animate) { if (!window.CH3D || !CH3D.on || !CH.pos) return; const pos = CH.pos; CH3D.update({ b: pos.b, flip: CH.flip, sel: CH.sel, targets: CH.targets, last: CH.last, chk: pos.inCheck() ? pos.ks[pos.side] : -1, hint: CH.hint }, animate); }
-        function chToggle3D() { let on = true; try { on = localStorage.getItem('lr_ch3d') === '0'; localStorage.setItem('lr_ch3d', on ? '1' : '0'); } catch (e) { } ch3Mount(); chRender(false); showToast(on ? '3D board on' : 'Flat board on'); }
+        function chToggle3D() { if (!ch3Has()) { ch3Mount(); return; } let on = true; try { on = localStorage.getItem('lr_ch3d') === '0'; localStorage.setItem('lr_ch3d', on ? '1' : '0'); } catch (e) { } ch3Mount(); chRender(false); showToast(on ? '3D board on' : 'Flat board on'); }
         function chToggleSay() { CH.sayOn = !CH.sayOn; try { localStorage.setItem('lr_ch_say', CH.sayOn ? '1' : '0'); } catch (e) { } const s = chEl('ch-say'); if (s) s.classList.toggle('on', CH.sayOn); showToast(CH.sayOn ? '🔊 Moves are read aloud in English' : 'Moves are silent'); }
         window.chTap3D = function (sq) {
             if (!CH.hasGame || CH.over || CH.thinking || CH.pos.side !== CH.color) return; const p = CH.pos.b[sq];
@@ -12933,7 +12948,9 @@ const mentorAvatarCache = {};
                 if (/^O-O-O/.test(s)) t = 'Castles queenside'; else if (/^O-O/.test(s)) t = 'Castles kingside';
                 else { const pc = P[s[0]] || 'Pawn', m = s.match(/([a-h][1-8])(?:=([NBRQ]))?$/); t = pc + (s.includes('x') ? ' takes ' : ' to ') + (m ? m[1] : '') + (m && m[2] ? ', promotes to a ' + P[m[2]].toLowerCase() : ''); }
                 if (san.includes('#')) t += ', checkmate!'; else if (san.includes('+')) t += ', check';
-                speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = .95; const v = speechSynthesis.getVoices().find(x => /^en(-|_)(US|GB)/i.test(x.lang)); if (v) u.voice = v; speechSynthesis.speak(u);
+                const sys = () => { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = .95; const v = speechSynthesis.getVoices().find(x => /^en(-|_)(US|GB)/i.test(x.lang)); if (v) u.voice = v; speechSynthesis.speak(u); };
+                /* Heart voice first (every move is recorded ahead), the phone's own voice only if a clip is missing */
+                if (window.LRHV) { try { speechSynthesis.cancel(); } catch (e) { } window.LRHV.speak(t).then(ok => { if (!ok) sys(); }, sys); } else sys();
             } catch (e) { }
         }
         /* ---------- Puzzle Rush: 3 minutes, 3 lives, find the checkmate ---------- */
@@ -13189,7 +13206,7 @@ const mentorAvatarCache = {};
             const d = CH.drag; if (!d) return; CH.drag = null;
             if (d.ghost) {
                 d.ghost.remove(); const under = document.elementFromPoint(e.clientX, e.clientY), se = under && under.closest && under.closest('.ch-sq');
-                if (se && CH.targets.includes(+se.dataset.sq)) { chTryMove(d.sq, +se.dataset.sq); return; }
+                if (se && CH.targets.includes(+se.dataset.sq)) { CH.noSlide = true; try { chTryMove(d.sq, +se.dataset.sq); } finally { CH.noSlide = false; } return; }
                 CH.sel = -1; CH.targets = []; chRender(false);
             }
         }
@@ -13205,7 +13222,7 @@ const mentorAvatarCache = {};
                 d.className = cls; d.dataset.sq = sq;
                 d.innerHTML = (p ? `<span class="pc ${p >> 3 ? 'b' : 'w'}">${CH_GLY[p & 7]}</span>` : '') + (col === 0 ? `<span class="rk">${rank + 1}</span>` : '') + (row === 7 ? `<span class="fl">${'abcdefgh'[file]}</span>` : '');
             }
-            if (animate && CH.last) { const to = els[chIdx(CH.last[1])], from = els[chIdx(CH.last[0])], pe = to.querySelector('.pc'); if (pe && pe.animate) { const a = from.getBoundingClientRect(), z = to.getBoundingClientRect(); pe.animate([{ transform: `translate(${a.left - z.left}px,${a.top - z.top}px)` }, { transform: 'translate(0,0)' }], { duration: 180, easing: 'cubic-bezier(.3,.9,.4,1)' }); } }
+            if (animate && CH.last && !CH.noSlide && !chReduced()) { const to = els[chIdx(CH.last[1])], from = els[chIdx(CH.last[0])], pe = to.querySelector('.pc'); if (pe && pe.animate && pe.getClientRects().length) { const a = from.getBoundingClientRect(), z = to.getBoundingClientRect(); pe.style.zIndex = 3; const an = pe.animate([{ transform: `translate(${a.left - z.left}px,${a.top - z.top}px)` }, { transform: 'translate(0,0)' }], { duration: 180, easing: 'cubic-bezier(.22,.8,.3,1)' }); an.onfinish = an.oncancel = () => { pe.style.zIndex = ''; }; } }
         }
         function chPanels() {
             if (!CH.ready) return; const lv = CH_LEVELS[CH.level - 1], u = state.user, pos = CH.pos;

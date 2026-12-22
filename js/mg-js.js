@@ -325,6 +325,7 @@
     function musicStart(bpm, tr) {
         AU.bpm = bpm || 116; AU.tr = tr || 0;
         if (!on('music')) return;
+        if (D.hidden) { VIS.music = true; return; }
         const c = actx(); if (!c) return;
         if (!AU.playing) { AU.playing = true; AU.step = 0; AU.next = c.currentTime + .08; clearInterval(AU.timer); AU.timer = setInterval(musicTick, 30); }
         AU.mus.gain.cancelScheduledValues(c.currentTime); AU.mus.gain.setTargetAtTime(SPK ? .1 : .3, c.currentTime, .3);
@@ -343,7 +344,7 @@
         boing() { const t = AU.ctx.currentTime; tone(t, 200, .35, 'sine', .4, AU.sfx, 600); },
         win() { const t = AU.ctx.currentTime;[[0, 4, 7], [5, 9, 12], [7, 11, 14], [12, 16, 19, 24]].forEach((ch, i) => ch.forEach(n => tone(t + i * .18, hz(n + 12), i === 3 ? .9 : .2, 'triangle', .16, AU.sfx))); }
     };
-    function sfx(k) { if (!on('sfx')) return; const c = actx(); if (!c) return; try { SFX[k](); } catch (e) { } }
+    function sfx(k) { if (!on('sfx') || D.hidden) return; const c = actx(); if (!c) return; try { SFX[k](); } catch (e) { } }
 
     /* ===================== THE 3D FRIEND (ray-marched in a WebGL2 shader) =====================
        A chubby, soft animal: fur (noise bumps, fuzzy rim light, warm terminator), soft shadow and ambient occlusion, glossy wet eyes with
@@ -519,7 +520,9 @@ void main(){
         constructor() {
             this.cv = D.createElement('canvas'); this.cv.className = 'mg-cv'; this.ok = false; this.t0 = performance.now(); this.last = this.t0;
             this.bad = 0; this.slow = 0; this.t1 = performance.now(); this.lastDraw = 0; this.mood = 'idle'; this.mt = 0; this.ms = 0; this.K = 0; this.talk = 0; this.raf = 0; this.S = {}; this.bt = -1; this.nb = 2; this.dbl = 0; this.earT = [3, 6]; this.q = 1; this.ftA = 0; this.ftN = 0; this.mo = 0;
-            this.lk = { x: 0, y: 0, tx: 0, ty: 0, until: 0, wt: 0 };
+            this.lk = { x: 0, y: 0, tx: 0, ty: 0, until: 0, wt: 0 }; this.stopAt = 0; this.cw = 0; this.ch = 0;
+            /* the size is read only when it changes (no layout read in every frame) */
+            try { this.ro = new ResizeObserver((es) => { const r = es[es.length - 1].contentRect; this.cw = r.width; this.ch = r.height; }); this.ro.observe(this.cv); } catch (e) { this.ro = null; }
             this.tier = tier(); if (this.tier === 'lite') return; if (this.tier === 'mid') this.q = .72;
             let gl = null; try { gl = this.cv.getContext('webgl2', { alpha: true, premultipliedAlpha: false, antialias: false, powerPreference: 'low-power' }); } catch (e) { }
             if (!gl) return;
@@ -563,7 +566,22 @@ void main(){
             this.lk.tx = clamp((x - cx) / (innerWidth * .5), -1, 1); this.lk.ty = clamp((cy - y) / (innerHeight * .5), -1, 1); this.lk.until = performance.now() + (ms || 2600);
         }
         lookEl(el, ms) { try { const r = el.getBoundingClientRect(); this.lookPt(r.left + r.width / 2, r.top + r.height / 2, ms); } catch (e) { } }
-        loop() { if (!this.ok || this.raf) return; this.last = this.t1 = performance.now(); const f = (now) => { this.raf = 0; if (!this.cv.isConnected || !this.ok) return; if (D.hidden) this.last = now; if (!D.hidden && (this.q >= 1 || now - this.lastDraw >= 30)) { this.lastDraw = now; this.frame(now); } if (this.ok) this.raf = requestAnimationFrame(f); }; this.raf = requestAnimationFrame(f); }
+        /* after a pause (tab hidden, game closed) every clock moves on by the pause: no jump, and the pause is not taken for a slow screen */
+        shift(d) { if (!(d > 0)) return; this.t0 += d; if (this.ms) this.ms += d; if (this.mt) this.mt += d; if (this.lk.until) this.lk.until += d; }
+        loop() {
+            if (!this.ok || this.raf || D.hidden) return;
+            const n0 = performance.now(); if (this.stopAt) { this.shift(n0 - this.stopAt); this.stopAt = 0; }
+            this.last = this.t1 = n0;
+            const f = (now) => {
+                this.raf = 0; if (!this.cv.isConnected || !this.ok) return;
+                if (D.hidden) { this.stopAt = now; return; }
+                /* a stall of a second or more is a pause, not a move to play at once (slow frames still count for the safety net below) */
+                if (now - this.t1 > 1000) this.shift(now - this.t1 - 16);
+                if (this.q >= 1 || now - this.lastDraw >= 30) { this.lastDraw = now; this.frame(now); }
+                if (this.ok) this.raf = requestAnimationFrame(f);
+            };
+            this.raf = requestAnimationFrame(f);
+        }
         level(t) {
             if (this.talk === 2 && AU.an) { AU.an.getByteTimeDomainData(this.buf); let s = 0; for (let i = 0; i < this.buf.length; i++) { const x = (this.buf[i] - 128) / 128; s += x * x; } return Math.min(1, Math.sqrt(s / this.buf.length) * 5.5); }
             if (this.talk === 1) return Math.max(0, .45 + .45 * Math.sin(t * 17) * Math.sin(t * 5.3 + 1));
@@ -578,8 +596,9 @@ void main(){
             /* a frame that takes a quarter of a second, three times in a row, means the graphics cannot keep up: stop the 3D picture at once */
             if (raw > .25) { if (++this.slow >= 3) { this.dead(true); return; } } else this.slow = 0;
             if (this.ftN >= 20) { const a = this.ftA / this.ftN; if (a > .034 && this.q > .42) { this.q *= .78; this.bad = 0; } else if (a > .045) { if (++this.bad >= 2) { this.dead(true); return; } } else { this.bad = 0; if (a < .021 && this.q < 1) this.q = Math.min(1, this.q * 1.06); } this.ftA = 0; this.ftN = 0; }
-            const r = this.cv.getBoundingClientRect(), dpr = Math.max(1, Math.min(2, devicePixelRatio || 1)) * this.q;
-            const w = Math.max(60, Math.round(r.width * dpr)), h = Math.max(60, Math.round(r.height * dpr)); if (this.cv.width !== w || this.cv.height !== h) { this.cv.width = w; this.cv.height = h; }
+            if (!this.ro || !this.cw) { const r = this.cv.getBoundingClientRect(); this.cw = r.width; this.ch = r.height; }
+            const dpr = Math.max(1, Math.min(2, devicePixelRatio || 1)) * this.q;
+            const w = Math.max(60, Math.round(this.cw * dpr)), h = Math.max(60, Math.round(this.ch * dpr)); if (this.cv.width !== w || this.cv.height !== h) { this.cv.width = w; this.cv.height = h; }
             if (this.mt && now > this.mt) { this.mt = 0; this.mood = 'idle'; this.ms = now; }
             const m = this.mood, s = (now - this.ms) / 1000, M = REDUCED ? .35 : 1, lv = this.level(t), talk = this.talk ? 1 : 0, sn = Math.sin, PI = Math.PI;
             /* where the eyes look */
@@ -643,7 +662,7 @@ void main(){
             gl.uniform2f(u.EAR, e0, e1); gl.uniform2f(u.LK, clamp(lkx, -1, 1), clamp(lky, -1, 1)); gl.uniform3f(u.HL, hl[0], hl[1], hl[2]); gl.uniform3f(u.HR, hr[0], hr[1], hr[2]);
             gl.drawArrays(gl.TRIANGLES, 0, 3);
         }
-        stop() { cancelAnimationFrame(this.raf); this.raf = 0; }
+        stop() { if (this.raf) { cancelAnimationFrame(this.raf); this.raf = 0; } if (!this.stopAt) this.stopAt = performance.now(); }
     }
     let BD = null;
     const mood = (m, ms) => { if (BD && BD.ok) BD.set(m, ms); else { const e = $('mg-emo'); if (e) { e.className = 'mg-emo ' + m; clearTimeout(e._t); e._t = setTimeout(() => e.className = 'mg-emo', ms || 900); } } };
@@ -652,6 +671,8 @@ void main(){
     /* the calm "Sage" AI voice (one request per sentence, kept on the device), else the phone's own voice */
     const VC = new Map(), VP = new Map(), AB = new Map(); let VT = 0, SRC = null, SPK = false, BT = 0, NUDGE = 0;
     async function ttsNet(text, fr) {
+        /* Heart voice: the recorded clips (hv-js.js), joined into one sound */
+        if (window.LRHV) { try { const l = await window.LRHV.bufs(text); if (l) return new Blob(l, { type: 'audio/mpeg' }); } catch (e) { } return null; }
         if (!aiOk() || typeof lrAIFetch !== 'function') return null;
         for (const [model, voice] of [['gpt-4o-mini-tts', 'coral'], ['tts-1', 'coral']]) {
             try {
@@ -664,7 +685,7 @@ void main(){
         return null;
     }
     function ttsBlob(text) {
-        const f = fid(), key = 'mgv2_sage_' + text;
+        const f = fid(), key = 'mgh_' + text;
         if (VC.has(key)) return Promise.resolve(VC.get(key));
         if (VP.has(key)) return VP.get(key);
         const p = (async () => {
@@ -704,7 +725,7 @@ void main(){
     function bubble(text) { const b = $('mg-bub'); if (!b) return; b.textContent = text; b.classList.add('on'); clearTimeout(BT); BT = setTimeout(() => b.classList.remove('on'), Math.max(2400, text.length * 75)); }
     async function say(text, o) {
         o = o || {}; if (!EL) return; bubble(text); const tok = ++VT; stopVoice(true);
-        if (!on('voice')) { if (BD) { BD.talk = 1; setTimeout(() => { if (tok === VT && BD) BD.talk = 0; }, Math.min(2500, 300 + text.length * 40)); } return; }
+        if (!on('voice') || D.hidden) { if (BD) { BD.talk = 1; setTimeout(() => { if (tok === VT && BD) BD.talk = 0; }, Math.min(2500, 300 + text.length * 40)); } return; }
         SPK = true; duck(1);
         try {
             const b = await Promise.race([ttsBlob(text), sleep(o.wait || 1700).then(() => null)]);
@@ -718,13 +739,51 @@ void main(){
     /* fetch the most used sentences in the background so later they play at once */
     let WARM = 0;
     async function warm() {
-        const my = ++WARM, f = fid(); if (!aiOk()) return;
+        const my = ++WARM, f = fid(); if (!aiOk() && !window.LRHV) return;
         const list = [F().intro].concat(F().catch, L.ok, L.no, L.start, L.combo3, L.combo5, L.combo8, L.nudge, L.tap, L.wise, L.joke, L.hurry, L.timeup, L.e3, L.e2, L.e1, L.e0, L.sticker, L.best);
         for (const t of list) { if (my !== WARM || !EL || fid() !== f) return; await ttsBlob(t); await sleep(250); }
     }
 
     /* ===================== SCREEN ===================== */
-    let EL = null, G = null, RET = null, closedAt = 0, TMR = 0;
+    let EL = null, G = null, RET = null, closedAt = 0, TMR = 0, OLD = null;
+    /* the tab or the app goes to the background: the friend, the race clock, the music and the voice all wait, and go on when the child comes back */
+    const VIS = { music: false, tmr: false };
+    function onVis() {
+        if (!EL) return;
+        if (D.hidden) {
+            if (BD) BD.stop();
+            if (TMR) { clearInterval(TMR); TMR = 0; VIS.tmr = true; }
+            if (AU.playing) VIS.music = true;
+            musicStop(); hush();
+            if (AU.ctx && AU.ctx.state === 'running') try { AU.ctx.suspend().catch(() => { }); } catch (e) { }
+        } else {
+            if (AU.ctx && AU.ctx.state !== 'running') try { AU.ctx.resume().catch(() => { }); } catch (e) { }
+            if (BD && BD.ok && BD.cv.isConnected) BD.loop();
+            if (VIS.tmr && !TMR && G && G.mode === 'time' && G.left > 0) TMR = setInterval(tickTime, 1000);
+            if (VIS.music && on('music')) musicStart(AU.bpm, AU.tr);
+            VIS.tmr = false; VIS.music = false;
+        }
+    }
+    /* press feedback: a small, quick squeeze on the balloons and the big buttons (transform and opacity only) */
+    function feel() {
+        if (D.getElementById('mg-feel')) return;
+        const st = D.createElement('style'); st.id = 'mg-feel';
+        const P = ['mg-lv', 'mg-btn', 'mg-tbb', 'mg-sg', 'mg-op', 'mg-fr', 'mg-ty', 'mg-tool', 'mg-chip', 'mg-ib'].map(c => 'html #mg .' + c);
+        st.textContent = P.join(', ') + ' { transition: transform .16s cubic-bezier(.2, .8, .2, 1), opacity .15s ease; touch-action: manipulation; }' +
+            P.map(x => x + ':active').join(', ') + ' { transition-duration: .08s; }' +
+            'html #mg .mg-sg:active, html #mg .mg-op:active, html #mg .mg-fr:active, html #mg .mg-ty:active, html #mg .mg-chip:active, html #mg .mg-tool:active:not(:disabled) { transform: scale(.96); }' +
+            'html #mg .mg-sg.on:active, html #mg .mg-op.on:active, html #mg .mg-fr.on:active { transform: translateY(-2px) scale(.96); }' +
+            'html #mg .mg-lv:active, html #mg .mg-btn:active { transform: translateY(4px) scale(.96); }' +
+            'html #mg .mg-tbb:active, html #mg .mg-ib:active { transform: translateY(3px) scale(.96); }' +
+            'html #mg .mg-bb { transition: scale .14s cubic-bezier(.2, .8, .2, 1); }' +
+            'html #mg .mg-b:active .mg-bb { scale: .95; transition-duration: .07s; }' +
+            /* never "transition: all" */
+            'html #mg .mg-combo { transition: opacity .25s, transform .25s; }' +
+            'html #mg .mg-sun { transition: top .8s, width .8s, height .8s, box-shadow .8s; }' +
+            '@media (hover: none) { html #mg .mg-b:hover .mg-bb { filter: none; } }' +
+            '@media (prefers-reduced-motion: reduce) { ' + P.map(x => x + ':active').join(', ') + ', html #mg .mg-b:active .mg-bb { transform: none !important; scale: none !important; opacity: .8; } }';
+        D.head.appendChild(st);
+    }
     const SET = {
         mode: LS.get('mg_mode', 'solo'), ops: (LS.get('mg_ops', 'add,sub') || 'add').split(',').filter(o => SG[o]), types: (LS.get('mg_types', Object.keys(TYPES).join(',')) || 'sums').split(',').filter(t => TYPES[t]),
         tA: LS.get('mg_tA', 'Boys'), tB: LS.get('mg_tB', 'Girls'), turns: +LS.get('mg_turns', '5') || 5
@@ -758,6 +817,7 @@ void main(){
         setTimeout(() => requestAnimationFrame(f), 2200);
     }
     function open() {
+        if (OLD) { OLD.remove(); OLD = null; }
         if (EL) return;
         if (!D.getElementById('lf-font') && !D.getElementById('mg-font')) { const l = D.createElement('link'); l.id = 'mg-font'; l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap'; D.head.appendChild(l); }
         RET = D.activeElement; unlock();
@@ -776,15 +836,16 @@ void main(){
         if (!BD || (!BD.ok && !BD.pending && !EL.classList.contains('mg-lite') && !BD.cv.isConnected && BD.gl && BD.gl.isContextLost && BD.gl.isContextLost())) BD = new Buddy(); BD.K = F().K;
         if (BD.ok) BD.mount($('mg-bd')); else $('mg-bd').innerHTML = '<span class="mg-emo" id="mg-emo">' + F().e + '</span>';
         perfWatch();
-        D.addEventListener('pointermove', onPtr, { passive: true }); EL.addEventListener('click', onClick); EL.addEventListener('input', onInput); D.addEventListener('keydown', onKey); addEventListener('popstate', onPop);
+        D.addEventListener('pointermove', onPtr, { passive: true }); EL.addEventListener('click', onClick); EL.addEventListener('input', onInput); D.addEventListener('keydown', onKey); addEventListener('popstate', onPop); D.addEventListener('visibilitychange', onVis);
+        feel(); VIS.music = false; VIS.tmr = false;
         try { history.pushState({ mg: 1 }, ''); } catch (e) { }
         requestAnimationFrame(() => requestAnimationFrame(() => EL && EL.classList.add('on'))); setTimeout(() => EL && EL.classList.add('on'), 60);
         home(true); setTimeout(warm, 2500);
     }
     function close() {
-        if (!EL) return; stopGame(); hush(); musicStop(); WARM++; if (BD) BD.stop();
-        EL.classList.remove('on'); D.documentElement.classList.remove('mg-lock', 'mg-lite-lock'); D.removeEventListener('keydown', onKey); D.removeEventListener('pointermove', onPtr); removeEventListener('popstate', onPop);
-        const el = EL; EL = null; setTimeout(() => el.remove(), REDUCED ? 0 : 320);
+        if (!EL) return; stopGame(); hush(); musicStop(); WARM++; if (BD) BD.stop(); clearTimeout(BT);
+        EL.classList.remove('on'); D.documentElement.classList.remove('mg-lock', 'mg-lite-lock'); D.removeEventListener('keydown', onKey); D.removeEventListener('pointermove', onPtr); removeEventListener('popstate', onPop); D.removeEventListener('visibilitychange', onVis);
+        const el = EL; EL = null; OLD = el; setTimeout(() => { if (OLD === el) { el.remove(); OLD = null; } }, REDUCED ? 0 : 320);
         try { if (history.state && history.state.mg) { closedAt = Date.now(); history.back(); } } catch (e) { }
         if (RET && RET.focus) try { RET.focus({ preventScroll: true }); } catch (e) { }
         paintCard();
@@ -861,8 +922,8 @@ void main(){
         $('mg-tt').textContent = tables ? (G.tb ? 'Times table ×' + G.tb : 'Times tables mix') : LV[lv].name + (team ? ' 👦👧' : time ? ' ⏱️' : surv ? ' ❤️' : daily ? ' 📅' : '');
         mood('happy', 1200);
         say(team ? 'Boys and girls, get ready! ' + G.teams[0].name + ' go first!' : time ? 'You have sixty seconds. Pop as many as you can. Go!' : surv ? 'Survival! You have three hearts. How far can you go?' : tables ? (G.tb ? 'Let\'s practise the ' + G.tb + ' times table!' : 'Times tables mix! Let\'s go!') : daily ? 'Here is today\'s special challenge! Ten puzzles. Let\'s go!' : line('start'));
-        if (time) TMR = setInterval(tickTime, 1000);
-        setTimeout(() => next(), team ? 1500 : 1000);
+        if (time && !D.hidden) TMR = setInterval(tickTime, 1000); else if (time) VIS.tmr = true;
+        const g = G; setTimeout(() => { if (G === g) next(); }, team ? 1500 : 1000);
     }
     function tickTime() {
         if (!G || G.mode !== 'time') return; G.left--;
@@ -870,7 +931,7 @@ void main(){
         paintHud();
         if (G.left === 10 && !G.hurried) { G.hurried = true; say(line('hurry')); AU.bpm += 16; }
         if (G.left <= 10 && G.left > 0) sfx('tick');
-        if (G.left <= 0) { clearInterval(TMR); TMR = 0; G.lock = true; say(line('timeup')); setTimeout(end, 1500); }
+        if (G.left <= 0) { clearInterval(TMR); TMR = 0; G.lock = true; say(line('timeup')); const g = G; setTimeout(() => { if (G === g) end(); }, 1500); }
     }
     const P = () => G.teams[G.mode === 'team' ? G.turn : 0];
     function paintHud() {
@@ -934,7 +995,7 @@ void main(){
             else say(t || (G.mode === 'team' ? pick(['Point for the ' + p.name + '! ', 'Go ' + p.name + '! ', '', '']) + okLine() : okLine()));
             sr('Correct! ' + v);
             ST().solved++; paintHud();
-            setTimeout(next, G.mode === 'time' ? 650 : 1400);
+            const g = G; setTimeout(() => { if (G === g) next(); }, G.mode === 'time' ? 650 : 1400);
         } else {
             G.tries++; p.streak = 0; btn.classList.add('gone', 'no'); sfx('no'); mood('sad', 1100); try { navigator.vibrate && navigator.vibrate(60); } catch (e) { }
             const cb = $('mg-combo'); if (cb) cb.classList.remove('on');
@@ -945,7 +1006,7 @@ void main(){
                 if (G.mode === 'surv') { G.hearts--; sfx('heart'); paintHud(); say(line('heart', SAYSIGN[q.ans] || q.ans)); }
                 else say(line('reveal', SAYSIGN[q.ans] || q.ans));
                 setTimeout(() => { if (ok) { ok.classList.add('pop'); burst(ok, ok.style.getPropertyValue('--c'), 8); sfx('pop'); } }, 1500);
-                setTimeout(next, 2700);
+                const g = G; setTimeout(() => { if (G === g) next(); }, 2700);
             } else { say(line('no')); sr('Not this one. Try again.'); }
         }
     }
