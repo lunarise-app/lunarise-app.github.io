@@ -2,7 +2,7 @@
    and the page itself kept for offline use (this also lets the browser offer "Install app").
    A call alert rings (sound + vibration) every few seconds until the call is answered, ends or times out.
    A reminder is one friendly notification; it is skipped if LunaRise is already open on screen. */
-const VERSION = 'lr-sw-299';
+const VERSION = 'lr-sw-299-r4b';
 const PAGES = 'lr-pages-1';
 const ICON = './icon-192.png?v=7';
 const BADGE = './badge-96.png?v=7';   // the small white moon in the phone's status bar
@@ -19,6 +19,7 @@ self.addEventListener('activate', (e) => e.waitUntil((async () => {
 
 /* Opening a page: always fresh from the internet; a copy of the main page is kept, and opens when there is no internet.
    Everything else (pictures, sounds, the database, uploads) goes straight to the internet as before. */
+const sum = async (r) => { try { return [...new Uint8Array(await crypto.subtle.digest('SHA-256', await r.arrayBuffer()))].map(x => x.toString(16).padStart(2, '0')).join(''); } catch (x) { return ''; } };
 const MAIN = (p) => /\/(index\.html|app\.html)?$/.test(p);
 const keyOf = (p) => new URL(/app\.html$/.test(p) ? './app.html' : './', self.registration.scope).href;
 const OFFLINE = '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LunaRise</title>' +
@@ -108,15 +109,22 @@ self.addEventListener('fetch', (e) => {
             if (MAIN(url.pathname)) {
                 /* a slow connection: the copy saved last time opens after 3.5 s, the fresh page is still saved for next time */
                 const hit = await caches.open(PAGES).then(c => c.match(keyOf(url.pathname))).catch(() => null);
+                if (hit && IN_REL) {
+                    /* the Play Store app's fixed copy: the saved page opens at once, every time; it is refreshed quietly for the next open */
+                    e.waitUntil(net.then(r => { if (r && r.ok && r.type === 'basic') return caches.open(PAGES).then(c => c.put(keyOf(url.pathname), r)); }).catch(() => { }));
+                    return hit;
+                }
                 if (hit) {
                     /* the saved copy opens at once; a quick answer from the internet still wins */
+                    const old = hit.clone();
                     res = await Promise.race([net.catch(() => null), sleep(600).then(() => 'slow')]);
                     if (res === 'slow' || !res) {
                         e.waitUntil(net.then(async r => {
                             if (!(r && r.ok && r.type === 'basic')) return;
                             await caches.open(PAGES).then(c => c.put(keyOf(url.pathname), r.clone()));
                             /* the saved copy was older than the site: tell the page so it can switch to the new version */
-                            const a = hit.headers.get('etag') || hit.headers.get('last-modified'), b = r.headers.get('etag') || r.headers.get('last-modified');
+                            /* compared by content: the site's host gives every file a new date and tag on each update, even an unchanged one */
+                            const [a, b] = await Promise.all([sum(old), sum(r.clone())]);
                             if (a && b && a !== b) { const cl = await self.clients.matchAll({ type: 'window' }); cl.forEach(c => c.postMessage({ type: 'lr-new-page' })); }
                         }).catch(() => { }));
                         return hit;
