@@ -15,7 +15,8 @@
 
     /* ---------- the timeline (seconds) ---------- */
     const T_SHATTER = .38, T_WARP = 1.22, T_GALAXY = 2.02, T_FORM = 2.78;
-    const T_WORD = 2.62, T_MIN_EXIT = 3.45, T_EXIT = .62, T_MAX = 15;
+    const T_WORD = 2.62, T_MIN_EXIT = 3.45, T_EXIT = .42, T_MAX = 15;
+    const SP = 1.9;   // the show plays 1.9x faster than it is written: about 1.8 s from tap to app
     const T_QUICK = 1.55;   // opened again in the same visit: start at the galaxy
 
     /* ---------- where things sit on screen (shared by the page and the worker, in CSS pixels) ---------- */
@@ -174,7 +175,7 @@ void main(){
             const dt = now - last; last = now;
             if (dt > 220 && hic < 6) { hic++; t0 += dt - 33; }         // one busy moment pauses instead of jumping
             if (dt > 120) { if (++slowRun >= 10) { say('slow'); } } else slowRun = 0;
-            let t = (now - t0) / 1000 + tJump;
+            let t = (now - t0) / 1000 * SP + tJump;
             let x = 0; if (exitAt) { x = Math.min(1, (now - exitAt) / (T_EXIT * 1000)); }
             if (gl.isContextLost()) { say('fail'); done = true; return; }
             draw(t, x);
@@ -198,7 +199,7 @@ void main(){
                     say('ready'); tick(frame);
                 } else if (m.k === 'start') running = true;
                 else if (m.k === 'size' && gl) { vw = m.vw; vh = m.vh; resize(canvas); }
-                else if (m.k === 'skip' && t0) { const now = performance.now(), t = (now - t0) / 1000 + tJump; if (t < T_FORM) tJump += T_FORM + .05 - t; }
+                else if (m.k === 'skip' && t0) { const now = performance.now(), t = (now - t0) / 1000 * SP + tJump; if (t < T_FORM) tJump += T_FORM + .05 - t; }
                 else if (m.k === 'exit' && !exitAt) exitAt = performance.now();
             } catch (err) { say('fail', { why: String(err && err.message || err).slice(0, 200) }); }
         };
@@ -221,7 +222,7 @@ void main(){
     root.style.setProperty('--rm', lay.rm + 'px'); root.style.setProperty('--my', lay.my + 'px');
 
     const pageReady = () => { try { return typeof window.__lrPageReady === 'function' ? window.__lrPageReady() : D.readyState === 'complete'; } catch (e) { return true; } };
-    const age = () => started ? (performance.now() - started) / 1000 + skipT : 0;
+    const age = () => started ? (performance.now() - started) / 1000 * SP + skipT : 0;
 
     function end() {
         if (ended) return; ended = true;
@@ -272,7 +273,7 @@ void main(){
         let off; try { off = cv.transferControlToOffscreen(); } catch (e) { return false; }
         const w = new Worker(SELF);
         const weak = (navigator.deviceMemory && navigator.deviceMemory <= 3) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
-        const n = Math.min(16000, weak ? 4200 : (Math.min(innerWidth, innerHeight) < 600 ? 6500 : 9000));
+        const n = Math.min(16000, weak ? 2600 : (Math.min(innerWidth, innerHeight) < 600 ? 4200 : 5600));
         w.onerror = (e) => { if (e && e.preventDefault) e.preventDefault(); calm(); };
         w.onmessage = (e) => {
             const m = e.data || {}; if (ended) return;

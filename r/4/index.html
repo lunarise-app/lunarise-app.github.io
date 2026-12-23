@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>
+/* Returning learners, installed-app users and shared links go straight to the app; first-time visitors see this page. */
+(function(){try{
+var q=location.search,go=false;
+if(/[?&](source|call|chat|remind|testcall|ans|gr|ntok|from|class|nointro|join)=?/.test(q))go=true;
+if(location.hash.length>1)go=true;
+if(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)go=true;
+if(/^android-app:\/\//.test(document.referrer))go=true;
+for(var i=0;i<localStorage.length;i++){if(/^(lr_|lunarise)/i.test(localStorage.key(i))){go=true;break}}
+if(go)location.replace('app.html'+q+location.hash);
+}catch(e){}})();
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LunaRise — Learn English for IELTS &amp; CEFR</title>
+<meta name="description" content="Learn English for IELTS and CEFR with LunaRise: grammar lessons, a smart dictionary that translates into 14 languages, including Uzbek and Russian, reading and listening practice, shadowing videos, an AI tutor and 3D learning games.">
+<meta name="theme-color" content="#070b16">
+<link rel="canonical" href="https://lunarise-app.github.io/">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="favicon.ico?v=7" sizes="48x48">
+<link rel="icon" href="icon.svg?v=7" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=7">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=7">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lunarise-app.github.io/">
+<meta property="og:title" content="LunaRise — Learn English for IELTS &amp; CEFR">
+<meta property="og:description" content="Grammar, a 14-language dictionary, an AI examiner and Luna, a 3D tutor who talks with you in your own language.">
+<meta property="og:image" content="https://lunarise-app.github.io/icon-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"LunaRise","url":"https://lunarise-app.github.io/","applicationCategory":"EducationalApplication","operatingSystem":"Any","description":"Learn English for IELTS and CEFR with an AI examiner, grammar lessons, a 14-language dictionary and a 3D tutor named Luna.","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<style>
+:root{--bg:#070b16;--ink:#eef0ff;--mute:#b6bddb;--line:#232b4a;--card:#0e1428;--acc:#c7d2fe;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh}
+a{color:var(--acc)}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+.hero{position:relative;overflow:hidden;padding:max(28px,env(safe-area-inset-top)) 0 0;background:radial-gradient(120% 80% at 50% 0,#141c3f 0,#0a1026 45%,var(--bg) 100%)}
+.stars{position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 78% 12%,#dfe4ff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 64% 42%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 30% 55%,#cdd5ff 50%,transparent 51%),radial-gradient(1px 1px at 90% 66%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 8% 78%,#e6e9ff 50%,transparent 51%),radial-gradient(1px 1px at 48% 8%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 55% 72%,#cdd5ff 50%,transparent 51%);opacity:.8;pointer-events:none}
+nav{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;letter-spacing:.2px;color:var(--ink);text-decoration:none;min-height:48px}
+.brand img{width:32px;height:32px;border-radius:9px;display:block}
+.top{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border:1px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none;font-weight:600}
+.heroin{position:relative;display:grid;gap:28px;padding:44px 0 0;grid-template-columns:1fr;align-items:center}
+h1{margin:0;font:700 clamp(34px,8vw,60px)/1.08 Georgia,"Iowan Old Style","Palatino Linotype",serif;letter-spacing:-.5px}
+.lead{margin:18px 0 0;color:var(--mute);font-size:clamp(17px,2.6vw,20px);max-width:34em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:16px;font-weight:700;font-size:18px;text-decoration:none;border:1px solid transparent}
+.btn.main{background:linear-gradient(135deg,#e0e7ff,#a5b4fc);color:#14163a}
+.btn.alt{border-color:var(--line);color:var(--ink);background:#0d1330}
+.moonw{justify-self:center;width:min(64vw,300px);filter:drop-shadow(0 0 36px rgba(129,140,248,.5))}
+.moon{width:100%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 34% 30%,#f4f6ff 0,#cfd6f5 38%,#8e98cc 72%,#5d6699 100%);-webkit-mask:radial-gradient(circle at 80% 46%,transparent 55.5%,#000 56.5%);mask:radial-gradient(circle at 80% 46%,transparent 55.5%,#000 56.5%)}
+.hor{position:relative;height:56px;margin-top:36px;background:linear-gradient(180deg,transparent,#0b1230 70%,var(--bg))}
+section{padding:56px 0 0}
+h2{margin:0 0 8px;font:700 clamp(26px,5vw,36px)/1.15 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+.sub{margin:0 0 26px;color:var(--mute);max-width:40em}
+.grid{display:grid;gap:14px;grid-template-columns:1fr}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.card h3{margin:0 0 6px;font-size:19px}
+.card p{margin:0;color:var(--mute);font-size:16px}
+ol.steps{margin:0;padding:0;list-style:none;display:grid;gap:14px;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px 18px 64px;position:relative}
+ol.steps li:before{content:counter(s);position:absolute;left:18px;top:16px;width:32px;height:32px;border-radius:50%;background:#1e2550;color:var(--acc);display:grid;place-items:center;font-weight:700}
+ol.steps b{display:block;margin-bottom:2px}
+ol.steps span{color:var(--mute);font-size:16px}
+.last{margin:56px 0 0;padding:44px 0 56px;border-top:1px solid var(--line);text-align:center;background:radial-gradient(80% 120% at 50% 100%,#141c3f 0,transparent 70%)}
+.last p{margin:0 auto 22px;color:var(--mute);max-width:32em}
+footer{padding:0 20px 40px;text-align:center;color:var(--mute);font-size:15px}
+footer a{display:inline-block;padding:12px 8px}
+@media(min-width:720px){
+.heroin{grid-template-columns:1.2fr .8fr;padding-top:64px}
+.grid{grid-template-columns:repeat(3,1fr)}
+ol.steps{grid-template-columns:repeat(3,1fr)}
+ol.steps li{padding:62px 20px 20px}
+ol.steps li:before{top:18px}
+}
+a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="stars" aria-hidden="true"></div>
+<div class="wrap">
+<nav aria-label="Main">
+<a class="brand" href="./"><img src="icon-192.png?v=7" width="32" height="32" alt="">LunaRise</a>
+<a class="top" href="app.html">Open the app</a>
+</nav>
+<div class="heroin">
+<div>
+<h1>Learn English with a tutor who lives on the moon.</h1>
+<p class="lead">Take a level test, get an IELTS band estimate from an AI examiner, and practise speaking with Luna, a 3D friend who answers in your own language.</p>
+<div class="cta">
+<a class="btn main" href="app.html">Start learning</a>
+<a class="btn alt" href="#features">See what is inside</a>
+</div>
+</div>
+<div class="moonw" role="img" aria-label="A crescent moon glowing in a night sky"><div class="moon"></div></div>
+</div>
+</div>
+<div class="hor" aria-hidden="true"></div>
+</header>
+<main>
+<section id="features" class="wrap">
+<h2>Everything for IELTS and CEFR in one place</h2>
+<p class="sub">Free to use, built for learners from Uzbekistan and beyond. The interface is in English; Luna and the dictionary speak your language.</p>
+<div class="grid">
+<article class="card"><h3>AI examiner</h3><p>A short level test ends with an IELTS band estimate for speaking and writing, with feedback you can act on.</p></article>
+<article class="card"><h3>Luna, your 3D tutor</h3><p>Say “Luna” on any page and she appears, waves and talks with you. She explains, answers questions and opens features for you.</p></article>
+<article class="card"><h3>Dictionary in 14 languages</h3><p>Look up a word and read it in Uzbek, Russian and 12 more languages, with examples and pronunciation.</p></article>
+<article class="card"><h3>Grammar lessons</h3><p>Clear lessons by level, with exercises and progress you can track.</p></article>
+<article class="card"><h3>Reading and listening</h3><p>Practise with texts and audio at your level, then shadow real videos to improve your pronunciation.</p></article>
+<article class="card"><h3>Games and speaking club</h3><p>Learn through 3D games and join the speaking club to practise with other learners in live calls.</p></article>
+</div>
+</section>
+<section class="wrap" aria-labelledby="how">
+<h2 id="how">How it works</h2>
+<p class="sub">You can start in under a minute.</p>
+<ol class="steps">
+<li><b>Create your profile</b><span>Enter your name and choose your language.</span></li>
+<li><b>Take the level test</b><span>About 8 minutes, with an AI examiner who gives you a band at the end.</span></li>
+<li><b>Practise every day</b><span>Follow lessons and games that match your level, and talk with Luna.</span></li>
+</ol>
+</section>
+<div class="last">
+<div class="wrap">
+<h2>Ready when you are</h2>
+<p>Open LunaRise in your browser. No download needed, and you can add it to your home screen later.</p>
+<a class="btn main" href="app.html">Open LunaRise</a>
+</div>
+</div>
+</main>
+<footer>
+<a href="mailto:umidkhan60@gmail.com">umidkhan60@gmail.com</a> · <a href="llms.txt">For AI agents</a> · <a href="sitemap.xml">Sitemap</a>
+</footer>
+
+</body>
+</html>

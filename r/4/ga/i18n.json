@@ -1,0 +1,1290 @@
+{
+ "uz": {
+  "balloon": {
+   "tag": "Tinglang va to'g'ri sharni yoring",
+   "about": "3D karnaval o'yini. Lumi “Pop the red cat!” deydi, bolangiz sharni bosadi va o'q uchib boradi. Darajalar quyoshli kunduzgi yarmarkadan nurli kechki yarmarkagacha davom etadi: tezkor shar raundlari, chiptalar, sovg'alar va stikerlar bor. O'qish shart emas.",
+   "how": [
+    "Lumini tinglang.",
+    "U aytgan sharni toping.",
+    "Uni bosing — o'q uchadi.",
+    "Hammasini yorib, chipta va stikerlar yuting."
+   ]
+  },
+  "listen": {
+   "tag": "Qisqa hikoyani tinglang, rasmni toping",
+   "about": "3D pingvin Pip bitta rasm haqida qisqa inglizcha hikoya o'qiydi. Tinglang, diqqat bilan qarang va to'g'risini bosing. Oson darajada 2 ta, O'rtachada 4 ta, Qiyinda esa mayda farqli 6 ta rasm bor. Har safar rasmlar yangi.",
+   "how": [
+    "Pip qisqa hikoya o'qiydi.",
+    "Har bir rasmga qarang.",
+    "Hikoya qaysi rasm haqida bo'lsa, o'shani bosing.",
+    "O'ynab stikerlar yig'ing."
+   ]
+  },
+  "math": {
+   "tag": "To'g'ri javobli sharni yoring",
+   "about": "Osmonda yashirin sonli topishmoq suzib yuradi. To'g'ri javob yozilgan sharni yoring! Qo'shish, masalalar, ketma-ketliklar, sanash, o'nliklar va birliklar, juft va toq sonlar — 10, 20 yoki 100 gacha. 3D panda, ayiq yoki koala sizni inglizcha qo'llab-quvvatlaydi. Yakka, O'g'il bolalar va Qizlar, Omon qolish, Ko'paytirish jadvali yoki Kunlik musobaqa rejimida o'ynang.",
+   "how": [
+    "Topishmoqni o'qing yoki tinglang.",
+    "Yashirin sonni toping.",
+    "Javob yozilgan sharni yoring.",
+    "To'g'ri javoblar seriyasini uzmang."
+   ]
+  },
+  "dash": {
+   "tag": "3D metroda yuguring, sakrang va so'z tuzing",
+   "about": "Quyosh botayotgan 3D metroda yugurish: yo'lni almashtiring, to'siqlardan sakrang, g'ov ostidan dumalab o'ting va poyezd tomida yuguring. So'zni eshiting, uni o'z tilingizda ko'ring, so'ng inglizcha harflarini tartib bilan yig'ing. Har bir to'g'ri so'z ochko ko'paytiruvchingizni oshiradi.",
+   "how": [
+    "Yo'l almashtirish uchun chapga yoki o'ngga suring.",
+    "Sakrash uchun yuqoriga, dumalash uchun pastga suring.",
+    "So'z harflarini tartib bilan yig'ing.",
+    "So'z tuzib, ko'paytiruvchini oshiring."
+   ]
+  },
+  "typer": {
+   "tag": "Dronlarni to'xtatish uchun so'z yozing",
+   "about": "Yomg'irli tunda kiberpank tomi. Minoralar orasida dronlar uchadi: ularni urib tushirish uchun so'zlarini yozing. Tarjima rejimida so'z o'z tilingizda chiqadi, siz esa inglizchasini yozasiz. Sentinel bosslari, overdrive va har to'lqindan keyin yangi kuchaytirgich.",
+   "how": [
+    "Dron ustidagi so'zni o'qing.",
+    "Uni yozing — nishonga olib, o'q uzasiz.",
+    "Dronlar qo'nmasidan to'lqinni tozalang.",
+    "Har to'lqindan keyin kuchaytirgich tanlang."
+   ]
+  },
+  "swipe": {
+   "tag": "Ingliz tilidagi xatolar bo'yicha TV viktorina",
+   "about": "Projektorlar ostidagi TV viktorina. 1-raund: REAL yoki WRONG tugmasini bosing. 2-raund: noto'g'ri so'zni bosing. 3-raund: 30 soniyalik chaqmoq raundi. Uchta xato — o'yin tugaydi. Zaldan so'rang, maslahatdan foydalaning yoki kunlik shouni o'ynang.",
+   "how": [
+    "Gapni o'qing.",
+    "Hal qiling: to'g'ri inglizchami yoki xato?",
+    "2-raundda noto'g'ri so'zni bosing.",
+    "Chaqmoq raundidan o'ting."
+   ]
+  },
+  "voyage": {
+   "tag": "Dunyo bo'ylab krossvord sayohati",
+   "about": "3D globus atrofida havo sharida sayohat. Har bir krossvordni to'ldirish uchun kompasdagi harflarni suring. Xazina kataklarini toping, tez so'zlar bilan yelkanni to'ldiring, har bir mamlakatning oxirgi darajasida bo'rondan o'ting va otkritkalar hamda pasport muhrlarini yig'ing.",
+   "how": [
+    "So'z tuzish uchun harflar ustidan suring.",
+    "Krossvorddagi hamma so'zlarni to'ldiring.",
+    "Xazina kataklarini toping.",
+    "Har bir mamlakatda muhr yig'ing."
+   ]
+  },
+  "galaxy": {
+   "tag": "Butun sinf uchun jonli kosmik viktorina",
+   "about": "Butun sinf uchun jonli 3D kosmik poyga. Sayyora, yulduz, raketa yoki meteorni tanlang, 25 soniyada javob bering va yonayotgan Quyosh tomon uching. Kuchaytirgichlardan (Double, Shield, 50/50) foydalaning va Supernova savollarida katta yutuqqa erishing. Yakka o'ynang, xona oching yoki kod orqali qo'shiling.",
+   "how": [
+    "Xona oching yoki kod bilan qo'shiling.",
+    "Sayyora, yulduz, raketa yoki meteorni tanlang.",
+    "25 soniya tugamasdan javob bering.",
+    "Kuchaytirgichlardan foydalanib, Supernovada yuting."
+   ]
+  },
+  "chess": {
+   "tag": "Har bir yurish inglizcha aytiladigan shaxmat",
+   "about": "Silliq yurishlar va haqiqiy dona ovozlari bilan klassik yog'och taxta, 3D ko'rinish esa bir bosishda. Kompyuterga qarshi osondan grossmeystergacha o'ynang, do'stingizni onlayn chaqiring, Puzzle Rush'da vaqt bilan bellashing va har bir yurishni ingliz tilida eshiting.",
+   "how": [
+    "Daraja tanlang yoki do'stingiz bilan o'ynang.",
+    "Donani surib yoki bosib yuring.",
+    "Har bir yurishni inglizcha tinglang.",
+    "Puzzle Rush'da vaqtga qarshi o'ynang."
+   ]
+  }
+ },
+ "ru": {
+  "balloon": {
+   "tag": "Слушай и лопни нужный шарик",
+   "about": "3D-тир на карнавале. Lumi говорит «Pop the red cat!», ребёнок нажимает на шарик — и летит дротик. Уровни ведут от солнечной дневной ярмарки к сияющей ночной: раунды с потоком шариков, билеты, призы и наклейки. Читать не нужно.",
+   "how": [
+    "Послушай Lumi.",
+    "Найди шарик, который она назвала.",
+    "Нажми на него — дротик полетит.",
+    "Лопни все шарики и получи билеты и наклейки."
+   ]
+  },
+  "listen": {
+   "tag": "Послушай историю и найди картинку",
+   "about": "3D-пингвин Pip читает короткую английскую историю об одной картинке. Слушай, смотри внимательно и нажми на нужную. На лёгком уровне 2 картинки, на среднем 4, на сложном 6 — с мелкими отличиями. Картинки всегда новые.",
+   "how": [
+    "Pip читает короткую историю.",
+    "Рассмотри все картинки.",
+    "Нажми на ту, о которой история.",
+    "Собирай наклейки по ходу игры."
+   ]
+  },
+  "math": {
+   "tag": "Лопни шарик с правильным ответом",
+   "about": "В небе плывёт задачка со спрятанным числом. Лопни единственный шарик с правильным ответом! Сложение, текстовые задачи, закономерности, счёт, десятки и единицы, чётные и нечётные — до 10, 20 или 100. 3D-панда, медведь или коала болеют за тебя на английском. Играй один, «Мальчики против девочек», «Выживание», таблицу умножения или ежедневное испытание.",
+   "how": [
+    "Прочитай или послушай задачку.",
+    "Найди спрятанное число.",
+    "Лопни шарик с ответом.",
+    "Не прерывай серию правильных ответов."
+   ]
+  },
+  "dash": {
+   "tag": "Беги, прыгай и собирай слова в 3D-метро",
+   "about": "3D-раннер в метро на закате: меняй пути, перепрыгивай препятствия, подкатывайся под барьеры и бегай по крышам поездов. Услышь слово, посмотри его на своём языке и собери английские буквы по порядку. Каждое собранное слово увеличивает множитель очков.",
+   "how": [
+    "Проведи влево или вправо, чтобы сменить путь.",
+    "Вверх — прыжок, вниз — подкат.",
+    "Собирай буквы слова по порядку.",
+    "Собирай слова, чтобы поднять множитель."
+   ]
+  },
+  "typer": {
+   "tag": "Печатай слова и останавливай дроны",
+   "about": "Дождливая киберпанк-крыша ночью. Между башнями летают дроны: напечатай их слова, чтобы сбить их. В режиме перевода слово показано на твоём языке, а ты печатаешь английское. Боссы Sentinel, овердрайв и новый бонус после каждой волны.",
+   "how": [
+    "Прочитай слово на дроне.",
+    "Напечатай его, чтобы прицелиться и выстрелить.",
+    "Очисти волну, пока дроны не приземлились.",
+    "Выбирай бонус после каждой волны."
+   ]
+  },
+  "swipe": {
+   "tag": "ТВ-викторина об ошибках в английском",
+   "about": "Телевикторина под софитами. Раунд 1: нажми REAL или WRONG. Раунд 2: нажми на неправильное слово. Раунд 3: молниеносный раунд на 30 секунд. Три ошибки — и ты выбываешь. Спроси зал, возьми подсказку или сыграй ежедневное шоу.",
+   "how": [
+    "Прочитай предложение.",
+    "Реши: правильный английский или ошибка?",
+    "Во 2-м раунде нажми на неправильное слово.",
+    "Пройди молниеносный раунд."
+   ]
+  },
+  "voyage": {
+   "tag": "Кроссворд-путешествие вокруг света",
+   "about": "Путешествие на воздушном шаре вокруг 3D-глобуса. Проводи по буквам на компасе, чтобы заполнить кроссворд. Ищи клетки с сокровищами, наполняй парус быстрыми словами, побеждай бурю на последнем уровне каждой страны и собирай открытки и штампы в паспорт.",
+   "how": [
+    "Проведи по буквам, чтобы составить слово.",
+    "Заполни все слова кроссворда.",
+    "Найди клетки с сокровищами.",
+    "Получи штамп в каждой стране."
+   ]
+  },
+  "galaxy": {
+   "tag": "Живая космическая викторина для всего класса",
+   "about": "Живая 3D-гонка в космосе для всего класса. Выбери планету, звезду, ракету или метеор, отвечай за 25 секунд и лети к пылающему Солнцу. Используй бонусы (Double, Shield, 50/50) и получай много очков за вопросы Supernova. Играй один, создай комнату или войди по коду.",
+   "how": [
+    "Создай комнату или войди по коду.",
+    "Выбери планету, звезду, ракету или метеор.",
+    "Ответь, пока не прошли 25 секунд.",
+    "Используй бонусы и выиграй Supernova."
+   ]
+  },
+  "chess": {
+   "tag": "Шахматы, где каждый ход звучит на английском",
+   "about": "Классическая деревянная доска с плавными ходами и настоящим звуком фигур, а 3D-вид — в одно касание. Играй с компьютером от новичка до гроссмейстера, вызови друга онлайн, соревнуйся со временем в Puzzle Rush и слушай каждый ход на английском.",
+   "how": [
+    "Выбери уровень или играй с другом.",
+    "Перетащи фигуру или нажми на неё, чтобы сходить.",
+    "Слушай каждый ход на английском.",
+    "Попробуй Puzzle Rush на время."
+   ]
+  }
+ },
+ "tr": {
+  "balloon": {
+   "tag": "Dinle ve doğru balonu patlat",
+   "about": "3D bir lunapark dart standı. Lumi “Pop the red cat!” der, çocuğunuz balona dokunur ve dart uçar. Seviyeler güneşli gündüz panayırından ışıl ışıl gece panayırına uzanır; balon yağmuru turları, biletler, ödüller ve çıkartmalar vardır. Okuma bilmek gerekmez.",
+   "how": [
+    "Lumi'yi dinle.",
+    "Söylediği balonu bul.",
+    "Ona dokun, dart uçsun.",
+    "Hepsini patlat, bilet ve çıkartma kazan."
+   ]
+  },
+  "listen": {
+   "tag": "Kısa bir hikâye dinle, resmi bul",
+   "about": "3D penguen Pip, tek bir resim hakkında kısa bir İngilizce hikâye okur. Dinle, dikkatle bak ve doğru resme dokun. Kolay seviyede 2, Normal'de 4, Zor'da ise küçük farklarla 6 resim var. Her resim yeni.",
+   "how": [
+    "Pip kısa bir hikâye okur.",
+    "Tüm resimlere bak.",
+    "Hikâyenin anlattığı resme dokun.",
+    "Oynadıkça çıkartma kazan."
+   ]
+  },
+  "math": {
+   "tag": "Doğru cevabın yazılı olduğu balonu patlat",
+   "about": "Gökyüzünde gizli sayılı bir bulmaca süzülüyor. Doğru cevabın olduğu tek balonu patlat! Toplama, problemler, örüntüler, sayma, onluk ve birlik, tek ve çift; 10, 20 veya 100'e kadar. 3D bir panda, ayı ya da koala seni İngilizce destekler. Tek başına, Erkekler-Kızlar, Hayatta Kalma, Çarpım tablosu veya Günlük meydan okuma modunda oyna.",
+   "how": [
+    "Bulmacayı oku ya da dinle.",
+    "Gizli sayıyı bul.",
+    "Cevabın olduğu balonu patlat.",
+    "Doğru cevap serini sürdür."
+   ]
+  },
+  "dash": {
+   "tag": "3D metroda koş, zıpla ve kelime yaz",
+   "about": "Gün batımında 3D metro koşusu: ray değiştir, engellerin üstünden atla, bariyerlerin altından kay ve tren çatılarında koş. Kelimeyi duy, kendi dilinde gör, sonra İngilizce harflerini sırayla topla. Yazdığın her kelime puan çarpanını artırır.",
+   "how": [
+    "Ray değiştirmek için sola ya da sağa kaydır.",
+    "Zıplamak için yukarı, kaymak için aşağı kaydır.",
+    "Kelimenin harflerini sırayla topla.",
+    "Kelime yazarak çarpanını yükselt."
+   ]
+  },
+  "typer": {
+   "tag": "Dronları durdurmak için kelime yaz",
+   "about": "Yağmurlu bir gecede siberpunk bir çatı. Kuleler arasında dronlar uçuyor: onları düşürmek için kelimelerini yaz. Çeviri modunda kelime kendi dilinde görünür, sen İngilizcesini yazarsın. Sentinel bossları, overdrive ve her dalgadan sonra yeni bir güçlendirme.",
+   "how": [
+    "Dronun üzerindeki kelimeyi oku.",
+    "Kilitlenip ateş etmek için onu yaz.",
+    "Dronlar inmeden dalgayı temizle.",
+    "Her dalgadan sonra bir güçlendirme seç."
+   ]
+  },
+  "swipe": {
+   "tag": "İngilizce hatalarla ilgili bir TV yarışması",
+   "about": "Spot ışıkları altında bir TV yarışması. 1. tur: REAL ya da WRONG'a bas. 2. tur: yanlış kelimeye dokun. 3. tur: 30 saniyelik yıldırım turu. Üç hata yaparsan elenirsin. Seyirciye sor, ipucu kullan ya da günlük şovu oyna.",
+   "how": [
+    "Cümleyi oku.",
+    "Karar ver: doğru İngilizce mi, yanlış mı?",
+    "2. turda yanlış kelimeye dokun.",
+    "Yıldırım turunu geç."
+   ]
+  },
+  "voyage": {
+   "tag": "Dünya çevresinde bir bulmaca yolculuğu",
+   "about": "3D bir dünya küresi etrafında sıcak hava balonu yolculuğu. Her bulmacayı doldurmak için pusuladaki harfleri kaydır. Hazine karelerini bul, hızlı kelimelerle yelkenini doldur, her ülkenin son seviyesinde fırtınayı yen; kartpostal ve pasaport damgaları topla.",
+   "how": [
+    "Kelime yapmak için harflerin üzerinden kaydır.",
+    "Bulmacadaki tüm kelimeleri doldur.",
+    "Hazine karelerini bul.",
+    "Her ülkede bir damga topla."
+   ]
+  },
+  "galaxy": {
+   "tag": "Tüm sınıf için canlı uzay bilgi yarışması",
+   "about": "Tüm sınıf için canlı 3D uzay yarışı. Bir gezegen, yıldız, roket veya meteor seç, 25 saniyede cevap ver ve yanan Güneş'e doğru uç. Güçlendirmeleri (Double, Shield, 50/50) kullan ve Supernova sorularında büyük kazan. Tek başına oyna, oda kur ya da kodla katıl.",
+   "how": [
+    "Oda kur ya da kodla katıl.",
+    "Gezegenini, yıldızını, roketini ya da meteorunu seç.",
+    "25 saniye dolmadan cevap ver.",
+    "Güçlendirmeleri kullan, Supernova'yı kazan."
+   ]
+  },
+  "chess": {
+   "tag": "Her hamlesi İngilizce söylenen satranç",
+   "about": "Akıcı hamleler ve gerçek taş sesleriyle klasik ahşap tahta; 3D görünüm bir dokunuş uzakta. Kolaydan büyükusta seviyesine kadar bilgisayara karşı oyna, bir arkadaşına çevrimiçi meydan oku, Puzzle Rush'ta zamana karşı yarış ve her hamleyi İngilizce dinle.",
+   "how": [
+    "Bir seviye seç ya da arkadaşınla oyna.",
+    "Taşı sürükle ya da dokunarak oynat.",
+    "Her hamleyi İngilizce dinle.",
+    "Zamana karşı Puzzle Rush'ı dene."
+   ]
+  }
+ },
+ "ar": {
+  "balloon": {
+   "tag": "استمع وفجّر البالون الصحيح",
+   "about": "كشك سهام ثلاثي الأبعاد في مهرجان. تقول Lumi «Pop the red cat!»، فيلمس طفلك البالون وينطلق السهم. تنتقل المستويات من سوق نهاري مشمس إلى سوق ليلي متلألئ، مع جولات بالونات سريعة وتذاكر وجوائز وملصقات. لا حاجة إلى القراءة.",
+   "how": [
+    "استمع إلى Lumi.",
+    "ابحث عن البالون الذي تذكره.",
+    "المسه لينطلق السهم.",
+    "فجّرها كلها واربح التذاكر والملصقات."
+   ]
+  },
+  "listen": {
+   "tag": "استمع إلى قصة قصيرة وابحث عن الصورة",
+   "about": "يقرأ البطريق ثلاثي الأبعاد Pip قصة إنجليزية قصيرة عن صورة واحدة. استمع وانظر جيدًا والمس الصورة الصحيحة. في المستوى السهل صورتان، وفي العادي 4، وفي الصعب 6 بفروق صغيرة جدًا. كل صورة جديدة.",
+   "how": [
+    "يقرأ Pip قصة قصيرة.",
+    "انظر إلى كل الصور.",
+    "المس الصورة التي تتحدث عنها القصة.",
+    "اجمع الملصقات أثناء اللعب."
+   ]
+  },
+  "math": {
+   "tag": "فجّر البالون الذي يحمل الإجابة الصحيحة",
+   "about": "لغز فيه رقم مخفي يطفو في السماء. فجّر البالون الوحيد الذي يحمل الإجابة الصحيحة! جمع، ومسائل قصصية، وأنماط، وعدّ، وآحاد وعشرات، وأعداد زوجية وفردية، حتى 10 أو 20 أو 100. باندا أو دب أو كوالا ثلاثي الأبعاد يشجعك بالإنجليزية. العب منفردًا أو الأولاد ضد البنات أو البقاء أو جدول الضرب أو التحدي اليومي.",
+   "how": [
+    "اقرأ اللغز أو استمع إليه.",
+    "اكتشف الرقم المخفي.",
+    "فجّر البالون الذي يحمل الإجابة.",
+    "حافظ على سلسلة إجاباتك الصحيحة."
+   ]
+  },
+  "dash": {
+   "tag": "اركض واقفز وتهجَّ الكلمات في مترو ثلاثي الأبعاد",
+   "about": "لعبة جري في مترو ثلاثي الأبعاد عند الغروب: بدّل المسارات، واقفز فوق الحواجز، وانزلق تحت العوائق، واركض فوق أسطح القطارات. اسمع الكلمة وشاهدها بلغتك، ثم اجمع حروفها الإنجليزية بالترتيب. كل كلمة تتهجاها ترفع مضاعف نقاطك.",
+   "how": [
+    "اسحب يسارًا أو يمينًا لتبديل المسار.",
+    "اسحب لأعلى للقفز ولأسفل للانزلاق.",
+    "اجمع حروف الكلمة بالترتيب.",
+    "تهجَّ الكلمات لترفع المضاعف."
+   ]
+  },
+  "typer": {
+   "tag": "اكتب الكلمات لإيقاف الطائرات المسيّرة",
+   "about": "سطح مبنى في مدينة سايبربانك ليلًا تحت المطر. تطير المسيّرات بين الأبراج: اكتب كلماتها لإسقاطها. في وضع الترجمة تظهر الكلمة بلغتك وتكتبها أنت بالإنجليزية. زعماء Sentinel، ووضع Overdrive، وميزة جديدة بعد كل موجة.",
+   "how": [
+    "اقرأ الكلمة على المسيّرة.",
+    "اكتبها لتصوّب وتطلق.",
+    "أنهِ الموجة قبل أن تهبط.",
+    "اختر ميزة بعد كل موجة."
+   ]
+  },
+  "swipe": {
+   "tag": "مسابقة تلفزيونية عن الأخطاء الإنجليزية",
+   "about": "مسابقة تلفزيونية تحت الأضواء. الجولة 1: اضغط REAL أو WRONG. الجولة 2: المس الكلمة الخاطئة. الجولة 3: جولة خاطفة مدتها 30 ثانية. ثلاثة أخطاء وتخرج. اسأل الجمهور، أو استخدم تلميحًا، أو العب العرض اليومي.",
+   "how": [
+    "اقرأ الجملة.",
+    "قرّر: إنجليزية صحيحة أم خاطئة؟",
+    "في الجولة 2 المس الكلمة الخاطئة.",
+    "تغلّب على الجولة الخاطفة."
+   ]
+  },
+  "voyage": {
+   "tag": "رحلة كلمات متقاطعة حول العالم",
+   "about": "رحلة بمنطاد حول كرة أرضية ثلاثية الأبعاد. اسحب على الحروف في البوصلة لملء كل شبكة كلمات متقاطعة. ابحث عن مربعات الكنز، واملأ شراعك بالكلمات السريعة، وتغلّب على العاصفة في آخر مستوى من كل بلد، واجمع البطاقات البريدية وأختام جواز السفر.",
+   "how": [
+    "اسحب على الحروف لتكوين كلمة.",
+    "املأ كل كلمات الشبكة.",
+    "ابحث عن مربعات الكنز.",
+    "اجمع ختمًا في كل بلد."
+   ]
+  },
+  "galaxy": {
+   "tag": "مسابقة فضائية مباشرة للصف كله",
+   "about": "سباق فضائي مباشر ثلاثي الأبعاد للصف كله. اختر كوكبًا أو نجمًا أو صاروخًا أو نيزكًا، وأجب خلال 25 ثانية، وطِر نحو الشمس المشتعلة. استخدم المعززات (Double وShield و50/50) واربح الكثير في أسئلة Supernova. العب منفردًا، أو أنشئ غرفة، أو انضم برمز.",
+   "how": [
+    "أنشئ غرفة أو انضم برمز.",
+    "اختر كوكبك أو نجمك أو صاروخك أو نيزكك.",
+    "أجب قبل انتهاء الـ25 ثانية.",
+    "استخدم المعززات واربح Supernova."
+   ]
+  },
+  "chess": {
+   "tag": "شطرنج تُقال فيه كل نقلة بالإنجليزية",
+   "about": "رقعة خشبية كلاسيكية بحركات سلسة وأصوات قطع حقيقية، وعرض ثلاثي الأبعاد بلمسة واحدة. العب ضد الكمبيوتر من السهل حتى مستوى الأستاذ الكبير، وتحدَّ صديقًا عبر الإنترنت، وسابق الوقت في Puzzle Rush، واستمع إلى كل نقلة بالإنجليزية.",
+   "how": [
+    "اختر مستوى أو العب مع صديق.",
+    "اسحب القطعة أو المسها لتحريكها.",
+    "استمع إلى كل نقلة بالإنجليزية.",
+    "جرّب Puzzle Rush ضد الوقت."
+   ]
+  }
+ },
+ "es": {
+  "balloon": {
+   "tag": "Escucha y revienta el globo correcto",
+   "about": "Una caseta de dardos de feria en 3D. Lumi dice «Pop the red cat!», tu hijo toca el globo y el dardo vuela. Los niveles van de una feria soleada de día a una feria brillante de noche, con rondas de lluvia de globos, boletos, premios y stickers. No hace falta saber leer.",
+   "how": [
+    "Escucha a Lumi.",
+    "Busca el globo que ella nombra.",
+    "Tócalo y el dardo vuela.",
+    "Revienta todos y gana boletos y stickers."
+   ]
+  },
+  "listen": {
+   "tag": "Escucha una historia corta y encuentra la imagen",
+   "about": "Pip, el pingüino en 3D, lee una breve historia en inglés sobre una imagen. Escucha, mira con atención y toca la correcta. Fácil tiene 2 imágenes, Normal 4 y Difícil 6 con diferencias mínimas. Cada imagen es nueva.",
+   "how": [
+    "Pip lee una historia corta.",
+    "Mira todas las imágenes.",
+    "Toca la imagen de la historia.",
+    "Gana stickers mientras juegas."
+   ]
+  },
+  "math": {
+   "tag": "Revienta el globo con la respuesta correcta",
+   "about": "Un acertijo con un número oculto flota en el cielo. ¡Revienta el único globo con la respuesta correcta! Sumas, problemas, patrones, conteo, decenas y unidades, pares e impares, hasta 10, 20 o 100. Un panda, oso o koala en 3D te anima en inglés. Juega solo, Niños contra Niñas, Supervivencia, Tablas de multiplicar o el Reto diario.",
+   "how": [
+    "Lee o escucha el acertijo.",
+    "Descubre el número oculto.",
+    "Revienta el globo con la respuesta.",
+    "Mantén tu racha."
+   ]
+  },
+  "dash": {
+   "tag": "Corre, salta y deletrea en un metro 3D",
+   "about": "Un juego de carreras en un metro 3D al atardecer: cambia de vía, salta obstáculos, deslízate bajo las barreras y corre sobre los techos de los trenes. Escucha una palabra, mírala en tu idioma y luego recoge sus letras en inglés en orden. Cada palabra que deletreas sube tu multiplicador.",
+   "how": [
+    "Desliza a la izquierda o derecha para cambiar de vía.",
+    "Desliza arriba para saltar y abajo para rodar.",
+    "Recoge las letras de la palabra en orden.",
+    "Deletrea palabras para subir tu multiplicador."
+   ]
+  },
+  "typer": {
+   "tag": "Escribe palabras para detener los drones",
+   "about": "Una azotea cyberpunk en una noche lluviosa. Los drones vuelan entre las torres: escribe sus palabras para derribarlos. El modo Traducción muestra la palabra en tu idioma y tú la escribes en inglés. Jefes Sentinel, overdrive y una nueva mejora tras cada oleada.",
+   "how": [
+    "Lee la palabra del dron.",
+    "Escríbela para fijar el blanco y disparar.",
+    "Despeja la oleada antes de que aterricen.",
+    "Elige una mejora tras cada oleada."
+   ]
+  },
+  "swipe": {
+   "tag": "Un concurso de TV sobre errores en inglés",
+   "about": "Un concurso de televisión bajo los focos. Ronda 1: pulsa REAL o WRONG. Ronda 2: toca la palabra incorrecta. Ronda 3: una ronda relámpago de 30 segundos. Con tres fallos quedas fuera. Pregunta al público, usa una pista o juega el show diario.",
+   "how": [
+    "Lee la frase.",
+    "Decide: ¿inglés correcto o incorrecto?",
+    "En la ronda 2, toca la palabra incorrecta.",
+    "Supera la ronda relámpago."
+   ]
+  },
+  "voyage": {
+   "tag": "Un viaje de crucigramas por el mundo",
+   "about": "Un viaje en globo aerostático alrededor de un planeta 3D. Desliza por las letras de la brújula para completar cada crucigrama. Encuentra casillas del tesoro, llena tu vela con palabras rápidas, vence la tormenta en el último nivel de cada país y colecciona postales y sellos de pasaporte.",
+   "how": [
+    "Desliza por las letras para formar una palabra.",
+    "Completa todas las palabras del crucigrama.",
+    "Encuentra las casillas del tesoro.",
+    "Consigue un sello en cada país."
+   ]
+  },
+  "galaxy": {
+   "tag": "Un quiz espacial en vivo para toda la clase",
+   "about": "Una carrera espacial 3D en vivo para toda la clase. Elige un planeta, estrella, cohete o meteoro, responde en 25 segundos y vuela hacia un Sol ardiente. Usa potenciadores (Double, Shield, 50/50) y gana a lo grande en las preguntas Supernova. Juega solo, crea una sala o únete con un código.",
+   "how": [
+    "Crea una sala o únete con un código.",
+    "Elige tu planeta, estrella, cohete o meteoro.",
+    "Responde antes de que pasen los 25 segundos.",
+    "Usa potenciadores y gana la Supernova."
+   ]
+  },
+  "chess": {
+   "tag": "Ajedrez con cada jugada dicha en inglés",
+   "about": "Un tablero clásico de madera con movimientos suaves y sonidos reales de las piezas, y una vista 3D a un toque. Juega contra el motor desde fácil hasta gran maestro, reta a un amigo en línea, corre contra el reloj en Puzzle Rush y escucha cada jugada en inglés.",
+   "how": [
+    "Elige un nivel o juega con un amigo.",
+    "Arrastra o toca una pieza para moverla.",
+    "Escucha cada jugada en inglés.",
+    "Prueba Puzzle Rush contra el reloj."
+   ]
+  }
+ },
+ "fr": {
+  "balloon": {
+   "tag": "Écoute et éclate le bon ballon",
+   "about": "Un stand de fléchettes de fête foraine en 3D. Lumi dit « Pop the red cat! », votre enfant touche le ballon et la fléchette s'envole. Les niveaux passent d'une fête ensoleillée en journée à une fête scintillante la nuit, avec des manches de pluie de ballons, des tickets, des cadeaux et des autocollants. Pas besoin de savoir lire.",
+   "how": [
+    "Écoute Lumi.",
+    "Trouve le ballon qu'elle nomme.",
+    "Touche-le et la fléchette part.",
+    "Éclate-les tous pour gagner tickets et autocollants."
+   ]
+  },
+  "listen": {
+   "tag": "Écoute une courte histoire, trouve l'image",
+   "about": "Pip, le pingouin en 3D, lit une courte histoire en anglais sur une image. Écoute, regarde bien et touche la bonne. Facile : 2 images, Normal : 4, Difficile : 6 avec de toutes petites différences. Chaque image est nouvelle.",
+   "how": [
+    "Pip lit une courte histoire.",
+    "Regarde toutes les images.",
+    "Touche celle dont parle l'histoire.",
+    "Gagne des autocollants en jouant."
+   ]
+  },
+  "math": {
+   "tag": "Éclate le ballon avec la bonne réponse",
+   "about": "Une énigme avec un nombre caché flotte dans le ciel. Éclate le seul ballon qui porte la bonne réponse ! Additions, problèmes, suites, dénombrement, dizaines et unités, pair et impair, jusqu'à 10, 20 ou 100. Un panda, un ours ou un koala en 3D t'encourage en anglais. Joue en solo, Garçons contre Filles, Survie, Tables de multiplication ou Défi du jour.",
+   "how": [
+    "Lis ou écoute l'énigme.",
+    "Trouve le nombre caché.",
+    "Éclate le ballon avec la réponse.",
+    "Garde ta série de bonnes réponses."
+   ]
+  },
+  "dash": {
+   "tag": "Cours, saute et épelle dans un métro 3D",
+   "about": "Un jeu de course dans un métro 3D au coucher du soleil : change de voie, saute les obstacles, glisse sous les barrières et cours sur le toit des trains. Écoute un mot, vois-le dans ta langue, puis attrape ses lettres anglaises dans l'ordre. Chaque mot épelé augmente ton multiplicateur.",
+   "how": [
+    "Glisse à gauche ou à droite pour changer de voie.",
+    "Glisse vers le haut pour sauter, vers le bas pour rouler.",
+    "Attrape les lettres du mot dans l'ordre.",
+    "Épelle des mots pour augmenter ton multiplicateur."
+   ]
+  },
+  "typer": {
+   "tag": "Tape des mots pour arrêter les drones",
+   "about": "Un toit cyberpunk par une nuit pluvieuse. Des drones volent entre les tours : tape leurs mots pour les abattre. En mode Traduction, le mot s'affiche dans ta langue et tu tapes l'anglais. Boss Sentinel, overdrive et un nouveau bonus après chaque vague.",
+   "how": [
+    "Lis le mot sur un drone.",
+    "Tape-le pour verrouiller la cible et tirer.",
+    "Élimine la vague avant qu'ils n'atterrissent.",
+    "Choisis un bonus après chaque vague."
+   ]
+  },
+  "swipe": {
+   "tag": "Un jeu télé sur les erreurs d'anglais",
+   "about": "Un jeu télévisé sous les projecteurs. Manche 1 : appuie sur REAL ou WRONG. Manche 2 : touche le mot faux. Manche 3 : une manche éclair de 30 secondes. Trois erreurs et c'est fini. Demande au public, utilise un indice ou joue l'émission du jour.",
+   "how": [
+    "Lis la phrase.",
+    "Décide : anglais correct ou faux ?",
+    "En manche 2, touche le mot faux.",
+    "Réussis la manche éclair."
+   ]
+  },
+  "voyage": {
+   "tag": "Un tour du monde en mots croisés",
+   "about": "Un voyage en montgolfière autour d'un globe en 3D. Fais glisser ton doigt sur les lettres de la boussole pour remplir chaque grille. Trouve les cases trésor, gonfle ta voile avec des mots rapides, affronte la tempête au dernier niveau de chaque pays et collectionne cartes postales et tampons de passeport.",
+   "how": [
+    "Glisse sur les lettres pour former un mot.",
+    "Remplis tous les mots de la grille.",
+    "Trouve les cases trésor.",
+    "Obtiens un tampon dans chaque pays."
+   ]
+  },
+  "galaxy": {
+   "tag": "Un quiz spatial en direct pour toute la classe",
+   "about": "Une course spatiale 3D en direct pour toute la classe. Choisis une planète, une étoile, une fusée ou un météore, réponds en 25 secondes et vole vers un Soleil brûlant. Utilise les bonus (Double, Shield, 50/50) et gagne gros aux questions Supernova. Joue en solo, crée une salle ou rejoins-en une avec un code.",
+   "how": [
+    "Crée une salle ou rejoins-la avec un code.",
+    "Choisis ta planète, ton étoile, ta fusée ou ton météore.",
+    "Réponds avant la fin des 25 secondes.",
+    "Utilise les bonus et remporte la Supernova."
+   ]
+  },
+  "chess": {
+   "tag": "Les échecs, chaque coup annoncé en anglais",
+   "about": "Un échiquier classique en bois aux mouvements fluides et aux vrais sons de pièces, avec une vue 3D à portée de doigt. Affronte l'ordinateur du niveau facile au grand maître, défie un ami en ligne, bats la montre dans Puzzle Rush et écoute chaque coup en anglais.",
+   "how": [
+    "Choisis un niveau ou joue avec un ami.",
+    "Fais glisser ou touche une pièce pour la jouer.",
+    "Écoute chaque coup en anglais.",
+    "Essaie Puzzle Rush contre la montre."
+   ]
+  }
+ },
+ "de": {
+  "balloon": {
+   "tag": "Hör zu und lass den richtigen Ballon platzen",
+   "about": "Eine 3D-Dartbude auf dem Jahrmarkt. Lumi sagt „Pop the red cat!“, Ihr Kind tippt auf den Ballon und der Dart fliegt. Die Level führen vom sonnigen Tagesjahrmarkt bis zum leuchtenden Nachtjahrmarkt – mit Ballon-Rush-Runden, Tickets, Preisen und Stickern. Lesen ist nicht nötig.",
+   "how": [
+    "Hör Lumi zu.",
+    "Finde den Ballon, den sie nennt.",
+    "Tippe ihn an und der Dart fliegt.",
+    "Lass alle platzen und gewinne Tickets und Sticker."
+   ]
+  },
+  "listen": {
+   "tag": "Hör eine kurze Geschichte, finde das Bild",
+   "about": "Pip, der 3D-Pinguin, liest eine kurze englische Geschichte über ein Bild vor. Hör zu, schau genau hin und tippe auf das richtige. Leicht hat 2 Bilder, Normal 4 und Schwer 6 mit winzigen Unterschieden. Jedes Bild ist neu.",
+   "how": [
+    "Pip liest eine kurze Geschichte vor.",
+    "Schau dir jedes Bild an.",
+    "Tippe auf das Bild aus der Geschichte.",
+    "Sammle dabei Sticker."
+   ]
+  },
+  "math": {
+   "tag": "Lass den Ballon mit der richtigen Antwort platzen",
+   "about": "Ein Rätsel mit einer versteckten Zahl schwebt am Himmel. Lass den einen Ballon mit der richtigen Antwort platzen! Plusaufgaben, Sachaufgaben, Muster, Zählen, Zehner und Einer, gerade und ungerade – bis 10, 20 oder 100. Ein 3D-Panda, -Bär oder -Koala feuert dich auf Englisch an. Spiel allein, Jungs gegen Mädchen, Überleben, Einmaleins oder die Tagesaufgabe.",
+   "how": [
+    "Lies oder hör dir das Rätsel an.",
+    "Finde die versteckte Zahl.",
+    "Lass den Ballon mit der Antwort platzen.",
+    "Halte deine Serie am Laufen."
+   ]
+  },
+  "dash": {
+   "tag": "Renne, springe und buchstabiere in einer 3D-U-Bahn",
+   "about": "Ein 3D-Runner in der U-Bahn bei Sonnenuntergang: Wechsle die Gleise, spring über Hürden, rolle unter Schranken durch und lauf über Zugdächer. Hör ein Wort, sieh es in deiner Sprache und sammle dann seine englischen Buchstaben der Reihe nach. Jedes Wort erhöht deinen Punkte-Multiplikator.",
+   "how": [
+    "Wische nach links oder rechts, um das Gleis zu wechseln.",
+    "Wische nach oben zum Springen, nach unten zum Rollen.",
+    "Sammle die Buchstaben des Wortes der Reihe nach.",
+    "Buchstabiere Wörter, um deinen Multiplikator zu erhöhen."
+   ]
+  },
+  "typer": {
+   "tag": "Tippe Wörter, um die Drohnen zu stoppen",
+   "about": "Ein verregnetes Cyberpunk-Dach bei Nacht. Drohnen fliegen zwischen den Türmen: Tippe ihre Wörter, um sie abzuschießen. Im Übersetzungsmodus steht das Wort in deiner Sprache und du tippst es auf Englisch. Sentinel-Bosse, Overdrive und nach jeder Welle ein neuer Bonus.",
+   "how": [
+    "Lies das Wort auf einer Drohne.",
+    "Tippe es, um zu zielen und zu feuern.",
+    "Räume die Welle ab, bevor sie landen.",
+    "Wähle nach jeder Welle einen Bonus."
+   ]
+  },
+  "swipe": {
+   "tag": "Eine TV-Quizshow über Englischfehler",
+   "about": "Eine TV-Quizshow im Scheinwerferlicht. Runde 1: Drücke REAL oder WRONG. Runde 2: Tippe auf das falsche Wort. Runde 3: eine 30-Sekunden-Blitzrunde. Drei Fehler und du bist raus. Frag das Publikum, nutze einen Tipp oder spiel die Tagesshow.",
+   "how": [
+    "Lies den Satz.",
+    "Entscheide: richtiges Englisch oder falsch?",
+    "Tippe in Runde 2 auf das falsche Wort.",
+    "Schaffe die Blitzrunde."
+   ]
+  },
+  "voyage": {
+   "tag": "Eine Kreuzworträtsel-Reise um die Welt",
+   "about": "Eine Heißluftballonfahrt um einen 3D-Globus. Wische über die Buchstaben auf dem Kompass, um jedes Kreuzworträtsel zu füllen. Finde Schatzfelder, füll dein Segel mit schnellen Wörtern, besiege den Sturm im letzten Level jedes Landes und sammle Postkarten und Passstempel.",
+   "how": [
+    "Wische über die Buchstaben, um ein Wort zu bilden.",
+    "Fülle alle Wörter im Rätsel aus.",
+    "Finde die Schatzfelder.",
+    "Sammle in jedem Land einen Stempel."
+   ]
+  },
+  "galaxy": {
+   "tag": "Ein Live-Weltraumquiz für die ganze Klasse",
+   "about": "Ein Live-3D-Weltraumrennen für die ganze Klasse. Wähle einen Planeten, Stern, eine Rakete oder einen Meteor, antworte in 25 Sekunden und flieg auf eine glühende Sonne zu. Nutze Power-ups (Double, Shield, 50/50) und räume bei Supernova-Fragen groß ab. Spiel allein, eröffne einen Raum oder tritt mit einem Code bei.",
+   "how": [
+    "Eröffne einen Raum oder tritt mit einem Code bei.",
+    "Wähle deinen Planeten, Stern, deine Rakete oder deinen Meteor.",
+    "Antworte, bevor die 25 Sekunden um sind.",
+    "Nutze Power-ups und gewinne die Supernova."
+   ]
+  },
+  "chess": {
+   "tag": "Schach, bei dem jeder Zug auf Englisch angesagt wird",
+   "about": "Ein klassisches Holzbrett mit flüssigen Zügen und echten Figurengeräuschen – die 3D-Ansicht ist nur einen Tipp entfernt. Spiel gegen den Computer von leicht bis Großmeister, fordere online einen Freund heraus, kämpfe bei Puzzle Rush gegen die Uhr und hör jeden Zug auf Englisch.",
+   "how": [
+    "Wähle ein Level oder spiel gegen einen Freund.",
+    "Ziehe oder tippe eine Figur, um zu ziehen.",
+    "Hör dir jeden Zug auf Englisch an.",
+    "Probier Puzzle Rush gegen die Uhr."
+   ]
+  }
+ },
+ "zh-CN": {
+  "balloon": {
+   "tag": "听一听，戳破正确的气球",
+   "about": "一个3D嘉年华飞镖摊。Lumi说“Pop the red cat!”，孩子点一下气球，飞镖就飞出去。关卡从阳光明媚的白天游乐会到灯火闪烁的夜晚游乐会，还有气球冲刺回合、奖券、奖品和贴纸。无需识字。",
+   "how": [
+    "听Lumi说。",
+    "找到她说的气球。",
+    "点一下，飞镖就飞出去。",
+    "全部戳破，赢取奖券和贴纸。"
+   ]
+  },
+  "listen": {
+   "tag": "听短故事，找图片",
+   "about": "3D小企鹅Pip会读一个关于某张图片的英语短故事。认真听、仔细看，点出正确的那张。简单有2张图，普通4张，困难6张且差别很小。每张图都是新的。",
+   "how": [
+    "Pip读一个短故事。",
+    "看看每一张图片。",
+    "点出故事说的那一张。",
+    "边玩边收集贴纸。"
+   ]
+  },
+  "math": {
+   "tag": "戳破写着正确答案的气球",
+   "about": "一道藏着数字的谜题飘在空中。戳破唯一写着正确答案的气球！加法、应用题、找规律、数数、十位和个位、单数和双数，范围在10、20或100以内。3D熊猫、小熊或考拉会用英语为你加油。可以单人玩，也可以玩男生对女生、生存模式、乘法口诀或每日挑战。",
+   "how": [
+    "读一读或听一听谜题。",
+    "算出隐藏的数字。",
+    "戳破写着答案的气球。",
+    "保持连胜。"
+   ]
+  },
+  "dash": {
+   "tag": "在3D地铁里奔跑、跳跃、拼单词",
+   "about": "夕阳下的3D地铁跑酷：切换轨道、跳过栏杆、从障碍下翻滚、在列车顶上奔跑。听一个单词，用你的语言看它的意思，再按顺序抓取它的英文字母。每拼出一个单词，得分倍数就会提高。",
+   "how": [
+    "左右滑动切换轨道。",
+    "上滑跳跃，下滑翻滚。",
+    "按顺序抓取单词的字母。",
+    "拼出单词，提高倍数。"
+   ]
+  },
+  "typer": {
+   "tag": "打字击落无人机",
+   "about": "雨夜里的赛博朋克楼顶。无人机在高楼之间飞行：打出它们身上的单词就能把它们击落。翻译模式会用你的语言显示单词，你来输入英文。还有Sentinel首领、超载模式，每一波后都能获得新技能。",
+   "how": [
+    "读无人机上的单词。",
+    "输入单词，锁定并开火。",
+    "在它们降落前清空这一波。",
+    "每一波后选择一个技能。"
+   ]
+  },
+  "swipe": {
+   "tag": "英语找错电视竞猜节目",
+   "about": "聚光灯下的电视竞猜节目。第1轮：按REAL或WRONG。第2轮：点出错误的单词。第3轮：30秒闪电轮。错三次就出局。可以求助观众、使用提示，或玩每日节目。",
+   "how": [
+    "读句子。",
+    "判断：英语正确还是错误？",
+    "第2轮点出错误的单词。",
+    "挑战闪电轮。"
+   ]
+  },
+  "voyage": {
+   "tag": "环游世界的填字之旅",
+   "about": "乘热气球环绕3D地球旅行。在罗盘上滑动字母，填满每一个填字格。寻找宝藏格，用快速单词鼓满风帆，在每个国家的最后一关战胜风暴，收集明信片和护照印章。",
+   "how": [
+    "滑过字母组成单词。",
+    "填满填字格中的所有单词。",
+    "找到宝藏格。",
+    "在每个国家收集一枚印章。"
+   ]
+  },
+  "galaxy": {
+   "tag": "全班一起玩的实时太空竞答",
+   "about": "全班一起参加的实时3D太空竞赛。选择行星、恒星、火箭或流星，在25秒内作答，飞向燃烧的太阳。使用道具（Double、Shield、50/50），在Supernova题目中赢大分。可以单人玩、创建房间，或用代码加入房间。",
+   "how": [
+    "创建房间或用代码加入。",
+    "选择你的行星、恒星、火箭或流星。",
+    "在25秒结束前作答。",
+    "使用道具，赢下Supernova。"
+   ]
+  },
+  "chess": {
+   "tag": "每一步都用英语播报的国际象棋",
+   "about": "经典木质棋盘，走子流畅，棋子声音真实，一键切换3D视角。与电脑对弈，从简单到特级大师；在线挑战好友；在Puzzle Rush中与时间赛跑；每一步都用英语播报。",
+   "how": [
+    "选择难度或和好友对战。",
+    "拖动或点击棋子走棋。",
+    "听每一步的英语播报。",
+    "试试限时Puzzle Rush。"
+   ]
+  }
+ },
+ "ja": {
+  "balloon": {
+   "tag": "よく聞いて、正しい風船をわろう",
+   "about": "3Dのお祭りダーツ屋台。Lumiが「Pop the red cat!」と言ったら、お子さまが風船をタップしてダーツが飛びます。晴れた昼のお祭りからキラキラ光る夜のお祭りまで、風船ラッシュ、チケット、景品、シールも楽しめます。文字が読めなくても大丈夫。",
+   "how": [
+    "Lumiの声を聞こう。",
+    "言われた風船を見つけよう。",
+    "タップするとダーツが飛ぶよ。",
+    "全部わってチケットとシールをゲット。"
+   ]
+  },
+  "listen": {
+   "tag": "短いお話を聞いて、絵を見つけよう",
+   "about": "3DペンギンのPipが、1枚の絵についての短い英語のお話を読みます。よく聞いて、よく見て、正しい絵をタップ。かんたんは2枚、ふつうは4枚、むずかしいは細かい違いのある6枚。絵は毎回新しくなります。",
+   "how": [
+    "Pipが短いお話を読むよ。",
+    "全部の絵をよく見よう。",
+    "お話に合う絵をタップ。",
+    "遊びながらシールを集めよう。"
+   ]
+  },
+  "math": {
+   "tag": "正しい答えの風船をわろう",
+   "about": "空に、数がかくれた問題が浮かんでいます。正しい答えの風船をひとつだけわろう！たし算、文章題、規則、数え方、十の位と一の位、偶数と奇数を、10・20・100まで。3Dのパンダ、クマ、コアラが英語で応援してくれます。ひとり、男の子vs女の子、サバイバル、かけ算九九、デイリーチャレンジで遊べます。",
+   "how": [
+    "問題を読むか聞こう。",
+    "かくれた数を考えよう。",
+    "答えの風船をわろう。",
+    "連続正解を続けよう。"
+   ]
+  },
+  "dash": {
+   "tag": "3Dの地下鉄で走って、跳んで、つづろう",
+   "about": "夕焼けの3D地下鉄ランナー。線路を切り替え、ハードルを跳び越え、バーの下をくぐり、電車の屋根を走ろう。単語を聞いて自分の言語で確認したら、英語の文字を順番に集めよう。単語をつづるたびにスコア倍率がアップ。",
+   "how": [
+    "左右にスワイプして線路を切り替え。",
+    "上スワイプでジャンプ、下スワイプでローリング。",
+    "単語の文字を順番に集めよう。",
+    "単語をつづって倍率を上げよう。"
+   ]
+  },
+  "typer": {
+   "tag": "単語を打ってドローンを止めよう",
+   "about": "雨の夜のサイバーパンクな屋上。ビルの間をドローンが飛び回ります。単語をタイプして撃ち落とそう。翻訳モードでは単語が自分の言語で表示され、英語で入力します。Sentinelボス、オーバードライブ、ウェーブごとの新しいパークも。",
+   "how": [
+    "ドローンの単語を読もう。",
+    "タイプしてロックオン＆発射。",
+    "着陸される前にウェーブをクリア。",
+    "ウェーブごとにパークを選ぼう。"
+   ]
+  },
+  "swipe": {
+   "tag": "英語のまちがい探しテレビクイズ",
+   "about": "スポットライトに照らされたテレビのクイズ番組。ラウンド1：REALかWRONGを押そう。ラウンド2：まちがった単語をタップ。ラウンド3：30秒のスピードラウンド。3回まちがえたらアウト。観客に聞いたり、ヒントを使ったり、デイリーショーに挑戦したりできます。",
+   "how": [
+    "文を読もう。",
+    "正しい英語？まちがい？を決めよう。",
+    "ラウンド2ではまちがった単語をタップ。",
+    "スピードラウンドを突破しよう。"
+   ]
+  },
+  "voyage": {
+   "tag": "世界をめぐるクロスワードの旅",
+   "about": "気球に乗って3Dの地球をめぐる旅。コンパスの文字をなぞって、クロスワードを埋めよう。宝のマスを見つけ、すばやく単語を作って帆をふくらませ、各国の最後のステージで嵐をのりこえ、絵はがきやパスポートのスタンプを集めよう。",
+   "how": [
+    "文字をなぞって単語を作ろう。",
+    "クロスワードの単語を全部埋めよう。",
+    "宝のマスを見つけよう。",
+    "国ごとにスタンプを集めよう。"
+   ]
+  },
+  "galaxy": {
+   "tag": "クラスみんなで遊べるライブ宇宙クイズ",
+   "about": "クラス全員で参加するライブ3D宇宙レース。惑星、星、ロケット、流星から選び、25秒以内に答えて燃える太陽へ飛んでいこう。パワーアップ（Double、Shield、50/50）を使い、Supernova問題で大きくかせごう。ひとりで遊ぶ、ルームを作る、コードで参加するが選べます。",
+   "how": [
+    "ルームを作るか、コードで参加しよう。",
+    "惑星、星、ロケット、流星から選ぼう。",
+    "25秒以内に答えよう。",
+    "パワーアップを使ってSupernovaに勝とう。"
+   ]
+  },
+  "chess": {
+   "tag": "一手ごとに英語で読み上げるチェス",
+   "about": "なめらかな動きと本物の駒の音が楽しめるクラシックな木のボード。ワンタップで3D表示にも。かんたんからグランドマスターまでのコンピューターと対戦したり、オンラインで友だちに挑戦したり、Puzzle Rushで時間と勝負したり。すべての手を英語で聞けます。",
+   "how": [
+    "レベルを選ぶか友だちと対戦。",
+    "駒をドラッグかタップして動かそう。",
+    "一手ごとの英語を聞こう。",
+    "時間制限のPuzzle Rushに挑戦。"
+   ]
+  }
+ },
+ "ko": {
+  "balloon": {
+   "tag": "잘 듣고 맞는 풍선을 터뜨려요",
+   "about": "3D 축제 다트 부스예요. Lumi가 “Pop the red cat!”이라고 말하면 아이가 풍선을 탭하고 다트가 날아가요. 화창한 낮 축제부터 반짝이는 밤 축제까지 이어지고, 풍선 러시 라운드, 티켓, 상품, 스티커도 있어요. 글을 몰라도 괜찮아요.",
+   "how": [
+    "Lumi의 말을 들어요.",
+    "Lumi가 말한 풍선을 찾아요.",
+    "탭하면 다트가 날아가요.",
+    "모두 터뜨리고 티켓과 스티커를 받아요."
+   ]
+  },
+  "listen": {
+   "tag": "짧은 이야기를 듣고 그림을 찾아요",
+   "about": "3D 펭귄 Pip이 그림 하나에 대한 짧은 영어 이야기를 읽어 줘요. 잘 듣고 자세히 본 다음 맞는 그림을 탭하세요. 쉬움은 2장, 보통은 4장, 어려움은 작은 차이가 있는 6장이에요. 그림은 매번 새로워요.",
+   "how": [
+    "Pip이 짧은 이야기를 읽어요.",
+    "그림을 하나하나 살펴봐요.",
+    "이야기 속 그림을 탭해요.",
+    "플레이하며 스티커를 모아요."
+   ]
+  },
+  "math": {
+   "tag": "정답이 적힌 풍선을 터뜨려요",
+   "about": "숫자가 숨겨진 문제가 하늘에 떠 있어요. 정답이 적힌 풍선 하나를 터뜨리세요! 덧셈, 문장제, 규칙 찾기, 수 세기, 십의 자리와 일의 자리, 짝수와 홀수까지 10·20·100 이내로 풀어요. 3D 판다, 곰, 코알라가 영어로 응원해 줘요. 혼자 하기, 남자 대 여자, 서바이벌, 구구단, 오늘의 도전으로 즐겨요.",
+   "how": [
+    "문제를 읽거나 들어요.",
+    "숨은 숫자를 찾아요.",
+    "정답 풍선을 터뜨려요.",
+    "연속 정답을 이어 가요."
+   ]
+  },
+  "dash": {
+   "tag": "3D 지하철에서 달리고 점프하며 철자를 맞혀요",
+   "about": "노을 지는 3D 지하철 러너예요. 선로를 바꾸고, 허들을 뛰어넘고, 차단기 아래로 구르고, 기차 지붕 위를 달려요. 단어를 듣고 내 언어로 확인한 뒤 영어 철자를 순서대로 모으세요. 단어를 완성할 때마다 점수 배수가 올라가요.",
+   "how": [
+    "왼쪽이나 오른쪽으로 밀어 선로를 바꿔요.",
+    "위로 밀면 점프, 아래로 밀면 구르기.",
+    "단어 철자를 순서대로 모아요.",
+    "단어를 완성해 배수를 올려요."
+   ]
+  },
+  "typer": {
+   "tag": "단어를 입력해 드론을 막아요",
+   "about": "비 내리는 밤, 사이버펑크 옥상이에요. 빌딩 사이로 드론이 날아다녀요. 단어를 입력해 격추하세요. 번역 모드에서는 단어가 내 언어로 나오고 영어로 입력해요. Sentinel 보스, 오버드라이브, 웨이브마다 새로운 능력이 있어요.",
+   "how": [
+    "드론의 단어를 읽어요.",
+    "입력해서 조준하고 발사해요.",
+    "드론이 착륙하기 전에 웨이브를 깨요.",
+    "웨이브마다 능력을 골라요."
+   ]
+  },
+  "swipe": {
+   "tag": "영어 실수를 찾는 TV 퀴즈쇼",
+   "about": "스포트라이트 아래 TV 퀴즈쇼예요. 1라운드: REAL 또는 WRONG을 눌러요. 2라운드: 틀린 단어를 탭해요. 3라운드: 30초 번개 라운드. 세 번 틀리면 탈락이에요. 관객에게 묻거나 힌트를 쓰거나 오늘의 쇼를 플레이하세요.",
+   "how": [
+    "문장을 읽어요.",
+    "맞는 영어일까, 틀린 영어일까?",
+    "2라운드에서는 틀린 단어를 탭해요.",
+    "번개 라운드를 통과해요."
+   ]
+  },
+  "voyage": {
+   "tag": "세계를 도는 십자말풀이 여행",
+   "about": "열기구를 타고 3D 지구를 한 바퀴 도는 여행이에요. 나침반의 글자를 밀어 십자말풀이를 채워요. 보물 칸을 찾고, 빠른 단어로 돛을 채우고, 나라마다 마지막 단계에서 폭풍을 이겨 내고, 엽서와 여권 도장을 모아요.",
+   "how": [
+    "글자를 밀어 단어를 만들어요.",
+    "십자말풀이의 단어를 모두 채워요.",
+    "보물 칸을 찾아요.",
+    "나라마다 도장을 모아요."
+   ]
+  },
+  "galaxy": {
+   "tag": "반 전체가 함께하는 실시간 우주 퀴즈",
+   "about": "반 전체가 함께하는 실시간 3D 우주 레이스예요. 행성, 별, 로켓, 유성 중 하나를 고르고 25초 안에 답하며 불타는 태양을 향해 날아가요. 파워업(Double, Shield, 50/50)을 쓰고 Supernova 문제에서 크게 이겨 보세요. 혼자 하거나, 방을 만들거나, 코드로 참여할 수 있어요.",
+   "how": [
+    "방을 만들거나 코드로 참여해요.",
+    "행성, 별, 로켓, 유성 중 하나를 골라요.",
+    "25초가 끝나기 전에 답해요.",
+    "파워업을 쓰고 Supernova에서 이겨요."
+   ]
+  },
+  "chess": {
+   "tag": "모든 수를 영어로 읽어 주는 체스",
+   "about": "부드러운 움직임과 실제 기물 소리가 있는 클래식 나무 체스판, 탭 한 번이면 3D 화면도 볼 수 있어요. 쉬움부터 그랜드마스터까지 컴퓨터와 대국하고, 온라인으로 친구에게 도전하고, Puzzle Rush에서 시간과 겨뤄요. 모든 수를 영어로 들어요.",
+   "how": [
+    "레벨을 고르거나 친구와 대국해요.",
+    "기물을 끌거나 탭해서 움직여요.",
+    "모든 수를 영어로 들어요.",
+    "시간 제한 Puzzle Rush에 도전해요."
+   ]
+  }
+ },
+ "hi": {
+  "balloon": {
+   "tag": "सुनो और सही गुब्बारा फोड़ो",
+   "about": "3D मेले का डार्ट स्टॉल। Lumi कहती है “Pop the red cat!”, आपका बच्चा गुब्बारे पर टैप करता है और डार्ट उड़ जाता है। लेवल धूप भरे दिन के मेले से जगमगाते रात के मेले तक जाते हैं, जिनमें गुब्बारों की बौछार वाले राउंड, टिकट, इनाम और स्टिकर हैं। पढ़ना आना ज़रूरी नहीं।",
+   "how": [
+    "Lumi की बात सुनो।",
+    "वह जिस गुब्बारे का नाम ले, उसे ढूँढो।",
+    "उस पर टैप करो, डार्ट उड़ जाएगा।",
+    "सब फोड़ो और टिकट व स्टिकर जीतो।"
+   ]
+  },
+  "listen": {
+   "tag": "छोटी कहानी सुनो, तस्वीर ढूँढो",
+   "about": "3D पेंगुइन Pip एक तस्वीर के बारे में छोटी-सी अंग्रेज़ी कहानी पढ़ता है। सुनो, ध्यान से देखो और सही तस्वीर पर टैप करो। आसान में 2 तस्वीरें, सामान्य में 4 और कठिन में 6, जिनमें बहुत छोटे फ़र्क होते हैं। हर तस्वीर नई होती है।",
+   "how": [
+    "Pip एक छोटी कहानी पढ़ता है।",
+    "हर तस्वीर को देखो।",
+    "कहानी वाली तस्वीर पर टैप करो।",
+    "खेलते-खेलते स्टिकर जीतो।"
+   ]
+  },
+  "math": {
+   "tag": "सही जवाब वाला गुब्बारा फोड़ो",
+   "about": "आसमान में एक पहेली तैर रही है जिसमें एक संख्या छिपी है। सही जवाब वाला एक गुब्बारा फोड़ो! जोड़, इबारती सवाल, पैटर्न, गिनती, दहाई और इकाई, सम और विषम — 10, 20 या 100 तक। 3D पांडा, भालू या कोआला अंग्रेज़ी में तुम्हारा हौसला बढ़ाते हैं। अकेले खेलो, या लड़के बनाम लड़कियाँ, सर्वाइवल, पहाड़े या रोज़ का चैलेंज खेलो।",
+   "how": [
+    "पहेली पढ़ो या सुनो।",
+    "छिपी संख्या पता करो।",
+    "जवाब वाला गुब्बारा फोड़ो।",
+    "सही जवाबों की लड़ी बनाए रखो।"
+   ]
+  },
+  "dash": {
+   "tag": "3D मेट्रो में दौड़ो, कूदो और स्पेलिंग बनाओ",
+   "about": "सूर्यास्त के समय 3D मेट्रो रनर: ट्रैक बदलो, बाधाएँ कूदकर पार करो, बैरियर के नीचे से लुढ़को और ट्रेन की छतों पर दौड़ो। शब्द सुनो, उसे अपनी भाषा में देखो, फिर उसके अंग्रेज़ी अक्षर क्रम से पकड़ो। हर सही शब्द से तुम्हारा स्कोर मल्टीप्लायर बढ़ता है।",
+   "how": [
+    "ट्रैक बदलने के लिए बाएँ या दाएँ स्वाइप करो।",
+    "कूदने के लिए ऊपर, लुढ़कने के लिए नीचे स्वाइप करो।",
+    "शब्द के अक्षर क्रम से पकड़ो।",
+    "शब्द बनाकर मल्टीप्लायर बढ़ाओ।"
+   ]
+  },
+  "typer": {
+   "tag": "शब्द टाइप करके ड्रोन रोको",
+   "about": "बारिश वाली रात में साइबरपंक छत। टावरों के बीच ड्रोन उड़ते हैं: उन्हें गिराने के लिए उनके शब्द टाइप करो। ट्रांसलेट मोड में शब्द तुम्हारी भाषा में दिखता है और तुम अंग्रेज़ी में टाइप करते हो। Sentinel बॉस, ओवरड्राइव और हर वेव के बाद नई पावर।",
+   "how": [
+    "ड्रोन पर लिखा शब्द पढ़ो।",
+    "उसे टाइप करो, निशाना लगाओ और फ़ायर करो।",
+    "ड्रोन उतरने से पहले वेव साफ़ करो।",
+    "हर वेव के बाद एक पावर चुनो।"
+   ]
+  },
+  "swipe": {
+   "tag": "अंग्रेज़ी की गलतियों पर टीवी क्विज़ शो",
+   "about": "स्पॉटलाइट के नीचे एक टीवी क्विज़ शो। राउंड 1: REAL या WRONG दबाओ। राउंड 2: गलत शब्द पर टैप करो। राउंड 3: 30 सेकंड का लाइटनिंग राउंड। तीन गलतियाँ और तुम बाहर। दर्शकों से पूछो, हिंट लो या रोज़ का शो खेलो।",
+   "how": [
+    "वाक्य पढ़ो।",
+    "तय करो: सही अंग्रेज़ी या गलत?",
+    "राउंड 2 में गलत शब्द पर टैप करो।",
+    "लाइटनिंग राउंड जीतो।"
+   ]
+  },
+  "voyage": {
+   "tag": "दुनिया भर की क्रॉसवर्ड यात्रा",
+   "about": "3D ग्लोब के चारों ओर गर्म हवा के गुब्बारे की यात्रा। हर क्रॉसवर्ड भरने के लिए कम्पास के अक्षरों पर स्वाइप करो। खज़ाने वाले खाने ढूँढो, जल्दी-जल्दी शब्द बनाकर पाल भरो, हर देश के आख़िरी लेवल पर तूफ़ान को हराओ और पोस्टकार्ड व पासपोर्ट स्टैम्प इकट्ठा करो।",
+   "how": [
+    "शब्द बनाने के लिए अक्षरों पर स्वाइप करो।",
+    "क्रॉसवर्ड के सारे शब्द भरो।",
+    "खज़ाने वाले खाने ढूँढो।",
+    "हर देश में एक स्टैम्प जमा करो।"
+   ]
+  },
+  "galaxy": {
+   "tag": "पूरी क्लास के लिए लाइव स्पेस क्विज़",
+   "about": "पूरी क्लास के लिए लाइव 3D अंतरिक्ष दौड़। ग्रह, तारा, रॉकेट या उल्का चुनो, 25 सेकंड में जवाब दो और जलते सूरज की ओर उड़ो। पावर-अप (Double, Shield, 50/50) इस्तेमाल करो और Supernova सवालों पर बड़ा जीतो। अकेले खेलो, रूम बनाओ या कोड से जुड़ो।",
+   "how": [
+    "रूम बनाओ या कोड से जुड़ो।",
+    "अपना ग्रह, तारा, रॉकेट या उल्का चुनो।",
+    "25 सेकंड ख़त्म होने से पहले जवाब दो।",
+    "पावर-अप इस्तेमाल करो और Supernova जीतो।"
+   ]
+  },
+  "chess": {
+   "tag": "शतरंज, जिसमें हर चाल अंग्रेज़ी में बोली जाती है",
+   "about": "स्मूद चालों और असली मोहरों की आवाज़ वाला क्लासिक लकड़ी का बोर्ड, और बस एक टैप पर 3D व्यू। कंप्यूटर से आसान से ग्रैंडमास्टर तक खेलो, किसी दोस्त को ऑनलाइन चुनौती दो, Puzzle Rush में घड़ी से मुक़ाबला करो और हर चाल अंग्रेज़ी में सुनो।",
+   "how": [
+    "लेवल चुनो या दोस्त के साथ खेलो।",
+    "चाल चलने के लिए मोहरा खींचो या टैप करो।",
+    "हर चाल अंग्रेज़ी में सुनो।",
+    "घड़ी के ख़िलाफ़ Puzzle Rush आज़माओ।"
+   ]
+  }
+ },
+ "pt": {
+  "balloon": {
+   "tag": "Ouça e estoure o balão certo",
+   "about": "Uma barraca de dardos de parque de diversões em 3D. Lumi diz “Pop the red cat!”, seu filho toca no balão e o dardo voa. As fases vão de uma feira ensolarada de dia a uma feira brilhante à noite, com rodadas de chuva de balões, tíquetes, prêmios e figurinhas. Não precisa saber ler.",
+   "how": [
+    "Ouça a Lumi.",
+    "Encontre o balão que ela fala.",
+    "Toque nele e o dardo voa.",
+    "Estoure todos e ganhe tíquetes e figurinhas."
+   ]
+  },
+  "listen": {
+   "tag": "Ouça uma historinha e encontre a figura",
+   "about": "Pip, o pinguim em 3D, lê uma historinha em inglês sobre uma figura. Ouça, olhe com atenção e toque na certa. O Fácil tem 2 figuras, o Normal 4 e o Difícil 6, com diferenças bem pequenas. Cada figura é nova.",
+   "how": [
+    "Pip lê uma historinha.",
+    "Olhe todas as figuras.",
+    "Toque na figura da história.",
+    "Ganhe figurinhas enquanto joga."
+   ]
+  },
+  "math": {
+   "tag": "Estoure o balão com a resposta certa",
+   "about": "Um desafio com um número escondido flutua no céu. Estoure o único balão com a resposta certa! Contas de mais, probleminhas, sequências, contagem, dezenas e unidades, par e ímpar, até 10, 20 ou 100. Um panda, urso ou coala em 3D torce por você em inglês. Jogue sozinho, Meninos x Meninas, Sobrevivência, Tabuada ou o Desafio diário.",
+   "how": [
+    "Leia ou ouça o desafio.",
+    "Descubra o número escondido.",
+    "Estoure o balão com a resposta.",
+    "Mantenha sua sequência de acertos."
+   ]
+  },
+  "dash": {
+   "tag": "Corra, pule e soletre num metrô 3D",
+   "about": "Um jogo de corrida num metrô 3D ao pôr do sol: troque de trilho, pule obstáculos, role por baixo das barreiras e corra em cima dos trens. Ouça uma palavra, veja no seu idioma e pegue as letras em inglês na ordem. Cada palavra soletrada aumenta seu multiplicador de pontos.",
+   "how": [
+    "Deslize para a esquerda ou direita para trocar de trilho.",
+    "Deslize para cima para pular e para baixo para rolar.",
+    "Pegue as letras da palavra na ordem.",
+    "Soletre palavras para aumentar o multiplicador."
+   ]
+  },
+  "typer": {
+   "tag": "Digite palavras para parar os drones",
+   "about": "Um terraço cyberpunk numa noite chuvosa. Drones voam entre as torres: digite as palavras deles para derrubá-los. No modo Tradução, a palavra aparece no seu idioma e você digita em inglês. Chefões Sentinel, overdrive e um novo bônus depois de cada onda.",
+   "how": [
+    "Leia a palavra no drone.",
+    "Digite para mirar e atirar.",
+    "Limpe a onda antes que eles pousem.",
+    "Escolha um bônus depois de cada onda."
+   ]
+  },
+  "swipe": {
+   "tag": "Um programa de TV sobre erros de inglês",
+   "about": "Um programa de perguntas na TV, sob os holofotes. Rodada 1: aperte REAL ou WRONG. Rodada 2: toque na palavra errada. Rodada 3: uma rodada relâmpago de 30 segundos. Três erros e você está fora. Peça ajuda à plateia, use uma dica ou jogue o programa do dia.",
+   "how": [
+    "Leia a frase.",
+    "Decida: inglês certo ou errado?",
+    "Na rodada 2, toque na palavra errada.",
+    "Vença a rodada relâmpago."
+   ]
+  },
+  "voyage": {
+   "tag": "Uma viagem de palavras cruzadas pelo mundo",
+   "about": "Uma viagem de balão ao redor de um globo 3D. Deslize pelas letras da bússola para completar cada palavra cruzada. Encontre casas do tesouro, encha sua vela com palavras rápidas, vença a tempestade na última fase de cada país e colecione cartões-postais e carimbos no passaporte.",
+   "how": [
+    "Deslize pelas letras para formar uma palavra.",
+    "Complete todas as palavras da cruzadinha.",
+    "Encontre as casas do tesouro.",
+    "Ganhe um carimbo em cada país."
+   ]
+  },
+  "galaxy": {
+   "tag": "Um quiz espacial ao vivo para a turma toda",
+   "about": "Uma corrida espacial 3D ao vivo para a turma toda. Escolha um planeta, estrela, foguete ou meteoro, responda em 25 segundos e voe em direção a um Sol em chamas. Use power-ups (Double, Shield, 50/50) e ganhe muito nas perguntas Supernova. Jogue sozinho, crie uma sala ou entre com um código.",
+   "how": [
+    "Crie uma sala ou entre com um código.",
+    "Escolha seu planeta, estrela, foguete ou meteoro.",
+    "Responda antes que os 25 segundos acabem.",
+    "Use power-ups e vença a Supernova."
+   ]
+  },
+  "chess": {
+   "tag": "Xadrez com cada lance falado em inglês",
+   "about": "Um tabuleiro clássico de madeira com movimentos suaves e sons reais das peças, e visão 3D a um toque. Jogue contra o computador do fácil ao grande mestre, desafie um amigo online, corra contra o relógio no Puzzle Rush e ouça cada lance em inglês.",
+   "how": [
+    "Escolha um nível ou jogue com um amigo.",
+    "Arraste ou toque numa peça para mover.",
+    "Ouça cada lance em inglês.",
+    "Tente o Puzzle Rush contra o relógio."
+   ]
+  }
+ },
+ "it": {
+  "balloon": {
+   "tag": "Ascolta e scoppia il palloncino giusto",
+   "about": "Un banco delle freccette del luna park in 3D. Lumi dice “Pop the red cat!”, tuo figlio tocca il palloncino e la freccetta vola. I livelli vanno da una fiera di giorno piena di sole a una fiera notturna tutta luci, con round di pioggia di palloncini, biglietti, premi e adesivi. Non serve saper leggere.",
+   "how": [
+    "Ascolta Lumi.",
+    "Trova il palloncino che nomina.",
+    "Toccalo e la freccetta vola.",
+    "Scoppiali tutti e vinci biglietti e adesivi."
+   ]
+  },
+  "listen": {
+   "tag": "Ascolta una storia breve, trova l'immagine",
+   "about": "Pip, il pinguino 3D, legge una breve storia in inglese su un'immagine. Ascolta, guarda bene e tocca quella giusta. Facile ha 2 immagini, Normale 4 e Difficile 6 con differenze minime. Ogni immagine è nuova.",
+   "how": [
+    "Pip legge una breve storia.",
+    "Guarda tutte le immagini.",
+    "Tocca quella di cui parla la storia.",
+    "Vinci adesivi mentre giochi."
+   ]
+  },
+  "math": {
+   "tag": "Scoppia il palloncino con la risposta giusta",
+   "about": "Nel cielo galleggia un indovinello con un numero nascosto. Scoppia l'unico palloncino con la risposta giusta! Addizioni, problemi, sequenze, conteggio, decine e unità, pari e dispari, fino a 10, 20 o 100. Un panda, un orso o un koala 3D fa il tifo per te in inglese. Gioca da solo, Maschi contro Femmine, Sopravvivenza, Tabelline o la Sfida del giorno.",
+   "how": [
+    "Leggi o ascolta l'indovinello.",
+    "Trova il numero nascosto.",
+    "Scoppia il palloncino con la risposta.",
+    "Mantieni la tua serie."
+   ]
+  },
+  "dash": {
+   "tag": "Corri, salta e componi parole in una metro 3D",
+   "about": "Un runner nella metropolitana 3D al tramonto: cambia binario, salta gli ostacoli, scivola sotto le sbarre e corri sui tetti dei treni. Ascolta una parola, vedila nella tua lingua, poi prendi le sue lettere inglesi in ordine. Ogni parola composta aumenta il moltiplicatore.",
+   "how": [
+    "Scorri a sinistra o a destra per cambiare binario.",
+    "Scorri in su per saltare, in giù per rotolare.",
+    "Prendi le lettere della parola in ordine.",
+    "Componi parole per aumentare il moltiplicatore."
+   ]
+  },
+  "typer": {
+   "tag": "Digita parole per fermare i droni",
+   "about": "Un tetto cyberpunk in una notte di pioggia. I droni volano tra le torri: digita le loro parole per abbatterli. In modalità Traduzione la parola appare nella tua lingua e tu la scrivi in inglese. Boss Sentinel, overdrive e un nuovo potenziamento dopo ogni ondata.",
+   "how": [
+    "Leggi la parola sul drone.",
+    "Digitala per agganciarlo e sparare.",
+    "Elimina l'ondata prima che atterrino.",
+    "Scegli un potenziamento dopo ogni ondata."
+   ]
+  },
+  "swipe": {
+   "tag": "Un quiz televisivo sugli errori d'inglese",
+   "about": "Un quiz televisivo sotto i riflettori. Round 1: premi REAL o WRONG. Round 2: tocca la parola sbagliata. Round 3: un round lampo di 30 secondi. Tre errori e sei fuori. Chiedi al pubblico, usa un aiuto o gioca lo show del giorno.",
+   "how": [
+    "Leggi la frase.",
+    "Decidi: inglese corretto o sbagliato?",
+    "Nel round 2, tocca la parola sbagliata.",
+    "Supera il round lampo."
+   ]
+  },
+  "voyage": {
+   "tag": "Un viaggio di cruciverba intorno al mondo",
+   "about": "Un viaggio in mongolfiera intorno a un mappamondo 3D. Scorri sulle lettere della bussola per completare ogni cruciverba. Trova le caselle tesoro, gonfia la vela con parole veloci, supera la tempesta nell'ultimo livello di ogni paese e colleziona cartoline e timbri sul passaporto.",
+   "how": [
+    "Scorri sulle lettere per formare una parola.",
+    "Completa tutte le parole del cruciverba.",
+    "Trova le caselle tesoro.",
+    "Ottieni un timbro in ogni paese."
+   ]
+  },
+  "galaxy": {
+   "tag": "Un quiz spaziale dal vivo per tutta la classe",
+   "about": "Una corsa spaziale 3D dal vivo per tutta la classe. Scegli un pianeta, una stella, un razzo o una meteora, rispondi in 25 secondi e vola verso un Sole infuocato. Usa i potenziamenti (Double, Shield, 50/50) e vinci alla grande con le domande Supernova. Gioca da solo, crea una stanza o entra con un codice.",
+   "how": [
+    "Crea una stanza o entra con un codice.",
+    "Scegli il tuo pianeta, stella, razzo o meteora.",
+    "Rispondi prima che finiscano i 25 secondi.",
+    "Usa i potenziamenti e vinci la Supernova."
+   ]
+  },
+  "chess": {
+   "tag": "Scacchi con ogni mossa detta in inglese",
+   "about": "Una classica scacchiera di legno con mosse fluide e veri suoni dei pezzi, e la vista 3D a un tocco. Gioca contro il computer da facile a grande maestro, sfida un amico online, corri contro il tempo in Puzzle Rush e ascolta ogni mossa in inglese.",
+   "how": [
+    "Scegli un livello o gioca con un amico.",
+    "Trascina o tocca un pezzo per muoverlo.",
+    "Ascolta ogni mossa in inglese.",
+    "Prova Puzzle Rush contro il tempo."
+   ]
+  }
+ },
+ "kk": {
+  "balloon": {
+   "tag": "Тыңда да, дұрыс шарды жар",
+   "about": "3D карнавалдағы дартс орны. Lumi «Pop the red cat!» дейді, балаңыз шарды басады, дарт ұшып кетеді. Деңгейлер күн шуақты күндізгі жәрмеңкеден жарқыраған түнгі жәрмеңкеге дейін жалғасады: шар жаңбыры раундтары, билеттер, сыйлықтар мен жапсырмалар бар. Оқи білу міндетті емес.",
+   "how": [
+    "Lumi-ді тыңда.",
+    "Ол атаған шарды тап.",
+    "Оны бас — дарт ұшады.",
+    "Бәрін жарып, билет пен жапсырма ұт."
+   ]
+  },
+  "listen": {
+   "tag": "Қысқа әңгіме тыңда, суретті тап",
+   "about": "3D пингвин Pip бір сурет туралы қысқа ағылшынша әңгіме оқиды. Тыңда, мұқият қара да, дұрыс суретті бас. Оңай деңгейде 2 сурет, Орташада 4, Қиында 6 сурет бар, айырмашылықтары өте кішкентай. Әр сурет жаңа.",
+   "how": [
+    "Pip қысқа әңгіме оқиды.",
+    "Әр суретке қара.",
+    "Әңгіме айтқан суретті бас.",
+    "Ойнай жүріп жапсырма жина."
+   ]
+  },
+  "math": {
+   "tag": "Дұрыс жауабы бар шарды жар",
+   "about": "Аспанда жасырын саны бар жұмбақ қалқып жүр. Дұрыс жауабы жазылған жалғыз шарды жар! Қосу, есептер, заңдылықтар, санау, ондықтар мен бірліктер, жұп және тақ сандар — 10, 20 немесе 100-ге дейін. 3D панда, аю немесе коала сені ағылшынша қолдайды. Жалғыз, Ұлдар мен Қыздар, Аман қалу, Көбейту кестесі немесе Күнделікті сынақ режимінде ойна.",
+   "how": [
+    "Жұмбақты оқы немесе тыңда.",
+    "Жасырын санды тап.",
+    "Жауабы бар шарды жар.",
+    "Дұрыс жауаптар сериясын үзбе."
+   ]
+  },
+  "dash": {
+   "tag": "3D метрода жүгір, секір, сөз құра",
+   "about": "Күн батқандағы 3D метро жүгірісі: жолды ауыстыр, кедергілерден секір, тосқауыл астынан домала және пойыз төбесімен жүгір. Сөзді тыңда, оны өз тіліңде көр, содан кейін ағылшынша әріптерін ретімен жина. Әр құралған сөз ұпай көбейткішін арттырады.",
+   "how": [
+    "Жолды ауыстыру үшін солға не оңға сырғыт.",
+    "Секіру үшін жоғары, домалау үшін төмен сырғыт.",
+    "Сөздің әріптерін ретімен жина.",
+    "Сөз құрап, көбейткішті арттыр."
+   ]
+  },
+  "typer": {
+   "tag": "Дрондарды тоқтату үшін сөз тер",
+   "about": "Жаңбырлы түндегі киберпанк шатыры. Мұнаралар арасында дрондар ұшады: оларды атып түсіру үшін сөздерін тер. Аударма режимінде сөз өз тіліңде шығады, ал сен ағылшыншасын тересің. Sentinel бостары, overdrive және әр толқыннан кейін жаңа күшейткіш.",
+   "how": [
+    "Дрондағы сөзді оқы.",
+    "Нысанаға алып, ату үшін оны тер.",
+    "Олар қонғанша толқынды тазала.",
+    "Әр толқыннан кейін күшейткіш таңда."
+   ]
+  },
+  "swipe": {
+   "tag": "Ағылшын тіліндегі қателер туралы ТВ-викторина",
+   "about": "Прожекторлар астындағы ТВ-викторина. 1-раунд: REAL немесе WRONG батырмасын бас. 2-раунд: қате сөзді бас. 3-раунд: 30 секундтық найзағай раунды. Үш қате — ойыннан шығасың. Залдан сұра, кеңесті пайдалан немесе күнделікті шоуды ойна.",
+   "how": [
+    "Сөйлемді оқы.",
+    "Шеш: дұрыс ағылшынша ма, әлде қате ме?",
+    "2-раундта қате сөзді бас.",
+    "Найзағай раундынан өт."
+   ]
+  },
+  "voyage": {
+   "tag": "Әлемді айналатын сөзжұмбақ саяхаты",
+   "about": "Әуе шарымен 3D глобусты айнала саяхат. Әр сөзжұмбақты толтыру үшін компастағы әріптердің үстінен сырғыт. Қазына торларын тап, жылдам сөздермен желкеніңді толтыр, әр елдің соңғы деңгейінде дауылды жең, ашықхаттар мен төлқұжат мөрлерін жина.",
+   "how": [
+    "Сөз құрау үшін әріптердің үстінен сырғыт.",
+    "Сөзжұмбақтағы барлық сөзді толтыр.",
+    "Қазына торларын тап.",
+    "Әр елде мөр жина."
+   ]
+  },
+  "galaxy": {
+   "tag": "Бүкіл сыныпқа арналған тікелей ғарыш викторинасы",
+   "about": "Бүкіл сыныпқа арналған тікелей 3D ғарыш жарысы. Планета, жұлдыз, зымыран немесе метеор таңда, 25 секундта жауап бер де, жанып тұрған Күнге қарай ұш. Күшейткіштерді (Double, Shield, 50/50) пайдаланып, Supernova сұрақтарында көп ұпай ал. Жалғыз ойна, бөлме аш немесе кодпен қосыл.",
+   "how": [
+    "Бөлме аш немесе кодпен қосыл.",
+    "Планетаңды, жұлдызыңды, зымыраныңды не метеорыңды таңда.",
+    "25 секунд біткенше жауап бер.",
+    "Күшейткіштерді пайдаланып, Supernova-ны ұт."
+   ]
+  },
+  "chess": {
+   "tag": "Әр жүрісі ағылшынша айтылатын шахмат",
+   "about": "Жұмсақ жүрістері мен шынайы фигура дыбыстары бар классикалық ағаш тақта, ал 3D көрінісі бір басуда ашылады. Компьютермен оңайдан гроссмейстерге дейін ойна, досыңды онлайн шақыр, Puzzle Rush-та уақытпен жарыс және әр жүрісті ағылшынша тыңда.",
+   "how": [
+    "Деңгей таңда немесе доспен ойна.",
+    "Жүру үшін фигураны сүйре немесе бас.",
+    "Әр жүрісті ағылшынша тыңда.",
+    "Уақытқа қарсы Puzzle Rush-ты байқап көр."
+   ]
+  }
+ }
+}
