@@ -15,8 +15,8 @@
 
     /* ---------- the timeline (seconds) ---------- */
     const T_SHATTER = .38, T_WARP = 1.22, T_GALAXY = 2.02, T_FORM = 2.78;
-    const T_WORD = 2.62, T_MIN_EXIT = 3.45, T_EXIT = .42, T_MAX = 15;
-    const SP = 1.9;   // the show plays 1.9x faster than it is written: about 1.8 s from tap to app
+    const T_WORD = 2.62, T_MIN_EXIT = 3.45, T_EXIT = .52, T_MAX = 15;
+    const SP = 1.3;   // the show plays 1.3x faster than it is written: about 2.8 s from tap to app
     const T_QUICK = 1.55;   // opened again in the same visit: start at the galaxy
 
     /* ---------- where things sit on screen (shared by the page and the worker, in CSS pixels) ---------- */
