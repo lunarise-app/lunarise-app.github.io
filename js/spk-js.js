@@ -716,7 +716,7 @@
     /* ---------- what is on screen above the orb ---------- */
     const PIC = { learn_class: '🏫', learn_home: '💻', shop_bazaar: '🧺', shop_super: '🛒', live_city: '🏙️', live_village: '🏡', move_metro: '🚇', move_car: '🚗', read_library: '📚', read_ebook: '📱', free_football: '⚽', free_games: '🎮', p2_wedding: '💃', p2_graduation: '🎓', p2_hiking: '🏔️', p2_volunteer: '🤝', p2_navruz: '🌷', p2_teacher: '🧑‍🏫' };
     /* photos can be added later: put img/spk/KEY.webp on the site and list KEY here */
-    const PHOTO = {learn_class:1,learn_home:1,shop_bazaar:1,shop_super:1,live_city:1,live_village:1,move_metro:1,move_car:1,read_library:1,read_ebook:1,free_football:1,free_games:1,p2_navruz:1,p2_teacher:1,p2_wedding:1};
+    const PHOTO = {learn_class:1,learn_home:1,shop_bazaar:1,shop_super:1,live_city:1,live_village:1,move_metro:1,move_car:1,read_library:1,read_ebook:1,free_football:1,free_games:1,p2_navruz:1,p2_teacher:1,p2_wedding:1,p2_graduation:1,p2_hiking:1};
     const fig = (key, cap) => `<figure class="spk-pic"><span class="spk-ph" aria-hidden="true">${PIC[key] || '🖼️'}</span>${PHOTO[key] ? `<img src="img/spk/${key}.webp" alt="${esc(cap)}" decoding="async" onerror="this.remove()">` : ''}<figcaption>${esc(cap)}</figcaption></figure>`;
     const lc1 = (t) => t.charAt(0).toLowerCase() + t.slice(1);
     function mediaHtml(s) {
