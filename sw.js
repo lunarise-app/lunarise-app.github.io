@@ -2,7 +2,7 @@
    and the page itself kept for offline use (this also lets the browser offer "Install app").
    A call alert rings (sound + vibration) every few seconds until the call is answered, ends or times out.
    A reminder is one friendly notification; it is skipped if LunaRise is already open on screen. */
-const VERSION = 'lr-sw-298';
+const VERSION = 'lr-sw-299';
 const PAGES = 'lr-pages-1';
 const ICON = './icon-192.png?v=7';
 const BADGE = './badge-96.png?v=7';   // the small white moon in the phone's status bar
@@ -32,10 +32,27 @@ const KEEP = 'lr-keep-1';
 const AUD = 'lr-audio-1';
 const EXT = /^https:\/\/(fonts\.googleapis\.com\/css2|fonts\.gstatic\.com\/s\/|cdnjs\.cloudflare\.com\/ajax\/libs\/font-awesome\/|cdn\.jsdelivr\.net\/npm\/canvas-confetti@)/;
 async function trimKeep() { const c = await caches.open(KEEP); const k = await c.keys(); for (let i = 0; i < k.length - 120; i++) await c.delete(k[i]); }
+/* The Play Store app opens its own fixed copy of the app (r/<release>/), which has its own worker. This worker (the site's)
+   leaves those pages alone; inside a release copy, the shared material (recordings, lessons, books, planet pictures) is
+   taken from the site itself, so a release copy holds only the app's code. */
+const BASE = new URL(self.registration.scope).pathname;
+const IN_REL = /^\/r\/[\w.-]+\/$/.test(BASE);
+const OWN = /^(?:$|app\.html$|index\.html$|sw\.js$|manifest\.json$|privacy\.html$|delete-account\.html$|ai-catalog\.json$|emma3d\.js$|[\w-]+\.(?:png|svg|ico)$|(?:js|img|mu|ga|firebase)\/)/;
 self.addEventListener('fetch', (e) => {
-    const req = e.request;
+    let req = e.request, moved = false;
     if (req.method !== 'GET') return;
-    const u0 = new URL(req.url);
+    let u0 = new URL(req.url);
+    if (u0.origin === self.location.origin) {
+        if (!IN_REL && /^\/r\/[\w.-]+\//.test(u0.pathname)) return;
+        if (IN_REL && req.mode !== 'navigate' && u0.pathname.startsWith(BASE)) {
+            const rel = u0.pathname.slice(BASE.length);
+            if (!OWN.test(rel)) {
+                u0 = new URL('/' + rel + u0.search, self.location.origin);
+                req = new Request(u0.href, { method: 'GET', headers: req.headers, credentials: req.credentials, mode: 'same-origin', redirect: 'follow' });
+                moved = true;
+            }
+        }
+    }
     if (u0.origin === self.location.origin && /\/(js\/[\w-]+\.js|tex\/(?:earth\/)?[\w-]+\.jpg)$/.test(u0.pathname) && u0.searchParams.get('v')) {
         e.respondWith((async () => {
             const c = await caches.open(CODE); const hit = await c.match(req); if (hit) return hit;
@@ -53,7 +70,7 @@ self.addEventListener('fetch', (e) => {
         e.respondWith((async () => {
             const c = await caches.open('lr-gram-1'); const hit = await c.match(req); if (hit) return hit;
             const res = await fetch(req);
-            if (res && res.ok) { const copy = res.clone(); e.waitUntil(c.put(req, copy).then(async () => { for (const k of await c.keys()) { const ku = new URL(k.url); if (ku.search !== u0.search) await c.delete(k); } }).catch(() => { })); }
+            if (res && res.ok) { const copy = res.clone(); e.waitUntil(c.put(req, copy).then(async () => { for (const k of await c.keys()) { const ku = new URL(k.url); if (ku.search !== u0.search && (ku.pathname === u0.pathname || !IN_REL)) await c.delete(k); } }).catch(() => { })); }
             return res;
         })());
         return;
@@ -81,7 +98,7 @@ self.addEventListener('fetch', (e) => {
         })());
         return;
     }
-    if (req.mode !== 'navigate') return;
+    if (req.mode !== 'navigate') { if (moved) e.respondWith(fetch(req)); return; }
     const url = new URL(req.url);
     if (url.origin !== self.location.origin) return;
     e.respondWith((async () => {
