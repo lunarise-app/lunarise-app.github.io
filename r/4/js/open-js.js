@@ -1,12 +1,11 @@
-/* ===== LunaRise opening: "Aurora" =====
-   1. The logo first: in the dark a line of light draws the app icon's rounded frame, a bright comet running ahead
-      of it; the icon develops inside, opening out from its Moon, and its little star flashes.
-   2. The frame rings out and the icon melts away, but its golden crescent stays: the same Moon, the same size and
-      place, now rising into a real night sky and growing.
-   3. Northern lights sweep in from the left over dark mountains and a still lake that mirrors everything, ripples
-      moving through the reflection. The crescent waxes to a full Moon, and the letters of the alphabet circle it.
-   4. The letters are drawn into the Moon, the full Moon flashes and a ring of light spreads; the name appears in
-      aurora green and gold, and the line under it types itself. When the app is ready the scene pushes in and fades.
+/* ===== LunaRise opening: "Planetrise" =====
+   1. The logo first: in the dark the app icon appears like a pane of glass, a soft light passes across it.
+   2. We fly into the icon. Its frame melts into open space, the thin horizon line becomes the edge of a real
+      planet, the golden crescent becomes a great Moon rising over it, the little star still shines where it was.
+   3. The sun rises behind the planet: the edge of the world turns gold, a starburst and a long streak of light
+      flare across it, the Moon catches the light, the star flashes.
+   4. The name appears letter by letter over the dark planet, "Luna" in moonlight, "Rise" in gold, and the line
+      under it types itself. When the app is ready the camera pushes into the light and the app comes through.
 
    Light by design: one full-screen picture worked out on the graphics chip from the time alone, drawn at a
    reduced resolution and lowered further by itself on a slow phone, at most 60 frames a second, in a Web Worker
@@ -19,15 +18,16 @@
     const WK = typeof document === 'undefined';
 
     /* ---------- the timeline (seconds) ---------- */
-    const T_MIN_EXIT = 3.65, T_EXIT = .56, T_MAX = 15, T_SKIP = 2.75;
-    const T_QUICK = 1.6;    // opened again in the same visit: start with the logo moment already over
+    const T_MIN_EXIT = 3.6, T_EXIT = .6, T_MAX = 15, T_SKIP = 2.7;
+    const T_QUICK = 1.55;   // opened again in the same visit: start with the logo moment already over
 
-    /* ---------- where things sit on screen (shared by the page and the worker, CSS pixels from the centre) ---------- */
+    /* ---------- where things sit on screen (shared by the page and the worker, CSS pixels from the centre) ----------
+       The scene is drawn in "icon units": the icon is 150 px, so at the start one unit is 75 px. The flight grows the
+       unit to k; o lifts the whole scene a little so the name has room on the planet below. */
     const layout = (vw, vh) => {
-        const m = Math.min(vw, vh);
-        const rm = Math.max(46, Math.min(118, m * .15));              // the Moon's radius
-        const my = -Math.min(vh * .13, rm * 1.05);                     // the Moon's centre (above the middle)
-        return { rm, my, hy: my + rm * 2.1 };                          // hy: the lake's horizon
+        const k = Math.max(150, Math.min(420, Math.min(vw * .62, vh * .34)));
+        const o = -Math.min(vh * .06, 60);
+        return { k, o, wy: o + k * .32 + Math.max(26, k * .2) };     // wy: where the name sits (just below the planet's edge)
     };
 
     /* =====================================================================================================
@@ -40,7 +40,7 @@ precision highp float;
 #else
 precision mediump float;
 #endif
-uniform float uT,uX,uRm,uMy,uHy,uS,uQ;uniform vec2 uR;
+uniform float uT,uX,uK,uO,uS,uQ;uniform vec2 uR;
 float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
  return mix(mix(h21(i),h21(i+vec2(1.,0.)),f.x),mix(h21(i+vec2(0.,1.)),h21(i+vec2(1.,1.)),f.x),f.y);}
@@ -50,83 +50,92 @@ float sq(float x){return x*x;}
 float ss(float a,float b,float x){return cl((x-a)/(b-a));}   /* a plain ramp that also works with a > b */
 float eo(float x){x=cl(x);return 1.-(1.-x)*(1.-x)*(1.-x);}
 float eio(float x){x=cl(x);return x<.5?4.*x*x*x:1.-(1.-x)*(1.-x)*(1.-x)*4.;}
-float crater(vec2 q,vec2 c,float rad){float d=length(q-c)/rad;return -.16*ss(1.,.55,d)+.1*exp(-sq((d-1.)*5.))*cl(.5+(q.y-c.y)/rad);}
 float starL(vec2 p,float cell,float keep,float sz){
  vec2 g=p/cell,i=floor(g),f=fract(g);float r=h21(i);if(r>keep)return 0.;
  vec2 o=vec2(h21(i+7.13),h21(i+3.71))*.8+.1;float d=length(f-o)*cell;
  float rad=sz*(.55+fract(r*91.7));float b=cl(1.-d/rad);
  return b*b*(.55+.45*sin(uT*(1.3+fract(r*37.)*3.)+r*80.))*(.45+fract(r*53.)*.9);}
-float stars(vec2 p){return starL(p,23.,.16,1.25)+starL(p+311.,41.,.22,1.7)*1.2+starL(p+97.,77.,.24,2.3)*1.5;}
-/* the timeline: the Moon leaves the icon (TA..TB), the crescent waxes (TP..), the full Moon flashes (TF) */
-const float TA=1.12,TB=1.85,TP=1.9,TF=2.78;
-/* the night sky with its northern lights; hy is the lake's horizon */
-vec3 sky(vec2 p,float t,float hy){
- vec3 c=mix(vec3(.004,.010,.026),vec3(.016,.045,.075),cl((p.y+uR.y*.5)/(hy+uR.y*.5)));
- c+=vec3(.02,.09,.10)*exp(-max(hy-p.y,0.)/80.);
- c+=vec3(.75,.85,1.)*stars(p)*.85;
- vec3 a=vec3(0.);float rv=(t-1.3)*1.6;
- for(int i=0;i<3;i++){
-  float fi=float(i);float xx=p.x/uR.y;
-  float w=sin(xx*2.2+t*.35+fi*2.1)*.05+(fbm(vec2(xx*1.3+fi*4.,t*.07+fi))-.5)*.22;
-  float dy=(-.07-fi*.075+w)-p.y/uR.y;            /* above the curtain's lower edge when > 0 */
-  if(dy<-.03)continue;
-  float hgt=ss(-.012,.004,dy)*exp(-max(dy,0.)*mix(5.5,8.,fi*.5));
-  float str=fbm(vec2(xx*26.+fi*7.+t*.25+sin(xx*4.+t*.9+fi)*1.6+fbm(vec2(xx*3.,t*.15+fi))*4.,fi*3.+t*.1));str=.25+1.1*str*str;
-  vec3 ac=mix(vec3(.16,.98,.70),mix(vec3(.50,.38,1.),vec3(1.,.36,.70),fi*.5),cl(dy*4.));
-  a+=ac*hgt*str*ss(0.,.35,rv-(xx*.35+.5+fi*.12))*(.55-fi*.12);
- }
- return c+a*(1.+.2*sin(t*1.3));
-}
-/* the mountains' crest: low in the middle under the Moon, higher toward the sides */
-float ridge(float x,float hy){float side=.25+.75*ss(uRm*1.3,uRm*4.5,abs(x));
- return hy-max(3.,(fbm(vec2(x/170.,3.))*1.4-.3)*90.*side+sin(x/37.)*3.*side);}
+float stars(vec2 p){return starL(p,23.,.14,1.2)+starL(p+311.,41.,.2,1.6)*1.2+starL(p+97.,77.,.24,2.2)*1.5;}
+float sdRB(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
+/* a four-pointed sparkle like the icon's star */
+float spark(vec2 d,float a,float b){return exp(-abs(d.x)/a)*exp(-abs(d.y)/b)+exp(-abs(d.y)/a)*exp(-abs(d.x)/b);}
 void main(){
+ vec2 p=(gl_FragCoord.xy/uS-uR*.5)*vec2(1.,-1.);          /* CSS pixels from the centre, y down */
  float t=uT;
- vec2 p=(gl_FragCoord.xy/uS-.5*uR);p.y=-p.y;                          /* CSS pixels from the centre, y down */
- /* k: 0 = the Moon exactly where it is in the app icon (150 px, centred), 1 = its place in the scene */
- float k=eio((t-TA)/(TB-TA));
- float bg=eo((t-1.18)/.6);
- float r=mix(31.,uRm,k);vec2 mc=vec2(0.,mix(-10.,uMy,k));
- p=mc+(p-mc)/(1.+uX*uX*.6);                                            /* the way out: a gentle push in */
- float hy=uHy;
- /* the lake: what is below the horizon shows the sky above it, mirrored, rippling and darker */
- vec2 sp=p;float refl=0.;
- if(p.y>hy){float dd=p.y-hy;
-  sp=vec2(p.x+sin(dd*.45-t*2.6)*(1.5+dd*.05)+(vn(vec2(p.x*.04,dd*.5-t*1.8))-.5)*(3.+dd*.16),hy-dd*1.3);refl=1.;}
- vec3 col=sky(sp,t,hy)*bg;
- /* the Moon: the icon's golden crescent, waxing to a full, pearly Moon */
- vec2 q=(sp-mc)/r;float lq=length(q);
- float aa=1.6/r;float disc=ss(aa,-aa,lq-1.);
- float ph=eio((t-TP)/.85);
- float tw=max(aa*2.5,.04*k);float cut=smoothstep(-tw,tw,length(q-mix(vec2(.43,-.38),vec2(1.6,-1.4),ph))-.9);
- vec3 gold=mix(vec3(1.,.93,.62),vec3(1.,.6,.12),cl(q.y*.55+q.x*.25+.5));
- vec3 pearl=mix(vec3(1.,.95,.84),vec3(.96,.77,.33),ss(.25,1.05,lq));
- vec3 mcol=mix(gold,pearl,ph*.6);
- float limb=1.-.15*ss(.85,1.,lq);
- float cr=crater(q,vec2(-.45,.2),.24)+crater(q,vec2(.3,-.35),.18)+crater(q,vec2(-.1,.6),.14)+crater(q,vec2(.5,.35),.12)+crater(q,vec2(-.6,-.35),.1);
- mcol*=mix(1.,limb*(1.+cr*mix(.45,.55,ph)),k)*(1.+.45*exp(-max(1.-lq,0.)*9.)*cut*(1.-ph));
- vec3 dark=mix(col*.7,vec3(.16,.2,.35),.18)+vec3(.06,.2,.2)*exp(-max(1.-lq,0.)*10.)*.35;
- float mA=ss(.95,1.1,t)*mix(1.,bg*.8*k,refl);
- col=mix(col,mix(mix(col,dark,k),mcol,cut),disc*mA);
- float glw=exp(-max(lq-1.,0.)*mix(5.,2.6,ph))*(1.-disc)*mix(cut,1.,k);
- col+=(vec3(1.,.8,.5)*(1.-ph)+vec3(.8,.95,1.)*ph)*glw*.42*mA;
- /* the full Moon flashes and a ring of light spreads from it */
- float tr=t-TF;
- if(tr>0.&&tr<.45){float fr=tr/.45;float rr=r*(1.+eo(fr)*1.2);col+=vec3(1.,.9,.64)*exp(-sq((length(sp-mc)-rr)/(r*.06+1.)))*(1.-fr)*1.3*mA*(1.-refl*.6);}
- col+=vec3(1.,.97,.9)*exp(-max(lq-1.,0.)*2.2)*exp(-sq(tr/.2))*.55*mA*(1.-disc*.6);
- /* the icon's four-pointed star by the crescent's tip */
- vec2 sx=(sp-(mc+vec2(1.26,-1.)*r))*(31./r);
- float sk=(.8+.2*sin(t*5.))*(1.+1.3*exp(-sq((t-TF-.08)/.2)))*mA;
- col+=vec3(1.,.97,.9)*(exp(-abs(sx.x)*.7)*exp(-abs(sx.y)*.19)+exp(-abs(sx.y)*.7)*exp(-abs(sx.x)*.19)+exp(-length(sx)*.45)*.8)*sk*.8;
- /* dark mountains, a faint aurora light on their crest */
- float ry=ridge(sp.x,hy);
- float mtn=ss(ry-.8,ry+.8,sp.y)*bg;
- col=mix(col,vec3(.004,.010,.018)+vec3(.08,.42,.34)*exp(-max(sp.y-ry,0.)/3.)*.22,mtn);
- /* the water itself: darker, cooler, a bright line where it meets the land */
- if(refl>.5){col*=vec3(.5,.64,.72);col+=vec3(.02,.05,.07)*bg;}
- col+=vec3(.4,.95,.82)*exp(-abs(p.y-hy)/1.4)*.22*bg;
- col*=1.-.36*bg*pow(length(p/uR),2.2);
- col=1.-exp(-col*1.4);
+ /* the flight into the icon, then the push into the light when the app is ready */
+ float z=eio((t-.8)/1.05);
+ float S=mix(75.,uK,z)*(1.+uX*uX*1.6);
+ float oy=mix(0.,uO,z);
+ vec2 u=(p-vec2(0.,oy))/S;                                 /* icon units: the icon spans -1..1 */
+ float px=1./S;
+ float sr=eio((t-1.85)/.8);                                /* the sun rising */
+ float fl=exp(-sq((t-2.22)/.24));                          /* the flare at sunrise */
+ float rise=eio((t-1.)/1.6);                               /* the Moon rising */
+
+ /* space, in the icon's own blues and violets, with a faint nebula */
+ vec3 col=mix(vec3(.045,.055,.19),vec3(.15,.13,.42),cl(.55+u.y*.32));
+ float n1=fbm(u*1.25+vec2(t*.015,-t*.01)),n2=fbm(u*2.3-vec2(3.1,1.7));
+ col+=vec3(.3,.12,.5)*sq(n1)*.34*z+vec3(.04,.2,.32)*sq(n2)*.22*z;
+ col+=vec3(.9,.92,1.)*stars(p*(1.+z*.12)+vec2(t*1.5,t*3.))*(.35+.65*z)*(1.-.45*sr);
+
+ /* the planet: its edge is the icon's horizon line */
+ float Rp=mix(2.45,max(2.45,.78*uR.x/uK),z);vec2 pc=vec2(0.,.32+Rp);float dp=length(vec2(u.x,min(u.y-pc.y,0.)))-Rp;   /* below its centre the planet goes straight down */
+ float ang=atan(u.x,pc.y-u.y);                             /* 0 straight above the planet's centre */
+ float near=exp(-sq(ang)*mix(60.,9.,sr));                  /* close to where the sun comes up */
+ vec2 sun=vec2(0.,.32+mix(.16,.012,sr));float ds=length(u-sun);
+
+ /* the sun behind the planet: glow, starburst and a long streak of light */
+ float sunV=sr;
+ float rays=pow(abs(cos(atan(u.y-sun.y,u.x-sun.x)*6.+t*.15)),24.)*.6+pow(abs(cos(atan(u.y-sun.y,u.x-sun.x)*11.-t*.1)),40.)*.4;
+ vec3 sunC=vec3(1.,.82,.5);
+ col+=sunC*(exp(-ds/.09)*1.4+exp(-ds/.34)*.42+exp(-ds/1.1)*.12)*sunV;
+ col+=sunC*rays*exp(-ds/.42)*(.35+fl*.9)*sunV;
+ col+=vec3(1.,.86,.7)*exp(-abs(u.y-sun.y)/(.004+px*.8))*exp(-abs(u.x-sun.x)/1.5)*(.55+fl*1.6)*sunV;
+ col+=sunC*ss(.07+px*1.5,.07-px*1.5,ds)*2.4*sunV;
+
+ /* the air at the planet's edge: violet and cyan, turning gold where the sun rises */
+ vec3 airC=mix(vec3(.55,.42,1.),vec3(.4,.85,1.),.45);
+ airC=mix(airC,vec3(1.,.72,.36),cl(near*sr*1.3));
+ float up=ss(.2,-.6,u.y-pc.y+Rp*.45);                    /* only the planet's upper edge is ever in view */
+ float air=exp(-max(dp,0.)/mix(.035,.07,sr))*step(0.,dp)*up;
+ float edge=exp(-abs(dp)/(px*1.6+.004))*up;
+ float lit=.55+sr*(.6+near*2.2)+fl*near*1.5;
+ col+=airC*(air*.75+edge*.9)*lit;
+
+ /* the planet's night side: deep blue with faint bands, lit along its rim at sunrise */
+ if(dp<px*2.){
+  vec3 pl=mix(vec3(.075,.07,.22),vec3(.02,.022,.07),cl(-dp*1.3));
+  float dd=-dp;pl+=vec3(.07,.06,.18)*(fbm(vec2(u.x*2.4/(.35+dd*2.),dd*1.8)+3.)-.45)*cl(dd*4.)*cl(1.-dd*1.2);
+  pl+=vec3(1.,.62,.32)*exp(dp/.05)*near*sr*.75+airC*exp(dp/.02)*.25;
+  col=mix(col,pl,ss(px*1.5,-px*1.5,dp));
+ }
+
+ /* the Moon: the icon's golden crescent, rising, catching the sunrise on its lower edge */
+ vec2 mc=vec2(.01,-.15-.07*rise);float mr=.39;
+ float dm=length(u-mc),dsh=length(u-mc-vec2(.23,-.18));
+ float mA=ss(px*1.2,-px*1.2,dm-mr)*ss(-px*1.2,px*1.2,dsh-.335);
+ float cres=max(dm-mr,.335-dsh);                         /* distance to the crescent itself */
+ col+=vec3(1.,.78,.4)*exp(-max(cres,0.)/.13)*.3*(1.-mA)*(.6+.4*z);
+ vec3 mC=mix(vec3(1.,.9,.56),vec3(.99,.66,.18),cl((u.y-mc.y)/mr*.55+.5));
+ mC*=.92+.16*vn(u*9.);
+ mC+=vec3(1.,.55,.25)*sr*cl((u.y-mc.y)/mr)*.35;
+ col=mix(col,mC*1.15,mA);
+
+ /* the icon's little star */
+ vec2 dst=u-vec2(.51,-.55);
+ col+=vec3(1.,.97,.9)*(spark(dst,.006+px,.09)*.9+exp(-length(dst)/.03)*.6)*(.75+.25*sin(t*3.1))*(1.+fl*1.8);
+
+ /* the icon's frame melts into open space */
+ float rb=sdRB(u,vec2(1.),.43);
+ float ro=mix(80.,length(uR)*.62,eo((t-.86)/.95));        /* open space spreads out from the icon like an iris */
+ float open=max(ss(px*1.5,-px*1.5,rb),ss(ro,ro*.55,length(p-vec2(0.,oy))));
+ col=mix(vec3(.012,.027,.05),col,open);
+ col+=vec3(.6,.55,1.)*exp(-abs(rb)/(px*2.+.01))*.35*ss(.82,.95,t)*ss(1.4,.95,t);
+
+ /* the push into the light */
+ col+=vec3(1.,.92,.8)*uX*uX*.4*exp(-ds/.8);
+ col*=1.-.3*pow(length(p/uR),2.2)*z;
+ col=1.-exp(-col*1.25);
  col+=(h21(gl_FragCoord.xy+fract(t*7.3)*91.)-.5)/180.;
  gl_FragColor=vec4(col,1.);}`;
 
@@ -142,7 +151,7 @@ void main(){
             gl.bindAttribLocation(prog, 0, 'aP'); gl.linkProgram(prog);
             if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
             gl.useProgram(prog);
-            ['uT', 'uX', 'uRm', 'uMy', 'uHy', 'uS', 'uQ', 'uR'].forEach((n) => U[n] = gl.getUniformLocation(prog, n));
+            ['uT', 'uX', 'uK', 'uO', 'uS', 'uQ', 'uR'].forEach((n) => U[n] = gl.getUniformLocation(prog, n));
             const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
             gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);   // one triangle covers the screen
             gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
@@ -156,7 +165,7 @@ void main(){
             const w = Math.max(1, Math.round(vw * sc)), h = Math.max(1, Math.round(vh * sc));
             if (w !== W || h !== H) { W = w; H = h; canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); }
             gl.uniform2f(U.uR, vw, vh); gl.uniform1f(U.uS, w / Math.max(1, vw));
-            gl.uniform1f(U.uRm, lay.rm); gl.uniform1f(U.uMy, lay.my); gl.uniform1f(U.uHy, lay.hy);
+            gl.uniform1f(U.uK, lay.k); gl.uniform1f(U.uO, lay.o);
         }
         const draw = (t, x) => { gl.uniform1f(U.uT, t); gl.uniform1f(U.uX, x); gl.drawArrays(gl.TRIANGLES, 0, 3); };
         const frame = (now) => {
@@ -182,7 +191,7 @@ void main(){
                     vw = m.vw; vh = m.vh; dpr = m.dpr || 1; weak = !!m.weak; canvas = m.cv;
                     gl = canvas.getContext('webgl', { alpha: false, antialias: false, depth: false, stencil: false, premultipliedAlpha: false, preserveDrawingBuffer: false, powerPreference: 'high-performance', desynchronized: true });
                     if (!gl) return say('fail');
-                    /* a graphics chip without full precision would draw the wide lake and mountains wrongly: the calm version instead */
+                    /* a graphics chip without full precision would draw the planet's wide curve wrongly: the calm version instead */
                     const hp = gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER, gl.HIGH_FLOAT);
                     if (!hp || hp.precision === 0) return say('fail');
                     build(); resize();
@@ -211,7 +220,7 @@ void main(){
 
     const place = () => {
         const l = layout(innerWidth, innerHeight);
-        root.style.setProperty('--rm', l.rm + 'px'); root.style.setProperty('--my', l.my + 'px'); root.style.setProperty('--hy', l.hy + 'px'); root.style.setProperty('--rs', (l.rm / 72).toFixed(3));
+        root.style.setProperty('--k', l.k + 'px'); root.style.setProperty('--oy', l.o + 'px'); root.style.setProperty('--wy', l.wy + 'px');
     };
     place();
     addEventListener('resize', place);
@@ -247,11 +256,11 @@ void main(){
         if (started) return;
         started = performance.now();
         root.classList.add('go');
-        /* the picture starts on the same frame as the CSS, so the icon's Moon and the drawn Moon stay together */
+        /* the picture starts on the same frame as the CSS, so the drawn icon takes over from the real one without a seam */
         requestAnimationFrame(() => { if (worker) worker.postMessage({ k: 'start' }); });
         watch();
     }
-    /* the calm version: the same logo moment, then the icon rises into the Moon's place over a still aurora (CSS only) */
+    /* the calm version: the same logo moment, then the icon lifts over a soft planet glow and the name appears (CSS only) */
     function calm() {
         if (started) return;
         try { if (worker) worker.terminate(); } catch (e) { } worker = null;
@@ -263,7 +272,7 @@ void main(){
         if (!started || ended || age() < .7) return;
         if (pageReady()) return leave();
         skipAsked = true; root.classList.add('skip'); if (worker) worker.postMessage({ k: 'skip' });
-        /* the CSS parts (logo, letters, name) jump forward with the picture */
+        /* the CSS parts (logo, name) jump forward with the picture */
         const d = T_SKIP - age();
         if (d > 0) { try { root.getAnimations({ subtree: true }).forEach((a) => { if (a.currentTime != null) a.currentTime += d * 1000; }); } catch (e) { } skipT += d; }
     }
