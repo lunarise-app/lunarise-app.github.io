@@ -1,14 +1,16 @@
-/* ===== LunaRise opening: "Moonrise" =====
-   It carries straight on from the phone's launch screen: the icon (same picture, size and place) melts into a
-   golden crescent while the stars rush past. The camera settles, the curve of the Earth rises from below with a
-   thin blue atmosphere, the Sun breaks over the horizon (light rays, a long lens streak), an eclipse ring flashes
-   around the Moon and the name rises letter by letter. When the app is ready the camera flies into the Moon and
-   the app is there: sign-up for new learners, the Hub for everyone else.
+/* ===== LunaRise opening: "Through the icon" =====
+   1. The logo first: the app icon (the same picture, size and place as the phone's launch screen) breathes, a
+      gloss of light sweeps across it, a gold orbit is drawn around it and its little star twinkles.
+   2. The icon opens like a window: its rounded frame grows to fill the screen, and the picture inside it (the
+      golden crescent over the curve of the Earth) becomes the real scene as we fly through, stars rushing past.
+   3. The Sun breaks over the Earth's rim (rays, a long lens streak), an eclipse ring flashes around the Moon, the
+      star flashes, and the name rises letter by letter in silver and gold.
+   4. When the app is ready the camera flies into the Moon and the app is there.
 
    Light by design: one full-screen picture worked out on the graphics chip from the time alone, drawn at a
-   reduced resolution (it is soft light, so it stays sharp) and lowered further by itself on a slow phone, at most
-   60 frames a second, in a Web Worker so the page loading underneath never makes it stutter. Old or slow devices
-   and "reduce motion" get a calm CSS version.
+   reduced resolution and lowered further by itself on a slow phone, at most 60 frames a second, in a Web Worker
+   so the page loading underneath never makes it stutter. Old or slow devices and "reduce motion" get a calm
+   CSS version with the same logo moment.
 
    The same file runs twice: on the page (the layer, the words, the timing) and as the worker that draws. */
 (function () {
@@ -16,8 +18,8 @@
     const WK = typeof document === 'undefined';
 
     /* ---------- the timeline (seconds) ---------- */
-    const T_MIN_EXIT = 2.75, T_EXIT = .56, T_MAX = 15, T_SKIP = 2.2;
-    const T_QUICK = 1.45;   // opened again in the same visit: start with the Earth risen and the Sun coming up
+    const T_MIN_EXIT = 3.55, T_EXIT = .56, T_MAX = 15, T_SKIP = 2.6;
+    const T_QUICK = 1.95;   // opened again in the same visit: start with the icon already opened into the scene
 
     /* ---------- where things sit on screen (shared by the page and the worker, CSS pixels from the centre) ---------- */
     const layout = (vw, vh) => {
@@ -46,7 +48,7 @@ float cl(float x){return clamp(x,0.,1.);}
 float sq(float x){return x*x;}
 float ss(float a,float b,float x){return cl((x-a)/(b-a));}   /* a plain ramp that also works with a > b */
 float eo(float x){x=cl(x);return 1.-(1.-x)*(1.-x)*(1.-x);}
-float eio(float x){x=cl(x);return x<.5?4.*x*x*x:1.-pow(-2.*x+2.,3.)/2.;}
+float eio(float x){x=cl(x);return x<.5?4.*x*x*x:1.-(1.-x)*(1.-x)*(1.-x)*4.;}
 /* one layer of stars: a soft round dot in some cells of a grid, each twinkling at its own pace */
 float starL(vec2 p,float cell,float keep,float sz){
  vec2 g=p/cell,i=floor(g),f=fract(g);float r=h21(i);if(r>keep)return 0.;
@@ -54,38 +56,40 @@ float starL(vec2 p,float cell,float keep,float sz){
  float rad=sz*(.55+fract(r*91.7));float b=cl(1.-d/rad);
  return b*b*(.55+.45*sin(uT*(1.3+fract(r*37.)*3.)+r*80.))*(.45+fract(r*53.)*.9);}
 float stars(vec2 p){return starL(p,23.,.16,1.25)+starL(p+311.,41.,.22,1.7)*1.2+starL(p+97.,77.,.24,2.3)*1.5;}
+/* the timeline (seconds): the icon alone, the icon opens like a window, the Sun rises, the ring flashes */
+const float TP=1.0,TE=1.95,TS=1.95,TF=2.5,TR=2.62;
 void main(){
  float t=uT;
  vec2 p=(gl_FragCoord.xy/uS-.5*uR);p.y=-p.y;                          /* CSS pixels from the centre, y down */
- /* the Moon: from the icon's crescent (centre, small) to its place above the horizon */
- float mk=eio((t-.12)/1.15);
- float r=mix(33.,uRm,mk);vec2 mc=vec2(0.,mix(0.,uMy,mk));
+ /* k: 0 = exactly the picture inside the app icon (150 px, centred), 1 = the full scene */
+ float k=eio((t-TP)/(TE-TP));
+ float r=mix(31.,uRm,k);vec2 mc=vec2(0.,mix(-10.,uMy,k));
+ float R1=max(uR.x,uR.y)*1.9,R=160.*pow(R1/160.,sqrt(k));
+ float hy=mix(27.5,uHy,k);
  /* the way out: the camera flies into the Moon */
  float x2=uX*uX;p=mc+(p-mc)/(1.+x2*7.);
- /* the camera: a dolly back while the stars rush past, then still */
- float warp=1.-eo((t-.05)/1.05);float zoom=mix(1.55,1.,eo(t/1.5));
- vec2 sp=p*zoom+vec2(0.,t*-4.);
- /* sky: deep blue at the top, violet toward the horizon, a faint moving nebula */
- vec3 col=mix(vec3(.010,.014,.040),vec3(.035,.030,.090),cl((p.y+uR.y*.5)/uR.y));
+ /* passing through the icon: a rush of stars */
+ float warp=sin(cl((t-TP)/(TE-TP))*3.14159);
+ vec2 sp=p/mix(.5,1.,k)+vec2(0.,t*-4.);
+ /* sky: the icon's violet, deepening into space with a faint moving nebula */
+ vec3 skyI=mix(vec3(.098,.082,.29),vec3(.11,.09,.33),cl((p.y+75.)/150.));
+ vec3 skyD=mix(vec3(.010,.014,.040),vec3(.035,.030,.090),cl((p.y+uR.y*.5)/uR.y));
+ vec3 col=mix(skyI,skyD,k);
  float nb=fbm(sp/250.+vec2(t*.02,0.))*fbm(sp/120.+vec2(3.1,1.7));
- col+=vec3(.20,.13,.42)*nb*nb*.55+vec3(.05,.12,.28)*smoothstep(.25,.7,nb)*.35;
- /* stars: streaks toward the middle while the camera rushes, then still and twinkling */
+ col+=(vec3(.20,.13,.42)*nb*nb*.55+vec3(.05,.12,.28)*smoothstep(.25,.7,nb)*.35)*k;
  float st=0.;
- if(warp>.01){for(int k=0;k<6;k++){st+=stars(sp*(1.-warp*.055*float(k)));}st/=mix(1.,4.2,cl(warp*1.6));}
+ if(warp>.02){for(int j=0;j<6;j++){st+=stars(sp*(1.-warp*.05*float(j)));}st/=mix(1.,4.,cl(warp*1.5));}
  else st=stars(sp);
- col+=vec3(.82,.88,1.)*st*mix(1.,1.6,warp);
- /* the Earth: a huge circle rising from below */
- float R=max(uR.x,uR.y)*1.9;
- float hy=mix(uR.y*.5+90.,uHy,eio((t-.22)/1.3));
+ col+=vec3(.82,.88,1.)*st*mix(.55,1.,k)*(1.+warp*.8);
+ /* the Earth */
  vec2 pc=vec2(0.,hy+R);float d=length(p-pc)-R;
  vec2 sunP=vec2(0.,hy-1.);
- /* the Sun breaks over the horizon: a flash, then it settles */
- float sun=eo((t-.8)/.55)*(1.+1.1*exp(-sq((t-1.5)/.32)));
+ float sun=eo((t-TS)/.5)*(1.+1.1*exp(-sq((t-TF)/.3)));
  vec2 ds=p-sunP;float ls=length(ds);
- /* the atmosphere: a thin bright edge and a wider violet haze, brightest near the Sun */
- float side=.35+.95*exp(-abs(p.x)/(uR.x*.42))*sun;
- vec3 atm=(exp(-max(d,0.)/14.)*vec3(.42,.68,1.)*1.15+exp(-max(d,0.)/85.)*vec3(.40,.30,.95)*.42)*side;
- /* light coming over the horizon: rays, a long lens streak, the glow */
+ /* the atmosphere: lavender like the icon's rim, then a thin bright blue edge brightest toward the Sun */
+ float side=mix(1.,.35+.95*exp(-abs(p.x)/(uR.x*.42))*(.35+sun),k);
+ vec3 rimC=mix(vec3(.66,.58,1.),vec3(.42,.68,1.),k);
+ vec3 atm=(exp(-max(d,0.)/mix(5.,14.,k))*rimC*1.15+exp(-max(d,0.)/mix(22.,85.,k))*vec3(.40,.30,.95)*.42)*side;
  float up=ss(2.,-14.,p.y-sunP.y);
  float ang=atan(ds.x,-ds.y);
  float rays=pow(vn(vec2(ang*9.,t*.35)),4.)*.9+pow(vn(vec2(ang*21.+5.,-t*.25)),6.)*.6;
@@ -94,43 +98,38 @@ void main(){
           +vec3(1.,.55,.28)*exp(-length(ds*vec2(.5,1.))/150.)*.38
           +vec3(.62,.75,1.)*exp(-abs(ds.y)/2.)*exp(-abs(ds.x)/(uR.x*.5))*.95
           +vec3(1.,.72,.45)*rays*exp(-ls/(uR.y*.26))*up*.2);
- /* the night side of the Earth: dark, lit only at the rim, a warm spill where the Sun rises, faint city lights */
- float dd=-d;
- float de=max(dd,0.);
+ float dd=-d;float de=max(dd,0.);
+ vec3 groundI=vec3(.16,.13,.42)*(1.-cl(de/60.)*.35);
  vec3 ground=vec3(.012,.018,.045)+vec3(.30,.50,1.)*exp(-de/9.)*.9*side+vec3(.28,.20,.62)*exp(-de/70.)*.28*side;
  ground+=vec3(1.,.6,.3)*exp(-length(ds*vec2(.35,1.))/90.)*sun*.45*step(0.,dd);
- vec2 cf=p/3.;vec2 cg=floor(cf);float city=step(.992,h21(cg+floor(R)))*cl(1.-length(fract(cf)-.5)*2.2)*ss(240.,30.,dd)*smoothstep(8.,30.,dd)*smoothstep(.35,.7,fbm(p/45.));
- ground+=vec3(1.,.8,.5)*city*.8*eo((t-.9)/.8);
+ vec2 cf=p/3.;vec2 cg=floor(cf);float city=step(.992,h21(cg+floor(R1)))*cl(1.-length(fract(cf)-.5)*2.2)*ss(240.,30.,dd)*smoothstep(8.,30.,dd)*smoothstep(.35,.7,fbm(p/45.));
+ ground+=vec3(1.,.8,.5)*city*.8*eo((t-2.2)/.8);
+ ground=mix(groundI+rimC*exp(-de/4.)*.6,ground,k);
  col=mix(sky,ground,ss(.8,-.8,d));
- /* the Moon: the crescent of the app icon, liquid gold, with its dark side faintly lit by the Earth */
+ /* the Moon: the icon's crescent, liquid gold; its dark side is the icon's sky at first, then faintly lit by the Earth */
  vec2 q=(p-mc)/r;float lq=length(q);
  float aa=1.6/r;float disc=ss(aa,-aa,lq-1.);
- float cut=smoothstep(-aa*2.5,aa*2.5,length(q-vec2(.43,-.38))-.86);
- float cres=disc*cut;
- vec3 gold=mix(vec3(1.,.95,.76),vec3(.97,.58,.17),cl(q.y*.55+q.x*.25+.5));
- gold*=(.9+.2*fbm(q*3.2+4.))*(1.+.55*exp(-max(1.-lq,0.)*9.)*cut);
- float mv=smoothstep(.06,.34,t);
- vec3 moon=mix(vec3(.028,.034,.075)*(1.+.5*sun)*(.8+.4*fbm(q*3.+1.))+vec3(.12,.16,.34)*exp(-max(1.-lq,0.)*12.)*.85,gold*(1.08+.12*sin(t*2.2)),cut);
- col=mix(col,moon,disc*mv*smoothstep(-1.,1.,d));
- /* the Moon's glow */
- float gl=exp(-max(lq-1.,0.)*3.2)*(1.-disc)*mv;
- col+=vec3(1.,.74,.38)*gl*.42+vec3(.55,.42,1.)*exp(-max(lq-1.,0.)*.9)*(1.-disc)*mv*.10;
+ float cut=smoothstep(-aa*2.5,aa*2.5,length(q-vec2(.43,-.38))-.9);
+ vec3 gold=mix(vec3(1.,.93,.62),vec3(1.,.6,.12),cl(q.y*.55+q.x*.25+.5));
+ gold*=(.9+.2*fbm(q*3.2+4.)*k)*(1.+.55*exp(-max(1.-lq,0.)*9.)*cut);
+ vec3 dark=vec3(.028,.034,.075)*(1.+.5*sun)*(.8+.4*fbm(q*3.+1.))+vec3(.12,.16,.34)*exp(-max(1.-lq,0.)*12.)*.85;
+ vec3 moon=mix(mix(col,dark,k),gold*(1.08+.12*sin(t*2.2)),cut);
+ col=mix(col,moon,disc*smoothstep(-1.,1.,d));
+ float glw=exp(-max(lq-1.,0.)*mix(5.,3.2,k))*(1.-disc)*mix(cut,1.,k)*mix(.7,1.,k);
+ col+=vec3(1.,.74,.38)*glw*.42+vec3(.55,.42,1.)*exp(-max(lq-1.,0.)*.9)*(1.-disc)*.10*k;
  /* the eclipse ring flashes and spreads */
- float tr=t-1.62;
+ float tr=t-TR;
  if(tr>0.){float rr=r*(1.18+tr*1.25);float rg=exp(-sq((length(p-mc)-rr)/(1.6+tr*9.)))*exp(-tr*2.4);
   col+=vec3(1.,.9,.72)*rg*1.6;}
- /* the little four-pointed star by the crescent's tip */
- vec2 sx=p-(mc+vec2(1.02,-1.08)*r);float sk=eo((t-1.68)/.35)*(.75+.25*sin(t*5.));
- float spark=exp(-abs(sx.x)*.7)*exp(-abs(sx.y)*.09)+exp(-abs(sx.y)*.7)*exp(-abs(sx.x)*.09)+exp(-length(sx)*.35)*.8;
- col+=vec3(1.,.95,.85)*spark*sk*.9;
- /* the way out: brighter and warmer as we fly in */
+ /* the icon's four-pointed star, by the crescent's tip: it twinkles, and flashes with the ring */
+ vec2 sx=(p-(mc+vec2(1.26,-1.)*r))*(31./r);
+ float sk=(.8+.2*sin(t*5.))*(1.+1.2*exp(-sq((t-TR-.1)/.18)));
+ float spark=exp(-abs(sx.x)*.7)*exp(-abs(sx.y)*.19)+exp(-abs(sx.y)*.7)*exp(-abs(sx.x)*.19)+exp(-length(sx)*.45)*.8;
+ col+=vec3(1.,.95,.85)*spark*sk*.85;
  col+=vec3(1.,.86,.66)*smoothstep(.35,1.,uX)*.55;
- /* a soft vignette, filmic tone, a touch of dither so the gradients never band */
- col*=1.-.32*pow(length(p/uR),2.2);
+ col*=1.-.32*k*pow(length(p/uR),2.2);
  col=1.-exp(-col*1.35);
  col+=(h21(gl_FragCoord.xy+fract(t*7.3)*91.)-.5)/180.;
- /* it starts as the launch screen's flat colour, so there is no jump */
- col=mix(vec3(7.,11.,22.)/255.,col,smoothstep(0.,.28,t));
  gl_FragColor=vec4(col,1.);}`;
 
     function workerMain() {
@@ -186,6 +185,9 @@ void main(){
                     vw = m.vw; vh = m.vh; dpr = m.dpr || 1; weak = !!m.weak; canvas = m.cv;
                     gl = canvas.getContext('webgl', { alpha: false, antialias: false, depth: false, stencil: false, premultipliedAlpha: false, preserveDrawingBuffer: false, powerPreference: 'high-performance', desynchronized: true });
                     if (!gl) return say('fail');
+                    /* a graphics chip without full precision would draw the large Earth wrongly: the calm version instead */
+                    const hp = gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER, gl.HIGH_FLOAT);
+                    if (!hp || hp.precision === 0) return say('fail');
                     build(); resize();
                     tJump = m.quick ? T_QUICK : 0;
                     draw(tJump, 0);
@@ -248,7 +250,8 @@ void main(){
         if (started) return;
         started = performance.now();
         root.classList.add('go');
-        if (worker) worker.postMessage({ k: 'start' });
+        /* the picture starts on the same frame as the CSS, so the window and the scene inside it stay together */
+        requestAnimationFrame(() => { if (worker) worker.postMessage({ k: 'start' }); });
         watch();
     }
     /* the calm version: the icon rises into place, the ring and the name come in (CSS only) */
@@ -256,13 +259,16 @@ void main(){
         if (started) return;
         try { if (worker) worker.terminate(); } catch (e) { } worker = null;
         const c = root.querySelector('canvas'); if (c) c.remove();
-        root.classList.remove('gl'); root.classList.add('calm'); skipT = Math.max(skipT, .9); go();
+        root.classList.remove('gl'); root.classList.add('calm'); go();
     }
     /* a tap or a key: leave now if the app is ready, otherwise jump to the end of the show */
     function skip() {
         if (!started || ended || age() < .7) return;
         if (pageReady()) return leave();
         skipAsked = true; root.classList.add('skip'); if (worker) worker.postMessage({ k: 'skip' });
+        /* the CSS parts (logo, window, name) jump forward with the picture */
+        const d = T_SKIP - age();
+        if (d > 0) { try { root.getAnimations({ subtree: true }).forEach((a) => { if (a.currentTime != null) a.currentTime += d * 1000; }); } catch (e) { } skipT += d; }
     }
     root.addEventListener('pointerdown', skip);
     D.addEventListener('keydown', function k(e) { if (ended) return D.removeEventListener('keydown', k); if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') skip(); });
@@ -285,7 +291,7 @@ void main(){
         w.postMessage({ k: 'init', cv: off, vw: innerWidth, vh: innerHeight, dpr: window.devicePixelRatio || 1, weak, quick }, [off]);
         worker = w;
         addEventListener('resize', () => { if (worker) worker.postMessage({ k: 'size', vw: innerWidth, vh: innerHeight }); });
-        setTimeout(() => { if (!started) calm(); }, 2600);   // the picture never got going: the calm version instead
+        setTimeout(() => { if (!started) calm(); }, 1800);   // the picture never got going: the calm version instead
         return true;
     }
     let ok = false; if (!reduce) { try { ok = scene(); } catch (e) { ok = false; } }
