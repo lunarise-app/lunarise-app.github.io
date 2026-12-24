@@ -118,6 +118,7 @@
     async function open(word) {
         word = String(word || '').replace(/[’]/g, "'").replace(/^[^A-Za-z]+|[^A-Za-z']+$/g, '');
         if (!/^[A-Za-z][A-Za-z'-]{0,30}$/.test(word)) return;
+        if (!D.querySelector('#lrg-card')) try { cardSt = history.state; } catch (e) { }
         if (/^(i|a)$/i.test(word) === false && word.length < 2) return;
         closeCard(true); CUR = word; pauseGame();
         const L = lang(), saved = (U().savedWords || []).some(x => String(x).toLowerCase() === word.toLowerCase());
@@ -217,6 +218,9 @@
         try { const sel = window.getSelection(); sel && sel.removeAllRanges(); } catch (x) { } open(w);
     });
     D.addEventListener('keydown', (e) => { if (e.key === 'Escape' && (D.querySelector('#lrg-card, #lrg-ls'))) { e.stopPropagation(); closeCard(); } }, true);
+    /* Android Back with a word card open closes only the card: the page or game under it stays, and its history step is put back */
+    let cardSt = null;
+    addEventListener('popstate', (e) => { if (!D.querySelector('#lrg-card, #lrg-ls')) return; e.stopImmediatePropagation(); closeCard(); try { history.pushState(cardSt, ''); } catch (x) { } });
     new MutationObserver(() => addLangBtn()).observe(D.body || D.documentElement, { childList: true, subtree: false });
     setInterval(addLangBtn, 1500);
     window.lrgT = (en, uz) => t(en, uz); window.lrgS = (en, uz) => ts(en, uz);
