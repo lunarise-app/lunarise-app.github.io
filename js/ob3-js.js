@@ -620,8 +620,11 @@
     root.addEventListener('click', (e) => { const b = e.target.closest('[data-a]'); if (!b || b.disabled || !root.contains(b)) return; act(b.dataset.a, b); });
 
     /* ---------- opening and closing ---------- */
-    function open() { root.classList.remove('hidden'); document.documentElement.classList.add('o3-open'); show(); }
-    function close() { stopVoice(); if (rec) { try { rec.stop(); } catch (e) { } rec = null; } if (mic) { mic.getTracks().forEach(t => t.stop()); mic = null; } root.classList.add('hidden'); document.documentElement.classList.remove('o3-open'); }
+    /* opened by a signed-up learner (level test from Profile): one history step, so the phone's Back closes it */
+    function isReg() { try { return typeof lrRegistered === 'function' ? lrRegistered() : !!(state.user && state.user.registered); } catch (e) { return false; } }
+    function open() { if (root.classList.contains('hidden') && isReg()) { try { const st = history.state || {}; history.pushState(Object.assign({}, st, { ob: 1, i: (st.i || 0) + 1 }), ''); } catch (e) { } } root.classList.remove('hidden'); document.documentElement.classList.add('o3-open'); show(); }
+    addEventListener('popstate', () => { if (!root.classList.contains('hidden') && isReg() && !(history.state && history.state.ob)) close(); });
+    function close() { if (history.state && history.state.ob) { try { history.replaceState(Object.assign({}, history.state, { ob: 0 }), ''); } catch (e) { } } stopVoice(); if (rec) { try { rec.stop(); } catch (e) { } rec = null; } if (mic) { mic.getTracks().forEach(t => t.stop()); mic = null; } root.classList.add('hidden'); document.documentElement.classList.remove('o3-open'); }
     const registered = () => { try { return typeof lrRegistered === 'function' ? lrRegistered() : !!(state.user && state.user.registered); } catch (e) { return false; } };
     /* the header profile button: a registered learner goes to Profile; anyone else signs up */
     window.openProfileModal = function () { if (registered()) { try { navigateTo('profile'); } catch (e) { } return; } open(); };

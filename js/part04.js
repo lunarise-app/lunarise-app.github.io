@@ -5331,8 +5331,8 @@ function luxApply() {
     p.qs.forEach(q => { const v = lx.ans[q.n]; if (q.t === 'gap') { const e = ce('lx-g' + q.n); if (e) { e.value = v || ''; e.disabled = !!lock; } } else if (q.t === 'mcq') { document.querySelectorAll(`[data-n="${q.n}"]`).forEach(b => { b.classList.toggle('on', v != null && +b.dataset.k === +v); b.disabled = !!lock; }); } else { const e = ce('lx-s' + q.n); if (e) { e.value = v || ''; e.disabled = !!lock; e.classList.toggle('on', !!v); } } });
 }
 function lxPick(n, k) { lx.ans[n] = k; document.querySelectorAll(`[data-n="${n}"]`).forEach(b => b.classList.toggle('on', +b.dataset.k === k)); luxFootUI(); }
-function lxGap(n, v) { lx.ans[n] = v; }
-function lxSel(n, v) { lx.ans[n] = v; const e = ce('lx-s' + n); if (e) e.classList.toggle('on', !!v); }
+function lxGap(n, v) { lx.ans[n] = v; luxFootUI(); }
+function lxSel(n, v) { lx.ans[n] = v; const e = ce('lx-s' + n); if (e) e.classList.toggle('on', !!v); luxFootUI(); }
 function luxPrep(i) {
     lx.pend = lx.pend || {}; lx.pp = lx.pp || {};
     if (!lx.pend[i]) { const m = lx.mock, p = m.parts[i]; lx.pp[i] = 0; lx.pend[i] = luxPrepare(p, m, f => { lx.pp[i] = f; if (lx.pi === i && lx.phase === 'loading') { lx.prog = f; luxAudioUI(); } }).catch(() => { const st = luxScriptSet(p, m); st.engine = 'sys'; return st; }); }
