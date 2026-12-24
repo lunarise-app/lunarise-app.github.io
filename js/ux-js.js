@@ -324,7 +324,9 @@
             FC.seen[w] = true; try { u.fcDate = dayKey(); } catch (e) { } save();
             const c = $('fc2-card'); c.classList.add(k ? 'go-r' : 'go-l'); setTimeout(() => { c.classList.remove('go-r', 'go-l'); if (!FC.q.length) return fcFinish(); fcShow(); }, 220);
         },
-        close() { if (FC.sheet) fcSheetClose(false); const v = $('mwfc'); if (v) v.classList.remove('open'); document.body.classList.remove('mw-lock'); const m = $('mw'); if (m && m.classList.contains('open')) { document.body.classList.add('mw-lock'); mwPaint(); } try { renderHub(); } catch (e) { } },
+        /* like My words: the close button and the phone's Back key both step back through history */
+        close() { const f = $('mwfc'); if (f && f.classList.contains('open') && history.state && history.state.fc) { try { history.back(); return; } catch (e) { } } FCX.shut(); },
+        shut() { if (FC.sheet) fcSheetClose(false); const v = $('mwfc'); if (v) v.classList.remove('open'); document.body.classList.remove('mw-lock'); const m = $('mw'); if (m && m.classList.contains('open')) { document.body.classList.add('mw-lock'); mwPaint(); } try { renderHub(); } catch (e) { } },
         again(only) { window.fcOpen(only); }
     };
     function fcFinish() {
@@ -340,9 +342,10 @@
         if (!words.length) { toast('Add your first words to start the flashcards'); try { showSavedWords(); setTimeout(() => { const i = $('mw-new'); if (i) i.focus(); }, 250); } catch (e) { } return; }
         for (let i = words.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [words[i], words[j]] = [words[j], words[i]]; }
         FC.q = words; FC.total = words.length; FC.first = 0; FC.seen = {}; fcVoiceLoad();
-        const v = fcEl(); if (FC.sheet) fcSheetClose(false); $('fc2-stage').hidden = false; $('fc2-acts').hidden = false; $('fc2-done').hidden = true; v.classList.add('open'); document.body.classList.add('mw-lock'); fcShow();
+        const v = fcEl(); if (!v.classList.contains('open')) { try { const st = history.state || {}; history.pushState(Object.assign({}, st, { fc: 1, i: (st.i || 0) + 1 }), ''); } catch (e) { } } if (FC.sheet) fcSheetClose(false); $('fc2-stage').hidden = false; $('fc2-acts').hidden = false; $('fc2-done').hidden = true; v.classList.add('open'); document.body.classList.add('mw-lock'); fcShow();
     };
     window.fcClose = function () { FCX.close(); };
+    addEventListener('popstate', () => { const f = $('mwfc'); if (f && f.classList.contains('open') && !(history.state && history.state.fc)) FCX.shut(); });
     document.addEventListener('keydown', (e) => {
         const f = $('mwfc'); if (f && f.classList.contains('open')) { if (FCX.sheetOpen()) { if (e.key === 'Escape') FCX.sheetClose(); return; } const ui = e.target && e.target.closest && e.target.closest('.mwfc-lbar,.mwfc-top,.mwfc-done,.mwfc-addf,input,textarea,select,button'); if (e.key === 'Escape') FCX.close(); else if (ui) return; else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); FCX.flip(); } else if (e.key === 'ArrowRight') FCX.answer(true); else if (e.key === 'ArrowLeft') FCX.answer(false); return; }
         const m = $('mw'); if (m && m.classList.contains('open') && e.key === 'Escape') MWX.close();
