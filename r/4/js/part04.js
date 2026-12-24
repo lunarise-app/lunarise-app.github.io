@@ -1491,11 +1491,22 @@
         }
         function certReset() { cert.set = 0; cert.qi = 0; cert.ans = {}; cert.checked = false; cert.recText = ''; }
         function certTop() { try { window.LRGL && LRGL.busy(700); } catch (e) { } window.scrollTo(0, 0); }   // jump, not glide: a smooth scroll over freshly drawn cards stutters on tablets
-        function certGo(exam) { certStopAll(); cert.exam = exam; cert.skill = null; certReset(); renderCert(); certTop(); }
+        /* every step into Exams (exam, then skill) is a history step, so the phone's Back walks back the same way as the on-screen Back */
+        function certDepth() { return (cert.exam ? 1 : 0) + (cert.skill ? 1 : 0); }
+        function certPush() { try { const st = history.state || {}, d = certDepth(); if (d > (st.ce || 0)) history.pushState(Object.assign({}, st, { ce: d, i: (st.i || 0) + 1 }), ''); } catch (e) { } }
+        addEventListener('popstate', () => {
+            try {
+                const st = history.state || {}; if (st.v && st.v !== 'certificates') return;
+                const v = document.getElementById('view-certificates'); if (!v || v.classList.contains('hidden')) return;
+                const to = st.ce || 0; for (let n = 0; n < 6 && certDepth() > to; n++) certBackRaw();
+            } catch (e) { }
+        });
+        function certGo(exam) { certStopAll(); cert.exam = exam; cert.skill = null; certReset(); renderCert(); certTop(); certPush(); }
         function certSkill(skill) {
-            certStopAll(); cert.skill = skill; cert.vxOpen = skill === 'speaking'; certReset(); if (skill === 'listening') lx.stage = 'menu'; if (skill === 'reading') rd.stage = 'menu'; if (skill === 'reading') rd.stage = 'menu'; renderCert(); certTop();
+            certStopAll(); cert.skill = skill; cert.vxOpen = skill === 'speaking'; certReset(); if (skill === 'listening') lx.stage = 'menu'; if (skill === 'reading') rd.stage = 'menu'; if (skill === 'reading') rd.stage = 'menu'; renderCert(); certTop(); certPush();
         }
-        function certBack() { if (cert.exam === 'notes' && window.NT) { NT.back(); return; } if (cert.skill === 'shadowing') { shStopAll(); certStopAll(); if (sh.stage !== 'menu') { sh.stage = 'menu'; renderCert(); certTop(); return; } cert.skill = null; cert.exam = null; certReset(); renderCert(); certTop(); return; } if (cert.skill === 'reading' && rd.stage !== 'menu') { certStopAll(); rd.stage = 'menu'; renderCert(); certTop(); return; } if (cert.skill === 'listening' && lx.stage !== 'menu') { certStopAll(); lx.stage = 'menu'; renderCert(); certTop(); return; } certStopAll(); if (cert.skill) cert.skill = null; else cert.exam = null; certReset(); renderCert(); certTop(); }
+        function certBack() { const d0 = certDepth(); certBackRaw(); const d1 = certDepth(); try { const st = history.state || {}; if (d1 < d0 && (st.ce || 0) > d1) history.go(-Math.min((st.ce || 0) - d1, d0 - d1)); } catch (e) { } }
+        function certBackRaw() { if (cert.exam === 'notes' && window.NT) { NT.back(); return; } if (cert.skill === 'shadowing') { shStopAll(); certStopAll(); if (sh.stage !== 'menu') { sh.stage = 'menu'; renderCert(); certTop(); return; } cert.skill = null; cert.exam = null; certReset(); renderCert(); certTop(); return; } if (cert.skill === 'reading' && rd.stage !== 'menu') { certStopAll(); rd.stage = 'menu'; renderCert(); certTop(); return; } if (cert.skill === 'listening' && lx.stage !== 'menu') { certStopAll(); lx.stage = 'menu'; renderCert(); certTop(); return; } certStopAll(); if (cert.skill) cert.skill = null; else cert.exam = null; certReset(); renderCert(); certTop(); }
         function certLevel(l) { certStopAll(); cert.level = l; certReset(); renderCert(); }
 
         function certPart(n) { certStopAll(); cert.part = n; cert.qi = 0; cert.recText = ''; renderCert(); }
@@ -8391,9 +8402,13 @@ Respond ONLY with minified JSON: {"title":string,"topic":string (1-2 English wor
         let pfDPage = '';
         function pfDrawer(open, page) {
             const d = document.getElementById('pf-drawer'), sc = document.getElementById('pf-scrim'); if (!d) return;
-            if (open) { renderProfile(); d.classList.add('open'); sc.classList.add('open'); d.setAttribute('aria-hidden', 'false'); document.body.classList.add('pf-lock'); pfDShow(page || ''); }
-            else { d.classList.remove('open'); sc.classList.remove('open'); d.setAttribute('aria-hidden', 'true'); document.body.classList.remove('pf-lock'); }
+            /* the drawer is one history step: the phone's Back closes it and stays on Profile */
+            if (open) { if (!d.classList.contains('open')) { try { const st = history.state || {}; history.pushState(Object.assign({}, st, { pd: 1, i: (st.i || 0) + 1 }), ''); } catch (e) { } } renderProfile(); d.classList.add('open'); sc.classList.add('open'); d.setAttribute('aria-hidden', 'false'); document.body.classList.add('pf-lock'); pfDShow(page || ''); }
+            else { const was = d.classList.contains('open'); d.classList.remove('open'); sc.classList.remove('open'); d.setAttribute('aria-hidden', 'true'); document.body.classList.remove('pf-lock'); if (was && history.state && history.state.pd) { try { history.replaceState(Object.assign({}, history.state, { pd: 0 }), ''); } catch (e) { } } }
         }
+        /* the drawer's own close (X, backdrop, swipe, Escape): one step back, the same as the phone's Back */
+        function pfDrawerClose() { const d = document.getElementById('pf-drawer'); if (d && d.classList.contains('open') && history.state && history.state.pd) { try { history.back(); return; } catch (e) { } } pfDrawer(false); }
+        addEventListener('popstate', () => { const d = document.getElementById('pf-drawer'); if (d && d.classList.contains('open') && !(history.state && history.state.pd)) pfDrawer(false); });
         function pfDShow(page) {
             pfDPage = page; const $ = id => document.getElementById(id);
             $('pf-dmenu').style.display = page ? 'none' : '';
@@ -8412,8 +8427,8 @@ Respond ONLY with minified JSON: {"title":string,"topic":string (1-2 English wor
         function pfPhotoSheet(on) { const e = document.getElementById('pf-sheet'); e.classList.toggle('open', !!on); e.setAttribute('aria-hidden', on ? 'false' : 'true'); if (on) renderProfile(); }
         (function () { let x0 = 0, y0 = 0; const d = () => document.getElementById('pf-drawer');
             document.addEventListener('touchstart', e => { const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; }, { passive: true });
-            document.addEventListener('touchend', e => { const dr = d(); if (!dr || !dr.classList.contains('open')) return; const t = e.changedTouches[0], dx = t.clientX - x0, dy = Math.abs(t.clientY - y0); if (dx > 80 && dy < 60 && dr.contains(e.target)) { if (pfDPage) pfDShow(''); else pfDrawer(false); } }, { passive: true });
-            document.addEventListener('keydown', e => { if (e.key === 'Escape') { pfPhotoSheet(false); const dr = d(); if (dr && dr.classList.contains('open')) { if (pfDPage) pfDShow(''); else pfDrawer(false); } } });
+            document.addEventListener('touchend', e => { const dr = d(); if (!dr || !dr.classList.contains('open')) return; const t = e.changedTouches[0], dx = t.clientX - x0, dy = Math.abs(t.clientY - y0); if (dx > 80 && dy < 60 && dr.contains(e.target)) { if (pfDPage) pfDShow(''); else pfDrawerClose(); } }, { passive: true });
+            document.addEventListener('keydown', e => { if (e.key === 'Escape') { pfPhotoSheet(false); const dr = d(); if (dr && dr.classList.contains('open')) { if (pfDPage) pfDShow(''); else pfDrawerClose(); } } });
         })();
 
         function openSavedWord(w) { navigateTo('dictionary'); searchWord(w); }
