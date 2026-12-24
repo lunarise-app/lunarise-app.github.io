@@ -1,12 +1,14 @@
-/* ===== LunaRise opening: "Lunar Ignition" =====
-   The app icon (the same picture, size and place as the phone's own launch screen) shatters into thousands of
-   sparks of light; they jump to hyperspace, swirl back as a spiral galaxy, then pour together into the golden
-   crescent. An eclipse ring flashes behind it, the name is written in liquid gold, and when the app is ready
-   the sparks fly out past the edges and the app is there: sign-up for new learners, the Hub for everyone else.
+/* ===== LunaRise opening: "Moonrise" =====
+   It carries straight on from the phone's launch screen: the icon (same picture, size and place) melts into a
+   golden crescent while the stars rush past. The camera settles, the curve of the Earth rises from below with a
+   thin blue atmosphere, the Sun breaks over the horizon (light rays, a long lens streak), an eclipse ring flashes
+   around the Moon and the name rises letter by letter. When the app is ready the camera flies into the Moon and
+   the app is there: sign-up for new learners, the Hub for everyone else.
 
-   Light by design: one draw call of small glowing sparks whose paths are worked out on the graphics chip from
-   the time alone (nothing is moved one by one), at most 60 frames a second, in a Web Worker so the page loading
-   underneath never makes it stutter. Old or slow devices and "reduce motion" get a calm CSS version.
+   Light by design: one full-screen picture worked out on the graphics chip from the time alone, drawn at a
+   reduced resolution (it is soft light, so it stays sharp) and lowered further by itself on a slow phone, at most
+   60 frames a second, in a Web Worker so the page loading underneath never makes it stutter. Old or slow devices
+   and "reduce motion" get a calm CSS version.
 
    The same file runs twice: on the page (the layer, the words, the timing) and as the worker that draws. */
 (function () {
@@ -14,159 +16,152 @@
     const WK = typeof document === 'undefined';
 
     /* ---------- the timeline (seconds) ---------- */
-    const T_SHATTER = .38, T_WARP = 1.22, T_GALAXY = 2.02, T_FORM = 2.78;
-    const T_WORD = 2.62, T_MIN_EXIT = 3.45, T_EXIT = .52, T_MAX = 15;
-    const SP = 1.3;   // the show plays 1.3x faster than it is written: about 2.8 s from tap to app
-    const T_QUICK = 1.55;   // opened again in the same visit: start at the galaxy
+    const T_MIN_EXIT = 2.75, T_EXIT = .56, T_MAX = 15, T_SKIP = 2.2;
+    const T_QUICK = 1.45;   // opened again in the same visit: start with the Earth risen and the Sun coming up
 
-    /* ---------- where things sit on screen (shared by the page and the worker, in CSS pixels) ---------- */
+    /* ---------- where things sit on screen (shared by the page and the worker, CSS pixels from the centre) ---------- */
     const layout = (vw, vh) => {
         const m = Math.min(vw, vh);
-        const rm = Math.max(54, Math.min(150, m * .17));            // crescent radius
-        return { rm, my: -Math.min(vh * .09, rm * .62), gal: m * .44, ico: 150 };
+        const rm = Math.max(50, Math.min(128, m * .16));              // the Moon's radius
+        const my = -Math.min(vh * .1, rm * .78);                       // the Moon's centre (above the middle)
+        return { rm, my, hy: my + rm * 1.62 };                         // hy: the top of the Earth's horizon
     };
 
     /* =====================================================================================================
-       WORKER: the sparks
+       WORKER: the picture
        ===================================================================================================== */
-    const VS = `
-attribute vec2 aI;attribute vec3 aC;attribute vec3 aG;attribute vec4 aR;attribute vec2 aQ;
-uniform float uT,uX,uRm,uGal;uniform vec2 uV,uM;
-varying vec3 vC;varying vec2 vQ;varying vec2 vH;varying float vA;
-const float PI=3.14159265,TAU=6.2831853;
-const float T0=${T_SHATTER.toFixed(2)},T1=${T_WARP.toFixed(2)},T2=${T_GALAXY.toFixed(2)},T3=${T_FORM.toFixed(2)};
-float eo(float x){x=clamp(x,0.,1.);return 1.-(1.-x)*(1.-x)*(1.-x);}
-float eio(float x){x=clamp(x,0.,1.);return x<.5?4.*x*x*x:1.-pow(-2.*x+2.,3.)/2.;}
-vec2 rot(vec2 p,float a){float c=cos(a),s=sin(a);return vec2(c*p.x-s*p.y,s*p.x+c*p.y);}
-/* the galaxy: two arms, the core gold, tilted like a disc seen from above at an angle */
-vec2 galaxy(float t,float a0,out float rg){
- rg=uGal*(.06+.94*pow(aR.y,.62));
- float arm=step(.5,aR.z)*PI,ag=arm+log(rg/uGal+.02)*2.3+(aR.w-.5)*.75;
- float spin=(t-T1)*1.5/(.35+rg/uGal);
- float tb=eo((t-T1)/(T2-T1));
- float a=mix(a0,ag+TAU*2.,tb)+spin;
- vec2 p=vec2(cos(a),sin(a))*mix(uGal*3.4,rg,tb);
- p.y*=mix(1.,.56,tb);
- return rot(p,-.35*tb);}
-vec2 pos(float t,out vec3 col,out float a,out float sz){
- vec2 p0=aI;float a0=atan(p0.y+(aR.x-.5)*5.,p0.x+(aR.y-.5)*5.);vec2 d=vec2(cos(a0),sin(a0));
- vec2 tgt=uM+aG.xy;
- if(aG.z>1.5&&aG.z<2.5)tgt=uM+rot(aG.xy,t*.22);
- float ts=T2+aR.x*.2;                         /* each spark leaves the galaxy at its own moment */
- vec2 p;
- if(t<T1){
-  float ta=clamp((t-T0)/(T1-T0),0.,1.);
-  float burst=(1.-exp(-ta*10.))*(16.+aR.w*46.);
-  float warp=(exp(ta*(3.6+2.*aR.z))-1.)/(exp(3.6+2.*aR.z)-1.);
-  p=d*(length(p0)+burst+warp*uGal*3.4);
-  p=mix(p0,p,step(T0,t));
-  col=mix(aC,vec3(.78,.84,1.)*1.25,smoothstep(.12,.6,ta));a=1.;sz=1.25+aR.w*.8;
- }else if(t<ts){
-  float rg;p=galaxy(t,a0,rg);
-  col=mix(vec3(1.,.82,.48),vec3(.58,.48,1.),smoothstep(.08,.75,rg/uGal))*1.05;a=.9;sz=1.+aR.w*1.3;
- }else{
-  float rg;vec2 ps=galaxy(ts,a0,rg);
-  float e=eio((t-ts)/(T3-T2-.2));
-  vec2 dv=tgt-ps,pr=vec2(-dv.y,dv.x);
-  p=mix(ps,tgt,e)+pr*sin(e*PI)*(aR.w-.5)*.55;
-  vec3 gc=mix(vec3(.58,.48,1.),vec3(1.,.82,.48),e);
-  float k=aG.z;
-  vec3 gold=mix(vec3(1.,.95,.74),vec3(.98,.6,.14),clamp(aG.y/uRm*.55+.5,0.,1.));
-  vec3 fc=k<.5?gold:k<1.5?vec3(1.,.97,.86)*1.35:k<2.5?vec3(.62,.56,1.)*.55:vec3(1.)*1.6;
-  col=mix(gc,fc,e);
-  a=mix(.9,k<1.5?1.:k<2.5?.7:1.,e);
-  sz=mix(1.+aR.w*1.3,k<.5?1.55+aR.w*.9:k<1.5?1.35:k<2.5?1.1+aR.w*.6:1.8,e);
-  /* alive while it waits: the gold shimmers, the sparkle twinkles */
-  float on=step(1.,e);
-  p+=on*vec2(sin(t*3.1+aR.x*40.),cos(t*2.7+aR.y*40.))*(k<1.5?.45:1.2);
-  a*=1.+on*(k>2.5?.5*sin(t*6.+aR.z*20.):.12*sin(t*4.+aR.x*30.));
- }
- /* the way out: every spark flies off past the edge */
- if(uX>0.){vec2 dd=p-vec2(0.,uM.y*.5);float l=max(length(dd),1.);
-  p+=dd/l*(exp(uX*5.)-1.)/(exp(5.)-1.)*max(uV.x,uV.y)*(.7+aR.z*.8);a*=1.-uX*.5;}
- return p;}
-void main(){
- vec3 c;float a,s;vec2 p=pos(uT,c,a,s);
- vec3 c2;float a2,s2;vec2 q=pos(uT-.024,c2,a2,s2);
- vec2 v=p-q;float l=min(length(v),260.);vec2 u=l>.01?normalize(v):vec2(1.,0.);vec2 n=vec2(-u.y,u.x);
- float hl=l*.5+s;vec2 ctr=(p+q)*.5;
- vec2 w=ctr+u*aQ.x*hl+n*aQ.y*s;
- vQ=vec2(aQ.x*hl,aQ.y*s);vH=vec2(hl,s);
- vC=c;vA=a*min(1.,2.6*s/hl)*step(${T_SHATTER.toFixed(2)},uT+.0001);
- gl_Position=vec4(w.x/uV.x*2.,-w.y/uV.y*2.,0.,1.);}`;
+    const VS = `attribute vec2 aP;void main(){gl_Position=vec4(aP,0.,1.);}`;
     const FS = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
 precision mediump float;
-varying vec3 vC;varying vec2 vQ;varying vec2 vH;varying float vA;
+#endif
+uniform float uT,uX,uRm,uMy,uHy,uS,uQ;uniform vec2 uR;
+float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+ return mix(mix(h21(i),h21(i+vec2(1.,0.)),f.x),mix(h21(i+vec2(0.,1.)),h21(i+vec2(1.,1.)),f.x),f.y);}
+float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){if(float(i)>=uQ)break;s+=a*vn(p);p=p*2.03+vec2(17.1,9.7);a*=.5;}return s;}
+float cl(float x){return clamp(x,0.,1.);}
+float sq(float x){return x*x;}
+float ss(float a,float b,float x){return cl((x-a)/(b-a));}   /* a plain ramp that also works with a > b */
+float eo(float x){x=cl(x);return 1.-(1.-x)*(1.-x)*(1.-x);}
+float eio(float x){x=cl(x);return x<.5?4.*x*x*x:1.-pow(-2.*x+2.,3.)/2.;}
+/* one layer of stars: a soft round dot in some cells of a grid, each twinkling at its own pace */
+float starL(vec2 p,float cell,float keep,float sz){
+ vec2 g=p/cell,i=floor(g),f=fract(g);float r=h21(i);if(r>keep)return 0.;
+ vec2 o=vec2(h21(i+7.13),h21(i+3.71))*.8+.1;float d=length(f-o)*cell;
+ float rad=sz*(.55+fract(r*91.7));float b=cl(1.-d/rad);
+ return b*b*(.55+.45*sin(uT*(1.3+fract(r*37.)*3.)+r*80.))*(.45+fract(r*53.)*.9);}
+float stars(vec2 p){return starL(p,23.,.16,1.25)+starL(p+311.,41.,.22,1.7)*1.2+starL(p+97.,77.,.24,2.3)*1.5;}
 void main(){
- float dx=max(abs(vQ.x)-(vH.x-vH.y),0.);float d=length(vec2(dx,vQ.y))/vH.y;
- float f=exp(-d*d*2.4);
- gl_FragColor=vec4(vC*vA*f,1.);}`;
+ float t=uT;
+ vec2 p=(gl_FragCoord.xy/uS-.5*uR);p.y=-p.y;                          /* CSS pixels from the centre, y down */
+ /* the Moon: from the icon's crescent (centre, small) to its place above the horizon */
+ float mk=eio((t-.12)/1.15);
+ float r=mix(33.,uRm,mk);vec2 mc=vec2(0.,mix(0.,uMy,mk));
+ /* the way out: the camera flies into the Moon */
+ float x2=uX*uX;p=mc+(p-mc)/(1.+x2*7.);
+ /* the camera: a dolly back while the stars rush past, then still */
+ float warp=1.-eo((t-.05)/1.05);float zoom=mix(1.55,1.,eo(t/1.5));
+ vec2 sp=p*zoom+vec2(0.,t*-4.);
+ /* sky: deep blue at the top, violet toward the horizon, a faint moving nebula */
+ vec3 col=mix(vec3(.010,.014,.040),vec3(.035,.030,.090),cl((p.y+uR.y*.5)/uR.y));
+ float nb=fbm(sp/250.+vec2(t*.02,0.))*fbm(sp/120.+vec2(3.1,1.7));
+ col+=vec3(.20,.13,.42)*nb*nb*.55+vec3(.05,.12,.28)*smoothstep(.25,.7,nb)*.35;
+ /* stars: streaks toward the middle while the camera rushes, then still and twinkling */
+ float st=0.;
+ if(warp>.01){for(int k=0;k<6;k++){st+=stars(sp*(1.-warp*.055*float(k)));}st/=mix(1.,4.2,cl(warp*1.6));}
+ else st=stars(sp);
+ col+=vec3(.82,.88,1.)*st*mix(1.,1.6,warp);
+ /* the Earth: a huge circle rising from below */
+ float R=max(uR.x,uR.y)*1.9;
+ float hy=mix(uR.y*.5+90.,uHy,eio((t-.22)/1.3));
+ vec2 pc=vec2(0.,hy+R);float d=length(p-pc)-R;
+ vec2 sunP=vec2(0.,hy-1.);
+ /* the Sun breaks over the horizon: a flash, then it settles */
+ float sun=eo((t-.8)/.55)*(1.+1.1*exp(-sq((t-1.5)/.32)));
+ vec2 ds=p-sunP;float ls=length(ds);
+ /* the atmosphere: a thin bright edge and a wider violet haze, brightest near the Sun */
+ float side=.35+.95*exp(-abs(p.x)/(uR.x*.42))*sun;
+ vec3 atm=(exp(-max(d,0.)/14.)*vec3(.42,.68,1.)*1.15+exp(-max(d,0.)/85.)*vec3(.40,.30,.95)*.42)*side;
+ /* light coming over the horizon: rays, a long lens streak, the glow */
+ float up=ss(2.,-14.,p.y-sunP.y);
+ float ang=atan(ds.x,-ds.y);
+ float rays=pow(vn(vec2(ang*9.,t*.35)),4.)*.9+pow(vn(vec2(ang*21.+5.,-t*.25)),6.)*.6;
+ vec3 sky=col+atm*step(0.,d);
+ sky+=sun*(vec3(1.,.86,.64)*exp(-ls/24.)*1.5
+          +vec3(1.,.55,.28)*exp(-length(ds*vec2(.5,1.))/150.)*.38
+          +vec3(.62,.75,1.)*exp(-abs(ds.y)/2.)*exp(-abs(ds.x)/(uR.x*.5))*.95
+          +vec3(1.,.72,.45)*rays*exp(-ls/(uR.y*.26))*up*.2);
+ /* the night side of the Earth: dark, lit only at the rim, a warm spill where the Sun rises, faint city lights */
+ float dd=-d;
+ float de=max(dd,0.);
+ vec3 ground=vec3(.012,.018,.045)+vec3(.30,.50,1.)*exp(-de/9.)*.9*side+vec3(.28,.20,.62)*exp(-de/70.)*.28*side;
+ ground+=vec3(1.,.6,.3)*exp(-length(ds*vec2(.35,1.))/90.)*sun*.45*step(0.,dd);
+ vec2 cf=p/3.;vec2 cg=floor(cf);float city=step(.992,h21(cg+floor(R)))*cl(1.-length(fract(cf)-.5)*2.2)*ss(240.,30.,dd)*smoothstep(8.,30.,dd)*smoothstep(.35,.7,fbm(p/45.));
+ ground+=vec3(1.,.8,.5)*city*.8*eo((t-.9)/.8);
+ col=mix(sky,ground,ss(.8,-.8,d));
+ /* the Moon: the crescent of the app icon, liquid gold, with its dark side faintly lit by the Earth */
+ vec2 q=(p-mc)/r;float lq=length(q);
+ float aa=1.6/r;float disc=ss(aa,-aa,lq-1.);
+ float cut=smoothstep(-aa*2.5,aa*2.5,length(q-vec2(.43,-.38))-.86);
+ float cres=disc*cut;
+ vec3 gold=mix(vec3(1.,.95,.76),vec3(.97,.58,.17),cl(q.y*.55+q.x*.25+.5));
+ gold*=(.9+.2*fbm(q*3.2+4.))*(1.+.55*exp(-max(1.-lq,0.)*9.)*cut);
+ float mv=smoothstep(.06,.34,t);
+ vec3 moon=mix(vec3(.028,.034,.075)*(1.+.5*sun)*(.8+.4*fbm(q*3.+1.))+vec3(.12,.16,.34)*exp(-max(1.-lq,0.)*12.)*.85,gold*(1.08+.12*sin(t*2.2)),cut);
+ col=mix(col,moon,disc*mv*smoothstep(-1.,1.,d));
+ /* the Moon's glow */
+ float gl=exp(-max(lq-1.,0.)*3.2)*(1.-disc)*mv;
+ col+=vec3(1.,.74,.38)*gl*.42+vec3(.55,.42,1.)*exp(-max(lq-1.,0.)*.9)*(1.-disc)*mv*.10;
+ /* the eclipse ring flashes and spreads */
+ float tr=t-1.62;
+ if(tr>0.){float rr=r*(1.18+tr*1.25);float rg=exp(-sq((length(p-mc)-rr)/(1.6+tr*9.)))*exp(-tr*2.4);
+  col+=vec3(1.,.9,.72)*rg*1.6;}
+ /* the little four-pointed star by the crescent's tip */
+ vec2 sx=p-(mc+vec2(1.02,-1.08)*r);float sk=eo((t-1.68)/.35)*(.75+.25*sin(t*5.));
+ float spark=exp(-abs(sx.x)*.7)*exp(-abs(sx.y)*.09)+exp(-abs(sx.y)*.7)*exp(-abs(sx.x)*.09)+exp(-length(sx)*.35)*.8;
+ col+=vec3(1.,.95,.85)*spark*sk*.9;
+ /* the way out: brighter and warmer as we fly in */
+ col+=vec3(1.,.86,.66)*smoothstep(.35,1.,uX)*.55;
+ /* a soft vignette, filmic tone, a touch of dither so the gradients never band */
+ col*=1.-.32*pow(length(p/uR),2.2);
+ col=1.-exp(-col*1.35);
+ col+=(h21(gl_FragCoord.xy+fract(t*7.3)*91.)-.5)/180.;
+ /* it starts as the launch screen's flat colour, so there is no jump */
+ col=mix(vec3(7.,11.,22.)/255.,col,smoothstep(0.,.28,t));
+ gl_FragColor=vec4(col,1.);}`;
 
     function workerMain() {
-        let gl = null, prog = null, U = {}, vw = 0, vh = 0, dpr = 1, W = 0, H = 0, N = 0;
-        let t0 = 0, last = 0, tJump = 0, exitAt = 0, running = false, done = false, hic = 0, slowRun = 0;
+        let gl = null, U = {}, vw = 0, vh = 0, dpr = 1, W = 0, H = 0, scl = 1, weak = false;
+        let t0 = 0, last = 0, tJump = 0, exitAt = 0, running = false, done = false, hic = 0, slowRun = 0, lagRun = 0;
         const say = (k, x) => self.postMessage(Object.assign({ k }, x || {}));
         const tick = self.requestAnimationFrame ? (f) => self.requestAnimationFrame(f) : (f) => setTimeout(() => f(performance.now()), 16);
-
-        /* the icon, read pixel by pixel: every spark starts on a pixel of it, in its colour */
-        async function iconPixels(src, size) {
-            const r = await fetch(src); const bm = await createImageBitmap(await r.blob());
-            const G = 96, c = new OffscreenCanvas(G, G), x = c.getContext('2d'); x.drawImage(bm, 0, 0, G, G);
-            const d = x.getImageData(0, 0, G, G).data, out = [];
-            for (let j = 0; j < G; j++) for (let i = 0; i < G; i++) { const o = (j * G + i) * 4; if (d[o + 3] > 200) out.push([(i + .5) / G - .5, (j + .5) / G - .5, d[o] / 255, d[o + 1] / 255, d[o + 2] / 255]); }
-            return { px: out, cell: size / G };
-        }
-        /* the crescent of the app icon (two circles), its bright rim, the eclipse ring and the little star */
-        function targets(n, rm) {
-            const R = 1, cx = .43, cy = -.38, cr = .86;   // the cut-out circle, in crescent radii (from the icon)
-            const inside = (x, y) => x * x + y * y < R * R && (x - cx) * (x - cx) + (y - cy) * (y - cy) > cr * cr;
-            const out = new Float32Array(n * 3); let k = 0, guard = 0;
-            const put = (x, y, kind) => { out[k * 3] = x * rm; out[k * 3 + 1] = y * rm; out[k * 3 + 2] = kind; k++; };
-            const nBody = Math.round(n * .58), nRim = Math.round(n * .14), nStar = Math.round(n * .04);
-            while (k < nBody && guard++ < n * 60) { const x = Math.random() * 2 - 1, y = Math.random() * 2 - 1; if (inside(x, y)) put(x, y, 0); }
-            while (k < nBody + nRim && guard++ < n * 120) { const a = Math.random() * 6.2832, x = Math.cos(a) * .985, y = Math.sin(a) * .985; if (inside(x, y)) put(x, y, 1); }
-            const sx = 1.02, sy = -1.08;   // the four-pointed star by the crescent tip
-            while (k < nBody + nRim + nStar) { const a = Math.random() * 6.2832, arm = Math.pow(Math.random(), 2.2) * .3, w = Math.abs(Math.cos(a * 2)); const r = arm * Math.pow(w, 5) + Math.random() * .03; put(sx + Math.cos(a) * r, sy + Math.sin(a) * r, 3); }
-            while (k < n) { const a = Math.random() * 6.2832, r = 1.28 + Math.pow(Math.random(), 2) * .55; put(Math.cos(a) * r, Math.sin(a) * r * .97, 2); }
-            for (let i = n - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; for (let c = 0; c < 3; c++) { const t = out[i * 3 + c]; out[i * 3 + c] = out[j * 3 + c]; out[j * 3 + c] = t; } }
-            return out;
-        }
-        function build(ic, lay) {
+        let canvas = null;
+        function build() {
             const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
-            prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
-            ['aI', 'aC', 'aG', 'aR', 'aQ'].forEach((n, i) => gl.bindAttribLocation(prog, i, n));
-            gl.linkProgram(prog); if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+            const prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
+            gl.bindAttribLocation(prog, 0, 'aP'); gl.linkProgram(prog);
+            if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
             gl.useProgram(prog);
-            ['uT', 'uX', 'uRm', 'uGal', 'uV', 'uM'].forEach((n) => U[n] = gl.getUniformLocation(prog, n));
-            const tg = targets(N, lay.rm), F = 12, data = new Float32Array(N * 4 * F), qd = new Float32Array(N * 8), idx = new Uint16Array(N * 6);
-            const Q = [-1, -1, 1, -1, 1, 1, -1, 1];
-            for (let i = 0; i < N; i++) {
-                const p = ic.px[(Math.random() * ic.px.length) | 0], j = () => (Math.random() - .5) * ic.cell;
-                const one = [p[0] * lay.ico + j(), p[1] * lay.ico + j(), p[2], p[3], p[4], tg[i * 3], tg[i * 3 + 1], tg[i * 3 + 2], Math.random(), Math.random(), Math.random(), Math.random()];
-                for (let q = 0; q < 4; q++) data.set(one, (i * 4 + q) * F);
-                qd.set(Q, i * 8);
-                const b = i * 4; idx.set([b, b + 1, b + 2, b, b + 2, b + 3], i * 6);
-            }
-            const S = F * 4, vb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
-            gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, S, 0);    // aI: where on the icon
-            gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, S, 8);    // aC: its colour
-            gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 3, gl.FLOAT, false, S, 20);   // aG: its place in the final picture
-            gl.enableVertexAttribArray(3); gl.vertexAttribPointer(3, 4, gl.FLOAT, false, S, 32);   // aR: its own random numbers
-            const qb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, qb); gl.bufferData(gl.ARRAY_BUFFER, qd, gl.STATIC_DRAW);
-            gl.enableVertexAttribArray(4); gl.vertexAttribPointer(4, 2, gl.FLOAT, false, 8, 0);    // aQ: which corner of its little quad
-            const ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx, gl.STATIC_DRAW);
-            gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.clearColor(7 / 255, 11 / 255, 22 / 255, 1);
-            gl.uniform1f(U.uRm, lay.rm); gl.uniform1f(U.uGal, lay.gal); rm0 = lay.rm; gal0 = lay.gal;
+            ['uT', 'uX', 'uRm', 'uMy', 'uHy', 'uS', 'uQ', 'uR'].forEach((n) => U[n] = gl.getUniformLocation(prog, n));
+            const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);   // one triangle covers the screen
+            gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+            gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
+            gl.uniform1f(U.uQ, weak ? 3 : 4);
         }
-        let rm0 = 0, gal0 = 0;   // the crescent is built at this size; a turned screen keeps it and only re-centres
-        function resize(cv) {
-            const lay = layout(vw, vh), sc = Math.min(dpr, 2, Math.sqrt(2.6e6 / Math.max(1, vw * vh)));
+        /* soft light needs few pixels: at most ~1.3 million (less on a weak phone), never above the screen's own */
+        function resize() {
+            const lay = layout(vw, vh);
+            const sc = Math.min(dpr, 1.6, Math.sqrt((weak ? .75e6 : 1.3e6) / Math.max(1, vw * vh))) * scl;
             const w = Math.max(1, Math.round(vw * sc)), h = Math.max(1, Math.round(vh * sc));
-            if (w !== W || h !== H) { W = w; H = h; cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); }
-            gl.uniform2f(U.uV, vw, vh); gl.uniform2f(U.uM, 0, lay.my); gl.uniform1f(U.uRm, rm0 || lay.rm); gl.uniform1f(U.uGal, gal0 || lay.gal);
+            if (w !== W || h !== H) { W = w; H = h; canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); }
+            gl.uniform2f(U.uR, vw, vh); gl.uniform1f(U.uS, w / Math.max(1, vw));
+            gl.uniform1f(U.uRm, lay.rm); gl.uniform1f(U.uMy, lay.my); gl.uniform1f(U.uHy, lay.hy);
         }
-        let canvas = null, quick = false;
-        const draw = (t, x) => { gl.uniform1f(U.uT, t); gl.uniform1f(U.uX, x); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawElements(gl.TRIANGLES, N * 6, gl.UNSIGNED_SHORT, 0); };
+        const draw = (t, x) => { gl.uniform1f(U.uT, t); gl.uniform1f(U.uX, x); gl.drawArrays(gl.TRIANGLES, 0, 3); };
         const frame = (now) => {
             if (done) return;
             if (!running) { tick(frame); return; }
@@ -174,32 +169,30 @@ void main(){
             else if (now - last < 15.5) { tick(frame); return; }      // at most 60 frames a second
             const dt = now - last; last = now;
             if (dt > 220 && hic < 6) { hic++; t0 += dt - 33; }         // one busy moment pauses instead of jumping
-            if (dt > 120) { if (++slowRun >= 10) { say('slow'); } } else slowRun = 0;
-            let t = (now - t0) / 1000 * SP + tJump;
-            let x = 0; if (exitAt) { x = Math.min(1, (now - exitAt) / (T_EXIT * 1000)); }
+            if (dt > 120) { if (++slowRun >= 10) say('slow'); } else slowRun = 0;
+            /* a phone that keeps missing frames gets fewer pixels (twice at most) */
+            if (dt > 40) { if (++lagRun >= 6 && scl > .5) { scl *= .72; lagRun = 0; W = 0; resize(); } } else lagRun = Math.max(0, lagRun - 1);
+            const t = (now - t0) / 1000 + tJump;
+            const x = exitAt ? Math.min(1, (now - exitAt) / (T_EXIT * 1000)) : 0;
             if (gl.isContextLost()) { say('fail'); done = true; return; }
             draw(t, x);
             if (x >= 1) { done = true; say('gone'); return; }
             tick(frame);
         };
-        self.onmessage = async (e) => {
+        self.onmessage = (e) => {
             const m = e.data || {};
             try {
                 if (m.k === 'init') {
-                    vw = m.vw; vh = m.vh; dpr = m.dpr || 1; quick = !!m.quick; canvas = m.cv;
-                    N = m.n;
+                    vw = m.vw; vh = m.vh; dpr = m.dpr || 1; weak = !!m.weak; canvas = m.cv;
                     gl = canvas.getContext('webgl', { alpha: false, antialias: false, depth: false, stencil: false, premultipliedAlpha: false, preserveDrawingBuffer: false, powerPreference: 'high-performance', desynchronized: true });
                     if (!gl) return say('fail');
-                    const lay = layout(vw, vh);
-                    const ic = await iconPixels(m.icon, lay.ico);
-                    if (!ic.px.length) return say('fail');
-                    build(ic, lay); resize(canvas);
-                    tJump = quick ? T_QUICK : 0;
+                    build(); resize();
+                    tJump = m.quick ? T_QUICK : 0;
                     draw(tJump, 0);
-                    say('ready'); tick(frame);
+                    tick(() => { say('ready'); tick(frame); });   // 'ready' once the first picture is on screen, so the icon never leaves an empty frame
                 } else if (m.k === 'start') running = true;
-                else if (m.k === 'size' && gl) { vw = m.vw; vh = m.vh; resize(canvas); }
-                else if (m.k === 'skip' && t0) { const now = performance.now(), t = (now - t0) / 1000 * SP + tJump; if (t < T_FORM) tJump += T_FORM + .05 - t; }
+                else if (m.k === 'size' && gl) { vw = m.vw; vh = m.vh; resize(); }
+                else if (m.k === 'skip' && t0) { const t = (performance.now() - t0) / 1000 + tJump; if (t < T_SKIP) tJump += T_SKIP - t; }
                 else if (m.k === 'exit' && !exitAt) exitAt = performance.now();
             } catch (err) { say('fail', { why: String(err && err.message || err).slice(0, 200) }); }
         };
@@ -215,14 +208,17 @@ void main(){
     const SELF = (D.currentScript && D.currentScript.src) || '';
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const quick = root.classList.contains('quick');
-    const icon = root.getAttribute('data-icon') || '';
     let worker = null, started = 0, ended = false, leaving = false, skipAsked = false, skipT = quick ? T_QUICK : 0;
 
-    const lay = layout(innerWidth, innerHeight);
-    root.style.setProperty('--rm', lay.rm + 'px'); root.style.setProperty('--my', lay.my + 'px');
+    const place = () => {
+        const l = layout(innerWidth, innerHeight);
+        root.style.setProperty('--rm', l.rm + 'px'); root.style.setProperty('--my', l.my + 'px'); root.style.setProperty('--hy', l.hy + 'px'); root.style.setProperty('--rs', (l.rm / 72).toFixed(3));
+    };
+    place();
+    addEventListener('resize', place);
 
     const pageReady = () => { try { return typeof window.__lrPageReady === 'function' ? window.__lrPageReady() : D.readyState === 'complete'; } catch (e) { return true; } };
-    const age = () => started ? (performance.now() - started) / 1000 * SP + skipT : 0;
+    const age = () => started ? (performance.now() - started) / 1000 + skipT : 0;
 
     function end() {
         if (ended) return; ended = true;
@@ -235,59 +231,63 @@ void main(){
     function leave() {
         if (leaving || ended) return; leaving = true;
         if (worker) worker.postMessage({ k: 'exit' });
-        root.classList.add('out');
+        root.classList.remove('wait'); root.classList.add('out');
         setTimeout(end, T_EXIT * 1000 + 160);
     }
-    /* leave once the whole show has played (or was skipped) and the app underneath is ready; never later than T_MAX */
+    /* leave once the whole show has played (or was skipped) and the app underneath is ready; never later than T_MAX.
+       If the show is over and the app is still loading, a thin light line at the bottom says it is still working. */
     function watch() {
         if (ended || leaving) return;
-        const t = age();
-        if (started && (t >= T_MIN_EXIT || skipAsked) && pageReady()) return leave();
+        const t = age(), ready = pageReady();
+        if (started && (t >= T_MIN_EXIT || skipAsked) && ready) return leave();
+        if (started && t >= T_MIN_EXIT + .5 && !ready) root.classList.add('wait');
         if (performance.now() > T_MAX * 1000) return leave();
-        setTimeout(watch, 90);
+        setTimeout(watch, 80);
     }
     function go() {
         if (started) return;
         started = performance.now();
-        root.classList.add('go'); if (quick) root.classList.add('q');
+        root.classList.add('go');
         if (worker) worker.postMessage({ k: 'start' });
         watch();
     }
-    /* the calm version: the icon breathes, the ring and the name come in (CSS only) */
+    /* the calm version: the icon rises into place, the ring and the name come in (CSS only) */
     function calm() {
         if (started) return;
         try { if (worker) worker.terminate(); } catch (e) { } worker = null;
         const c = root.querySelector('canvas'); if (c) c.remove();
-        root.classList.add('calm'); skipT = Math.max(skipT, 1.3); go();   // the CSS starts 1.9 s in (--o); stay a little longer so the name is read
+        root.classList.remove('gl'); root.classList.add('calm'); skipT = Math.max(skipT, .9); go();
     }
-    root.addEventListener('pointerdown', () => {
-        if (!started || age() < .8) return;
+    /* a tap or a key: leave now if the app is ready, otherwise jump to the end of the show */
+    function skip() {
+        if (!started || ended || age() < .7) return;
         if (pageReady()) return leave();
-        skipAsked = true; if (worker) worker.postMessage({ k: 'skip' });
-    });
-    D.addEventListener('keydown', function k(e) { if (ended) return D.removeEventListener('keydown', k); if ((e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') && started) { if (pageReady()) leave(); else skipAsked = true; } });
+        skipAsked = true; root.classList.add('skip'); if (worker) worker.postMessage({ k: 'skip' });
+    }
+    root.addEventListener('pointerdown', skip);
+    D.addEventListener('keydown', function k(e) { if (ended) return D.removeEventListener('keydown', k); if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') skip(); });
 
-    function sparks() {
+    function scene() {
         if (!SELF || !window.Worker || !window.OffscreenCanvas || !HTMLCanvasElement.prototype.transferControlToOffscreen) return false;
         const cv = D.createElement('canvas'); cv.className = 'lo-cv'; cv.setAttribute('aria-hidden', 'true');
         let off; try { off = cv.transferControlToOffscreen(); } catch (e) { return false; }
         const w = new Worker(SELF);
         const weak = (navigator.deviceMemory && navigator.deviceMemory <= 3) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
-        const n = Math.min(16000, weak ? 2600 : (Math.min(innerWidth, innerHeight) < 600 ? 4200 : 5600));
         w.onerror = (e) => { if (e && e.preventDefault) e.preventDefault(); calm(); };
         w.onmessage = (e) => {
             const m = e.data || {}; if (ended) return;
             if (m.k === 'ready') { root.classList.add('gl'); go(); }
             else if (m.k === 'fail') { if (m.why) console.warn('[opening]', m.why); if (!started) calm(); else leave(); }
-            else if (m.k === 'slow') { /* a device too slow for the sparks: finish quietly as soon as the app is ready */ skipAsked = true; }
+            else if (m.k === 'slow') { /* a device too slow for the picture: finish quietly as soon as the app is ready */ skipAsked = true; }
             else if (m.k === 'gone') end();
         };
         root.insertBefore(cv, root.firstChild);
-        w.postMessage({ k: 'init', cv: off, vw: innerWidth, vh: innerHeight, dpr: window.devicePixelRatio || 1, n, quick, icon: new URL(icon, location.href).href }, [off]);
+        w.postMessage({ k: 'init', cv: off, vw: innerWidth, vh: innerHeight, dpr: window.devicePixelRatio || 1, weak, quick }, [off]);
         worker = w;
         addEventListener('resize', () => { if (worker) worker.postMessage({ k: 'size', vw: innerWidth, vh: innerHeight }); });
-        setTimeout(() => { if (!started) calm(); }, 2600);   // the sparks never got going: the calm version instead
+        setTimeout(() => { if (!started) calm(); }, 2600);   // the picture never got going: the calm version instead
         return true;
     }
-    if (reduce || !sparks()) calm();
+    let ok = false; if (!reduce) { try { ok = scene(); } catch (e) { ok = false; } }
+    if (!ok) calm();
 })();
