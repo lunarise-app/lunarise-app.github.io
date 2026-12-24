@@ -1284,11 +1284,12 @@ function fit() {
 }
 if (window.visualViewport) { visualViewport.addEventListener('resize', fit); visualViewport.addEventListener('scroll', fit); }
 function leave() { try { speechSynthesis.cancel(); } catch (e) { } try { navigateTo('dashboard'); } catch (e) { } }
-addEventListener('popstate', () => { if (DRAWER && !(history.state && history.state.ltdr)) drawer(false); });
+addEventListener('popstate', () => { if (DRAWER && !(history.state && history.state.ltdr)) drawer(false); try { const pm = root && $('#lt-pm', root); if (pm && !pm.hidden) plus(false); } catch (e) { } });
 D.addEventListener('keydown', (e) => {
     if (!visible() || !root) return;
     if (e.key === 'Escape') {
         const lb = $('.lt-lb', root); if (lb) { lb.remove(); e.stopPropagation(); return; }
+        { const pm = $('#lt-pm', root); if (pm && !pm.hidden) { plus(false); e.stopPropagation(); return; } }
         if ($('.lt-sheet', root)) { closeSheet(); e.stopPropagation(); return; }
         if (VOICE.on) { voiceClose(); e.stopPropagation(); return; }
         if (DOC) { docClose(); e.stopPropagation(); return; }
