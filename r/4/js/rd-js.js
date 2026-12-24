@@ -22,8 +22,10 @@
         on('#view-certificates .ce-back') + '{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;border:0!important}' +
         on('>main') + '{padding-top:calc(64px + env(safe-area-inset-top,0px))!important}' +
         '#rd-bar{position:fixed;left:0;right:0;top:0;z-index:45;display:none;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) 10px max(14px,env(safe-area-inset-left,0px));' +
-        'background:linear-gradient(180deg,rgba(8,10,22,.78),rgba(8,10,22,.52));-webkit-backdrop-filter:saturate(1.6) blur(22px);backdrop-filter:saturate(1.6) blur(22px);border-bottom:1px solid transparent;transition-property:background-color,border-color,box-shadow;transition-duration:.25s;transition-timing-function:ease-out;color:#f4f5fb;font-family:inherit}' +
-        '#rd-bar.sc{border-bottom-color:rgba(255,255,255,.08);box-shadow:0 8px 24px -12px rgba(0,0,0,.6)}' +
+        'background:none;color:#f4f5fb;font-family:inherit;isolation:isolate}' +
+        /* no box behind the title: at the top the bar is clear; once the page scrolls a soft fade with no hard edge keeps the title readable */
+        '#rd-bar::before{content:"";position:absolute;left:0;right:0;top:0;bottom:-26px;z-index:-1;pointer-events:none;opacity:0;transition:opacity .25s ease-out;background:linear-gradient(180deg,rgba(8,10,22,.94) 0%,rgba(8,10,22,.82) 55%,rgba(8,10,22,0) 100%)}' +
+        '#rd-bar.sc::before{opacity:1}' +
         SEL.map((b) => b + ' #rd-bar').join(',') + '{display:flex}' +
         '#rd-bar .rd-b{flex:none;width:40px;height:40px;margin:0;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.07);color:inherit;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent;transition-property:transform,background-color;transition-duration:.15s;transition-timing-function:ease-out}' +
         '#rd-bar .rd-b:active{transform:scale(.92);background:rgba(255,255,255,.14)}#rd-bar .rd-b svg{width:20px;height:20px;margin-left:-2px}' +
@@ -31,12 +33,12 @@
         '#rd-bar .rd-t{min-width:0;flex:1;display:flex;flex-direction:column;line-height:1.15}' +
         '#rd-bar .rd-t b{font-size:17px;font-weight:750;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
         '#rd-bar .rd-t span{font-size:12px;opacity:.62;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}' +
-        'html.lm #rd-bar,html.light #rd-bar{background:linear-gradient(180deg,rgba(255,255,255,.86),rgba(255,255,255,.66));color:#141627}' +
-        'html.lm #rd-bar.sc,html.light #rd-bar.sc{border-bottom-color:rgba(20,22,39,.08);box-shadow:0 8px 24px -14px rgba(20,22,39,.25)}' +
+        'html.lm #rd-bar,html.light #rd-bar{color:#141627}' +
+        'html.lm #rd-bar::before,html.light #rd-bar::before{background:linear-gradient(180deg,rgba(255,255,255,.96) 0%,rgba(255,255,255,.86) 55%,rgba(255,255,255,0) 100%)}' +
         'html.lm #rd-bar .rd-b,html.light #rd-bar .rd-b{border-color:rgba(20,22,39,.1);background:rgba(20,22,39,.05)}' +
-        'html.lite #rd-bar{background:rgba(9,11,24,.95)}html.lite.lm #rd-bar,html.lite.light #rd-bar{background:rgba(255,255,255,.96)}' +
+
         '@media (min-width:1024px){#rd-bar{padding-left:max(24px,calc((100vw - 1240px)/2));padding-right:max(24px,calc((100vw - 1240px)/2))}}' +
-        '@media (prefers-reduced-motion:reduce){#rd-bar,#rd-bar .rd-b{transition:none}}';
+        '@media (prefers-reduced-motion:reduce){#rd-bar::before,#rd-bar .rd-b{transition:none}}';
     D.head.appendChild(css);
 
     let BAR = null, last = '';
