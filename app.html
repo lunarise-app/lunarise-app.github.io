@@ -162,79 +162,54 @@ html[data-dev=tablet] main{padding:24px 28px 48px!important;max-width:1400px!imp
 @media (max-height:680px){#dv-rail:not(.open) .dv-main [data-v=games]{display:none}}
 </style>
     <!--open:head--><style id="open-css" data-th-skip>
-/* ===== LunaRise opening "Aurora": a line of light draws the icon, the icon develops from its Moon, the Moon rises into a night of northern lights over a mirror lake, waxes full inside a ring of letters, and the name appears (js/open-js.js) ===== */
+/* ===== LunaRise opening "Planetrise": the icon appears like glass, we fly into it, its horizon becomes a planet, the sun rises behind it, the name appears (js/open-js.js) ===== */
 #lr-open{display:none}
-html.lr-open-on #lr-open{display:block;position:fixed;inset:0;z-index:2147482000;background:#03070d;overflow:hidden;contain:strict;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;transition:opacity .5s cubic-bezier(.4,0,.2,1) .1s;--o:0s;--rs:1;--e-out:cubic-bezier(.16,1,.3,1);--e-io:cubic-bezier(.76,0,.24,1);--e-in:cubic-bezier(.55,0,.85,.3)}
+html.lr-open-on #lr-open{display:block;position:fixed;inset:0;z-index:2147482000;background:#03070d;overflow:hidden;contain:strict;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;transition:opacity .55s cubic-bezier(.4,0,.2,1) .08s;--o:0s;--k:240px;--oy:0px;--wy:120px;--e-out:cubic-bezier(.16,1,.3,1);--e-io:cubic-bezier(.76,0,.24,1)}
 html.lr-open-on,html.lr-open-on body{overflow:hidden!important}
-html.lr-open-on #lr-open.quick{--o:1.6s}
-/* the night itself is drawn by the worker; it fades up behind the icon as the logo moment ends */
+html.lr-open-on #lr-open.quick{--o:1.55s}
+/* the picture is drawn by the worker; it takes over from the icon on the very frame the flight begins */
 #lr-open .lo-cv{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0}
-#lr-open.go .lo-cv{animation:loFade .3s linear calc(.92s - var(--o)) both}
-/* 1 · the logo: the same picture, size and place as the phone's launch screen */
-#lr-open .lo-glow{position:absolute;left:50%;top:50%;width:460px;height:460px;margin:-230px 0 0 -230px;border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(circle,rgba(45,212,191,.30) 0,rgba(139,92,246,.18) 32%,rgba(244,114,182,.06) 50%,transparent 68%)}
-#lr-open.go .lo-glow{animation:loGlow 1.7s var(--e-out) calc(.1s - var(--o)) both}
-/* a line of light draws the icon's frame, a bright comet running ahead of it; then the frame rings out */
-#lr-open .lo-edge{position:absolute;z-index:2;left:50%;top:50%;width:168px;height:168px;margin:-84px 0 0 -84px;pointer-events:none;overflow:visible}
-#lr-open .lo-edge rect{fill:none;stroke-linecap:round}
-#lr-open .lo-edge .ln{stroke:url(#lo-gr);stroke-width:1.8;stroke-dasharray:574;stroke-dashoffset:574;filter:drop-shadow(0 0 5px rgba(94,234,212,.7))}
-#lr-open .lo-edge .hd{stroke:#fff;stroke-width:2.6;stroke-dasharray:46 528;stroke-dashoffset:46;opacity:0;filter:drop-shadow(0 0 6px #a7f3d0) drop-shadow(0 0 14px rgba(167,139,250,.9))}
-#lr-open.go .lo-edge{animation:loRing .35s var(--e-out) calc(1.1s - var(--o)) both}
-#lr-open.go .lo-edge .ln{animation:loDraw .6s cubic-bezier(.45,0,.2,1) calc(.04s - var(--o)) both}
-#lr-open.go .lo-edge .hd{animation:loHead .6s cubic-bezier(.45,0,.2,1) calc(.04s - var(--o)) both}
-/* the icon develops inside the frame, opening out from its Moon */
-#lr-open .lo-ico{position:absolute;z-index:3;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:32px;overflow:hidden;background:center/100% 100% no-repeat;clip-path:circle(0 at 50% 43%);will-change:transform,opacity,clip-path}
-#lr-open.go .lo-ico{box-shadow:0 18px 60px -14px rgba(45,212,191,.45),0 0 0 1px rgba(255,255,255,.07);animation:loDev .62s var(--e-out) calc(.42s - var(--o)) both,loIcoOut .42s var(--e-in) calc(1.12s - var(--o)) forwards}
-#lr-open .lo-tw{position:absolute;z-index:4;left:calc(50% + 39px);top:calc(50% - 41px);width:0;height:0;pointer-events:none;opacity:0}
-#lr-open .lo-tw::before,#lr-open .lo-tw::after{content:"";position:absolute;left:-24px;top:-1px;width:48px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#fff 50%,transparent);box-shadow:0 0 10px 2px rgba(167,243,208,.7)}
-#lr-open .lo-tw::after{transform:rotate(90deg)}
-#lr-open.go .lo-tw{animation:loTw .6s var(--e-out) calc(.84s - var(--o)) both}
-/* 3 · the letters of the alphabet circle the Moon, then are drawn into it */
-#lr-open .lo-rw{position:absolute;z-index:2;inset:0;pointer-events:none;perspective:900px;perspective-origin:50% calc(50% + var(--my));-webkit-mask-image:linear-gradient(90deg,transparent calc(50% - var(--rm)*1.95),#000 calc(50% - var(--rm)*1.25),#000 calc(50% + var(--rm)*1.25),transparent calc(50% + var(--rm)*1.95));mask-image:linear-gradient(90deg,transparent calc(50% - var(--rm)*1.95),#000 calc(50% - var(--rm)*1.25),#000 calc(50% + var(--rm)*1.25),transparent calc(50% + var(--rm)*1.95))}
-#lr-open .lo-ring{position:absolute;left:50%;top:calc(50% + var(--my));width:0;height:0;transform-style:preserve-3d;transform:rotateX(-16deg) rotateZ(-9deg) scale(.55)}
-#lr-open .lo-ring b{position:absolute;left:0;top:0;transform-style:preserve-3d}
-#lr-open .lo-ring span{position:absolute;left:0;top:0;width:1em;margin:-.62em 0 0 -.5em;text-align:center;font:700 calc(var(--rm)*.32)/1.2 Outfit,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#7ff5c8;text-shadow:0 0 10px rgba(45,212,191,.85),0 0 1px #e6fffa;backface-visibility:hidden;-webkit-backface-visibility:hidden;opacity:0;transform:rotateY(var(--a)) translateZ(calc(var(--rm)*1.75))}
-#lr-open.go .lo-ring{animation:loRingS .95s cubic-bezier(.45,0,.2,1) calc(1.83s - var(--o)) both}
-#lr-open.go .lo-ring b{animation:loSpin .95s linear calc(1.83s - var(--o)) both}
-#lr-open.go .lo-ring span{animation:loRingA .95s linear calc(1.83s - var(--o)) both}
-/* the calm version (old phones, "reduce motion"): the same logo moment, then a still aurora and lake, and the icon rises into the Moon's place */
-#lr-open.calm::before{content:"";position:absolute;inset:0;opacity:0;background:radial-gradient(70% 30% at 30% 22%,rgba(45,212,191,.28),transparent 70%),radial-gradient(60% 26% at 72% 16%,rgba(139,92,246,.26),transparent 70%),radial-gradient(50% 20% at 55% 30%,rgba(244,114,182,.10),transparent 70%),linear-gradient(180deg,#02060c,#061420 calc(50% + var(--hy)),#030a10 calc(50% + var(--hy)),#02060a)}
-#lr-open.calm::after{content:"";position:absolute;left:0;right:0;top:calc(50% + var(--hy));height:1px;background:linear-gradient(90deg,transparent,rgba(153,246,228,.75),transparent);box-shadow:0 0 14px rgba(94,234,212,.5);opacity:0}
-#lr-open.calm .lo-rw{display:none}
-#lr-open.go.calm::before,#lr-open.go.calm::after{animation:loFade .9s ease calc(1s - var(--o)) forwards}
-#lr-open.go.calm .lo-ico{animation:loDev .62s var(--e-out) calc(.42s - var(--o)) both,loCalm .9s var(--e-out) calc(1.12s - var(--o)) forwards}
-/* 4 · the name: aurora green and gold, a line of light under it, then the motto types itself */
-#lr-open .lo-word{position:absolute;z-index:4;left:0;right:0;top:calc(50% + var(--hy) + clamp(18px,3.4vh,34px));padding:0 16px;text-align:center;pointer-events:none;transition:transform .5s cubic-bezier(.4,0,.2,1),filter .5s ease,opacity .34s ease}
-#lr-open .lo-word::before{content:"";position:absolute;z-index:-1;left:50%;top:-30%;width:min(520px,110%);height:170%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(2,7,12,.62),rgba(2,7,12,.3) 60%,transparent);opacity:0}
-#lr-open.go .lo-word::before{animation:loFade .6s ease calc(2.35s - var(--o)) both}
-#lr-open .lo-word b{position:relative;display:table;margin:0 auto;white-space:nowrap;font:800 clamp(44px,calc(var(--rm)*.8),92px)/1.12 Outfit,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:-.02em;filter:drop-shadow(0 6px 24px rgba(0,0,0,.6))}
-#lr-open .lo-word b::after{content:"";position:absolute;left:4%;right:4%;bottom:-.06em;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#5eead4 25%,#c4b5fd 55%,#fcd34d 80%,transparent);box-shadow:0 0 12px rgba(94,234,212,.6);transform:scaleX(0);opacity:0}
-#lr-open.go .lo-word b::after{animation:loLine 1s var(--e-out) calc(2.6s - var(--o)) both}
-#lr-open .lo-word b span{display:inline-block;opacity:0;filter:blur(9px);transform:translateY(.42em) scale(.88);background:linear-gradient(170deg,#f0fdfa 20%,#99f6e4 60%,#5eead4 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-#lr-open .lo-word b span.g{background-image:linear-gradient(100deg,#fff6dc 0%,#fcd34d 30%,#f59e0b 52%,#fff3c4 64%,#fbbf24 100%);background-size:240% 100%;background-position:100% 0}
-#lr-open.go .lo-word b span{animation:loL .7s var(--e-out) calc(2.5s - var(--o) + var(--d)) both}
-#lr-open.go .lo-word b span.g{animation:loL .7s var(--e-out) calc(2.5s - var(--o) + var(--d)) both,loShine .8s cubic-bezier(.4,0,.2,1) calc(2.85s - var(--o)) both}
-#lr-open .lo-word small{display:inline-block;margin-top:clamp(12px,2vh,18px);font:600 clamp(11.5px,calc(var(--rm)*.12),15px)/1.3 "Plus Jakarta Sans",system-ui,-apple-system,Roboto,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:rgba(204,251,241,.8);clip-path:inset(0 100% 0 0)}
-#lr-open.go .lo-word small{animation:loType .6s steps(28,end) calc(2.88s - var(--o)) both}
-/* the show is over but the app is still loading: a thin moving light says it is still working */
+#lr-open.go .lo-cv{animation:loFade .14s linear calc(.78s - var(--o)) both}
+/* a soft light behind the icon while it appears */
+#lr-open .lo-glow{position:absolute;left:50%;top:50%;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(closest-side,rgba(139,124,255,.42),rgba(99,102,241,.16) 55%,transparent)}
+#lr-open.go .lo-glow{animation:loGlow 1.1s var(--e-out) calc(0s - var(--o)) both}
+/* the icon: appears like a pane of glass, a light passes across it, then we fly into it */
+#lr-open .lo-ico{position:absolute;z-index:3;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:32px;overflow:hidden;background:center/100% 100% no-repeat;opacity:0;will-change:transform,opacity,filter}
+#lr-open .lo-ico::after{content:"";position:absolute;inset:-20%;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.5) 48%,rgba(255,255,255,.12) 54%,transparent 62%);transform:translateX(-80%);mix-blend-mode:screen}
+#lr-open.go .lo-ico{box-shadow:0 22px 70px -16px rgba(124,92,255,.65),0 0 0 1px rgba(255,255,255,.08);animation:loIn .72s var(--e-out) calc(0s - var(--o)) both,loDive .26s cubic-bezier(.55,0,.85,.3) calc(.8s - var(--o)) forwards}
+#lr-open.go .lo-ico::after{animation:loSheen .7s cubic-bezier(.4,0,.2,1) calc(.34s - var(--o)) both}
+/* the calm version: the icon lifts over a soft planet glow */
+#lr-open.calm::before{content:"";position:absolute;left:-30%;right:-30%;top:calc(50% + var(--oy) + var(--k) * .32);height:200%;border-radius:50% 50% 0 0/22% 22% 0 0;opacity:0;background:linear-gradient(180deg,#141244,#05060f 30%);box-shadow:0 -2px 0 rgba(167,139,250,.75),0 -10px 40px rgba(139,124,255,.5),0 -40px 120px rgba(94,234,212,.18)}
+#lr-open.calm::after{content:"";position:absolute;inset:0;opacity:0;background:radial-gradient(60% 40% at 50% 30%,rgba(99,102,241,.28),transparent 70%),linear-gradient(180deg,#0b0d2c,#141448 60%,#03070d)}
+#lr-open.go.calm::before,#lr-open.go.calm::after{animation:loFade .9s ease calc(.9s - var(--o)) forwards}
+#lr-open.calm::after{z-index:0}#lr-open.calm::before{z-index:1}
+#lr-open.go.calm .lo-ico{animation:loIn .72s var(--e-out) calc(0s - var(--o)) both,loCalm .9s var(--e-out) calc(1s - var(--o)) forwards}
+/* the name, over the dark planet */
+#lr-open .lo-word{position:absolute;z-index:4;left:0;right:0;top:calc(50% + var(--wy));padding:0 16px;text-align:center;pointer-events:none;transition:transform .5s cubic-bezier(.4,0,.2,1),filter .5s ease,opacity .34s ease}
+#lr-open .lo-word b{position:relative;display:table;margin:0 auto;white-space:nowrap;font:800 clamp(42px,calc(var(--k)*.27),88px)/1.12 Outfit,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:-.02em;filter:drop-shadow(0 8px 26px rgba(0,0,0,.55))}
+#lr-open .lo-word b::after{content:"";position:absolute;left:6%;right:6%;bottom:-.08em;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#a78bfa 25%,#fde68a 60%,transparent);box-shadow:0 0 14px rgba(253,230,138,.55);transform:scaleX(0);opacity:0}
+#lr-open.go .lo-word b::after{animation:loLine .9s var(--e-out) calc(2.75s - var(--o)) both}
+#lr-open .lo-word b span{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(.5em) rotateX(55deg);transform-origin:50% 100%;background:linear-gradient(175deg,#ffffff 15%,#ddd6fe 55%,#a5b4fc 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+#lr-open .lo-word b span.g{background-image:linear-gradient(100deg,#fff7df 0%,#fcd34d 30%,#f59e0b 52%,#fff3c4 64%,#fbbf24 100%);background-size:240% 100%;background-position:100% 0}
+#lr-open.go .lo-word b span{animation:loL .75s var(--e-out) calc(2.42s - var(--o) + var(--d)) both}
+#lr-open.go .lo-word b span.g{animation:loL .75s var(--e-out) calc(2.42s - var(--o) + var(--d)) both,loShine .9s cubic-bezier(.4,0,.2,1) calc(2.8s - var(--o)) both}
+#lr-open .lo-word small{display:inline-block;margin-top:clamp(12px,2vh,18px);font:600 clamp(11.5px,calc(var(--k)*.045),15px)/1.3 "Plus Jakarta Sans",system-ui,-apple-system,Roboto,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:rgba(221,214,254,.82);clip-path:inset(0 100% 0 0)}
+#lr-open.go .lo-word small{animation:loType .6s steps(28,end) calc(2.85s - var(--o)) both}
+#lr-open.calm .lo-word{top:calc(50% + 120px)}
+/* the app is still loading after the show: a thin light line says it is working */
 #lr-open .lo-wait{position:absolute;z-index:4;left:50%;bottom:calc(34px + env(safe-area-inset-bottom));width:120px;height:2px;margin-left:-60px;border-radius:2px;background:rgba(255,255,255,.1);overflow:hidden;opacity:0;transition:opacity .4s ease}
-#lr-open .lo-wait::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:40%;border-radius:inherit;background:linear-gradient(90deg,transparent,#5eead4,transparent);animation:loWait 1.15s cubic-bezier(.4,0,.2,1) infinite}
+#lr-open .lo-wait::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:40%;border-radius:inherit;background:linear-gradient(90deg,transparent,#c4b5fd,#fde68a,transparent);animation:loWait 1.1s ease-in-out infinite}
 #lr-open.wait .lo-wait{opacity:1}
-/* leaving: the scene pushes in (drawn by the worker), the name lifts away, the app is there */
+/* leaving: the picture pushes into the light, the name lifts away */
 #lr-open.out{opacity:0;pointer-events:none}
-#lr-open.out .lo-word{transform:translateY(-14px) scale(1.06);filter:blur(6px);opacity:0}
+#lr-open.out .lo-word{transform:translateY(-16px) scale(1.06);filter:blur(6px);opacity:0}
 #lr-open.out .lo-wait{opacity:0}
 @keyframes loFade{to{opacity:1}}
-@keyframes loGlow{0%{opacity:0;transform:scale(.5)}40%{opacity:1;transform:scale(1)}70%{opacity:.8;transform:scale(1.08)}100%{opacity:0;transform:scale(2.2)}}
-@keyframes loDraw{to{stroke-dashoffset:0}}
-@keyframes loHead{0%{opacity:0;stroke-dashoffset:46}12%{opacity:1}85%{opacity:1}100%{opacity:0;stroke-dashoffset:-528}}
-@keyframes loRing{0%{opacity:1;transform:none}70%{opacity:0}100%{opacity:0;transform:scale(1.25)}}
-@keyframes loDev{0%{clip-path:circle(0 at 50% 43%);transform:scale(.9);filter:blur(4px)}100%{clip-path:circle(75% at 50% 43%);transform:none;filter:none}}
-@keyframes loIcoOut{to{opacity:0;transform:scale(1.05);filter:blur(3px)}}
-@keyframes loTw{0%{opacity:0;transform:scale(0) rotate(0)}45%{opacity:1;transform:scale(1.15) rotate(30deg)}100%{opacity:0;transform:scale(.2) rotate(60deg)}}
-@keyframes loRingS{0%{transform:rotateX(-16deg) rotateZ(-9deg) scale(.55)}28%,68%{transform:rotateX(-16deg) rotateZ(-9deg) scale(1)}100%{transform:rotateX(-16deg) rotateZ(-9deg) scale(.08)}}
-@keyframes loSpin{from{transform:rotateY(70deg)}to{transform:rotateY(-170deg)}}
-@keyframes loRingA{0%{opacity:0}25%,78%{opacity:1}100%{opacity:0}}
-@keyframes loCalm{to{transform:translateY(var(--my)) scale(var(--rs))}}
+@keyframes loGlow{0%{opacity:0;transform:scale(.4)}45%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.8)}}
+@keyframes loIn{0%{opacity:0;transform:scale(.84) translateY(10px);filter:blur(10px)}60%{opacity:1;filter:blur(0)}100%{opacity:1;transform:none;filter:none}}
+@keyframes loSheen{to{transform:translateX(80%)}}
+@keyframes loDive{to{opacity:0;transform:scale(1.7);filter:blur(2px)}}
+@keyframes loCalm{to{transform:translateY(-40px) scale(.9)}}
 @keyframes loLine{0%{transform:scaleX(0);opacity:0}30%{opacity:1}100%{transform:scaleX(1);opacity:.85}}
 @keyframes loL{to{opacity:1;filter:none;transform:none}}
 @keyframes loShine{to{background-position:0 0}}
@@ -247,9 +222,9 @@ var ICON='data:image/webp;base64,UklGRvoUAABXRUJQVlA4WAoAAAAQAAAAKwEAKwEAQUxQSGQ
 h.classList.add('lr-open-on');
 /* the opening is drawn at once, from the first bytes of the page: never a black or white screen */
 var d=document.createElement('div');d.id='lr-open';if(again)d.className='quick';d.setAttribute('role','img');d.setAttribute('aria-label','LunaRise is starting');d.setAttribute('data-icon',ICON);
-d.innerHTML='<div class="lo-glow"></div><svg class="lo-edge" viewBox="0 0 168 168" aria-hidden="true"><defs><linearGradient id="lo-gr" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset=".45" stop-color="#5eead4"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs><rect class="ln" x="9" y="9" width="150" height="150" rx="34"/><rect class="hd" x="9" y="9" width="150" height="150" rx="34"/></svg><div class="lo-rw"><div class="lo-ring"><b><span style="--a:0.0deg">A</span><span style="--a:13.8deg">B</span><span style="--a:27.7deg">C</span><span style="--a:41.5deg">D</span><span style="--a:55.4deg">E</span><span style="--a:69.2deg">F</span><span style="--a:83.1deg">G</span><span style="--a:96.9deg">H</span><span style="--a:110.8deg">I</span><span style="--a:124.6deg">J</span><span style="--a:138.5deg">K</span><span style="--a:152.3deg">L</span><span style="--a:166.2deg">M</span><span style="--a:180.0deg">N</span><span style="--a:193.8deg">O</span><span style="--a:207.7deg">P</span><span style="--a:221.5deg">Q</span><span style="--a:235.4deg">R</span><span style="--a:249.2deg">S</span><span style="--a:263.1deg">T</span><span style="--a:276.9deg">U</span><span style="--a:290.8deg">V</span><span style="--a:304.6deg">W</span><span style="--a:318.5deg">X</span><span style="--a:332.3deg">Y</span><span style="--a:346.2deg">Z</span></b></div></div><div class="lo-ico"></div><div class="lo-tw"></div><div class="lo-word" aria-hidden="true"><b><span style="--d:0.00s">L</span><span style="--d:0.06s">u</span><span style="--d:0.11s">n</span><span style="--d:0.17s">a</span><span class="g" style="--d:0.22s">R</span><span class="g" style="--d:0.28s">i</span><span class="g" style="--d:0.33s">s</span><span class="g" style="--d:0.39s">e</span></b><small>Learn English · IELTS · CEFR</small></div><div class="lo-wait"></div>';
+d.innerHTML='<div class="lo-glow"></div><div class="lo-ico"></div><div class="lo-word"><b><span style="--d:0.00s">L</span><span style="--d:0.06s">u</span><span style="--d:0.11s">n</span><span style="--d:0.17s">a</span><span class="g" style="--d:0.22s">R</span><span class="g" style="--d:0.28s">i</span><span class="g" style="--d:0.33s">s</span><span class="g" style="--d:0.39s">e</span></b><small>Learn English · IELTS · CEFR</small></div><div class="lo-wait"></div>';
 d.querySelector('.lo-ico').style.backgroundImage='url('+ICON+')';h.appendChild(d);
-var sc=document.createElement('script');sc.id='open-js';sc.async=true;sc.src='js/open-js.js?v=7ec9d15078';var bail=function(){var o=document.getElementById('lr-open');if(o)o.remove();document.documentElement.classList.remove('lr-open-on');try{window.dispatchEvent(new Event('lr:open-done'))}catch(x){}};sc.onerror=bail;setTimeout(function(){if(document.getElementById('lr-open')&&!window.__lrOpenRun)bail()},9000);setTimeout(function(){if(document.getElementById('lr-open'))bail()},20000);document.head.appendChild(sc);}catch(e){}})();</script><script id="lr-guard">(function(){
+var sc=document.createElement('script');sc.id='open-js';sc.async=true;sc.src='js/open-js.js?v=008c9a7ad5';var bail=function(){var o=document.getElementById('lr-open');if(o)o.remove();document.documentElement.classList.remove('lr-open-on');try{window.dispatchEvent(new Event('lr:open-done'))}catch(x){}};sc.onerror=bail;setTimeout(function(){if(document.getElementById('lr-open')&&!window.__lrOpenRun)bail()},9000);setTimeout(function(){if(document.getElementById('lr-open'))bail()},20000);document.head.appendChild(sc);}catch(e){}})();</script><script id="lr-guard">(function(){
 var H=document.documentElement,D=document,t0=Date.now(),shown=0;
 function ready(){try{return typeof window.navigateTo==='function'&&D.readyState!=='loading'&&D.body&&D.body.children.length>3}catch(e){return false}}
 function wipe(){try{if('serviceWorker' in navigator)navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister()})});if(window.caches)caches.keys().then(function(k){k.forEach(function(n){if(/^lr-(code|pages|keep)-/.test(n))caches.delete(n)})})}catch(e){}}
