@@ -1495,8 +1495,18 @@
         function certReset() { cert.set = 0; cert.qi = 0; cert.ans = {}; cert.checked = false; cert.recText = ''; }
         function certTop() { try { window.LRGL && LRGL.busy(700); } catch (e) { } window.scrollTo(0, 0); }   // jump, not glide: a smooth scroll over freshly drawn cards stutters on tablets
         /* every step into Exams (exam, then skill) is a history step, so the phone's Back walks back the same way as the on-screen Back */
-        function certDepth() { return (cert.exam ? 1 : 0) + (cert.skill ? 1 : 0); }
-        function certPush() { try { const st = history.state || {}, d = certDepth(); if (d > (st.ce || 0)) history.pushState(Object.assign({}, st, { ce: d, i: (st.i || 0) + 1 }), ''); } catch (e) { } }
+        /* inner steps count too (a Notes topic or recording, a Shadowing video, a running Reading or Listening mock), so Back walks out one step at a time */
+        function certDepth() {
+            let d = (cert.exam ? 1 : 0) + (cert.skill ? 1 : 0);
+            try {
+                if (cert.exam === 'notes' && window.NT && NT.depth) d += NT.depth();
+                else if (cert.skill === 'shadowing' && sh.stage !== 'menu') d += 1;
+                else if (cert.skill === 'reading' && rd.stage !== 'menu') d += 1;
+                else if (cert.skill === 'listening' && lx.stage !== 'menu') d += 1;
+            } catch (e) { }
+            return d;
+        }
+        function certPush() { try { const v = document.getElementById('view-certificates'); if (!v || v.classList.contains('hidden')) return; const st = history.state || {}, d = certDepth(); if (st.v && st.v !== 'certificates') return; if (d > (st.ce || 0)) history.pushState(Object.assign({}, st, { ce: d, i: (st.i || 0) + 1 }), ''); } catch (e) { } }
         addEventListener('popstate', () => {
             try {
                 const st = history.state || {}; if (st.v && st.v !== 'certificates') return;
@@ -1530,6 +1540,7 @@
             const root = ce('cert-root'); if (!root) return;
             root.innerHTML = !cert.exam ? certHome() : cert.exam === 'notes' && window.NT ? NT.html() : !cert.skill ? certExamScreen() : ({ reading: certRead, listening: certListen, writing: certWrite, speaking: certSpeak, shadowing: certShadow })[cert.skill]();
             if (cert.exam === 'notes' && window.NT) NT.after();
+            certPush();
             if (cert.skill === 'writing') certWrCount();
             if (cert.skill === 'speaking' && !cert.luClassic && typeof lunaMount === 'function') lunaMount();
             else if (typeof vxHide === 'function') vxHide();

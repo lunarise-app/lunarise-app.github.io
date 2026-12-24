@@ -606,7 +606,8 @@
     }
 
     /* ---------- navigation ---------- */
-    function render() { const root = $('cert-root'); if (!root) return; root.innerHTML = html(); after(); }
+    function render() { const root = $('cert-root'); if (!root) return; root.innerHTML = html(); after(); try { certPush(); } catch (e) { } }
+    const depth = () => ({ topic: 1, item: 2, result: 3 })[S.v] || 0;
     function html() { return S.v === 'topic' ? vTopic() : S.v === 'item' ? vItem() : S.v === 'result' && S.res ? vResult() : vHome(); }
     function after() {
         paintPP(); paintNow(); lastHi = -1;
@@ -634,5 +635,5 @@
     document.addEventListener('click', (e) => { const w = e.target.closest && e.target.closest('#cert-root .ntk-w'); if (w) wordTap(w); });
 
     function doneText() { const L = LOG(), n = D.items.filter((i) => L[i.id]).length; return n ? n + ' of ' + D.items.length + ' recordings done' : D.items.length + ' recordings · ' + D.topics.length + ' topics'; }
-    window.NT = { counts: () => D.items.length + ' recordings · ' + D.topics.length + ' topics', _zip: () => zipIndex(), _merge: merge, doneText, open, html, after, back, stop, topic, item, toggle, play, pause, seekBy, again, speed, sentMode, check, retry, follow, typed, keys, clear, coach: () => coach(), word: wordTap, setLang, say, hear, closeSheet: () => closeSheet(), saveMissed, saveOne, sheetSave, _miss: missWords, waveKey, _S: S, _D: D, _canon: canon, _align: align };
+    window.NT = { depth, counts: () => D.items.length + ' recordings · ' + D.topics.length + ' topics', _zip: () => zipIndex(), _merge: merge, doneText, open, html, after, back, stop, topic, item, toggle, play, pause, seekBy, again, speed, sentMode, check, retry, follow, typed, keys, clear, coach: () => coach(), word: wordTap, setLang, say, hear, closeSheet: () => closeSheet(), saveMissed, saveOne, sheetSave, _miss: missWords, waveKey, _S: S, _D: D, _canon: canon, _align: align };
 })();

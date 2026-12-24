@@ -131,7 +131,12 @@
     function busy() {
         var H = D.documentElement;
         if (/o3-open|lrc-full|lt-full|dz-full|a4-open|ax-open|lr-banned/.test(H.className)) return true;
-        return !!D.querySelector('#modal-onboarding:not(.hidden), .lrn.in, #lr-ctlmsg, #adm4, #ax5, .modal-backdrop-x:not(.hidden)');
+        if (D.querySelector('#modal-onboarding:not(.hidden), .lrn.in, #lr-ctlmsg, #adm4, #ax5, .modal-backdrop-x:not(.hidden)')) return true;
+        /* ask only on the Hub with nothing over it: never in the middle of a lesson, quiz, book or game */
+        var hub = D.getElementById('view-dashboard'); if (!hub || hub.classList.contains('hidden')) return true;
+        var e = D.elementFromPoint(innerWidth / 2, innerHeight * .45);
+        for (; e && e !== D.body && e !== H; e = e.parentElement) { var cs = getComputedStyle(e); if (cs.position === 'fixed' && (parseInt(cs.zIndex, 10) || 0) >= 50 && !e.classList.contains('n2-bot')) return true; }
+        return false;
     }
     function askSex() {
         var u; try { u = state.user; } catch (e) { return; }
