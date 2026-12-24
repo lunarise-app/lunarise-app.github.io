@@ -236,6 +236,7 @@ const CSS = `
  color:var(--tx);position:relative;display:flex;flex-direction:column;min-height:70vh;background:radial-gradient(120% 60% at 80% -10%,rgba(233,184,114,.13),transparent 60%),radial-gradient(90% 50% at -10% 30%,rgba(95,212,196,.09),transparent 60%),linear-gradient(180deg,#0b0f15,#07090d);border-radius:22px;overflow:hidden;font-size:15px;-webkit-tap-highlight-color:transparent}
 html.dz-full,html.dz-full body{overflow:hidden!important;overscroll-behavior:none}
 html.dz-full #srs-chip,html.dz-full #lr-resume,html.dz-full body>nav{display:none!important}
+html.dz-full .mwfc,html.dz-full .mw{z-index:440}
 html.dz-full #dz{position:fixed;left:0;right:0;top:var(--dz-top,0px);height:var(--dz-h,100dvh);z-index:420;border-radius:0;min-height:0}
 #dz input,#dz textarea{background:transparent!important;border:0!important;box-shadow:none!important;outline:0!important;padding:0;border-radius:0;color:var(--tx)}
 #dz button{font:inherit;color:inherit;cursor:pointer;-webkit-user-select:none;user-select:none}
