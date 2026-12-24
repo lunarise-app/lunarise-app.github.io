@@ -16603,7 +16603,9 @@ var SRS=window.SRS={
  mark:function(w,knew){var u=U();if(!u)return;var e=ent(w)||{step:0,n:0};e.n=(e.n||0)+1;if(knew){e.step=Math.min((e.step||0)+1,INT.length);e.due=day()+INT[e.step-1]}else{e.step=0;e.due=day()+1}e.last=day();u.srs[w]=e;try{pfSave()}catch(x){}refresh()}
 };
 var chip;
-function onDash(){var v=D.getElementById('view-dashboard');return v&&!v.classList.contains('hidden')&&!D.getElementById('mv-play')}
+function onDash(){var v=D.getElementById('view-dashboard');return v&&!v.classList.contains('hidden')&&!D.getElementById('mv-play')&&!covered()}
+/* a full-screen game or app open over the Hub: the chip must not sit on its controls */
+function covered(){var e=D.elementFromPoint(innerWidth/2,innerHeight*.45);for(;e&&e!==D.body&&e!==D.documentElement;e=e.parentElement){if(e.id==='srs-chip')return false;var cs=getComputedStyle(e);if(cs.position==='fixed'&&(parseInt(cs.zIndex,10)||0)>=50&&!e.classList.contains('n2-bot'))return true}return false}
 function refresh(){var n=SRS.list().length;if(!chip){chip=D.createElement('button');chip.type='button';chip.id='srs-chip';chip.setAttribute('aria-label','Review words that are due');chip.onclick=function(){try{fcOpen()}catch(e){}};D.body.appendChild(chip)}
  var fcEl=D.getElementById('pf-fc'),fcOn=fcEl&&fcEl.style.display==='flex';var show=n>0&&onDash()&&!fcOn&&!D.body.classList.contains('mw-lock');chip.classList.toggle('on',!!show);
  var nb=D.querySelector('.n2-bot'),r=nb&&nb.offsetHeight?nb.getBoundingClientRect():null;chip.style.bottom=r&&r.top<innerHeight&&r.top>innerHeight*.5?'calc('+Math.round(innerHeight-r.top+12)+'px)':'';
