@@ -311,7 +311,7 @@ window.__MLD = {
         root.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target && e.target.id === 'ml-q') { e.preventDefault(); e.target.blur(); } });
         document.addEventListener('keydown', onKey);
         addEventListener('resize', () => { if (R.b && root.classList.contains('open') && !$('#ml-rd').hidden) { clearTimeout(R.rz); R.rz = setTimeout(relayout, 250); } });
-        addEventListener('popstate', () => { if (!root || !root.classList.contains('open')) return; if (!$('#ml-rd').hidden) { showCat(); try { history.pushState({ ml: 1 }, ''); } catch (e) { } } else close(true); });
+        addEventListener('popstate', () => { if (!root || !root.classList.contains('open')) return; { const wp = $('#ml-wp'); if (wp && !wp.hidden && !$('#ml-rd').hidden) { closeWp(); try { history.pushState({ ml: 1 }, ''); } catch (e) { } return; } } if (!$('#ml-rd').hidden) { showCat(); try { history.pushState({ ml: 1 }, ''); } catch (e) { } } else close(true); });
         document.addEventListener('visibilitychange', () => { if (document.hidden && TT.on) ttsPause(); });
     }
     function open() {
@@ -967,7 +967,7 @@ window.__MLD = {
             '<div class="ml-num"><small>In English words</small><b>' + esc(ni.words) + '</b>' + (ni.year ? '<small>As a year, say</small><b class="yr">' + esc(ni.year) + '</b><button class="ml-btn sm" data-a="sayyr" data-t="' + esc(ni.year) + '"><i class="fa-solid fa-volume-high"></i>Hear the year</button>' : '') + '</div>' +
             '<div class="ml-wp-lp lp-row">' + (LRLP.reg('mlw', { title: 'Translate into', sub: 'The word and its sentence show in this language.', pick: (c) => wpLang(c) }), LRLP.btn('mlw', 1)) + '</div>' +
             '<div class="ml-wp-t" id="ml-trb"><i class="ml-dots"></i></div><div class="ml-wp-d" id="ml-def"></div>' +
-            '<div class="ml-wp-s"><small>In the book</small><p id="ml-sent">“' + esc(sent) + '”</p><div class="ml-wp-sb"><button class="ml-btn sm" data-a="sentsay"><i class="fa-solid fa-volume-high"></i>Hear it</button><button class="ml-btn sm" data-a="senttr"><i class="fa-solid fa-language"></i>Translate</button></div><div class="ml-wp-st" id="ml-sentt"></div></div>' +
+            '<div class="ml-wp-s"><small>In the book</small><p id="ml-sent">“' + esc(cleanSent(sent)) + '”</p><div class="ml-wp-sb"><button class="ml-btn sm" data-a="sentsay"><i class="fa-solid fa-volume-high"></i>Hear it</button><button class="ml-btn sm" data-a="senttr"><i class="fa-solid fa-language"></i>Translate</button></div><div class="ml-wp-st" id="ml-sentt"></div></div>' +
             '<div class="ml-wp-a"><button class="ml-btn ghost" data-a="wall"><i class="fa-solid fa-globe"></i>All 14 languages</button></div><div class="ml-wp-all" id="ml-all" hidden></div>';
         liftForWp(span, wp);
         transWord(ni.words, L.c).then(tr => { if (tok !== wpTok) return; paintTr(tr, L); });
@@ -977,7 +977,7 @@ window.__MLD = {
         return '<div class="ml-wp-grab"></div><div class="ml-wp-h"><div class="ml-wp-w"><b>' + esc(w) + '</b><span class="ml-ipa" id="ml-ipa"><i class="ml-dots"></i></span><em id="ml-pos"></em></div><div class="ml-wp-b"><button class="ml-ib acc ml-acc" data-a="say" aria-label="American pronunciation" title="American"><i class="fa-solid fa-volume-high"></i><small>US</small></button><button class="ml-ib ml-acc" data-a="sayuk" aria-label="British pronunciation" title="British"><i class="fa-solid fa-volume-high"></i><small>UK</small></button><button class="ml-ib" data-a="slow" aria-label="Hear it slowly" title="Slowly"><i class="fa-solid fa-hippo"></i></button><button class="ml-ib" data-a="practice" id="ml-pr-b" aria-label="Say it yourself" title="Say it"><i class="fa-solid fa-microphone"></i></button><button class="ml-ib" data-a="wpclose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div></div><div class="ml-wp-fb" id="ml-pfb" hidden></div>' +
             '<div class="ml-wp-lp lp-row">' + (LRLP.reg('mlw', { title: 'Translate into', sub: 'The word and its sentence show in this language.', pick: (c) => wpLang(c) }), LRLP.btn('mlw', 1)) + '</div>' +
             '<div class="ml-wp-t" id="ml-trb"><i class="ml-dots"></i></div><div class="ml-wp-d" id="ml-def"></div>' +
-            '<div class="ml-wp-s"><small>In the book</small><p id="ml-sent">“' + esc(wp0Sent()) + '”</p><div class="ml-wp-sb"><button class="ml-btn sm" data-a="sentsay"><i class="fa-solid fa-volume-high"></i>Hear it</button><button class="ml-btn sm" data-a="senttr"><i class="fa-solid fa-language"></i>Translate</button></div><div class="ml-wp-st" id="ml-sentt"></div></div>' +
+            '<div class="ml-wp-s"><small>In the book</small><p id="ml-sent">“' + esc(cleanSent(wp0Sent())) + '”</p><div class="ml-wp-sb"><button class="ml-btn sm" data-a="sentsay"><i class="fa-solid fa-volume-high"></i>Hear it</button><button class="ml-btn sm" data-a="senttr"><i class="fa-solid fa-language"></i>Translate</button></div><div class="ml-wp-st" id="ml-sentt"></div></div>' +
             '<div class="ml-wp-a"><button class="ml-btn pri" data-a="wsave" id="ml-sv"><i class="fa-regular fa-star"></i>Save to My Words</button><button class="ml-btn ghost" data-a="wall"><i class="fa-solid fa-globe"></i>All 14 languages</button></div><div class="ml-wp-all" id="ml-all" hidden></div>';
     }
     const wp0Sent = () => { const w = $('.w.sel'); return w ? sentenceAround(+w.dataset.i) : ''; };
@@ -997,6 +997,8 @@ window.__MLD = {
         const b = $('#ml-trb'); if (!b) return;
         b.innerHTML = tr && tr.m ? '<span class="ml-fl">' + L.f + '</span><div><b' + (L.rtl ? ' dir="rtl"' : '') + '>' + esc(tr.m) + '</b>' + (tr.r ? '<small>' + esc(tr.r) + '</small>' : '') + ((tr.a && tr.a.length) ? '<div class="ml-alt">' + tr.a.slice(0, 4).map(x => '<span>' + esc(x) + '</span>').join('') + '</div>' : '') + '</div><button class="ml-ib" data-a="trsay" data-t="' + esc(tr.m) + '" aria-label="Hear the translation"><i class="fa-solid fa-volume-high"></i></button>' : '<div class="ml-off"><i class="fa-solid fa-wifi"></i>The ' + esc(L.n) + ' translation needs the internet.<button class="ml-btn sm" data-a="retry">Try again</button></div>';
     }
+    /* the quoted sentence: no markdown underscores, and no quote marks of its own inside our quotes */
+    function cleanSent(t) { return String(t || '').replace(/[_*]+/g, '').replace(/^[\s\u201c\u201d"]+|[\s\u201c\u201d"]+$/g, ''); }
     function closeWp() { const wp = $('#ml-wp'); if (!wp || wp.hidden) return; wpTok++; wp.hidden = true; wp.className = 'ml-wp'; wp.innerHTML = ''; stopSpeech(); if (stage) stage.style.transform = ''; $$('.w.sel').forEach(x => x.classList.remove('sel')); }
     const savedWords = () => { try { const u = U(); return (u.savedWords || []).concat(u.words || []).map(x => String((x && (x.w || x.word)) || x).toLowerCase()); } catch (e) { return []; } };
     const svSet = () => { if (!R.svs) R.svs = new Set(savedWords()); return R.svs; };

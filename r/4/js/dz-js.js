@@ -471,8 +471,10 @@ async function foreign(q) {
     try { const r = await gt(q, 'auto', 'en'); const w = r.main.replace(/[.!?]$/, '').trim(); if (w.split(/\s+/).length <= 4) { toast('“' + q + '” → ' + w); openWord(w); return; } S.trText = q; S.dir = 'x>en'; setTab('tr'); }
     catch (e) { pane.innerHTML = offCard(q); }
 }
-function showWord() { root.classList.add('dz-w'); pane.scrollTop = 0; }
-function closeWord(silent) { root.classList.remove('dz-w'); stopAll(); if (!silent && S.tab === 'search') home(); }
+/* an open word is one history step: the phone's Back returns to the search screen, not out of the Dictionary */
+let wDone = null;
+function showWord() { if (!root.classList.contains('dz-w') && !wDone && window.lrSheetBack) wDone = window.lrSheetBack(() => root.classList.contains('dz-w'), () => closeWord()); root.classList.add('dz-w'); pane.scrollTop = 0; }
+function closeWord(silent) { if (wDone) { const d = wDone; wDone = null; d(silent); } root.classList.remove('dz-w'); stopAll(); if (!silent && S.tab === 'search') home(); }
 function skel() { return '<div class="dz-card dz-hero"><div class="dz-sk" style="height:40px;width:60%"></div><div class="dz-sk" style="width:40%"></div><div class="dz-sk" style="width:70%"></div></div><div class="dz-card"><div class="dz-sk" style="width:30%"></div><div class="dz-sk" style="height:26px;width:55%"></div></div><div class="dz-card"><div class="dz-sk"></div><div class="dz-sk" style="width:85%"></div><div class="dz-sk" style="width:65%"></div></div>'; }
 function offCard(w) {
     const have = Object.keys(EC).slice(-12).reverse();
