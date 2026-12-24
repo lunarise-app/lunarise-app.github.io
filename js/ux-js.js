@@ -102,9 +102,14 @@
     };
 
     /* add words typed by the learner (one word or several, split by commas): letters, spaces, ' and - only */
+    /* one place that turns typed or tapped text into clean English words: phone keyboards type ’ ‘ ` for the apostrophe and – — for the dash */
+    function normWords(raw) {
+        return String(raw || '').normalize('NFKC').replace(/[\u2018\u2019\u02BC\u0060\u00B4]/g, "'").replace(/[\u2010-\u2015\u2212]/g, '-').replace(/\u00A0/g, ' ')
+            .split(/[,;\n\/|]+/).map(x => x.trim().replace(/\s+/g, ' ').replace(/^[^A-Za-z]+|[^A-Za-z]+$/g, '')).filter(Boolean).slice(0, 30);
+    }
     function addWords(raw) {
         const u = U(); u.savedWords = u.savedWords || []; const have = new Set(u.savedWords.map(x => String(x).toLowerCase())), added = [], bad = [], dup = [];
-        String(raw || '').split(/[,;\n]+/).map(x => x.trim().replace(/\s+/g, ' ').replace(/^[^A-Za-z]+|[^A-Za-z]+$/g, '')).filter(Boolean).slice(0, 30).forEach(w => {
+        normWords(raw).forEach(w => {
             if (!/^[A-Za-z][A-Za-z' -]{0,39}$/.test(w)) { bad.push(w); return; }
             const k = w.toLowerCase(); if (have.has(k)) { dup.push(w); return; } have.add(k); u.savedWords.push(/^[A-Z]{2,}$/.test(w) ? w : k); added.push(k);
         });
@@ -114,9 +119,20 @@
             save(); toast(added.length === 1 ? '“' + added[0] + '” added to your flashcards ⭐' : added.length + ' words added to your flashcards ⭐');
         } else if (dup.length) toast('“' + dup[0] + '” is already in your flashcards');
         else if (bad.length) toast('Type an English word: letters only, like “journey”');
+        added.dup = dup; added.bad = bad; addWords.last = added;
+        try { if (added.length) window.dispatchEvent(new CustomEvent('lr-words', { detail: { added: added.slice() } })); } catch (e) { }
         return added;
     }
     window.lrAddWords = addWords;
+    /* every feature saves through this: the word lands in My words, the Dictionary's saved list and the flashcards at once */
+    window.lrSaveWord = function (w) { const a = addWords(w); return a.length ? 'added' : (a.dup && a.dup.length ? 'dup' : 'bad'); };
+    /* a short line under an add form that says what happened, so nothing is silent */
+    function addNote(id, a, raw) {
+        const f = $(id); if (!f) return; let n = f.nextElementSibling; if (!n || !n.classList.contains('lr-addnote')) { n = document.createElement('div'); n.className = 'lr-addnote'; n.setAttribute('role', 'status'); n.setAttribute('aria-live', 'polite'); f.parentNode.insertBefore(n, f.nextSibling); }
+        const t = a.length ? '✓ Saved: ' + a.join(', ') + ' · in My words, Dictionary and Flashcards' : (a.dup && a.dup.length) ? '“' + a.dup[0] + '” is already saved' : String(raw || '').trim() ? 'Type an English word: letters only, like “journey”' : 'Type a word first';
+        n.textContent = t; n.className = 'lr-addnote ' + (a.length ? 'ok' : 'no'); clearTimeout(n._t); n._t = setTimeout(() => { n.textContent = ''; n.className = 'lr-addnote'; }, 4000);
+    }
+    if (!document.getElementById('lr-addnote-css')) { const st = document.createElement('style'); st.id = 'lr-addnote-css'; st.textContent = '.lr-addnote{min-height:0;margin:0 16px;font:600 13px/1.35 system-ui,sans-serif;transition:opacity .15s}.lr-addnote:empty{display:none}.lr-addnote.ok{color:#6ee7b7;margin:6px 16px 4px}.lr-addnote.no{color:#fca5a5;margin:6px 16px 4px}'; document.head.appendChild(st); }
 
     /* ================= My words ================= */
     const MW = { f: 'all', q: '' };
@@ -127,7 +143,7 @@
         let v = $('mw'); if (v) return v;
         v = document.createElement('div'); v.id = 'mw'; v.className = 'mw'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-label', 'My words');
         v.innerHTML = `<div class="mw-top"><button class="mw-ib" onclick="MWX.close()" aria-label="Back">${I.back}</button><div class="mw-tt"><b>My words</b><small id="mw-sub"></small></div></div>
-            <div class="mw-tools"><form class="mw-add" onsubmit="MWX.add(event)"><input id="mw-new" type="text" placeholder="Add a word, e.g. journey, borrow" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" maxlength="300" aria-label="Add a word to your flashcards"><button type="submit">${I.plus || '+'}<span>Add</span></button></form><input id="mw-q" type="search" placeholder="Search my words" autocomplete="off" oninput="MWX.search(this.value)"><div class="mw-filt" id="mw-filt"></div></div>
+            <div class="mw-tools"><form class="mw-add" id="mw-add-f" onsubmit="MWX.add(event)"><input id="mw-new" type="text" placeholder="Add a word, e.g. journey, borrow" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" maxlength="300" aria-label="Add a word to your flashcards"><button type="submit">${I.plus || '+'}<span>Add</span></button></form><input id="mw-q" type="search" placeholder="Search my words" autocomplete="off" oninput="MWX.search(this.value)"><div class="mw-filt" id="mw-filt"></div></div>
             <div class="mw-list" id="mw-list"></div>
             <div class="mw-bot" id="mw-bot"></div>`;
         document.body.appendChild(v); return v;
@@ -151,7 +167,7 @@
         filter(f) { MW.f = f; MW.lim = 300; mwPaint(); },
         more() { MW.lim = (MW.lim || 300) + 500; const l = $('mw-list'), y = l ? l.scrollTop : 0; mwPaint(); if (l) l.scrollTop = y; },
         remove(w) { try { removeSavedWord(w); } catch (e) { } toast('Removed “' + w + '”'); mwPaint(); },
-        add(e) { if (e) e.preventDefault(); const i = $('mw-new'); if (!i) return; const a = addWords(i.value); if (a.length) { i.value = ''; MW.f = 'all'; MW.q = ''; const q = $('mw-q'); if (q) q.value = ''; mwPaint(); } i.focus(); }
+        add(e) { if (e) e.preventDefault(); const i = $('mw-new'); if (!i) return; const raw = i.value, a = addWords(raw); addNote('mw-add-f', a, raw); if (a.length) { i.value = ''; MW.f = 'all'; MW.q = ''; const q = $('mw-q'); if (q) q.value = ''; mwPaint(); } i.focus(); }
     };
     window.showSavedWords = function () { const v = mwEl(); MW.q = ''; MW.lim = 300; const q = $('mw-q'); if (q) q.value = ''; mwPaint(); v.classList.add('open'); document.body.classList.add('mw-lock'); };
     window.lxSavedClose = function () { MWX.close(); };
@@ -217,7 +233,7 @@
         let v = $('mwfc'); if (v) return v;
         v = document.createElement('div'); v.id = 'mwfc'; v.className = 'mwfc'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-label', 'Flashcards');
         v.innerHTML = `<div class="mwfc-top"><button class="mw-ib" onclick="FCX.close()" aria-label="Close">${I.x}</button><div class="mwfc-prog"><i id="fc2-bar"></i></div><span id="fc2-n" class="mwfc-n"></span><button class="mw-ib sm mwfc-plus" onclick="FCX.addOpen()" aria-label="Add a word">${I.plus || '+'}</button><button class="mwfc-mode" id="fc2-mode" onclick="FCX.mode()" aria-label="Switch which side shows first"></button></div>
-            <form class="mwfc-addf" id="fc2-add" hidden onsubmit="FCX.addGo(event)"><input id="fc2-new" type="text" placeholder="Add a word to this deck" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" maxlength="300" aria-label="Add a word"><button type="submit">Add</button><button type="button" class="ghost" onclick="FCX.addClose()" aria-label="Cancel">${I.x}</button></form>
+            <form class="mwfc-addf" id="fc2-add" hidden onsubmit="FCX.addGo(event)"><input id="fc2-new" type="text" placeholder="Add a word to this deck" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" maxlength="300" aria-label="Add a word"><button type="submit">Add</button><button type="button" class="ghost" onclick="FCX.addClose()" aria-label="Cancel">${I.x}</button></form>
             <div class="mwfc-stage" id="fc2-stage"><div class="mwfc-card" id="fc2-card" onclick="FCX.flip()"><div class="f front" id="fc2-front"></div><div class="f back" id="fc2-back"></div></div>
                 <div class="mwfc-lbar"><div class="mwfc-langs" id="fc2-langs" role="radiogroup" aria-label="Translation language"></div><button class="mwfc-all" id="fc2-all" onclick="FCX.all()" aria-label="See this word in all ${FCL.length} languages">${I.globe}<span>All ${FCL.length}</span></button></div>
                 <p class="mwfc-tip" id="fc2-tip">Tap the card to flip · swipe right if you know it</p></div>
@@ -287,7 +303,7 @@
         mode() { FC.rev = !FC.rev; fcShow(); },
         addOpen() { const f = $('fc2-add'); if (!f) return; f.hidden = !f.hidden; if (!f.hidden) setTimeout(() => { const i = $('fc2-new'); if (i) i.focus(); }, 30); },
         addClose() { const f = $('fc2-add'); if (f) f.hidden = true; },
-        addGo(e) { if (e) e.preventDefault(); const i = $('fc2-new'); if (!i) return; const a = addWords(i.value); if (!a.length) { i.focus(); return; } i.value = ''; FC.q = FC.q || []; const at = Math.min(1, FC.q.length); FC.q.splice(at, 0, ...a); FC.total = (FC.total || 0) + a.length; if ($('fc2-done') && !$('fc2-done').hidden) { $('fc2-done').hidden = true; $('fc2-stage').hidden = false; $('fc2-acts').hidden = false; FC.q = a.slice(); FC.total = a.length; FC.first = 0; FC.seen = {}; } fcShow(true); FCX.addClose(); },
+        addGo(e) { if (e) e.preventDefault(); const i = $('fc2-new'); if (!i) return; const raw = i.value, a = addWords(raw); addNote('fc2-add', a, raw); if (!a.length) { i.focus(); return; } i.value = ''; FC.q = FC.q || []; const at = Math.min(1, FC.q.length); FC.q.splice(at, 0, ...a); FC.total = (FC.total || 0) + a.length; if ($('fc2-done') && !$('fc2-done').hidden) { $('fc2-done').hidden = true; $('fc2-stage').hidden = false; $('fc2-acts').hidden = false; FC.q = a.slice(); FC.total = a.length; FC.first = 0; FC.seen = {}; } fcShow(true); setTimeout(() => { const n = $('fc2-new'); if (n && !$('fc2-add').hidden) n.focus(); }, 30); },
         lang(c) { if (!FCL.some(l => l.c === c)) return; U().fcLang = c; save(); fcShow(true); },
         pick(c) { FCX.lang(c); if (FC.sheet) { document.querySelectorAll('#fc2-sh-l .mwfc-lr').forEach(b => { const on = b.dataset.c === c; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); setTimeout(() => fcSheetClose(), 220); } },
         retry() { fcShow(true); },

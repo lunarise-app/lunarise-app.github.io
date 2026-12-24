@@ -9384,7 +9384,7 @@ Respond ONLY with minified JSON: {"title":string,"topic":string (1-2 English wor
 
         function saveWord(w) {
             if (!state.user.savedWords) state.user.savedWords = [];
-            if (!state.user.savedWords.includes(w)) {
+            if (!state.user.savedWords.some(x => String(x).toLowerCase() === String(w).toLowerCase())) {
                 state.user.savedWords.push(w);
                 pfPrefs();
                 state.user.savedLog = state.user.savedLog || {};

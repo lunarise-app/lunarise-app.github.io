@@ -3193,7 +3193,10 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
     const LSSV = 'lr_club_saved';
     const savedList = () => lsGet(LSSV, []);
     function saveText(t, note) {
-        t = String(t || '').trim(); if (!t) return; const a = savedList().filter(x => x.x !== t); a.unshift({ x: t.slice(0, 400), n: note || '', t: Date.now() }); lsSet(LSSV, a.slice(0, 300)); toast('✓ ' + L('Saved')); vib(8);
+        t = String(t || '').trim(); if (!t) return; const a = savedList().filter(x => x.x !== t); a.unshift({ x: t.slice(0, 400), n: note || '', t: Date.now() }); lsSet(LSSV, a.slice(0, 300)); vib(8);
+        /* a word or a short phrase also goes to My words, the Dictionary and the flashcards */
+        let inW = false; try { const s = t.replace(/^[^A-Za-z]+|[^A-Za-z]+$/g, ''); if (window.lrSaveWord && /^[A-Za-z][A-Za-z'’ -]{0,39}$/.test(s) && s.split(/\s+/).length <= 4) inW = window.lrSaveWord(s) !== 'bad'; } catch (e) { }
+        toast('✓ ' + L('Saved') + (inW ? ' · My words' : ''));
     }
     function mSave(id) { const r = C.msgs[id]; if (!r) return; const tr2 = document.querySelector('#club-root .sc-m[data-id="' + CSS.escape(id) + '"] .kc-trx'); saveText(plainOf(r.dec), tr2 ? tr2.textContent : ''); }
     function savedSheet() {

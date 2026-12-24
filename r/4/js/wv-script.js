@@ -797,8 +797,9 @@ window.WV_PAY = window.WV_PAY || { api: '', support: '' };
         pop(`<div class="wv-def"><div class="wv-dw">${w.toUpperCase()} <button class="wv-ib sm" onclick="WV.say('${w}')" aria-label="Listen"><i class="fa-solid fa-volume-high"></i></button></div><div class="wv-mut" id="wv-dd"><i class="fa-solid fa-circle-notch fa-spin"></i> Loading meaning…</div></div>`); say(w);
         const had = !!(W().book[w] && W().book[w].d), e = await defineData(w); const dd = $('wv-dd'); if (!dd) return;
         dd.parentNode.innerHTML = `<div class="wv-dw">${w.toUpperCase()} <button class="wv-ib sm" onclick="WV.say('${w}')" aria-label="Listen"><i class="fa-solid fa-volume-high"></i></button></div>${e.p ? `<div class="wv-ph">${E(e.p)}</div>` : ''}${e.pos ? `<span class="wv-pos">${E(e.pos)}</span>` : ''}
-            ${e.d ? `<p class="wv-dd">${E(e.d)}</p>` : '<p class="wv-mut">Meaning is not available offline. Connect to the internet to load it.</p>'}${e.ex ? `<p class="wv-ex">“${E(e.ex)}”</p>` : ''}${e.tr ? `<div class="wv-tr"><span>${E((e.trl || '').toUpperCase())}</span> ${E(e.tr)}</div>` : ''}`;
+            ${e.d ? `<p class="wv-dd">${E(e.d)}</p>` : '<p class="wv-mut">Meaning is not available offline. Connect to the internet to load it.</p>'}${e.ex ? `<p class="wv-ex">“${E(e.ex)}”</p>` : ''}${e.tr ? `<div class="wv-tr"><span>${E((e.trl || '').toUpperCase())}</span> ${E(e.tr)}</div>` : ''}${window.lrSaveWord ? `<button class="wv-btn wv-savew" onclick="WV.saveW('${w}',this)"><i class="fa-solid fa-star"></i> Save to My words</button>` : ''}`;
     }
+    function saveW(w, b) { let r = 'bad'; try { r = window.lrSaveWord(w); } catch (x) { } if (b) { b.disabled = true; b.innerHTML = r === 'bad' ? 'Could not save' : '<i class="fa-solid fa-check"></i> ' + (r === 'dup' ? 'Already in My words' : 'Saved to My words'); } }
     function book() {
         const b = W().book, ws = Object.keys(b).sort((a, c) => (b[c].t || 0) - (b[a].t || 0));
         sheet(`<h3>📖 My word book <small class="wv-mut">${ws.length} words</small></h3><input class="wv-in" placeholder="Search…" oninput="WV.bookFilter(this.value)"><div class="wv-blist" id="wv-blist">${ws.map(w => `<button data-w="${w}" onclick="WV.define('${w}')"><b>${w.toUpperCase()}</b><span>${E((b[w].d || 'tap to see the meaning').slice(0, 70))}</span></button>`).join('') || '<p class="wv-mut">Words you find in the puzzles appear here, with meanings and translations.</p>'}</div>`);
@@ -807,6 +808,7 @@ window.WV_PAY = window.WV_PAY || { api: '', support: '' };
     function pop(html, noClose) { const p = $('wv-pop'); if (!p) return; if (!html) { p.classList.remove('open'); p.dataset.lock = ''; return; } p.querySelector('.wv-pc').innerHTML = html + (noClose ? '' : '<button class="wv-close" onclick="WV.pop()">Close</button>'); p.dataset.lock = noClose ? '1' : ''; p.classList.add('open'); }
     function sheet(html, lock) { const s = $('wv-sheet'), b = $('wv-box'); if (!s) return; if (!html) { s.classList.remove('open'); s.dataset.lock = ''; if (G.coMode) { const cb = G.co; G.coMode = false; G.co = null; G.view = 'map'; setTimeout(() => { close(); if (cb) try { cb(); } catch (e) { } }, 260); } return; } b.innerHTML = '<div class="wv-grab"></div>' + html; s.dataset.lock = lock ? '1' : ''; s.classList.add('open'); }
     window.WV = {
+        saveW,
         open, close, coins, map, play, next, shuffle, use, jar, book, bookFilter, define, say, shop, buy, spin, doSpin, quests, claim, settings, toggle, howTo, claimDay, tapSubmit,
         payPick, payGo, payWait, payCheck, payCancel, payHist, payProv(k, id) { G.prov = k; payPick(id); },
         hint: () => use('hint'), clue: () => use('clue'), pickMode: () => use('pick'),
