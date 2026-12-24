@@ -47,6 +47,8 @@ float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){if(float(i)>=uQ)break;s+=
 float cl(float x){return clamp(x,0.,1.);}
 float sq(float x){return x*x;}
 float ss(float a,float b,float x){return cl((x-a)/(b-a));}   /* a plain ramp that also works with a > b */
+/* a soft crater: darker floor, a lit rim on the side facing the Sun */
+float crater(vec2 q,vec2 c,float rad){float d=length(q-c)/rad;return -.2*ss(1.,.55,d)+.12*exp(-sq((d-1.)*5.))*cl(.5+(q.y-c.y)/rad);}
 float eo(float x){x=cl(x);return 1.-(1.-x)*(1.-x)*(1.-x);}
 float eio(float x){x=cl(x);return x<.5?4.*x*x*x:1.-(1.-x)*(1.-x)*(1.-x)*4.;}
 /* one layer of stars: a soft round dot in some cells of a grid, each twinkling at its own pace */
@@ -112,6 +114,11 @@ void main(){
  float cut=smoothstep(-aa*2.5,aa*2.5,length(q-vec2(.43,-.38))-.9);
  vec3 gold=mix(vec3(1.,.93,.62),vec3(1.,.6,.12),cl(q.y*.55+q.x*.25+.5));
  gold*=(.9+.2*fbm(q*3.2+4.)*k)*(1.+.55*exp(-max(1.-lq,0.)*9.)*cut);
+ /* in the full scene the Moon becomes a sphere: lit from the Sun below, with soft craters */
+ vec3 nrm=vec3(q,sqrt(max(1.-lq*lq,0.)));
+ float lit=.62+.48*max(dot(nrm,normalize(vec3(-.35,.75,.55))),0.);
+ float cr=crater(q,vec2(-.55,.25),.22)+crater(q,vec2(-.2,.62),.16)+crater(q,vec2(-.72,-.18),.13)+crater(q,vec2(.05,.8),.1)+crater(q,vec2(-.45,.55),.08);
+ gold*=mix(1.,lit*(1.+cr),k);
  vec3 dark=vec3(.028,.034,.075)*(1.+.5*sun)*(.8+.4*fbm(q*3.+1.))+vec3(.12,.16,.34)*exp(-max(1.-lq,0.)*12.)*.85;
  vec3 moon=mix(mix(col,dark,k),gold*(1.08+.12*sin(t*2.2)),cut);
  col=mix(col,moon,disc*smoothstep(-1.,1.,d));
@@ -126,6 +133,16 @@ void main(){
  float sk=(.8+.2*sin(t*5.))*(1.+1.2*exp(-sq((t-TR-.1)/.18)));
  float spark=exp(-abs(sx.x)*.7)*exp(-abs(sx.y)*.19)+exp(-abs(sx.y)*.7)*exp(-abs(sx.x)*.19)+exp(-length(sx)*.45)*.8;
  col+=vec3(1.,.95,.85)*spark*sk*.85;
+ /* lens flare: soft ghosts along the line from the Sun through the middle of the screen, strongest at the flash */
+ float fl=sun*(.35+exp(-sq((t-TF)/.35)));
+ for(int g=0;g<3;g++){float fg=float(g);vec2 gp=sunP+vec2(.42,-1.)*uR.y*(.3+fg*.17);float gr=mix(16.,40.,fract(fg*.37+.2))*(1.+fg*.25);
+  vec3 gc=g==0?vec3(1.,.7,.35):g==1?vec3(.35,.85,.9):vec3(.7,.5,1.);
+  float gd=length(p-gp)/gr;col+=gc*(ss(1.,.7,gd)*.07+exp(-sq((gd-1.)*8.))*.05)*fl;}
+ /* a shooting star crosses the sky */
+ float mt=t-2.85;
+ if(mt>0.&&mt<.6){vec2 dir=normalize(vec2(1.,.38));vec2 m0=vec2(-.42*uR.x,-.36*uR.y)+dir*mt*900.;
+  vec2 dm=p-m0;float al=dot(dm,dir);float pr=length(dm-dir*al);float tail=exp(al/55.)*step(al,0.)+exp(-max(al,0.)*.6);
+  col+=vec3(.9,.95,1.)*(exp(-pr*pr/1.4)*tail*1.2+exp(-dot(dm,dm)/30.)*1.5)*sin(mt/.6*3.14159);}
  col+=vec3(1.,.86,.66)*smoothstep(.35,1.,uX)*.55;
  col*=1.-.32*k*pow(length(p/uR),2.2);
  col=1.-exp(-col*1.35);

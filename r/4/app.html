@@ -174,7 +174,7 @@ html.lr-open-on #lr-open.quick{--o:1.95s}
 #lr-open .lo-ico{position:absolute;z-index:2;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:32px;overflow:hidden;background:center/100% 100% no-repeat;will-change:transform,opacity,filter}
 #lr-open .lo-ico::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.07) 44%,rgba(255,255,255,.5) 50%,rgba(255,255,255,.07) 56%,transparent 62%);background-size:300% 100%;background-position:120% 0;mix-blend-mode:screen;pointer-events:none}
 #lr-open.go .lo-ico{box-shadow:0 18px 60px -12px rgba(124,58,237,.6),0 0 0 1px rgba(255,255,255,.08);animation:loBreath 1s cubic-bezier(.45,0,.25,1) both,loIcoOut .5s cubic-bezier(.5,0,.75,0) calc(1.02s - var(--o)) forwards}
-#lr-open.go .lo-ico::after{animation:loSheen .85s cubic-bezier(.4,0,.2,1) calc(.22s - var(--o)) both}
+#lr-open.go .lo-ico::after{animation:loSheen .7s cubic-bezier(.4,0,.2,1) calc(.4s - var(--o)) both}
 #lr-open .lo-halo{position:absolute;left:50%;top:50%;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(circle,rgba(167,139,250,.42) 0,rgba(253,186,116,.16) 30%,rgba(99,102,241,.08) 48%,transparent 68%)}
 #lr-open.go .lo-halo{animation:loHalo 1.5s var(--e-out) calc(0s - var(--o)) both}
 /* a gold orbit is drawn around the icon, then rings out like a shock wave as the icon opens */
@@ -186,6 +186,19 @@ html.lr-open-on #lr-open.quick{--o:1.95s}
 #lr-open.go .lo-orb .dot{animation:loHead .9s cubic-bezier(.65,0,.35,1) calc(.12s - var(--o)) both}
 #lr-open.go.quick .lo-ico{animation:loGone .3s ease forwards}
 #lr-open.go .lo-orb g{transform-origin:120px 120px;animation:loSpin 1s cubic-bezier(.65,0,.35,1) calc(.12s - var(--o)) both}
+/* the logo charges up: streaks of light fly in from all around and are drawn into the icon */
+#lr-open .lo-p{position:absolute;left:50%;top:50%;width:18px;height:2px;margin:-1px 0 0 -9px;border-radius:2px;background:linear-gradient(270deg,rgba(255,243,208,0),#fff3d0 70%,#fff);box-shadow:0 0 8px 1px rgba(253,224,171,.7);opacity:0;pointer-events:none;transform:rotate(var(--a)) translateX(var(--r))}
+#lr-open.go .lo-p{animation:loP .46s cubic-bezier(.55,0,.85,.35) calc(var(--d) - var(--o)) both}
+/* a wave of light leaves the icon's edge as it breathes */
+#lr-open .lo-rip{position:absolute;z-index:1;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:32px;pointer-events:none;opacity:0;box-shadow:0 0 0 1.5px rgba(233,225,255,.75),0 0 22px rgba(167,139,250,.55)}
+#lr-open.go .lo-rip{animation:loRip .8s var(--e-out) calc(.5s - var(--o)) both}
+/* the window's edge: a ring of gold, violet and blue light turning as it opens */
+@property --pa{syntax:'<angle>';inherits:false;initial-value:0deg}
+#lr-open .lo-port::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:conic-gradient(from var(--pa),#fde68a,#f59e0b,#c084fc,#60a5fa,#a78bfa,#fde68a);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+#lr-open.go.gl .lo-port::before{animation:loPa .95s linear calc(1s - var(--o)) both}
+/* gold dust twinkles around the name */
+#lr-open .lo-word i{position:absolute;width:12px;height:12px;margin:-6px;opacity:0;pointer-events:none;background:radial-gradient(circle,#fff 0 1.5px,transparent 2.5px),linear-gradient(90deg,transparent 42%,#fde68a 50%,transparent 58%),linear-gradient(0deg,transparent 42%,#fde68a 50%,transparent 58%);filter:drop-shadow(0 0 4px rgba(253,224,171,.9))}
+#lr-open.go .lo-word i{animation:loDust .9s var(--e-out) calc(var(--d) - var(--o)) both}
 /* the icon's own star twinkles */
 #lr-open .lo-tw{position:absolute;z-index:3;left:calc(50% + 39px);top:calc(50% - 41px);width:0;height:0;pointer-events:none;opacity:0}
 #lr-open .lo-tw::before,#lr-open .lo-tw::after{content:"";position:absolute;left:-22px;top:-1px;width:44px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#fff 50%,transparent);box-shadow:0 0 10px 2px rgba(255,240,210,.7)}
@@ -201,7 +214,7 @@ html.lr-open-on #lr-open.quick{--o:1.95s}
 #lr-open.go.calm .lo-ico{animation:loBreath 1s cubic-bezier(.45,0,.25,1) both,loCalm .9s var(--e-out) calc(1s - var(--o)) forwards}
 /* 3 · the name: each letter rises and unfolds, silver then liquid gold */
 #lr-open .lo-word{position:absolute;z-index:3;left:0;right:0;top:calc(50% + var(--hy) + clamp(24px,4.6vh,44px));padding:0 16px;text-align:center;pointer-events:none;perspective:600px;transition:transform .5s cubic-bezier(.4,0,.2,1),filter .5s ease,opacity .34s ease}
-#lr-open .lo-word b{display:block;white-space:nowrap;font:800 clamp(40px,calc(var(--rm)*.68),84px)/1.12 Outfit,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:-.02em;filter:drop-shadow(0 6px 24px rgba(0,0,0,.55))}
+#lr-open .lo-word b{position:relative;display:inline-block;white-space:nowrap;font:800 clamp(40px,calc(var(--rm)*.68),84px)/1.12 Outfit,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:-.02em;filter:drop-shadow(0 6px 24px rgba(0,0,0,.55))}
 #lr-open .lo-word b span{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(.6em) rotateX(-75deg);transform-origin:50% 100%;background:linear-gradient(180deg,#fff 25%,#c7d2fe 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 #lr-open .lo-word b span.g{background-image:linear-gradient(100deg,#fff6dc 0%,#fcd34d 30%,#f59e0b 52%,#fff3c4 64%,#fbbf24 100%);background-size:240% 100%;background-position:100% 0}
 #lr-open.go .lo-word b span{animation:loL .72s var(--e-out) calc(2.45s - var(--o) + var(--d)) both}
@@ -216,7 +229,12 @@ html.lr-open-on #lr-open.quick{--o:1.95s}
 #lr-open.out{opacity:0;pointer-events:none}
 #lr-open.out .lo-word{transform:translateY(-14px) scale(1.06);filter:blur(6px);opacity:0}
 #lr-open.out .lo-wait{opacity:0}
-@keyframes loBreath{0%{transform:none}32%{transform:scale(1.06)}64%{transform:scale(.985)}100%{transform:none}}
+@keyframes loBreath{0%,18%{transform:perspective(700px)}52%{transform:perspective(700px) rotateX(9deg) rotateY(-15deg) scale(1.07)}80%{transform:perspective(700px) rotateX(-2deg) rotateY(3deg) scale(.99)}100%{transform:perspective(700px)}}
+@keyframes loP{0%{opacity:0}30%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateX(30px) scaleX(1.6)}}
+@keyframes loRip{0%{opacity:0;transform:scale(1)}20%{opacity:1}100%{opacity:0;transform:scale(1.6)}}
+@keyframes loPa{to{--pa:360deg}}
+@keyframes loDust{0%{opacity:0;transform:scale(0) rotate(0)}40%{opacity:1;transform:scale(1) rotate(45deg)}100%{opacity:0;transform:scale(.3) rotate(90deg)}}
+
 @keyframes loIcoOut{to{transform:scale(1.32);opacity:0;filter:blur(7px) brightness(1.35)}}
 @keyframes loSheen{to{background-position:-20% 0}}
 @keyframes loHalo{0%{opacity:0;transform:scale(.55)}45%{opacity:1;transform:scale(1)}75%{opacity:.85;transform:scale(1.15)}100%{opacity:0;transform:scale(2.4)}}
@@ -241,9 +259,9 @@ var ICON='data:image/webp;base64,UklGRvoUAABXRUJQVlA4WAoAAAAQAAAAKwEAKwEAQUxQSGQ
 h.classList.add('lr-open-on');
 /* the opening is drawn at once, from the first bytes of the page: never a black or white screen */
 var d=document.createElement('div');d.id='lr-open';if(again)d.className='quick';d.setAttribute('role','img');d.setAttribute('aria-label','LunaRise is starting');d.setAttribute('data-icon',ICON);
-d.innerHTML='<div class="lo-halo"></div><svg class="lo-orb" viewBox="0 0 240 240" aria-hidden="true"><defs><linearGradient id="lo-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f59e0b" stop-opacity=".7"/><stop offset="1" stop-color="#a78bfa" stop-opacity=".15"/></linearGradient></defs><g><circle class="ln" cx="120" cy="120" r="113"/><circle class="dot" cx="233" cy="120" r="2.6"/></g></svg><div class="lo-port"></div><div class="lo-ico"></div><div class="lo-tw"></div><div class="lo-word" aria-hidden="true"><b><span style="--d:0.00s">L</span><span style="--d:0.06s">u</span><span style="--d:0.11s">n</span><span style="--d:0.17s">a</span><span class="g" style="--d:0.22s">R</span><span class="g" style="--d:0.28s">i</span><span class="g" style="--d:0.33s">s</span><span class="g" style="--d:0.39s">e</span></b><small>Learn English · IELTS · CEFR</small></div><div class="lo-wait"></div>';
+d.innerHTML='<div class="lo-halo"></div><i class="lo-p" style="--a:-182deg;--r:169px;--d:0.05s"></i><i class="lo-p" style="--a:-165deg;--r:218px;--d:0.01s"></i><i class="lo-p" style="--a:-134deg;--r:214px;--d:0.03s"></i><i class="lo-p" style="--a:-120deg;--r:203px;--d:0.01s"></i><i class="lo-p" style="--a:-97deg;--r:204px;--d:0.01s"></i><i class="lo-p" style="--a:-67deg;--r:178px;--d:0.08s"></i><i class="lo-p" style="--a:-44deg;--r:157px;--d:0.07s"></i><i class="lo-p" style="--a:-25deg;--r:178px;--d:0.01s"></i><i class="lo-p" style="--a:5deg;--r:187px;--d:0.05s"></i><i class="lo-p" style="--a:23deg;--r:223px;--d:0.04s"></i><i class="lo-p" style="--a:50deg;--r:173px;--d:0.01s"></i><i class="lo-p" style="--a:68deg;--r:174px;--d:0.04s"></i><i class="lo-p" style="--a:90deg;--r:158px;--d:0.07s"></i><i class="lo-p" style="--a:114deg;--r:213px;--d:0.08s"></i><i class="lo-p" style="--a:133deg;--r:190px;--d:0.06s"></i><i class="lo-p" style="--a:164deg;--r:196px;--d:0.04s"></i><div class="lo-rip"></div><svg class="lo-orb" viewBox="0 0 240 240" aria-hidden="true"><defs><linearGradient id="lo-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f59e0b" stop-opacity=".7"/><stop offset="1" stop-color="#a78bfa" stop-opacity=".15"/></linearGradient></defs><g><circle class="ln" cx="120" cy="120" r="113"/><circle class="dot" cx="233" cy="120" r="2.6"/></g></svg><div class="lo-port"></div><div class="lo-ico"></div><div class="lo-tw"></div><div class="lo-word" aria-hidden="true"><b><span style="--d:0.00s">L</span><span style="--d:0.06s">u</span><span style="--d:0.11s">n</span><span style="--d:0.17s">a</span><span class="g" style="--d:0.22s">R</span><span class="g" style="--d:0.28s">i</span><span class="g" style="--d:0.33s">s</span><span class="g" style="--d:0.39s">e</span><i style="left:60%;top:8%;--d:3.00s"></i><i style="left:83%;top:18%;--d:3.15s"></i><i style="left:71%;top:88%;--d:3.30s"></i><i style="left:93%;top:62%;--d:3.42s"></i><i style="left:55%;top:70%;--d:3.55s"></i><i style="left:30%;top:12%;--d:3.25s"></i></b><small>Learn English · IELTS · CEFR</small></div><div class="lo-wait"></div>';
 d.querySelector('.lo-ico').style.backgroundImage='url('+ICON+')';h.appendChild(d);
-var sc=document.createElement('script');sc.id='open-js';sc.async=true;sc.src='js/open-js.js?v=f3e3986ed0';var bail=function(){var o=document.getElementById('lr-open');if(o)o.remove();document.documentElement.classList.remove('lr-open-on');try{window.dispatchEvent(new Event('lr:open-done'))}catch(x){}};sc.onerror=bail;setTimeout(function(){if(document.getElementById('lr-open')&&!window.__lrOpenRun)bail()},9000);setTimeout(function(){if(document.getElementById('lr-open'))bail()},20000);document.head.appendChild(sc);}catch(e){}})();</script><script id="lr-guard">(function(){
+var sc=document.createElement('script');sc.id='open-js';sc.async=true;sc.src='js/open-js.js?v=b853764bf8';var bail=function(){var o=document.getElementById('lr-open');if(o)o.remove();document.documentElement.classList.remove('lr-open-on');try{window.dispatchEvent(new Event('lr:open-done'))}catch(x){}};sc.onerror=bail;setTimeout(function(){if(document.getElementById('lr-open')&&!window.__lrOpenRun)bail()},9000);setTimeout(function(){if(document.getElementById('lr-open'))bail()},20000);document.head.appendChild(sc);}catch(e){}})();</script><script id="lr-guard">(function(){
 var H=document.documentElement,D=document,t0=Date.now(),shown=0;
 function ready(){try{return typeof window.navigateTo==='function'&&D.readyState!=='loading'&&D.body&&D.body.children.length>3}catch(e){return false}}
 function wipe(){try{if('serviceWorker' in navigator)navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister()})});if(window.caches)caches.keys().then(function(k){k.forEach(function(n){if(/^lr-(code|pages|keep)-/.test(n))caches.delete(n)})})}catch(e){}}
