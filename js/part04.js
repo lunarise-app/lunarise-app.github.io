@@ -1346,8 +1346,11 @@
             let mig = null; try { mig = localStorage.getItem('lunarise_perf2'); } catch (e) { }
             if (!mig) { pref = weak ? '1' : pref; try { localStorage.setItem('lunarise_perf2', '1'); if (weak) localStorage.setItem('lunarise_lite', '1'); } catch (e) { } }
             const on = pref === null ? weak : pref === '1';
-            document.documentElement.classList.toggle('lite', on); document.addEventListener('DOMContentLoaded', () => document.body.classList.toggle('lite', on));
-            window.lrSetLite = function (v) { try { localStorage.setItem('lunarise_lite', v ? '1' : '0'); } catch (e) { } document.body.classList.toggle('lite', !!v); showToast(v ? 'Lite mode ON — faster' : 'Lite mode OFF — full effects'); };
+            /* body and html carry the same state, and the Profile switch shows it from the start */
+            const syncSw = (v) => { const sw = document.getElementById('pf-sw-lite'); if (sw) { sw.classList.toggle('on', !!v); sw.setAttribute('aria-checked', String(!!v)); } };
+            const paint = () => { document.body.classList.toggle('lite', on); syncSw(on); };
+            document.documentElement.classList.toggle('lite', on); if (document.body && document.readyState !== 'loading') paint(); else document.addEventListener('DOMContentLoaded', paint);
+            window.lrSetLite = function (v) { try { localStorage.setItem('lunarise_lite', v ? '1' : '0'); } catch (e) { } document.body.classList.toggle('lite', !!v); document.documentElement.classList.toggle('lite', !!v); syncSw(v); showToast(v ? 'Lite mode ON — faster' : 'Lite mode OFF — full effects'); };
             document.addEventListener('visibilitychange', () => document.documentElement.classList.toggle('paused', document.hidden));
         })();
         // ===================== BACKDROP / 3D =====================
@@ -5526,7 +5529,7 @@ function rdMenu() {
 function rdStart(mi, scope) {
     rdStop(); const m = rdBuild(rdMocks(cert.exam)[mi]); rd.mock = m; rd.scope = scope; rd.pi = scope === 'full' ? 0 : scope; rd.ans = {}; rd.expl = {}; rd.res = null; rd.stage = 'run'; rd.t0 = Date.now(); rd.open = true;
     const mins = scope === 'full' ? 60 : m.parts[scope].mins; rd.left = rd.mode === 'exam' ? mins * 60 : 0; rd.limit = rd.left;
-    renderCert(); rdTimer(); certTop();
+    renderCert(); rdFootUI(); rdTimer(); certTop();
 }
 function rdParts() { return rd.scope === 'full' ? rd.mock.parts.map((p, i) => i) : [rd.scope]; }
 function rdFmt(s) { s = Math.max(0, s); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }

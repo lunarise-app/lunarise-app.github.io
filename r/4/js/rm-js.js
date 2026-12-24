@@ -107,11 +107,12 @@
         return { ic: '🌐', t: 'Notifications don’t work in this browser', p: 'Open LunaRise in Chrome to get calls and reminders when the site is closed.', go: 'Copy link', no: 'Close' };
     }
     let sheetEl = null, sheetBack = null;
-    function closeSheet() { if (!sheetEl) return; const el = sheetEl; sheetEl = null; el.classList.remove('in'); setTimeout(() => el.remove(), 300); try { sheetBack && sheetBack.focus(); } catch (e) { } }
+    let ntfDone = null;
+    function closeSheet() { if (!sheetEl) return; if (ntfDone) { const d = ntfDone; ntfDone = null; d(); } const el = sheetEl; sheetEl = null; el.classList.remove('in'); setTimeout(() => el.remove(), 300); try { sheetBack && sheetBack.focus(); } catch (e) { } }
     function sheet(kind) {
         if (kind === 'default') kind = 'prime';
         if (kind === 'granted' || kind === 'on') { granted(false); return; }
-        const d = sheetData(kind); closeSheet(); sheetBack = document.activeElement;
+        const d = sheetData(kind); { const keep = ntfDone; ntfDone = null; closeSheet(); ntfDone = keep; } sheetBack = document.activeElement;
         const ov = document.createElement('div'); ov.className = 'ntf-ov'; ov.dataset.kind = kind;
         ov.innerHTML = '<div class="ntf-sh" role="dialog" aria-modal="true" aria-labelledby="ntf-t"><span class="ntf-ic" aria-hidden="true">' + d.ic + '</span>' +
             '<h3 id="ntf-t">' + d.t + '</h3><p class="ntf-p">' + d.p + '</p>' +
@@ -120,6 +121,7 @@
             (d.app ? '<a class="ntf-app" href="LunaRise.apk" download="LunaRise.apk">⬇ Get the LunaRise app</a>' : '') +
             '<div class="ntf-act"><button type="button" class="ntf-go">' + d.go + '</button><button type="button" class="ntf-no">' + d.no + '</button></div></div>';
         document.body.appendChild(ov); sheetEl = ov;
+        if (!ntfDone && window.lrSheetBack) ntfDone = window.lrSheetBack(() => !!sheetEl, () => closeSheet());
         requestAnimationFrame(() => requestAnimationFrame(() => ov.classList.add('in')));
         const go = ov.querySelector('.ntf-go'); setTimeout(() => { try { go.focus(); } catch (e) { } }, 60);
         ov.addEventListener('click', (e) => { if (e.target === ov) closeSheet(); });

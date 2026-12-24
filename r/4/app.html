@@ -14219,7 +14219,7 @@ if (typeof module !== 'undefined') module.exports = LunaChess;
 
     </script>
 
-    <script src="js/part04.js?v=c29d37ca6f"></script>
+    <script src="js/part04.js?v=eed360b0da"></script>
 
 <div id="grammar-lesson-modal" class="hidden fixed inset-0 z-[100] bg-slate-950/90 backdrop-blur-md p-3 sm:p-6 overflow-y-auto">
     <div class="grammar-modal-pro max-w-5xl mx-auto my-4 glass-card rounded-3xl border border-violet-500/30 shadow-2xl overflow-hidden">
@@ -14415,7 +14415,7 @@ addEventListener('load',function(){setTimeout(function(){(window.requestIdleCall
 <!--cball:js--><script id="cball-js" src="js/cball-js.js?v=f398431ffb"></script><!--/cball:js-->
 <!--spk:js--><script id="spk-js" src="js/spk-js.js?v=b536ec18f3"></script><!--/spk:js-->
 <!--sfl:js--><script id="sfl-js" src="js/sfl-js.js?v=aceab64571"></script><!--/sfl:js-->
-<!--club:js--><script id="club-e2ee" src="js/club-e2ee.js?v=76d26959c7"></script><script id="club-js" src="js/club-js.js?v=1faa74064a"></script><!--/club:js--><!--rm:js--><script id="rm-js" src="js/rm-js.js?v=b7db0d61dd"></script><script id="app-js" src="js/app-js.js?v=8e4cdd14b2" defer></script><!--/rm:js-->
+<!--club:js--><script id="club-e2ee" src="js/club-e2ee.js?v=76d26959c7"></script><script id="club-js" src="js/club-js.js?v=1faa74064a"></script><!--/club:js--><!--rm:js--><script id="rm-js" src="js/rm-js.js?v=dc0d4accc5"></script><script id="app-js" src="js/app-js.js?v=8e4cdd14b2" defer></script><!--/rm:js-->
 <!--ux:js--><script id="ux-js" src="js/ux-js.js?v=cec32e7814"></script>
 <script id="lrw-js">
 /* ===== Word languages: one list of 14 (Uzbek and Russian included) in the Dictionary, the Hub's Quick lookup,
@@ -15447,9 +15447,20 @@ window.LRLP = (function () {
         return '<button type="button" class="lp-b' + (small ? ' sm' : '') + '" data-k="' + k + '" onclick="LRLP.open(\'' + k + '\')" aria-haspopup="dialog" aria-label="' + esc(c.title) + ': ' + esc(it.n) + '"><i>' + it.f + '</i><span><small>' + esc(c.title) + '</small><b>' + esc(it.n) + '</b></span><em class="lp-chev" aria-hidden="true"></em></button>';
     }
     function sync(k) { D.querySelectorAll('.lp-b[data-k="' + k + '"]').forEach((b) => { const t = D.createElement('div'); t.innerHTML = btn(k, b.classList.contains('sm')); b.replaceWith(t.firstChild); }); }
+    /* shared: a sheet opened over the page is one history step, so the phone's Back closes just that sheet */
+    window.lrSheetBack = window.lrSheetBack || function (isOpen, shut) {
+        let n = 0, gone = false;
+        try { const st = history.state || {}; n = (st.sh || 0) + 1; history.pushState(Object.assign({}, st, { sh: n, i: (st.i || 0) + 1 }), ''); } catch (e) { return function () { }; }
+        const on = () => { if (gone) return; if (((history.state || {}).sh || 0) < n) { gone = true; removeEventListener('popstate', on); try { if (isOpen()) shut(); } catch (e) { } } };
+        addEventListener('popstate', on);
+        /* quiet: the sheet closes because something else opens next, which takes over this history step */
+        return function done(quiet) { if (gone) return; gone = true; removeEventListener('popstate', on); try { if ((history.state || {}).sh === n) { if (quiet) history.replaceState(Object.assign({}, history.state, { sh: n - 1 }), ''); else history.back(); } } catch (e) { } };
+    };
+    let lpDone = null;
     let opener = null;
     function close(picked) {
         const el = D.getElementById('lp-sheet'); if (!el) return; const k = el.dataset.k;
+        if (lpDone) { const d = lpDone; lpDone = null; d(); }
         el.classList.remove('in'); el.id = ''; setTimeout(() => el.remove(), 220); D.removeEventListener('keydown', onKey, true);
         try { if (opener && opener.isConnected) opener.focus({ preventScroll: true }); } catch (e) { } opener = null;
         try { if (R[k] && R[k].done) R[k].done(!!picked); } catch (e) { }
@@ -15505,6 +15516,7 @@ window.LRLP = (function () {
         });
         if (q) q.addEventListener('keydown', (e) => { if (e.key === 'Enter') { const v = visible(el); if (v.length === 1) v[0].click(); } });
         D.body.appendChild(el); D.addEventListener('keydown', onKey, true);
+        if (!lpDone) lpDone = window.lrSheetBack(() => !!D.getElementById('lp-sheet'), () => close());
         requestAnimationFrame(() => requestAnimationFrame(() => {
             if (!el.isConnected || el.id !== 'lp-sheet') return;
             el.classList.add('in');
@@ -16692,14 +16704,14 @@ function build(){
  if(pop)return;pop=D.createElement('div');pop.id='lr-learn';
  pop.innerHTML='<div class="n2-bd" data-n="x"></div><div class="n2-m" role="dialog" aria-label="All features"><div class="n2-top"><div class="n2-ttl"><b>Explore</b><small>Everything in LunaRise, in one place</small></div><label class="n2-s"><i class="fa-solid fa-magnifying-glass"></i><input id="n2-q" type="search" placeholder="Search features" autocomplete="off" spellcheck="false" aria-label="Search features"></label><button class="n2-x" data-n="x" aria-label="Close">&times;</button></div><div class="n2-sc">'+GROUPS.map(function(g){return'<section class="n2-g"><div class="n2-gh">'+g.h+'</div><div class="n2-gr">'+g.l.map(function(x){var k=LEARN.indexOf(x);return'<button class="n2-i" type="button" style="--a:'+x.c[0]+';--b:'+x.c[1]+';--ta:'+rgba(x.c[0],.30)+';--tb:'+rgba(x.c[1],.05)+';--br:'+rgba(x.c[0],.45)+'" data-k="'+k+'" data-s="'+(x.t+' '+x.s).toLowerCase()+'"'+(x.v?' data-v="'+x.v+'"':'')+'><i class="fa-solid '+x.i+' n2-wm"></i><span class="n2-ic" style="background:'+x.g+'"><i class="fa-solid '+x.i+'"></i></span><span class="n2-tx"><b>'+x.t+'</b><small>'+x.s+'</small></span></button>'}).join('')+'</div></section>'}).join('')+'<p class="n2-no" hidden>Nothing matches. Try another word.</p></div></div>';
  D.body.appendChild(pop);
- pop.addEventListener('click',function(e){var b=e.target.closest('[data-k]');if(b){var x=LEARN[+b.getAttribute('data-k')];close();if(x.v)navigateTo(x.v);else try{(new Function(x.f))()}catch(er){console.warn(er)}return}if(e.target.closest('[data-n=x]'))close()});
+ pop.addEventListener('click',function(e){var b=e.target.closest('[data-k]');if(b){var x=LEARN[+b.getAttribute('data-k')];close(1);if(x.v)navigateTo(x.v);else try{(new Function(x.f))()}catch(er){console.warn(er)}return}if(e.target.closest('[data-n=x]'))close()});
  var q=pop.querySelector('#n2-q');
  q.addEventListener('input',function(){var v=q.value.trim().toLowerCase(),any=0;Array.prototype.forEach.call(pop.querySelectorAll('.n2-g'),function(g){var n=0;Array.prototype.forEach.call(g.querySelectorAll('.n2-i'),function(i){var ok=!v||i.getAttribute('data-s').indexOf(v)>-1;i.hidden=!ok;if(ok)n++});g.hidden=!n;any+=n});pop.querySelector('.n2-no').hidden=!!any});
  q.addEventListener('keydown',function(e){if(e.key==='Enter'){var f=pop.querySelector('.n2-i:not([hidden])');if(f)f.click()}});
 }
 function btns(){return Array.prototype.slice.call(D.querySelectorAll('[data-learn]'))}
-function close(){if(!pop)return;pop.classList.remove('on');btns().forEach(function(b){b.setAttribute('aria-expanded','false')})}
-function open(btn){build();var m=$('.n2-m',pop);Array.prototype.forEach.call(pop.querySelectorAll('.n2-i'),function(i){i.classList.toggle('cur',i.getAttribute('data-v')===cur&&!!cur)});
+var n2Done=null;function close(q){if(!pop)return;if(n2Done){var d=n2Done;n2Done=null;d(q)}pop.classList.remove('on');btns().forEach(function(b){b.setAttribute('aria-expanded','false')})}
+function open(btn){build();if(!pop.classList.contains('on')&&!n2Done&&window.lrSheetBack)n2Done=lrSheetBack(function(){return pop&&pop.classList.contains('on')},function(){close()});var m=$('.n2-m',pop);Array.prototype.forEach.call(pop.querySelectorAll('.n2-i'),function(i){i.classList.toggle('cur',i.getAttribute('data-v')===cur&&!!cur)});
  var desk=innerWidth>=1024;
  m.style.maxHeight='';if(desk){var r=btn.getBoundingClientRect();m.style.top=(r.bottom+10)+'px';m.style.left=Math.max(12,Math.min(innerWidth-672,r.left+r.width/2-330))+'px'}
  else{m.style.top='';m.style.left=''}
@@ -16711,13 +16723,13 @@ function paint(v){cur=v;var g=SET[v]?1:0;try{D.dispatchEvent(new CustomEvent('lr
 }
 D.addEventListener('click',function(e){var b=e.target.closest('[data-learn]');if(b){e.preventDefault();toggle(b)}},true);
 D.addEventListener('keydown',function(e){if(e.key==='Escape'&&pop&&pop.classList.contains('on')){close();e.stopPropagation()}},true);
-var _w=innerWidth;addEventListener('resize',function(){if(innerWidth!==_w){_w=innerWidth;close()}});
+var _w=innerWidth;addEventListener('resize',function(){if(innerWidth!==_w){_w=innerWidth;close(1)}});
 var nv=window.navigateTo;
-if(typeof nv==='function'){window.navigateTo=function(v){close();var r=nv.apply(this,arguments);try{paint(v)}catch(e){}return r}}
+if(typeof nv==='function'){window.navigateTo=function(v){close(1);var r=nv.apply(this,arguments);try{paint(v)}catch(e){}return r}}
 window.lrChip=function(){try{if(typeof lrRegistered==='function'&&lrRegistered()){navigateTo('profile');return}}catch(e){}openProfileModal()};
 paint('dashboard');
 /* the tablet sidebar is built from the same feature list as Explore */
-window.LRNAV={groups:GROUPS,learn:LEARN,run:function(k){var x=LEARN[k];if(!x)return;close();if(x.v)navigateTo(x.v);else try{(new Function(x.f))()}catch(er){console.warn(er)}},cur:function(){return cur},open:function(b){open(b)}};
+window.LRNAV={groups:GROUPS,learn:LEARN,run:function(k){var x=LEARN[k];if(!x)return;close(1);if(x.v)navigateTo(x.v);else try{(new Function(x.f))()}catch(er){console.warn(er)}},cur:function(){return cur},open:function(b){open(b)}};
 try{D.dispatchEvent(new CustomEvent('lr:navready'))}catch(e){}
 /* app-icon shortcuts (long-press the icon): ?go=dictionary opens that section once the app has started */
 var go=(location.search.match(/[?&]go=([a-z-]{3,20})(?:&|$)/)||[])[1];
