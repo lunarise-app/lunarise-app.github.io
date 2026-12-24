@@ -13068,7 +13068,7 @@ html,body{overscroll-behavior-y:none!important}
                 <div class="hb-cta">
                     <button id="hb-continue" onclick="hubContinue()" class="pf-btn primary" style="padding:13px 20px;font-size:13px"><i class="fa-solid fa-play"></i> <span id="hb-continue-t">Continue learning</span></button>
                     <button onclick="fcOpen()" class="pf-btn" style="padding:13px 18px;font-size:13px"><i class="fa-solid fa-layer-group"></i> Flashcards</button>
-                    <button onclick="document.getElementById('hb-q').focus()" class="pf-btn" style="padding:13px 18px;font-size:13px"><i class="fa-solid fa-bolt"></i> Quick lookup</button>
+                    <button onclick="(function(){var i=document.getElementById('hb-q');if(!i)return;var d=i.closest('details');if(d)d.open=true;i.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(function(){try{i.focus({preventScroll:true})}catch(e){i.focus()}},350)})()" class="pf-btn" style="padding:13px 18px;font-size:13px"><i class="fa-solid fa-bolt"></i> Quick lookup</button>
                 </div>
             </div>
 
@@ -14219,7 +14219,7 @@ if (typeof module !== 'undefined') module.exports = LunaChess;
 
     </script>
 
-    <script src="js/part04.js?v=5bcc14cd94"></script>
+    <script src="js/part04.js?v=28c1cf1ba6"></script>
 
 <div id="grammar-lesson-modal" class="hidden fixed inset-0 z-[100] bg-slate-950/90 backdrop-blur-md p-3 sm:p-6 overflow-y-auto">
     <div class="grammar-modal-pro max-w-5xl mx-auto my-4 glass-card rounded-3xl border border-violet-500/30 shadow-2xl overflow-hidden">
@@ -14416,7 +14416,7 @@ addEventListener('load',function(){setTimeout(function(){(window.requestIdleCall
 <!--spk:js--><script id="spk-js" src="js/spk-js.js?v=ea13529bed"></script><!--/spk:js-->
 <!--sfl:js--><script id="sfl-js" src="js/sfl-js.js?v=aceab64571"></script><!--/sfl:js-->
 <!--club:js--><script id="club-e2ee" src="js/club-e2ee.js?v=76d26959c7"></script><script id="club-js" src="js/club-js.js?v=1faa74064a"></script><!--/club:js--><!--rm:js--><script id="rm-js" src="js/rm-js.js?v=b7db0d61dd"></script><script id="app-js" src="js/app-js.js?v=8e4cdd14b2" defer></script><!--/rm:js-->
-<!--ux:js--><script id="ux-js" src="js/ux-js.js?v=30b889c6c0"></script>
+<!--ux:js--><script id="ux-js" src="js/ux-js.js?v=f0f0fb660c"></script>
 <script id="lrw-js">
 /* ===== Word languages: one list of 14 (Uzbek and Russian included) in the Dictionary, the Hub's Quick lookup,
    Flashcards, Reading and Note-taking. The language picked first anywhere becomes the learner's main language. ===== */
@@ -16606,11 +16606,12 @@ var chip;
 function onDash(){var v=D.getElementById('view-dashboard');return v&&!v.classList.contains('hidden')&&!D.getElementById('mv-play')}
 function refresh(){var n=SRS.list().length;if(!chip){chip=D.createElement('button');chip.type='button';chip.id='srs-chip';chip.setAttribute('aria-label','Review words that are due');chip.onclick=function(){try{fcOpen()}catch(e){}};D.body.appendChild(chip)}
  var fcEl=D.getElementById('pf-fc'),fcOn=fcEl&&fcEl.style.display==='flex';var show=n>0&&onDash()&&!fcOn&&!D.body.classList.contains('mw-lock');chip.classList.toggle('on',!!show);
+ var nb=D.querySelector('.n2-bot'),r=nb&&nb.offsetHeight?nb.getBoundingClientRect():null;chip.style.bottom=r&&r.top<innerHeight&&r.top>innerHeight*.5?'calc('+Math.round(innerHeight-r.top+12)+'px)':'';
  if(n>0)chip.innerHTML='<i></i><b>'+n+(n===1?' word':' words')+' ready to review</b><span>Start</span>'}
 var css=D.createElement('style');css.textContent='#srs-chip{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:3300;transform:translate(-50%,24px);opacity:0;pointer-events:none;display:flex;align-items:center;gap:10px;height:48px;padding:0 8px 0 16px;border-radius:999px;border:1px solid rgba(165,180,252,.35);background:linear-gradient(135deg,rgba(30,27,75,.94),rgba(49,26,94,.94));color:#eef0ff;font:700 14px/1 "Plus Jakarta Sans",system-ui,sans-serif;box-shadow:0 18px 40px -12px rgba(124,58,237,.6);cursor:pointer;transition:opacity .3s,transform .35s cubic-bezier(.2,1.2,.4,1)}#srs-chip.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}#srs-chip i{width:9px;height:9px;border-radius:50%;background:#fbbf24;box-shadow:0 0 0 0 rgba(251,191,36,.7);animation:srsP 1.8s infinite}#srs-chip span{height:34px;padding:0 16px;border-radius:999px;display:grid;place-items:center;background:linear-gradient(135deg,#fbbf24,#fb7185);color:#1a1030;font-weight:800}@keyframes srsP{70%{box-shadow:0 0 0 9px rgba(251,191,36,0)}100%{box-shadow:0 0 0 0 rgba(251,191,36,0)}}@media (prefers-reduced-motion:reduce){#srs-chip{transition:none}#srs-chip i{animation:none}}';D.head.appendChild(css);
 setInterval(refresh,2500);setTimeout(refresh,1500);
 })();
-</script><script id="lr-lab" src="js/lr-lab.js?v=fa41e11306"></script><script id="lr-dl" src="js/lr-dl.js?v=55a48be49f"></script><script id="dlm-js" src="js/dlm-js.js?v=fc5c53c865"></script><script id="lrb-js" src="js/lrb-js.js?v=fbed5e93ee"></script><script id="nav-js">
+</script><script id="lr-lab" src="js/lr-lab.js?v=fa41e11306"></script><script id="lr-dl" src="js/lr-dl.js?v=9cabf02869"></script><script id="dlm-js" src="js/dlm-js.js?v=fc5c53c865"></script><script id="lrb-js" src="js/lrb-js.js?v=fbed5e93ee"></script><script id="nav-js">
 /* ============ LunaRise navigation: Back button, Android back key, history for every page ============ */
 (function () {
     'use strict';

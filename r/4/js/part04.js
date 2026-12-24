@@ -8039,7 +8039,7 @@ Respond ONLY with minified JSON: {"title":string,"topic":string (1-2 English wor
             // word of the day
             const w = hbWodWord(), uz = miniUz[w], lv = miniLvl[w];
             $('hb-wod-word').textContent = w; $('hb-wod-word').style.fontSize = (w.length > 12 ? 26 : w.length > 9 ? 31 : 38) + 'px'; $('hb-wod-uz').textContent = uz; $('hb-wod-lvl').textContent = lv + ' · ' + ({ B1: 'Intermediate', B2: 'Upper-Int.', C1: 'Advanced' }[lv] || '');
-            $('hb-wod-ex').textContent = '“' + lifeExamples(w, guessPos(w, { main: uz }))[0] + '”';
+            { const ps = guessPos(w, { main: uz }); /* a verb's template sentence has no object ("going to enable as soon as..."): give a prompt instead */ $('hb-wod-ex').textContent = /verb/i.test(String(ps)) ? 'Try “' + w + '” in a sentence of your own today.' : '“' + lifeExamples(w, ps)[0] + '”'; }
             // week
             const days = [];
             for (let i = 6; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); days.push([d, !!u.activity[dayKey(d)], i === 0]); }

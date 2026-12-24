@@ -107,7 +107,7 @@
         return String(raw || '').normalize('NFKC').replace(/[\u2018\u2019\u02BC\u0060\u00B4]/g, "'").replace(/[\u2010-\u2015\u2212]/g, '-').replace(/\u00A0/g, ' ')
             .split(/[,;\n\/|]+/).map(x => x.trim().replace(/\s+/g, ' ').replace(/^[^A-Za-z]+|[^A-Za-z]+$/g, '')).filter(Boolean).slice(0, 30);
     }
-    function addWords(raw) {
+    function addWords(raw, quiet) {
         const u = U(); u.savedWords = u.savedWords || []; const have = new Set(u.savedWords.map(x => String(x).toLowerCase())), added = [], bad = [], dup = [];
         normWords(raw).forEach(w => {
             if (!/^[A-Za-z][A-Za-z' -]{0,39}$/.test(w)) { bad.push(w); return; }
@@ -116,8 +116,8 @@
         if (added.length) {
             try { u.savedLog = u.savedLog || {}; const d = dayKey(); u.savedLog[d] = (u.savedLog[d] || 0) + added.length; } catch (e) { }
             try { pfFeed('save', 'Saved “' + added.join(', ') + '” to flashcards'); } catch (e) { }
-            save(); toast(added.length === 1 ? '“' + added[0] + '” added to your flashcards ⭐' : added.length + ' words added to your flashcards ⭐');
-        } else if (dup.length) toast('“' + dup[0] + '” is already in your flashcards');
+            save(); if (!quiet) toast(added.length === 1 ? '“' + added[0] + '” added to your flashcards ⭐' : added.length + ' words added to your flashcards ⭐');
+        } else if (quiet) { } else if (dup.length) toast('“' + dup[0] + '” is already in your flashcards');
         else if (bad.length) toast('Type an English word: letters only, like “journey”');
         added.dup = dup; added.bad = bad; addWords.last = added;
         try { if (added.length) window.dispatchEvent(new CustomEvent('lr-words', { detail: { added: added.slice() } })); } catch (e) { }
@@ -153,7 +153,7 @@
         $('mw-sub').textContent = all.length ? `${all.length.toLocaleString('en')} saved · ${cnt.known.toLocaleString('en')} known` : 'Nothing saved yet';
         $('mw-filt').innerHTML = [['all', 'All'], ['new', 'New'], ['learning', 'Learning'], ['known', 'Known']].map(([k, n]) => `<button class="${MW.f === k ? 'on' : ''}" onclick="MWX.filter('${k}')">${n}<em>${cnt[k]}</em></button>`).join('');
         const q = MW.q.toLowerCase(), list = all.filter(w => (MW.f === 'all' || status(w) === MW.f) && (!q || w.toLowerCase().includes(q) || uzOf(w).toLowerCase().includes(q)));
-        $('mw-list').innerHTML = !all.length ? `<div class="mw-empty"><div class="mw-emic">${I.star}</div><h3>Save your first word</h3><p>Open the Dictionary, search any word and tap <b>Save to My words</b>. It will appear here and in your flashcards.</p><button class="dx-btn pri" onclick="MWX.close();navigateTo('dictionary');setTimeout(()=>{const i=document.getElementById('dict-search-input');if(i)i.focus()},300)">Open the Dictionary</button></div>`
+        $('mw-list').innerHTML = !all.length ? `<div class="mw-empty"><div class="mw-emic">${I.star}</div><h3>Save your first word</h3><p>Open the Dictionary, search any word and tap <b>Save to My words</b>. It will appear here and in your flashcards.</p><button class="dx-btn pri" onclick="MWX.leave();navigateTo('dictionary');setTimeout(()=>{const i=document.getElementById('dict-search-input');if(i)i.focus()},300)">Open the Dictionary</button></div>`
             : !list.length ? `<p class="mw-none">No words match.</p>`
             : list.slice(0, MW.lim || 300).map(w => { const s = status(w); return `<div class="mw-row"><button class="mw-w" data-w="${esc(w)}" onclick="MWX.open(this.dataset.w)"><b>${esc(w)}</b><span>${esc(uzOf(w) || 'Tap to see the meaning')}</span></button><span class="mw-st ${s}">${s === 'known' ? 'Known' : s === 'learning' ? 'Learning' : 'New'}</span><button class="mw-ib sm" data-w="${esc(w)}" onclick="lxSay(this.dataset.w,'en-GB')" aria-label="Listen">${I.play}</button><button class="mw-ib sm rm" data-w="${esc(w)}" onclick="MWX.remove(this.dataset.w)" aria-label="Remove">${I.trash}</button></div>`; }).join('') + (list.length > (MW.lim || 300) ? `<button class="dx-btn wide" onclick="MWX.more()">Show more · ${(list.length - (MW.lim || 300)).toLocaleString('en')} left</button>` : '');
         const todo = all.filter(w => status(w) !== 'known').length;
@@ -161,16 +161,21 @@
     }
     { const _mp = mwPaint; mwPaint = function () { const r = _mp.apply(this, arguments); try { LRB.mwEnrich(); } catch (e) { } return r; }; }
     window.MWX = {
-        open(w) { MWX.close(); try { openSavedWord(w); } catch (e) { navigateTo('dictionary'); searchWord(w); } },
-        close() { const v = $('mw'); if (v) v.classList.remove('open'); document.body.classList.remove('mw-lock'); try { if (!window.lxCurUx && !document.getElementById('view-dictionary').classList.contains('hidden')) window.lxHome(); } catch (e) { } },
+        /* closing to go somewhere else: no history step back, which would undo the next page */
+        leave() { mwShut(); try { if (history.state && history.state.mw) history.replaceState(Object.assign({}, history.state, { mw: 0 }), ''); } catch (e) { } },
+        open(w) { MWX.leave(); try { openSavedWord(w); } catch (e) { navigateTo('dictionary'); searchWord(w); } },
+        /* closing goes through history, so the phone's Back key and the close button do the same thing */
+        close() { const v = $('mw'); if (v && v.classList.contains('open') && history.state && history.state.mw) { try { history.back(); return; } catch (e) { } } mwShut(); },
         search(q) { MW.q = q || ''; MW.lim = 300; mwPaint(); },
         filter(f) { MW.f = f; MW.lim = 300; mwPaint(); },
         more() { MW.lim = (MW.lim || 300) + 500; const l = $('mw-list'), y = l ? l.scrollTop : 0; mwPaint(); if (l) l.scrollTop = y; },
         remove(w) { try { removeSavedWord(w); } catch (e) { } toast('Removed “' + w + '”'); mwPaint(); },
-        add(e) { if (e) e.preventDefault(); const i = $('mw-new'); if (!i) return; const raw = i.value, a = addWords(raw); addNote('mw-add-f', a, raw); if (a.length) { i.value = ''; MW.f = 'all'; MW.q = ''; const q = $('mw-q'); if (q) q.value = ''; mwPaint(); } i.focus(); }
+        add(e) { if (e) e.preventDefault(); const i = $('mw-new'); if (!i) return; const raw = i.value, a = addWords(raw, 1); addNote('mw-add-f', a, raw); if (a.length) { i.value = ''; MW.f = 'all'; MW.q = ''; const q = $('mw-q'); if (q) q.value = ''; mwPaint(); } i.focus(); }
     };
-    window.showSavedWords = function () { const v = mwEl(); MW.q = ''; MW.lim = 300; const q = $('mw-q'); if (q) q.value = ''; mwPaint(); v.classList.add('open'); document.body.classList.add('mw-lock'); };
-    window.lxSavedClose = function () { MWX.close(); };
+    function mwShut() { const v = $('mw'); if (v) v.classList.remove('open'); document.body.classList.remove('mw-lock'); }
+    addEventListener('popstate', () => { const v = $('mw'); if (v && v.classList.contains('open') && !(history.state && history.state.mw)) mwShut(); });
+    window.showSavedWords = function () { const v = mwEl(); if (!v.classList.contains('open')) { try { const st = history.state || {}; history.pushState(Object.assign({}, st, { mw: 1, i: (st.i || 0) + 1 }), ''); } catch (e) { } } MW.q = ''; MW.lim = 300; const q = $('mw-q'); if (q) q.value = ''; mwPaint(); v.classList.add('open'); document.body.classList.add('mw-lock'); };
+    window.lxSavedClose = function () { MWX.leave(); };
 
     /* ================= Flashcards ================= */
     const FC = { q: [], total: 0, first: 0, seen: {}, rev: false, seq: 0, sheet: false, cur: null };
@@ -303,7 +308,7 @@
         mode() { FC.rev = !FC.rev; fcShow(); },
         addOpen() { const f = $('fc2-add'); if (!f) return; f.hidden = !f.hidden; if (!f.hidden) setTimeout(() => { const i = $('fc2-new'); if (i) i.focus(); }, 30); },
         addClose() { const f = $('fc2-add'); if (f) f.hidden = true; },
-        addGo(e) { if (e) e.preventDefault(); const i = $('fc2-new'); if (!i) return; const raw = i.value, a = addWords(raw); addNote('fc2-add', a, raw); if (!a.length) { i.focus(); return; } i.value = ''; FC.q = FC.q || []; const at = Math.min(1, FC.q.length); FC.q.splice(at, 0, ...a); FC.total = (FC.total || 0) + a.length; if ($('fc2-done') && !$('fc2-done').hidden) { $('fc2-done').hidden = true; $('fc2-stage').hidden = false; $('fc2-acts').hidden = false; FC.q = a.slice(); FC.total = a.length; FC.first = 0; FC.seen = {}; } fcShow(true); setTimeout(() => { const n = $('fc2-new'); if (n && !$('fc2-add').hidden) n.focus(); }, 30); },
+        addGo(e) { if (e) e.preventDefault(); const i = $('fc2-new'); if (!i) return; const raw = i.value, a = addWords(raw, 1); addNote('fc2-add', a, raw); if (!a.length) { i.focus(); return; } i.value = ''; FC.q = FC.q || []; const at = Math.min(1, FC.q.length); FC.q.splice(at, 0, ...a); FC.total = (FC.total || 0) + a.length; if ($('fc2-done') && !$('fc2-done').hidden) { $('fc2-done').hidden = true; $('fc2-stage').hidden = false; $('fc2-acts').hidden = false; FC.q = a.slice(); FC.total = a.length; FC.first = 0; FC.seen = {}; } fcShow(true); setTimeout(() => { const n = $('fc2-new'); if (n && !$('fc2-add').hidden) n.focus(); }, 30); },
         lang(c) { if (!FCL.some(l => l.c === c)) return; U().fcLang = c; save(); fcShow(true); },
         pick(c) { FCX.lang(c); if (FC.sheet) { document.querySelectorAll('#fc2-sh-l .mwfc-lr').forEach(b => { const on = b.dataset.c === c; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); setTimeout(() => fcSheetClose(), 220); } },
         retry() { fcShow(true); },
