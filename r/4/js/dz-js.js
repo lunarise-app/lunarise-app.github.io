@@ -163,7 +163,7 @@ async function aiTr(q, sl, tl) {
 }
 /* one call per word and language: the checked translation (Google's candidates are judged against the meaning),
    the word in all 14 languages, 5 graded examples with translations, and the coach notes. Kept on the device. */
-const AK = 'lr_dz_p3'; try { localStorage.removeItem('lr_dz_p2'); } catch (e) { }
+const AK = 'lr_dz_p4'; try { localStorage.removeItem('lr_dz_p2'); localStorage.removeItem('lr_dz_p3'); } catch (e) { }
 const clean1 = (x) => String(x == null ? '' : x).split('\n')[0].replace(/^["“«]|["”»]$/g, '').trim().slice(0, 80);
 async function pack(E, lang) {
     const k = lang + '|' + E.w.toLowerCase(), c = lsJ(AK, {}); if (c[k]) return c[k];
@@ -177,6 +177,10 @@ async function pack(E, lang) {
         '"best":"the correct ' + ln + ' translation of the MAIN meaning, 1-3 words, exactly as a good bilingual dictionary gives it. If Google\'s first candidate is correct for the main meaning, use it unchanged.",' +
         '"google_ok":true,"tr":{' + keys + '},' +
         '"simple":"one easy English sentence that explains the main meaning","native":"the meaning explained in ' + ln + ', 1-2 short sentences","register":"neutral|formal|informal|slang",' +
+        '"def":"a clear learner\'s-dictionary definition of the main meaning in English, one sentence",' +
+        '"use":{"when":"in ' + ln + ': in which situations people say or write it, 1-2 sentences","where":["3-5 short places or contexts in ' + ln + ' where it is used (for example: at work, with friends, in emails, in the news, in IELTS essays)"],"who":"in ' + ln + ': who uses it and with whom, one short sentence","avoid":"in ' + ln + ': when NOT to use it or what it can sound like there, one short sentence, empty if nothing","region":"both|UK|US","tone":"in ' + ln + ': 1-3 words on how it sounds (for example: polite, friendly, rude, serious)"},' +
+        '"scenes":[{"where":"a short real place or situation in ' + ln + '","en":"one short natural line a person says there using it","tr":"accurate ' + ln + ' translation of that line"}],' +
+        '"img":{"wiki":"the exact English Wikipedia article title of the concrete thing, animal, place or object it names, else empty","q":"2-5 plain English words for a stock photo that clearly shows this meaning (for abstract words and phrases: a scene of people that shows it)"},' +
         '"forms":[{"w":"word-family member","p":"part of speech"}],"collocations":["6 natural collocations"],' +
         '"examples":[{"en":"natural example sentence that uses the word in its main meaning","tr":"accurate ' + ln + ' translation of that sentence","lvl":"A2|B1|B2|C1"}],' +
         '"mistakes":[{"wrong":"typical learner mistake","right":"correct version","why":"short reason in ' + ln + '"}],"tip":"a short memory trick in ' + ln + '","ielts":"one IELTS-style sentence using it"}\n' +
@@ -186,11 +190,18 @@ async function pack(E, lang) {
         '- In "tr" replace each language name with that translation in that language and its own script: real words of that language only, never English, never Russian for Kazakh, no transliteration, no explanation, never empty.\n' +
         '- Use the plain standard word a good bilingual dictionary gives, not a rare or invented one.\n' +
         '- Example translations must translate the whole sentence naturally and use the same meaning.\n' +
-        '- "google_ok" is false when Google\'s first candidate is wrong for the main meaning or has the wrong part of speech. Give exactly 5 examples from everyday to IELTS level, 2-3 mistakes, up to 5 forms.';
+        '- "google_ok" is false when Google\'s first candidate is wrong for the main meaning or has the wrong part of speech. Give exactly 5 examples from everyday to IELTS level, 2-3 mistakes, up to 5 forms, exactly 3 scenes in 3 different places.\n' +
+        '- "use" and "scenes" describe the MAIN meaning as it is really used today; be specific and true, never generic. "img.wiki" only for a concrete noun (apple, bridge, eagle), never for a verb, adjective or phrase.';
     const o = await aiCall(sys, 'Word: ' + E.w + '\nMeanings:\n' + mean + '\nGoogle ' + ln + ' candidates: ' + cand, true, 45000, ['gpt-4o', 'gpt-4o-mini']);
     if (!o || typeof o !== 'object') return null;
     o.best = clean1(o.best); const tr = {}; LANGS.forEach((l) => { const v = clean1(o.tr && o.tr[l.c]); if (v) tr[l.c] = v; }); o.tr = tr;
     o.examples = (Array.isArray(o.examples) ? o.examples : []).filter((x) => x && x.en).slice(0, 5).map((x) => ({ en: String(x.en).trim(), tr: String(x.tr || '').trim(), lvl: String(x.lvl || '').slice(0, 2) }));
+    const st = (x, n) => String(x == null ? '' : x).trim().slice(0, n || 400);
+    const u = o.use && typeof o.use === 'object' ? o.use : {};
+    o.use = { when: st(u.when), where: (Array.isArray(u.where) ? u.where : []).map((x) => st(x, 60)).filter(Boolean).slice(0, 5), who: st(u.who), avoid: st(u.avoid), region: /^(UK|US)$/.test(u.region) ? u.region : '', tone: st(u.tone, 60) };
+    o.scenes = (Array.isArray(o.scenes) ? o.scenes : []).filter((x) => x && x.en).slice(0, 3).map((x) => ({ where: st(x.where, 80), en: st(x.en, 240), tr: st(x.tr, 300) }));
+    o.def = st(o.def, 300);
+    const im = o.img && typeof o.img === 'object' ? o.img : {}; o.img = { wiki: st(im.wiki, 80), q: st(im.q, 80) };
     if (!o.best && !Object.keys(tr).length && !o.examples.length) return null;
     const cc = lsJ(AK, {}); cc[k] = o; const ks = Object.keys(cc); while (ks.length > 120) delete cc[ks.shift()]; lsJSet(AK, cc);
     return o;
@@ -329,6 +340,29 @@ html.dz-full #dz{position:fixed;left:0;right:0;top:var(--dz-top,0px);height:var(
 #dz .dz-mist s{color:#fda4af}
 #dz .dz-mist b{color:#86efac}
 #dz .dz-tip{border-radius:14px;background:rgba(233,184,114,.1);border:1px dashed rgba(233,184,114,.4);padding:10px 12px;font-size:14px}
+#dz .dz-img{padding:10px}
+#dz .dz-img[hidden]{display:none}
+#dz .dz-ph0{height:200px;margin:0;border-radius:14px}
+#dz .dz-pic{border-radius:14px;overflow:hidden;background:rgba(0,0,0,.3);aspect-ratio:16/10;max-height:340px;width:100%}
+#dz .dz-pic img{width:100%;height:100%;object-fit:cover;display:block;outline:1px solid rgba(255,255,255,.08);outline-offset:-1px}
+#dz .dz-pics{display:flex;gap:6px;margin-top:8px;overflow-x:auto;scrollbar-width:none}
+#dz .dz-pics::-webkit-scrollbar{display:none}
+#dz .dz-pics button{flex:none;width:58px;height:44px;padding:0;border-radius:10px;overflow:hidden;border:2px solid transparent;background:rgba(0,0,0,.3);opacity:.7;transition:opacity .2s,border-color .2s}
+#dz .dz-pics button.on{border-color:var(--g);opacity:1}
+#dz .dz-pics img{width:100%;height:100%;object-fit:cover;display:block}
+#dz .dz-cr{color:var(--mu);font-size:11.5px;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dz .dz-cr a{color:var(--mu)}
+#dz .dz-use{background:linear-gradient(160deg,rgba(96,165,250,.11),rgba(255,255,255,.03) 60%);border-color:rgba(96,165,250,.26)}
+#dz .dz-def{font-size:16px;line-height:1.5;margin:0 0 4px;color:#e8edf3;text-wrap:pretty}
+#dz .dz-ui{display:flex;gap:11px;padding:9px 0;border-top:1px solid var(--ln)}
+#dz .dz-ui>i{flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:rgba(96,165,250,.14);color:#93c5fd;font-size:14px;margin-top:2px}
+#dz .dz-ui.no>i{background:rgba(251,113,133,.14);color:#fda4af}
+#dz .dz-ui>div{min-width:0;flex:1}
+#dz .dz-ui small{display:block;color:var(--mu);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;margin-bottom:3px}
+#dz .dz-ui p{margin:0;line-height:1.5;font-size:14.5px;text-wrap:pretty}
+#dz .dz-scn{margin:0 0 10px}
+#dz .dz-scn>b{display:block;font-size:13px;color:#93c5fd;margin-bottom:2px}
+#dz .dz-scn>b i{font-size:11px}
 #dz .dz-sk{border-radius:10px;height:14px;margin:8px 0;background:linear-gradient(90deg,rgba(255,255,255,.05),rgba(255,255,255,.12),rgba(255,255,255,.05));background-size:200% 100%;animation:dzs 1.1s linear infinite}
 @keyframes dzs{to{background-position:-200% 0}}
 #dz .dz-mu{color:var(--mu);font-size:13.5px;line-height:1.5}
@@ -459,10 +493,11 @@ function onKey(e) {
 }
 
 /* ---------- search / word page ---------- */
-const isSentence = (q) => q.split(/\s+/).length > 4 || /[.!?,;:]/.test(q.replace(/\.$/, '')) && q.split(/\s+/).length > 2;
+const isSentence = (q) => q.split(/\s+/).length > 6 || /[.!?,;:]/.test(q.replace(/[.!?]+$/, '')) && q.split(/\s+/).length > 2;
 function search(q) {
     q = String(q || '').replace(/\s+/g, ' ').trim(); clearTimeout(sugT); hideSug(); if (innerWidth < 900) { const i = $('#dict-search-input', root); if (i) i.blur(); }
     if (!q) return;
+    if (!isSentence(q) && q.split(/\s+/).length > 1) q = q.replace(/[.!?]+$/, '').trim();
     if (isSentence(q)) { S.trText = q; S.dir = /[a-z]/i.test(q) && !/[^\x00-\x7F’‘“”–—]/.test(q) ? 'en>x' : 'x>en'; lsSet('lr_dn_dir', S.dir); setTab('tr'); return; }
     if (!/[a-z]/i.test(q) || /[^\x00-\x7F’'‘–-]/.test(q)) { foreign(q); return; }
     openWord(q);
@@ -470,7 +505,7 @@ function search(q) {
 /* a word typed in another language: translate it to English, then open the English word */
 async function foreign(q) {
     showWord(); pane.innerHTML = skel();
-    try { const r = await gt(q, 'auto', 'en'); const w = r.main.replace(/[.!?]$/, '').trim(); if (w.split(/\s+/).length <= 4) { toast('“' + q + '” → ' + w); openWord(w); return; } S.trText = q; S.dir = 'x>en'; setTab('tr'); }
+    try { const r = await gt(q, 'auto', 'en'); const w = r.main.replace(/[.!?]$/, '').trim(); if (w.split(/\s+/).length <= 6) { toast('“' + q + '” → ' + w); openWord(w); return; } S.trText = q; S.dir = 'x>en'; setTab('tr'); }
     catch (e) { pane.innerHTML = offCard(q); }
 }
 /* an open word is one history step: the phone's Back returns to the search screen, not out of the Dictionary */
@@ -493,7 +528,7 @@ function openWord(q) {
     S.E = E; E.tr = E.tr || {}; E.ex = E.ex || {}; E.ai = E.ai || {}; E.xt = E.xt || {};
     /* entries saved by the first version: old coach notes without checked translations, and unchecked translations, are redone */
     if (navigator.onLine !== false) {
-        Object.keys(E.ai).forEach((c) => { if (!E.ai[c] || !E.ai[c].tr) delete E.ai[c]; });
+        Object.keys(E.ai).forEach((c) => { if (!E.ai[c] || !E.ai[c].tr || (!E.ai[c].use && aiOn())) delete E.ai[c]; });
         if (E.tr[lang] && !E.tr[lang].chk && !E.ai[lang]) delete E.tr[lang];
         if (!E.ai[lang]) delete E.all;
     }
@@ -511,6 +546,9 @@ function openWord(q) {
     if (!E.x) jobs.push(extras(q).then((x) => { E.x = x; if (my === S.tok) { paintHero(E); paintMore(E); } }));
     if (!E.ex[lang]) jobs.push(tatoeba(q, lang).then((a) => { E.ex[lang] = a; if (my === S.tok) { paintEx(E); fillEx(E); } }));
     /* Luna checks the translation and writes examples as soon as the dictionary and Google have answered */
+    if (E.ai[lang] && !(E.im && E.im.a && E.im.a.length)) findImg(E, E.ai[lang].img, my);
+    /* Luna can take a while: the picture does not wait longer than 8 s for her search words */
+    if (!E.ai[lang]) setTimeout(() => { if (my === S.tok && !imBusy.has(E.w.toLowerCase()) && !(E.im && E.im.a && E.im.a.length) && !E.ai[lang]) findImg(E, null, my); }, 8000);
     if (!E.ai[lang]) { const p = Promise.race([Promise.all(first.map((x) => x.catch(() => 0))), new Promise((r) => setTimeout(r, 4000))]).then(() => runPack(E, lang, my)); jobs.push(p); }
     Promise.all(jobs).then(done, done);
 }
@@ -520,14 +558,16 @@ function paintWord(E) {
     const l = L(S.lang);
     pane.innerHTML = '<button type="button" class="dz-btn dz-back-w" data-a="wback" style="margin-bottom:12px"><i class="fa-solid fa-arrow-left"></i> Search</button>' +
         '<div class="dz-card dz-hero dz-fade" id="dz-hero"></div>' +
-        '<div class="dz-nav" id="dz-nav"><button type="button" data-a="jump" data-s="dz-trc">' + l.f + ' Translation</button><button type="button" data-a="jump" data-s="dz-mean">Meanings</button><button type="button" data-a="jump" data-s="dz-exs">Examples</button><button type="button" data-a="jump" data-s="dz-all">14 languages</button><button type="button" data-a="jump" data-s="dz-coach">Luna coach</button><button type="button" data-a="jump" data-s="dz-more">Related</button></div>' +
+        '<div class="dz-nav" id="dz-nav"><button type="button" data-a="jump" data-s="dz-trc">' + l.f + ' Translation</button><button type="button" data-a="jump" data-s="dz-use">When &amp; where</button><button type="button" data-a="jump" data-s="dz-mean">Meanings</button><button type="button" data-a="jump" data-s="dz-exs">Examples</button><button type="button" data-a="jump" data-s="dz-all">14 languages</button><button type="button" data-a="jump" data-s="dz-coach">Luna coach</button><button type="button" data-a="jump" data-s="dz-more">Related</button></div>' +
+        '<div class="dz-card dz-img dz-fade" id="dz-img"></div>' +
         '<div class="dz-card dz-tr dz-fade" id="dz-trc"></div>' +
+        '<div class="dz-card dz-use dz-fade" id="dz-use"></div>' +
         '<div id="dz-mean"></div>' +
         '<div class="dz-card dz-fade" id="dz-exs"></div>' +
         '<div class="dz-card dz-fade" id="dz-all"></div>' +
         '<div class="dz-card dz-coach dz-fade" id="dz-coach"></div>' +
         '<div id="dz-more"></div>';
-    paintHero(E); paintTr(E); paintMeanings(E); paintEx(E); paintAll(E); paintCoach(E); paintMore(E);
+    paintHero(E); paintImg(E); paintTr(E); paintUse(E); paintMeanings(E); paintEx(E); paintAll(E); paintCoach(E); paintMore(E);
 }
 function freqBars(f) { const n = f >= 100 ? 5 : f >= 20 ? 4 : f >= 5 ? 3 : f >= 1 ? 2 : f > 0 ? 1 : 0; return n ? '<span class="dz-tag dz-freq" title="How common">' + [1, 2, 3, 4, 5].map((i) => '<i class="' + (i <= n ? 'on' : '') + '"></i>').join('') + '&nbsp;' + ['', 'Rare', 'Uncommon', 'Common', 'Very common', 'Essential'][n] + '</span>' : ''; }
 function paintHero(E) {
@@ -562,7 +602,7 @@ function paintTr(E, fail) {
 function paintMeanings(E) {
     const el = $('#dz-mean', root); if (!el) return; const d = E.d;
     if (d === undefined) { el.innerHTML = '<div class="dz-card"><div class="dz-sk" style="width:25%"></div><div class="dz-sk"></div><div class="dz-sk" style="width:80%"></div></div>'; return; }
-    if (!d) { el.innerHTML = '<div class="dz-card"><div class="dz-h"><i class="fa-solid fa-book-open"></i> Meaning</div><p class="dz-mu">No dictionary entry for “' + esc(E.w) + '” (it may be a phrase, an idiom or a name). Luna explains it below.</p></div>'; return; }
+    if (!d) { el.innerHTML = '<div class="dz-card"><div class="dz-h"><i class="fa-solid fa-book-open"></i> Meaning</div><p class="dz-mu">No dictionary entry for “' + esc(E.w) + '” (it may be a phrase, an idiom or a name). Its meaning, and when and where it is used, are explained above.</p></div>'; return; }
     el.innerHTML = d.m.map((m, mi) => '<div class="dz-card dz-fade"><span class="dz-pos">' + esc(m.pos) + '</span><ol class="dz-defs">' + m.defs.map((x, di) => '<li>' + esc(x.d) +
         (x.e ? '<span class="dz-ex" data-a="exsay" data-t="' + esc(x.e) + '"><span class="s"><i class="fa-solid fa-volume-high"></i></span>' + mark(x.e, E.w) + '<span class="x" data-x="' + esc(x.e) + '"' + (L(S.lang).rtl ? ' dir="rtl"' : '') + '>' + esc((E.xt[S.lang] || {})[x.e] || '') + '</span></span>' : '') + '</li>').join('') + '</ol>' +
         (m.syn.length ? '<div class="dz-alt"><small>Synonyms</small><div class="dz-chips">' + m.syn.slice(0, 10).map((s) => '<button type="button" class="dz-chip g" data-a="open" data-w="' + esc(s) + '">' + esc(s) + '</button>').join('') + '</div></div>' : '') +
@@ -636,14 +676,98 @@ function paintMore(E) {
     el.innerHTML = blk('Collocations: words that go together', 'fa-link', x.col, 'g', true) + blk('Similar words', 'fa-shuffle', x.sim, 't') + blk('Rhymes', 'fa-music', x.rhy, '');
 }
 const same = (a, b) => { const n = (x) => String(x || '').toLowerCase().replace(/[.,;:!?()"“”«»'’\-]/g, ' ').replace(/\s+/g, ' ').trim(); a = n(a); b = n(b); return !!a && !!b && (a === b || a.split(' / ').concat(a.split(' , ')).indexOf(b) >= 0); };
+/* ---------- the picture: what the word or phrase looks like ----------
+   A concrete thing gets its Wikipedia photo; anything else a free (Creative Commons) photo of a scene that shows the meaning,
+   found with the search words Luna chose for it. The creator and licence are shown under it. */
+function wikiImg(t) {
+    if (!t) return Promise.resolve(null);
+    return J('https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(t.replace(/ /g, '_')), 6000).then((d) => {
+        if (!d || d.type === 'disambiguation' || !d.thumbnail || !d.thumbnail.source) return null;
+        const o = d.originalimage, u = o && o.source && o.width && o.width <= 1400 && !/\.svg$/i.test(o.source) ? o.source : d.thumbnail.source;
+        return [{ u: u, by: 'Wikipedia', lic: '', link: (d.content_urls && d.content_urls.desktop && d.content_urls.desktop.page) || '' }];
+    }).catch(() => null);
+}
+function ovImg(q) {
+    if (!q) return Promise.resolve(null);
+    return J('https://api.openverse.org/v1/images/?page_size=8&mature=false&category=photograph&q=' + encodeURIComponent(q), 7000).then((d) => {
+        const a = (d && d.results || []).filter((x) => x && (x.thumbnail || x.url)).slice(0, 6).map((x) => ({ u: x.thumbnail || x.url, by: String(x.creator || x.source || '').slice(0, 40), lic: ((x.license || '') + ' ' + (x.license_version || '')).trim().toUpperCase(), link: x.foreign_landing_url || '' }));
+        return a.length ? a : null;
+    }).catch(() => null);
+}
+function cmImg(q) {
+    if (!q) return Promise.resolve(null);
+    return J('https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=8&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=640&gsrsearch=' + encodeURIComponent('filetype:bitmap ' + q), 7000).then((d) => {
+        const pg = d && d.query && d.query.pages ? Object.keys(d.query.pages).map((k) => d.query.pages[k]).sort((a, b) => (a.index || 0) - (b.index || 0)) : [];
+        const a = pg.map((p) => { const ii = (p.imageinfo || [])[0] || {}, md = ii.extmetadata || {}; return ii.thumburl ? { u: ii.thumburl, by: String(((md.Artist || {}).value || 'Wikimedia Commons')).replace(/<[^>]*>/g, '').trim().slice(0, 40), lic: String((md.LicenseShortName || {}).value || ''), link: ii.descriptionurl || '' } : null; }).filter(Boolean).slice(0, 6);
+        return a.length ? a : null;
+    }).catch(() => null);
+}
+const imBusy = new Set(), imHint = new Map(), httpU = (u) => /^https?:\/\//i.test(String(u || '')) ? String(u) : '';
+const imgHas = (E) => !!(E.im && E.im.a && (E.im.a.length || Date.now() - (E.im.t || 0) < 864e5));
+async function findImg(E, hint, my) {
+    const bk = E.w.toLowerCase();
+    if (hint && imBusy.has(bk)) imHint.set(bk, hint);
+    if (navigator.onLine === false || imBusy.has(bk) || (imgHas(E) && !(hint && E.im && !E.im.h))) { if (my === S.tok) paintImg(E); return; }
+    imBusy.add(bk); if (my === S.tok) paintImg(E);
+    const h = hint || {}, noun = !!(E.d && E.d.m && E.d.m[0] && E.d.m[0].pos === 'noun') && !/\s/.test(E.w);
+    const tries = [() => wikiImg(h.wiki), () => ovImg(h.q), () => cmImg(h.q), () => noun && !h.wiki ? wikiImg(E.w) : null, () => ovImg(E.w), () => cmImg(E.w)];
+    let a = null;
+    for (const t of tries) { try { a = await t(); } catch (e) { a = null; } if (a && a.length) break; }
+    imBusy.delete(bk);
+    const late = !hint && imHint.get(bk); imHint.delete(bk);
+    /* Luna's search words came while the quick search was running: they name the right meaning, so her picture is used */
+    if (late) { E.im = { a: a || [], i: 0, t: Date.now(), h: 0 }; return findImg(E, late, my); }
+    /* nothing for Luna's search words: the picture found before stays */
+    if (hint && !(a && a.length) && E.im && E.im.a && E.im.a.length) { E.im.h = 1; ePut(E.w, E); if (S.E === E) paintImg(E); return; }
+    E.im = { a: (a || []).map((x) => ({ u: httpU(x.u), by: x.by, lic: x.lic, link: httpU(x.link) })).filter((x) => x.u), i: 0, t: Date.now(), h: hint ? 1 : 0 };
+    ePut(E.w, E);
+    if (S.E === E) paintImg(E);
+}
+function paintImg(E) {
+    const el = $('#dz-img', root); if (!el) return; const m = E.im;
+    if (!m || !m.a || !m.a.length) {
+        el.hidden = (!imBusy.has(E.w.toLowerCase()) && !!m) || navigator.onLine === false;
+        el.innerHTML = '<div class="dz-ph0 dz-sk"></div>'; return;
+    }
+    el.hidden = false; const cur = m.a[m.i || 0] || m.a[0];
+    el.innerHTML = '<div class="dz-pic"><img src="' + esc(cur.u) + '" alt="' + esc(E.w) + '" referrerpolicy="no-referrer" decoding="async"></div>' +
+        (m.a.length > 1 ? '<div class="dz-pics">' + m.a.map((x, i) => '<button type="button" class="' + (i === (m.i || 0) ? 'on' : '') + '" data-a="imgpick" data-i="' + i + '" aria-label="Picture ' + (i + 1) + '"><img src="' + esc(x.u) + '" alt="" loading="lazy" referrerpolicy="no-referrer"></button>').join('') + '</div>' : '') +
+        '<div class="dz-cr"><i class="fa-regular fa-image"></i> ' + esc(cur.by || 'Photo') + (cur.lic ? ' · ' + esc(cur.lic) : '') + (cur.link ? ' · <a href="' + esc(cur.link) + '" target="_blank" rel="noopener noreferrer">source</a>' : '') + '</div>';
+    const im = $('.dz-pic img', el);
+    /* a picture that does not load is dropped and the next one is shown */
+    if (im) im.onerror = () => { if (navigator.onLine === false) return; const k = m.a.indexOf(cur); if (k >= 0) m.a.splice(k, 1); m.i = 0; paintImg(E); };
+    $$('.dz-pics img', el).forEach((t, i) => { const x = m.a[i]; t.onerror = () => { if (navigator.onLine === false) return; const k = m.a.indexOf(x); if (k < 0 || x === cur) return; m.a.splice(k, 1); if (m.i > k) m.i--; paintImg(E); }; });
+}
+/* ---------- when and where it is used ---------- */
+function paintUse(E) {
+    const el = $('#dz-use', root); if (!el) return; const c = E.ai && E.ai[S.lang], l = L(S.lang), rtl = l.rtl ? ' dir="rtl"' : '';
+    const head = '<div class="dz-h"><i class="fa-solid fa-location-dot"></i> When &amp; where it is used</div>';
+    if (!c || !c.use) {
+        el.innerHTML = head + (S.packing === E ? '<div class="dz-sk"></div><div class="dz-sk" style="width:80%"></div><div class="dz-sk" style="width:60%"></div>' :
+            aiOn() && navigator.onLine !== false ? '<p class="dz-mu" style="margin-bottom:10px">Where people say “' + esc(E.w) + '”, with whom, and when not to use it.</p><button type="button" class="dz-btn pri" data-a="repack"><i class="fa-solid fa-location-dot"></i> Show</button>' : (navigator.onLine === false ? '<p class="dz-mu">Needs the internet the first time.</p>' : '<p class="dz-mu">Luna\'s notes are not available right now.</p>'));
+        return;
+    }
+    const u = c.use, tags = [];
+    if (c.register && c.register !== 'neutral') tags.push(esc(c.register));
+    if (u.tone) tags.push(esc(u.tone));
+    tags.push(u.region === 'UK' ? '🇬🇧 British' : u.region === 'US' ? '🇺🇸 American' : '🇬🇧 🇺🇸 UK &amp; US');
+    el.innerHTML = head +
+        (c.def ? '<p class="dz-def">' + esc(c.def) + '</p>' : '') +
+        '<div class="dz-meta" style="margin:6px 0 10px">' + tags.map((t) => '<span class="dz-tag" style="text-transform:none">' + t + '</span>').join('') + '</div>' +
+        (u.when ? '<div class="dz-ui"><i class="fa-regular fa-clock"></i><div><small>When</small><p' + rtl + '>' + esc(u.when) + '</p></div></div>' : '') +
+        (u.where && u.where.length ? '<div class="dz-ui"><i class="fa-solid fa-map-pin"></i><div><small>Where</small><div class="dz-chips"' + rtl + '>' + u.where.map((w) => '<span class="dz-chip t">' + esc(w) + '</span>').join('') + '</div></div></div>' : '') +
+        (u.who ? '<div class="dz-ui"><i class="fa-solid fa-user-group"></i><div><small>Who</small><p' + rtl + '>' + esc(u.who) + '</p></div></div>' : '') +
+        (u.avoid ? '<div class="dz-ui no"><i class="fa-solid fa-triangle-exclamation"></i><div><small>Be careful</small><p' + rtl + '>' + esc(u.avoid) + '</p></div></div>' : '') +
+        (c.scenes && c.scenes.length ? '<div class="dz-alt"><small>In real life</small>' + c.scenes.map((x) => '<div class="dz-scn"><b' + rtl + '><i class="fa-solid fa-location-dot"></i> ' + esc(x.where) + '</b><span class="dz-ex" data-a="exsay" data-t="' + esc(x.en) + '"><span class="s"><i class="fa-solid fa-volume-high"></i></span>' + mark(x.en, E.w) + (x.tr ? '<span class="x"' + rtl + '>' + esc(x.tr) + '</span>' : '') + '</span></div>').join('') + '</div>' : '');
+}
 async function runPack(E, lang, my) {
     if (my !== S.tok || navigator.onLine === false) return;
-    if (!aiOn()) { paintCoach(E); paintEx(E); paintAll(E); return; }
-    S.packing = E; paintTr(E); paintEx(E); paintAll(E); paintCoach(E, true);
+    if (!aiOn()) { paintCoach(E); paintUse(E); paintEx(E); paintAll(E); findImg(E, null, my); return; }
+    S.packing = E; paintTr(E); paintUse(E); paintEx(E); paintAll(E); paintCoach(E, true);
     let P = null; try { P = await pack(E, lang); } catch (e) { }
     if (S.packing === E) S.packing = null;
     if (my !== S.tok) return;
-    if (!P) { paintTr(E, !E.tr[lang]); paintEx(E); paintAll(E); paintCoach(E); fillEx(E); return; }
+    if (!P) { paintTr(E, !E.tr[lang]); paintUse(E); paintEx(E); paintAll(E); paintCoach(E); fillEx(E); findImg(E, null, my); return; }
     E.ai[lang] = P;
     /* the translation shown is Luna's checked one (dictionary form, right sense); Google's other options stay below it */
     const g = E.tr[lang];
@@ -652,7 +776,8 @@ async function runPack(E, lang, my) {
         else E.tr[lang] = { main: P.best, rm: '', alts: g && !g.ai ? g.alts : [], det: '', chk: 1 };
     }
     E.all = Object.assign({}, E.all || {}, P.tr);
-    ePut(E.w, E); paintTr(E); paintEx(E); paintAll(E); paintCoach(E); fillEx(E);
+    ePut(E.w, E); paintTr(E); paintUse(E); paintEx(E); paintAll(E); paintCoach(E); fillEx(E);
+    findImg(E, P.img, my);
     if (P.fix && P.fix.toLowerCase() !== E.w.toLowerCase()) toast('Did you mean “' + P.fix + '”?');
 }
 async function showAll(E) {
@@ -844,6 +969,7 @@ function onClick(e) {
         case 'all': if (E) showAll(E); break;
         case 'allsay': if (E && E.all && E.all[el.dataset.c]) { const l = L(el.dataset.c); speak(E.all[l.c], l.v, .95, l.n); } break;
         case 'repack': if (E) runPack(E, S.lang, S.tok); break;
+        case 'imgpick': if (E && E.im) { E.im.i = +el.dataset.i || 0; paintImg(E); } break;
         case 'swap': { S.dir = S.dir === 'en>x' ? 'x>en' : 'en>x'; lsSet('lr_dn_dir', S.dir); if (S.trLast) S.trText = S.trLast.t; trView(); break; }
         case 'trmic': trMic(el); break;
         case 'trsrc': if (S.trText) speak(S.trText, S.dir === 'en>x' ? 'en-US' : L(S.lang).v, 1, L(S.lang).n); break;
