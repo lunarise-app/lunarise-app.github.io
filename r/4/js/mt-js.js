@@ -83,7 +83,7 @@ html.mz-full #mz{min-height:0;position:fixed;left:0;right:0;top:var(--mz-top,0px
 #mz{--bg:#060a14;--pn:rgba(255,255,255,.045);--pn2:rgba(255,255,255,.07);--ln:rgba(255,255,255,.08);--tx:#eef2f8;--mu:#93a1b8;--ac:#2dd4bf;--ac2:#f5b84b;
  position:relative;display:flex;flex-direction:column;min-height:640px;height:80vh;scroll-padding-bottom:92px;background:radial-gradient(1200px 500px at 85% -10%,rgba(45,212,191,.10),transparent 60%),radial-gradient(900px 500px at -10% 20%,rgba(56,130,246,.10),transparent 60%),var(--bg);color:var(--tx);border-radius:24px;overflow:hidden;font-feature-settings:"ss01";-webkit-font-smoothing:antialiased}
 #mz *{box-sizing:border-box}:where(#mz button){font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-#mz :focus-visible{outline:2px solid var(--ac);outline-offset:2px;border-radius:12px}
+#mz :focus-visible{outline:2px solid var(--ac);outline-offset:2px;border-radius:12px}#mz h2[tabindex="-1"]:focus{outline:none}
 .mz-top{flex:none;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 8px}
 .mz-top h1{font-size:20px;font-weight:800;letter-spacing:-.02em;margin:0;flex:1;display:flex;align-items:center;gap:8px}
 .mz-top h1 i{color:var(--ac);font-size:17px}
