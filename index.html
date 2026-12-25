@@ -3,17 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <script>
-/* Returning learners, installed-app users and shared links go straight to the app; first-time visitors see this page. */
-(function(){try{
-var q=location.search,go=false;
-if(/[?&](source|call|chat|remind|testcall|ans|gr|ntok|from|class|nointro|join)=?/.test(q))go=true;
-if(location.hash.length>1)go=true;
-if(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)go=true;
-if(/^android-app:\/\//.test(document.referrer))go=true;
-for(var i=0;i<localStorage.length;i++){if(/^(lr_|lunarise)/i.test(localStorage.key(i))){go=true;break}}
-if(go)location.replace('app.html'+q+location.hash);
-}catch(e){}})();
+/* Everyone who opens the site (from Google, a link or the app) goes straight to the app: opening animation, sign-up, then the Hub. */
+(function(){var t='app.html'+location.search+location.hash;try{location.replace(t)}catch(e){location.href=t}})();
 </script>
+<style>body{visibility:hidden}html{background:#070b16}</style>
+<noscript><style>body{visibility:visible}</style></noscript>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LunaRise — Learn English for IELTS &amp; CEFR</title>
 <meta name="description" content="Learn English for IELTS and CEFR with LunaRise: grammar lessons, a smart dictionary that translates into 14 languages, including Uzbek and Russian, reading and listening practice, shadowing videos, an AI tutor and 3D learning games.">
