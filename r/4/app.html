@@ -163,9 +163,14 @@ html[data-dev=tablet] main{padding:24px 28px 48px!important;max-width:1400px!imp
 </style>
     <!--open:head--><style id="open-css" data-th-skip>
 /* ===== LunaRise opening "Infinite Nebula", full screen (js/open-js.js, intro/): first open space, then a point of light opens into a ring,
-   the "L" emblem with its star forms inside it, and "LunaRise" and "Learn · Practice · Grow" appear slowly. All drawn sharp (SVG, text). ===== */
+   the "L" emblem with its star forms inside it, and "LunaRise" and "Learn · Practice · Grow" appear slowly. All drawn sharp (SVG, text).
+   Light on the graphics chip, so a tablet never runs out of graphics memory (that made pictures vanish and flash black or white):
+   the stars, the dark edges and the shade behind the emblem are drawn once into a few canvases; the glows are drawn into the pictures
+   themselves; everything that moves only moves or fades (the graphics chip does that alone, so busy loading never makes it stutter);
+   parts that have finished are taken away. ===== */
+html.lr-open-on:not(.lr-open-pre){background:#080c24}
 #lr-open{display:none}
-html.lr-open-on #lr-open{display:block;position:fixed;inset:0;z-index:2147482000;background:#03050f;color:#fff;overflow:hidden;contain:strict;isolation:isolate;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;transition:opacity .8s cubic-bezier(.4,0,.2,1);--m:min(56vw,34vh,300px)}
+html.lr-open-on #lr-open{display:block;position:fixed;inset:0;z-index:2147482000;background:#080c24 radial-gradient(130% 95% at 36% 44%,#34418f 0,#1f2a6a 38%,#0f1540 72%,#080c24 100%);color:#fff;overflow:hidden;contain:strict;isolation:isolate;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;transition:opacity .8s cubic-bezier(.4,0,.2,1);--m:min(56vw,34vh,300px)}
 html.lr-open-on,html.lr-open-on body{overflow:hidden!important}
 /* the app underneath is not drawn while the show runs, so the graphics memory is the show's alone; it is drawn again under the finished picture just before the fade */
 html.lr-open-on:not(.lr-open-pre) body{visibility:hidden}
@@ -173,23 +178,20 @@ html.lr-open-on #lr-recover{visibility:visible}
 #lr-open.pre{opacity:.996}
 #lr-open .ln-bg{position:absolute;left:50%;top:50%;width:max(104vw,calc(104vh*1.9632));height:auto;max-width:none;transform:translate(-50%,-50%);animation:lnCam 3s cubic-bezier(.16,.62,.22,1) both}
 /* the flight: stars rush past while the nebula turns, then everything slows down and stops */
-#lr-open .ln-wp{position:absolute;left:50%;top:50%;width:2px;height:2px;margin:-1px 0 0 -1px;border-radius:50%;opacity:0;animation:lnWarp 2.7s cubic-bezier(.2,.55,.3,1) both}
+#lr-open .ln-wp{position:absolute;left:50%;top:50%;opacity:0;animation:lnWarp 2.7s cubic-bezier(.2,.55,.3,1) both}
 #lr-open .ln-wp.b{animation-delay:.45s;animation-duration:2.3s}
-#lr-open .ln-st{position:absolute;left:0;top:0;width:2px;height:2px;border-radius:50%;background:transparent;animation:lnTw 3.2s ease-in-out infinite alternate}
-#lr-open .ln-st.b{animation-duration:4.4s;animation-delay:-2s}
-#lr-open .ln-vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,rgba(3,5,20,.0) 0,rgba(3,5,20,.25) 55%,rgba(3,5,20,.7) 100%)}
-#lr-open .ln-c::before{content:"";position:absolute;left:50%;top:50%;width:min(100vw,calc(var(--m)*3.4));height:min(100vh,calc(var(--m)*3));transform:translate(-50%,-50%);z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(4,5,24,.62),rgba(4,5,24,.32) 55%,transparent 100%)}
-#lr-open .ln-c{position:absolute;inset:0;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--m)*.1);padding:24px;transform:translateY(-2vh)}
+#lr-open .ln-sk,#lr-open .ln-st{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+#lr-open .ln-st{animation:lnTw 3.2s ease-in-out infinite alternate}
+#lr-open .ln-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--m)*.1);padding:24px;transform:translateY(-2vh)}
 #lr-open .ln-mk{position:relative;width:var(--m);height:var(--m);flex:none}
 #lr-open .ln-mk>*{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 #lr-open .ln-dot{inset:auto;left:50%;top:50%;width:18%;height:18%;margin:-9% 0 0 -9%;border-radius:50%;background:radial-gradient(closest-side,#fff 0,#e9e3ff 22%,rgba(167,139,250,.55) 48%,rgba(124,58,237,0) 100%);opacity:0;animation:lnDot 1.5s cubic-bezier(.3,.6,.3,1) 2.7s both}
 #lr-open .ln-halo{border-radius:50%;background:radial-gradient(closest-side,rgba(139,92,246,.42),rgba(99,102,241,.18) 55%,transparent 72%);transform:scale(1.5);animation:lnHalo 1.6s ease-out 3.6s both}
-#lr-open .ln-ring{animation:lnRing 1.3s cubic-bezier(.25,.7,.25,1) 3.1s both;filter:drop-shadow(0 0 8px rgba(167,139,250,.9))}
-#lr-open .ln-ring circle{stroke-dasharray:820;stroke-dashoffset:0;animation:lnDraw 1.3s cubic-bezier(.4,0,.2,1) 3.1s both}
+#lr-open .ln-ring{animation:lnRing 1.3s cubic-bezier(.25,.7,.25,1) 3.1s both}
 #lr-open .ln-fl{border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.85),rgba(196,181,253,.35) 40%,transparent 70%);opacity:0;transform:scale(2.4);animation:lnFlash 1s ease-out 4.15s both}
-#lr-open .ln-L{filter:drop-shadow(0 0 12px rgba(167,139,250,.8));animation:lnL 1.2s cubic-bezier(.2,.8,.2,1) 4.2s both}
-#lr-open .ln-sr{animation:lnStar .8s cubic-bezier(.3,1.5,.5,1) 4.7s both,lnStarTw 2.6s ease-in-out 5.5s infinite;transform-origin:72% 26%;filter:drop-shadow(0 0 8px rgba(255,255,255,.9))}
-#lr-open .ln-nm{display:block;width:min(82vw,calc(var(--m)*1.75),540px);height:auto;filter:drop-shadow(0 0 12px rgba(167,139,250,.6));animation:lnName 1.8s cubic-bezier(.2,.7,.2,1) 5.1s both}
+#lr-open .ln-L{animation:lnL 1.2s cubic-bezier(.2,.8,.2,1) 4.2s both}
+#lr-open .ln-sr{animation:lnStar .8s cubic-bezier(.3,1.5,.5,1) 4.7s both,lnStarTw 2.6s ease-in-out 5.5s infinite;transform-origin:72% 26%}
+#lr-open .ln-nm{display:block;--nw:min(82vw,calc(var(--m)*1.75),540px);width:calc(var(--nw)*1.0741);height:auto;margin:calc(var(--nw)*-.0371);animation:lnName 1.8s cubic-bezier(.2,.7,.2,1) 5.1s both}
 #lr-open .ln-tg{display:flex;align-items:center;gap:14px;margin-top:calc(var(--m)*-.02);color:#e4dcff;font:600 clamp(12px,calc(var(--m)*.062),17px)/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.32em;text-transform:uppercase;white-space:nowrap;text-shadow:0 0 12px rgba(167,139,250,.7);animation:lnTag 1.5s ease-out 6.2s both}
 #lr-open .ln-tg i{display:block;width:clamp(26px,calc(var(--m)*.2),64px);height:1.5px;background:linear-gradient(90deg,transparent,#c4b5fd);animation:lnLn 1.2s cubic-bezier(.4,0,.2,1) 6.1s both}
 #lr-open .ln-tg i:last-child{background:linear-gradient(270deg,transparent,#c4b5fd);transform-origin:left}
@@ -198,12 +200,13 @@ html.lr-open-on #lr-recover{visibility:visible}
 /* opened again in the same visit, or reduce motion: the finished picture at once */
 #lr-open.fin .ln-bg{animation:none}
 #lr-open.fin .ln-wp{display:none}
-#lr-open.fin .ln-dot,#lr-open.fin .ln-halo,#lr-open.fin .ln-ring,#lr-open.fin .ln-ring circle,#lr-open.fin .ln-fl,#lr-open.fin .ln-L,#lr-open.fin .ln-sr,#lr-open.fin .ln-nm,#lr-open.fin .ln-tg,#lr-open.fin .ln-tg i,#lr-open.fin .ln-gl{animation:none}
+#lr-open.fin .ln-dot,#lr-open.fin .ln-halo,#lr-open.fin .ln-ring,#lr-open.fin .ln-fl,#lr-open.fin .ln-L,#lr-open.fin .ln-sr,#lr-open.fin .ln-nm,#lr-open.fin .ln-tg,#lr-open.fin .ln-tg i,#lr-open.fin .ln-gl{animation:none}
 #lr-open.fin .ln-c{animation:lnFade .45s ease both}
 /* the app is still loading after the show: a thin light line says it is working */
 #lr-open .lo-wait{position:absolute;z-index:3;left:50%;bottom:calc(34px + env(safe-area-inset-bottom));width:120px;height:2px;margin-left:-60px;border-radius:2px;background:rgba(255,255,255,.1);overflow:hidden;opacity:0;transition:opacity .4s ease}
-#lr-open .lo-wait::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:40%;border-radius:inherit;background:linear-gradient(90deg,transparent,#c4b5fd,#a5b4fc,transparent);animation:loWait 1.1s ease-in-out infinite}
+#lr-open .lo-wait::after{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;border-radius:inherit;background:linear-gradient(90deg,transparent,#c4b5fd,#a5b4fc,transparent);transform:translateX(-100%)}
 #lr-open.wait .lo-wait{opacity:1}
+#lr-open.wait .lo-wait::after{animation:loWait 1.1s ease-in-out infinite}
 /* leaving: everything fades */
 #lr-open.out{opacity:0;pointer-events:none}
 #lr-open.out .lo-wait{opacity:0}
@@ -213,7 +216,6 @@ html.lr-open-on #lr-recover{visibility:visible}
 @keyframes lnDot{0%{opacity:0;transform:scale(.1)}35%{opacity:1;transform:scale(1)}70%{opacity:1;transform:scale(1.25)}100%{opacity:0;transform:scale(2.6)}}
 @keyframes lnHalo{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1.5)}}
 @keyframes lnRing{0%{opacity:0;transform:rotate(-24deg) scale(.25,.07)}20%{opacity:1}55%{transform:rotate(-12deg) scale(1.12,.34)}100%{opacity:1;transform:none}}
-@keyframes lnDraw{from{stroke-dashoffset:820}to{stroke-dashoffset:0}}
 @keyframes lnFlash{0%{opacity:0;transform:scale(.6)}30%{opacity:.9}100%{opacity:0;transform:scale(2.4)}}
 @keyframes lnL{from{opacity:0;transform:translateY(6%) scale(.86)}to{opacity:1;transform:none}}
 @keyframes lnStar{from{opacity:0;transform:scale(0) rotate(-90deg)}to{opacity:1;transform:none}}
@@ -222,19 +224,34 @@ html.lr-open-on #lr-recover{visibility:visible}
 @keyframes lnTag{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes lnLn{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:1}}
 @keyframes lnFade{from{opacity:0}to{opacity:1}}
-@keyframes loWait{to{left:100%}}
+@keyframes loWait{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
 @media (orientation:landscape) and (max-height:500px){html.lr-open-on #lr-open{--m:min(30vw,38vh,240px)}#lr-open .ln-c{gap:10px}}
-@media (prefers-reduced-motion:reduce){#lr-open .ln-bg,#lr-open .ln-st{animation:none!important}#lr-open .ln-wp{display:none}html.lr-open-on #lr-open{transition:none}#lr-open .lo-wait::after{animation:none;left:30%}}
+@media (prefers-reduced-motion:reduce){#lr-open .ln-bg,#lr-open .ln-st{animation:none!important}#lr-open .ln-wp{display:none}html.lr-open-on #lr-open{transition:none}#lr-open.wait .lo-wait::after{animation:none;transform:translateX(75%)}}
 </style><script>(function(){try{var q=location.search,h=document.documentElement;if(window.__lrLab||/[?&](nointro|call|chat|remind|testcall|ans|gr)=?/.test(q))return;
 var again=false;try{again=!!sessionStorage.getItem('lr_open')}catch(e){}
 h.classList.add('lr-open-on');
 /* the opening is drawn at once, from the first bytes of the page: never a black or white screen. Opened again in the same visit: the finished picture only */
 var d=document.createElement('div');d.id='lr-open';if(again)d.className='quick fin';d.setAttribute('role','img');d.setAttribute('aria-label','LunaRise is starting');
-var sv=function(){var s='',i;for(i=0;i<46;i++)s+=(i?',':'')+(Math.random()*100).toFixed(1)+'vw '+(Math.random()*100).toFixed(1)+'vh 0 '+(Math.random()<.2?'1px':'0')+' rgba(255,255,255,'+(.5+Math.random()*.5).toFixed(2)+')';return s};
-var wv=function(){var m=Math.sqrt(innerWidth*innerWidth+innerHeight*innerHeight)/3.4,s='',i,a,r;for(i=0;i<80;i++){a=Math.random()*6.2832;r=m*(.06+Math.pow(Math.random(),.7)*.94);s+=(i?',':'')+(Math.cos(a)*r).toFixed(0)+'px '+(Math.sin(a)*r).toFixed(0)+'px 0 '+(Math.random()<.4?'1.5px':'.5px')+' rgba('+(Math.random()<.3?'200,190,255':'255,255,255')+','+(.55+Math.random()*.45).toFixed(2)+')'}return s};
-d.innerHTML='<img class="ln-bg" src="/intro/bg.webp" alt="" decoding="async" fetchpriority="high"><div class="ln-wp" style="box-shadow:'+wv()+'"></div><div class="ln-wp b" style="box-shadow:'+wv()+'"></div><div class="ln-st" style="box-shadow:'+sv()+'"></div><div class="ln-st b" style="box-shadow:'+sv()+'"></div><div class="ln-vig"></div><div class="ln-c"><div class="ln-mk"><div class="ln-halo"></div><div class="ln-dot"></div><svg class="ln-ring" viewBox="-160 -160 320 320" aria-hidden="true"><defs><linearGradient id="lnRg" x1="0" y1="-1" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#f5f3ff"/><stop offset=".45" stop-color="#a78bfa"/><stop offset=".75" stop-color="#7c3aed"/><stop offset="1" stop-color="#ddd6fe"/></linearGradient></defs><circle r="130" fill="none" stroke="url(#lnRg)" stroke-width="5" stroke-linecap="round" transform="rotate(-90)"/></svg><div class="ln-fl"></div><svg class="ln-L" viewBox="-160 -160 320 320" aria-hidden="true"><defs><linearGradient id="lnLg" x1="0" y1="-640" x2="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#ece6ff"/><stop offset="1" stop-color="#b8a3ff"/></linearGradient></defs><path fill="url(#lnLg)" transform="translate(-88,100) scale(.33)" d="M13 0Q11 0 11 -6Q11 -12 14 -12Q42 -12 57 -17Q71 -22 79 -37Q86 -52 91 -81L173 -544Q181 -587 171 -600Q160 -613 119 -613Q117 -613 117 -619Q117 -625 120 -625Q141 -625 168 -624Q195 -622 225 -622Q256 -622 285 -624Q314 -625 335 -625Q337 -625 337 -619Q337 -613 335 -613Q306 -613 292 -608Q277 -602 270 -587Q263 -572 257 -543L176 -85Q169 -44 177 -32Q186 -20 219 -20H271Q340 -20 389 -57Q438 -93 475 -164Q476 -167 482 -166Q487 -165 486 -162Q478 -132 468 -91Q458 -50 452 -15Q449 0 436 0Z"/></svg><svg class="ln-sr" viewBox="-160 -160 320 320" aria-hidden="true"><path fill="#fff" d="M70 -112C72 -88 78 -82 100 -80C78 -78 72 -72 70 -48C68 -72 62 -78 40 -80C62 -82 68 -88 70 -112Z"/></svg></div><img class="ln-nm" src="/intro/name.svg" alt="LunaRise" decoding="async"><div class="ln-tg"><i></i>Learn · Practice · Grow<i></i></div><div class="ln-gl"></div></div><div class="lo-wait"></div>';
+/* the stars, the dark edges and the shade behind the emblem: drawn once into canvases (light on the graphics chip) */
+var K=Math.min(window.devicePixelRatio||1,2),R=Math.random,cv=function(c){var e=document.createElement('canvas');e.className=c;e.setAttribute('aria-hidden','true');return e},
+dot=function(x,X,Y,r,a,c){x.fillStyle='rgba('+c+','+a+')';x.beginPath();x.arc(X,Y,r,0,6.2832);x.fill()},
+sk=cv('ln-sk'),st=cv('ln-st'),w1=again?null:cv('ln-wp'),w2=again?null:cv('ln-wp b'),sW=0,sH=0,
+sky=function(){var W=innerWidth,Hh=innerHeight,m,x,g,i,k,X,Y,e,v,r,a;if(!W||!Hh||(W===sW&&Hh===sH))return;sW=W;sH=Hh;m=(W>Hh&&Hh<=500)?Math.min(W*.3,Hh*.38,240):Math.min(W*.56,Hh*.34,300);
+ k=K;sk.width=Math.round(W*k);sk.height=Math.round(Hh*k);x=sk.getContext('2d');x.setTransform(k,0,0,k,0,0);
+ for(i=0;i<64;i++)dot(x,R()*W,R()*Hh,R()<.16?1.35:.85,(.45+R()*.5).toFixed(2),R()<.25?'214,206,255':'255,255,255');
+ x.save();x.translate(W/2,Hh*.48);x.scale(Math.min(W,m*3.4)/2,Math.min(Hh,m*3)/2);g=x.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,'rgba(4,5,24,.62)');g.addColorStop(.55,'rgba(4,5,24,.32)');g.addColorStop(1,'rgba(4,5,24,0)');x.fillStyle=g;x.fillRect(-1,-1,2,2);x.restore();
+ x.save();x.translate(W/2,Hh*.46);x.scale(W*.7072,Hh*.7637);g=x.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,'rgba(3,5,20,0)');g.addColorStop(.55,'rgba(3,5,20,.25)');g.addColorStop(1,'rgba(3,5,20,.7)');x.fillStyle=g;x.fillRect(-1,-1,2,2);x.restore();
+ k=Math.min(K,1.5);st.width=Math.round(W*k);st.height=Math.round(Hh*k);x=st.getContext('2d');x.setTransform(k,0,0,k,0,0);
+ for(i=0;i<46;i++){X=R()*W;Y=R()*Hh;e=Math.sqrt(Math.pow((X-W/2)/(W*.7072),2)+Math.pow((Y-Hh*.46)/(Hh*.7637),2));v=e<.55?.25*e/.55:Math.min(.7,.25+.45*(e-.55)/.45);a=(.5+R()*.5)*(1-v);r=R()<.2?1.8:1;if(r>1)dot(x,X,Y,r*2.6,(a*.16).toFixed(3),'200,190,255');dot(x,X,Y,r,a.toFixed(2),'255,255,255')}},
+warp=function(c){var k,W=innerWidth,Hh=innerHeight,M=Math.sqrt(W*W+Hh*Hh)/3.4,S=Math.ceil(M*2+8),x,i,a,r;k=Math.min(K,1.5);c.width=c.height=Math.round(S*k);c.style.width=c.style.height=S+'px';c.style.margin=(-S/2)+'px 0 0 '+(-S/2)+'px';x=c.getContext('2d');x.setTransform(k,0,0,k,0,0);
+ for(i=0;i<80;i++){a=R()*6.2832;r=M*(.06+Math.pow(R(),.7)*.94);dot(x,S/2+Math.cos(a)*r,S/2+Math.sin(a)*r,R()<.4?2.5:1.5,(.55+R()*.45).toFixed(2),R()<.3?'200,190,255':'255,255,255')}};
+try{sky();if(w1){warp(w1);warp(w2)}}catch(e){}
+var gw=function(id,sd,c){return '<filter id="'+id+'" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="'+sd+'"/><feColorMatrix values="0 0 0 0 '+c+' 0"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>'};
+d.innerHTML='<img class="ln-bg" src="/intro/bg2.webp?v=3782577718" alt="" decoding="async" fetchpriority="high"><div class="ln-c"><div class="ln-mk"><div class="ln-halo"></div><div class="ln-dot"></div><svg class="ln-ring" viewBox="-160 -160 320 320" aria-hidden="true"><defs><linearGradient id="lnRg" x1="0" y1="-1" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#f5f3ff"/><stop offset=".45" stop-color="#a78bfa"/><stop offset=".75" stop-color="#7c3aed"/><stop offset="1" stop-color="#ddd6fe"/></linearGradient>'+gw('lnGr',4.5,'.655 0 0 0 0 .545 0 0 0 0 .98 0 0 0 .9')+'</defs><g filter="url(#lnGr)"><circle r="130" fill="none" stroke="url(#lnRg)" stroke-width="5" stroke-linecap="round" transform="rotate(-90)"/></g></svg><div class="ln-fl"></div><svg class="ln-L" viewBox="-160 -160 320 320" aria-hidden="true"><defs><linearGradient id="lnLg" x1="0" y1="-640" x2="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#ece6ff"/><stop offset="1" stop-color="#b8a3ff"/></linearGradient>'+gw('lnGl',6.8,'.655 0 0 0 0 .545 0 0 0 0 .98 0 0 0 .8')+'</defs><g filter="url(#lnGl)"><path fill="url(#lnLg)" transform="translate(-88,100) scale(.33)" d="M13 0Q11 0 11 -6Q11 -12 14 -12Q42 -12 57 -17Q71 -22 79 -37Q86 -52 91 -81L173 -544Q181 -587 171 -600Q160 -613 119 -613Q117 -613 117 -619Q117 -625 120 -625Q141 -625 168 -624Q195 -622 225 -622Q256 -622 285 -624Q314 -625 335 -625Q337 -625 337 -619Q337 -613 335 -613Q306 -613 292 -608Q277 -602 270 -587Q263 -572 257 -543L176 -85Q169 -44 177 -32Q186 -20 219 -20H271Q340 -20 389 -57Q438 -93 475 -164Q476 -167 482 -166Q487 -165 486 -162Q478 -132 468 -91Q458 -50 452 -15Q449 0 436 0Z"/></g></svg><svg class="ln-sr" viewBox="-160 -160 320 320" aria-hidden="true"><defs>'+gw('lnGs',4.5,'1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9')+'</defs><g filter="url(#lnGs)"><path fill="#fff" d="M70 -112C72 -88 78 -82 100 -80C78 -78 72 -72 70 -48C68 -72 62 -78 40 -80C62 -82 68 -88 70 -112Z"/></g></svg></div><img class="ln-nm" src="/intro/name-g.svg?v=cbb012052a" alt="LunaRise" decoding="async"><div class="ln-tg"><i></i>Learn · Practice · Grow<i></i></div><div class="ln-gl"></div></div><div class="lo-wait"></div>';
+var bgI=d.firstChild;if(w1){d.insertBefore(w1,bgI.nextSibling);d.insertBefore(w2,w1.nextSibling);d.insertBefore(sk,w2.nextSibling)}else d.insertBefore(sk,bgI.nextSibling);d.insertBefore(st,sk.nextSibling);
+var rz=0,rf=function(){if(!document.getElementById('lr-open')){rd();return}cancelAnimationFrame(rz);rz=requestAnimationFrame(function(){try{sky()}catch(e){}})},rd=function(){removeEventListener('resize',rf);removeEventListener('lr:open-done',rd);cancelAnimationFrame(rz);try{sk.width=sk.height=st.width=st.height=1}catch(e){}};addEventListener('resize',rf);addEventListener('lr:open-done',rd);
 h.appendChild(d);
-var sc=document.createElement('script');sc.id='open-js';sc.async=true;sc.src='js/open-js.js?v=1a217da2dc';var bail=function(){var o=document.getElementById('lr-open');if(o)o.remove();document.documentElement.classList.remove('lr-open-on');try{window.dispatchEvent(new Event('lr:open-done'))}catch(x){}};sc.onerror=bail;setTimeout(function(){if(document.getElementById('lr-open')&&!window.__lrOpenRun)bail()},9000);setTimeout(function(){if(document.getElementById('lr-open'))bail()},20000);document.head.appendChild(sc);}catch(e){}})();</script><script id="lr-guard">(function(){
+var sc=document.createElement('script');sc.id='open-js';sc.async=true;sc.src='js/open-js.js?v=441807a1cb';var bail=function(){var o=document.getElementById('lr-open');if(o)o.remove();document.documentElement.classList.remove('lr-open-on');try{window.dispatchEvent(new Event('lr:open-done'))}catch(x){}};sc.onerror=bail;setTimeout(function(){if(document.getElementById('lr-open')&&!window.__lrOpenRun)bail()},9000);setTimeout(function(){if(document.getElementById('lr-open'))bail()},20000);document.head.appendChild(sc);}catch(e){}})();</script><script id="lr-guard">(function(){
 var H=document.documentElement,D=document,t0=Date.now(),shown=0;
 function ready(){try{return typeof window.navigateTo==='function'&&D.readyState!=='loading'&&D.body&&D.body.children.length>3}catch(e){return false}}
 function wipe(){try{if('serviceWorker' in navigator)navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister()})});if(window.caches)caches.keys().then(function(k){k.forEach(function(n){if(/^lr-(code|pages|keep)-/.test(n))caches.delete(n)})})}catch(e){}}
@@ -12350,7 +12367,7 @@ nav.n2-bot button.n2-on:after{content:"";position:absolute;top:2px;left:50%;widt
 }
 @media(max-width:520px){#lr-learn .n2-gr{grid-template-columns:1fr}}
 html body header.sticky.glass,html body header.sticky{background:transparent!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-</style><style id="gl-css">canvas.lr-gl{position:fixed;inset:auto;bottom:0;left:0;width:100%;height:100vh;height:100lvh;z-index:0;pointer-events:none;display:block;background:#02040a}#lr-bg>canvas.lr-gl{display:block!important}html.gl-space #lr-bg .sp-bg,html.gl-space .sx-feat{display:none!important}html.gl-space *,html.gl-space *::before,html.gl-space *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}html.gl-space header.glass,html.gl-space .glass{background-color:rgba(8,13,24,.88)!important}html.gl-space .n2-nav{background-color:rgba(8,13,24,.55)!important}html.gl-space #view-dashboard .lc-card,html.gl-space #view-dashboard .hb-card,html.gl-space #view-dashboard #lr-tools,html.gl-space #view-dashboard .lr-wod2>*{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.012)),rgba(7,13,24,.80)!important}html.gl-space #hb-quick button{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015)),rgba(7,13,24,.74)}</style><style id="mo-css">@keyframes lrDrift{0%{transform:translate3d(-4%,-2%,0) scale(1)}50%{transform:translate3d(4%,3%,0) scale(1.08)}100%{transform:translate3d(-4%,-2%,0) scale(1)}}
+</style><style id="gl-css">canvas.lr-gl{position:fixed;inset:auto;bottom:0;left:0;width:100%;height:100vh;height:100lvh;z-index:0;pointer-events:none;display:block;background:#02040a}#lr-bg>canvas.lr-gl{display:block!important}html.gl-space.gl-drawn #lr-bg .sp-bg,html.gl-space.gl-drawn .sx-feat{display:none!important}html.gl-space.gl-drawn:not(.light) #lr-bg{background:none!important}html.gl-space *,html.gl-space *::before,html.gl-space *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}html.gl-space header.glass,html.gl-space .glass{background-color:rgba(8,13,24,.88)!important}html.gl-space .n2-nav{background-color:rgba(8,13,24,.55)!important}html.gl-space #view-dashboard .lc-card,html.gl-space #view-dashboard .hb-card,html.gl-space #view-dashboard #lr-tools,html.gl-space #view-dashboard .lr-wod2>*{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.012)),rgba(7,13,24,.80)!important}html.gl-space #hb-quick button{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015)),rgba(7,13,24,.74)}</style><style id="mo-css">@keyframes lrDrift{0%{transform:translate3d(-4%,-2%,0) scale(1)}50%{transform:translate3d(4%,3%,0) scale(1.08)}100%{transform:translate3d(-4%,-2%,0) scale(1)}}
 html:not(.th-space):not(.lr-scr) #lr-bg::after{content:"";position:fixed;inset:-10%;pointer-events:none;z-index:1;background:radial-gradient(40% 35% at 25% 20%,rgba(255,255,255,.10),transparent 70%),radial-gradient(35% 30% at 78% 70%,rgba(255,214,150,.09),transparent 70%),radial-gradient(30% 25% at 60% 35%,rgba(160,210,255,.07),transparent 70%);animation:lrDrift 26s ease-in-out infinite;will-change:transform}
 @media(prefers-reduced-motion:reduce){#lr-bg::after{animation:none!important}}</style><style id="hub2-css">#hb-quick{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:2px 0 4px}
 #hb-quick button{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:16px;border-radius:20px;text-align:left;color:#eef2ff;font-family:inherit;border:1px solid rgba(165,180,252,.16);background:linear-gradient(160deg,rgba(30,36,86,.72),rgba(14,18,48,.72));backdrop-filter:blur(10px);cursor:pointer;transition:transform .18s,border-color .18s}
@@ -13003,8 +13020,8 @@ html.th-space #view-movies .mv-c{transition:transform .2s var(--ds-ease)}html.th
         <div class="lb-par p4"><div class="lb-cube sm"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
         <div class="lb-noise"></div><div class="lb-vig"></div>
     </div>
-<script id="lr-space" src="js/lr-space.js?v=a1b9a11f84"></script>
-<script id="ds-js" src="js/ds-js.js?v=6e9b45646f" defer></script>
+<script id="lr-space" src="js/lr-space.js?v=900e94a7be"></script>
+<script id="ds-js" src="js/ds-js.js?v=ea033b29f1" defer></script>
 <script id="hv-js" src="js/hv-js.js?v=58d2402402" defer></script>
 <script id="ga-js" src="js/ga-js.js?v=08fccdf6f8" data-dv="6aac8041b3" defer></script>
 
@@ -16753,7 +16770,7 @@ if(go&&/^(dictionary|ai-chat|club|grammar|listening|games|reading|movies|certifi
 var goNow=function(){setTimeout(function(){try{navigateTo(go)}catch(e){}},350)};
 if(D.readyState==='complete')goNow();else addEventListener('load',goNow,{once:true})}
 })();
-</script><script id="dv-js" src="js/dv-js.js?v=702fc624aa"></script><script id="gl-tex" src="js/gl-tex.js?v=94fb1f28fb"></script><script id="gl-js" src="js/gl-js.js?v=c70cd99aa1"></script><script id="hub2-js">(function(){'use strict';
+</script><script id="dv-js" src="js/dv-js.js?v=702fc624aa"></script><script id="gl-tex" src="js/gl-tex.js?v=94fb1f28fb"></script><script id="gl-js" src="js/gl-js.js?v=f81c04cae3"></script><script id="hub2-js">(function(){'use strict';
 var tries=0;
 function T(s){return(s&&s.textContent||'').replace(/\s+/g,' ')}
 function go(){

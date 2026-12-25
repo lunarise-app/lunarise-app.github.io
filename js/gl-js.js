@@ -218,7 +218,7 @@ function prog(fsrc){var vs=sh(gl.VERTEX_SHADER,VS),fs=sh(gl.FRAGMENT_SHADER,fsrc
 function mount(){
  var bg=D.getElementById('lr-bg');if(!bg)return false;
  if(cv&&cv.parentNode===bg)return true;
- cv=D.createElement('canvas');cv.className='lr-gl';cv.setAttribute('aria-hidden','true');drawnN=0;cv.style.opacity='0';/* shown (faded in) once its first picture is drawn: never a black box */bg.insertBefore(cv,bg.firstChild);
+ cv=D.createElement('canvas');cv.className='lr-gl';cv.setAttribute('aria-hidden','true');drawnN=0;H.classList.remove('gl-drawn');cv.style.opacity='0';/* shown (faded in) once its first picture is drawn: never a black box */bg.insertBefore(cv,bg.firstChild);
  try{gl=cv.getContext('webgl',{alpha:false,antialias:false,depth:false,stencil:false,powerPreference:'default',preserveDrawingBuffer:false});}catch(e){gl=null}
  if(!gl){fail();return false}
  try{var pf=gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER,gl.HIGH_FLOAT);if(!pf||pf.precision<1){fail();return false}}catch(e){}
@@ -230,7 +230,7 @@ function mount(){
  if(ready)locs();
  cv.addEventListener('webglcontextlost',function(e){e.preventDefault();stop();fail();lostN++;if(lostN<4)setTimeout(function(){if(!held&&D.visibilityState==='visible')hold(false)},2500)});
  sci=weak()?2:0;watchSize();size();return true}
-function fail(){failed=true;alive=false;H.classList.remove('gl-space');try{if(cv&&cv.parentNode)cv.parentNode.removeChild(cv)}catch(e){}cv=null;gl=null;try{if(ro)ro.disconnect();ro=null;window.LRSPACE&&window.LRSPACE.heroNow&&window.LRSPACE.heroNow()}catch(e){}}
+function fail(){failed=true;alive=false;H.classList.remove('gl-space','gl-drawn');try{if(cv&&cv.parentNode)cv.parentNode.removeChild(cv)}catch(e){}cv=null;gl=null;try{if(ro)ro.disconnect();ro=null;window.LRSPACE&&window.LRSPACE.heroNow&&window.LRSPACE.heroNow()}catch(e){}}
 function size(){if(!cv)return;if(ro&&!cW)return;
  var dpr=Math.min(window.devicePixelRatio||1,strong()?2:1.5),k=(SM?1:SCALES[Math.min(sci,SCALES.length-1)])*dpr,w=VW()*k,h=VH()*k,mx=SM?1.6e6:weak()?.4e6:(strong()?1.6e6:1e6); /* a still picture is drawn once, so it can be sharp */
  if(w*h>mx){var f=Math.sqrt(mx/(w*h));w*=f;h*=f}
@@ -363,7 +363,7 @@ function frame(ts){
  for(var ri=0;ri<16;ri++){var hx=Math.ceil(rk[ri*4+2]*ph*1.7)+2,bx=Math.round(rk[ri*4]*ph),by=Math.round(rk[ri*4+1]*ph);
   if(bx+hx<0||bx-hx>pw||by+hx<0||by-hx>ph)continue;gl.scissor(bx-hx,by-hx,hx*2,hx*2);gl.drawArrays(gl.TRIANGLES,0,3)}
  gl.disable(gl.SCISSOR_TEST);
- if(!drawnN++&&cv)cv.style.opacity='';
+ if(!drawnN++&&cv){cv.style.opacity='';H.classList.add('gl-drawn')}/* the still space picture underneath is hidden only now, so there is never a moment with no sky */
  if(SM){if(still){stop()}return}
  /* adaptive quality: lower the resolution (and finally give up) if frames are slow */
  /* only in the first seconds, so the picture never changes sharpness later; a slow device then simply draws fewer frames, the planet never stops */
