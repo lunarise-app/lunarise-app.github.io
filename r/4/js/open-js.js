@@ -23,14 +23,25 @@
     function end() {
         if (ended) return; ended = true;
         try { root.remove(); } catch (e) { }
-        H.classList.remove('lr-open-on');
+        H.classList.remove('lr-open-on', 'lr-open-pre');
         try { sessionStorage.setItem('lr_open', '1'); } catch (e) { }
         try { window.dispatchEvent(new Event('lr:open-done')); } catch (e) { }
     }
+    /* leaving, in two steps, so nothing ever flickers:
+       1. the app underneath (hidden during the show) is drawn again, and the space sky starts, under the finished picture;
+          the picture is left a hair short of solid so the browser really draws what is behind it;
+       2. once the sky has its first picture (at most 1.5 s), everything fades. */
     function leave() {
         if (leaving || ended) return; leaving = true;
-        root.classList.remove('wait'); root.classList.add('out');
-        setTimeout(end, T_EXIT * 1000 + 120);
+        root.classList.remove('wait'); root.classList.add('pre'); H.classList.add('lr-open-pre');
+        const p0 = performance.now();
+        const fade = () => { root.classList.add('out'); setTimeout(end, T_EXIT * 1000 + 120); };
+        const drawn = () => { try { return !window.LRGL || !window.LRGL.drawn || window.LRGL.drawn(); } catch (e) { return true; } };
+        (function step() {
+            const t = performance.now() - p0;
+            if (t >= 1500 || (t >= 550 && drawn())) return requestAnimationFrame(() => requestAnimationFrame(fade));
+            setTimeout(step, 60);
+        })();
     }
     /* the finished picture at once */
     function fin() { if (!finAt) { finAt = performance.now(); root.classList.add('fin'); } }

@@ -195,6 +195,8 @@ var ICE={u:[.58,.84,.88],n:[.22,.40,.95]};
 var SCALES=[1,.80,.64,.50,.40];
 
 var cv=null,gl=null,pgM=null,UM={},raf=0,t0=0,last=0,alive=false,scroll=false,sT=0,view='dashboard',cur={x:.8,y:.3,r:.3,t:0,a:0,m:0,ca:ICE.u,key:''},tgt=null,cam=[0,0],camT=[0,0],pw=0,ph=0,failed=false,spin=Math.random()*6,sci=0,ema=17,lastTick=0,frozen=false,frozenN=0,settle=0,fcount=0,nebTex=null,nebFb=null,nebW=0,nebH=0,nebAsp=0,nebDone=false,TX={},texKey={A:'',B:'',C:''},texLoad={};
+/* the 4096 px Earth only on a computer (mouse): a phone or tablet shares its graphics memory with the whole page, and the 2048 px Earth is just as sharp at that size */
+function fine(){try{return matchMedia('(pointer:fine)').matches&&!matchMedia('(any-pointer:coarse)').matches}catch(e){return false}}
 function strong(){try{return (navigator.deviceMemory||4)>=4&&(navigator.hardwareConcurrency||4)>=6}catch(e){return false}}
 /* the canvas is sized to the large viewport (CSS 100lvh), so the browser bar hiding or showing never stretches or moves it */
 var fresh=0,cW=0,cH=0,ro=null,clock=0,bgTex=null,bgFb=null,bgW=0,bgH=0,bgDirty=true,noFb=false;
@@ -216,7 +218,7 @@ function prog(fsrc){var vs=sh(gl.VERTEX_SHADER,VS),fs=sh(gl.FRAGMENT_SHADER,fsrc
 function mount(){
  var bg=D.getElementById('lr-bg');if(!bg)return false;
  if(cv&&cv.parentNode===bg)return true;
- cv=D.createElement('canvas');cv.className='lr-gl';cv.setAttribute('aria-hidden','true');bg.insertBefore(cv,bg.firstChild);
+ cv=D.createElement('canvas');cv.className='lr-gl';cv.setAttribute('aria-hidden','true');drawnN=0;cv.style.opacity='0';/* shown (faded in) once its first picture is drawn: never a black box */bg.insertBefore(cv,bg.firstChild);
  try{gl=cv.getContext('webgl',{alpha:false,antialias:false,depth:false,stencil:false,powerPreference:'default',preserveDrawingBuffer:false});}catch(e){gl=null}
  if(!gl){fail();return false}
  try{var pf=gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER,gl.HIGH_FLOAT);if(!pf||pf.precision<1){fail();return false}}catch(e){}
@@ -254,7 +256,7 @@ function getTex(key,cb){
  im.onerror=function(){var q=texLoad[key];texLoad[key]=null;q.forEach(function(f){f(true)})};
  im.src=src}
 /* sharp Earth: NASA Blue Marble for the current month (real snow and seasons) with faint country borders, 4096 px on capable devices, 2048 px elsewhere; the old small files stay for the opening film */
-function srcKey(k){if(k==='earth'){var mo=('0'+(new Date().getUTCMonth()+1)).slice(-2);return 'e'+mo+((LODX&&MAXT>=4096&&strong())?'h':'m')}if(k==='eaux')return 'eauxhd';return k}
+function srcKey(k){if(k==='earth'){var mo=('0'+(new Date().getUTCMonth()+1)).slice(-2);return 'e'+mo+((LODX&&MAXT>=4096&&strong()&&fine())?'h':'m')}if(k==='eaux')return 'eauxhd';return k}
 function keysFor(t,c){
  if(t===0)return{A:'earth',B:'eaux',C:'moon'};
  if(t===1)return{A:'jupiter',B:'',C:'moon'};
@@ -336,7 +338,7 @@ function frame(ts){
   locs();last=ts;ema=17;return}
  var gap=ts-last,idle=ts-lastIn>15000;if(!SM&&gap<(idle||slowF?66:scroll?50:sci>=2?48:40))return;var dt=SM?0:Math.min(idle?.09:.05,gap/1000);last=ts;
  /* hidden, or fully covered by the opening film: nothing to draw, so the film gets the whole graphics chip */
- if(D.hidden||H.classList.contains('lr-open-on'))return;
+ if(D.hidden||openShow())return;
  /* a full-screen app (Club, Tutor, Dictionary) covers the sky: keep the last picture and leave the frame to the app */
  if(H.classList.contains('lrc-full')||H.classList.contains('lt-full')||H.classList.contains('dz-full')){last=ts;return}
  clock+=dt;var T=clock+spin*20;
@@ -361,15 +363,18 @@ function frame(ts){
  for(var ri=0;ri<16;ri++){var hx=Math.ceil(rk[ri*4+2]*ph*1.7)+2,bx=Math.round(rk[ri*4]*ph),by=Math.round(rk[ri*4+1]*ph);
   if(bx+hx<0||bx-hx>pw||by+hx<0||by-hx>ph)continue;gl.scissor(bx-hx,by-hx,hx*2,hx*2);gl.drawArrays(gl.TRIANGLES,0,3)}
  gl.disable(gl.SCISSOR_TEST);
+ if(!drawnN++&&cv)cv.style.opacity='';
  if(SM){if(still){stop()}return}
  /* adaptive quality: lower the resolution (and finally give up) if frames are slow */
  /* only in the first seconds, so the picture never changes sharpness later; a slow device then simply draws fewer frames, the planet never stops */
  if(!scroll&&ts>settle&&!slowF){ema=ema*.92+Math.min(td,120)*.08;if(++fcount>=40){fcount=0;if(ema>30){if(ts<qEnd&&sci<(weak()?SCALES.length-1:2)){sci++;size();ema=17}else slowF=true}}}}
-var held=false,lostN=0,slowF=false,qEnd=0;D.addEventListener('visibilitychange',function(){if(D.visibilityState==='visible'&&failed&&lostN&&lostN<6&&!held)setTimeout(function(){hold(false)},400)});
+var held=false,lostN=0,slowF=false,qEnd=0,drawnN=0;
+/* while the opening show runs, the sky is not even set up: the tablet's graphics memory is the show's alone (too little memory made the screen flicker). It starts under the finished picture, just before the show fades. */
+function openShow(){return H.classList.contains('lr-open-on')&&!H.classList.contains('lr-open-pre')}D.addEventListener('visibilitychange',function(){if(D.visibilityState==='visible'&&failed&&lostN&&lostN<6&&!held)setTimeout(function(){hold(false)},400)});
 function start(){if(alive||failed||frozen||held)return;if(!mount())return;alive=true;stillT=performance.now();H.classList.add('gl-space');t0=0;last=0;target();size();raf=requestAnimationFrame(frame)}
 function stop(){alive=false;if(raf)cancelAnimationFrame(raf);raf=0}
 function sync(){
- if(failed||held)return;
+ if(failed||held||openShow())return;
  if(frozen&&frozenN<6&&D.body&&(D.body.dataset.view||'dashboard')!==view){frozen=false;ema=17;fcount=0}
  SM=rmOn()||weak();var want=spaceOn();
  if(SM&&want&&!alive&&cv&&cv.parentNode&&H.classList.contains('gl-space')&&view===(D.body&&D.body.dataset.view||'dashboard')&&!sDirty)return;
@@ -385,6 +390,6 @@ try{matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',fun
 function watchView(){if(D.body)new MutationObserver(sync).observe(D.body,{attributes:true,attributeFilter:['data-view']});else setTimeout(watchView,300)}watchView();
 /* a full-screen game takes the GPU: the sky stops while it runs, and comes back fresh afterwards (even if the browser dropped its context) */
 function hold(on){if(on){held=true;stop();return}held=false;failed=false;frozen=false;frozenN=0;fcount=0;ema=17;scroll=false;try{sci=weak()?2:0}catch(e){sci=0}pw=0;ph=0;if(cv&&!gl){try{cv.parentNode&&cv.parentNode.removeChild(cv)}catch(e){}cv=null}sync();if(cv)try{size()}catch(e){}}
-window.LRGL={hold:hold,rocks:function(){return {a:Array.from(RKA),pw:pw,ph:ph}},on:function(){return alive&&!failed},start:sync,busy:busy};
+window.LRGL={drawn:function(){return failed||!alive||drawnN>0},hold:hold,rocks:function(){return {a:Array.from(RKA),pw:pw,ph:ph}},on:function(){return alive&&!failed},start:sync,busy:busy};
 if(D.readyState==='complete')setTimeout(sync,200);else addEventListener('load',function(){setTimeout(sync,200)});
 })();
