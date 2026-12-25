@@ -49,13 +49,13 @@ var OV=null,cleanup=null;
 function open(id,title,sub,build){if(LAB._inhub&&LAB._hubRender){LAB._inhub=0;return LAB._hubRender(id,title,sub,build)}close(true);CUR=id;OV=D.createElement('div');OV.id='lab-ov';OV.className='lab lab-'+id;OV.setAttribute('role','dialog');OV.setAttribute('aria-label',title);
  OV.innerHTML='<div class="lab-bg"></div><header class="lab-hd"><button type="button" class="lab-bk" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="lab-ti"><b>'+esc(title)+'</b><small>'+esc(sub||'')+'</small></div><span class="lab-ex"></span></header><main class="lab-bd"></main>';
  D.body.appendChild(OV);D.documentElement.classList.add('lab-on');if(LB_APPS[id])langBtn();
- $('.lab-bk',OV).onclick=function(){close()};
+ $('.lab-bk',OV).onclick=function(){if(OV&&OV.__back&&OV.__back())return;close()};
  try{history.pushState({lab:1},'')}catch(e){}
  OV.__pop=function(){if(!(history.state&&history.state.lab)){close(true)}};window.addEventListener('popstate',OV.__pop);
- OV.__esc=function(e){if(e.key==='Escape')close()};D.addEventListener('keydown',OV.__esc);
+ OV.__esc=function(e){if(e.key==='Escape'){if(OV&&OV.__back&&OV.__back())return;close()}};D.addEventListener('keydown',OV.__esc);
  requestAnimationFrame(function(){OV&&OV.classList.add('in')});
  cleanup=build($('.lab-bd',OV),OV)||null;return OV}
-function close(silent){if(!OV)return;var o=OV;OV=null;try{cleanup&&cleanup()}catch(e){}cleanup=null;window.removeEventListener('popstate',o.__pop);D.removeEventListener('keydown',o.__esc);o.classList.remove('in');setTimeout(function(){o.remove()},220);D.documentElement.classList.remove('lab-on');if(!silent&&history.state&&history.state.lab){try{history.back()}catch(e){}}}
+function close(silent){if(!OV)return;var o=OV;OV=null;try{cleanup&&cleanup()}catch(e){}cleanup=null;window.removeEventListener('popstate',o.__pop);D.removeEventListener('keydown',o.__esc);o.classList.remove('in');setTimeout(function(){o.remove()},220);D.documentElement.classList.remove('lab-on');if(!silent&&history.state&&history.state.lab){try{history.go(history.state.labTab?-2:-1)}catch(e){}}}
 function spin(){return '<div class="lab-spin"><i></i><i></i><i></i></div>'}
 function mic(onText,langCode,btn){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast('Voice typing is not supported in this browser');return}
  if(btn.__rec){try{btn.__rec.stop()}catch(e){}return}var r=new SR();r.lang=langCode;r.interimResults=true;r.continuous=false;btn.__rec=r;btn.classList.add('rec');
@@ -234,6 +234,8 @@ var ML=[
 ['Pronunciation','Word stress','PHOtograph, phoTOGraphy, photoGRAPHic','Stress moves when the word changes. Clap on the loud syllable.'],
 ['Confusing pair','lose vs loose','lose /luːz/ = not win, misplace. loose /luːs/ = not tight.','Q|My keys are lost. I always ___ them.|lose,loose|0']];
 function mlCard(m,i){var q=m[3]&&m[3].indexOf('Q|')===0?m[3].split('|'):null,ex=q?null:m[3];
+ /* a quick question is "Q|title|sentence|a,b|right"; a short one has no title ("Q|sentence|a,b|right") */
+ if(q&&q.length===4)q.splice(1,0,'Choose the right word.');
  var h='<article class="lbml-c" data-i="'+i+'"><div class="lbml-k">'+esc(m[0])+'</div><h2>'+esc(m[1])+'</h2><p class="lbml-b">'+esc(m[2])+'</p>';
  if(ex)h+='<p class="lbml-x">'+esc(ex)+'</p><button type="button" class="lab-ic" data-s="'+esc(m[1]+'. '+m[2]+' '+ex)+'" aria-label="Listen">'+IC.say+'</button>';
  if(q){var o=q[3].split(','),ok=+q[4],ord=[0,1];if(i%2)ord=[1,0];h+='<div class="lbml-q"><b>'+esc(q[1])+'</b><p>'+esc(q[2])+'</p>'+ord.map(function(k){return '<button type="button" class="lab-opt" data-ok="'+(k===ok?1:0)+'">'+esc(o[k])+'</button>'}).join('')+'</div>'}
@@ -326,8 +328,13 @@ function openHub(tab,o){
   nav.innerHTML=TABS.map(function(t){return '<button type="button" data-t="'+t[0]+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+t[2]+'</svg><span>'+t[1]+'</span></button>'}).join('');
   ov.appendChild(nav);HUB={ov:ov,b:b,nav:nav,cleanup:null};
   nav.querySelectorAll('button').forEach(function(x){x.onclick=function(){L.buzz(6);go(x.dataset.t)}});
-  go(tab);return function(){try{HUB&&HUB.cleanup&&HUB.cleanup()}catch(e){}HUB=null;L.curTab=null}})}
-function go(tab,o){if(!HUB)return openHub(tab,o);if(o&&o.think)L.pre={think:o.think};L._inhub=1;try{L.tabs[tab]()}catch(e){L._inhub=0;throw e}}
+  /* a section opened from English Lab home is one step: Back (the arrow, the phone's Back, Escape) returns to English Lab home */
+  ov.__back=function(){if(L.curTab&&L.curTab!=='home'&&history.state&&history.state.labTab){try{history.back()}catch(e){}return true}return false};
+  var pop=function(){if(!HUB)return;var st=history.state||{};if(st.lab&&!st.labTab&&L.curTab&&L.curTab!=='home'){L._noPush=1;go('home')}};window.addEventListener('popstate',pop);
+  go(tab);return function(){window.removeEventListener('popstate',pop);try{HUB&&HUB.cleanup&&HUB.cleanup()}catch(e){}HUB=null;L.curTab=null}})}
+function go(tab,o){if(!HUB)return openHub(tab,o);if(o&&o.think)L.pre={think:o.think};
+ var np=L._noPush;L._noPush=0;
+ if(!np){try{var st=history.state||{};if(st.lab){if(tab!=='home'){if(st.labTab)history.replaceState({lab:1,labTab:tab},'');else history.pushState({lab:1,labTab:tab},'')}else if(st.labTab){history.back();return}}}catch(e){}}L._inhub=1;try{L.tabs[tab]()}catch(e){L._inhub=0;throw e}}
 ['home','think','errors','story','path','reels','scan'].forEach(function(k){L.apps[k]=function(o){openHub(k,o)}});
 L.apps.hub=function(o){openHub('home',o)};
 /* ---------- Home: where everything connects ---------- */

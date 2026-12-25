@@ -180,7 +180,7 @@
         try { if (history.state && history.state.gs) { closedAt = Date.now(); history.back(); } } catch (e) { }
         if (RET && RET.focus) try { RET.focus({ preventScroll: true }); } catch (e) { }
     }
-    function onPop() { if (!EL || Date.now() - closedAt < 1500) return; try { history.pushState({ gs: 1 }, ''); } catch (e) { } back(); }
+    function onPop() { if (!EL || Date.now() - closedAt < 1500) return; try { history.pushState({ gs: 1 }, ''); } catch (e) { } const sh = $('#gs-sheet', EL); if (sh && !sh.hidden) { sheet(''); return; } back(); }
     function onKey(e) { if (!EL) return; if (e.key === 'Escape') { if (!$('#gs-sheet', EL).hidden) { sheet(''); return; } if (D.fullscreenElement) return; back(); } }
     function go(v, a, root) { stopSay(); vStop(); if (VIEW && !root) NAV.push(VIEW); VIEW = { v, a: a || {} }; paint(true); }
     function back() { stopSay(); vStop(); if (NAV.length) { VIEW = NAV.pop(); paint(true); } else close(); }

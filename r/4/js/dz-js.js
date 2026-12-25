@@ -403,6 +403,8 @@ function searchBox(v) {
         '</div><div class="dz-sug" id="dz-sug" hidden></div></div>';
 }
 function wotd() {
+    /* the same word as the Hub's "Word of the day" */
+    try { if (typeof window.hbWodWord === 'function') { const w = window.hbWodWord(); if (w) return [(typeof miniLvl !== 'undefined' && miniLvl[w]) || 'B1', w]; } } catch (e) { }
     const u = U(), lv = String(u.level || 'B1').slice(0, 2), d = new Date(), n = d.getFullYear() * 400 + d.getMonth() * 32 + d.getDate();
     const pool = WOTD.filter((x) => x[0] >= lv).length ? WOTD.filter((x) => x[0] >= lv) : WOTD;
     return pool[n % pool.length];
@@ -759,7 +761,7 @@ async function quizStart() {
     if (navigator.onLine === false) { toast('Practice needs the internet the first time'); return; }
     side.innerHTML = '<div class="dz-card"><div class="dz-sk" style="width:40%"></div><div class="dz-sk" style="height:34px;width:60%;margin:16px auto"></div><div class="dz-sk"></div><div class="dz-sk"></div></div>';
     const p = quizPool().sort(() => Math.random() - .5).slice(0, 14), lang = S.lang;
-    const tr = {}; await Promise.all(p.map((w) => { const E = eGet(w); if (E && E.tr && E.tr[lang]) { tr[w] = E.tr[lang].main; return 0; } return gt(w, 'en', lang, 6000).then((r) => { tr[w] = r.main; }, () => { }); }));
+    const tr = {}; await Promise.all(p.map((w) => { const E = eGet(w); if (E && E.tr && E.tr[lang]) { tr[w] = E.tr[lang].main; return 0; } return Promise.race([gt(w, 'en', lang, 6000).then((r) => { tr[w] = r && r.main; }, () => { }), new Promise((ok) => setTimeout(ok, 9000))]); }));   // a slow translation never keeps Practice loading
     const ws = p.filter((w) => tr[w] && tr[w].toLowerCase() !== w.toLowerCase());
     if (ws.length < 4) { quizHome(); toast('Not enough words yet. Save a few words first.'); return; }
     QZ.list = []; for (let i = 0; i < 10; i++) { const w = ws[i % ws.length], k = i % 3 === 2 ? 'spell' : i % 3 === 1 ? 'rev' : 'pick'; const o = ws.filter((x) => x !== w).sort(() => Math.random() - .5).slice(0, 3).concat(w).sort(() => Math.random() - .5); QZ.list.push({ w: w, k: k, o: o, tr: tr }); }

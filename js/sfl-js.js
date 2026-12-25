@@ -515,7 +515,7 @@
             await Promise.race([Promise.all(S.pend), sleep(20000)]);
             if (tok !== S.tok || !S.open) return;
         }
-        const A = S.ans, tot = A.length;
+        const A = S.ans.filter(a => words(a.t) > 0), tot = A.length;   // a skipped question (nothing said) is not an answer
         const fr = A.reduce((s, a) => s + a.freezes, 0), res = A.reduce((s, a) => s + a.rescued, 0);
         const wds = A.reduce((s, a) => s + words(a.t), 0);
         const mins = Math.max(.25, A.reduce((s, a) => s + Math.max(0, a.el || 0), 0) / 60);

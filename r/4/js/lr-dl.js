@@ -344,7 +344,7 @@ function trT(text,ms,lg){lg=lg||L.lang();text=String(text||'').trim();if(!text)r
 function prepTr(ses){if(!ses||!ses.tg)return Promise.resolve();var a=[];ses.tg.words.forEach(function(w){a.push(trT(w,6500))});ses.tg.sents.forEach(function(s){a.push(trT(s,6500))});return Promise.all(a)}
 /* ---------- the language picker (14 languages) ---------- */
 function setLangUI(){var o=lgO();D.querySelectorAll('.dl4-lg').forEach(function(x){x.innerHTML='<i>'+o.f+'</i>'});D.querySelectorAll('.dl4-lgn').forEach(function(x){x.textContent=o.n})}
-function langPick(){var cur=L.lang();LRLP.reg('dl',{title:'Translation language',sub:'English stays the main language. Meanings and hints appear in the language you choose.',pick:function(c){L.buzz(8);setLangUI();try{refresh()}catch(e){}if(c!==cur){L.toast('Translations: '+lgO().n);if(CUR&&CUR.relang)try{CUR.relang()}catch(e){}}}});LRLP.open('dl')}
+function langPick(){var cur=L.lang();LRLP.reg('dl',{title:'Translation language',sub:'English stays the main language. Meanings and hints appear in the language you choose.',pick:function(c){L.buzz(8);setLangUI();try{refresh()}catch(e){}try{if(typeof window.renderHub==='function')window.renderHub()}catch(e){}if(c!==cur){L.toast('Translations: '+lgO().n);if(CUR&&CUR.relang)try{CUR.relang()}catch(e){}}}});LRLP.open('dl')}
 /* ---------- spaced review (Leitner boxes) ---------- */
 var INT=[1,2,4,8,16,32];
 function srsAll(d){d.srs=d.srs||{};return d.srs}

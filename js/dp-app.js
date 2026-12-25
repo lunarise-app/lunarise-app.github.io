@@ -272,8 +272,24 @@
         D.body.appendChild(OV);
         OV.addEventListener('click', onClick);
         D.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen()) { if (!$('dp-sheet').hidden) hideSheet(); else back(); } });
-        W.addEventListener('popstate', function () { if (isOpen()) { closeNow(true); } });
+        /* Back steps out one level: a sheet closes, a task returns to the path (asking first if answers would be lost), the path closes Daily Task */
+        W.addEventListener('popstate', function () {
+            if (!isOpen()) return;
+            if (IGN) { IGN = 0; return; }
+            var st = history.state || {};
+            if (!st.dp) { closeNow(true); return; }
+            if (st.dps) return;
+            var sh = $('dp-sheet');
+            if (sh && !sh.hidden) { hideSheet(); if (VIEW === 'task') stepIn(); return; }
+            if (VIEW === 'task' || VIEW === 'result') {
+                if (VIEW === 'task' && TASK && TASK.dirty) { stepIn(); quitTask(); return; }
+                cleanup(); map();
+            }
+        });
     }
+    var IGN = 0;
+    function stepIn() { try { if (!(history.state && history.state.dps)) history.pushState({ dp: 1, dps: 1 }, ''); } catch (e) { } }
+    function stepOut() { try { if (history.state && history.state.dps) { IGN = 1; history.back(); } } catch (e) { } }
     function isOpen() { return !!(OV && OV.classList.contains('on')); }
     function open(taskId) {
         build(); DATA = W.DPDATA; var was = isOpen();
@@ -292,7 +308,7 @@
         if (!OV) return; cleanup(); hideSheet(); VIEW = ''; TASK = null;
         OV.classList.remove('in'); D.documentElement.classList.remove('dp-open');
         setTimeout(function () { OV.classList.remove('on'); }, 200);
-        if (!fromPop) { try { if (history.state && history.state.dp) history.back(); } catch (e) { } }
+        if (!fromPop) { try { if (history.state && history.state.dp) history.go(history.state.dps ? -2 : -1); } catch (e) { } }
         C.save(); C.paintCard(); C.paintChip(); releaseMic();
         try { if (W.DL && DL.refresh) DL.refresh(); } catch (e) { }
     }
@@ -382,6 +398,7 @@
     }
     function curIndex() { var d = C.day(); for (var i = 0; i < d.path.length; i++) if (!d.done[d.path[i]]) return i; return d.path.length; }
     function map(anim) {
+        if (VIEW !== 'map' && VIEW !== '') stepOut();
         VIEW = 'map'; cleanup(); paintTop();
         var d = C.day(), list = nodes(), cur = curIndex(), OFF = [0, -62, -92, -62, 0, 62, 92, 62], html = '';
         var dn = C.doneN(d), N = d.path.length;
@@ -419,7 +436,7 @@
     }
 
     /* ---------- sheet ---------- */
-    function sheet(html) { var s = $('dp-sheet'); s.innerHTML = '<div class="dp-sh-in">' + html + '</div>'; s.hidden = false; requestAnimationFrame(function () { s.classList.add('on'); }); }
+    function sheet(html) { stepIn(); var s = $('dp-sheet'); s.innerHTML = '<div class="dp-sh-in">' + html + '</div>'; s.hidden = false; requestAnimationFrame(function () { s.classList.add('on'); }); }
     function hideSheet() { var s = $('dp-sheet'); if (!s) return; s.classList.remove('on'); s.hidden = true; }
     function taskSheet(id) {
         var t = DATA.byId[id]; if (!t) return; var d = C.day(), done = d.done[id], c = SKC[t.sk];
@@ -435,7 +452,7 @@
     function startTask(id) {
         var d = C.day(); if (d.over) { C.showEnd(); return; }
         var t = DATA.byId[id], eng = t && W.DPK.E[t.e]; if (!eng) { toast('This task is not ready yet.'); return; }
-        hideSheet(); cleanup(); VIEW = 'task';
+        hideSheet(); cleanup(); VIEW = 'task'; stepIn();
         if (!d.run) { d.run = 1; C.save(); }
         TASK = { t: t, dirty: false, t0: Date.now() };
         var main = $('dp-main'), c = SKC[t.sk];
@@ -497,7 +514,7 @@
         }
         else if (a === 'node') { if (d.over) { C.showEnd(); return; } taskSheet(b.dataset.id); }
         else if (a === 'start') startTask(b.dataset.id);
-        else if (a === 'sh-x') hideSheet();
+        else if (a === 'sh-x') { hideSheet(); if (VIEW !== 'task') stepOut(); }
         else if (a === 'leave') { hideSheet(); cleanup(); map(); }
         else if (a === 'chest') {
             var ci = +b.dataset.ci; if (d.chest[ci]) return;

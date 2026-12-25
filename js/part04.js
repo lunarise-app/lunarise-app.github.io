@@ -7809,7 +7809,15 @@ Respond ONLY with minified JSON: {"title":string,"topic":string (1-2 English wor
             const p = rlAll().find(x => x.id === id); if (!p) return;
             rl.cur = p; rl.ans = {}; rl.tab = 'passage'; rl.t0 = Date.now(); rl.readSecs = 0; rl.left = p.mins * 60; rl.done = false; rl.ai = {}; rl.words = [];
             rl.screen = 'read'; rlRender(); window.scrollTo({ top: 0 });
+            /* an open passage is one step back: the phone's Back returns to the list of passages */
+            try { const st = history.state || {}; const ns = Object.assign({}, st, { rlp: 1 }); if (st.rlp) history.replaceState(ns, ''); else history.pushState(ns, ''); } catch (e) { }
         }
+        function rlClosePassage() { clearInterval(rl.timer); rl.confirmQuit = 0; rl.screen = 'home'; rl.cur = null; rl.done = false; rlRender(); }
+        window.addEventListener('popstate', () => {
+            if (rl.screen === 'home' || (history.state && history.state.rlp)) return;
+            const v = document.getElementById('view-reading'); if (!v || v.classList.contains('hidden')) return;
+            rlClosePassage();
+        });
         function rlRead() {
             const p = rl.cur;
             return `<div class="rl-top"><button class="rl-ib" onclick="rlQuit()" aria-label="Back"><i class="fa-solid fa-chevron-left"></i></button><h3>${escHtml(p.title)}</h3>
@@ -7863,7 +7871,7 @@ Respond ONLY with minified JSON: {"title":string,"topic":string (1-2 English wor
                 else { e.textContent = String(Math.floor(used / 60)).padStart(2, '0') + ':' + String(used % 60).padStart(2, '0'); e.classList.remove('low'); }
             }; draw(); rl.timer = setInterval(draw, 1000);
         }
-        function rlQuit() { if (Object.keys(rl.ans).length && !rl.confirmQuit) { rl.confirmQuit = 1; showToast('Tap back again to leave — your answers will be lost'); setTimeout(() => rl.confirmQuit = 0, 2500); return; } rl.confirmQuit = 0; clearInterval(rl.timer); rl.screen = 'home'; rl.cur = null; rlRender(); }
+        function rlQuit() { if (Object.keys(rl.ans).length && !rl.confirmQuit) { rl.confirmQuit = 1; showToast('Tap back again to leave — your answers will be lost'); setTimeout(() => rl.confirmQuit = 0, 2500); return; } rl.confirmQuit = 0; if (history.state && history.state.rlp) { try { history.back(); return; } catch (e) { } } clearInterval(rl.timer); rl.screen = 'home'; rl.cur = null; rlRender(); }
         /* ---------- translate + highlight ---------- */
         function rlBindSel() {
             const paper = document.getElementById('rl-paper'); if (!paper) return;
@@ -8064,6 +8072,8 @@ Respond ONLY with minified JSON: {"title":string,"topic":string (1-2 English wor
             // word of the day
             const w = hbWodWord(), uz = miniUz[w], lv = miniLvl[w];
             $('hb-wod-word').textContent = w; $('hb-wod-word').style.fontSize = (w.length > 12 ? 26 : w.length > 9 ? 31 : 38) + 'px'; $('hb-wod-uz').textContent = uz; $('hb-wod-lvl').textContent = lv + ' · ' + ({ B1: 'Intermediate', B2: 'Upper-Int.', C1: 'Advanced' }[lv] || '');
+            /* the meaning in the learner's translation language (Uzbek is built in; other languages come from the shared word translator and stay cached) */
+            try { const lg = window.LAB && LAB.lang && LAB.lang(); if (lg && lg !== 'uz' && window.LRW && LRW.tr) { const el = $('hb-wod-uz'), hit = LRW.hit && LRW.hit(w, lg); el.textContent = hit && hit.m ? String(hit.m).slice(0, 60) : '…'; if (!hit) LRW.tr(w, lg).then(r => { if ($('hb-wod-word').textContent === w) el.textContent = r && r.m ? String(r.m).slice(0, 60) : ''; }).catch(() => { if ($('hb-wod-word').textContent === w) el.textContent = ''; }); } } catch (e) { }
             { const ps = guessPos(w, { main: uz }); /* a verb's template sentence has no object ("going to enable as soon as..."): give a prompt instead */ $('hb-wod-ex').textContent = /verb/i.test(String(ps)) ? 'Try “' + w + '” in a sentence of your own today.' : '“' + lifeExamples(w, ps)[0] + '”'; }
             // week
             const days = [];
@@ -8165,7 +8175,7 @@ Respond ONLY with minified JSON: {"title":string,"topic":string (1-2 English wor
             } catch (e) { }
             const known = u.known.filter(w => words.includes(w)).length;
             const examN = Object.values(u.examLog || {}).reduce((a, b) => a + b.n, 0);
-            const xp = words.length * 10 + lookups * 2 + (words.length || lookups || examN || u.gamePts || known ? streak : 0) * 25 + known * 15 + examN * 20 + ((u.chess && (u.chess.w * 40 + u.chess.d * 15)) || 0) + (u.gamePts || 0);
+            const xp = words.length * 10 + lookups * 2 + (words.length || lookups || examN || u.gamePts || known ? streak : 0) * 25 + known * 15 + examN * 20 + ((u.chess && (u.chess.w * 40 + u.chess.d * 15)) || 0) + (u.gamePts || 0) + ((u.dp && +u.dp.xp) || 0);   // Daily Task XP counts too
             const lvl = Math.floor(Math.sqrt(xp / 50)) + 1;
             const base = 50 * (lvl - 1) * (lvl - 1), next = 50 * lvl * lvl;
             return { words, lookups, streak, known, xp, lvl, base, next, today: u.activity[dayKey()] || 0 };
@@ -8510,7 +8520,12 @@ Respond ONLY with minified JSON: {"title":string,"topic":string (1-2 English wor
         }
         function pfResetProgress() {
             if (!confirm('Reset saved words, mastered words and activity? This cannot be undone.')) return;
-            const u = state.user; u.savedWords = []; u.known = []; u.activity = {}; pfSave(); updateHeaderUI(); showToast('Progress reset');
+            const u = state.user; u.savedWords = []; u.known = []; u.activity = {}; pfSave();
+            try { ['lunarise_grammar_streak', 'lunarise_grammar_last_day'].forEach(k => localStorage.removeItem(k)); } catch (e) { }
+            updateHeaderUI();
+            /* the Hub and Profile show the new numbers at once */
+            try { if (typeof renderHub === 'function') renderHub(); } catch (e) { } try { if (typeof renderProfile === 'function' && document.body.dataset.view === 'profile') renderProfile(); } catch (e) { }
+            showToast('Progress reset');
         }
         async function pfSignOut() {
             if (!confirm('Sign out and remove this profile from this device?')) return;
@@ -13174,7 +13189,7 @@ const mentorAvatarCache = {};
             pfFeed('chess', (res === 'w' ? 'Won' : res === 'l' ? 'Lost' : 'Drew') + (CH.online ? ' an online chess game vs ' : ' a chess game vs ') + chOppLabel() + ' (' + reason.toLowerCase() + ')'); pfSave();
             chEl('ch-r-ico').textContent = res === 'w' ? '🏆' : res === 'l' ? '😔' : '🤝';
             chEl('ch-r-title').textContent = res === 'w' ? 'You won!' : res === 'l' ? 'You lost' : 'Draw';
-            chEl('ch-r-sub').textContent = reason + ' · ' + Math.ceil(CH.moves.length / 2) + ' moves · vs ' + chOppLabel();
+            { const mv = Math.ceil(CH.moves.length / 2); chEl('ch-r-sub').textContent = reason + ' · ' + mv + (mv === 1 ? ' move' : ' moves') + ' · vs ' + chOppLabel(); }
             setTimeout(() => { chEl('ch-r-ico').parentNode.parentNode.classList.add('show'); }, 700);
             [523, 659, 784].forEach((f, i) => setTimeout(() => chBeep(f, 0.18, 'triangle'), i * 140)); if (res === 'w') triggerConfetti();
             chSave(); chPanels();
@@ -13189,7 +13204,8 @@ const mentorAvatarCache = {};
             const n = Math.min(CH.moves.length, (CH.pos.side === CH.color && !wasThinking) ? 2 : 1);
             CH.moves.length -= n; CH.sans.length -= n; CH.pos.setFEN(CH.startFen); CH.last = null;
             for (const u of CH.moves) { const m = CH.pos.parseUci(u); CH.pos.makeMove(m); CH.last = [m & 127, (m >> 7) & 127]; }
-            CH.sel = -1; CH.targets = []; CH.hint = null; chRender(false); chPanels(); chSave(); chNext();
+            CH.sel = -1; CH.targets = []; CH.hint = null; try { window.LRB && LRB.chUndo && LRB.chUndo(n); } catch (e) { }   // the commentary drops the moves taken back
+            chRender(false); chPanels(); chSave(); chNext();
         }
         function chFlip() { CH.flip = !CH.flip; chSetEval(CH.evalCp, 0); chRender(false); chPanels(); chSave(); }
         function chToggleSound() { CH.sound = !CH.sound; chPanels(); chSave(); }
@@ -13703,7 +13719,9 @@ function filterGrammarModules(){
 }
 
 window.addEventListener('DOMContentLoaded',()=>{
-    touchGrammarStreak(); updateGrammarAnalytics();
+    /* opening the app is not studying: only show the grammar streak here; it grows when a lesson is opened */
+    try { const el=document.getElementById('grammar-streak'); if(el) el.textContent=parseInt(localStorage.getItem('lunarise_grammar_streak')||'0',10)||0; } catch (e) { }
+    updateGrammarAnalytics();
     const v=localStorage.getItem('lunarise_grammar_view'); if(v)setGrammarView(v);
     const d=localStorage.getItem('lunarise_grammar_density'); if(d==='compact'){ const _e = document.getElementById('view-grammar'); if (_e) _e.classList.add('grammar-density-compact'); }
 });

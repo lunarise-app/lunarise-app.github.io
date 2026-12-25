@@ -187,7 +187,7 @@ function mount(c,id){var v=D.getElementById('view-'+id),st=c.querySelector('.lyt
  var ph=D.createComment('lyt-view:'+id);if(v.parentNode)v.parentNode.insertBefore(ph,v);st.appendChild(v);mnt[id]={card:c,view:v,ph:ph};c.classList.add('lyt-ready')}
 function unmount(id){var m=mnt[id];if(!m)return;delete mnt[id];try{m.view.classList.add('hidden');if(m.ph.parentNode)m.ph.parentNode.replaceChild(m.view,m.ph)}catch(e){}m.card.classList.remove('lyt-ready')}
 function unhideAll(){Object.keys(mnt).forEach(function(k){mnt[k].view.classList.remove('hidden')})}
-function after(id){var d=D.getElementById('view-dashboard');if(d)d.classList.remove('hidden');unhideAll();navMark();if(id!=='games'){try{lbSetView('dashboard')}catch(e){D.body.dataset.view='dashboard'}}}
+function after(id){var d=D.getElementById('view-dashboard');if(d)d.classList.remove('hidden');unhideAll();navMark();try{window.lrNavPaint&&window.lrNavPaint('dashboard')}catch(e){}if(id!=='games'){try{lbSetView('dashboard')}catch(e){D.body.dataset.view='dashboard'}}}
 var actRO=null;function watchAct(c,tr){try{if(!window.ResizeObserver)return;if(actRO)actRO.disconnect();if(!c)return;actRO=new ResizeObserver(function(){var h=Math.round(c.getBoundingClientRect().height);if(h>200)tr.style.setProperty('--ah',h+'px')});actRO.observe(c)}catch(e){}}
 function setAct(c){var tr=trk();if(!tr)return;Array.prototype.forEach.call(tr.querySelectorAll('.lyt-act'),function(x){if(x!==c)x.classList.remove('lyt-act')});if(c){c.classList.add('lyt-act');c.classList.remove('lyt-far');watchAct(c,tr)}}
 

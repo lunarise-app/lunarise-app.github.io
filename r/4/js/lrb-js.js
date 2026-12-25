@@ -657,6 +657,7 @@ B.chMove=function(o){
   if(P.voice){try{if(o.sayOn)return;setTimeout(function(){B.speak(e.say,{acc:'US',rate:.95})},350)}catch(x){}}
 };
 B.chReset=function(){F=[];tok=0;paint()};
+B.chUndo=function(n){n=Math.max(0,n|0);F.splice(0,n);lastSans=lastSans.slice(0,Math.max(0,lastSans.length-n));var b=$('#lrb-cai');if(b)b.innerHTML='';paint()};
 var GL=[
 ['Opening','The first phase: develop pieces, control the centre, castle.'],['Middlegame','The phase after development, full of plans and tactics.'],['Endgame','Few pieces remain. Kings become active and pawns promote.'],
 ['Check','A direct attack on the king. You must respond.'],['Checkmate','The king is in check and cannot escape. The game ends.'],['Stalemate','No legal move and not in check. The game is a draw.'],
