@@ -2,7 +2,7 @@
    and the page itself kept for offline use (this also lets the browser offer "Install app").
    A call alert rings (sound + vibration) every few seconds until the call is answered, ends or times out.
    A reminder is one friendly notification; it is skipped if LunaRise is already open on screen. */
-const VERSION = 'lr-sw-324';
+const VERSION = 'lr-sw-325';
 const PAGES = 'lr-pages-1';
 const ICON = './icon-192.png?v=7';
 const BADGE = './badge-96.png?v=7';   // the small white moon in the phone's status bar
@@ -54,7 +54,7 @@ self.addEventListener('fetch', (e) => {
             }
         }
     }
-    if (u0.origin === self.location.origin && /\/(js\/[\w-]+\.js|tex\/(?:earth\/)?[\w-]+\.jpg)$/.test(u0.pathname) && u0.searchParams.get('v')) {
+    if (u0.origin === self.location.origin && /\/(js\/[\w-]+\.js|tex\/(?:earth\/)?[\w-]+\.jpg|intro\/[\w-]+\.(?:webp|svg))$/.test(u0.pathname) && u0.searchParams.get('v')) {
         e.respondWith((async () => {
             const c = await caches.open(CODE); const hit = await c.match(req); if (hit) return hit;
             const res = await fetch(req);
@@ -155,7 +155,7 @@ self.addEventListener('message', (e) => {
         for (const raw of d.urls.slice(0, 120)) {
             try {
                 const u = new URL(raw, self.registration.scope);
-                if (u.origin !== self.location.origin || !/\/(js\/[\w-]+\.js|tex\/(?:earth\/)?[\w-]+\.jpg)$/.test(u.pathname) || !u.searchParams.get('v')) continue;
+                if (u.origin !== self.location.origin || !/\/(js\/[\w-]+\.js|tex\/(?:earth\/)?[\w-]+\.jpg|intro\/[\w-]+\.(?:webp|svg))$/.test(u.pathname) || !u.searchParams.get('v')) continue;
                 if (await c.match(u.href)) continue;
                 const res = await fetch(u.href, { cache: 'no-cache' });
                 if (res && res.ok) {

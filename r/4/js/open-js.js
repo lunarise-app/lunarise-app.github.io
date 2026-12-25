@@ -30,7 +30,7 @@
     /* leaving, in two steps, so nothing ever flickers:
        1. the app underneath (hidden during the show) is drawn again, and the space sky starts, under the finished picture;
           the picture is left a hair short of solid so the browser really draws what is behind it;
-       2. once the sky has its first picture (at most 1.5 s), everything fades. */
+       2. once the sky has its first picture (at most 3 s), everything fades, so the app never shows without its sky. */
     function leave() {
         if (leaving || ended) return; leaving = true;
         root.classList.remove('wait'); root.classList.add('pre'); H.classList.add('lr-open-pre');
@@ -39,12 +39,23 @@
         const drawn = () => { try { return !window.LRGL || !window.LRGL.drawn || window.LRGL.drawn(); } catch (e) { return true; } };
         (function step() {
             const t = performance.now() - p0;
-            if (t >= 1500 || (t >= 550 && drawn())) return requestAnimationFrame(() => requestAnimationFrame(fade));
+            if (t >= 3000 || (t >= 550 && drawn())) return sky();
             setTimeout(step, 60);
         })();
+        /* the 3D sky has not drawn (it failed, or is slow): the still sky is made first, so the app is never shown on an empty background */
+        function sky() {
+            const S = window.LRSPACE;
+            if (H.classList.contains('gl-drawn') || !S || !S.need) return requestAnimationFrame(() => requestAnimationFrame(fade));
+            try { S.need(); } catch (e) { }
+            const s0 = performance.now();
+            (function w() { if (S.ready || H.classList.contains('gl-drawn') || performance.now() - s0 > 900) requestAnimationFrame(() => requestAnimationFrame(fade)); else setTimeout(w, 50); })();
+        }
     }
+    /* a part that has played to its end (the flight, the point of light, the flash) is taken away, so its graphics memory is free */
+    const GONE = '.ln-wp,.ln-dot,.ln-fl';
+    root.addEventListener('animationend', (e) => { const t = e.target; if (t && t.matches && t.matches(GONE)) { try { t.remove(); } catch (x) { } } });
     /* the finished picture at once */
-    function fin() { if (!finAt) { finAt = performance.now(); root.classList.add('fin'); } }
+    function fin() { if (!finAt) { finAt = performance.now(); root.classList.add('fin'); root.querySelectorAll(GONE).forEach((n) => n.remove()); } }
     const shown = () => finAt ? secs(finAt) >= (root.classList.contains('quick') ? .7 : T_FIN) || secs(t0) >= T_SHOW : secs(t0) >= T_SHOW;
     function watch() {
         if (ended || leaving) return;

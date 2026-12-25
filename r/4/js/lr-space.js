@@ -320,6 +320,8 @@
             built = true; root.classList.add('rdy'); startMeteors(); startSpot();
         } catch (e) { console.warn('[space]', e); }
         building = false;
+        /* the 3D sky may have drawn while this was being made: then it is let go at once */
+        if (glDrawn()) freeSky();
     }
     /* ---------- a shooting star now and then ---------- */
     var mt = 0;
@@ -335,20 +337,36 @@
     var rt = 0, lastW = innerWidth, lastH = innerHeight;
     addEventListener('resize', function () {
         clearTimeout(rt); rt = setTimeout(function () {
-            if (!root || !themeOn()) { lastW = -1; return; }
+            if (!root || !themeOn() || glDrawn()) { lastW = -1; return; }
             var dw = Math.abs(innerWidth - lastW) / Math.max(1, lastW), dh = Math.abs(innerHeight - lastH) / Math.max(1, lastH);
             if (dw < .14 && dh < .14) return;
             lastW = innerWidth; lastH = innerHeight; texCache = {}; heroTex = {}; heroGeo = {}; heroBusy = {}; hideHero(); built = false; root.classList.remove('rdy'); build();
         }, 450);
     });
+    /* while the 3D sky (gl-js.js) is on screen, this still sky is only its stand-in: its pictures are not made, or are let go once the
+       3D sky has drawn, so the tablet's graphics memory goes to the app (too little memory made cards and the background vanish).
+       It is made again at once if the 3D sky stops. During the opening it waits, so the opening has the graphics memory alone. */
+    function glDrawn() { return H.classList.contains('gl-drawn'); }
+    function openOn() { return H.classList.contains('lr-open-on'); }
+    function freeSky() {
+        if (!root || building || !built) return;
+        var cs = root.querySelectorAll('.sx-neb,.sx-sky,.sx-tw'); for (var i = 0; i < cs.length; i++) { cs[i].width = 1; cs[i].height = 1; }
+        built = false; root.classList.remove('rdy', 'sky-on'); clearInterval(mt); hideHero();
+    }
+    function need() { if (want && themeOn() && !built && !building && !glDrawn()) build(); }
+    /* the 3D sky was started again but has not drawn yet: if it still has not after a moment, the still sky is made, so there is never no sky */
+    var nt = 0;
+    function needSoon() { clearTimeout(nt); nt = setTimeout(function () { if (!openOn() && !glDrawn()) need(); }, 2500); }
+    try { new MutationObserver(function () { if (glDrawn()) freeSky(); else if (!openOn()) { if (!H.classList.contains('gl-space')) need(); else if (!built && !building) needSoon(); } }).observe(H, { attributes: true, attributeFilter: ['class'] }); } catch (e) { }
+    addEventListener('lr:open-done', function () { setTimeout(need, 60); });
     function start() {
         want = true; lastW = innerWidth; lastH = innerHeight;
         if (built || building) return;
-        idle(function () { if (want) build(); });
+        idle(function () { if (want && !openOn() && !glDrawn()) build(); });
     }
     function show(on) { want = !!on; if (on) { window.__spPause = false; start(); } else window.__spPause = true; }
-    function prewarm() { if (!built && !building) idle(function () { build(); }); }
-    window.LRSPACE = { start: start, show: show, prewarm: prewarm, heroNow: function () { if (!glOK()) wantPlanet(planetFor(curView())); }, get ready() { return built; } };
+    function prewarm() { if (!built && !building) idle(function () { if (!openOn() && !glDrawn()) build(); }); }
+    window.LRSPACE = { start: start, show: show, prewarm: prewarm, need: need, heroNow: function () { if (!glOK()) wantPlanet(planetFor(curView())); }, get ready() { return built; } };
     window.__startSpace = start;
     window.__spHero = function (k) { return new Promise(function (res) { ensureHero(k); wantPlanet(k); (function w() { if (hero && hero._k === k && heroOn) res(1); else setTimeout(w, 200); })(); }); };
     window.__sp = { warp: function () { for (var i = 0; i < 4; i++) setTimeout(meteor, i * 260); } };

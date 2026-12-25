@@ -156,12 +156,14 @@ var CNT={grammar:['grammar-progress-count','grammar-favorites-count','grammar-be
 function countView(){var L=CNT[viewNow()];if(L)L.forEach(function(id){countUp($(id),800)})}
 function revealSoon(){setTimeout(function(){reveal();countView()},80);setTimeout(reveal,700)}
 /* ---------- wiring: run on first paint of the Hub and each time it is shown again ---------- */
-var shown=false;
+var shown=false,opened=false;
 function check(){
  var v=$('view-dashboard');if(!v)return;
  var vis=!v.classList.contains('hidden');
- if(vis&&!shown&&H.classList.contains('lr-open-on')){setTimeout(check,250);return}
- if(vis&&!shown){watchChips();fixChips();requestAnimationFrame(enter)}
+ if(vis&&!shown&&H.classList.contains('lr-open-on')){opened=true;setTimeout(check,250);return}
+ /* after the opening the Hub is already on screen (the opening fades away over it): playing the entrance then would hide the cards
+    and bring them back, a flicker, so the entrance plays only when the app opens without the opening */
+ if(vis&&!shown){watchChips();fixChips();if(opened)entered++;else requestAnimationFrame(enter)}
  shown=vis;
 }
 function init(){
