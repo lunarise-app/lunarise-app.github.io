@@ -1,5 +1,5 @@
 /* ===== LunaRise opening: "Infinite Nebula", full screen =====
-   First open space: the nebula comes out of the dark while the camera drifts in. A point of light opens into a ring,
+   First a flight through open space: stars rush past while the nebula turns, then it all slows down and stops. A point of light opens into a ring,
    the "L" emblem with its star forms inside it, then "LunaRise" appears slowly, and "Learn · Practice · Grow" under it.
    Everything is drawn sharp at any screen size (SVG and text over intro/bg.webp); the timing lives in the CSS in app.html.
    This file decides when to leave: once the show has played (or "Skip intro" was pressed) and the app underneath is
@@ -10,7 +10,7 @@
     window.__lrOpenRun = 1;   // the page's safety net (app.html) sees the opening is running
     if (!root || !H.classList.contains('lr-open-on')) { if (root) root.remove(); return; }
 
-    const T_SHOW = 6.9;     // the tagline and the light line are fully in
+    const T_SHOW = 7.8;     // the tagline and the light line are fully in (the flight stops at about 3 s)
     const T_FIN = 1.2;      // the finished picture only (opened again, reduce motion)
     const T_MAX = 15, T_EXIT = 0.8;
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
