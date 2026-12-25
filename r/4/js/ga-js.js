@@ -403,7 +403,7 @@
         clearInterval(CHW); let seen = false, n = 0;
         CHW = setInterval(() => {
             const on = D.body.dataset.view === 'chess';
-            if (on && !seen) { seen = true; bk(true); }
+            if (on && !seen) { seen = true; const rb = D.getElementById('rd-bar'); if (!(rb && rb.getClientRects().length && getComputedStyle(rb).visibility !== 'hidden')) bk(true); }   // the page's own header back is enough
             if ((seen && !on) || (!seen && ++n > 30)) chessDone(false);
         }, 400);
     }

@@ -1786,8 +1786,8 @@ const CHAR = (() => {
     function layout(rebuild) {
         const asp = eng.w / eng.h, port = asp < .95, cols = port ? 3 : asp > 1.55 ? 5 : 4, rows = port ? 4 : asp > 1.55 ? 2 : 3, sx = 2.25, sy = 2.6;
         const bw = cols * sx + .7, bh = rows * sy + .5, by = 1.45 + bh / 2, key = cols + 'x' + rows;
-        const fov = (port ? 50 : 42) * Math.PI / 180, t = Math.tan(fov / 2), dW = (bw / 2 + .35) / (t * asp), dH = (bh / 2 + (port ? 4.1 : 2.6)) / t, dist = Math.max(dW, dH);
-        const cy = by + (port ? .3 : .2), G = S.G = { cols, rows, sx, sy, bw, bh, by, key, fov, dist, cy, port, t, asp };
+        const fov = (port ? 50 : 42) * Math.PI / 180, t = Math.tan(fov / 2), dW = (bw / 2 + .35) / (t * asp), dH = (bh / 2 + (port ? 5 : 2.6)) / t, dist = Math.max(dW, dH);
+        const cy = by + (port ? .75 : .2), G = S.G = { cols, rows, sx, sy, bw, bh, by, key, fov, dist, cy, port, t, asp };
         G.slots = []; for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) G.slots.push([(c - (cols - 1) / 2) * sx, by + ((rows - 1) / 2 - r) * sy + .15, .55]);
         const hwL = (dist - 3.4) * t * asp, ls = clamp((dist - 3.4) * t * .13, .85, 1.5), bot = cy - (dist - 3.4) * t; G.ls = ls;
         G.lumiPlay = [-hwL + ls * (port ? .85 : 1.3), Math.max(bot + 1.02 * ls, 1.1 * ls - 1.2), 3.4]; G.lumiMenu = [0, 1.1 * 1.6, 4.2];
@@ -2735,7 +2735,7 @@ const CHAR = (() => {
         for (const o of S.objs) {
             if (S.mode !== 'play') return; if (o.gone) continue;
             const rel = o.dn - S.dist, prev = o.rel == null ? rel + .5 : o.rel; o.rel = rel; const dx = Math.abs(S.x - LX[o.lane]);
-            if (S.tut && o.tut && !o.tutDone && rel < 9 && rel > 0) { o.tutDone = true; S.tutHold = o.tut; S.ts = .04; hint(o.tut === 'hurdle' ? 'Swipe up to jump' : o.tut === 'bar' ? 'Swipe down to roll' : 'Swipe left to change track', o.tut === 'hurdle' ? 'up' : o.tut === 'bar' ? 'down' : 'left'); if (o.tut === 'side' && S.lane === 0) tutGo(); }
+            if (S.tut && o.tut && !o.tutDone && rel < (o.tut === 'side' ? 9 : Math.max(3, S.speed * .42)) && rel > 0) {   /* close enough that a jump or roll started at the prompt clears it */ o.tutDone = true; S.tutHold = o.tut; S.ts = .04; hint(o.tut === 'hurdle' ? 'Swipe up to jump' : o.tut === 'bar' ? 'Swipe down to roll' : 'Swipe left to change track', o.tut === 'hurdle' ? 'up' : o.tut === 'bar' ? 'down' : 'left'); if (o.tut === 'side' && S.lane === 0) tutGo(); }
             if (o.solid) { if (!o.ghost && dx < 1.2 && prev > .25 && rel <= .25 && S.y < o.top - .5) hit(o); if (o.v && !o.horn && rel < 85) { o.horn = 1; sfx('horn'); } continue; }
             if (o.k === 'hurdle' || o.k === 'bar') { if (!o.done && prev > 0 && rel <= 0) { o.done = true; if (dx < 1.05) { if (o.k === 'hurdle') { if (S.y > .9) { S.stats.jump++; mev('jump', 1); } else hit(o); } else { if ((S.roll > 0 && S.y < .5) || S.y > 2.55) { S.stats.roll++; mev('roll', 1); } else hit(o); } } } continue; }
             const near = dx < 1.05 && rel < 1 && prev > -1 && Math.abs(o.y - (S.y + 1)) < 1.35;
@@ -3163,7 +3163,7 @@ const CHAR = (() => {
     }
     function setKb(on) { S.kb = !!on; if (KG.root) KG.root.classList.toggle('t3-kbon', S.kb); setTimeout(() => { try { eng.resize(); fx.resize(); layout(); } catch (e) { } }, 30); }
     function start() {
-        KGX.hide(); clearAll(); Object.assign(S, { mode: 'play', cr: 0, slowT: 0, wave: 0, toSpawn: 0, spawnT: 0, lock: null, score: 0, combo: 0, maxCombo: 0, mult: 1, hp: 100, od: 0, wall: 0, kills: 0, ok: 0, bad: 0, chars: 0, t0: performance.now(), words: [], missed: [], usedW: {}, clearT: 0, perk: {}, boss: false, id: S.id || 0 });
+        KGX.hide(); clearAll(); Object.assign(S, { mode: 'play', cr: 0, slowT: 0, wave: 0, toSpawn: 0, spawnT: 0, lock: null, score: 0, combo: 0, maxCombo: 0, mult: 1, hp: 100, od: 0, wall: 0, kills: 0, kw0: 0, wBonus: 0, ok: 0, bad: 0, chars: 0, t0: performance.now(), words: [], missed: [], usedW: {}, clearT: 0, perk: {}, boss: false, id: S.id || 0 });
         const d = D(); setKb(d.kb != null ? d.kb : matchMedia('(pointer:coarse)').matches);
         KGX.showPause(true); SND.musicStart('synth'); nextWave(); hud();
     }
@@ -3178,7 +3178,7 @@ const CHAR = (() => {
     function perks() {
         S.mode = 'perk'; KGX.showPause(false); const av = PERKS.filter(p => (!p.max || (S.perk[p.id] || 0) < p.max) && (!p.ok || p.ok())), ch = shuffle(av).slice(0, 3); S.perkCh = ch;
         SND.play('star'); setKb(false);
-        KGX.screen(`<div class="nt-perks"><div class="nt-ph"><small>Wave ${S.wave} cleared · +${S.wave * 50}</small><b>Pick an upgrade</b></div><div class="nt-cards">${ch.map((p, i) => `<button onclick="KGT3.perk(${i})"><i>${p.ic}</i><b>${p.n}</b><span>${p.d}</span><em>${i + 1}</em></button>`).join('')}</div></div>`, 'dim');
+        KGX.screen(`<div class="nt-perks"><div class="nt-ph"><small>Wave ${S.wave} cleared${S.wBonus ? ' · +' + S.wBonus : ''}</small><b>Pick an upgrade</b></div><div class="nt-cards">${ch.map((p, i) => `<button onclick="KGT3.perk(${i})"><i>${p.ic}</i><b>${p.n}</b><span>${p.d}</span><em>${i + 1}</em></button>`).join('')}</div></div>`, 'dim');
     }
     function takePerk(i) {
         const p = S.perkCh && S.perkCh[i]; if (!p || S.mode !== 'perk') return; SND.play('click');
@@ -3245,7 +3245,7 @@ const CHAR = (() => {
             if (d.kind === 'bomber') d.eye.glow = Math.sin(t * 16) > 0 ? 6 : 1;
             if (d.k >= 1) { damage(d); if (S.mode !== 'play') return; }
         }
-        if (!S.queue.length && !S.drones.length) { S.clearT += dt; if (S.clearT > 1.1) { S.clearT = 0; S.score += S.wave * 50; const d = D(); d.cr += 3; S.cr += 3; perks(); } }
+        if (!S.queue.length && !S.drones.length) { S.clearT += dt; if (S.clearT > 1.1) { S.clearT = 0; const kw = S.kills - (S.kw0 || 0); S.kw0 = S.kills; S.wBonus = kw > 0 ? S.wave * 50 : 0; S.score += S.wBonus; const d = D(); d.cr += 3; S.cr += 3; perks(); }   /* the wave bonus is earned by typing: a wave lost to the wall earns nothing */ }
     }
     GAMES.typer = {
         title: 'Neon Typer', theme: 'synth', maxDpr: 1.6,
@@ -3491,7 +3491,7 @@ const CHAR = (() => {
         S.round++; S.qi = 0; S.cur = null; if (S.round > 2) { over(true); return; }
         S.mode = 'intro'; const R = ROUNDS[S.round]; hud(); SND.play('star'); ST.cheer = 1.2;
         const e = document.createElement('div'); e.className = 'rw-rint'; e.innerHTML = `<small>Round ${S.round + 1} of 3</small><b>${R.n}</b><span>${R.d}</span>`; KG.root.appendChild(e); setTimeout(() => e.remove(), 2400);
-        clearTimeout(S.tT); S.tT = setTimeout(() => { if (S.mode === 'intro') { S.mode = 'play'; S.t0 = performance.now(); nextQ(); } }, 2300);
+        clearTimeout(S.tT); const go = () => { if (S.mode !== 'intro') return; if (KG.paused || document.hidden) { S.tT = setTimeout(go, 300); return; } S.mode = 'play'; S.t0 = performance.now(); nextQ(); }; S.tT = setTimeout(go, 2300);   // the round waits while the game is paused
     }
     function nextQ() {
         S.busy = false; S.picked = null; const list = S.eps[S.round];

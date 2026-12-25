@@ -78,6 +78,7 @@
         extra = extra || {}; loading(c.el);
         var r = await K.check(list, ctxText); if (!c.alive()) return;
         var bonus = extra.bonus || 0, score = Math.min(1, (r.score / 100) * (extra.mult || 1) + bonus);
+        r.score = Math.round(score * 100);   // the ring and the result card show the same score
         c.done({ score: score, sum: extra.sum || (r.items.filter(function (x) { return x.ok; }).length + ' of ' + r.items.length + ' sentences correct'), html: (extra.pre || '') + K.checkHTML(r), chips: r.work_on, words: extra.words });
     }
     function tenseHintPair(v) { var P = [['Present Simple', 'Future Simple (will)'], ['Past Simple', 'Present Perfect'], ['Present Continuous', 'Going to'], ['Past Continuous', 'Past Simple'], ['Present Perfect', 'Future Continuous'], ['a comparative', 'a modal verb (can / should / must)'], ['Past Simple', 'a first conditional (If …, will …)']]; return P[v % P.length]; }

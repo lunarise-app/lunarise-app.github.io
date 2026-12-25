@@ -3712,6 +3712,7 @@ body.lite .gm-blob,body.lite .gm-wave,body.lite .gm-orb,body.lite .gm-ship,body.
 .grx-big b{display:block;font-size:18px;color:#fff;font-weight:800}.grx-big small{display:block;font-size:12px;color:#94a3b8;margin-top:2px}
 .grx-rules{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:22px}.grx-rules span{font-size:11px;font-weight:700;padding:6px 11px;border-radius:999px;background:rgba(99,102,241,.16);border:1px solid rgba(129,140,248,.25);color:#c7d2fe}
 .grx-back{align-self:flex-start;padding:8px 14px;border-radius:12px;background:rgba(10,14,40,.7);border:1px solid rgba(148,163,184,.25);color:#cbd5e1;font-size:13px;font-weight:700;margin-bottom:12px}
+html.ga-run .grx-back:not([style]){margin-left:52px}
 .grx-h2{font-size:24px;font-weight:900;color:#fff;margin-bottom:12px}
 .grx-card{border-radius:22px;padding:16px;margin-bottom:12px;background:linear-gradient(160deg,rgba(26,34,80,.78),rgba(10,14,40,.88));border:1px solid rgba(129,140,248,.22);backdrop-filter:blur(10px)}
 .grx-lab{font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#818cf8;margin-bottom:8px}.grx-ok{color:#34d399;margin-left:6px;letter-spacing:0}
@@ -9816,6 +9817,7 @@ html.dw-lock,html.dw-lock body{overflow:hidden!important}
 .fm-tt b{font-size:17px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fm-tt span{font-size:13px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fm-timer{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:12px;background:rgba(255,255,255,.07);font-variant-numeric:tabular-nums}
+.fm-timer[hidden]{display:none}
 .fm-timer b{font-size:18px}
 .fm-timer span{font-size:12.5px;color:var(--ink3)}
 .fm-timer.low{background:rgba(212,71,91,.25);color:#ffd3d9}
@@ -13004,7 +13006,7 @@ html.th-space #view-movies .mv-c{transition:transform .2s var(--ds-ease)}html.th
 <script id="lr-space" src="js/lr-space.js?v=a1b9a11f84"></script>
 <script id="ds-js" src="js/ds-js.js?v=6e9b45646f" defer></script>
 <script id="hv-js" src="js/hv-js.js?v=58d2402402" defer></script>
-<script id="ga-js" src="js/ga-js.js?v=6aac8041b3" data-dv="6aac8041b3" defer></script>
+<script id="ga-js" src="js/ga-js.js?v=08fccdf6f8" data-dv="6aac8041b3" defer></script>
 
 <style id="lr-hdr-pro">html[data-dev=tablet] body>header{display:none!important}
 html body>nav#dv-rail{top:10px!important;bottom:auto!important;height:calc(100vh - 20px)!important;height:calc(100svh - 20px)!important;max-height:none!important}
@@ -13469,7 +13471,7 @@ html,body{overscroll-behavior-y:none!important}
 
                 <section id="view-chess" class="view-panel hidden space-y-4">
             <div class="ch-head">
-                <div><h2 class="text-2xl font-extrabold text-white flex items-center gap-2"><i class="fa-solid fa-chess text-cyan-400"></i> Chess Arena</h2><p class="text-xs text-slate-400 mt-1">Play a real chess engine — 8 levels from Rookie to Grandmaster.</p></div>
+                <div><h2 class="text-2xl font-extrabold text-white flex items-center gap-2"><i class="fa-solid fa-chess text-cyan-400"></i> Chess Arena</h2><p class="text-xs text-slate-400 mt-1">Play a real chess engine — 5 levels from Easy to Professional.</p></div>
                 <span id="ch-engine" class="ch-badge">LunaEngine</span>
             </div>
             <div class="ch-layout">
@@ -14229,7 +14231,7 @@ if (typeof module !== 'undefined') module.exports = LunaChess;
 
     </script>
 
-    <script src="js/part04.js?v=4ec1e11f81"></script>
+    <script src="js/part04.js?v=3216effd62"></script>
 
 <div id="grammar-lesson-modal" class="hidden fixed inset-0 z-[100] bg-slate-950/90 backdrop-blur-md p-3 sm:p-6 overflow-y-auto">
     <div class="grammar-modal-pro max-w-5xl mx-auto my-4 glass-card rounded-3xl border border-violet-500/30 shadow-2xl overflow-hidden">
@@ -14410,7 +14412,7 @@ if (typeof module !== 'undefined') module.exports = LunaChess;
 </div>
 <script id="gr-js" src="js/gr-js.js?v=ca4bcd7a0b"></script>
 <script id="kg-lazy">/* the 3D games (1.5 MB) are not needed to open the app: they load quietly once it is up, or at once when Games opens or a game is tapped */
-(function(){var U=['js/wv-script.js?v=96852b9b6c','js/kg-script.js?v=a4ac57bdb1'],p=null;
+(function(){var U=['js/wv-script.js?v=96852b9b6c','js/kg-script.js?v=b99990ac0e'],p=null;
 var i=0;function load(){if(p)return p;p=new Promise(function(res,rej){(function next(){if(i>=U.length)return res();var s=document.createElement('script');s.src=U[i++];s.async=false;s.onload=next;s.onerror=function(){i--;s.remove();p=null;rej(new Error('games failed to load'))};document.head.appendChild(s)})()});return p}
 var stub=function(){var a=arguments,t=this;load().then(function(){if(window.kgOpen!==stub)window.kgOpen.apply(t,a)}).catch(function(){try{showToast('Games need the internet to load. Try again.')}catch(e){}})};
 window.kgOpen=stub;window.LRKG={load:load};
@@ -14424,7 +14426,7 @@ addEventListener('load',function(){setTimeout(function(){(window.requestIdleCall
 <!--smooth:js--><script id="smooth-js" src="js/smooth-js.js?v=77a40130df" defer></script><!--/smooth:js-->
 <!--cball:js--><script id="cball-js" src="js/cball-js.js?v=f398431ffb"></script><!--/cball:js-->
 <!--spk:js--><script id="spk-js" src="js/spk-js.js?v=ea13529bed"></script><!--/spk:js-->
-<!--sfl:js--><script id="sfl-js" src="js/sfl-js.js?v=aceab64571"></script><!--/sfl:js-->
+<!--sfl:js--><script id="sfl-js" src="js/sfl-js.js?v=40d9244b2f"></script><!--/sfl:js-->
 <!--club:js--><script id="club-e2ee" src="js/club-e2ee.js?v=76d26959c7"></script><script id="club-js" src="js/club-js.js?v=1faa74064a"></script><!--/club:js--><!--rm:js--><script id="rm-js" src="js/rm-js.js?v=dc0d4accc5"></script><script id="app-js" src="js/app-js.js?v=8e4cdd14b2" defer></script><!--/rm:js-->
 <!--ux:js--><script id="ux-js" src="js/ux-js.js?v=cec32e7814"></script>
 <script id="lrw-js">
@@ -14718,12 +14720,13 @@ addEventListener('load',function(){setTimeout(function(){(window.requestIdleCall
             const hero = v.querySelector('.hb-hero'); if (hero && hero.parentNode === v) hero.after(c); else v.prepend(c);
             c.addEventListener('click', e => {
                 const t = e.target.closest('button'); if (!t) return;
-                if (t.dataset.m) { S.pick = +t.dataset.m; S.dur = S.pick * 60000; save(); paint(); return; }
-                if (t.dataset.d) { S.pick = Math.max(1, Math.min(600, (S.pick || 25) + +t.dataset.d)); S.dur = S.pick * 60000; save(); paint(); return; }
+                /* while a session runs (or is paused) the length of the running session stays as it is: a new choice is for the next one */
+                if (t.dataset.m) { S.pick = +t.dataset.m; if (S.st === 'idle') S.dur = S.pick * 60000; save(); paint(); return; }
+                if (t.dataset.d) { S.pick = Math.max(1, Math.min(600, (S.pick || 25) + +t.dataset.d)); if (S.st === 'idle') S.dur = S.pick * 60000; save(); paint(); return; }
                 if (t.dataset.s) { S.snd = t.dataset.s; save(); paint(); play(S.snd); return; }
                 const a = t.dataset.a; if (a === 'start') start(S.pick); else if (a === 'pause') pause(); else if (a === 'resume') resume(); else if (a === 'stop') stop(); else if (a === 'add') add(5);
             });
-            const inp = $('st-min'); inp.addEventListener('change', () => { const m = Math.max(1, Math.min(600, Math.round(+inp.value || 25))); S.pick = m; S.dur = m * 60000; save(); paint(); });
+            const inp = $('st-min'); inp.addEventListener('change', () => { const m = Math.max(1, Math.min(600, Math.round(+inp.value || 25))); S.pick = m; if (S.st === 'idle') S.dur = m * 60000; save(); paint(); });
         }
         paint();
     }
@@ -15238,7 +15241,7 @@ addEventListener('load',function(){setTimeout(function(){(window.requestIdleCall
     window.RS = { go, menu: () => toMenu(false), get sec() { return rl.sec; } };
 })();
 </script><!--/rs:js-->
-<!--bk:js--><script id="bk-js" src="js/bk-js.js?v=9471929e45"></script><!--/bk:js-->
+<!--bk:js--><script id="bk-js" src="js/bk-js.js?v=ab89517c0a"></script><!--/bk:js-->
 <!--gx:js--><script id="gx-js" src="js/gx-js.js?v=6b0612704c"></script><!--/gx:js--><script id="tz-js" src="js/tz-js.js?v=4e46605cc1"></script>
 <!--tu:js--><script id="tu-js" src="js/tu-js.js?v=f120851dc3"></script><!--/tu:js-->
 <!--mv:js--><script id="mv-js" src="js/mv-js.js?v=e673f574bc"></script><!--/mv:js-->
@@ -16597,12 +16600,12 @@ window.addEventListener('load',function(){full=true;later()});
 /* a new section on screen: check its headings */
 try{new MutationObserver(function(){later()}).observe(document.body,{attributes:true,attributeFilter:['data-view']})}catch(x){}
 })();</script><!--/v112:a11y-->
-<script id="lr-layout" src="js/lr-layout.js?v=a691d3fcd9"></script><script id="lcs-js" src="js/lcs-js.js?v=5f8cb3a886"></script><script id="mv2-js" src="js/mv2-js.js?v=259ef6dd74"></script><script id="adm4-js" src="js/adm4-js.js?v=e0af3d2456"></script><script id="adm4-promo">(function(){try{var m=/[?&]promo=([A-Za-z0-9_-]{4,24})/.exec(location.search);if(!m)return;var code=m[1].toUpperCase(),n=0;
+<script id="lr-layout" src="js/lr-layout.js?v=c9bcc4da25"></script><script id="lcs-js" src="js/lcs-js.js?v=5f8cb3a886"></script><script id="mv2-js" src="js/mv2-js.js?v=259ef6dd74"></script><script id="adm4-js" src="js/adm4-js.js?v=e0af3d2456"></script><script id="adm4-promo">(function(){try{var m=/[?&]promo=([A-Za-z0-9_-]{4,24})/.exec(location.search);if(!m)return;var code=m[1].toUpperCase(),n=0;
 var t=setInterval(function(){n++;if(n>120){clearInterval(t);return}
  var i=document.getElementById('promo-input');if(typeof window.openSubscriptionModal!=='function'||!i||document.querySelector('.onb-open,#onboarding:not(.hidden)'))return;
  clearInterval(t);try{window.openSubscriptionModal()}catch(e){}i.value=code;try{window.promoSay&&promoSay('Code '+code+' is ready. Tap Redeem.')}catch(e){}
  try{history.replaceState(null,'',location.pathname+location.search.replace(/([?&])promo=[^&]*&?/,'$1').replace(/[?&]$/,'')+location.hash)}catch(e){}
-},500)}catch(e){}})();</script><script id="dp-js" src="js/dp-js.js?v=429f6e4eb9" data-dp-data="c0b3b2efe8" data-dp-app="ea37232e27" data-dp-eng="287eed7b80"></script><script id="lr-tg">/* Telegram Mini App: when the site is opened inside Telegram it fills the screen, matches the theme and remembers the invite code */
+},500)}catch(e){}})();</script><script id="dp-js" src="js/dp-js.js?v=429f6e4eb9" data-dp-data="c0b3b2efe8" data-dp-app="a9a81d36fb" data-dp-eng="3a63f1e4ea"></script><script id="lr-tg">/* Telegram Mini App: when the site is opened inside Telegram it fills the screen, matches the theme and remembers the invite code */
 (function(){'use strict';var h=location.hash||'',q=location.search||'';
 if(!/tgWebApp/i.test(h+q)&&!(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData))return;
 document.documentElement.classList.add('tg-app');
@@ -16629,13 +16632,14 @@ function onDash(){var v=D.getElementById('view-dashboard');return v&&!v.classLis
 /* a full-screen game or app open over the Hub: the chip must not sit on its controls */
 function covered(){var e=D.elementFromPoint(innerWidth/2,innerHeight*.45);for(;e&&e!==D.body&&e!==D.documentElement;e=e.parentElement){if(e.id==='srs-chip')return false;var cs=getComputedStyle(e);if(cs.position==='fixed'&&(parseInt(cs.zIndex,10)||0)>=50&&!e.classList.contains('n2-bot'))return true}return false}
 function refresh(){var n=SRS.list().length;if(!chip){chip=D.createElement('button');chip.type='button';chip.id='srs-chip';chip.setAttribute('aria-label','Review words that are due');chip.onclick=function(){try{fcOpen()}catch(e){}};D.body.appendChild(chip)}
- var fcEl=D.getElementById('pf-fc'),fcOn=fcEl&&fcEl.style.display==='flex';var show=n>0&&onDash()&&!fcOn&&!D.body.classList.contains('mw-lock');chip.classList.toggle('on',!!show);
+ var fcEl=D.getElementById('pf-fc'),fcOn=fcEl&&fcEl.style.display==='flex';var se=D.scrollingElement||D.documentElement,atEnd=se.scrollHeight>innerHeight+200&&se.scrollTop+innerHeight>=se.scrollHeight-140;/* at the bottom of the Hub the chip steps aside, so it never covers the last cards (Study tools) */var show=n>0&&onDash()&&!fcOn&&!atEnd&&!D.body.classList.contains('mw-lock');chip.classList.toggle('on',!!show);
  var nb=D.querySelector('.n2-bot'),r=nb&&nb.offsetHeight?nb.getBoundingClientRect():null;chip.style.bottom=r&&r.top<innerHeight&&r.top>innerHeight*.5?'calc('+Math.round(innerHeight-r.top+12)+'px)':'';
  if(n>0)chip.innerHTML='<i></i><b>'+n+(n===1?' word':' words')+' ready to review</b><span>Start</span>'}
 var css=D.createElement('style');css.textContent='#srs-chip{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:3300;transform:translate(-50%,24px);opacity:0;pointer-events:none;display:flex;align-items:center;gap:10px;height:48px;padding:0 8px 0 16px;border-radius:999px;border:1px solid rgba(165,180,252,.35);background:linear-gradient(135deg,rgba(30,27,75,.94),rgba(49,26,94,.94));color:#eef0ff;font:700 14px/1 "Plus Jakarta Sans",system-ui,sans-serif;box-shadow:0 18px 40px -12px rgba(124,58,237,.6);cursor:pointer;transition:opacity .3s,transform .35s cubic-bezier(.2,1.2,.4,1)}#srs-chip.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}#srs-chip i{width:9px;height:9px;border-radius:50%;background:#fbbf24;box-shadow:0 0 0 0 rgba(251,191,36,.7);animation:srsP 1.8s infinite}#srs-chip span{height:34px;padding:0 16px;border-radius:999px;display:grid;place-items:center;background:linear-gradient(135deg,#fbbf24,#fb7185);color:#1a1030;font-weight:800}@keyframes srsP{70%{box-shadow:0 0 0 9px rgba(251,191,36,0)}100%{box-shadow:0 0 0 0 rgba(251,191,36,0)}}@media (prefers-reduced-motion:reduce){#srs-chip{transition:none}#srs-chip i{animation:none}}';D.head.appendChild(css);
 setInterval(refresh,2500);setTimeout(refresh,1500);
+var sq=0;addEventListener('scroll',function(){if(sq)return;sq=setTimeout(function(){sq=0;if(chip)refresh()},180)},{passive:true});
 })();
-</script><script id="lr-lab" src="js/lr-lab.js?v=fa41e11306"></script><script id="lr-dl" src="js/lr-dl.js?v=9cabf02869"></script><script id="dlm-js" src="js/dlm-js.js?v=fc5c53c865"></script><script id="lrb-js" src="js/lrb-js.js?v=fbed5e93ee"></script><script id="nav-js">
+</script><script id="lr-lab" src="js/lr-lab.js?v=3b89153180"></script><script id="lr-dl" src="js/lr-dl.js?v=a156582a57"></script><script id="dlm-js" src="js/dlm-js.js?v=fc5c53c865"></script><script id="lrb-js" src="js/lrb-js.js?v=425ba9d264"></script><script id="nav-js">
 /* ============ LunaRise navigation: Back button, Android back key, history for every page ============ */
 (function () {
     'use strict';
@@ -16679,7 +16683,7 @@ setInterval(refresh,2500);setTimeout(refresh,1500);
 })();
 
 </script>
-<script id="dn-js" src="js/dz-js.js?v=329a2464a5"></script><script id="n2-js">(function(){'use strict';
+<script id="dn-js" src="js/dz-js.js?v=2206d7041e"></script><script id="n2-js">(function(){'use strict';
 var GROUPS=[
 {h:'Learn',l:[
  {v:'certificates',t:'Exams',s:'IELTS & CEFR full practice',i:'fa-award',g:'#f59e0b,#ef4444'},
@@ -16736,6 +16740,8 @@ D.addEventListener('keydown',function(e){if(e.key==='Escape'&&pop&&pop.classList
 var _w=innerWidth;addEventListener('resize',function(){if(innerWidth!==_w){_w=innerWidth;close(1)}});
 var nv=window.navigateTo;
 if(typeof nv==='function'){window.navigateTo=function(v){close(1);var r=nv.apply(this,arguments);try{paint(v)}catch(e){}return r}}
+/* the swipe gallery shows a feature inside the Hub: only Hub stays lit */
+window.lrNavPaint=function(v){try{paint(v)}catch(e){}};
 window.lrChip=function(){try{if(typeof lrRegistered==='function'&&lrRegistered()){navigateTo('profile');return}}catch(e){}openProfileModal()};
 paint('dashboard');
 /* the tablet sidebar is built from the same feature list as Explore */
@@ -17200,7 +17206,7 @@ html body .view-panel :is(.ob-grad,.grammar-gold-text,.grx-title,.ce-score,.fm-b
 .mu-dock{background:linear-gradient(rgba(30,27,58,.96),rgba(14,12,30,.97))!important}
 html.light .mu-dock{background:rgba(255,255,255,.96)!important}
 </style>
-<script id="gs-js" src="js/gs-js.js?v=18de45e946" data-dv="d83998b1"></script>
+<script id="gs-js" src="js/gs-js.js?v=74f632d781" data-dv="d83998b1"></script>
 <script id="rd-js" src="js/rd-js.js?v=6d010aefdb" defer></script>
 <script id="rd-ex" src="js/rd-ex.js?v=3ba1ee50ed" defer></script>
 <script id="rd-rl" src="js/rd-rl.js?v=d6f1c0b4a4" defer></script>

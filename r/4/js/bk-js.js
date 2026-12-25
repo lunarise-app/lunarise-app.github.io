@@ -387,7 +387,9 @@ Reply ONLY with JSON: {"paras": [${L.p} paragraph strings]}`;
         a.addEventListener('click', onTap);
         document.body.appendChild(a); return a;
     }
-    function push(tag) { try { history.pushState({ bk: tag }, ''); R.depth++; } catch (e) { } }
+    /* a book's steps keep Reading Lab's own mark, so Reading Lab knows the learner is still inside Book Maker */
+    function keep(o) { const st = history.state || {}; return st.rls ? Object.assign({ rls: st.rls }, o) : o; }
+    function push(tag) { try { history.pushState(keep({ bk: tag }), ''); R.depth++; } catch (e) { } }
     function goBack() { if (R.depth > 0) { try { history.back(); return; } catch (e) { } } uiBack(); }
     function uiBack() {
         if (R.sheet) { closeSheetUI(); return; }
@@ -599,7 +601,7 @@ Reply ONLY with JSON: {"paras": [${L.p} paragraph strings]}`;
         const ov = $('bk-sh'); R.sheet = null; stopVoice();
         document.querySelectorAll('#bk-text .w.on').forEach((x) => x.classList.remove('on'));
         if (ov) { ov.id = ''; ov.classList.remove('in'); setTimeout(() => ov.remove(), 240); }
-        if (quiet && R.depth > 0 && history.state && history.state.bk === 'sh') { try { history.replaceState({ bk: R.view === 'ch' ? 'ch' : 'bk' }, ''); R.depth--; } catch (e) { } }
+        if (quiet && R.depth > 0 && history.state && history.state.bk === 'sh') { try { history.replaceState(keep({ bk: R.view === 'ch' ? 'ch' : 'bk' }), ''); R.depth--; } catch (e) { } }
     }
     function pick(c) {
         if (!LN(c)) return;
