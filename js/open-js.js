@@ -2,8 +2,8 @@
    First a flight through open space: stars rush past while the nebula turns, then it all slows down and stops. A point of light opens into a ring,
    the "L" emblem with its star forms inside it, then "LunaRise" appears slowly, and "Learn · Practice · Grow" under it.
    Everything is drawn sharp at any screen size (SVG and text over intro/bg.webp); the timing lives in the CSS in app.html.
-   This file decides when to leave: once the show has played (or "Skip intro" was pressed) and the app underneath is
-   ready, never later than 15 seconds. Opened again in the same visit, or with "reduce motion": the finished picture only. */
+   This file decides when to leave: once the show has played to its end and the app underneath is ready, never later
+   than 15 seconds. There is no skip: a tap does nothing, the show finishes by itself. Opened again in the same visit, or with "reduce motion": the finished picture only. */
 (function () {
     'use strict';
     const D = document, H = D.documentElement, root = D.getElementById('lr-open');
@@ -14,7 +14,6 @@
     const T_FIN = 1.2;      // the finished picture only (opened again, reduce motion)
     const T_MAX = 15, T_EXIT = 0.8;
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const btn = root.querySelector('.ln-skip');
     const t0 = performance.now();
     let ended = false, leaving = false, finAt = 0;
 
@@ -44,15 +43,6 @@
         if (secs(t0) >= T_MAX) return leave();
         setTimeout(watch, 80);
     }
-    /* "Skip intro": leave now if the app is ready, otherwise show the finished picture and wait for the app */
-    function skip(e) {
-        if (e) { e.preventDefault(); e.stopPropagation(); }
-        if (ended || leaving) return;
-        if (pageReady()) return leave();
-        fin(); finAt = performance.now() - T_FIN * 1000; root.classList.add('wait');
-    }
-    if (btn) btn.addEventListener('click', skip);
-    D.addEventListener('keydown', function k(e) { if (ended) return D.removeEventListener('keydown', k); if (e.key === 'Escape') skip(e); });
     if (root.classList.contains('fin') || reduce) fin();
     watch();
 })();
