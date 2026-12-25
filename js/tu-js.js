@@ -866,7 +866,8 @@ function keysSheet() {
 function grow() { const i = $('#ai-chat-input', root); if (!i) return; i.style.height = 'auto'; i.style.height = Math.min(i.scrollHeight, 150) + 'px'; }
 function fillInput(t) { const i = $('#ai-chat-input', root); if (!i) return; i.value = t; grow(); i.focus(); try { i.setSelectionRange(i.value.length, i.value.length); } catch (e) { } }
 function useSug(x) { if (!x) return; if (x === '#photo') { $('#lt-cam', root).click(); return; } if (x === '#voice') { voiceOpen(); return; } if (x.indexOf('#live:') === 0) { const p = x.slice(6).split(':'); voiceOpen(p[0], p[1]); return; } if (x[0] === '!') { send(x.slice(1)); return; } fillInput(x); }
-function plus(on) { const pm = $('#lt-pm', root), b = $('[data-a="plus"]', root); if (!pm) return; pm.hidden = on == null ? !pm.hidden : !on; if (b) b.setAttribute('aria-expanded', String(!pm.hidden)); }
+function plus(on) { const pm = $('#lt-pm', root), b = $('[data-a="plus"]', root); if (!pm) return; pm.hidden = on == null ? !pm.hidden : !on; if (b) b.setAttribute('aria-expanded', String(!pm.hidden));
+    if (!pm.hidden && !ltPm) ltPm = ltStep(() => !pm.hidden, () => { ltPm = null; plus(false); }); else if (pm.hidden && ltPm) { const d = ltPm; ltPm = null; ltDone(d); } }
 function downBtn() { const b = $('#lt-down', root); if (b && st) b.classList.toggle('on', cur().msgs.length > 0 && st.scrollHeight - st.scrollTop - st.clientHeight > 240); }
 
 /* ---------- speech ---------- */
@@ -907,6 +908,7 @@ function voiceOpen(kind, scn) {
     closeSheet(); docClose(); plus(false);
     Object.assign(VOICE, { on: true, kind, pick, scn: SCN[scn] ? scn : '', turns: 0, miss: 0, lv: 0, t0: Date.now(), mute: false, card: null });
     const el = D.createElement('div'); el.className = 'lt-voice'; VOICE.el = el;
+    if (!ltVo) ltVo = ltStep(() => VOICE.on, () => { ltVo = null; voiceClose(); });
     el.innerHTML = '<div class="lt-vtop"><div class="lt-vt"><b id="lt-vk"></b><small id="lt-vs"></small></div><span class="lt-vclock" id="lt-vclock">0:00</span><button type="button" class="lt-ib" data-a="vclose" aria-label="End"><i class="fa-solid fa-xmark"></i></button></div>' +
         '<div class="lt-vmid"><button type="button" class="lt-vorb" data-a="vtap" aria-label="Tap to talk"><canvas aria-hidden="true"></canvas><span class="lt-vring"></span></button>' +
         '<div class="lt-vcap" id="lt-vcap"><div class="lt-vl" id="lt-vl"></div><div class="lt-vy" id="lt-vy"></div></div></div>' +
@@ -1060,7 +1062,7 @@ function voiceClose(feedback) {
     VOICE.on = false; VOICE.tok++; vHush(); clearInterval(VOICE.tm); cancelAnimationFrame(VOICE.raf);
     try { SPKx() && SPK._STT.stop(); } catch (e) { } try { if (AIM && AIM.on) aiMicStop(false); } catch (e) { }
     if (TYPE) TYPE.stop = true;
-    if (VOICE.el) VOICE.el.remove(); VOICE.el = null;
+    if (VOICE.el) VOICE.el.remove(); VOICE.el = null; { const d = ltVo; ltVo = null; ltDone(d); }
     if (!was || kind === 'free') return;
     const c = cur(), last = c.msgs[c.msgs.length - 1];
     if (!c.msgs.some((m) => m.r === 'u')) { const L = aiChats(), k = L.indexOf(c); if (k >= 0) L.splice(k, 1); c.msgs = []; c.saved = 0; c.live = ''; aiCurId = null; aiDraft = null; save(); render(); return; }
@@ -1091,11 +1093,17 @@ async function vSkip() {
 }
 
 /* ---------- sheets ---------- */
+/* a sheet, the + menu and voice mode are each one Back step: Back closes just that, not the Tutor */
+var ltSh = null, ltPm = null, ltVo = null;
+const ltStep = (isOpen, shut) => { try { return window.lrSheetBack ? window.lrSheetBack(isOpen, shut) : null; } catch (e) { return null; } };
+const ltDone = (d) => { try { if (d) d(); } catch (e) { } };
 function sheet(html, cls) {
-    closeSheet(); const s = D.createElement('div'); s.className = 'lt-sheet'; s.dataset.a = 'shbg';
-    s.innerHTML = '<div class="lt-sb ' + (cls || '') + '" role="dialog" aria-modal="true"><div class="lt-grab"></div>' + html + '</div>'; root.appendChild(s); return s;
+    { const o = $('.lt-sheet', root); if (o) o.remove(); } const s = D.createElement('div'); s.className = 'lt-sheet'; s.dataset.a = 'shbg';
+    s.innerHTML = '<div class="lt-sb ' + (cls || '') + '" role="dialog" aria-modal="true"><div class="lt-grab"></div>' + html + '</div>'; root.appendChild(s);
+    if (!ltSh) ltSh = ltStep(() => !!$('.lt-sheet', root), () => { ltSh = null; const x = $('.lt-sheet', root); if (x) x.remove(); });
+    return s;
 }
-function closeSheet() { const s = $('.lt-sheet', root); if (s) s.remove(); }
+function closeSheet() { const s = $('.lt-sheet', root); if (s) s.remove(); const d = ltSh; ltSh = null; ltDone(d); }
 const sbh = (t) => '<div class="lt-sbh"><b>' + t + '</b><button type="button" class="lt-ib" data-a="shclose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div>';
 function langSheet() {
     sheet(sbh('Luna answers in') + '<p style="color:var(--mu);font-size:13px;margin:-4px 0 12px">Luna replies only in this language. English examples stay in English.</p><div class="lt-langs">' +
@@ -1283,7 +1291,8 @@ function fit() {
     if (D.activeElement && D.activeElement.id === 'ai-chat-input' && st) st.scrollTop = st.scrollHeight;
 }
 if (window.visualViewport) { visualViewport.addEventListener('resize', fit); visualViewport.addEventListener('scroll', fit); }
-function leave() { try { speechSynthesis.cancel(); } catch (e) { } try { navigateTo('dashboard'); } catch (e) { } }
+/* the Tutor's own Back works like the phone's Back, so a later Back does not open the Tutor again */
+function leave() { try { speechSynthesis.cancel(); } catch (e) { } try { if (window.navBack) window.navBack(); else navigateTo('dashboard'); } catch (e) { } }
 addEventListener('popstate', () => { if (DRAWER && !(history.state && history.state.ltdr)) drawer(false); try { const pm = root && $('#lt-pm', root); if (pm && !pm.hidden) plus(false); } catch (e) { } });
 D.addEventListener('keydown', (e) => {
     if (!visible() || !root) return;

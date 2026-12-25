@@ -864,7 +864,9 @@
             /*bk*/try { if (viewId !== 'reading' && window.BK) BK.close(); } catch (e) { }
             /*club*/try { if (viewId === 'club') CLUB.enter(); else if (window.CLUB) CLUB.away(); } catch (e) { console.error(e); }/*/club*/
             if (viewId !== 'certificates' && typeof vxHide === 'function') vxHide();
-            if (viewId === 'certificates') { certStopAll(); cert.exam = null; cert.skill = null; certReset(); renderCert(); }
+            /* leaving Exams stops a running test: its audio plays only once, so it must not run on unheard */
+            if (viewId !== 'certificates' && window._certIn) { window._certIn = 0; try { certStopAll(); } catch (e) { } }
+            if (viewId === 'certificates') { window._certIn = 1; certStopAll(); cert.exam = null; cert.skill = null; certReset(); renderCert(); }
 
             document.querySelectorAll('.nav-btn').forEach(btn => {
                 if (btn.dataset.target === (viewId === 'chess' ? 'games' : viewId)) {
@@ -1508,6 +1510,9 @@
         }
         function certPush() { try { const v = document.getElementById('view-certificates'); if (!v || v.classList.contains('hidden')) return; const st = history.state || {}, d = certDepth(); if (st.v && st.v !== 'certificates') return; if (d > (st.ce || 0)) history.pushState(Object.assign({}, st, { ce: d, i: (st.i || 0) + 1 }), ''); } catch (e) { } }
         addEventListener('popstate', () => {
+            /* steps left from a test that was closed by going to another tab: nothing to go back to, so they are skipped in one go
+               (checked after this Back has shown the page, because the view switch runs after this listener) */
+            setTimeout(() => { try { const st = history.state || {}; if (st.v !== 'certificates') return; const v = document.getElementById('view-certificates'); if (!v || v.classList.contains('hidden')) return; const to = st.ce || 0, d = certDepth(); if (to > d) history.go(-(to - d)); } catch (e) { } }, 0);
             try {
                 const st = history.state || {}; if (st.v && st.v !== 'certificates') return;
                 const v = document.getElementById('view-certificates'); if (!v || v.classList.contains('hidden')) return;
@@ -8448,14 +8453,17 @@ Respond ONLY with minified JSON: {"title":string,"topic":string (1-2 English wor
             if (!d.classList.contains('open')) pfDrawer(true, name); else pfDShow(name);
             renderProfile();
         }
-        function pfPhotoSheet(on) { const e = document.getElementById('pf-sheet'); e.classList.toggle('open', !!on); e.setAttribute('aria-hidden', on ? 'false' : 'true'); if (on) renderProfile(); }
+        /* the photo sheet is one Back step: Back closes it and the profile stays */
+        let pfShDone = null;
+        function pfPhotoSheet(on) { const e = document.getElementById('pf-sheet'); const was = e.classList.contains('open'); e.classList.toggle('open', !!on); e.setAttribute('aria-hidden', on ? 'false' : 'true'); if (on) renderProfile();
+            try { if (on && !was && !pfShDone && window.lrSheetBack) pfShDone = window.lrSheetBack(() => e.classList.contains('open'), () => { pfShDone = null; pfPhotoSheet(false); }); else if (!on && pfShDone) { const d = pfShDone; pfShDone = null; d(); } } catch (x) { } }
         (function () { let x0 = 0, y0 = 0; const d = () => document.getElementById('pf-drawer');
             document.addEventListener('touchstart', e => { const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; }, { passive: true });
             document.addEventListener('touchend', e => { const dr = d(); if (!dr || !dr.classList.contains('open')) return; const t = e.changedTouches[0], dx = t.clientX - x0, dy = Math.abs(t.clientY - y0); if (dx > 80 && dy < 60 && dr.contains(e.target)) { if (pfDPage) pfDShow(''); else pfDrawerClose(); } }, { passive: true });
             document.addEventListener('keydown', e => { if (e.key === 'Escape') { pfPhotoSheet(false); const dr = d(); if (dr && dr.classList.contains('open')) { if (pfDPage) pfDShow(''); else pfDrawerClose(); } } });
         })();
 
-        function openSavedWord(w) { navigateTo('dictionary'); searchWord(w); }
+        function openSavedWord(w) { window.__dzExt = document.body.dataset.lrView !== 'dictionary'; navigateTo('dictionary'); searchWord(w); }
         function removeSavedWord(w) {
             state.user.savedWords = (state.user.savedWords || []).filter(x => x !== w);
             pfSave(); updateHeaderUI();
