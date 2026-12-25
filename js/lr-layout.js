@@ -57,7 +57,7 @@ function cardOld(t){var m=MOTIF[t.id]||'a',live='';try{if(typeof t.live==='funct
  return '<div class="lyt-card'+(t.custom&&!inSheet?' lyt-on lyt-cust':'')+'" data-id="'+t.id+'" data-o="'+(100+(card.i=(card.i||0)+1))+'" style="--c:'+(t.c||'rgba(129,140,248,.3)')+'" role="group" aria-label="'+esc(t.title)+'">'+
  '<span class="lyt-art" onclick="'+t.go+'" style="--g:'+t.g+'">'+(t.isNew?'<span class="lyt-new">NEW</span>':'')+'<span class="lyt-ic"><i class="fa-solid '+t.icon+'" aria-hidden="true"></i></span><span class="lyt-win"><b><i></i><i></i><i></i></b><span class="lyt-body lyt-m-'+m+'">'+body+'</span></span></span>'+
  '<span class="lyt-meta" onclick="'+t.go+'"><b>'+t.title+'</b><span>'+t.desc+'</span>'+(live?'<em>'+esc(live)+'</em>':'')+'</span>'+face(t)+'</div>'}
-function viewId(t){var m=/navigateTo\('([\w-]+)'\)/.exec(t.go||''),id=m&&m[1];return(id&&id!=='dashboard'&&!/^(chess|grammar|games|club)$/.test(id)&&D.getElementById('view-'+id))?id:null}
+function viewId(t){var m=/navigateTo\('([\w-]+)'\)/.exec(t.go||''),id=m&&m[1];return(id&&id!=='dashboard'&&!/^(chess|grammar|games|club|mentors)$/.test(id)&&D.getElementById('view-'+id))?id:null}
 function card(t){if(inSheet)return cardOld(t);var vid=viewId(t);
  return '<div class="lyt-card lyt-on" data-o="'+(100+(card.i=(card.i||0)+1))+'" data-id="'+t.id+'"'+(vid?' data-view="'+vid+'"':'')+' style="--c:'+(t.c||'rgba(129,140,248,.3)')+'" role="group" aria-label="'+esc(t.title)+'">'+face(t,vid)+'</div>'}
 var inSheet=0;
