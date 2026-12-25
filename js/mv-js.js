@@ -307,7 +307,7 @@
             <div class="mv-sc" role="list">${L ? L.map((m) => card(m)).join('') : '<span class="mv-sk"></span>'.repeat(7)}</div></section>`;
     }
     function heroHtml() {
-        const D = DC(), m = D.hero[D.hi]; if (!m) return D.heroNone ? '' : '<div class="mv-hero sk"></div>';
+        const D = DC(), m = D.hero[D.hi]; if (!m) return D.heroNone || S.err ? '' : '<div class="mv-hero sk"></div>';   // no empty placeholder under a failed load
         const g = (m.genre_ids || []).slice(0, 3).map((x) => GEN[x]).filter(Boolean).join(' · ');
         return `<div class="mv-hero" style="--bd:url('${P(m.backdrop_path, 'w1280')}')"><div class="mv-hbg"></div>
             <div class="mv-hc"><span class="mv-tag"><i class="fa-solid ${CATS[S.c].ic}"></i> ${E(CATS[S.c].n)} · #${D.hi + 1}</span><h2>${E(m.title)}</h2>

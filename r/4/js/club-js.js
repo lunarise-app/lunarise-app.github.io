@@ -475,6 +475,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
     addEventListener('popstate', (e) => {
         if (C.popSkip) { C.popSkip = 0; return; }
         if (!isClubVisible() || (e.state && e.state.sub)) return;
+        if ($('sc-sheet')) return;   // a sheet is closing: only the sheet closes
         try { if (C.v === 'room') home(); else if (C.v === 'thread') back(); else if (C.v === 'pair') leave(); else if (C.v === 'search') cancel(); } catch (x) { }
     });
     function onlineList() {
@@ -1270,11 +1271,14 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
     function filter(q) { C.q = q; paintConvs(); }
 
     /* ================= sheets: profiles, safety ================= */
+    /* a sheet is one Back step: Back closes just the sheet, not the Club */
+    let scShDone = null;
     function sheet(html, cls) {
-        closeSheet(); const bg = document.createElement('div'); bg.className = 'sc-sheet-bg'; bg.id = 'sc-sheet';
+        { const o = $('sc-sheet'); if (o) { o.id = ''; o.remove(); } C.cmtOpen = null; } const bg = document.createElement('div'); bg.className = 'sc-sheet-bg'; bg.id = 'sc-sheet';
         bg.onclick = (e) => { if (e.target === bg) closeSheet(); };
         bg.innerHTML = `<div class="sc-sheet ${cls || ''}" role="dialog" aria-modal="true"><span class="sc-grab" aria-hidden="true"></span>${html}</div>`;
         document.body.appendChild(bg); requestAnimationFrame(() => bg.classList.add('in'));
+        try { if (!scShDone && window.lrSheetBack) scShDone = window.lrSheetBack(() => !!$('sc-sheet'), () => { scShDone = null; closeSheet(); }); } catch (e) { }
         const f = bg.querySelector('button:not(.sc-grab)'); if (f) try { f.focus({ preventScroll: true }); } catch (e) { }
     }
     /*−*/
@@ -2609,7 +2613,8 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
         closeSheet(); document.documentElement.classList.remove('lrc-full');
         const r = document.documentElement; r.style.removeProperty('--kc-h'); r.style.removeProperty('--kc-top');
         C.hv = null;
-        navigateTo('dashboard');
+        /* the Club's own Back works like the phone's Back, so a later Back does not open the Club again */
+        if (window.navBack) window.navBack(); else navigateTo('dashboard');
         const top = () => { try { window.scrollTo(0, 0); document.scrollingElement && (document.scrollingElement.scrollTop = 0); document.body.scrollTop = 0; } catch (e) { } };
         top(); requestAnimationFrame(top); setTimeout(top, 120); setTimeout(top, 400);
     }
@@ -2621,7 +2626,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
             else if (!now && was && st.sub) { C.popSkip = 1; history.back(); }
         } catch (e) { }
     }
-    addEventListener('popstate', (e) => { if (C.popSkip || !isClubVisible() || (e.state && e.state.sub)) return; try { if (C.v === 'vroom') vrMin(); else if (C.v === 'tr') trClose(); } catch (x) { } });
+    addEventListener('popstate', (e) => { if (C.popSkip || !isClubVisible() || (e.state && e.state.sub) || $('sc-sheet')) return; try { if (C.v === 'vroom') vrMin(); else if (C.v === 'tr') trClose(); } catch (x) { } });
 
     /* ---------- presence, counts and badges ---------- */
     function presence(force) {
@@ -4056,6 +4061,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
     function closeSheet() {
         const s = $('sc-sheet'); if (s) { s.classList.remove('in'); s.id = ''; setTimeout(() => s.remove(), 260); }
         C.cmtOpen = null; if (MREC.mr) { try { MREC.mr.stop(); } catch (e) { } }
+        if (scShDone) { const d = scShDone; scShDone = null; try { d(); } catch (e) { } }
     }
     const toastL = (s) => toast(L(s));
     window.addEventListener('resize', () => { clearTimeout(C.rs3); C.rs3 = setTimeout(() => { if (!isClubVisible()) return; frameMode(); const w = wide(); if (C.wasWide !== undefined && C.wasWide !== w && C.v === 'shell' && C.tab === 'chats') render(); C.wasWide = w; }, 200); });

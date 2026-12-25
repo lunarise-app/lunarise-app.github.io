@@ -311,7 +311,7 @@ window.__MLD = {
         root.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target && e.target.id === 'ml-q') { e.preventDefault(); e.target.blur(); } });
         document.addEventListener('keydown', onKey);
         addEventListener('resize', () => { if (R.b && root.classList.contains('open') && !$('#ml-rd').hidden) { clearTimeout(R.rz); R.rz = setTimeout(relayout, 250); } });
-        addEventListener('popstate', () => { if (!root || !root.classList.contains('open')) return; { const wp = $('#ml-wp'); if (wp && !wp.hidden && !$('#ml-rd').hidden) { closeWp(); try { history.pushState({ ml: 1 }, ''); } catch (e) { } return; } } if (!$('#ml-rd').hidden) { showCat(); try { history.pushState({ ml: 1 }, ''); } catch (e) { } } else close(true); });
+        addEventListener('popstate', () => { if (!root || !root.classList.contains('open')) return; /* Back closes the top layer first: a reader panel, then a book's card */ { const pn = $('#ml-panel'); if (R.panel || (pn && !pn.hidden)) { closePanel(); try { history.pushState({ ml: 1 }, ''); } catch (e) { } return; } const sh = $('#ml-sheet'); if (sh && !sh.hidden) { closeSheet(); try { history.pushState({ ml: 1 }, ''); } catch (e) { } return; } } { const wp = $('#ml-wp'); if (wp && !wp.hidden && !$('#ml-rd').hidden) { closeWp(); try { history.pushState({ ml: 1 }, ''); } catch (e) { } return; } } if (!$('#ml-rd').hidden) { showCat(); try { history.pushState({ ml: 1 }, ''); } catch (e) { } } else close(true); });
         document.addEventListener('visibilitychange', () => { if (document.hidden && TT.on) ttsPause(); });
     }
     function open() {

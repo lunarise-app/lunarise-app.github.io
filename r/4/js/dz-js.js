@@ -422,6 +422,7 @@ function shell() {
 }
 function paintLang() { const l = L(S.lang); const e = $('#dz-lf', root); if (e) e.textContent = l.f + ' ' + l.nn; }
 function setTab(t) {
+    if (t !== 'quiz') qStop();
     S.tab = t; lsSet('lr_dz_tab', t); $$('.dz-tab', root).forEach((b) => b.classList.toggle('on', b.dataset.t === t));
     if (innerWidth < 900) closeWord(true);
     if (t === 'search') home(); else if (t === 'tr') trView(); else if (t === 'saved') savedView(); else if (t === 'quiz') quizHome();
@@ -493,7 +494,7 @@ function onKey(e) {
 }
 
 /* ---------- search / word page ---------- */
-const isSentence = (q) => q.split(/\s+/).length > 6 || /[.!?,;:]/.test(q.replace(/[.!?]+$/, '')) && q.split(/\s+/).length > 2;
+const isSentence = (q) => q.split(/\s+/).length > 6 || (/[.!?]$/.test(q.trim()) && q.split(/\s+/).length > 4 && /^[A-Z]/.test(q.trim())) || /[.!?,;:]/.test(q.replace(/[.!?]+$/, '')) && q.split(/\s+/).length > 2;
 function search(q) {
     q = String(q || '').replace(/\s+/g, ' ').trim(); clearTimeout(sugT); hideSug(); if (innerWidth < 900) { const i = $('#dict-search-input', root); if (i) i.blur(); }
     if (!q) return;
@@ -509,8 +510,8 @@ async function foreign(q) {
     catch (e) { pane.innerHTML = offCard(q); }
 }
 /* an open word is one history step: the phone's Back returns to the search screen, not out of the Dictionary */
-let wDone = null;
-function showWord() { if (!root.classList.contains('dz-w') && !wDone && window.lrSheetBack) wDone = window.lrSheetBack(() => root.classList.contains('dz-w'), () => closeWord()); root.classList.add('dz-w'); pane.scrollTop = 0; }
+let wDone = null, wExt = 0;   // wExt: the word was opened from outside the Dictionary (Hub word of the day), so Back returns there
+function showWord() { if (!root.classList.contains('dz-w') && !wDone && window.lrSheetBack) { const ext = wExt; wDone = window.lrSheetBack(() => root.classList.contains('dz-w'), () => { closeWord(); if (ext) setTimeout(() => { try { if (document.body.dataset.lrView === 'dictionary') history.back(); } catch (e) { } }, 0); }); } wExt = 0; root.classList.add('dz-w'); pane.scrollTop = 0; }
 function closeWord(silent) { if (wDone) { const d = wDone; wDone = null; d(silent); } root.classList.remove('dz-w'); stopAll(); if (!silent && S.tab === 'search') home(); }
 function skel() { return '<div class="dz-card dz-hero"><div class="dz-sk" style="height:40px;width:60%"></div><div class="dz-sk" style="width:40%"></div><div class="dz-sk" style="width:70%"></div></div><div class="dz-card"><div class="dz-sk" style="width:30%"></div><div class="dz-sk" style="height:26px;width:55%"></div></div><div class="dz-card"><div class="dz-sk"></div><div class="dz-sk" style="width:85%"></div><div class="dz-sk" style="width:65%"></div></div>'; }
 function offCard(w) {
@@ -877,7 +878,11 @@ function savedList(f) {
 /* ---------- Practice tab ---------- */
 const QZ = { list: [], i: 0, ok: 0, cur: null, lock: false };
 function quizPool() { const a = saved().concat(recent()).filter((w, i, x) => x.findIndex((y) => y.toLowerCase() === w.toLowerCase()) === i && /^[a-z][a-z' -]{1,30}$/i.test(w)); return a.length >= 4 ? a : a.concat(WOTD.map((x) => x[1]).filter((w) => a.indexOf(w) < 0)); }
+var qDone = null;
+/* a running practice is one Back step: Back returns to the practice start screen */
+function qStop() { if (qDone) { const d = qDone; qDone = null; d(); } }
 function quizHome() {
+    qStop();
     const p = quizPool(), best = +ls('lr_dz_qbest', 0);
     side.innerHTML = '<div class="dz-card dz-wotd" style="cursor:default"><div class="dz-h"><i class="fa-solid fa-bolt"></i> Practice</div><div class="w" style="font-size:26px">10 quick questions</div><p class="dz-mu" style="margin:6px 0 12px">Made from your saved and recent words (' + Math.min(p.length, 99) + ' words): meaning, reverse and listen-and-spell.' + (best ? ' Best: <b style="color:var(--g2)">' + best + '/10</b>' : '') + '</p><button type="button" class="dz-btn pri" data-a="qstart"><i class="fa-solid fa-play"></i> Start</button></div>' +
         '<div class="dz-card"><div class="dz-h"><i class="fa-solid fa-circle-info"></i> How it works</div><p class="dz-mu">Pick the right ' + esc(L(S.lang).n) + ' meaning, find the English word, or listen and type the spelling. Every answer says the word aloud, so you learn the sound too.</p></div>';
@@ -890,7 +895,7 @@ async function quizStart() {
     const ws = p.filter((w) => tr[w] && tr[w].toLowerCase() !== w.toLowerCase());
     if (ws.length < 4) { quizHome(); toast('Not enough words yet. Save a few words first.'); return; }
     QZ.list = []; for (let i = 0; i < 10; i++) { const w = ws[i % ws.length], k = i % 3 === 2 ? 'spell' : i % 3 === 1 ? 'rev' : 'pick'; const o = ws.filter((x) => x !== w).sort(() => Math.random() - .5).slice(0, 3).concat(w).sort(() => Math.random() - .5); QZ.list.push({ w: w, k: k, o: o, tr: tr }); }
-    QZ.i = 0; QZ.ok = 0; quizQ();
+    QZ.i = 0; QZ.ok = 0; if (!qDone && window.lrSheetBack) qDone = window.lrSheetBack(() => !!QZ.cur && S.tab === 'quiz', () => { qDone = null; QZ.cur = null; quizHome(); }); quizQ();
 }
 function quizQ() {
     const q = QZ.list[QZ.i]; QZ.cur = q; QZ.lock = false; if (!q) return quizEnd();
@@ -917,6 +922,7 @@ function quizAnswer(v) {
     const fb = $('#dz-qfb', side); if (fb) fb.innerHTML = '<div class="dz-say" style="margin-top:12px"><div class="sc" style="color:' + (ok ? '#34d399' : '#fb7185') + '">' + (ok ? '✓' : '✕') + '</div><div style="flex:1;min-width:0"><b>' + esc(q.w) + '</b><div class="dz-mu">' + esc(q.tr[q.w]) + '</div></div><button type="button" class="dz-btn pri" data-a="qnext">Next <i class="fa-solid fa-arrow-right"></i></button></div>';
 }
 function quizEnd() {
+    qStop();
     const n = QZ.ok, best = Math.max(+ls('lr_dz_qbest', 0), n); lsSet('lr_dz_qbest', String(best));
     try { pfFeed('words', 'Dictionary practice · ' + n + '/10'); } catch (e) { } try { logLookup(null); } catch (e) { }
     if (n >= 8) try { triggerConfetti(); } catch (e) { }
@@ -930,10 +936,14 @@ function langSheet() {
     sh.innerHTML = '<div role="dialog" aria-label="Translation language"><div class="dz-h" style="margin:2px 6px 10px"><i class="fa-solid fa-language"></i> Translate into</div>' +
         LANGS.map((l) => '<button type="button" class="dz-lrow' + (l.c === S.lang ? ' on' : '') + '" data-a="setlang" data-c="' + l.c + '"><span class="f">' + l.f + '</span><span><b>' + esc(l.nn) + '</b></span><small>' + esc(l.n) + '</small></button>').join('') + '</div>';
     root.appendChild(sh);
+    /* the sheet is one Back step: Back closes it and leaves the word open */
+    if (window.lrSheetBack) shDone = window.lrSheetBack(() => sh.isConnected, () => sh.remove());
 }
+var shDone = null;
+function shClose() { const sh = $('.dz-sheet', root); if (sh) sh.remove(); if (shDone) { const d = shDone; shDone = null; d(); } }
 function setLang(c) {
     S.lang = c; lsSet('lr_dn_lang', c); paintLang();
-    const sh = $('.dz-sheet', root); if (sh) sh.remove();
+    shClose();
     if (root.classList.contains('dz-w') && S.E) openWord(S.E.w);
     if (S.tab === 'tr') trView(); else if (S.tab === 'saved') savedView(); else if (S.tab === 'quiz') quizHome();
 }
@@ -950,7 +960,7 @@ function onClick(e) {
         case 'wback': closeWord(); break;
         case 'tab': setTab(el.dataset.t); break;
         case 'lang': langSheet(); break;
-        case 'shclose': if (e.target === el) el.remove(); break;
+        case 'shclose': if (e.target === el) shClose(); break;
         case 'setlang': setLang(el.dataset.c); break;
         case 'open': search(el.dataset.w); break;
         case 'clear': { const i = $('#dict-search-input', root); if (i) { i.value = ''; i.focus(); } el.hidden = true; hideSug(); break; }
@@ -1030,7 +1040,7 @@ function build() {
 }
 
 /* the rest of the app talks to the dictionary through these */
-window.searchWord = function (w) { try { navigateTo('dictionary'); } catch (e) { } search(w); };
+window.searchWord = function (w) { const was = document.body.dataset.lrView === 'dictionary'; try { navigateTo('dictionary'); } catch (e) { } wExt = (!was || window.__dzExt) ? 1 : 0; window.__dzExt = 0; search(w); setTimeout(() => { wExt = 0; }, 4000); };
 window.lxEnter = function () { frame(); if (!root.classList.contains('dz-w') && S.tab === 'search') home(); const c = D.getElementById('saved-words-count'); if (c) c.textContent = saved().length; };
 window.lxHome = function () { S.tok++; S.E = null; closeWord(true); setTab('search'); };
 window.lxClear = window.lxHome;
