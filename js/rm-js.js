@@ -98,7 +98,7 @@
                 steps: popSteps(), tip: app ? '<b>Best:</b> the LunaRise app for Android rings full screen, like a normal phone call, even when the phone is locked.' : (isAndroid() ? 'Quicker next time: press and hold any LunaRise notification, then tap ⚙.' : ''),
                 go: web ? 'Send a test call' : 'Done', no: 'Close', app };
         }
-        if (kind === 'prime') return { ic: '🔔', t: 'Allow notifications?', p: 'Then your phone can ring when a friend calls you, and Luna can send one short study reminder a day. You can switch either off in Settings.', go: 'Allow notifications', no: 'Not now' };
+        if (kind === 'prime') return { ic: '🔔', t: 'Allow notifications?', p: 'Then your phone can ring when a friend calls you, Luna can say hi 3 times a day, and you’ll know when a teacher goes live or posts a new lesson. You can switch either off in Settings.', go: 'Allow notifications', no: 'Not now' };
         if (kind === 'denied') return { ic: '🔕', t: 'Notifications are blocked', p: 'Your phone is blocking LunaRise, so calls from friends can’t ring and reminders can’t arrive. Only you can unblock it, and it takes a few seconds:', steps: unblockSteps(), tip: isAndroid() ? SLOW : '', go: 'Check again', no: 'Close' };
         if (kind === 'inapp') return { ic: '🌐', t: 'Open LunaRise in Chrome', p: 'This app’s built-in browser can’t show notifications, so calls and reminders won’t reach you here.',
             steps: ['Tap <b>⋮</b> (or <b>⋯</b>) at the top right.', 'Choose <b>Open in Chrome</b> or <b>Open in browser</b>.', 'In Chrome, tap <b>Allow</b> when LunaRise asks about notifications.'], go: isAndroid() ? 'Open in Chrome' : 'Copy link', no: 'Close', open: isAndroid() };
@@ -206,7 +206,18 @@
     function streak() { try { if (typeof pfStats === 'function') return Math.max(0, pfStats().streak | 0); } catch (e) { } return 0; }
     function firstName() { try { const n = String(state.user.name || '').trim().split(/\s+/)[0] || ''; return /^(guest|learner)$/i.test(n) ? '' : n.slice(0, 20); } catch (e) { return ''; } }
     function lang() { try { return state.user.prefs && state.user.prefs.lang === 'ru' ? 'ru' : 'uz'; } catch (e) { return 'uz'; } }
-    function profile() { return { tz: Math.max(-720, Math.min(840, -new Date().getTimezoneOffset())), h: hourOf(), d: lastStudy(), st: streak(), n: firstName(), lg: lang() }; }
+    const ndOn = () => st().nd !== false;                                        // 3 friendly nudges a day (on unless switched off)
+    const taOn = () => { try { return JSON.parse(localStorage.getItem('lr_ta')) !== 0; } catch (e) { return true; } };   // teacher alerts
+    function savedTeachers() {
+        let f = []; try { const u = state.user; f = u && Array.isArray(u.mtFav) ? u.mtFav : (JSON.parse(localStorage.getItem('lr_mtfav')) || []); } catch (e) { }
+        return (Array.isArray(f) ? f : []).filter(id => /^y_[\w.-]{2,60}$/.test(id)).map(id => id.slice(2).toLowerCase()).slice(0, 60).sort();
+    }
+    function profile() { return { tz: Math.max(-720, Math.min(840, -new Date().getTimezoneOffset())), h: hourOf(), d: lastStudy(), st: streak(), n: firstName(), lg: lang(), ...choices(), mf: savedTeachers() }; }
+    function choices() {
+        const o = {}; if (typeof st().nd === 'boolean') o.nd = st().nd ? 1 : 0;
+        try { const t = localStorage.getItem('lr_ta'); if (t != null) o.ta = JSON.parse(t) !== 0 ? 1 : 0; } catch (e) { }
+        return o;
+    }
     const snap = (p) => JSON.stringify(p);
 
     /* ---------- Firebase (shared with the Speaking Club) ---------- */
@@ -262,6 +273,21 @@
         if (s === 'denied' || s === 'inapp' || s === 'ios' || s === 'unsupported') { paint(); return sheet(s); }   // the phone blocks it: show how to allow
         enable(true);
     }
+    function setNudges(on) {
+        keep({ nd: !!on }); paint();
+        if (on && !isOn()) return enable(true);
+        toast(on ? '💛 Luna will say hi 3 times a day' : 'Friendly nudges are off');
+        sync(true);
+    }
+    function setTeach(on) {
+        try { localStorage.setItem('lr_ta', on ? '1' : '0'); } catch (e) { }
+        try { caches.open('lr-prefs').then(c => c.put('/lr-ta', new Response(JSON.stringify({ on: on ? 1 : 0 })))).catch(() => { }); } catch (e) { }
+        try { window.LRLIVE && LRLIVE.paint(); } catch (e) { }
+        paint();
+        if (on && !isOn()) return enable(true);
+        toast(on ? '🔴 You’ll know when a teacher goes live or posts a new lesson' : '🔕 Teacher alerts are off');
+        sync(true);
+    }
     function setHour(h) {
         h = +h; if (HOURS.indexOf(h) < 0) return;
         keep({ h }); paint();
@@ -309,6 +335,7 @@
         const sub = $('rm-sub'); if (sub) sub.textContent = busy ? 'Turning on…' : on ? 'On. Luna nudges you at ' + fmtH(hourOf()) + ' on days you haven’t studied.' : hint();
         const sel = $('rm-hour');
         if (sel) { if (!sel.options.length) sel.innerHTML = HOURS.map(h => '<option value="' + h + '">' + fmtH(h) + '</option>').join(''); sel.value = String(hourOf()); }
+        [['rm-nd', ndOn()], ['rm-ta', taOn()]].forEach(([id, v]) => { const b = $(id); if (b) { const x = on && v; b.classList.toggle('on', x); b.setAttribute('aria-checked', x ? 'true' : 'false'); b.disabled = busy; } });
         const tb = $('rm-test'); if (tb) tb.disabled = !on || busy;
         const pr = $('rm-pop'); if (pr) pr.hidden = !isAndroid();
     }
@@ -341,8 +368,8 @@
         const IOS0 = nState() === 'ios';
         const el = document.createElement('div');
         el.className = 'rm-ask'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-labelledby', 'rm-ask-t');
-        el.innerHTML = '<span class="rm-bell" aria-hidden="true">🔔</span><div class="rm-tx"><b id="rm-ask-t">' + (IOS0 ? 'Get LunaRise notifications on your iPhone' : 'Get a daily nudge from Luna?') + '</b>' +
-            (IOS0 ? '<small>iPhone shows notifications only for apps on the Home Screen. We show you how, it takes 20 seconds. Or get them by e-mail:</small>' : '<small>One short reminder a day, only on days you haven’t studied yet. Add your e-mail and the news and reminders come there too.</small>') +
+        el.innerHTML = '<span class="rm-bell" aria-hidden="true">🔔</span><div class="rm-tx"><b id="rm-ask-t">' + (IOS0 ? 'Get LunaRise notifications on your iPhone' : 'Never miss a live lesson') + '</b>' +
+            (IOS0 ? '<small>iPhone shows notifications only for apps on the Home Screen. We show you how, it takes 20 seconds. Or get them by e-mail:</small>' : '<small>A warm hello from Luna 3 times a day, plus an alert when your teachers go live or post a new lesson. Add your e-mail and the news and reminders come there too.</small>') +
             '<input id="rm-ask-em" type="email" inputmode="email" autocomplete="email" placeholder="E-mail (optional)" value="' + emailOf(true).replace(/"/g, '') + '" style="width:100%;margin:8px 0 2px;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:inherit;font:inherit;min-width:0">' +
             '<div class="rm-act"><button type="button" class="rm-go">' + (IOS0 ? 'Show me how' : 'Turn on') + '</button><button type="button" class="rm-no">Not now</button></div></div>';
         document.body.appendChild(el);
@@ -361,6 +388,44 @@
     })();
     if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', (e) => { if (e.data && e.data.type === 'lr-remind') { try { navigateTo(e.data.go === 'dictionary' ? 'dictionary' : 'dashboard'); } catch (x) { } } });
 
+    /* ---------- a notification that arrives while LunaRise is open: a soft banner with the LunaRise chime ---------- */
+    let chimeEl = null;
+    function softChime() {
+        try {
+            if (!chimeEl) { chimeEl = new Audio(new URL('snd/lr-chime.mp3', document.baseURI).href); chimeEl.volume = 0.55; chimeEl.preload = 'auto'; }
+            chimeEl.currentTime = 0;
+            const p = chimeEl.play(); if (p && p.catch) p.catch(() => { try { window.LRALERT && LRALERT.chime(); } catch (e) { } });
+        } catch (e) { try { window.LRALERT && LRALERT.chime(); } catch (x) { } }
+        try { navigator.vibrate && navigator.vibrate([60, 40, 60]); } catch (e) { }
+    }
+    const escH = (x) => String(x == null ? '' : x).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    function banner(d) {
+        let stack = $('lr-alerts');
+        if (!stack) { stack = document.createElement('div'); stack.id = 'lr-alerts'; stack.setAttribute('aria-live', 'polite'); document.body.appendChild(stack); }
+        const live = d.kind === 'live', el = document.createElement('div');
+        el.className = 'lra lrp' + (live ? ' live' : ''); el.setAttribute('role', 'status');
+        const ic = (String(d.title || '').match(/^\S+/) || ['🌙'])[0], label = d.kind === 'nudge' ? 'LunaRise · Luna' : live ? 'LunaRise · Live' : 'LunaRise · Teachers';
+        el.innerHTML = '<button type="button" class="lra-main"><span class="lra-ic" aria-hidden="true">' + escH(ic) + '</span><span class="lra-tx"><span class="lra-top"><b>' + label + '</b><time>now</time></span><strong>' +
+            escH(String(d.title || '').replace(/^\S+\s/, '')) + '</strong><span class="lra-body">' + escH(String(d.body || '').replace(/\n/g, ' · ')) + '</span></span></button><button type="button" class="lra-x" aria-label="Dismiss">✕</button>';
+        stack.prepend(el);
+        while (stack.children.length > 3) stack.lastChild.remove();
+        requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('in')));
+        const bye = () => { el.classList.remove('in'); el.classList.add('out'); setTimeout(() => el.remove(), 400); };
+        let t = setTimeout(bye, 9000);
+        el.addEventListener('pointerenter', () => clearTimeout(t)); el.addEventListener('pointerleave', () => { t = setTimeout(bye, 4000); });
+        el.querySelector('.lra-x').onclick = bye;
+        el.querySelector('.lra-main').onclick = () => {
+            bye();
+            if (/^https:\/\/(www\.youtube\.com|youtu\.be|t\.me)\//.test(d.url || '')) { try { window.open(d.url, '_blank', 'noopener'); } catch (e) { } return; }
+            try { navigateTo('dashboard'); } catch (e) { }
+        };
+        let y0 = null; el.addEventListener('touchstart', (e) => { y0 = e.touches[0].clientY; }, { passive: true });
+        el.addEventListener('touchmove', (e) => { if (y0 != null && e.touches[0].clientY - y0 < -24) { y0 = null; bye(); } }, { passive: true });
+        softChime();
+        if (d.kind !== 'nudge') { try { window.LRLIVE && LRLIVE.load(true); } catch (e) { } }
+    }
+    if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', (e) => { const m = e.data; if (m && m.type === 'lr-push') banner(m); });
+
     /* ---------- start ---------- */
     function watchPanel() {
         const p = document.querySelector('[data-panel="settings"]'); if (!p) return;
@@ -377,7 +442,7 @@
         const stale = n ? ('a' + tokKey(n.tok)) !== s.k : Date.now() - (s.tokAt || 0) > 24 * 3600e3;
         if (s.on !== true || stale) enable(false); else sync(false);
     }
-    window.LRRemind = { email: saveEmail, noEmail: dropEmail, toggle, hour: setHour, test, paint, enable, sync, get on() { return isOn(); } };
+    window.LRRemind = { email: saveEmail, noEmail: dropEmail, toggle, hour: setHour, nudges: setNudges, teach: setTeach, banner, test, paint, enable, sync, get on() { return isOn(); } };
     const go = () => setTimeout(() => (window.requestIdleCallback || ((f) => setTimeout(f, 50)))(boot, { timeout: 3000 }), 4000);
     if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
 })();

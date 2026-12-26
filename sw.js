@@ -2,7 +2,7 @@
    and the page itself kept for offline use (this also lets the browser offer "Install app").
    A call alert rings (sound + vibration) every few seconds until the call is answered, ends or times out.
    A reminder is one friendly notification; it is skipped if LunaRise is already open on screen. */
-const VERSION = 'lr-sw-331';
+const VERSION = 'lr-sw-332';
 const PAGES = 'lr-pages-1';
 const ICON = './icon-192.png?v=7';
 const BADGE = './badge-96.png?v=7';   // the small white moon in the phone's status bar
@@ -172,6 +172,8 @@ self.addEventListener('push', (e) => {
     try { const j = e.data ? e.data.json() : {}; d = j.data || j || {}; } catch (x) { try { d = { type: 'text', body: e.data.text() }; } catch (y) { } }
     e.waitUntil(handle(d));
 });
+/* LunaRise itself on screen (not the landing or privacy page): it shows its own banner */
+async function appClient() { const v = await visibleClient(); return v && /\/app\.html/.test(v.url) ? v : null; }
 async function visibleClient() {
     const all = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
     return all.find(c => c.visibilityState === 'visible') || null;
@@ -183,6 +185,7 @@ async function handle(d) {
     if (d.type === 'remind') return remind(d);
     if (d.type === 'adm') return admAlert(d);
     if (d.type === 'teach') return teach(d);
+    if (d.type === 'nudge') return nudge(d);
     return self.registration.showNotification(d.title || 'LunaRise', { body: d.body || '', icon: ICON, badge: ICON, tag: d.tag || 'lr' });
 }
 /* a new message for the owner: LunaRise on screen shows its own banner with a chime; otherwise the phone's notification with sound */
@@ -191,10 +194,28 @@ async function admAlert(d) {
     if (vis) { vis.postMessage({ type: 'lr-adm', title: d.title, body: d.body, tag: d.tag }); if (!APPLE) return; }
     return self.registration.showNotification(d.title || 'LunaRise', { body: d.body || '', icon: ICON, badge: BADGE, tag: d.tag || 'lr-adm', renotify: true, silent: false, requireInteraction: false, vibrate: [200, 100, 200], timestamp: Date.now(), data: { type: 'adm' } });
 }
-/* a teacher is live, or posted a new video: a tap opens the stream (the bell in LunaRise turns these off) */
+/* a teacher is live, or posted a new video: a tap opens the stream (the bell in LunaRise turns these off).
+   LunaRise on screen shows its own banner with the soft chime instead. */
 async function teach(d) {
     try { const r = await (await caches.open('lr-prefs')).match('/lr-ta'); if (r && (await r.json()).on === 0) return; } catch (e) { }
-    return self.registration.showNotification(d.title || 'LunaRise', { body: d.body || '', icon: d.img || ICON, badge: BADGE, tag: 'lr-teach', renotify: true, silent: false, vibrate: [160, 80, 160], timestamp: Date.now(), data: { type: 'teach', url: d.url || '' } });
+    const vis = await appClient();
+    if (vis) { vis.postMessage({ type: 'lr-push', kind: d.kind === 'live' ? 'live' : 'teach', title: d.title, body: d.body, url: d.url || '', pic: d.pic || '' }); if (!APPLE) return; }
+    const live = d.kind === 'live';
+    return self.registration.showNotification(d.title || 'LunaRise', {
+        body: d.body || '', icon: d.img || ICON, badge: BADGE, image: d.pic || undefined, tag: d.tag || 'lr-teach', renotify: true, silent: false,
+        vibrate: live ? [140, 70, 140, 70, 140] : [120, 80, 120], timestamp: Date.now(), data: { type: 'teach', url: d.url || '' },
+        actions: [{ action: 'watch', title: live ? '🔴 Join live' : '▶ Watch now' }]
+    });
+}
+/* a friendly nudge (3 a day): a warm line from Luna */
+async function nudge(d) {
+    const vis = await appClient();
+    if (vis) { vis.postMessage({ type: 'lr-push', kind: 'nudge', title: d.title, body: d.body }); if (!APPLE) return; }
+    return self.registration.showNotification(d.title || 'LunaRise', {
+        body: d.body || '', icon: ICON, badge: BADGE, tag: 'lr-nudge', renotify: true, silent: false, vibrate: [120, 80, 120],
+        timestamp: Date.now(), data: { type: 'remind', url: d.url || './?remind=1' },
+        actions: [{ action: 'study', title: '▶ Learn 5 minutes' }, { action: 'words', title: '📖 Dictionary' }]
+    });
 }
 async function remind(d) {
     // already studying in LunaRise: no need to nudge (a test from Settings always shows)
