@@ -76,12 +76,18 @@
             tv('New anime', { with_original_language: 'ja', with_genres: '16', 'first_air_date.gte': day(400), 'first_air_date.lte': day(0), 'vote_count.gte': 10 }, ja),
             tv('Action anime', { with_original_language: 'ja', with_genres: '16,10759' }, ja),
             tv('Comedy anime', { with_original_language: 'ja', with_genres: '16,35', 'vote_count.gte': 80 }, ja)] },
+        docs: { n: 'Docs', ic: 'fa-earth-americas', rows: [
+            mv('Popular documentaries', { with_genres: '99', 'vote_count.gte': 80 }, { s: 'Real English about the real world' }),
+            mv('Top rated documentaries', { with_genres: '99', sort_by: 'vote_average.desc', 'vote_count.gte': 500 }),
+            tv('Documentary series', { with_genres: '99', 'vote_count.gte': 50 }),
+            mv('History', { with_genres: '99,36', 'vote_count.gte': 40 }), mv('Music & artists', { with_genres: '99,10402', 'vote_count.gte': 40 }),
+            mv('Crime & true stories', { with_genres: '99,80', 'vote_count.gte': 40 })] },
         sport: { n: 'Sport', ic: 'fa-futbol', ch: { t: 'Live sport & highlights', s: 'Official channels, free on YouTube', l: [['FIFA', '@FIFA'], ['Champions League', '?q=UEFA Champions League highlights'], ['Premier League', '?q=Premier League highlights'], ['NBA', '@NBA'], ['UFC', '@UFC'], ['Formula 1', '@Formula1'], ['Olympics', '@Olympics'], ['Tennis', '?q=ATP Tour highlights']] }, rows: [
             mv('Sports movies', { 'vote_count.gte': 100 }, { kw: 'all' }), mv('Greatest sports films', { sort_by: 'vote_average.desc', 'vote_count.gte': 1500 }, { kw: 'all' }),
             mv('Sports documentaries', { with_genres: '99', 'vote_count.gte': 20 }, { kw: 'all' }), tv('Sports series', { 'vote_count.gte': 20 }, { kw: 'all' }),
             mv('Boxing & fighting', { 'vote_count.gte': 60 }, { kw: 'fight' }), mv('Football', { 'vote_count.gte': 40 }, { kw: 'ball' }), mv('Racing', { 'vote_count.gte': 40 }, { kw: 'race' })] }
     };
-    const ORDER = ['movies', 'drama', 'series', 'cartoons', 'anime', 'sport'];
+    const ORDER = ['movies', 'drama', 'series', 'cartoons', 'anime', 'docs', 'sport'];
     /* sport has no genre on TMDB: its keywords are looked up once and kept */
     const KW = { fight: ['boxing', 'boxer', 'mixed martial arts', 'wrestling', 'kickboxing'], ball: ['soccer', 'american football', 'basketball', 'baseball', 'ice hockey'], race: ['car race', 'formula 1', 'racing', 'cycling', 'marathon'], other: ['sport', 'sports', 'tennis', 'golf', 'surfing', 'olympic games', 'sports team', 'athlete'] };
     let kwP = null;
@@ -197,7 +203,7 @@
     /* ---------- free full films from official YouTube channels (LunaRise movies server) ---------- */
     const FREE_URL = 'https://script.google.com/macros/s/AKfycbwstSzGoMO1o4QPb9xk_b4l_6dJMTRZ4LqL8t1i24Xa3UV-ureBI_bpvl_vNlnosSg0gA/exec';
     let FC = null, fcP = null, fcDone = false;
-    const FKIND = { movies: [['movie', 'Free full movies', 'Whole films from their studios · tap and watch'], ['doc', 'Free documentaries', 'Real English about the real world']], drama: [['drama', 'Free drama episodes', 'Full episodes from TV channels, English subtitles']], series: [['drama', 'Free full episodes', 'Series from TV channels, English subtitles'], ['doc', 'Free documentary films', '']], cartoons: [['kids', 'Free cartoons', 'Full episodes from the official channels']], anime: [['anime', 'Free anime episodes', 'From the studios, English subtitles or dub']], sport: [['sport', 'Full matches & Olympic events', 'From FIFA and the Olympics']] };
+    const FKIND = { movies: [['movie', 'Free full movies', 'Whole films from their studios · tap and watch'], ['doc', 'Free documentaries', 'Real English about the real world']], drama: [['drama', 'Free drama episodes', 'Full episodes from TV channels, English subtitles']], series: [['drama', 'Free full episodes', 'Series from TV channels, English subtitles'], ['doc', 'Free documentary films', '']], cartoons: [['kids', 'Free cartoons', 'Full episodes from the official channels']], anime: [['anime', 'Free anime episodes', 'From the studios, English subtitles or dub']], docs: [['doc', 'Free documentaries', 'Real English about the real world']], sport: [['sport', 'Full matches & Olympic events', 'From FIFA and the Olympics']] };
     const clean = (t) => String(t || '').replace(/[《》【】]/g, ' ').replace(/#\w+/g, ' ').replace(/\[(english|eng)[^\]]*\]|\((english|eng)[^)]*\)/ig, ' ').replace(/\|?\s*(free\s+)?full\s+(movie|film|episode)s?\b.*$/i, '').replace(/\s*\|\s*$/, '').replace(/\s+/g, ' ').trim();
     function prepCat(j) {
         const me = region(), ch = j.ch || [], out = [];
@@ -338,7 +344,7 @@
             h += C.rows.map(rowHtml).join('');
         }
         const y = scrollY, hadQ = document.activeElement && document.activeElement.id === 'mv-q';
-        r.innerHTML = h; if (hadQ) { const i = $('mv-q'); i.focus(); try { i.setSelectionRange(i.value.length, i.value.length); } catch (e) { } }
+        r.innerHTML = h; try { if (window.MVP) MVP._place(); } catch (e) { } if (hadQ) { const i = $('mv-q'); i.focus(); try { i.setSelectionRange(i.value.length, i.value.length); } catch (e) { } }
         window.scrollTo(0, y);
     }
     function resHtml() {
