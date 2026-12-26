@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- the launch window shows the first frame of the app's opening (the night-sky glow), filling the screen -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item><color android:color="#080C24"/></item>
+    <item><bitmap android:src="@drawable/splash" android:gravity="fill"/></item>
+</layer-list>

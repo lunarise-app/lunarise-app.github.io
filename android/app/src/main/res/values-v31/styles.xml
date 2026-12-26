@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 12+ system launch screen: only the night-sky colour (no icon on black), then the opening's first frame -->
+    <style name="LaunchTheme" parent="@android:style/Theme.NoTitleBar">
+        <item name="android:windowBackground">@drawable/lr_window</item>
+        <item name="android:colorBackground">@color/lr_night</item>
+        <item name="android:windowIsTranslucent">false</item>
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:windowSplashScreenBackground">#141B4C</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/lr_none</item>
+        <item name="android:windowSplashScreenAnimationDuration">0</item>
+        <item name="android:statusBarColor">#080C24</item>
+        <item name="android:navigationBarColor">#080C24</item>
+    </style>
+</resources>

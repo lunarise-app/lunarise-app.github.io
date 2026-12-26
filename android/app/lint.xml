@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<lint>
-    <!-- ic_launcher_bg is the full-bleed background layer of the adaptive icon: it is meant to fill the square -->
-    <issue id="IconLauncherShape" severity="ignore" />
-</lint>

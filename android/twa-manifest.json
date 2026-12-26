@@ -1,0 +1,50 @@
+{
+  "packageId": "uz.lunarise.app",
+  "host": "lunarise-app.github.io",
+  "name": "LunaRise \u2014 Learn English",
+  "launcherName": "LunaRise",
+  "display": "fullscreen",
+  "themeColor": "#070B16",
+  "themeColorDark": "#070B16",
+  "navigationColor": "#070B16",
+  "navigationColorDark": "#070B16",
+  "navigationDividerColor": "#000000",
+  "navigationDividerColorDark": "#000000",
+  "backgroundColor": "#080C24",
+  "enableNotifications": true,
+  "startUrl": "/r/4/app.html?source=twa",
+  "iconUrl": "https://lunarise-app.github.io/icon-512.png?v=7",
+  "maskableIconUrl": "https://lunarise-app.github.io/icon-maskable-512.png?v=7",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "lunarise-upload.jks (kept private, never in this repo)",
+    "alias": "lunarise"
+  },
+  "appVersionName": "2.3.0",
+  "appVersionCode": 5,
+  "shortcuts": [],
+  "generatorApp": "unknown",
+  "webManifestUrl": "https://lunarise-app.github.io/manifest.json",
+  "fallbackType": "webview",
+  "features": {},
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": false,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://lunarise-app.github.io/",
+  "minSdkVersion": 21,
+  "orientation": "any",
+  "fingerprints": [],
+  "additionalTrustedOrigins": [],
+  "retainedBundles": [],
+  "protocolHandlers": [],
+  "fileHandlers": [],
+  "launchHandlerClientMode": "",
+  "displayOverride": [
+    "fullscreen",
+    "standalone"
+  ],
+  "appVersion": "2.3.0"
+}

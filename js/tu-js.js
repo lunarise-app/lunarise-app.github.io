@@ -248,7 +248,7 @@ html.lt-full #lt{position:fixed;left:0;right:0;top:var(--lt-top,0px);height:var(
 #lt .lt-sv{display:block;width:100%;text-align:left;padding:12px;border-radius:16px;border:1px solid var(--ln);background:var(--p1);margin-bottom:8px}
 #lt .lt-sv small{display:block;color:var(--a2);font-size:12px;margin-bottom:4px}#lt .lt-sv span{font-size:13.5px;color:#ddd3cc;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 /* voice mode */
-@keyframes ltbeat{50%{transform:scale(1.05)}}
+
 #lt .lt-lb{position:absolute;inset:0;z-index:50;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;flex-direction:column;padding:20px;animation:ltfade .2s both}
 #lt .lt-lb img{max-width:100%;max-height:72%;border-radius:12px;object-fit:contain}
 #lt .lt-lb p{margin-top:12px;font-size:13px;color:#ddd;text-align:center}#lt .lt-lb a{color:var(--b)}
