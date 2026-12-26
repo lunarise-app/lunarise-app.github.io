@@ -6561,6 +6561,8 @@ html.hs-lock{overflow:hidden}
 .lra-main{flex:1;min-width:0;display:flex;gap:12px;align-items:flex-start;padding:13px 6px 14px 14px;border:0;background:none;color:inherit;text-align:left;cursor:pointer;font:inherit}
 .lra-ic{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#6366f1,#a78bfa);font-size:21px;box-shadow:0 6px 16px -6px rgba(99,102,241,.8)}
 .lra.sup .lra-ic{background:linear-gradient(135deg,#10b981,#06b6d4);box-shadow:0 6px 16px -6px rgba(16,185,129,.8)}
+.lra.live .lra-ic{background:linear-gradient(135deg,#ef4444,#f97316);box-shadow:0 6px 16px -6px rgba(239,68,68,.8)}
+.lra.live::before{background:linear-gradient(90deg,#ef4444,#f59e0b)}
 .lra-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
 .lra-top{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:rgba(199,210,254,.7)}
 .lra-top b{font-weight:700;letter-spacing:.02em}
@@ -13855,8 +13857,10 @@ if (typeof module !== 'undefined') module.exports = LunaChess;
                     <div class="pf-row"><div><b>Auto-pronounce</b><small>Say each word aloud after a lookup</small></div><button id="pf-sw-autoSpeak" class="pf-switch" role="switch" aria-label="Auto-pronounce" onclick="pfToggle('autoSpeak')"><i></i></button></div>
                 </div>
                 <!--rm:card--><div class="pf-card" id="rm-card">
-                    <div class="pf-sec">Reminders</div>
+                    <div class="pf-sec">Notifications</div>
                     <div class="pf-row"><div><b>Daily study reminder</b><small id="rm-sub">One friendly nudge a day, only if you haven’t studied yet</small></div><button id="rm-sw" class="pf-switch" role="switch" aria-checked="false" aria-label="Daily study reminder" onclick="LRRemind.toggle()"><i></i></button></div>
+                    <div class="pf-row"><div><b>3 friendly nudges a day</b><small>A warm hello from Luna in the morning, afternoon and evening</small></div><button id="rm-nd" class="pf-switch" role="switch" aria-checked="false" aria-label="3 friendly nudges a day" onclick="LRRemind.nudges(!this.classList.contains('on'))"><i></i></button></div>
+                    <div class="pf-row"><div><b>Teacher alerts</b><small>When a teacher goes live or posts a new lesson</small></div><button id="rm-ta" class="pf-switch" role="switch" aria-checked="false" aria-label="Teacher alerts" onclick="LRRemind.teach(!this.classList.contains('on'))"><i></i></button></div>
                     <div class="pf-row"><div><b>Reminder time</b><small>Your local time</small></div><select id="rm-hour" class="rm-sel" aria-label="Reminder time" onchange="LRRemind.hour(this.value)"></select></div>
                     <div class="pf-row" id="rm-em-row"><div><b>Email updates</b><small id="rm-em-sub">News and reminders by e-mail, nicely written</small></div><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><input id="rm-em" type="email" inputmode="email" autocomplete="email" placeholder="you@gmail.com" class="rm-sel" style="min-width:180px" aria-label="E-mail for updates"><button type="button" class="pf-btn" onclick="LRRemind.email()">Save</button></div></div>
                     <div class="pf-row"><div><b>Try it</b><small>Sends one reminder to this device now</small></div><button type="button" class="pf-btn" id="rm-test" onclick="LRRemind.test()"><i class="fa-solid fa-bell"></i> Send a test</button></div>
@@ -13938,7 +13942,7 @@ addEventListener('load',function(){setTimeout(function(){(window.requestIdleCall
 <!--cball:js--><script id="cball-js" src="js/cball-js.js?v=f398431ffb"></script><!--/cball:js-->
 <!--spk:js--><script id="spk-js" src="js/spk-js.js?v=b536ec18f3"></script><!--/spk:js-->
 <!--sfl:js--><script id="sfl-js" src="js/sfl-js.js?v=40d9244b2f"></script><!--/sfl:js-->
-<!--club:js--><script id="club-e2ee" src="js/club-e2ee.js?v=76d26959c7"></script><script id="club-js" src="js/club-js.js?v=8aa144b7bf"></script><!--/club:js--><!--rm:js--><script id="rm-js" src="js/rm-js.js?v=dc0d4accc5"></script><script id="app-js" src="js/app-js.js?v=8e4cdd14b2" defer></script><!--/rm:js-->
+<!--club:js--><script id="club-e2ee" src="js/club-e2ee.js?v=76d26959c7"></script><script id="club-js" src="js/club-js.js?v=8aa144b7bf"></script><!--/club:js--><!--rm:js--><script id="rm-js" src="js/rm-js.js?v=8189c40761"></script><script id="app-js" src="js/app-js.js?v=8e4cdd14b2" defer></script><!--/rm:js-->
 <!--ux:js--><script id="ux-js" src="js/ux-js.js?v=cec32e7814"></script>
 <script id="lrw-js">
 /* ===== Word languages: one list of 14 (Uzbek and Russian included) in the Dictionary, the Hub's Quick lookup,
