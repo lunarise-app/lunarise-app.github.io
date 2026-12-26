@@ -5,7 +5,7 @@
 (function () {
     'use strict';
     if (window.MVP || !window.MV) return;
-    var DATA_URL = 'js/mv-picks.json?v=fb8481e22e', HK = 'lr_mv_hist', PAGE = 12;
+    var DATA_URL = 'js/mv-picks.json?v=0797585a86', HK = 'lr_mv_hist', PAGE = 12;
     var CAT = { movies: 'movies', drama: 'drama', series: 'series', cartoons: 'cartoons', anime: 'anime', docs: 'docs', sport: 'sport' };
     var NAME = { movies: 'movies', drama: 'drama films', series: 'classic TV episodes', cartoons: 'cartoons', anime: 'anime episodes, English dub', docs: 'documentaries', sport: 'full matches & events' };
     var DATA = null, LOADING = null, FAIL = false, ST = {};
