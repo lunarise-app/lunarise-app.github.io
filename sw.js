@@ -2,7 +2,7 @@
    and the page itself kept for offline use (this also lets the browser offer "Install app").
    A call alert rings (sound + vibration) every few seconds until the call is answered, ends or times out.
    A reminder is one friendly notification; it is skipped if LunaRise is already open on screen. */
-const VERSION = 'lr-sw-330';
+const VERSION = 'lr-sw-331';
 const PAGES = 'lr-pages-1';
 const ICON = './icon-192.png?v=7';
 const BADGE = './badge-96.png?v=7';   // the small white moon in the phone's status bar
@@ -38,7 +38,7 @@ async function trimKeep() { const c = await caches.open(KEEP); const k = await c
    taken from the site itself, so a release copy holds only the app's code. */
 const BASE = new URL(self.registration.scope).pathname;
 const IN_REL = /^\/r\/[\w.-]+\/$/.test(BASE);
-const OWN = /^(?:$|app\.html$|index\.html$|sw\.js$|manifest\.json$|privacy\.html$|delete-account\.html$|ai-catalog\.json$|emma3d\.js$|[\w-]+\.(?:png|svg|ico)$|(?:js|img|mu|ga|firebase)\/)/;
+const OWN = /^(?:$|app\.html$|index\.html$|sw\.js$|manifest\.json$|privacy\.html$|delete-account\.html$|ai-catalog\.json$|[\w-]+\.(?:png|svg|ico)$|(?:js|img|mu|ga|firebase)\/)/;
 self.addEventListener('fetch', (e) => {
     let req = e.request, moved = false;
     if (req.method !== 'GET') return;

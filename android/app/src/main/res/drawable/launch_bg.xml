@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- the night sky with the LunaRise icon in the middle, exactly where the phone's launch screen draws it -->
-<layer-list xmlns:android="http://schemas.android.com/apk/res/android" android:opacity="opaque">
-    <item android:drawable="@color/night" />
-    <item>
-        <bitmap android:gravity="center" android:src="@drawable/splash_tile" android:filter="true" />
-    </item>
-</layer-list>

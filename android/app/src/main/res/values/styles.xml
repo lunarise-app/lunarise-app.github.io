@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- the launch window is the first frame of the app's opening (the night-sky glow), so the app opens straight
+         into its animation: no black screen, and no slide (window animations are off) -->
+    <style name="LaunchTheme" parent="@android:style/Theme.NoTitleBar">
+        <item name="android:windowBackground">@drawable/lr_window</item>
+        <item name="android:colorBackground">@color/lr_night</item>
+        <item name="android:windowIsTranslucent">false</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:windowDisablePreview">false</item>
+        <item name="android:statusBarColor">#080C24</item>
+        <item name="android:navigationBarColor">#080C24</item>
+    </style>
+    <color name="lr_night">#080C24</color>
+</resources>

@@ -8,7 +8,7 @@ cd "$(dirname "$0")/.."
 D="r/$N"
 [ -e "$D" ] && { echo "$D exists already: a release copy is never changed"; exit 1; }
 mkdir -p "$D"
-cp app.html index.html sw.js manifest.json privacy.html delete-account.html ai-catalog.json emma3d.js "$D/"
+cp app.html index.html sw.js manifest.json privacy.html delete-account.html ai-catalog.json "$D/"
 cp ./*.png ./*.svg ./*.ico "$D/"
 cp -r js img mu ga firebase "$D/"
 # the copy's first open: stopped before anything is drawn, its own worker put in place, then opened once (the opening never restarts)
