@@ -13,7 +13,7 @@
     const $ = (s, r) => (r || D).querySelector(s);
     const $$ = (s, r) => Array.from((r || D).querySelectorAll(s));
     const E = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    const nm = (s) => String(s || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+    const nm = (s) => String(s || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
     const LSg = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
     const LSs = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } };
     const toast = (m) => { try { showToast(m); } catch (e) { } };
@@ -99,7 +99,7 @@
     }
     function close() {
         if (!OPEN) return;
-        closeDetail(true); stopPlayer(true);
+        TOK++; closeDetail(true); stopPlayer(true);
         OPEN = false; EL.classList.remove('on'); D.documentElement.classList.remove('mo-lock'); clearInterval(heroT);
         try { if (GLH) { GLH = false; W.LRGL && LRGL.hold(false); } } catch (e) { }
         if (depth > 0) { const n = depth; depth = 0; history.go(-n); }
@@ -119,9 +119,16 @@
         history.back();
     });
 
+    function paintList() {
+        if (!ALL) { load().then(paintList).catch(() => { }); return; }
+        clearInterval(heroT); $$('#mo-tabs button', EL).forEach((b) => b.classList.remove('on'));
+        const L = myList().map((k) => BY[k]).filter(Boolean);
+        MAIN.innerHTML = L.length ? `<div class="mo-sres"><div class="mo-rh"><h3><i class="fa-solid fa-bookmark"></i>My List</h3><small>${L.length}</small></div><div class="mo-grid">${L.map((x) => card(x, { grid: 1 })).join('')}</div></div>` : `<div class="mo-empty"><i class="fa-solid fa-bookmark"></i><b>Your list is empty</b><span>Tap + on any film or series to keep it here.</span><button type="button" class="mo-btn" data-a="tab" data-t="home">Browse</button></div>`; MAIN.scrollTop = 0;
+    }
     /* ---------- painting ---------- */
     function setTabs() { $$('#mo-tabs button', EL).forEach((b) => { const on = b.dataset.t === S.tab; b.classList.toggle('on', on); b.setAttribute('aria-current', on ? 'page' : 'false'); }); }
     function paint() {
+        if (S.mylist) { paintList(); return; }
         setTabs();
         if (!ALL) {
             MAIN.innerHTML = `<div class="mo-hero sk"></div>${'<div class="mo-row"><div class="mo-rh"><span class="mo-skt"></span></div><div class="mo-sc">' + '<span class="mo-skc"></span>'.repeat(8) + '</div></div>'.repeat(3)}`;
@@ -208,7 +215,7 @@
     /* ---------- hero ---------- */
     function heroHtml(L) {
         if (!L || !L.length) return '';
-        return `<div class="mo-hero" id="mo-hero" aria-roledescription="carousel">${L.map((x, k) => `<div class="mo-hs${k === S.hero % L.length ? ' on' : ''}" data-k="${k}"><img src="${pic(x.b, 'w1280')}" alt="" ${k ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async" onerror="__moImg(this)"></div>`).join('')}
+        return `<div class="mo-hero" id="mo-hero" aria-roledescription="carousel">${L.map((x, k) => `<div class="mo-hs${k === S.hero % L.length ? ' on' : ''}" data-k="${k}"><img src="${E(pic(x.b, 'w1280'))}" alt="" ${k ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async" onerror="__moImg(this)"></div>`).join('')}
             <div class="mo-hc" id="mo-hc">${heroInfo(L[S.hero % L.length])}</div>
             <div class="mo-dots">${L.map((x, k) => `<button type="button" data-a="hero" data-k="${k}" class="${k === S.hero % L.length ? 'on' : ''}" aria-label="Show ${E(x.n)}"></button>`).join('')}</div></div>`;
     }
@@ -219,8 +226,8 @@
     }
     function heroInner(x) {
         const d = DET[x.i] || {};
-        return `<div data-i="${x.i}"><h2 class="mo-ht">${E(x.n)}</h2><div class="mo-meta">${metaHtml(x)}</div>${d.ov ? `<p class="mo-hov">${E(d.ov)}</p>` : '<p class="mo-hov sk"></p>'}
-            <div class="mo-acts"><button type="button" class="mo-btn pri" data-a="play" data-i="${x.i}"><i class="fa-solid fa-play"></i>Play</button>${d.tr ? `<button type="button" class="mo-btn" data-a="trailer" data-i="${x.i}"><i class="fa-solid fa-clapperboard"></i>Trailer</button>` : ''}<button type="button" class="mo-btn ic" data-a="info" data-i="${x.i}" aria-label="More about ${E(x.n)}"><i class="fa-solid fa-circle-info"></i></button></div></div>`;
+        return `<div data-i="${E(x.i)}"><h2 class="mo-ht">${E(x.n)}</h2><div class="mo-meta">${metaHtml(x)}</div>${d.ov ? `<p class="mo-hov">${E(d.ov)}</p>` : '<p class="mo-hov sk"></p>'}
+            <div class="mo-acts"><button type="button" class="mo-btn pri" data-a="play" data-i="${E(x.i)}"><i class="fa-solid fa-play"></i>Play</button>${d.tr ? `<button type="button" class="mo-btn" data-a="trailer" data-i="${E(x.i)}"><i class="fa-solid fa-clapperboard"></i>Trailer</button>` : ''}<button type="button" class="mo-btn ic" data-a="info" data-i="${E(x.i)}" aria-label="More about ${E(x.n)}"><i class="fa-solid fa-circle-info"></i></button></div></div>`;
     }
     function heroStart(L) {
         clearInterval(heroT);
@@ -250,22 +257,24 @@
     function card(x, o) {
         o = o || {};
         const wide = o.wide || (!isT(x.p) && !o.grid);
-        if (!wide && !isT(x.p)) { const u = pic(x.p, 'mid'); return `<button type="button" class="mo-c" data-a="info" data-i="${x.i}" aria-label="${E(x.n)}"><span class="mo-ph gen"><img class="bg" src="${u}" alt="" loading="lazy" decoding="async" onerror="__moImg(this)"><img class="fg" src="${u}" alt="" loading="lazy" decoding="async"><b class="mo-gt">${E(x.n)}</b><small class="mo-gs">${x.y || ''}${x.k === 's' ? ' · ' + x.d + ' episodes' : x.d ? ' · ' + hm(x.d) : ''}</small>${x.k === 's' ? '<em class="mo-tag">Series</em>' : ''}</span></button>`; }
+        if (!wide && !isT(x.p)) { const u = E(pic(x.p, 'mid')); return `<button type="button" class="mo-c" data-a="info" data-i="${E(x.i)}" aria-label="${E(x.n)}"><span class="mo-ph gen"><img class="bg" src="${u}" alt="" loading="lazy" decoding="async" onerror="__moImg(this)"><img class="fg" src="${u}" alt="" loading="lazy" decoding="async"><b class="mo-gt">${E(x.n)}</b><small class="mo-gs">${x.y || ''}${x.k === 's' ? ' · ' + x.d + ' episodes' : x.d ? ' · ' + hm(x.d) : ''}</small>${x.k === 's' ? '<em class="mo-tag">Series</em>' : ''}</span></button>`; }
         const h = o.cont ? hist()[x.i] : null;
         let sub = '';
         if (h && x.k === 's' && h.e) sub = `<small class="mo-cs">S${h.e[0] + 1}:E${h.e[1] + 1}</small>`;
-        return `<button type="button" class="mo-c${wide ? ' w' : ''}" data-a="info" data-i="${x.i}" aria-label="${E(x.n)}">${o.rank ? `<span class="mo-rk" aria-hidden="true">${o.rank}</span>` : ''}<span class="mo-ph"><img src="${wide ? pic(isT(x.b) ? x.b : x.p, isT(x.b) ? 'w500' : 'm') : pic(x.p, 'w342')}" alt="" loading="lazy" decoding="async" onerror="__moImg(this)"><b class="mo-pn">${E(x.n)}</b>${x.k === 's' ? '<em class="mo-tag">Series</em>' : ''}</span>${wide || o.cont ? `<span class="mo-cx"><b>${E(x.n)}</b>${sub || `<small>${x.y || ''}${x.k === 's' ? ' · ' + x.d + ' ep' : x.d ? ' · ' + hm(x.d) : ''}</small>`}</span>` : ''}</button>`;
+        return `<button type="button" class="mo-c${wide ? ' w' : ''}" data-a="info" data-i="${E(x.i)}" aria-label="${E(x.n)}">${o.rank ? `<span class="mo-rk" aria-hidden="true">${o.rank}</span>` : ''}<span class="mo-ph"><img src="${E(wide ? pic(isT(x.b) ? x.b : x.p, isT(x.b) ? 'w500' : 'm') : pic(x.p, 'w342'))}" alt="" loading="lazy" decoding="async" onerror="__moImg(this)"><b class="mo-pn">${E(x.n)}</b>${x.k === 's' ? '<em class="mo-tag">Series</em>' : ''}</span>${wide || o.cont ? `<span class="mo-cx"><b>${E(x.n)}</b>${sub || `<small>${x.y || ''}${x.k === 's' ? ' · ' + x.d + ' ep' : x.d ? ' · ' + hm(x.d) : ''}</small>`}</span>` : ''}</button>`;
     }
     function rowHtml(R) {
         const cards = R.top ? R.L.map((x, k) => card(x, { rank: k + 1 })).join('') : R.L.map((x) => card(x, { wide: R.wide, cont: R.cont })).join('');
         return `<div class="mo-row${R.top ? ' top' : ''}"><div class="mo-rh"><h3>${R.ic ? `<i class="fa-solid ${R.ic}"></i>` : ''}${E(R.t)}</h3></div><div class="mo-sc">${cards}</div></div>`;
     }
     /* the whole section, sortable, filled as you scroll */
+    let GL = null;
     function gridList() {
+        if (GL) return GL;
         const f = S.page && S.page.gridF; if (!f) return [];
         let L = ALL.filter(f); if (S.grid.g) L = L.filter((x) => hasG(x, S.grid.g));
         const s = S.grid.sort;
-        L.sort(s === 'new' ? (a, b) => (b.y - a.y) || byPop(a, b) : s === 'az' ? (a, b) => a.s.localeCompare(b.s) : s === 'rate' ? (a, b) => (b.r - a.r) || byPop(a, b) : (a, b) => (rated(b) - rated(a)) || byPop(a, b));
+        GL = L; L.sort(s === 'new' ? (a, b) => (b.y - a.y) || byPop(a, b) : s === 'az' ? (a, b) => a.s.localeCompare(b.s) : s === 'rate' ? (a, b) => (b.r - a.r) || byPop(a, b) : (a, b) => (rated(b) - rated(a)) || byPop(a, b));
         return L;
     }
     function gridHtml(f) {
@@ -279,12 +288,13 @@
     }
     function fillGrid(reset) {
         const g = $('#mo-grid', EL); if (!g) return;
-        const L = gridList(); if (reset) { g.innerHTML = ''; S.grid.n = 48; }
+        if (reset) { GL = null; g.innerHTML = ''; S.grid.n = 48; }
+        const L = gridList();
         const have = g.children.length, to = Math.min(L.length, S.grid.n);
         if (to > have) g.insertAdjacentHTML('beforeend', L.slice(have, to).map((x) => card(x, { grid: 1 })).join(''));
         const c = $('#mo-cnt', EL); if (c) c.textContent = L.length + ' titles';
     }
-    function moreGrid() { const g = $('#mo-grid', EL); if (!g) return; if (MAIN.scrollTop + MAIN.clientHeight > MAIN.scrollHeight - 900) { const before = S.grid.n; S.grid.n += 48; if (before < gridList().length) fillGrid(); } }
+    function moreGrid() { const g = $('#mo-grid', EL); if (!g) return; if (MAIN.scrollTop + MAIN.clientHeight > MAIN.scrollHeight - 900) { if (g.children.length >= gridList().length) return; S.grid.n = g.children.length + 48; fillGrid(); } }
 
     /* ---------- search ---------- */
     function searchOn() { EL.classList.add('srch'); push('s'); const i = $('#mo-q', EL); i.value = S.q; setTimeout(() => i.focus(), 60); paintSearch(); }
@@ -307,7 +317,7 @@
     }
 
     /* ---------- the title page ---------- */
-    let CUR = null;
+    let CUR = null, TOK = 0;
     function showDetail(id) {
         const x = BY[id]; if (!x) return;
         CUR = { x, si: 0 };
@@ -319,7 +329,7 @@
         if (!DET[id]) det(id).then(() => { if (CUR && CUR.x === x) { const y = p.scrollTop; p.innerHTML = detailHtml(x, DET[id]); p.scrollTop = y; } }).catch(() => { if (CUR && CUR.x === x) { const b = $('.mo-dbody', p); if (b) b.insertAdjacentHTML('afterbegin', '<p class="mo-err"><i class="fa-solid fa-wifi"></i> Could not load the details. Check your internet connection.</p>'); } });
         setTimeout(() => { const b = $('.mo-dx', p); if (b) b.focus({ preventScroll: true }); }, 30);
     }
-    function closeDetail(fromPop) { const p = $('#mo-d', EL); if (!p) return; p.id = ''; p.classList.remove('open'); setTimeout(() => p.remove(), 260); CUR = null; if (!fromPop) { depth = Math.max(0, depth - 1); history.back(); } }
+    function closeDetail(fromPop) { TOK++; const p = $('#mo-d', EL); if (!p) return; p.id = ''; p.classList.remove('open'); setTimeout(() => p.remove(), 260); CUR = null; if (!fromPop) { depth = Math.max(0, depth - 1); history.back(); } }
     function epsHere(d) { return (d.s || []).map(([lab, L]) => [lab, L.filter((e) => okHere(e[3], e[4]))]).filter((s) => s[1].length); }
     function seasonName(lab, k, all) { return /^Season/.test(lab) ? lab : /^\d{4}$/.test(lab) ? 'Season ' + (k + 1) : lab; }
     function nextEp(x, d) {
@@ -327,6 +337,8 @@
         if (!SS.length) return null;
         if (!h || !h.e) return [0, 0];
         let [si, ei] = h.e; if (!SS[si]) return [0, 0];
+        if (ei >= SS[si][1].length) ei = SS[si][1].length - 1;
+        if (!h.f || !h.f[si + ':' + ei]) return [si, ei];
         if (ei + 1 < SS[si][1].length) return [si, ei + 1];
         if (si + 1 < SS.length) return [si + 1, 0];
         return [si, ei];
@@ -335,12 +347,12 @@
         const ready = !!d; d = d || {};
         const SS = x.k === 's' ? epsHere(d) : [];
         let playLbl = 'Play', nx = null;
-        if (x.k === 's' && ready) { nx = nextEp(x, d); const h = hist()[x.i]; if (h && h.e && nx) playLbl = (nx[0] === h.e[0] && nx[1] === h.e[1] ? 'Play' : h.e ? 'Continue' : 'Play') + ` S${nx[0] + 1}:E${nx[1] + 1}`; else if (nx) playLbl = 'Play S1:E1'; }
+        if (x.k === 's' && ready) { nx = nextEp(x, d); const h = hist()[x.i]; if (h && h.e && nx) playLbl = `Continue S${nx[0] + 1}:E${nx[1] + 1}`; else if (nx) playLbl = 'Play S1:E1'; }
         const cast = (d.ca || []).filter((c) => c[0]);
         const sim = similar(x);
-        let h = `<div class="mo-dhero"><img src="${pic(isT(x.b) ? x.b : x.p, isT(x.b) ? 'w1280' : 'big')}" alt="" decoding="async" onerror="__moImg(this)"><button type="button" class="mo-ib mo-dx" data-a="dclose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div>
-            <div class="mo-dbody"><div class="mo-dtop">${isT(x.p) ? `<img class="mo-dpost" src="${pic(x.p, 'w342')}" alt="" decoding="async">` : ''}<div class="mo-dti"><h2>${E(x.n)}</h2>${d.tg ? `<p class="mo-tg">${E(d.tg)}</p>` : ''}<div class="mo-meta">${metaHtml(x, 1)}${x.k === 's' && SS.length ? `<i class="mo-sep"></i><span>${SS.length} season${SS.length === 1 ? '' : 's'}</span>` : ''}</div></div></div>
-            <div class="mo-acts"><button type="button" class="mo-btn pri big" data-a="play" data-i="${x.i}" ${ready ? '' : 'disabled'}><i class="fa-solid fa-play"></i>${playLbl}</button>${d.tr ? `<button type="button" class="mo-btn" data-a="trailer" data-i="${x.i}"><i class="fa-solid fa-clapperboard"></i>Trailer</button>` : ''}<button type="button" class="mo-btn ic${inList(x.i) ? ' on' : ''}" data-a="list" data-i="${x.i}" aria-pressed="${inList(x.i)}" aria-label="${inList(x.i) ? 'Remove from' : 'Add to'} My List"><i class="fa-solid ${inList(x.i) ? 'fa-check' : 'fa-plus'}"></i></button><button type="button" class="mo-btn ic" data-a="share" data-i="${x.i}" aria-label="Share"><i class="fa-solid fa-share-nodes"></i></button></div>`;
+        let h = `<div class="mo-dhero"><img src="${E(pic(isT(x.b) ? x.b : x.p, isT(x.b) ? 'w1280' : 'big'))}" alt="" decoding="async" onerror="__moImg(this)"><button type="button" class="mo-ib mo-dx" data-a="dclose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div>
+            <div class="mo-dbody"><div class="mo-dtop">${isT(x.p) ? `<img class="mo-dpost" src="${E(pic(x.p, 'w342'))}" alt="" decoding="async">` : ''}<div class="mo-dti"><h2>${E(x.n)}</h2>${d.tg ? `<p class="mo-tg">${E(d.tg)}</p>` : ''}<div class="mo-meta">${metaHtml(x, 1)}${x.k === 's' && SS.length ? `<i class="mo-sep"></i><span>${SS.length} season${SS.length === 1 ? '' : 's'}</span>` : ''}</div></div></div>
+            <div class="mo-acts"><button type="button" class="mo-btn pri big" data-a="play" data-i="${E(x.i)}" ${ready ? '' : 'disabled'}><i class="fa-solid fa-play"></i>${playLbl}</button>${d.tr ? `<button type="button" class="mo-btn" data-a="trailer" data-i="${E(x.i)}"><i class="fa-solid fa-clapperboard"></i>Trailer</button>` : ''}<button type="button" class="mo-btn ic${inList(x.i) ? ' on' : ''}" data-a="list" data-i="${E(x.i)}" aria-pressed="${inList(x.i)}" aria-label="${inList(x.i) ? 'Remove from' : 'Add to'} My List"><i class="fa-solid ${inList(x.i) ? 'fa-check' : 'fa-plus'}"></i></button><button type="button" class="mo-btn ic" data-a="share" data-i="${E(x.i)}" aria-label="Share"><i class="fa-solid fa-share-nodes"></i></button></div>`;
         if (!ready) h += '<p class="mo-ov sk"></p><p class="mo-ov sk s"></p>';
         else if (d.ov) h += `<p class="mo-ov">${E(d.ov)}</p>`;
         const facts = [];
@@ -361,7 +373,7 @@
         const w = (hist()[x.i] || {}).w || {};
         const tabs = SS.length > 1 ? `<div class="mo-seas" role="tablist" aria-label="Seasons">${SS.map(([lab, L], k) => `<button type="button" role="tab" data-a="season" data-k="${k}" aria-selected="${k === si}" class="${k === si ? 'on' : ''}">${E(seasonName(lab, k))}${/^\d{4}$/.test(lab) ? `<small>${lab}</small>` : ''}</button>`).join('')}</div>` : '';
         const L = SS[si][1];
-        return `<div class="mo-sec mo-eps"><div class="mo-eh"><h3>Episodes</h3><small>${L.length} in ${E(seasonName(SS[si][0], si))}</small></div>${tabs}<ol class="mo-el">${L.map((e, k) => `<li><button type="button" class="mo-ep${w[si + ':' + k] ? ' seen' : ''}" data-a="ep" data-s="${si}" data-e="${k}"><span class="mo-et"><img src="${vThumb(e[0])}" alt="" loading="lazy" decoding="async" onerror="__moImg(this)"><i class="fa-solid fa-play"></i>${e[2] ? `<em>${hm(e[2])}</em>` : ''}${w[si + ':' + k] ? '<u></u>' : ''}</span><span class="mo-ex"><b><span class="mo-en">${k + 1}.</span> ${E(e[1] || 'Episode ' + (k + 1))}</b><small>${e[5] ? new Date(e[5]).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : ''}</small></span></button></li>`).join('')}</ol></div>`;
+        return `<div class="mo-sec mo-eps"><div class="mo-eh"><h3>Episodes</h3><small>${L.length} in ${E(seasonName(SS[si][0], si))}</small></div>${tabs}<ol class="mo-el">${L.map((e, k) => `<li><button type="button" class="mo-ep${w[si + ':' + k] ? ' seen' : ''}" data-a="ep" data-s="${si}" data-e="${k}"><span class="mo-et"><img src="${E(vThumb(e[0]))}" alt="" loading="lazy" decoding="async" onerror="__moImg(this)"><i class="fa-solid fa-play"></i>${e[2] ? `<em>${hm(e[2])}</em>` : ''}${w[si + ':' + k] ? '<u></u>' : ''}</span><span class="mo-ex"><b><span class="mo-en">${k + 1}.</span> ${E(e[1] || 'Episode ' + (k + 1))}</b><small>${e[5] ? new Date(e[5]).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : ''}</small></span></button></li>`).join('')}</ol></div>`;
     }
     function similar(x) {
         if (!rated(x) && x.k === 'm') return ALL.filter((y) => y !== x && y.c === x.c && y.ch === x.ch).slice(0, 9);
@@ -373,10 +385,12 @@
     let KEEP = false, NEXT = null, nextT = 0;
     function player(html) {
         let p = $('#mv-play');
-        if (!p) { p = D.createElement('div'); p.id = 'mv-play'; p.className = 'mv-play'; D.body.appendChild(p); if (!KEEP) push('p'); }
+        if (!p) {
+            p = D.createElement('div'); p.id = 'mv-play'; p.className = 'mv-play'; D.body.appendChild(p); if (!KEEP) push('p');
+            p.addEventListener('click', (e) => { if (!p.id) return; const b = e.target.closest('[data-a="pstop"]'); if (b) { e.preventDefault(); history.back(); return; } if (e.target.closest('.mo-next')) { e.preventDefault(); goNext(); } });
+        }
         KEEP = false;
         p.innerHTML = `<div class="mv-pbg" data-a="pstop"></div><div class="mv-pbox"><button type="button" class="mv-px" data-a="pstop" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>${html}</div>`;
-        p.addEventListener('click', (e) => { const b = e.target.closest('[data-a="pstop"]'); if (b) { e.preventDefault(); history.back(); return; } if (e.target.closest('.mo-next')) { e.preventDefault(); goNext(); } });
         requestAnimationFrame(() => p.classList.add('open'));
         return p;
     }
@@ -406,14 +420,16 @@
         const embed = `<iframe src="https://archive.org/embed/${encodeURIComponent(id)}" title="${E(title)}" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
         const p = player(`<div class="mv-frame"><div class="mv-load"><i class="fa-solid fa-circle-notch fa-spin"></i> Opening…</div></div>`);
         try { if (W.CN2) CN2.begin(p, { k: 'ia', id, title }); } catch (e) { }
-        const src = await iaSrc(id); if (!p.isConnected) return;
+        const src = await iaSrc(id); if (!p.isConnected || !p.id) return;
         if (W.CN2 && CN2.html5 && p.__cn) CN2.html5(p, { src, poster, embed });
         else { const f = $('.mv-frame', p); if (f) f.innerHTML = src ? `<video src="${E(src)}" poster="${E(poster || '')}" controls autoplay playsinline></video>` : embed; }
     }
     function playVid(v, title, poster) { v = String(v || ''); if (!v) return; if (v.indexOf('ia:') === 0) playIA(v.slice(3), title, poster); else playYT(v, title); }
     async function play(id, si, ei) {
         const x = BY[id]; if (!x) return;
+        const tk = ++TOK;
         let d; try { d = await det(id); } catch (e) { toast('Could not open. Check your internet connection.'); return; }
+        if (tk !== TOK || !OPEN) return;
         if (x.k === 's') {
             const SS = epsHere(d); if (!SS.length) { toast('No episodes can be watched in your country'); return; }
             if (si == null) { const n = nextEp(x, d) || [0, 0]; si = n[0]; ei = n[1]; }
@@ -435,6 +451,7 @@
         const now = Date.now(); if (!NEXT || now - nextT < 3000) return; nextT = now;
         const old = $('#mv-play'); if (!old) return;
         const n = NEXT; NEXT = null;
+        { const H = hist(), h = H[n[0]]; if (h && h.e) { h.f = h.f || {}; h.f[h.e[0] + ':' + h.e[1]] = 1; LSs(KH, H); } }
         old.id = ''; old.querySelectorAll('video').forEach((v) => { try { v.pause(); } catch (e) { } }); old.remove();
         KEEP = true; play(n[0], n[1], n[2]);
     }
@@ -445,7 +462,7 @@
         if ((d.event === 'onStateChange' && d.info === 0) || (d.event === 'infoDelivery' && d.info && d.info.playerState === 0)) goNext();
     });
     D.addEventListener('ended', (e) => { if (NEXT && e.target && e.target.closest && e.target.closest('#mv-play')) goNext(); }, true);
-    async function trailer(id) { NEXT = null; const x = BY[id]; let d; try { d = await det(id); } catch (e) { return; } if (d.tr) playYT(d.tr, x.n + ' · Trailer'); else toast('No trailer for this title'); }
+    async function trailer(id) { NEXT = null; const x = BY[id]; const tk = ++TOK; let d; try { d = await det(id); } catch (e) { return; } if (tk !== TOK || !OPEN) return; if (d.tr) playYT(d.tr, x.n + ' · Trailer'); else toast('No trailer for this title'); }
 
     /* ---------- taps ---------- */
     function onClick(e) {
@@ -454,13 +471,13 @@
         switch (a) {
             case 'close': history.back(); break;
             case 'retry': paint(); break;
-            case 'tab': if (EL.classList.contains('srch')) searchOff(); S.tab = b.dataset.t; S.hero = 0; S.grid = { sort: 'pop', n: 48, g: 0 }; paint(); b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); break;
+            case 'tab': S.mylist = 0; if (EL.classList.contains('srch')) searchOff(true); S.tab = b.dataset.t; S.hero = 0; S.grid = { sort: 'pop', n: 48, g: 0 }; paint(); b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); break;
             case 'search': if (EL.classList.contains('srch')) $('#mo-q', EL).focus(); else searchOn(); break;
-            case 'sclose': searchOff(); break;
-            case 'mylist': { if (EL.classList.contains('srch')) searchOff(); const L = myList().map((k) => BY[k]).filter(Boolean); clearInterval(heroT); S.tab = ''; setTabs(); MAIN.innerHTML = L.length ? `<div class="mo-sres"><div class="mo-rh"><h3><i class="fa-solid fa-bookmark"></i>My List</h3><small>${L.length}</small></div><div class="mo-grid">${L.map((x) => card(x, { grid: 1 })).join('')}</div></div>` : `<div class="mo-empty"><i class="fa-solid fa-bookmark"></i><b>Your list is empty</b><span>Tap + on any film or series to keep it here.</span><button type="button" class="mo-btn" data-a="tab" data-t="home">Browse</button></div>`; MAIN.scrollTop = 0; break; }
+            case 'sclose': history.back(); break;
+            case 'mylist': S.mylist = 1; paintList(); break;
             case 'hero': heroGo(+b.dataset.k); heroStart(S.page && S.page.hero); break;
             case 'info': showDetail(id); break;
-            case 'dclose': closeDetail(); break;
+            case 'dclose': history.back(); break;
             case 'play': play(id); break;
             case 'trailer': trailer(id); break;
             case 'ep': if (CUR) play(CUR.x.i, +b.dataset.s, +b.dataset.e); break;
@@ -475,7 +492,7 @@
     /* ---------- open from the rest of LunaRise ---------- */
     function hook() {
         const nv = W.navigateTo;
-        if (typeof nv === 'function' && !nv.__mo) { const w = function (v) { if (v === 'movies') { open(); return; } return nv.apply(this, arguments); }; w.__mo = 1; W.navigateTo = w; }
+        if (typeof nv === 'function' && !nv.__mo) { const w = function (v) { if (v === 'movies') { open(); return; } if (OPEN) { TOK++; closeDetail(true); stopPlayer(true); OPEN = false; depth = 0; EL.classList.remove('on'); D.documentElement.classList.remove('mo-lock'); clearInterval(heroT); try { if (GLH) { GLH = false; W.LRGL && LRGL.hold(false); } } catch (e) { } } return nv.apply(this, arguments); }; w.__mo = 1; W.navigateTo = w; }
     }
     hook();
     if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', hook); else setTimeout(hook, 0);
@@ -489,7 +506,7 @@
         if (!x) return false;
         showDetail(x.i); await det(x.i).catch(() => { }); play(x.i); return true;
     }
-    W.MO = { open, close, play, info: showDetail, playByName, _load: load };
+    W.MO = { open, close, play: (id, si, ei) => { open(); return play(id, si, ei); }, info: (id) => { open(); showDetail(id); }, playByName, _load: load };
 
     /* ---------- styles ---------- */
     function css() {
