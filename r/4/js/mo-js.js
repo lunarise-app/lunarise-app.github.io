@@ -65,7 +65,24 @@
     const inList = (id) => myList().indexOf(id) >= 0;
     function toggleList(id) { let L = myList(); if (L.indexOf(id) >= 0) { L = L.filter((x) => x !== id); toast('Removed from My List'); } else { L.unshift(id); toast('Added to My List'); } LSs(KL, L.slice(0, 300)); }
     const hist = () => LSg(KH, {});      // id -> { t: last time, e: [season index, episode index], w: { 's:e': 1 } }
-    function mark(id, si, ei) { const H = hist(); const h = H[id] || { w: {} }; h.t = Date.now(); if (si != null) { h.e = [si, ei]; h.w[si + ':' + ei] = 1; } H[id] = h; const keys = Object.keys(H).sort((a, b) => H[b].t - H[a].t); keys.slice(80).forEach((k) => delete H[k]); LSs(KH, H); }
+    function mark(id, si, ei) { const H = hist(); const h = H[id] || { w: {}, f: {} }; if (!h.f) { h.f = Object.assign({}, h.w || {}); if (h.e) delete h.f[h.e[0] + ':' + h.e[1]]; } h.t = Date.now(); if (si != null) { h.e = [si, ei]; h.w[si + ':' + ei] = 1; } H[id] = h; const keys = Object.keys(H).sort((a, b) => H[b].t - H[a].t); keys.slice(80).forEach((k) => delete H[k]); LSs(KH, H); }
+    /* where the viewer stopped: h.p['s:e' | 'm'] = [seconds, duration]; h.f = finished */
+    const pkey = (si, ei) => si == null ? 'm' : si + ':' + ei;
+    function posOf(id, k) { const h = hist()[id]; return h && h.p && h.p[k] ? h.p[k] : null; }
+    function done(h, k) { return !!(h && h.f && h.f[k]); }
+    function leftMin(r, mins) { const d = (r && r[1]) || (mins || 0) * 60; return r && d ? Math.max(1, Math.ceil((d - r[0]) / 60)) : 0; }
+    function pct(r, mins) { const d = (r && r[1]) || (mins || 0) * 60; return r && d ? Math.max(3, Math.min(97, Math.round(r[0] / d * 100))) : 0; }
+    const clock = (t) => { t = Math.floor(t); const h = Math.floor(t / 3600), m = Math.floor(t / 60) % 60, s = t % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(s).padStart(2, '0'); };
+    let POS = null, posT = 0, RES = 0;
+    function savePos(force) {
+        if (!POS || !(POS.t > 0)) return; const now = Date.now(); if (!force && now - posT < 4000) return; posT = now;
+        const H = hist(), h = H[POS.id]; if (!h) return; h.p = h.p || {}; h.f = h.f || {};
+        const d = POS.d || 0;
+        if (d > 60 && (POS.t / d > .95 || d - POS.t < 25)) { delete h.p[POS.k]; h.f[POS.k] = 1; }
+        else if (POS.t > 10) { h.p[POS.k] = [Math.floor(POS.t), Math.floor(d)]; delete h.f[POS.k]; }
+        h.t = now; LSs(KH, H);
+    }
+    function onPos(t, d) { if (!POS || !(t >= 0)) return; if (t > 0) POS.t = t; if (d > 0) POS.d = d; savePos(); }
 
     /* ---------- the app frame ---------- */
     const TABS = [['home', 'Home'], ['movies', 'Movies'], ['series', 'Series'], ['kids', 'Kids'], ['anime', 'Anime'], ['docs', 'Documentaries'], ['classics', 'Classics'], ['sport', 'Sport']];
@@ -155,9 +172,9 @@
     function heroPick(f, salt) { const L = pick((x) => f(x) && isT(x.b) && isT(x.p) && x.v >= 20, 40); return shuffleDay(L, salt).slice(0, 6); }
     function continueRow() {
         const H = hist(); const L = Object.keys(H).sort((a, b) => H[b].t - H[a].t).map((id) => BY[id]).filter(Boolean).slice(0, 20);
-        return L.length ? { t: 'Continue watching', ic: 'fa-clock-rotate-left', L, wide: 1, cont: 1 } : null;
+        return L.length ? { t: 'Continue watching', ic: 'fa-clock-rotate-left', L, wide: 1, cont: 1, min: 1 } : null;
     }
-    function listRow() { const L = myList().map((id) => BY[id]).filter(Boolean); return L.length ? { t: 'My List', ic: 'fa-bookmark', L } : null; }
+    function listRow() { const L = myList().map((id) => BY[id]).filter(Boolean); return L.length ? { t: 'My List', ic: 'fa-bookmark', L, min: 1 } : null; }
     function pageOf(t) {
         const R = [];
         const add = (r) => { if (r && r.L && r.L.length >= (r.min || 4)) R.push(r); };
@@ -262,9 +279,10 @@
         if (!wide && !isT(x.p)) { const u = E(pic(x.p, 'mid')); return `<button type="button" class="mo-c${x.k === 's' ? ' stk' : ''}" data-a="info" data-i="${E(x.i)}" aria-label="${E(x.n)}"><span class="mo-ph gen"><img class="bg" src="${u}" alt="" loading="lazy" decoding="async" onerror="__moImg(this)"><img class="fg" src="${u}" alt="" loading="lazy" decoding="async"><b class="mo-gt">${E(x.n)}</b><small class="mo-gs">${x.y || ''}${x.k === 's' ? ' · ' + x.d + ' episodes' : x.d ? ' · ' + hm(x.d) : ''}</small>${x.k === 's' ? `<em class="mo-tag">${x.d} ep</em>` : ''}</span></button>`; }
         const h = o.cont ? hist()[x.i] : null;
         let sub = '';
-        if (h && x.k === 's' && h.e) sub = `<small class="mo-cs">S${h.e[0] + 1}:E${h.e[1] + 1}</small>`;
+        let bar = '';
+        if (h) { const k = x.k === 's' ? (h.e ? pkey(h.e[0], h.e[1]) : '') : 'm', r = k && h.p && h.p[k]; if (r) bar = `<u class="mo-cb"><s style="width:${pct(r, x.k === 's' ? 0 : x.d)}%"></s></u>`; if (x.k === 's' && h.e) sub = `<small class="mo-cs">S${h.e[0] + 1}:E${h.e[1] + 1}${r && leftMin(r) ? ' · ' + leftMin(r) + 'm left' : ''}</small>`; else if (r) sub = `<small class="mo-cs">${leftMin(r, x.d)}m left</small>`; }
         const rt = !wide && x.r >= 10 && x.v >= 20 ? `<span class="mo-rt"><i class="fa-solid fa-star"></i>${(x.r / 10).toFixed(1)}</span>` : '';
-        return `<button type="button" class="mo-c${wide ? ' w' : ''}${x.k === 's' && !wide ? ' stk' : ''}" data-a="info" data-i="${E(x.i)}" aria-label="${E(x.n)}">${o.rank ? `<span class="mo-rk" aria-hidden="true">${o.rank}</span>` : ''}<span class="mo-ph"><img src="${E(wide ? pic(isT(x.b) ? x.b : x.p, isT(x.b) ? 'w500' : 'm') : pic(x.p, 'w342'))}" alt="" loading="lazy" decoding="async" onerror="__moImg(this)"><b class="mo-pn">${E(x.n)}</b>${x.k === 's' ? `<em class="mo-tag">${x.d} ep</em>` : ''}${rt}</span>${wide || o.cont ? `<span class="mo-cx"><b>${E(x.n)}</b>${sub || `<small>${x.y || ''}${x.k === 's' ? ' · ' + x.d + ' ep' : x.d ? ' · ' + hm(x.d) : ''}</small>`}</span>` : ''}</button>`;
+        return `<button type="button" class="mo-c${wide ? ' w' : ''}${x.k === 's' && !wide ? ' stk' : ''}" data-a="info" data-i="${E(x.i)}" aria-label="${E(x.n)}">${o.rank ? `<span class="mo-rk" aria-hidden="true">${o.rank}</span>` : ''}<span class="mo-ph"><img src="${E(wide ? pic(isT(x.b) ? x.b : x.p, isT(x.b) ? 'w500' : 'm') : pic(x.p, 'w342'))}" alt="" loading="lazy" decoding="async" onerror="__moImg(this)"><b class="mo-pn">${E(x.n)}</b>${x.k === 's' ? `<em class="mo-tag">${x.d} ep</em>` : ''}${rt}${bar}</span>${wide || o.cont ? `<span class="mo-cx"><b>${E(x.n)}</b>${sub || `<small>${x.y || ''}${x.k === 's' ? ' · ' + x.d + ' ep' : x.d ? ' · ' + hm(x.d) : ''}</small>`}</span>` : ''}</button>`;
     }
     function rowHtml(R) {
         const cards = R.top ? R.L.map((x, k) => card(x, { rank: k + 1 })).join('') : R.L.map((x) => card(x, { wide: R.wide, cont: R.cont })).join('');
@@ -350,12 +368,14 @@
         const ready = !!d; d = d || {};
         const SS = x.k === 's' ? epsHere(d) : [];
         let playLbl = 'Play', nx = null;
-        if (x.k === 's' && ready) { nx = nextEp(x, d); const h = hist()[x.i]; if (h && h.e && nx) playLbl = `Continue S${nx[0] + 1}:E${nx[1] + 1}`; else if (nx) playLbl = 'Play S1:E1'; }
+        let mprog = '';
+        if (x.k === 's' && ready) { nx = nextEp(x, d); const h = hist()[x.i]; if (h && h.e && nx) playLbl = `${posOf(x.i, pkey(nx[0], nx[1])) ? 'Resume' : 'Play'} S${nx[0] + 1}:E${nx[1] + 1}`; else if (nx) playLbl = 'Play S1:E1'; }
+        if (x.k !== 's') { const r = posOf(x.i, 'm'); if (r) { playLbl = 'Resume'; mprog = `<div class="mo-prog"><u><s style="width:${pct(r, x.d)}%"></s></u><span>${leftMin(r, x.d)}m left</span></div>`; } }
         const cast = (d.ca || []).filter((c) => c[0]);
         const sim = similar(x);
         let h = `<div class="mo-dhero"><img src="${E(pic(isT(x.b) ? x.b : x.p, isT(x.b) ? 'w1280' : 'big'))}" alt="" decoding="async" onerror="__moImg(this)"><button type="button" class="mo-ib mo-dx" data-a="dclose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div>
             <div class="mo-dbody"><div class="mo-dtop">${isT(x.p) ? `<img class="mo-dpost" src="${E(pic(x.p, 'w342'))}" alt="" decoding="async">` : ''}<div class="mo-dti"><h2>${E(x.n)}</h2>${d.tg ? `<p class="mo-tg">${E(d.tg)}</p>` : ''}<div class="mo-meta">${metaHtml(x, 1)}${x.k === 's' && SS.length ? `<i class="mo-sep"></i><span>${SS.length} season${SS.length === 1 ? '' : 's'}</span>` : ''}</div></div></div>
-            <div class="mo-acts"><button type="button" class="mo-btn pri big" data-a="play" data-i="${E(x.i)}" ${ready ? '' : 'disabled'}><i class="fa-solid fa-play"></i>${playLbl}</button>${d.tr ? `<button type="button" class="mo-btn" data-a="trailer" data-i="${E(x.i)}"><i class="fa-solid fa-clapperboard"></i>Trailer</button>` : ''}<button type="button" class="mo-btn ic${inList(x.i) ? ' on' : ''}" data-a="list" data-i="${E(x.i)}" aria-pressed="${inList(x.i)}" aria-label="${inList(x.i) ? 'Remove from' : 'Add to'} My List"><i class="fa-solid ${inList(x.i) ? 'fa-check' : 'fa-plus'}"></i></button><button type="button" class="mo-btn ic" data-a="share" data-i="${E(x.i)}" aria-label="Share"><i class="fa-solid fa-share-nodes"></i></button></div>`;
+            <div class="mo-acts"><button type="button" class="mo-btn pri big" data-a="play" data-i="${E(x.i)}" ${ready ? '' : 'disabled'}><i class="fa-solid fa-play"></i>${playLbl}</button>${d.tr ? `<button type="button" class="mo-btn" data-a="trailer" data-i="${E(x.i)}"><i class="fa-solid fa-clapperboard"></i>Trailer</button>` : ''}<button type="button" class="mo-btn ic${inList(x.i) ? ' on' : ''}" data-a="list" data-i="${E(x.i)}" aria-pressed="${inList(x.i)}" aria-label="${inList(x.i) ? 'Remove from' : 'Add to'} My List"><i class="fa-solid ${inList(x.i) ? 'fa-check' : 'fa-plus'}"></i></button><button type="button" class="mo-btn ic" data-a="share" data-i="${E(x.i)}" aria-label="Share"><i class="fa-solid fa-share-nodes"></i></button></div>${mprog}`;
         if (!ready) h += '<p class="mo-ov sk"></p><p class="mo-ov sk s"></p>';
         else if (d.ov) h += `<div class="mo-ovw${d.ov.length > 240 ? ' clamp' : ''}"><p class="mo-ov">${E(d.ov)}</p>${d.ov.length > 240 ? '<button type="button" class="mo-more" data-a="more">More</button>' : ''}</div>`;
         const facts = [];
@@ -381,8 +401,8 @@
     }
     function upNextHtml(x, SS, nx) {
         if (!nx || !SS[nx[0]] || !SS[nx[0]][1][nx[1]]) return '';
-        const e = SS[nx[0]][1][nx[1]], h = hist()[x.i], resume = !!(h && h.e);
-        return `<button type="button" class="mo-up" data-a="ep" data-s="${nx[0]}" data-e="${nx[1]}"><span class="mo-upt"><img src="${E(vThumb(e[0]).replace('mqdefault', 'hqdefault'))}" alt="" loading="lazy" decoding="async" onerror="__moImg(this)"><i class="fa-solid fa-play"></i></span><span class="mo-upx"><small>${resume ? 'Up next' : 'Start watching'}</small><b>S${nx[0] + 1}:E${nx[1] + 1} · ${E(e[1] || 'Episode ' + (nx[1] + 1))}</b><em>${e[2] ? hm(e[2]) : ''}</em></span></button>`;
+        const e = SS[nx[0]][1][nx[1]], h = hist()[x.i], resume = !!(h && h.e), r = posOf(x.i, pkey(nx[0], nx[1]));
+        return `<button type="button" class="mo-up" data-a="ep" data-s="${nx[0]}" data-e="${nx[1]}"><span class="mo-upt"><img src="${E(vThumb(e[0]).replace('mqdefault', 'hqdefault'))}" alt="" loading="lazy" decoding="async" onerror="__moImg(this)"><i class="fa-solid fa-play"></i>${r ? `<u><s style="width:${pct(r, e[2])}%"></s></u>` : ''}</span><span class="mo-upx"><small>${r ? 'Continue watching' : resume ? 'Up next' : 'Start watching'}</small><b>S${nx[0] + 1}:E${nx[1] + 1} · ${E(e[1] || 'Episode ' + (nx[1] + 1))}</b><em>${r ? `Stopped at ${clock(r[0])} · ${leftMin(r, e[2])}m left` : e[2] ? hm(e[2]) : ''}</em></span></button>`;
     }
     function episodesHtml(x, SS) {
         if (!SS.length) return '';
@@ -391,7 +411,8 @@
         const tabs = SS.length > 1 ? `<div class="mo-seas" role="tablist" aria-label="Seasons">${SS.map(([lab, L], k) => `<button type="button" role="tab" data-a="season" data-k="${k}" aria-selected="${k === si}" class="${k === si ? 'on' : ''}"><b>${E(seasonName(lab, k))}</b><small>${/^\d{4}$/.test(lab) ? lab + ' · ' : ''}${L.length} ep</small></button>`).join('')}</div>` : '';
         const L = SS[si][1];
         const idx = L.map((e, k) => k); if (CUR && CUR.rev) idx.reverse();
-        return `<div class="mo-eps"><div class="mo-eh"><h3>${SS.length > 1 ? L.length + ' episodes' : E(seasonName(SS[si][0], si))}</h3><button type="button" class="mo-sort" data-a="rev" aria-label="Change episode order"><i class="fa-solid fa-arrow-down-wide-short"></i>${CUR && CUR.rev ? 'Newest first' : 'Oldest first'}</button></div>${tabs}<ol class="mo-el">${idx.map((k) => { const e = L[k], seen = w[si + ':' + k]; return `<li><button type="button" class="mo-ep${seen ? ' seen' : ''}${k === cur ? ' cur' : ''}" data-a="ep" data-s="${si}" data-e="${k}"><span class="mo-enum">${k + 1}</span><span class="mo-et"><img src="${E(vThumb(e[0]))}" alt="" loading="lazy" decoding="async" onerror="__moImg(this)"><i class="fa-solid fa-play"></i>${e[2] ? `<em>${hm(e[2])}</em>` : ''}${seen ? '<u></u>' : ''}</span><span class="mo-ex"><b>${E(e[1] || 'Episode ' + (k + 1))}</b><small>${k === cur ? '<span class="mo-now">Watching</span>' : seen ? '<span class="mo-done"><i class="fa-solid fa-check"></i>Watched</span>' : ''}${e[5] ? new Date(e[5]).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : ''}</small></span></button></li>`; }).join('')}</ol></div>`;
+        return `<div class="mo-eps"><div class="mo-eh"><h3>${SS.length > 1 ? L.length + ' episodes' : E(seasonName(SS[si][0], si))}</h3><button type="button" class="mo-sort" data-a="rev" aria-label="Change episode order"><i class="fa-solid fa-arrow-down-wide-short"></i>${CUR && CUR.rev ? 'Newest first' : 'Oldest first'}</button></div>${tabs}<ol class="mo-el">${idx.map((k) => { const e = L[k], seen = w[si + ':' + k]; const ky = si + ':' + k, r = H.p && H.p[ky], fin = done(H, ky) || (seen && !r && k !== cur && !H.f);
+            return `<li><button type="button" class="mo-ep${fin ? ' seen' : ''}${k === cur ? ' cur' : ''}" data-a="ep" data-s="${si}" data-e="${k}"><span class="mo-enum">${k + 1}</span><span class="mo-et"><img src="${E(vThumb(e[0]))}" alt="" loading="lazy" decoding="async" onerror="__moImg(this)"><i class="fa-solid fa-play"></i>${e[2] ? `<em>${hm(e[2])}</em>` : ''}${r ? `<u><s style="width:${pct(r, e[2])}%"></s></u>` : fin ? '<u><s style="width:100%"></s></u>' : ''}</span><span class="mo-ex"><b>${E(e[1] || 'Episode ' + (k + 1))}</b><small>${k === cur && !fin ? '<span class="mo-now">Watching</span>' : ''}${r ? `<span class="mo-left">${leftMin(r, e[2])}m left</span>` : fin ? '<span class="mo-done"><i class="fa-solid fa-check"></i>Watched</span>' : ''}${e[5] ? new Date(e[5]).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : ''}</small></span></button></li>`; }).join('')}</ol></div>`;
     }
     function similar(x) {
         if (!rated(x) && x.k === 'm') return ALL.filter((y) => y !== x && y.c === x.c && y.ch === x.ch).slice(0, 9);
@@ -414,15 +435,17 @@
     }
     function stopPlayer(fromPop) {
         const p = $('#mv-play'); if (!p) return;
+        savePos(true); POS = null; RES = 0;
         NEXT = null; p.id = ''; p.classList.remove('open'); p.querySelectorAll('video').forEach((v) => { try { v.pause(); } catch (e) { } });
         p.querySelectorAll('iframe').forEach((f) => { try { f.remove(); } catch (e) { } });   /* removing (not blanking) keeps the back button history clean */
         setTimeout(() => p.remove(), 220);
         if (!fromPop) { depth = Math.max(0, depth - 1); history.back(); }
-        if (CUR && $('#mo-d', EL)) setTimeout(() => { if (CUR) { const d = $('#mo-d', EL), y = d.scrollTop; d.innerHTML = detailHtml(CUR.x, DET[CUR.x.i]); d.scrollTop = y; } }, 60);
+        if (CUR && $('#mo-d', EL)) setTimeout(() => { if (CUR) { const hh = hist()[CUR.x.i]; if (hh && hh.e) CUR.si = hh.e[0]; const d = $('#mo-d', EL), y = d.scrollTop; d.innerHTML = detailHtml(CUR.x, DET[CUR.x.i]); d.scrollTop = y; } }, 60);
     }
     const ytSrc = (id) => (W.CN2 && CN2.ytSrc) ? CN2.ytSrc(id) : 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0&modestbranding=1&playsinline=1&cc_load_policy=1&cc_lang_pref=en&hl=en';
     function playYT(id, title) {
-        const p = player(`<div class="mv-frame"><iframe src="${ytSrc(id)}" title="${E(title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`);
+        const st = RES > 0 ? '&start=' + Math.floor(RES) : ''; RES = 0;
+        const p = player(`<div class="mv-frame"><iframe src="${ytSrc(id)}${st}" title="${E(title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`);
         try { if (W.CN2) { CN2.begin(p, { k: 'yt', id, title }); CN2.ready(p); } } catch (e) { console.warn(e); }
     }
     async function iaSrc(id) {
@@ -453,14 +476,14 @@
             if (si == null) { const n = nextEp(x, d) || [0, 0]; si = n[0]; ei = n[1]; }
             const e = SS[si] && SS[si][1][ei]; if (!e) return;
             mark(id, si, ei);
+            { const k = pkey(si, ei), r = posOf(id, k); RES = r && r[0] > 15 ? r[0] : 0; POS = { id, k, t: RES, d: r ? r[1] : (e[2] || 0) * 60 }; }
             NEXT = ei + 1 < SS[si][1].length ? [id, si, ei + 1] : si + 1 < SS.length ? [id, si + 1, 0] : null;
             playVid(e[0], x.n + ' · S' + (si + 1) + ':E' + (ei + 1) + (e[1] ? ' · ' + e[1] : ''), vThumb(e[0]));
-            const pb = $('#mv-play');
-            if (pb && NEXT) pb.insertAdjacentHTML('beforeend', `<button type="button" class="mo-next" aria-label="Next episode"><span>Next episode</span><small>S${NEXT[1] + 1}:E${NEXT[2] + 1}</small><i class="fa-solid fa-forward-step"></i></button>`);
         } else {
             NEXT = null;
             const v = d.v; if (!v || !v[0]) { toast('This title cannot be played right now'); return; }
             mark(id);
+            { const r = posOf(id, 'm'); RES = r && r[0] > 15 ? r[0] : 0; POS = { id, k: 'm', t: RES, d: r ? r[1] : (x.d || 0) * 60 }; }
             playVid(v[0], x.n + (x.y ? ' (' + x.y + ')' : ''), pic(isT(x.b) ? x.b : x.p, isT(x.b) ? 'w1280' : 'mid'));
         }
     }
@@ -469,18 +492,25 @@
         const now = Date.now(); if (!NEXT || now - nextT < 3000) return; nextT = now;
         const old = $('#mv-play'); if (!old) return;
         const n = NEXT; NEXT = null;
-        { const H = hist(), h = H[n[0]]; if (h && h.e) { h.f = h.f || {}; h.f[h.e[0] + ':' + h.e[1]] = 1; LSs(KH, H); } }
+        { const H = hist(), h = H[n[0]]; if (h && h.e) { const k = h.e[0] + ':' + h.e[1]; h.f = h.f || {}; h.f[k] = 1; if (h.p) delete h.p[k]; LSs(KH, H); } POS = null; }
         old.id = ''; old.querySelectorAll('video').forEach((v) => { try { v.pause(); } catch (e) { } }); old.remove();
         KEEP = true; play(n[0], n[1], n[2]);
     }
     addEventListener('message', (e) => {
-        if (!NEXT || !/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin)) return;
+        if (!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin) || !$('#mv-play')) return;
+        { const fr = $('#mv-play iframe'); if (!fr || e.source !== fr.contentWindow) return; }   /* only the player on screen now */
         let d = e.data; if (typeof d === 'string') { try { d = JSON.parse(d); } catch (er) { return; } }
         if (!d) return;
-        if ((d.event === 'onStateChange' && d.info === 0) || (d.event === 'infoDelivery' && d.info && d.info.playerState === 0)) goNext();
+        if (d.event === 'infoDelivery' && d.info && typeof d.info.currentTime === 'number') onPos(d.info.currentTime, d.info.duration);
+        if ((d.event === 'onStateChange' && d.info === 0) || (d.event === 'infoDelivery' && d.info && d.info.playerState === 0)) {
+            if (NEXT) goNext(); else if (POS && POS.d) { POS.t = POS.d; savePos(true); }
+        }
     });
+    D.addEventListener('loadedmetadata', (e) => { const v = e.target; if (RES > 0 && v && v.closest && v.closest('#mv-play') && v.tagName === 'VIDEO') { try { v.currentTime = RES; } catch (er) { } RES = 0; } }, true);
+    D.addEventListener('timeupdate', (e) => { const v = e.target; if (POS && v && v.closest && v.closest('#mv-play')) onPos(v.currentTime, isFinite(v.duration) ? v.duration : 0); }, true);
+    D.addEventListener('ended', (e) => { if (e.target && e.target.closest && e.target.closest('#mv-play') && !NEXT && POS && POS.d) { POS.t = POS.d; savePos(true); } }, true);
     D.addEventListener('ended', (e) => { if (NEXT && e.target && e.target.closest && e.target.closest('#mv-play')) goNext(); }, true);
-    async function trailer(id) { NEXT = null; const x = BY[id]; const tk = ++TOK; let d; try { d = await det(id); } catch (e) { return; } if (tk !== TOK || !OPEN) return; if (d.tr) playYT(d.tr, x.n + ' · Trailer'); else toast('No trailer for this title'); }
+    async function trailer(id) { NEXT = null; POS = null; RES = 0; const x = BY[id]; const tk = ++TOK; let d; try { d = await det(id); } catch (e) { return; } if (tk !== TOK || !OPEN) return; if (d.tr) playYT(d.tr, x.n + ' · Trailer'); else toast('No trailer for this title'); }
 
     /* ---------- taps ---------- */
     function onClick(e) {
@@ -813,6 +843,12 @@ html.th-light #mo,html.light #mo{color-scheme:dark}
  .mo-c:hover .mo-ph{box-shadow:0 0 0 2px #c4b5fd}
  .mo-up:hover{box-shadow:inset 0 0 0 1px #c4b5fd}
 }
+.mo-et u,.mo-upt u,.mo-ph u.mo-cb,.mo-prog u{position:absolute;left:0;right:0;bottom:0;height:4px;background:#ffffff38;z-index:2;text-decoration:none}
+.mo-et u s,.mo-upt u s,.mo-ph u.mo-cb s,.mo-prog u s{display:block;height:100%;border-radius:0 2px 2px 0;background:var(--mo-g);text-decoration:none}
+.mo-prog{display:flex;align-items:center;gap:12px;margin-top:14px;font-size:13px;font-weight:600;color:#ffffffb0}
+.mo-prog u{position:relative;flex:1;max-width:260px;border-radius:3px;overflow:hidden}
+.mo-left{color:#c4b5fd;font-weight:700}
+.mo-ep.seen .mo-et img{opacity:.72}
 @media (prefers-reduced-motion:reduce){.mo-dots button.on::after{animation:none!important;transform:none}}`;
         D.head.appendChild(s);
     }
