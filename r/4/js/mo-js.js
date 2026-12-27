@@ -77,6 +77,7 @@
         EL = D.createElement('div'); EL.id = 'mo'; EL.setAttribute('role', 'dialog'); EL.setAttribute('aria-label', 'Movies');
         EL.innerHTML = `<header class="mo-top" id="mo-top">
             <button type="button" class="mo-ib mo-back" data-a="close" aria-label="Back to the app"><i class="fa-solid fa-chevron-left"></i></button>
+            <div class="mo-brand" aria-hidden="true"><span class="mo-logo"><i class="fa-solid fa-moon"></i></span><b>Luna</b><span>Cinema</span></div>
             <nav class="mo-tabs" id="mo-tabs" aria-label="Sections">${TABS.map(([k, n]) => `<button type="button" data-a="tab" data-t="${k}">${n}</button>`).join('')}</nav>
             <div class="mo-tr"><button type="button" class="mo-ib" data-a="search" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button><button type="button" class="mo-ib" data-a="mylist" aria-label="My List"><i class="fa-solid fa-bookmark"></i></button></div>
             <div class="mo-sbar" id="mo-sbar"><i class="fa-solid fa-magnifying-glass"></i><input id="mo-q" type="search" placeholder="Films, series, cartoons…" autocomplete="off" enterkeyhint="search" aria-label="Search titles"><button type="button" class="mo-ib" data-a="sclose" aria-label="Close search"><i class="fa-solid fa-xmark"></i></button></div>
@@ -226,7 +227,8 @@
     }
     function heroInner(x) {
         const d = DET[x.i] || {};
-        return `<div data-i="${E(x.i)}"><h2 class="mo-ht">${E(x.n)}</h2><div class="mo-meta">${metaHtml(x)}</div>${d.ov ? `<p class="mo-hov">${E(d.ov)}</p>` : '<p class="mo-hov sk"></p>'}
+        const gp = x.g.slice(0, 3).map((k) => GN[k]).filter(Boolean);
+        return `<div data-i="${E(x.i)}"><span class="mo-eb"><i></i>${x.k === 's' ? 'Series' : x.c === 'docs' ? 'Documentary' : 'Film'}</span><h2 class="mo-ht">${E(x.n)}</h2><div class="mo-meta">${metaHtml(x, 0, 1)}</div>${gp.length ? `<div class="mo-gp">${gp.map((g) => `<span>${E(g)}</span>`).join('')}</div>` : ''}${d.ov ? `<p class="mo-hov">${E(d.ov)}</p>` : '<p class="mo-hov sk"></p>'}
             <div class="mo-acts"><button type="button" class="mo-btn pri" data-a="play" data-i="${E(x.i)}"><i class="fa-solid fa-play"></i>Play</button>${d.tr ? `<button type="button" class="mo-btn" data-a="trailer" data-i="${E(x.i)}"><i class="fa-solid fa-clapperboard"></i>Trailer</button>` : ''}<button type="button" class="mo-btn ic" data-a="info" data-i="${E(x.i)}" aria-label="More about ${E(x.n)}"><i class="fa-solid fa-circle-info"></i></button></div></div>`;
     }
     function heroStart(L) {
@@ -239,16 +241,16 @@
         const L = S.page && S.page.hero; if (!L || !L.length) return;
         S.hero = (k + L.length) % L.length;
         $$('#mo-hero .mo-hs', EL).forEach((s, j) => s.classList.toggle('on', j === S.hero));
-        $$('#mo-hero .mo-dots button', EL).forEach((s, j) => s.classList.toggle('on', j === S.hero));
+        $$('#mo-hero .mo-dots button', EL).forEach((s, j) => { s.classList.remove('on'); if (j === S.hero) { void s.offsetWidth; s.classList.add('on'); } });
         const hc = $('#mo-hc', EL); if (hc) { hc.dataset.i = L[S.hero].i; hc.classList.remove('in'); void hc.offsetWidth; hc.innerHTML = heroInfo(L[S.hero]); hc.classList.add('in'); }
     }
-    function metaHtml(x, long) {
+    function metaHtml(x, long, noG) {
         const o = [];
         if (x.r) o.push(`<span class="mo-star"><i class="fa-solid fa-star"></i>${(x.r / 10).toFixed(1)}</span>`);
         if (x.y) o.push(`<span>${x.y}</span>`);
         if (x.k === 's') o.push(`<span>${x.d} episode${x.d === 1 ? '' : 's'}</span>`); else if (x.d) o.push(`<span>${hm(x.d)}</span>`);
         const g = x.g.slice(0, long ? 3 : 2).map((k) => GN[k]).filter(Boolean);
-        if (g.length) o.push(`<span>${E(g.join(' · '))}</span>`);
+        if (g.length && !noG) o.push(`<span>${E(g.join(' · '))}</span>`);
         o.push('<span class="mo-hd">HD</span>');
         return o.join('<i class="mo-sep"></i>');
     }
@@ -257,11 +259,12 @@
     function card(x, o) {
         o = o || {};
         const wide = o.wide || (!isT(x.p) && !o.grid);
-        if (!wide && !isT(x.p)) { const u = E(pic(x.p, 'mid')); return `<button type="button" class="mo-c" data-a="info" data-i="${E(x.i)}" aria-label="${E(x.n)}"><span class="mo-ph gen"><img class="bg" src="${u}" alt="" loading="lazy" decoding="async" onerror="__moImg(this)"><img class="fg" src="${u}" alt="" loading="lazy" decoding="async"><b class="mo-gt">${E(x.n)}</b><small class="mo-gs">${x.y || ''}${x.k === 's' ? ' · ' + x.d + ' episodes' : x.d ? ' · ' + hm(x.d) : ''}</small>${x.k === 's' ? '<em class="mo-tag">Series</em>' : ''}</span></button>`; }
+        if (!wide && !isT(x.p)) { const u = E(pic(x.p, 'mid')); return `<button type="button" class="mo-c${x.k === 's' ? ' stk' : ''}" data-a="info" data-i="${E(x.i)}" aria-label="${E(x.n)}"><span class="mo-ph gen"><img class="bg" src="${u}" alt="" loading="lazy" decoding="async" onerror="__moImg(this)"><img class="fg" src="${u}" alt="" loading="lazy" decoding="async"><b class="mo-gt">${E(x.n)}</b><small class="mo-gs">${x.y || ''}${x.k === 's' ? ' · ' + x.d + ' episodes' : x.d ? ' · ' + hm(x.d) : ''}</small>${x.k === 's' ? `<em class="mo-tag">${x.d} ep</em>` : ''}</span></button>`; }
         const h = o.cont ? hist()[x.i] : null;
         let sub = '';
         if (h && x.k === 's' && h.e) sub = `<small class="mo-cs">S${h.e[0] + 1}:E${h.e[1] + 1}</small>`;
-        return `<button type="button" class="mo-c${wide ? ' w' : ''}" data-a="info" data-i="${E(x.i)}" aria-label="${E(x.n)}">${o.rank ? `<span class="mo-rk" aria-hidden="true">${o.rank}</span>` : ''}<span class="mo-ph"><img src="${E(wide ? pic(isT(x.b) ? x.b : x.p, isT(x.b) ? 'w500' : 'm') : pic(x.p, 'w342'))}" alt="" loading="lazy" decoding="async" onerror="__moImg(this)"><b class="mo-pn">${E(x.n)}</b>${x.k === 's' ? '<em class="mo-tag">Series</em>' : ''}</span>${wide || o.cont ? `<span class="mo-cx"><b>${E(x.n)}</b>${sub || `<small>${x.y || ''}${x.k === 's' ? ' · ' + x.d + ' ep' : x.d ? ' · ' + hm(x.d) : ''}</small>`}</span>` : ''}</button>`;
+        const rt = !wide && x.r >= 10 && x.v >= 20 ? `<span class="mo-rt"><i class="fa-solid fa-star"></i>${(x.r / 10).toFixed(1)}</span>` : '';
+        return `<button type="button" class="mo-c${wide ? ' w' : ''}${x.k === 's' && !wide ? ' stk' : ''}" data-a="info" data-i="${E(x.i)}" aria-label="${E(x.n)}">${o.rank ? `<span class="mo-rk" aria-hidden="true">${o.rank}</span>` : ''}<span class="mo-ph"><img src="${E(wide ? pic(isT(x.b) ? x.b : x.p, isT(x.b) ? 'w500' : 'm') : pic(x.p, 'w342'))}" alt="" loading="lazy" decoding="async" onerror="__moImg(this)"><b class="mo-pn">${E(x.n)}</b>${x.k === 's' ? `<em class="mo-tag">${x.d} ep</em>` : ''}${rt}</span>${wide || o.cont ? `<span class="mo-cx"><b>${E(x.n)}</b>${sub || `<small>${x.y || ''}${x.k === 's' ? ' · ' + x.d + ' ep' : x.d ? ' · ' + hm(x.d) : ''}</small>`}</span>` : ''}</button>`;
     }
     function rowHtml(R) {
         const cards = R.top ? R.L.map((x, k) => card(x, { rank: k + 1 })).join('') : R.L.map((x) => card(x, { wide: R.wide, cont: R.cont })).join('');
@@ -320,7 +323,7 @@
     let CUR = null, TOK = 0;
     function showDetail(id) {
         const x = BY[id]; if (!x) return;
-        CUR = { x, si: 0 };
+        CUR = { x, si: 0, tab: x.k === 's' ? 'eps' : 'cast', rev: 0 };
         let p = $('#mo-d', EL);
         if (!p) { p = D.createElement('div'); p.id = 'mo-d'; p.className = 'mo-d'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-modal', 'true'); EL.appendChild(p); push('d'); requestAnimationFrame(() => p.classList.add('open')); }
         const h = hist()[id]; if (h && h.e) CUR.si = h.e[0];
@@ -354,26 +357,41 @@
             <div class="mo-dbody"><div class="mo-dtop">${isT(x.p) ? `<img class="mo-dpost" src="${E(pic(x.p, 'w342'))}" alt="" decoding="async">` : ''}<div class="mo-dti"><h2>${E(x.n)}</h2>${d.tg ? `<p class="mo-tg">${E(d.tg)}</p>` : ''}<div class="mo-meta">${metaHtml(x, 1)}${x.k === 's' && SS.length ? `<i class="mo-sep"></i><span>${SS.length} season${SS.length === 1 ? '' : 's'}</span>` : ''}</div></div></div>
             <div class="mo-acts"><button type="button" class="mo-btn pri big" data-a="play" data-i="${E(x.i)}" ${ready ? '' : 'disabled'}><i class="fa-solid fa-play"></i>${playLbl}</button>${d.tr ? `<button type="button" class="mo-btn" data-a="trailer" data-i="${E(x.i)}"><i class="fa-solid fa-clapperboard"></i>Trailer</button>` : ''}<button type="button" class="mo-btn ic${inList(x.i) ? ' on' : ''}" data-a="list" data-i="${E(x.i)}" aria-pressed="${inList(x.i)}" aria-label="${inList(x.i) ? 'Remove from' : 'Add to'} My List"><i class="fa-solid ${inList(x.i) ? 'fa-check' : 'fa-plus'}"></i></button><button type="button" class="mo-btn ic" data-a="share" data-i="${E(x.i)}" aria-label="Share"><i class="fa-solid fa-share-nodes"></i></button></div>`;
         if (!ready) h += '<p class="mo-ov sk"></p><p class="mo-ov sk s"></p>';
-        else if (d.ov) h += `<p class="mo-ov">${E(d.ov)}</p>`;
+        else if (d.ov) h += `<div class="mo-ovw${d.ov.length > 240 ? ' clamp' : ''}"><p class="mo-ov">${E(d.ov)}</p>${d.ov.length > 240 ? '<button type="button" class="mo-more" data-a="more">More</button>' : ''}</div>`;
         const facts = [];
-        if (cast.length) facts.push(['Starring', cast.slice(0, 4).map((c) => c[0]).join(', ')]);
+        if (cast.length) facts.push(['Starring', cast.slice(0, 3).map((c) => c[0]).join(', ')]);
         if (d.di) facts.push([x.k === 's' ? 'Created by' : 'Director', d.di]);
         if (d.co) facts.push(['Country', d.co]);
-        if (x.g.length) facts.push(['Genres', x.g.map((k) => GN[k]).filter(Boolean).join(', ')]);
+        if (d.la) facts.push(['Language', String(d.la).toUpperCase()]);
         if (facts.length) h += `<dl class="mo-facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${E(v)}</dd></div>`).join('')}</dl>`;
-        if (x.k === 's' && ready) h += episodesHtml(x, SS);
-        if (cast.length) h += `<div class="mo-sec"><h3>Cast</h3><div class="mo-cast">${cast.map((c) => `<div class="mo-pp"><span class="mo-pf">${c[2] ? `<img src="${IMG}w185${E(c[2])}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''}<i class="fa-solid fa-user"></i></span><b>${E(c[0])}</b>${c[1] ? `<small>${E(c[1])}</small>` : ''}</div>`).join('')}</div></div>`;
-        if (sim.length) h += `<div class="mo-sec"><h3>More like this</h3><div class="mo-grid sm">${sim.map((y) => card(y, { grid: 1 })).join('')}</div></div>`;
+        const tabs = [];
+        if (x.k === 's' && ready && SS.length) tabs.push(['eps', 'Episodes']);
+        if (cast.length) tabs.push(['cast', 'Cast']);
+        if (sim.length) tabs.push(['sim', 'More like this']);
+        if (tabs.length) {
+            let on = CUR ? CUR.tab : tabs[0][0];
+            if (!tabs.some((t) => t[0] === on)) { on = tabs[0][0]; if (CUR && ready) CUR.tab = on; }
+            h += `<div class="mo-dtabs" role="tablist">${tabs.map(([k, n]) => `<button type="button" role="tab" data-a="dtab" data-t="${k}" aria-selected="${k === on}" class="${k === on ? 'on' : ''}">${n}</button>`).join('')}</div>`;
+            if (x.k === 's' && ready && SS.length) h += `<div class="mo-pane" data-p="eps"${on === 'eps' ? '' : ' hidden'}>${upNextHtml(x, SS, nx)}${episodesHtml(x, SS)}</div>`;
+            if (cast.length) h += `<div class="mo-pane" data-p="cast"${on === 'cast' ? '' : ' hidden'}><div class="mo-cast">${cast.map((c) => `<div class="mo-pp"><span class="mo-pf">${c[2] ? `<img src="${IMG}w185${E(c[2])}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''}<i class="fa-solid fa-user"></i></span><b>${E(c[0])}</b>${c[1] ? `<small>${E(c[1])}</small>` : ''}</div>`).join('')}</div>${d.di ? `<p class="mo-crew"><span>${x.k === 's' ? 'Created by' : 'Directed by'}</span> ${E(d.di)}</p>` : ''}</div>`;
+            if (sim.length) h += `<div class="mo-pane" data-p="sim"${on === 'sim' ? '' : ' hidden'}><div class="mo-grid sm">${sim.map((y) => card(y, { grid: 1 })).join('')}</div></div>`;
+        }
         if (d.tm) h += `<p class="mo-src">Story and cast: TMDB</p>`;
         return h + '</div>';
+    }
+    function upNextHtml(x, SS, nx) {
+        if (!nx || !SS[nx[0]] || !SS[nx[0]][1][nx[1]]) return '';
+        const e = SS[nx[0]][1][nx[1]], h = hist()[x.i], resume = !!(h && h.e);
+        return `<button type="button" class="mo-up" data-a="ep" data-s="${nx[0]}" data-e="${nx[1]}"><span class="mo-upt"><img src="${E(vThumb(e[0]).replace('mqdefault', 'hqdefault'))}" alt="" loading="lazy" decoding="async" onerror="__moImg(this)"><i class="fa-solid fa-play"></i></span><span class="mo-upx"><small>${resume ? 'Up next' : 'Start watching'}</small><b>S${nx[0] + 1}:E${nx[1] + 1} · ${E(e[1] || 'Episode ' + (nx[1] + 1))}</b><em>${e[2] ? hm(e[2]) : ''}</em></span></button>`;
     }
     function episodesHtml(x, SS) {
         if (!SS.length) return '';
         const si = Math.min(CUR ? CUR.si : 0, SS.length - 1); if (CUR) CUR.si = si;
-        const w = (hist()[x.i] || {}).w || {};
-        const tabs = SS.length > 1 ? `<div class="mo-seas" role="tablist" aria-label="Seasons">${SS.map(([lab, L], k) => `<button type="button" role="tab" data-a="season" data-k="${k}" aria-selected="${k === si}" class="${k === si ? 'on' : ''}">${E(seasonName(lab, k))}${/^\d{4}$/.test(lab) ? `<small>${lab}</small>` : ''}</button>`).join('')}</div>` : '';
+        const H = hist()[x.i] || {}, w = H.w || {}, cur = H.e && H.e[0] === si ? H.e[1] : -1;
+        const tabs = SS.length > 1 ? `<div class="mo-seas" role="tablist" aria-label="Seasons">${SS.map(([lab, L], k) => `<button type="button" role="tab" data-a="season" data-k="${k}" aria-selected="${k === si}" class="${k === si ? 'on' : ''}"><b>${E(seasonName(lab, k))}</b><small>${/^\d{4}$/.test(lab) ? lab + ' · ' : ''}${L.length} ep</small></button>`).join('')}</div>` : '';
         const L = SS[si][1];
-        return `<div class="mo-sec mo-eps"><div class="mo-eh"><h3>Episodes</h3><small>${L.length} in ${E(seasonName(SS[si][0], si))}</small></div>${tabs}<ol class="mo-el">${L.map((e, k) => `<li><button type="button" class="mo-ep${w[si + ':' + k] ? ' seen' : ''}" data-a="ep" data-s="${si}" data-e="${k}"><span class="mo-et"><img src="${E(vThumb(e[0]))}" alt="" loading="lazy" decoding="async" onerror="__moImg(this)"><i class="fa-solid fa-play"></i>${e[2] ? `<em>${hm(e[2])}</em>` : ''}${w[si + ':' + k] ? '<u></u>' : ''}</span><span class="mo-ex"><b><span class="mo-en">${k + 1}.</span> ${E(e[1] || 'Episode ' + (k + 1))}</b><small>${e[5] ? new Date(e[5]).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : ''}</small></span></button></li>`).join('')}</ol></div>`;
+        const idx = L.map((e, k) => k); if (CUR && CUR.rev) idx.reverse();
+        return `<div class="mo-eps"><div class="mo-eh"><h3>${SS.length > 1 ? L.length + ' episodes' : E(seasonName(SS[si][0], si))}</h3><button type="button" class="mo-sort" data-a="rev" aria-label="Change episode order"><i class="fa-solid fa-arrow-down-wide-short"></i>${CUR && CUR.rev ? 'Newest first' : 'Oldest first'}</button></div>${tabs}<ol class="mo-el">${idx.map((k) => { const e = L[k], seen = w[si + ':' + k]; return `<li><button type="button" class="mo-ep${seen ? ' seen' : ''}${k === cur ? ' cur' : ''}" data-a="ep" data-s="${si}" data-e="${k}"><span class="mo-enum">${k + 1}</span><span class="mo-et"><img src="${E(vThumb(e[0]))}" alt="" loading="lazy" decoding="async" onerror="__moImg(this)"><i class="fa-solid fa-play"></i>${e[2] ? `<em>${hm(e[2])}</em>` : ''}${seen ? '<u></u>' : ''}</span><span class="mo-ex"><b>${E(e[1] || 'Episode ' + (k + 1))}</b><small>${k === cur ? '<span class="mo-now">Watching</span>' : seen ? '<span class="mo-done"><i class="fa-solid fa-check"></i>Watched</span>' : ''}${e[5] ? new Date(e[5]).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : ''}</small></span></button></li>`; }).join('')}</ol></div>`;
     }
     function similar(x) {
         if (!rated(x) && x.k === 'm') return ALL.filter((y) => y !== x && y.c === x.c && y.ch === x.ch).slice(0, 9);
@@ -482,6 +500,9 @@
             case 'trailer': trailer(id); break;
             case 'ep': if (CUR) play(CUR.x.i, +b.dataset.s, +b.dataset.e); break;
             case 'season': if (CUR) { CUR.si = +b.dataset.k; const sec = $('.mo-eps', EL); if (sec) sec.outerHTML = episodesHtml(CUR.x, epsHere(DET[CUR.x.i] || {})); const t = $('.mo-seas .on', EL); if (t) t.scrollIntoView({ inline: 'center', block: 'nearest' }); } break;
+            case 'dtab': if (CUR) { CUR.tab = b.dataset.t; $$('.mo-dtabs button', EL).forEach((z) => { const on = z === b; z.classList.toggle('on', on); z.setAttribute('aria-selected', on); }); $$('.mo-pane', EL).forEach((z) => { z.hidden = z.dataset.p !== CUR.tab; }); } break;
+            case 'rev': if (CUR) { CUR.rev = !CUR.rev; const sec = $('.mo-eps', EL); if (sec) sec.outerHTML = episodesHtml(CUR.x, epsHere(DET[CUR.x.i] || {})); } break;
+            case 'more': { const w = b.closest('.mo-ovw'); if (w) { w.classList.remove('clamp'); b.remove(); } break; }
             case 'list': toggleList(id); { const on = inList(id); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', (on ? 'Remove from' : 'Add to') + ' My List'); b.innerHTML = `<i class="fa-solid ${on ? 'fa-check' : 'fa-plus'}"></i>`; } break;
             case 'share': { const x = BY[id]; const t = x.n + (x.y ? ' (' + x.y + ')' : '') + ' on LunaRise Movies'; const u = location.origin + location.pathname.replace(/r\/\d+\/app\.html$/, 'app.html') + '#movies'; if (navigator.share) navigator.share({ title: x.n, text: t, url: u }).catch(() => { }); else { try { navigator.clipboard.writeText(t + ' ' + u); toast('Link copied'); } catch (er) { } } break; }
             case 'sort': S.grid.sort = b.dataset.s; $$('.mo-seg button', EL).forEach((z) => z.classList.toggle('on', z === b)); fillGrid(true); break;
@@ -701,7 +722,98 @@ html.mo-lock,html.mo-lock body{overflow:hidden!important}
  .mo-tabs button{padding:0 11px;font-size:13.5px}
 }
 html.th-light #mo,html.light #mo{color-scheme:dark}
-@media (prefers-reduced-motion:reduce){#mo *,#mo{animation:none!important;transition:none!important}.mo-hs img{transform:none!important}}`;
+@media (prefers-reduced-motion:reduce){#mo *,#mo{animation:none!important;transition:none!important}.mo-hs img{transform:none!important}}
+/* v2: Luna Cinema look */
+#mo{background:#07070b;--mo-g:linear-gradient(135deg,#a78bfa,#f472b6)}
+#mo::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(1100px 560px at 85% -10%,#7c3aed1f,transparent 60%),radial-gradient(900px 500px at -10% 110%,#db277712,transparent 60%)}
+.mo-top{flex-wrap:wrap;row-gap:4px;background:linear-gradient(#07070bf0,#07070b00)}
+#mo.solid .mo-top{background:#07070bd9}
+.mo-brand{display:flex;align-items:center;gap:6px;flex:none;margin:0 6px 0 2px;font-size:18px;letter-spacing:-.02em}
+.mo-logo{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:linear-gradient(135deg,#8b5cf6,#ec4899);font-size:12px;box-shadow:0 4px 14px #8b5cf655}
+.mo-brand b{font-weight:800}
+.mo-brand>span:last-child{font-weight:500;color:#ffffffb0}
+.mo-tabs button{position:relative}
+.mo-tabs button.on{background:#ffffff1f!important;color:#fff!important;box-shadow:inset 0 0 0 1px #ffffff24}
+.mo-tabs button.on::after{content:"";position:absolute;left:50%;bottom:3px;width:14px;height:2px;margin-left:-7px;border-radius:2px;background:var(--mo-g)}
+#mo.srch .mo-brand{display:none}
+.mo-eb{display:inline-flex;align-items:center;gap:8px;margin-bottom:10px;font-size:11.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+.mo-eb i{width:18px;height:3px;border-radius:3px;background:var(--mo-g)}
+.mo-gp{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.mo-gp span{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:#ffffff1a;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px #ffffff1f}
+.mo-btn{border-radius:12px;box-shadow:inset 0 0 0 1px #ffffff1a}
+.mo-btn.pri{background:#fff!important;color:#07070b!important;box-shadow:0 10px 30px #a78bfa38}
+.mo-btn.ic{border-radius:50%}
+.mo-dots button{position:relative;overflow:hidden;width:20px;height:4px;border-radius:4px;background:#ffffff33!important;transition:width .3s}
+.mo-dots button.on{width:40px;background:#ffffff33!important}
+.mo-dots button.on::after{content:"";position:absolute;inset:0;transform-origin:left;background:#fff;animation:moDot 8s linear forwards}
+@keyframes moDot{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.mo-rh h3::before{content:"";flex:none;width:4px;height:.95em;border-radius:2px;background:var(--mo-g)}
+.mo-sc{padding-top:14px}
+.mo-row{margin-top:16px}
+.mo-ph{border-radius:12px}
+.mo-rt{position:absolute;right:6px;bottom:6px;display:flex;align-items:center;gap:3px;padding:2px 6px;border-radius:6px;font-size:11px;font-weight:800;background:#07070bb8;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font-variant-numeric:tabular-nums}
+.mo-rt i{color:#fbbf24;font-size:9px}
+.mo-tag{top:auto!important;bottom:6px;background:linear-gradient(135deg,#8b5cf6,#ec4899);text-transform:none;letter-spacing:0;font-size:10.5px}
+.mo-c.stk::before,.mo-c.stk::after{content:"";position:absolute;z-index:0;left:7%;right:7%;top:-5px;height:24px;border-radius:10px 10px 0 0;background:#ffffff26}
+.mo-c.stk::after{left:14%;right:14%;top:-10px;background:#ffffff12}
+.mo-c .mo-ph{z-index:1}
+.mo-grid{row-gap:20px}
+.mo-d{background:#07070b}
+.mo-ovw.clamp .mo-ov{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.mo-more{margin-top:4px;padding:4px 0;font-size:14px;font-weight:700;color:#c4b5fd!important}
+.mo-facts dt{min-width:96px}
+.mo-dtabs{position:sticky;top:0;z-index:3;display:flex;gap:24px;margin:26px calc(var(--mo-pad) * -1) 18px;padding:env(safe-area-inset-top) var(--mo-pad) 0;overflow-x:auto;scrollbar-width:none;background:#07070bf2;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 -1px 0 #ffffff14}
+.mo-dtabs::-webkit-scrollbar{display:none}
+.mo-dtabs button{position:relative;flex:none;height:50px;font-size:15px;font-weight:700;color:#ffffff7a!important;white-space:nowrap;transition:color .2s}
+.mo-dtabs button.on{color:#fff!important}
+.mo-dtabs button.on::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--mo-g)}
+.mo-pane[hidden]{display:none}
+.mo-up{width:100%;display:flex;align-items:center;gap:14px;margin-bottom:22px;padding:10px;text-align:left;border-radius:18px;background:linear-gradient(135deg,#8b5cf61f,#ec48991a)!important;box-shadow:inset 0 0 0 1px #a78bfa40;transition:transform .15s}
+.mo-up:active{transform:scale(.98)}
+.mo-upt{position:relative;flex:none;width:clamp(140px,40vw,260px);aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#1a1a22}
+.mo-upt img{width:100%;height:100%;object-fit:cover}
+.mo-upt i{position:absolute;inset:0;margin:auto;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#fff;color:#07070b;font-size:15px;padding-left:3px;box-shadow:0 6px 18px #0008}
+.mo-upx{min-width:0;display:flex;flex-direction:column;gap:4px}
+.mo-upx small{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#c4b5fd}
+.mo-upx b{font-size:16px;font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mo-upx em{font-style:normal;font-size:12.5px;color:#ffffff80}
+.mo-eh{align-items:center;margin-bottom:12px}
+.mo-eh h3{margin:0;font-size:20px}
+.mo-sort{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border-radius:999px;font-size:12.5px;font-weight:650;color:#ffffffc8!important;box-shadow:inset 0 0 0 1px #ffffff2a}
+.mo-seas{margin-bottom:14px}
+.mo-seas button{align-items:flex-start;min-height:50px;padding:7px 15px;border-radius:14px;background:#ffffff0d!important;box-shadow:inset 0 0 0 1px #ffffff1a;color:#fff!important}
+.mo-seas button b{font-size:14px;font-weight:700}
+.mo-seas button small{margin-top:3px;font-size:11px;opacity:.6}
+.mo-seas button.on{background:linear-gradient(135deg,#8b5cf6,#ec4899)!important;box-shadow:0 6px 20px #8b5cf645;color:#fff!important}
+.mo-seas button.on small{opacity:.85}
+.mo-el{gap:2px}
+.mo-ep{gap:12px;padding:10px 8px;border-radius:14px}
+.mo-enum{flex:none;width:28px;text-align:center;font-size:20px;font-weight:800;color:#ffffff4d;font-variant-numeric:tabular-nums}
+.mo-ep.cur{background:#a78bfa14!important;box-shadow:inset 0 0 0 1px #a78bfa55}
+.mo-ep.cur .mo-enum{color:#c4b5fd}
+.mo-et{border-radius:10px}
+.mo-et u{background:var(--mo-g)}
+.mo-ex small{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px}
+.mo-now{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#07070b;background:#c4b5fd;padding:1px 6px;border-radius:4px}
+.mo-done{color:#86efac;font-weight:600}
+.mo-done i{margin-right:4px;font-size:10px}
+.mo-crew{margin:16px 0 0;font-size:14px;color:#ffffffd0}
+.mo-crew span{color:#ffffff80}
+.mo-cast{flex-wrap:wrap;overflow:visible;margin:0;padding:0;gap:18px 12px}
+.mo-pp{width:calc((100% - 36px) / 4);max-width:110px}
+.mo-pf{width:min(76px,100%);height:auto;aspect-ratio:1}
+@media (max-width:719px){
+ .mo-tr{margin-left:auto}
+ .mo-tabs{order:3;flex:1 0 100%;margin:0 calc(var(--mo-pad) * -1);padding:0 var(--mo-pad);-webkit-mask:none;mask:none}
+ .mo-hero{min-height:540px}
+ .mo-enum{width:20px;font-size:16px}
+}
+@media (min-width:900px){
+ .mo-pp{width:110px}
+ .mo-c:hover .mo-ph{box-shadow:0 0 0 2px #c4b5fd}
+ .mo-up:hover{box-shadow:inset 0 0 0 1px #c4b5fd}
+}
+@media (prefers-reduced-motion:reduce){.mo-dots button.on::after{animation:none!important;transform:none}}`;
         D.head.appendChild(s);
     }
 })();
