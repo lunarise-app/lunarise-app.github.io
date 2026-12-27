@@ -354,7 +354,7 @@
         if (!DET[id]) det(id).then(() => { if (CUR && CUR.x === x) { const y = p.scrollTop; p.innerHTML = detailHtml(x, DET[id]); p.scrollTop = y; } }).catch(() => { if (CUR && CUR.x === x) { const b = $('.ms-db', p); if (b) b.insertAdjacentHTML('beforeend', '<p class="ms-err"><i class="fa-solid fa-wifi"></i> Could not load the details. Check your internet connection.</p>'); } });
         setTimeout(() => { const b = $('.ms-dx', p); if (b) b.focus({ preventScroll: true }); }, 30);
     }
-    function closeDetail(fromPop) { TOK++; const p = $('#ms-d', EL); if (!p) return; p.id = ''; p.classList.remove('open'); setTimeout(() => p.remove(), 300); CUR = null; if (!fromPop) { depth = Math.max(0, depth - 1); history.back(); } setTimeout(refresh, 320); }
+    function closeDetail(fromPop) { TOK++; const p = $('#ms-d', EL); if (!p) return; p.id = ''; p.style.pointerEvents = 'none'; p.classList.remove('open'); setTimeout(() => p.remove(), 300); CUR = null; if (!fromPop) { depth = Math.max(0, depth - 1); history.back(); } setTimeout(refresh, 320); }
     function epsHere(d) { return (d.s || []).map(([lab, L]) => [lab, L.filter((e) => okHere(e[3], e[4]))]).filter((s) => s[1].length); }
     function seasonName(lab, k) { return /^Season/.test(lab) ? lab : /^\d{4}$/.test(lab) ? 'Season ' + (k + 1) : lab; }
     function nextEp(x, d) {
@@ -462,7 +462,7 @@
     const ytSrc = (id) => (W.CN2 && CN2.ytSrc) ? CN2.ytSrc(id) : 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0&modestbranding=1&playsinline=1&cc_load_policy=1&cc_lang_pref=en&hl=en';
     function playYT(id, title) {
         const st = RES > 0 ? '&start=' + Math.floor(RES) : ''; RES = 0;
-        const p = player(`<div class="mv-frame"><iframe src="${ytSrc(id)}${st}" title="${E(title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`);
+        const p = player(`<div class="mv-frame"><iframe src="${E(ytSrc(id) + st)}" title="${E(title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`);
         try { if (W.CN2) { CN2.begin(p, { k: 'yt', id, title }); CN2.ready(p); } } catch (e) { console.warn(e); }
     }
     async function iaSrc(id) {
@@ -511,7 +511,7 @@
         const n = NEXT; NEXT = null;
         { const H = hist(), h = H[n[0]]; if (h && h.e) { const k = h.e[0] + ':' + h.e[1]; h.f = h.f || {}; h.f[k] = 1; if (h.p) delete h.p[k]; LSs(KH, H); } POS = null; }
         old.id = ''; old.querySelectorAll('video').forEach((v) => { try { v.pause(); } catch (e) { } }); old.remove();
-        KEEP = true; play(n[0], n[1], n[2]);
+        KEEP = true; Promise.resolve(play(n[0], n[1], n[2])).finally(() => { if (KEEP && !$('#mv-play')) { KEEP = false; depth = Math.max(0, depth - 1); history.back(); } });
     }
     addEventListener('message', (e) => {
         if (!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin) || !$('#mv-play')) return;
@@ -540,12 +540,13 @@
             case 'nav': {
                 const t = b.dataset.t, same = t === S.nav && !S.q.trim();
                 dropSearch();
+                if (same && t === 'browse' && S.mood) { goBrowse({}); break; }
                 if (same) { MAIN.scrollTo({ top: 0, behavior: RM() ? 'auto' : 'smooth' }); break; }
                 S.nav = t; if (t === 'browse') S.mood = ''; paint(); break;
             }
             case 'qclear': clearSearch(); $('#ms-q', EL).focus(); break;
             case 'info': showDetail(id); break;
-            case 'dclose': history.back(); break;
+            case 'dclose': if ($('#ms-d', EL)) history.back(); break;
             case 'play': case 'resume': play(id); break;
             case 'trailer': trailer(id); break;
             case 'ep': if (CUR) play(CUR.x.i, +b.dataset.s, +b.dataset.e); break;
@@ -576,13 +577,13 @@
 
     /* Luna (the voice helper) asks for a film by name */
     async function playByName(q) {
-        open(); await load(); const n = nm(q); if (!n) return false;
+        open(); await load(); if (!OPEN) return false; const n = nm(q); if (!n) return false;
         const L = ALL.filter((x) => x.s === n).concat(ALL.filter((x) => x.s.indexOf(n) === 0), ALL.filter((x) => n.split(' ').every((w) => x.s.indexOf(w) >= 0)));
         const x = L.sort((a, b) => (a.s === n ? -1 : 0) - (b.s === n ? -1 : 0) || byPop(a, b))[0];
         if (!x) return false;
         showDetail(x.i); await det(x.i).catch(() => { }); play(x.i); return true;
     }
-    W.MO = { open, close, play: (id, si, ei) => { open(); return play(id, si, ei); }, info: (id) => { open(); showDetail(id); }, playByName, _load: load };
+    W.MO = { open, close, play: async (id, si, ei) => { open(); try { await load(); } catch (e) { return; } if (OPEN) return play(id, si, ei); }, info: async (id) => { open(); try { await load(); } catch (e) { return; } if (OPEN) showDetail(id); }, playByName, _load: load };
 
     /* ---------- styles: warm ink, coral light, editorial serif titles ---------- */
     function css() {
@@ -594,11 +595,10 @@ html.mo-lock,html.mo-lock body{overflow:hidden!important}
  position:fixed;inset:0;z-index:3000;display:none;background:var(--ink);color:var(--tx);font:15px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 #mo.on{display:block;animation:msIn .32s cubic-bezier(.2,.8,.2,1)}
 @keyframes msIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-#mo button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-:where(#mo) button{padding:0;margin:0;min-height:0;box-shadow:none}
+:where(#mo) button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;padding:0;margin:0;min-height:0;box-shadow:none}
 #mo :focus-visible{outline:2px solid var(--a2);outline-offset:2px;border-radius:10px}
 #mo img{display:block}
-#mo h1,#mo h2,#mo h3{margin:0;font-weight:700;text-wrap:balance;color:var(--tx)}
+:where(#mo) :is(h1,h2,h3){margin:0;font-weight:700;text-wrap:balance;color:var(--tx)}
 .ms-main{position:absolute;inset:0 0 0 var(--rail);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none;padding:calc(76px + env(safe-area-inset-top)) 0 calc(var(--tab) + 28px)}
 #mo .ms-main::-webkit-scrollbar,#mo .ms-row::-webkit-scrollbar,#mo .ms-strip::-webkit-scrollbar,#mo .ms-chips::-webkit-scrollbar,#mo .ms-seas::-webkit-scrollbar,#mo .ms-cast::-webkit-scrollbar,#mo .ms-seg::-webkit-scrollbar,#mo .ms-d::-webkit-scrollbar{display:none}
 .ms-main:focus{outline:none}
