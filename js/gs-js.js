@@ -130,9 +130,55 @@
         return vs[0];
     }
     if (SP.ok) { try { speechSynthesis.onvoiceschanged = () => { SP.v = pickVoice(); }; SP.v = pickVoice(); } catch (e) { SP.ok = false; } }
+    /* ---------- Heart voice: every sentence the lessons read aloud is recorded ahead in one voice
+       (audio/hv/<2>/<key>.mp3, the same clips and keys the games use). The device voice reads only what was not recorded. ---------- */
+    const HVB = (/\/r\/\d+\//.test(location.pathname) ? '../../' : '') + 'audio/hv/';
+    function hvKey(t) {
+        const s = String(t == null ? '' : t).replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/\s+/g, ' ').trim().toLowerCase();
+        let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+        for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677); }
+        h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507); h1 ^= Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+        h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507); h2 ^= Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+        return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
+    }
+    const HVX = new Set(); let HA = null, HVT = 0, HVR = null;
+    /* phones allow sound only after a tap: the first tap inside this screen unlocks the clip player and the device voice */
+    function hvUnlock() {
+        if (HA) return;
+        try { HA = new Audio(); HA.preload = 'auto'; HA.src = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA='; const p = HA.play(); if (p && p.catch) p.catch(() => { }); } catch (e) { }
+        try { if (SP.ok && !speechSynthesis.speaking) { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } } catch (e) { }
+    }
+    D.addEventListener('pointerdown', (e) => { if (!HA && e.target && e.target.closest && e.target.closest('#gs')) hvUnlock(); }, { capture: true, passive: true });
+    /* resolves true when the clip played (or was stopped), false when there is no clip for this text */
+    function hvPlay(text, rate) {
+        const k = hvKey(text);
+        if (!k || HVX.has(k)) return Promise.resolve(false);
+        hvStop(); const my = ++HVT;
+        if (!HA) { HA = new Audio(); HA.preload = 'auto'; }
+        const a = HA;
+        return new Promise((res) => {
+            let done = false, wd = 0;
+            const fin = (v) => { if (done) return; done = true; clearTimeout(wd); a.onended = a.onerror = a.onpause = a.ontimeupdate = a.onplaying = null; if (HVR === fin) HVR = null; res(v); };
+            /* a load that stalls, or a clip that stops moving, gives up after 8 s; before any sound it falls back to the device voice */
+            const arm = () => { clearTimeout(wd); wd = setTimeout(() => { try { a.pause(); } catch (e) { } fin(a.currentTime > 0); }, 8000); };
+            HVR = fin; arm();
+            a.ontimeupdate = arm; a.onplaying = arm;
+            a.onended = () => fin(true);
+            a.onpause = () => { if (!a.ended && a.currentTime > 0) fin(true); };
+            a.onerror = () => { const er = a.error; if (er && er.code === 4 && navigator.onLine !== false) HVX.add(k); fin(my !== HVT); };
+            a.src = HVB + k.slice(0, 2) + '/' + k + '.mp3';
+            try { a.preservesPitch = true; a.playbackRate = rate || 1; a.defaultPlaybackRate = rate || 1; } catch (e) { }
+            const p = a.play(); if (p && p.catch) p.catch((e) => { if (e && e.name !== 'AbortError' && !(e.name === 'NotSupportedError')) fin(false); });
+        });
+    }
+    function hvStop() { HVT++; const r = HVR; HVR = null; if (r) r(true); if (HA) { try { HA.pause(); } catch (e) { } } }
     const words = (t) => String(t).split(/\s+/).filter(Boolean).length;
     /* speak one short text; resolves when done (with a watchdog, because some browsers never fire onend) */
     function say(text, rate, mute, pitch) {
+        if (text && !mute && !pitch) return hvPlay(text, rate).then((ok) => ok ? undefined : sayDev(text, rate));
+        return sayDev(text, rate, mute, pitch);
+    }
+    function sayDev(text, rate, mute, pitch) {
         return new Promise((res) => {
             const est = Math.max(1200, words(text) / (2.6 * (rate || 1)) * 1000 + 600);
             if (!SP.ok || mute || !text) { setTimeout(res, est); return; }
@@ -144,7 +190,7 @@
             } catch (e) { fin(); }
         });
     }
-    function hush() { try { SP.ok && speechSynthesis.cancel(); } catch (e) { } }
+    function hush() { hvStop(); try { SP.ok && speechSynthesis.cancel(); } catch (e) { } }
     const sentences = (t) => (String(t).match(/[^.!?]+[.!?]+["')\]]*|[^.!?]+$/g) || [String(t)]).map((x) => x.trim()).filter(Boolean);
     let SAYTOK = 0;
     async function sayAll(parts, onPart) { const tok = ++SAYTOK; hush(); for (let i = 0; i < parts.length; i++) { if (tok !== SAYTOK) return false; onPart && onPart(i); for (const s of sentences(parts[i])) { if (tok !== SAYTOK) return false; await say(s, SP.rate); } } if (tok === SAYTOK) onPart && onPart(-1); return true; }
@@ -182,6 +228,7 @@
     const TABBAR = [['home', 'Learn', 'fa-book-open'], ['practice', 'Practice', 'fa-pen-to-square'], ['tests', 'Tests', 'fa-list-check'], ['challenge', 'Challenge', 'fa-trophy'], ['shorts', 'Shorts', 'fa-bolt']];
     const ROOT = { home: 1, practice: 1, tests: 1, challenge: 1, shorts: 1 };
     const NOBAR = { topic: 1, run: 1, ex: 1, chrun: 1 };
+    let GLH = false;
     function open(id, tab) {
         css();
         if (!EL) {
@@ -196,7 +243,7 @@
                 '<nav class="g-bar" id="g-bar" aria-label="Grammar sections"><i class="g-lens" id="g-lens" aria-hidden="true"></i>' +
                 TABBAR.map((x) => '<button type="button" data-a="tabv" data-v="' + x[0] + '" aria-label="' + x[1] + '"><i class="fa-solid ' + x[2] + '"></i><span>' + x[1] + '</span></button>').join('') + '</nav>' +
                 '<div id="gs-sheet" class="g-sheet" hidden></div>';
-            D.body.appendChild(EL); D.documentElement.classList.add('gs-lock');
+            D.body.appendChild(EL); D.documentElement.classList.add('gs-lock'); /* the space background stops drawing behind this full screen and comes back on close */ try { if (W.LRGL && LRGL.hold && !GLH) { LRGL.hold(true); GLH = true; } } catch (e) { }
             EL.addEventListener('click', onClick); EL.addEventListener('input', onInput); EL.addEventListener('keydown', onKeyIn); EL.addEventListener('keydown', vKey);
             EL.addEventListener('pointerdown', onPress, { passive: true });
             $('#gs-main', EL).addEventListener('scroll', onScroll, { passive: true });
@@ -212,7 +259,7 @@
     function close() {
         if (!EL) return;
         stopAll();
-        EL.classList.remove('on'); D.documentElement.classList.remove('gs-lock');
+        EL.classList.remove('on'); D.documentElement.classList.remove('gs-lock'); try { if (GLH) { GLH = false; W.LRGL && LRGL.hold(false); } } catch (e) { }
         D.removeEventListener('keydown', onKey); removeEventListener('popstate', onPop);
         ['pointerup', 'pointercancel'].forEach((ev) => D.removeEventListener(ev, onRelease));
         const el = EL; EL = null; VIEW = null;
@@ -547,7 +594,7 @@
     /* ---------- Practice: fill the gap, spot the error, build the sentence ---------- */
     const EXM = [['gap', 'Fill the gap', 'fa-i-cursor', '#3ee6b4', 'Type the missing word'], ['fix', 'Spot the error', 'fa-magnifying-glass', '#ff8f6b', 'Correct or wrong? Decide fast'], ['build', 'Build the sentence', 'fa-cubes-stacked', '#6cb6ff', 'Put the words in order']];
     const EXN = { gap: 'Fill the gap', fix: 'Spot the error', build: 'Build the sentence' };
-    function gapItems(t) { return t.quiz.filter((q) => (String(q.q).match(/_{2,}/g) || []).length === 1 && /^[A-Za-z' -]+$/.test(q.o[q.a]) && words(q.o[q.a]) <= 4).map((q) => ({ k: 'gap', s: q.q, a: q.o[q.a], opts: q.o.slice(), why: q.why, tid: t.id, tt: t.title })); }
+    function gapItems(t) { return t.quiz.filter((q) => (String(q.q).match(/_{2,}/g) || []).length === 1 && /^[A-Za-z' -]+$/.test(q.o[q.a]) && words(q.o[q.a]) <= 4).map((q) => ({ k: 'gap', s: q.q, a: q.o[q.a], r: String(q.q).replace(/_{2,}/, q.o[q.a]), opts: q.o.slice(), why: q.why, tid: t.id, tt: t.title })); }
     function fixItems(t) { return t.mistakes.map((m) => { const ok = Math.random() < .45; return { k: 'fix', s: ok ? m.r : m.w, ok, r: m.r, w: m.w, why: m.why, tid: t.id, tt: t.title }; }); }
     function buildItems(t) { const E = t.examples; return E.pos.concat(E.neg, E.q).filter((s) => { const n = words(s); return n >= 4 && n <= 11; }).map((s) => ({ k: 'build', s, tid: t.id, tt: t.title })); }
     const MAKE = { gap: gapItems, fix: fixItems, build: buildItems };
@@ -598,7 +645,7 @@
             if (it.k === 'gap') ans = good ? '' : 'The answer is “' + esc(it.a) + '”';
             else if (it.k === 'fix') ans = it.ok ? (good ? 'Yes, this one is correct.' : 'This sentence was correct.') : 'Correct version: “' + esc(it.r) + '”';
             else ans = good ? '' : 'The sentence is: “' + esc(it.s) + '”';
-            h += '<div class="g-why ' + (good ? 'ok' : 'no') + '"><small>' + (good ? 'Correct!' : 'Not quite') + '</small>' + (ans ? '<p class="g-ans">' + ans + '</p>' : '') + (it.why ? X(it.why, '') : '') + (it.k === 'build' || (it.k === 'fix' && !it.ok) ? '<div class="g-ex g-exw">' + sayBtn(it.k === 'build' ? it.s : it.r) + '<span>Listen</span></div>' : '') + '</div>';
+            h += '<div class="g-why ' + (good ? 'ok' : 'no') + '"><small>' + (good ? 'Correct!' : 'Not quite') + '</small>' + (ans ? '<p class="g-ans">' + ans + '</p>' : '') + (it.why ? X(it.why, '') : '') + (it.k === 'build' || it.k === 'gap' || (it.k === 'fix' && !it.ok) ? '<div class="g-ex g-exw">' + sayBtn(it.k === 'build' ? it.s : it.r) + '<span>Listen</span></div>' : '') + '</div>';
             h += '<div class="g-fabw"><button type="button" class="g-fab" data-a="exnext">' + (EX.i + 1 < n ? 'Next task <i class="fa-solid fa-angles-right"></i>' : 'See my result <i class="fa-solid fa-flag-checkered"></i>') + '</button></div>';
         } else if (it.k !== 'fix') h += '<div class="g-fabw"><button type="button" class="g-fab" data-a="exchk"' + (it.k === 'build' && it.pool.length ? ' disabled' : '') + '><i class="fa-solid fa-check"></i> Check</button></div>';
         box.innerHTML = h; applyTr();
@@ -648,6 +695,8 @@
     let CR = null;
     function chStop() { if (CR) { CR.dead = true; clearInterval(CR.iv); } }
     V.challenge = () => {
+        /* warm up the first level while the learner reads this page */
+        idx().then((I) => { const band = chBand(1); shuffle(I.filter((t) => band.indexOf(t.level) >= 0)).slice(0, 4).forEach((t) => topic(t.id).catch(() => { })); }).catch(() => { });
         head('Challenge', 'Endless levels');
         const runs = (CH.runs || []).slice().sort((a, b) => b.s - a.s).slice(0, 10);
         let h = '<div class="gs-wrap">' + lt('Challenge', 'How far can you go? Levels never end, and they get harder.');
@@ -661,7 +710,7 @@
     function chFill() { if (!CR) return Promise.resolve(); if (!CR.filling) { const C0 = CR, L0 = CR.L; CR.filling = chFill1(C0, L0).finally(() => { C0.filling = null; }); } return CR.filling; }
     async function chFill1(C0, L0) {
         {
-            const I = await idx(), band = chBand(L0), ts = shuffle(I.filter((t) => band.indexOf(t.level) >= 0)).slice(0, 4);
+            const I = await idx(), band = chBand(L0), ts = shuffle(I.filter((t) => band.indexOf(t.level) >= 0)).sort((a, b) => (TC[b.id] ? 1 : 0) - (TC[a.id] ? 1 : 0)).slice(0, 4);
             const all = await Promise.all(ts.map((t) => topic(t.id).catch(() => null)));
             if (CR !== C0 || C0.L !== L0) return;
             all.forEach((t) => { if (!t) return; shuffle(t.quiz).slice(0, 4).forEach((q) => { const k = t.id + '|' + q.q; if (C0.used.has(k) || C0.pool.some((x) => x.k === k)) return; C0.pool.push(Object.assign({}, q, { tid: t.id, tt: t.title, lv: t.level, k })); }); });
@@ -750,7 +799,7 @@
         const load = (el) => { if (!el || el.dataset.ok) return; el.dataset.ok = '1'; topic(el.dataset.id).then((t) => { if (!el.isConnected) return; const b = el.querySelector('.g-shbody'); b.innerHTML = shBody(t, null); applyTr(); }).catch(() => { el.dataset.ok = ''; }); };
         const all = $$('.g-sh', m);
         if (!('IntersectionObserver' in W)) { all.slice(0, 4).forEach(load); return; }
-        SIO = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; const i = +e.target.dataset.i; for (let k = i; k < i + 3; k++) load(all[k]); if (e.intersectionRatio > .55) { all.forEach((x) => x.classList.toggle('cur', x === e.target)); S.shid = e.target.dataset.id; stopSay(); } }), { root: m, threshold: [.01, .6] });
+        SIO = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; const i = +e.target.dataset.i; for (let k = i; k < i + 3; k++) load(all[k]); if (e.intersectionRatio > .55 || (e.rootBounds && e.intersectionRect.height > e.rootBounds.height * .55)) { all.forEach((x) => x.classList.toggle('cur', x === e.target)); S.shid = e.target.dataset.id; stopSay(); } }), { root: m, threshold: [.01, .6] });
         const at = S.shid ? all.find((x) => x.dataset.id === S.shid) : null; if (at) { m.scrollTop = at.offsetTop; load(at); }
         all.forEach((el) => SIO.observe(el)); load(all[0]); load(all[1]);
     };
@@ -1093,7 +1142,7 @@
             case 'lang': langSheet(); break;
             case 'me': meSheet(); break;
             case 'shx': sheet(''); break;
-            case 'rate': SP.rate = +b.dataset.v; LSs('gs_rate', SP.rate); $$('[data-a="rate"]', EL).forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); }); say('This is the voice speed.', SP.rate); break;
+            case 'rate': SP.rate = +b.dataset.v; LSs('gs_rate', SP.rate); $$('[data-a="rate"]', EL).forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); }); stopSay(); if (typeof VP !== 'undefined' && VP && VP.on) vPause(); say('This is the voice speed.', SP.rate); break;
             case 'setlang': S.lang = b.dataset.l; LSs('gs_lang', S.lang); flag(); sheet(''); if (VIEW && VIEW.v === 'topic' && VIEW.a.tab === 'video') vStop(); if (VIEW && (VIEW.v === 'run' || VIEW.v === 'ex' || VIEW.v === 'chrun')) { $$('.gs-tl,.gs-trw', EL).forEach((x) => { if (x.classList.contains('gs-tl')) x.remove(); else x.classList.remove('gs-trw'); }); applyTr(); } else paint(); if (S.lang) toast('Translation: ' + LG(S.lang).n); break;
             case 'lv': S.lv = b.dataset.v; LSs('gs_lv', S.lv); SHO = null; paint(); break;
             case 'qclear': { const i = $('#gs-q', EL); if (i) { i.value = ''; i.focus(); } search(''); break; }
@@ -1359,7 +1408,7 @@ position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;col
 .g-pt b{font-size:16.5px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .g-pt em{font-style:normal;font-size:12.5px;color:rgba(255,255,255,.65)}
 .g-pw{position:absolute;right:-20px;top:-30px;width:160px;height:160px;border-radius:50%;border:22px solid rgba(255,255,255,.05);pointer-events:none}
-.g-tabs{position:sticky;top:0;z-index:4;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:16px -16px 14px;padding:8px 16px;background:linear-gradient(var(--bg) 70%,rgba(10,13,19,0))}
+.g-tabs{position:sticky;top:0;z-index:4;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:16px -16px 14px;padding:8px 16px;background:none}
 .g-tabs::-webkit-scrollbar{display:none}
 .g-tabs button{flex:none;display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 14px!important;border-radius:999px!important;background:var(--s1)!important;border:1px solid var(--hl)!important;font-size:13.5px;font-weight:650;color:#c3cad8}
 .g-tabs button i{font-size:12px}
@@ -1602,9 +1651,9 @@ position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;col
 .g-lvup p{color:var(--mu)}
 /* shorts */
 .g-main.snap{scroll-snap-type:y mandatory}
-.g-sh{position:relative;height:var(--shh,100%);scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;justify-content:flex-end;padding:12px 16px calc(env(safe-area-inset-bottom,0px) + 112px);overflow:hidden}
+.g-sh{position:relative;min-height:var(--shh,100%);scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;justify-content:flex-end;padding:12px 16px calc(env(safe-area-inset-bottom,0px) + 112px);overflow:clip}
 .g-sh::before{content:"";position:absolute;inset:0;background:radial-gradient(90% 60% at 80% 10%,color-mix(in srgb,var(--c) 30%,transparent),transparent 65%),radial-gradient(80% 60% at 0% 100%,color-mix(in srgb,var(--c) 16%,transparent),transparent 60%);pointer-events:none}
-.g-shin{position:relative;max-width:620px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:12px;max-height:100%;overflow-y:auto;scrollbar-width:none}
+.g-shin{position:relative;max-width:620px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:12px}
 .g-shin::-webkit-scrollbar{display:none}
 .g-shtop{display:flex;align-items:center;gap:8px}
 .g-shn{margin-left:auto;font-size:12px;color:var(--mu);font-variant-numeric:tabular-nums}
@@ -1664,6 +1713,9 @@ position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;col
 @media(min-width:900px){.gs-wrap{padding-left:24px;padding-right:24px}.g-lt{margin-top:14px}}
 .g-shbody>.g-shtrick{order:0}.g-shbody>.g-shact{order:1}.g-shbody>.g-fx{order:2;margin:0}.g-shbody>.g-ex{order:3}.g-shbody>.g-shq{order:4}
 @media(max-height:860px){.g-shbody>.g-fx{display:none}.g-shswipe{display:none}.g-sh h2{font-size:clamp(24px,6.6vw,34px)}.g-shbody{gap:10px}.g-sha{padding:8px 4px!important}}
+
+/* the app's tablet rule pads every <main>; the grammar screen is full-bleed */
+html #gs #gs-main{padding:0!important;max-width:none!important;margin:0!important;width:100%!important}
 /* video */
 .gsv{margin-top:6px}
 .gsv-stage{position:relative;aspect-ratio:16/10;border-radius:24px;overflow:hidden;background:#07061a;border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 70px -30px rgba(0,0,0,.95),0 0 0 1px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.08);isolation:isolate;color:#fff;-webkit-user-select:none;user-select:none}
