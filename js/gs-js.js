@@ -235,7 +235,7 @@
             RET = D.activeElement;
             EL = D.createElement('div'); EL.id = 'gs'; EL.setAttribute('role', 'dialog'); EL.setAttribute('aria-modal', 'true'); EL.setAttribute('aria-label', 'LunaRise Grammar');
             EL.innerHTML = '<div class="g-bg" aria-hidden="true"><i></i><i></i><i></i></div>' +
-                '<header class="g-top" id="g-top"><button type="button" class="g-ib" data-a="back" id="g-back" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>' +
+                '<header class="g-top" id="g-top"><button type="button" class="g-ib" data-a="back" id="g-back" aria-label="Back"><i class="fa-solid fa-chevron-left"></i></button>' +
                 '<div class="g-tt"><b id="gs-title">Grammar</b><span id="gs-sub"></span></div>' +
                 '<button type="button" class="g-lang" data-a="lang" aria-label="Translation language"><span id="gs-flag"></span><i class="fa-solid fa-chevron-down"></i></button>' +
                 '<button type="button" class="g-ib" data-a="me" aria-label="My progress"><i class="fa-solid fa-chart-simple"></i></button></header>' +
@@ -283,7 +283,7 @@
         EL.classList.toggle('nobar', !!NOBAR[v]);
         const m = $('#gs-main', EL); m.classList.toggle('snap', v === 'shorts');
         const t = $('#g-top', EL); t.classList.toggle('fx', !!NOBAR[v] && v !== 'topic'); t.classList.remove('sc');
-        const bk = $('#g-back', EL); bk.innerHTML = '<i class="fa-solid ' + (root ? 'fa-xmark' : 'fa-chevron-left') + '"></i>'; bk.setAttribute('aria-label', root ? 'Close grammar' : 'Back');
+        const bk = $('#g-back', EL); bk.setAttribute('aria-label', root ? 'Back to the app' : 'Back');
         const tabRoot = ROOT[v] ? v : (NAV.find((x) => ROOT[x.v]) || { v: 'home' }).v, k = TABBAR.findIndex((x) => x[0] === tabRoot);
         $$('#g-bar button', EL).forEach((b, i) => { b.classList.toggle('on', i === k); if (i === k) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
         const ln = $('#g-lens', EL); if (ln) ln.style.transform = 'translateX(' + (Math.max(0, k) * 100) + '%)';
@@ -1716,6 +1716,8 @@ position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;col
 
 /* the app's tablet rule pads every <main>; the grammar screen is full-bleed */
 html #gs #gs-main{padding:0!important;max-width:none!important;margin:0!important;width:100%!important}
+#gs #g-back{width:36px;height:36px;font-size:15px;background:rgba(255,255,255,.07)!important}
+#gs #g-back i{margin-left:-2px}
 /* video */
 .gsv{margin-top:6px}
 .gsv-stage{position:relative;aspect-ratio:16/10;border-radius:24px;overflow:hidden;background:#07061a;border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 70px -30px rgba(0,0,0,.95),0 0 0 1px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.08);isolation:isolate;color:#fff;-webkit-user-select:none;user-select:none}
