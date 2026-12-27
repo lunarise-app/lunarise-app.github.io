@@ -733,6 +733,7 @@ void main(){
     }
     async function waitFor(fn, ms) { const t0 = Date.now(); while (Date.now() - t0 < ms) { try { const r = fn(); if (r) return r; } catch (e) { } await sleep(250); } return null; }
     async function doMovie(title) {
+        try { if (window.MO && MO.playByName) return await MO.playByName(title); } catch (e) { return false; }
         try {
             navigateTo('movies'); await waitFor(() => window.MV && document.getElementById('mv-root') && document.querySelector('#mv-root *'), 6000); await sleep(700);
             const cats = ['movies', 'series', 'drama', 'cartoons', 'anime'];
