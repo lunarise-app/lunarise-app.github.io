@@ -6421,7 +6421,7 @@ html.ax-lock,html.ax-lock body{overflow:hidden}
 .mv-chn b{font-size:14px;font-weight:700}
 .mv-chn:active{transform:scale(.97)}
 
-/* v73: free full films */
+/* v73: film cards */
 .mv-fc{flex:none;width:236px;display:flex;flex-direction:column;gap:8px;padding:0;border:0;background:none;color:#f1f5f9;text-align:left;cursor:pointer}
 .mv-ft{position:relative;display:block;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#111827;box-shadow:0 10px 24px -14px rgba(0,0,0,.8)}
 .mv-ft img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
@@ -14759,7 +14759,7 @@ addEventListener('load',function(){setTimeout(function(){(window.requestIdleCall
 <!--bk:js--><script id="bk-js" src="js/bk-js.js?v=ab89517c0a"></script><!--/bk:js-->
 <!--gx:js--><script id="gx-js" src="js/gx-js.js?v=6b0612704c"></script><!--/gx:js--><script id="tz-js" src="js/tz-js.js?v=4e46605cc1"></script>
 <!--tu:js--><script id="tu-js" src="js/tu-js.js?v=67e33eccc8"></script><!--/tu:js-->
-<!--mv:js--><script id="mo-js" src="js/mo-js.js?v=f971bd3e18"></script><!--/mv:js-->
+<!--mv:js--><script id="mo-js" src="js/mo-js.js?v=714066a91c"></script><!--/mv:js-->
 <!--sg:js--><script id="sg-js">
 /* ===== Smooth guard: a device that cannot keep the full effects smooth gets Lite mode by itself (once) =====
    When the app has settled, frames are timed for a few seconds. If many come late while Lite mode is off, Lite mode
@@ -15062,7 +15062,7 @@ window.LRLP = (function () {
     }
     return { reg, btn, sync, syncAll, open, close, std, main, set: setMain };
 })();
-</script><script id="wf-js" src="js/wf-js.js?v=59970457d6"></script><script id="sx-js" src="js/sx-js.js?v=b7d93919e7"></script><script id="ml-js" src="js/ml-js.js?v=cca785c468"></script><script id="l3-js" src="js/l3-js.js?v=609b1db92e"></script><!--/hs:js-->
+</script><script id="wf-js" src="js/wf-js.js?v=59970457d6"></script><script id="sx-js" src="js/sx-js.js?v=b7d93919e7"></script><script id="ml-js" src="js/ml-js.js?v=cca785c468"></script><script id="l3-js" src="js/l3-js.js?v=2c3a39b46d"></script><!--/hs:js-->
 <!--cz:js--><script id="cz-js">
 /* ===== Chess Arena 2: a real wooden board, classic pieces, smooth sliding moves, drag or tap, wooden sounds =====
    The rules, engine, clocks, online play and Puzzle Rush stay as they were; this draws the board and takes the input. */
@@ -15703,7 +15703,7 @@ void main(){
             ['Find a partner: press once, we call someone online', 'Matches your level and a learner from another country', [true, true, true, true, true], 1],
             ['Math Sky Pop: a 3D animal friend for maths', 'Three friends, three levels, speech and music', [true, true, true, true, true], 1],
             ['Smart speed: the site checks your device', 'Full quality on new devices, light mode on old ones', [true, true, true, true, true], 1],
-            ['Free full movies, cartoons and anime', 'From official channels', [true, true, true, true, true], 0],
+            ['Movies, series, cartoons and anime', 'Watch right here, with smart subtitles', [true, true, true, true, true], 0],
             ['Live teachers on YouTube and Telegram', 'An alert when they go live', [true, true, true, true, true], 0]]],
         ['Extras', 'fa-star', [
             ['No ads, ever', '', [true, true, true, true, true], 0],
@@ -16123,7 +16123,7 @@ window.addEventListener('load',function(){full=true;later()});
 /* a new section on screen: check its headings */
 try{new MutationObserver(function(){later()}).observe(document.body,{attributes:true,attributeFilter:['data-view']})}catch(x){}
 })();</script><!--/v112:a11y-->
-<script id="lr-layout" src="js/lr-layout.js?v=8fa3bd858a"></script><script id="lcs-js" src="js/lcs-js.js?v=5f8cb3a886"></script><script id="mv2-js" src="js/mv2-js.js?v=259ef6dd74"></script><script id="adm4-js" src="js/adm4-js.js?v=e0af3d2456"></script><script id="adm4-promo">(function(){try{var m=/[?&]promo=([A-Za-z0-9_-]{4,24})/.exec(location.search);if(!m)return;var code=m[1].toUpperCase(),n=0;
+<script id="lr-layout" src="js/lr-layout.js?v=18abe81f96"></script><script id="lcs-js" src="js/lcs-js.js?v=5f8cb3a886"></script><script id="mv2-js" src="js/mv2-js.js?v=259ef6dd74"></script><script id="adm4-js" src="js/adm4-js.js?v=e0af3d2456"></script><script id="adm4-promo">(function(){try{var m=/[?&]promo=([A-Za-z0-9_-]{4,24})/.exec(location.search);if(!m)return;var code=m[1].toUpperCase(),n=0;
 var t=setInterval(function(){n++;if(n>120){clearInterval(t);return}
  var i=document.getElementById('promo-input');if(typeof window.openSubscriptionModal!=='function'||!i||document.querySelector('.onb-open,#onboarding:not(.hidden)'))return;
  clearInterval(t);try{window.openSubscriptionModal()}catch(e){}i.value=code;try{window.promoSay&&promoSay('Code '+code+' is ready. Tap Redeem.')}catch(e){}
