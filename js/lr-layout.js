@@ -178,11 +178,14 @@ function trk(){return D.querySelector('#lyt-hub .lyt-track')}
 function dashOn(){var v=D.getElementById('view-dashboard');return !!v&&!v.classList.contains('hidden')}
 function ctr(){var tr=trk();if(!tr)return null;var r=tr.getBoundingClientRect(),cx=r.left+r.width/2,bi=null,bd=1e9;Array.prototype.forEach.call(tr.children,function(c){var b=c.getBoundingClientRect(),d=Math.abs(b.left+b.width/2-cx);if(d<bd){bd=d;bi=c}});return bi}
 function navMark(){D.querySelectorAll('.nav-btn').forEach(function(b){var on=b.dataset.target==='dashboard';['bg-slate-800','text-white','border','border-slate-700'].forEach(function(k){b.classList.toggle(k,on)})})}
-var lastUser=0;['touchstart','wheel','pointerdown','keydown'].forEach(function(ev){addEventListener(ev,function(){lastUser=performance.now()},{passive:true,capture:true})});
-function keepPos(fn){var t0=performance.now(),tr=trk(),sl=tr?tr.scrollLeft:0,y=window.pageYOffset,sb=tr?tr.style.scrollBehavior:'';if(tr)tr.style.scrollBehavior='auto';try{fn()}finally{if(tr){tr.scrollLeft=sl;tr.style.scrollBehavior=sb}try{window.scrollTo({top:y,behavior:'instant'})}catch(e){window.scrollTo(0,y)}}
+var lastUser=0,lastWinSc=0,selfSc=0;['touchstart','touchmove','wheel','pointerdown','keydown'].forEach(function(ev){addEventListener(ev,function(){lastUser=performance.now()},{passive:true,capture:true})});
+/* a fling keeps the page moving after the finger lifts: that momentum counts as the learner's own scroll, so nothing may pull the page back while it runs */
+addEventListener('scroll',function(){var t=performance.now();if(t<selfSc)return;if(t-lastUser>200&&t-lastWinSc>160)return;lastWinSc=t;lastUser=t},{passive:true});
+function flinging(){return performance.now()-lastWinSc<160}
+function keepPos(fn){var t0=performance.now(),tr=trk(),sl=tr?tr.scrollLeft:0,y=window.pageYOffset,sb=tr?tr.style.scrollBehavior:'';if(tr)tr.style.scrollBehavior='auto';selfSc=t0+1e6;try{fn()}finally{if(tr){tr.scrollLeft=sl;tr.style.scrollBehavior=sb}if(Math.abs(window.pageYOffset-y)>1){try{window.scrollTo({top:y,behavior:'instant'})}catch(e){window.scrollTo(0,y)}}selfSc=performance.now()+80}
  /* a feature that grabs the keyboard or scrolls the page by itself must not move the learner */
  [40,160,420,900].forEach(function(d){setTimeout(function(){if(lastUser>t0)return;var a=D.activeElement;if(a&&a!==D.body&&a.closest&&a.closest('.lyt-stage')){try{a.blur()}catch(e){}}
-  if(Math.abs(window.pageYOffset-y)>2){try{window.scrollTo({top:y,behavior:'instant'})}catch(e){window.scrollTo(0,y)}}},d)})}
+  if(Math.abs(window.pageYOffset-y)>2){selfSc=performance.now()+80;try{window.scrollTo({top:y,behavior:'instant'})}catch(e){window.scrollTo(0,y)}}},d)})}
 function mount(c,id){var v=D.getElementById('view-'+id),st=c.querySelector('.lyt-stage');if(!v||!st)return;if(mnt[id]&&mnt[id].view===v&&v.parentNode===st)return;
  var ph=D.createComment('lyt-view:'+id);if(v.parentNode)v.parentNode.insertBefore(ph,v);st.appendChild(v);mnt[id]={card:c,view:v,ph:ph};c.classList.add('lyt-ready')}
 function unmount(id){var m=mnt[id];if(!m)return;delete mnt[id];try{m.view.classList.add('hidden');if(m.ph.parentNode)m.ph.parentNode.replaceChild(m.view,m.ph)}catch(e){}m.card.classList.remove('lyt-ready')}
@@ -216,7 +219,7 @@ function hookTrack(){var tr=trk();if(!tr||tr.__h)return;tr.__h=1;
  var hubEl=D.getElementById('lyt-hub')||tr.parentNode,scOn=false,touching=false,idleH=0;
  function calm(on){scOn=on}try{(hubEl||tr).classList.remove('lyt-sc')}catch(e){}var lastX=tr.scrollLeft;
  function later(){if(idleH){try{(window.cancelIdleCallback||clearTimeout)(idleH)}catch(e){}idleH=0}
-  var run=function(){idleH=0;if(touching||performance.now()-lastSc<90){hT=setTimeout(later,60);return}calm(false);settle();chipsOn()};
+  var run=function(){idleH=0;if(touching||performance.now()-lastSc<90||flinging()){hT=setTimeout(later,90);return}calm(false);settle();chipsOn()};
   idleH=setTimeout(run,0)}
  var SE='onscrollend' in window;function quick(){clearTimeout(hT);requestAnimationFrame(function(){if(touching)return;calm(false);try{var c=ctr();if(c&&!c.getAttribute('data-view'))setAct(c)}catch(e){}chipsOn();requestAnimationFrame(function(){setTimeout(later,0)})})}
  tr.addEventListener('touchstart',function(){touching=true;clearTimeout(hT);if(idleH){try{(window.cancelIdleCallback||clearTimeout)(idleH)}catch(e){}idleH=0}},{passive:true});
@@ -224,7 +227,7 @@ function hookTrack(){var tr=trk();if(!tr||tr.__h)return;tr.__h=1;
  tr.addEventListener('scroll',function(){var x=tr.scrollLeft;if(x===lastX)return;lastX=x;lastSc=performance.now();calm(true);if(touching)return;clearTimeout(hT);hT=setTimeout(function(){calm(false);later()},SE?700:180)},{passive:true});chipsRefresh();setTimeout(chipsOn,300);clearTimeout(warmT);warmT=setTimeout(warmNext,3500)}
 function installNav(){if(origNav||typeof window.navigateTo!=='function')return;origNav=window.navigateTo;
  window.navigateTo=function(id){if(id!=='dashboard'&&mnt[id])unmount(id);if(id!=='dashboard'){act=null;setAct(null)}
-  var r=origNav.apply(this,arguments);if(id==='dashboard'&&mode==='cards'){remountAll();clearTimeout(hT);hT=setTimeout(function(){settle();chipsOn()},200)}return r}}
+  var r=origNav.apply(this,arguments);if(id==='dashboard'&&mode==='cards'){remountAll();clearTimeout(hT);hT=setTimeout(function w(){if(flinging()){hT=setTimeout(w,90);return}settle();chipsOn()},200)}return r}}
 window.__lytUnmountAll=unmountAll;
 /* settings: choose how the Hub looks */
 function setHtml(){var T=tiles0(),L=[['coach','Today','fa-wand-magic-sparkles','linear-gradient(135deg,#8b5cf6,#6366f1)'],['lookup','Quick lookup','fa-bolt','linear-gradient(135deg,#f59e0b,#ef4444)'],['wod','Word of the day','fa-sun','linear-gradient(135deg,#fbbf24,#f97316)'],['week','This week','fa-calendar-week','linear-gradient(135deg,#38bdf8,#6366f1)'],['timer','Study timer','fa-stopwatch','linear-gradient(135deg,#34d399,#0ea5e9)'],['music','Music','fa-music','linear-gradient(135deg,#ec4899,#8b5cf6)'],['tip','Study tip','fa-lightbulb','linear-gradient(135deg,#facc15,#f59e0b)']],items=L.slice();
