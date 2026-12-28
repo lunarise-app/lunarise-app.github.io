@@ -20,7 +20,7 @@
         home: '<path d="M4 11.5 12 5l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/>',
         ielts: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.8 5.2 3.8 8.5s-1.2 6.1-3.8 8.5c-2.6-2.4-3.8-5.2-3.8-8.5S9.4 5.9 12 3.5z"/>',
         cefr: '<path d="M12 3 3 8l9 5 9-5z"/><path d="m3 13 9 5 9-5"/>',
-        tools: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.4 2.4-2.6-.6-.6-2.6z"/>',
+        tools: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/><path d="M12 3.5V1.8M12 22.2v-1.7M3.5 12H1.8M22.2 12h-1.7"/>',
         prog: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
         back: '<path d="M15 5l-7 7 7 7"/>', x: '<path d="M6 6l12 12M18 6 6 18"/>', arr: '<path d="M9 5l7 7-7 7"/>',
         listen: '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>',
@@ -156,8 +156,24 @@
         else if (k === 'shadow') call(() => shGo());
         toTop();
     }
+    /* the journey card above the catalog is drawn a moment after the view opens: keep its last height so nothing below it jumps */
+    let jrRO = null;
+    function jrKeep() {
+        const j = D.getElementById('lr-jr'); if (!j || !V || jrRO === j) return;
+        try { const h0 = +localStorage.getItem('lr_ex_jrh') || 0; if (h0 > 60) V.style.setProperty('--jrh', h0 + 'px'); } catch (e) { }
+        if (!window.ResizeObserver) return; jrRO = j;
+        new ResizeObserver(() => { if (!j.firstChild) return; const h = Math.round(j.getBoundingClientRect().height); if (h > 60) { V.style.setProperty('--jrh', h + 'px'); try { localStorage.setItem('lr_ex_jrh', h); } catch (e) { } } }).observe(j);
+    }
+    /* leaving the app: a short fade first, so the Hub does not jump in under a half-drawn screen */
+    let leaving = 0;
+    function leave() {
+        if (leaving) return; leaving = 1;
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!reduce) V.classList.add('ex-out');
+        setTimeout(() => { if (!V.classList.contains('hidden')) call(() => navigateTo('dashboard')); if (V.classList.contains('ex-out')) V.classList.remove('ex-out'); leaving = 0; }, reduce ? 0 : 150);
+    }
     function back() {
-        if (isHome()) { if (tab !== 'home') return home('home'); return call(() => navigateTo('dashboard')); }
+        if (isHome()) { if (tab !== 'home') return home('home'); return leave(); }
         /* one Back = one history step: the test's popstate handler then walks its screens down to that step
            (certBack alone counted screens, so Note-taking, which opens two levels in one step, jumped out of Exams) */
         let st = {}, d = 0; try { st = history.state || {}; d = certDepth(); } catch (e) { }
@@ -173,7 +189,7 @@
             return home(t);
         }
         if (b.dataset.ex === 'back') return back();
-        if (b.dataset.ex === 'close') return call(() => navigateTo('dashboard'));
+        if (b.dataset.ex === 'close') return leave();
     }
 
     function build() {
@@ -194,9 +210,9 @@
     }
     function sync() {
         const on = !!V && !V.classList.contains('hidden');
-        if (on === H.classList.contains('ex-full')) { if (on) deco(); return; }
+        if (on === H.classList.contains('ex-full')) { if (on) { deco(); jrKeep(); } return; }
         H.classList.toggle('ex-full', on);
-        if (on) { build(); tab = 'home'; deco(); toTop(); }
+        if (on) { build(); tab = 'home'; deco(); toTop(); jrKeep(); }
     }
     function init() {
         V = D.getElementById('view-certificates'); root = D.getElementById('cert-root'); if (!V || !root) return false;
@@ -211,11 +227,14 @@
 html.ex-full,html.ex-full body{overflow:hidden!important;overscroll-behavior:none}
 html.ex-full #dv-rail,html.ex-full #rd-bar,html.ex-full body>nav,html.ex-full body>header,html.ex-full header.sticky,html.ex-full #srs-chip,html.ex-full #lr-resume{display:none!important}
 html.ex-full #view-certificates.view-panel{position:fixed;inset:0;z-index:30;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0!important;max-width:none!important;
- padding:calc(env(safe-area-inset-top) + 74px) 22px calc(env(safe-area-inset-bottom) + 96px) 22px;animation:exFade .22s ease-out!important;
+ padding:calc(env(safe-area-inset-top) + 74px) 22px calc(env(safe-area-inset-bottom) + 96px) 22px;animation:none!important;
  background:radial-gradient(900px 520px at 0% -10%,rgba(255,112,92,.13),transparent 60%),radial-gradient(900px 560px at 100% 0%,rgba(96,118,255,.16),transparent 62%),radial-gradient(700px 500px at 50% 110%,rgba(34,197,170,.10),transparent 60%),#070912;
  color:#eef0fb;--exc:#ff7a5c;--exc2:#ffb347;--exb:#5b8cff;--exb2:#9b6bff;--ext:#22c5aa;--ext2:#38bdf8;--exs:cubic-bezier(.34,1.56,.64,1)}
 html.ex-full #view-certificates::-webkit-scrollbar{display:none}
-@keyframes exFade{from{opacity:0}to{opacity:1}}
+@keyframes exUp{from{opacity:0;transform:translate3d(0,12px,0)}to{opacity:1;transform:none}}
+html.ex-full #view-certificates>:not(.exn):not(.exbar){animation:exUp .3s cubic-bezier(.2,.8,.2,1) .06s backwards}
+html.ex-full #view-certificates.ex-out>*{opacity:0!important;transition:opacity .15s ease-in;animation:none}
+html.ex-full #view-certificates #lr-jr:empty{min-height:var(--jrh,0px);box-sizing:border-box}
 #view-certificates .exbar,#view-certificates .exn{display:none}
 html.ex-full #view-certificates{transform:none!important;will-change:auto!important}
 html.ex-full #view-certificates .exbar{display:flex;position:fixed;z-index:3;left:0;right:0;top:0;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top) + 12px) 18px 10px;
