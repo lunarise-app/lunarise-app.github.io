@@ -192,6 +192,15 @@
     const TTS = {
         cache: new Map(), q: [], qn: 0, dev: false, audio: null, cur: null, now: null, v: '',
         aiOn() { return SET.voice === 'ai' && aiOk() && !this.dev; },
+        /* the learner's chosen speaker (Heart): every fixed examiner line is recorded in audio/hv, so it plays at once and offline */
+        hvOn() { return SET.voice === 'ai' && !!window.LRHV; },
+        async heart(text) {
+            try {
+                const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 8000);
+                let r, b; try { r = await fetch(window.LRHV.url(text), { signal: ctl.signal }); if (!r.ok) return null; b = await r.blob(); } finally { clearTimeout(to); } if (b.size < 600 || !/audio|mpeg/i.test(b.type || r.headers.get('content-type') || '')) return null;
+                return { url: URL.createObjectURL(b), env: await this.envelope(b) };
+            } catch (e) { return null; }
+        },
         voice() {
             if (this.v) return this.v;
             const s = lsGet('lr_spk_vc', null);
@@ -224,6 +233,7 @@
             } catch (e) { return { st: 0 }; } finally { clearTimeout(to); }
         },
         async load(text) {
+            if (this.hvOn()) { const h = await this.heart(text); if (h) return h; if (!this.aiOn()) return null; }
             const v0 = this.voice(), bx = this.box();
             let blob = null;
             if (bx) { try { const c = await bx, hit = c && await c.match(this.url(this.key(text, v0))); if (hit) { const b = await hit.blob(); if (b.size > 600) blob = b; } } catch (e) { } }
@@ -247,8 +257,8 @@
         },
         /* the voice line, ready to play ({url, env}) or null; hi = needed right now */
         get(text, hi, front) {
-            if (!text || text === BEEP || !this.aiOn()) return Promise.resolve(null);
-            const key = this.key(text); let e = this.cache.get(key);
+            if (!text || text === BEEP || !(this.aiOn() || this.hvOn())) return Promise.resolve(null);
+            const key = this.ck(text); let e = this.cache.get(key);
             if (!e) {
                 e = { text, wait: true, val: undefined };
                 e.p = new Promise(r => { e.res = (v) => { e.val = v || null; if (!v && this.cache.get(key) === e) this.cache.delete(key); r(v || null); }; });
@@ -258,7 +268,8 @@
             if (hi && e.wait) { e.wait = false; const i = this.q.indexOf(e); if (i >= 0) this.q.splice(i, 1); this.load(text).then(e.res, () => e.res(null)); }
             return e.p;
         },
-        ready(text) { if (!this.aiOn()) return true; const e = this.cache.get(this.key(text)); return !!(e && e.val); },
+        ck(text) { return this.hvOn() ? 'hv|' + text : this.key(text); },
+        ready(text) { if (!this.aiOn() && !this.hvOn()) return true; const e = this.cache.get(this.ck(text)); return !!(e && e.val); },
         prefetch(list, front) { const L = (Array.isArray(list) ? list : [list]).filter(t => t && t !== BEEP); (front ? L.reverse() : L).forEach(t => this.get(t, false, front)); },
         pump() {
             while (this.qn < 2 && this.q.length) {
@@ -278,7 +289,7 @@
         async say(text, tok, cap) { try { return await this._say(text, tok, cap); } catch (e) { console.warn('tts', e); return tok === SP.tok; } },
         async _say(text, tok, cap) {
             this.stop();
-            if (this.aiOn()) {
+            if (this.aiOn() || this.hvOn()) {
                 const v = await Promise.race([this.get(text, true), sleep(12000).then(() => null)]);
                 if (tok !== SP.tok) return false;
                 if (v) {
@@ -897,7 +908,7 @@
     function buildSteps(exam, part) { SP.branch = null; return exam === 'ielts' ? ieltsPlan(part) : cefrPlan(part); }
 
     /* the lines a step says now: an ack chosen from what just happened, and the candidate's name when it is ready */
-    const named = (line) => SP.name ? line.replace(/^Thank you\./, 'Thank you, ' + SP.name + '.') : line;
+    const named = (line) => SP.name && !TTS.hvOn() ? line.replace(/^Thank you\./, 'Thank you, ' + SP.name + '.') : line;
     function linesOf(s, L) {
         L = (L || s.say).slice();
         if (SP.nextAck && s.k === 'ask') { if (s.ack) L[0] = SP.nextAck; else L.unshift(SP.nextAck); }
@@ -1059,7 +1070,7 @@
         return null;
     }
     function adaptNext(s, textP) {
-        const n = nextAdaptable(s); if (!n || !aiOk()) return;
+        const n = nextAdaptable(s); if (!n || !aiOk() || TTS.hvOn()) return;
         n.adapted = 1;
         const planned = n.q;
         n.adapt = Promise.resolve(textP).catch(() => '').then(async (said) => {
@@ -1127,7 +1138,7 @@
             const it = intent(t);
             if (it === 'repeat' && s.tries <= 2) { L = [pick(['Of course.', 'Sure.']), s.q]; continue; }
             if (it === 'explain' && s.tries <= 2) {
-                if (s.part === 3) {
+                if (s.part === 3 && !TTS.hvOn()) {
                     const rp = rephrase(s.q); rp.then(q2 => { if (q2) TTS.get(q2, true); });
                     if (!await sayAll(['Let me put it another way.'], tok)) return;
                     const q2 = await Promise.race([rp, sleep(4500).then(() => null)]); if (tok !== SP.tok) return;
@@ -1388,8 +1399,8 @@ Bands 0-9 in 0.5 steps. Notes max 22 words and must name the evidence. "fixes": 
         $('spk-res').scrollTop = 0;
         try { if ((ielts ? ov >= 6.5 : s75 >= 51) && typeof triggerConfetti === 'function') triggerConfetti(); } catch (e) { }
         /* Emma tells the result in her own voice */
-        if (TTS.aiOn() && !o.local) {
-            const tok = ++SP.tok, nm = SP.name ? ', ' + SP.name : '';
+        if ((TTS.aiOn() || TTS.hvOn()) && !o.local) {
+            const tok = ++SP.tok, nm = SP.name && !TTS.hvOn() ? ', ' + SP.name : '';
             const line = ielts ? `Well done${nm}. Your estimated band score is ${ov.toFixed(1)}.` : level === 'Below B1' ? `Well done${nm}. Your estimated score is ${s75} out of 75. Keep practising, and you'll reach B1 soon.` : `Well done${nm}. Your estimated level is ${level}, with ${s75} out of 75.`;
             setState('ex'); TTS.say(line, tok, NOCAP).then(() => { if (tok === SP.tok) setState('think'); });
         }
@@ -1411,8 +1422,8 @@ Bands 0-9 in 0.5 steps. Notes max 22 words and must name the evidence. "fixes": 
             <section class="spl-hero"><div class="spl-ht"><p class="spl-k">${ielts ? 'IELTS Speaking' : 'CEFR Multilevel'} · voice examiner</p><h3>Talk with Emma, just like in the real exam</h3><p>Tap the microphone and answer out loud. Emma listens, replies straight away and marks you at the end. Real questions from recent ${ielts ? 'IELTS' : 'multilevel'} tests.</p></div><div class="spl-orb" aria-hidden="true"><i></i><i></i><i></i></div></section>
             <div class="spl-tiles" role="radiogroup" aria-label="Choose a test">${tiles.map(t => `<button class="spl-t${t[0] === SEL.part ? ' on' : ''}" role="radio" aria-checked="${t[0] === SEL.part}" onclick="SPK.sel(${t[0]})"><b>${t[1]}</b><span>${t[2]}</span><small>${t[3]}</small></button>`).join('')}</div>
             <div class="spl-set">
-                <div class="spl-row"><span>Examiner voice</span><div class="spl-seg"><button class="${SET.voice === 'ai' ? 'on' : ''}" onclick="SPK.set('voice','ai')">Natural</button><button class="${SET.voice === 'device' ? 'on' : ''}" onclick="SPK.set('voice','device')">Device</button></div></div>
-                <div class="spl-row"><span>Accent</span><div class="spl-seg"><button class="${SET.accent === 'british' ? 'on' : ''}" onclick="SPK.set('accent','british')">UK</button><button class="${SET.accent === 'american' ? 'on' : ''}" onclick="SPK.set('accent','american')">US</button><button class="${SET.accent === 'australian' ? 'on' : ''}" onclick="SPK.set('accent','australian')">AU</button></div></div>
+                <div class="spl-row"><span>Examiner voice</span><div class="spl-seg"><button class="${SET.voice === 'ai' ? 'on' : ''}" onclick="SPK.set('voice','ai')">${window.LRHV ? 'Heart' : 'Natural'}</button><button class="${SET.voice === 'device' ? 'on' : ''}" onclick="SPK.set('voice','device')">Device</button></div></div>
+                ${window.LRHV ? '' : `                <div class="spl-row"><span>Accent</span><div class="spl-seg"><button class="${SET.accent === 'british' ? 'on' : ''}" onclick="SPK.set('accent','british')">UK</button><button class="${SET.accent === 'american' ? 'on' : ''}" onclick="SPK.set('accent','american')">US</button><button class="${SET.accent === 'australian' ? 'on' : ''}" onclick="SPK.set('accent','australian')">AU</button></div></div>`}
                 <div class="spl-row"><span>Speaking speed</span><div class="spl-seg"><button class="${SET.speed === 1 ? 'on' : ''}" onclick="SPK.set('speed',1)">Normal</button><button class="${SET.speed > 1 ? 'on' : ''}" onclick="SPK.set('speed',1.12)">Faster</button></div></div>
             </div>
             <button class="spl-go" onclick="SPK.start()"><span>${ICON.mic}</span>Start speaking test</button>
