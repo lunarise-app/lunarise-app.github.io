@@ -69,7 +69,7 @@
     const inList = (id) => myList().indexOf(id) >= 0;
     function toggleList(id) { let L = myList(); if (L.indexOf(id) >= 0) { L = L.filter((x) => x !== id); toast('Removed from your list'); } else { L.unshift(id); toast('Saved to your list'); } LSs(KL, L.slice(0, 300)); DIRTY = true; }
     const hist = () => LSg(KH, {});      // id -> { t, e: [season, episode], w: { 's:e': 1 } opened, f: { 's:e' | 'm': 1 } finished, p: { key: [sec, dur] } }
-    function mark(id, si, ei) { const H = hist(); const h = H[id] || { w: {}, f: {} }; h.w = h.w || {}; if (!h.f) { h.f = Object.assign({}, h.w); if (h.e) delete h.f[h.e[0] + ':' + h.e[1]]; } h.t = Date.now(); if (si != null) { h.e = [si, ei]; h.w[si + ':' + ei] = 1; } H[id] = h; const keys = Object.keys(H).sort((a, b) => H[b].t - H[a].t); keys.slice(80).forEach((k) => delete H[k]); LSs(KH, H); DIRTY = true; }
+    function mark(id, si, ei, last) { const H = hist(); const h = H[id] || { w: {}, f: {} }; h.w = h.w || {}; if (!h.f) { h.f = Object.assign({}, h.w); if (h.e) delete h.f[h.e[0] + ':' + h.e[1]]; } h.t = Date.now(); if (si != null) { h.e = [si, ei]; h.w[si + ':' + ei] = 1; h.L = last ? 1 : 0; } H[id] = h; const keys = Object.keys(H).sort((a, b) => H[b].t - H[a].t); keys.slice(80).forEach((k) => delete H[k]); LSs(KH, H); DIRTY = true; }
     const pkey = (si, ei) => si == null ? 'm' : si + ':' + ei;
     function posOf(id, k) { const h = hist()[id]; return h && h.p && h.p[k] ? h.p[k] : null; }
     function done(h, k) { return !!(h && h.f && h.f[k]); }
@@ -89,7 +89,7 @@
     /* where a title stands for this viewer: the part to play next, how far in, finished */
     function stateOf(x) {
         const h = hist()[x.i]; if (!h) return null;
-        if (x.k === 's') { if (!h.e) return null; const k = pkey(h.e[0], h.e[1]), r = h.p && h.p[k]; return { k, r, s: h.e[0], e: h.e[1], fin: done(h, k), t: h.t }; }
+        if (x.k === 's') { if (!h.e) return null; const k = pkey(h.e[0], h.e[1]), r = h.p && h.p[k], fin = done(h, k); return { k, r, s: h.e[0], e: h.e[1], fin, all: fin && !!h.L, t: h.t }; }
         const r = h.p && h.p.m; return { k: 'm', r, fin: done(h, 'm'), t: h.t };
     }
 
@@ -170,7 +170,7 @@
     const sorter = (s) => s === 'top' ? (a, b) => ((b.v >= 20) - (a.v >= 20)) || (b.r - a.r) || byPop(a, b) : s === 'new' ? (a, b) => (b.y - a.y) || byPop(a, b) : s === 'az' ? (a, b) => a.s.localeCompare(b.s) : byPop;
     function resumeList() {
         const H = hist();
-        return Object.keys(H).sort((a, b) => H[b].t - H[a].t).map((id) => BY[id]).filter((x) => { if (!x) return false; const st = stateOf(x); return st && !(x.k === 'm' && st.fin); }).slice(0, 20);
+        return Object.keys(H).sort((a, b) => H[b].t - H[a].t).map((id) => BY[id]).filter((x) => { if (!x) return false; const st = stateOf(x); return st && !(x.k === 'm' ? st.fin : st.all); }).slice(0, 20);
     }
 
     /* ---------- cards ---------- */
@@ -278,7 +278,7 @@
     }
     function pLibrary() {
         const R = resumeList(), ML = myList().map((id) => BY[id]).filter(Boolean), H = hist();
-        const seen = Object.keys(H).sort((a, b) => H[b].t - H[a].t).map((id) => BY[id]).filter((x) => { const st = x && x.k === 'm' && stateOf(x); return st && st.fin; });
+        const seen = Object.keys(H).sort((a, b) => H[b].t - H[a].t).map((id) => BY[id]).filter((x) => { const st = x && stateOf(x); return st && (x.k === 'm' ? st.fin : st.all); });
         if (!R.length && !ML.length && !seen.length) return `<div class="ms-empty"><i class="fa-solid fa-film"></i><b>Your library is empty</b><span>Start a film or save one with the bookmark, and it waits for you here.</span><button type="button" class="ms-btn pri" data-a="nav" data-t="discover">Discover</button></div>`;
         let h = '<div class="ms-head"><h1>Library</h1></div>';
         h += shelf('Continue watching', R, { resume: 1, min: 1 });
@@ -492,7 +492,7 @@
             const SS = epsHere(d); if (!SS.length) { toast('No episodes can be watched in your country'); return; }
             if (si == null) { const n = nextEp(x, d) || [0, 0]; si = n[0]; ei = n[1]; }
             const e = SS[si] && SS[si][1][ei]; if (!e) return;
-            mark(id, si, ei);
+            mark(id, si, ei, !(ei + 1 < SS[si][1].length || si + 1 < SS.length));
             { const k = pkey(si, ei), r = posOf(id, k); RES = r && r[0] > 15 ? r[0] : 0; POS = { id, k, t: RES, d: r ? r[1] : (e[2] || 0) * 60 }; }
             NEXT = ei + 1 < SS[si][1].length ? [id, si, ei + 1] : si + 1 < SS.length ? [id, si + 1, 0] : null;
             playVid(e[0], x.n + ' · S' + (si + 1) + ':E' + (ei + 1) + (e[1] ? ' · ' + e[1] : ''), vThumb(e[0]));
@@ -569,7 +569,7 @@
     /* ---------- open from the rest of LunaRise ---------- */
     function hook() {
         const nv = W.navigateTo;
-        if (typeof nv === 'function' && !nv.__mo) { const w = function (v) { if (v === 'movies') { open(); return; } if (OPEN) { TOK++; closeDetail(true); stopPlayer(true); depth = 0; shut(); } return nv.apply(this, arguments); }; w.__mo = 1; W.navigateTo = w; }
+        if (typeof nv === 'function' && !nv.__mo) { const w = function (v) { if (v === 'movies') { open(); return; } if (OPEN) { TOK++; closeDetail(true); stopPlayer(true); const n = depth; depth = 0; shut(); if (n > 0) { const self = this, args = arguments; let gone = false; const go = () => { if (gone) return; gone = true; removeEventListener('popstate', go); nv.apply(self, args); }; addEventListener('popstate', go); try { history.go(-n); } catch (e) { } setTimeout(go, 500); return; } } return nv.apply(this, arguments); }; w.__mo = 1; W.navigateTo = w; }
     }
     hook();
     if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', hook); else setTimeout(hook, 0);
