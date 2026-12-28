@@ -536,6 +536,13 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
 
     /* ---------- messages ---------- */
     function nearBottom(b) { return b.scrollHeight - b.scrollTop - b.clientHeight < 140; }
+    /* a message written again in its old place (an edit saved as remove + write) goes back between its neighbours, not to the end */
+    function inOrder(node) {
+        const t = +node.dataset.t, b = $('sc-msgs'); if (!t || !b || node.parentNode !== b) return;
+        const nx = [...b.querySelectorAll(':scope > .sc-m')].find(n => n !== node && +n.dataset.t > t); if (!nx) return;
+        b.insertBefore(node, nx);
+        if (C.buf) { const i = C.buf.indexOf(node), j = C.buf.indexOf(nx); if (i > -1 && j > -1) { C.buf.splice(i, 1); C.buf.splice(C.buf.indexOf(nx), 0, node); } }
+    }
     function pushNode(node, keepPos) {
         C.buf = C.buf || []; C.buf.push(node); if (C.buf.length > 240) C.buf.shift();
         const b = $('sc-msgs'); if (!b) return; const stick = nearBottom(b) || node.classList.contains('me');
@@ -1088,7 +1095,15 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
         try {
             const msg = await sealMsg(th.u, dmChat(th.cid), ed.id, { x: body.slice(0, 700), ed: 1 });
             msg.t = ed.m.t; if (ed.m.ex) msg.ex = ed.m.ex;
-            await thBase(th).child('m/' + ed.id).set(msg);
+            const ref = thBase(th).child('m/' + ed.id);
+            try { await ref.set(msg); }
+            catch (e1) {
+                /* the database may refuse to change a saved message in place: then the message is taken away and written again
+                   under the same name and time, so it stays where it was in the chat */
+                if (!/permission/i.test(String((e1 && (e1.code || e1.message)) || ''))) throw e1;
+                await ref.remove();
+                try { await ref.set(msg); } catch (e2) { try { await ref.set(Object.assign({}, msg, await sealMsg(th.u, dmChat(th.cid), ed.id, { x: ed.m.x }), { t: ed.m.t })); } catch (e3) { } throw e2; }
+            }
         } catch (e) { const i = $('sc-x'); if (i && !i.value) { i.value = x; grow(i); } toast(L('Could not edit. Check your internet.')); }
     }
 
@@ -1241,7 +1256,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
         const th = C.th; if (!th || th.on) return; th.on = true; setTimeout(() => { if (C.th === th) outqPaint(th); }, 900);
         const base = C.db.ref('club/dm/' + th.cid); let first = true; const t0 = Date.now();
         const mq = base.child('m').orderByChild('t').limitToLast(150);
-        th.q = Promise.resolve(); const s1 = listen(mq, 'child_added', s => { const raw = s.val(), key = s.key; if (!raw || C.th !== th) return; if (typeof raw.ex === 'number' && expire(th, key, raw.ex)) return; const late = !first; th.q = th.q.then(() => openMsg(th.u, dmChat(th.cid), key, raw)).then(m => { if (!m || C.th !== th) return; m._cid = th.cid; pushNode(msgNode(key, m, 'dm')); mediaFill($('sc-msgs')); if (th.pin && th.pin.id === key) pinPaint(); if (late && m.u !== C.uid && Date.now() - t0 > 800) pop(); paintTicks(); }).catch(e => console.warn('[dm]', e)); }, e => { if (denied(e)) { sysMsg('This chat needs the new database rules.'); permWarn('chats'); } });
+        th.q = Promise.resolve(); const s1 = listen(mq, 'child_added', s => { const raw = s.val(), key = s.key; if (!raw || C.th !== th) return; if (typeof raw.ex === 'number' && expire(th, key, raw.ex)) return; const late = !first; th.q = th.q.then(() => openMsg(th.u, dmChat(th.cid), key, raw)).then(m => { if (!m || C.th !== th) return; m._cid = th.cid; { const nd = msgNode(key, m, 'dm'); pushNode(nd); if (late) inOrder(nd); } mediaFill($('sc-msgs')); if (th.pin && th.pin.id === key) pinPaint(); if (late && !m.ed && m.u !== C.uid && Date.now() - t0 > 800) pop(); paintTicks(); }).catch(e => console.warn('[dm]', e)); }, e => { if (denied(e)) { sysMsg('This chat needs the new database rules.'); permWarn('chats'); } });
         setTimeout(() => { first = false; const b = $('sc-msgs'); if (b && !b.querySelector('.sc-m,.sc-ev') && C.th === th) { const p = uinfo(th.u); const d = document.createElement('div'); d.className = 'sc-hello sc-empty-m'; d.innerHTML = `${av(th.u, 72, { dot: false, flag: 1 })}<b>${esc(p.n || 'Your friend')}</b><span>You are friends. Send a message, a voice note, or call.</span>`; pushNode(d); } }, 900);
         const s2 = listen(base.child('r'), 'value', s => { th.read = s.val() || {}; paintTicks(); });
         const s3 = listen(base.child('ty/' + th.u), 'value', s => { const t = s.val(); th.typ = t && now() - t < 6000; C.typingIn = C.typingIn || {}; C.typingIn[th.cid] = th.typ; paintTyping(); clearTimeout(th.tyT); if (th.typ) th.tyT = setTimeout(() => { th.typ = false; paintTyping(); }, 6000); });
