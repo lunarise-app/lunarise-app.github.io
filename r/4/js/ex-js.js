@@ -2,7 +2,7 @@
    The tests themselves stay where they are (IELTS and CEFR skills in part04.js, Writing in ws-js.js, Speaking in spk-js.js,
    Notes in ntk-js.js, Suflyor in sfl-js.js, FullMock in fm-js.js). This file gives them one home:
      · html.ex-full turns the Exams view into a full-screen app (the space sky stops drawing behind it, so nothing lags);
-     · a rail (tablet) or a tab bar (phone): Home · IELTS · CEFR · Tools · Progress;
+     · a rail (tablet) or a tab bar (phone): Home · IELTS · CEFR · Practice · Progress;
      · a catalog home that opens every test in one tap, and a Progress page counted from the learner's own results;
      · springy buttons and one colour per track: IELTS coral, CEFR blue-violet, Tools teal. */
 (function () {
@@ -181,7 +181,7 @@
         css();
         const nav = D.createElement('div'); nav.className = 'exn'; nav.setAttribute('role', 'navigation'); nav.setAttribute('aria-label', 'Exams');
         nav.innerHTML = '<div class="exn-logo" aria-hidden="true">' + ic('ielts') + '</div>' +
-            [['home', 'home', 'Home'], ['ielts', 'ielts', 'IELTS'], ['cefr', 'cefr', 'CEFR'], ['tools', 'tools', 'Tools'], ['prog', 'prog', 'Progress']]
+            [['home', 'home', 'Home'], ['ielts', 'ielts', 'IELTS'], ['cefr', 'cefr', 'CEFR'], ['tools', 'tools', 'Practice'], ['prog', 'prog', 'Progress']]
                 .map((x) => '<button type="button" class="exb exn-b" data-tab="' + x[0] + '">' + ic(x[1]) + '<span>' + x[2] + '</span></button>').join('');
         const top = D.createElement('div'); top.className = 'exbar';
         top.innerHTML = '<button type="button" class="exb exib" id="ex-bk" data-ex="back" aria-label="Back">' + ic('back') + '</button><div class="exbar-t"><b id="ex-ttl">Exams</b><small>IELTS · CEFR Multilevel</small></div><button type="button" class="exb exib" data-ex="close" aria-label="Close Exams">' + ic('x') + '</button>';
@@ -211,14 +211,15 @@
 html.ex-full,html.ex-full body{overflow:hidden!important;overscroll-behavior:none}
 html.ex-full #dv-rail,html.ex-full #rd-bar,html.ex-full body>nav,html.ex-full body>header,html.ex-full header.sticky,html.ex-full #srs-chip,html.ex-full #lr-resume{display:none!important}
 html.ex-full #view-certificates.view-panel{position:fixed;inset:0;z-index:30;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0!important;max-width:none!important;
- padding:calc(env(safe-area-inset-top) + 74px) 22px calc(env(safe-area-inset-bottom) + 96px) 22px;animation:exIn .26s cubic-bezier(.2,.8,.2,1) both!important;
+ padding:calc(env(safe-area-inset-top) + 74px) 22px calc(env(safe-area-inset-bottom) + 96px) 22px;animation:exFade .22s ease-out!important;
  background:radial-gradient(900px 520px at 0% -10%,rgba(255,112,92,.13),transparent 60%),radial-gradient(900px 560px at 100% 0%,rgba(96,118,255,.16),transparent 62%),radial-gradient(700px 500px at 50% 110%,rgba(34,197,170,.10),transparent 60%),#070912;
  color:#eef0fb;--exc:#ff7a5c;--exc2:#ffb347;--exb:#5b8cff;--exb2:#9b6bff;--ext:#22c5aa;--ext2:#38bdf8;--exs:cubic-bezier(.34,1.56,.64,1)}
 html.ex-full #view-certificates::-webkit-scrollbar{display:none}
-@keyframes exIn{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:none}}
+@keyframes exFade{from{opacity:0}to{opacity:1}}
 #view-certificates .exbar,#view-certificates .exn{display:none}
+html.ex-full #view-certificates{transform:none!important;will-change:auto!important}
 html.ex-full #view-certificates .exbar{display:flex;position:fixed;z-index:3;left:0;right:0;top:0;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top) + 12px) 18px 10px;
- background:linear-gradient(#070912 55%,rgba(7,9,18,0))}
+ background:linear-gradient(#070912 0%,rgba(7,9,18,.97) 78%,rgba(7,9,18,0) 100%);padding-bottom:14px}
 .exbar-t{flex:1;min-width:0}.exbar-t b{display:block;font-size:17px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.exbar-t small{display:block;color:#8e95b3;font-size:12px}
 .exi{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .exb{font:inherit;color:inherit;cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:transparent;transition:transform .42s var(--exs),background-color .2s,box-shadow .25s,border-color .2s}
