@@ -257,7 +257,7 @@
         const b = $('o3-google'), er = $('o3-err'); if (!b || b.disabled) return;
         if (!navigator.onLine) { er.textContent = 'You are offline. Type your name to continue.'; return; }
         b.disabled = true; b.querySelector('span').textContent = 'Opening Google…';
-        const run = (auth) => { const p = new firebase.auth.GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' }); const cu = auth.currentUser; return cu && cu.isAnonymous ? cu.linkWithPopup(p).catch(e => { if (e && /already-in-use/.test(e.code || '') && e.credential) return auth.signInWithCredential(e.credential); throw e; }) : auth.signInWithPopup(p); };
+        const run = (auth) => { if (window.LRShell && window.LRShell.google) return window.LRShell.google(auth, auth.currentUser); const p = new firebase.auth.GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' }); const cu = auth.currentUser; return cu && cu.isAnonymous ? cu.linkWithPopup(p).catch(e => { if (e && /already-in-use/.test(e.code || '') && e.credential) return auth.signInWithCredential(e.credential); throw e; }) : auth.signInWithPopup(p); };
         const fin = async (res) => {
             const u = (res && res.user) || {}, pd = (u.providerData || []).find(p => p && p.providerId === 'google.com') || {}, pr = (res && res.additionalUserInfo && res.additionalUserInfo.profile) || {};
             const name = String(u.displayName || pd.displayName || pr.name || '').trim(), email = u.email || pd.email || pr.email || '';

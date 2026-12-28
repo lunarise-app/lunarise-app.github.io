@@ -100,7 +100,8 @@
         if (DB.mock) { const m = await DB.mock.google(); DB.uid = m.uid; return m; }
         const auth = DB.auth, p = new firebase.auth.GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' });
         const cu = auth.currentUser; let res;
-        if (cu && cu.isAnonymous) {
+        if (window.LRShell && window.LRShell.google) res = await window.LRShell.google(auth, cu);
+        else if (cu && cu.isAnonymous) {
             try { res = await cu.linkWithPopup(p); }
             catch (e) { if (e && (e.code === 'auth/credential-already-in-use' || e.code === 'auth/email-already-in-use') && e.credential) res = await auth.signInWithCredential(e.credential); else throw e; }
         } else res = await auth.signInWithPopup(p);
