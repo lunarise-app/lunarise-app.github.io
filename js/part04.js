@@ -2609,7 +2609,7 @@ function luxDb() { return new Promise((res, rej) => { try { const r = indexedDB.
 async function luxCGet(k) { try { const db = await luxDb(); return await new Promise(res => { const q = db.transaction('c').objectStore('c').get(k); q.onsuccess = () => res(q.result || null); q.onerror = () => res(null); }); } catch (e) { return null; } }
 async function luxCPut(k, v) { try { const db = await luxDb(); db.transaction('c', 'readwrite').objectStore('c').put(v, k); } catch (e) { } }
 /* the built-in mocks have their recording made once and kept on the site (audio/lx/<key>.mp3): it opens at once, for everyone, with no AI wait */
-const LUX_STATIC = 'audio/lx/';
+const LUX_STATIC = (/\/r\/\d+\//.test(location.pathname) ? '../../' : '') + 'audio/lx/';
 async function luxStatic(ck) { try { const r = await fetch(LUX_STATIC + ck + '.mp3'); if (r.ok) { const b = await r.arrayBuffer(); if (b.byteLength > 300) return b; } } catch (e) { } return null; }
 function luxLineKey(p, l) { const v = luxVoiceFor(p, l.s), st = l.s === 'N' ? 'Calm, neutral exam announcer voice, steady pace.' : (p.style || 'Natural conversational speech') + '.'; return luxHash('v3|' + v + '|' + st + '|' + l.t); }
 async function luxTTS(text, voice, style, stat) {
