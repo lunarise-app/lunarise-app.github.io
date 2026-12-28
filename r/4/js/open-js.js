@@ -10,7 +10,7 @@
     window.__lrOpenRun = 1;   // the page's safety net (app.html) sees the opening is running
     if (!root || !H.classList.contains('lr-open-on')) { if (root) root.remove(); return; }
 
-    const T_SHOW = 7.8;     // the tagline and the light line are fully in (the flight stops at about 3 s)
+    const T_SHOW = 6.6;     // the tagline and the light line are fully in (the flight stops at about 3 s)
     const T_FIN = 1.2;      // the finished picture only (opened again, reduce motion)
     const T_MAX = 15, T_EXIT = 0.8;
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
