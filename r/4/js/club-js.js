@@ -1462,7 +1462,9 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
     }
     const pushSupported = () => !!(window.isSecureContext && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window);
     const isIOS = () => /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    const inApp = () => /Telegram|Instagram|FBAN|FBAV|Line\/|; wv\)/.test(navigator.userAgent);
+    const shell = () => { try { return !!(window.LRShell && LRShell.askNotify && LRShell.notifyAllowed); } catch (e) { return false; } };
+    const shellOk = () => { try { return !!LRShell.notifyAllowed(); } catch (e) { return true; } };
+    const inApp = () => !shell() && /Telegram|Instagram|FBAN|FBAV|Line\/|; wv\)/.test(navigator.userAgent);
     const standalone = () => { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) { return false; } };
     async function pushCfg() {
         if (PUSH.cfg !== null) return PUSH.cfg;
@@ -1509,6 +1511,8 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
     /* turned on with a tap (browsers ask for permission only after a tap) */
     async function alertsOn0() {
         lsSet(LSOFF, 0);
+        // the LunaRise app: Android's own "Allow notifications?" first, then the phone's push address
+        if (shell() && (!shellOk() || !nat())) { paintAlerts(); if (window.LRNotify) LRNotify.ask(); else try { LRShell.askNotify(); } catch (e) { } return; }
         if (nat()) {
             if (!C.db) { await enter(); if (!C.db) return toast('⚠ No connection to LunaRise. Check your internet and try again.'); }
             try { await natSave(nat()); toast('🔔 Call alerts are on'); } catch (e) { toast(denied(e) ? '⚠ Call alerts need the new database rules' : '⚠ Could not turn on call alerts (' + String((e && (e.code || e.message)) || e).replace(/^.*?:\s*/, '').slice(0, 70) + ')'); }
@@ -1600,6 +1604,8 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
     }
     function alertsHint() {
         if (PUSH.busy) return 'Turning on…';
+        if (shell() && !shellOk()) return 'Notifications are off for LunaRise — tap the switch to allow them';
+        if (shell() && !nat()) return 'Connecting to notifications — tap the switch to try again';
         if (PUSH.on && PUSH.native) return 'On — the LunaRise app rings like a phone call';
         if (PUSH.on) return 'On — friends can call you even when LunaRise is closed';
         if (nat()) return 'Ring like a phone call when a friend calls';
