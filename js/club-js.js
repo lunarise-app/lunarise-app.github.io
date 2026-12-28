@@ -201,7 +201,8 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
         on('club/inbox/' + C.uid, v => onInbox(v), 'chats');
         C.db.ref('club/ring/' + C.uid).on('value', s => onRing(s.val()), e => { if (denied(e)) permWarn('calls'); });
         document.addEventListener('visibilitychange', () => { if (!document.hidden) presence(); });
-        pushCfg().then(() => { pushRefresh(); iceRefresh(); if (C.v === 'shell' && C.tab === 'me') render(); });
+        clearInterval(C.hbT); C.hbT = setInterval(() => { if (!document.hidden) presence(true); }, 4 * 60000);   // heartbeat keeps a live learner fresh
+        pushCfg().then(() => { pushRefresh(); iceRefresh(); outqBoot(); if (C.v === 'shell' && C.tab === 'me') render(); });
         wantCheck();
         return true;
     }
@@ -213,7 +214,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
     }
     /* who is online: one small node per learner, cleared automatically when the app closes */
     /*−*/
-    const isOn = (u) => { if (u === C.uid) return C.me && C.me.on !== false; const p = C.pres[u]; return !!(p && p.on === 1); };
+    const isOn = (u) => { if (u === C.uid) return C.me && C.me.on !== false; const p = C.pres[u]; return !!(p && p.on === 1 && (!(p.t > 0) || now() - p.t < 12 * 60000)); };   // a device that vanished without saying goodbye drops off after 12 minutes
     const busy = (u) => { const p = C.pres[u]; return !!(p && p.on === 1 && p.s === 'call'); };
     function lastSeen(u) { const p = C.pres[u]; if (isOn(u)) return busy(u) ? 'in a call' : 'online'; return p && p.t ? 'last seen ' + ago(p.t) : 'offline'; }
     function setRoomPresence(room) {
@@ -479,8 +480,11 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
         try { if (C.v === 'room') home(); else if (C.v === 'thread') back(); else if (C.v === 'pair') leave(); else if (C.v === 'search') cancel(); } catch (x) { }
     });
     function onlineList() {
+        const seen = new Set(), me = C.me ? [C.me.n, C.me.c, C.me.l].join('|') : '';
         return Object.keys(C.pres).filter(u => u !== C.uid && isOn(u) && !isBlocked(u))
-            .sort((a, b) => (C.fr[b] ? 1 : 0) - (C.fr[a] ? 1 : 0) || (busy(a) ? 1 : 0) - (busy(b) ? 1 : 0) || (C.pres[b].t || 0) - (C.pres[a].t || 0));
+            .sort((a, b) => (C.fr[b] ? 1 : 0) - (C.fr[a] ? 1 : 0) || (busy(a) ? 1 : 0) - (busy(b) ? 1 : 0) || (C.pres[b].t || 0) - (C.pres[a].t || 0))
+            /* one learner signed in on several devices or old accounts shows once: same name, country and level */
+            .filter(u => { if (C.fr[u]) return true; const p = C.users[u]; if (!p || !p.n) return true; const k = [p.n, p.c, p.l].join('|'); if (k === me || seen.has(k)) return false; seen.add(k); return true; });
     }
     /*−*/
     /*−*/
@@ -1049,9 +1053,24 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
         catch (er) { toast(er && er.message === 'changed' ? L('Check your friend’s new security code first') : L('Reaction not sent. Check your internet.')); }
     }
 
+    /* ---------- stickers: big, friendly, in English ---------- */
+    const STK = [['hello', '👋', 'Hello!', 260], ['thanks', '🙏', 'Thank you!', 30], ['wow', '🤩', 'Wow!', 45], ['lol', '😂', 'LOL', 50], ['love', '❤️', 'Love it!', 350],
+        ['great', '👏', 'Great job!', 140], ['ok', '👌', 'Okay!', 200], ['gm', '☀️', 'Good morning!', 40], ['gn', '🌙', 'Good night!', 250], ['sorry', '🥺', 'Sorry!', 300],
+        ['think', '🤔', 'Hmm…', 35], ['yes', '✅', 'Yes!', 150], ['no', '🙅', 'No way!', 0], ['party', '🎉', 'Congrats!', 320], ['cool', '😎', 'Cool!', 210],
+        ['sad', '😢', 'So sad', 220], ['fire', '🔥', 'On fire!', 15], ['study', '📚', 'Let’s study!', 270], ['call', '📞', 'Call me?', 160], ['later', '⏰', 'Talk later', 190],
+        ['brb', '🏃', 'Be right back', 120], ['luck', '🍀', 'Good luck!', 130], ['miss', '🫶', 'Miss you!', 330], ['sleep', '😴', 'So sleepy', 240], ['coffee', '☕', 'Coffee time', 25],
+        ['ielts', '🎯', 'IELTS time!', 280], ['nice', '💯', 'Nice one!', 355], ['omg', '😱', 'OMG!', 55], ['hug', '🤗', 'Hugs!', 20], ['bye', '✌️', 'See you!', 175]];
+    const STKM = {}; STK.forEach(k => { STKM[k[0]] = k; });
+    const STK_IC = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 3H8a5 5 0 0 0-5 5v8a5 5 0 0 0 5 5h5l8-8V8.5A5.5 5.5 0 0 0 15.5 3Z"/><path d="M13 21v-3a5 5 0 0 1 5-5h3"/><path d="M8.5 13.5a4 4 0 0 0 5 .8"/><circle cx="9" cy="9.5" r=".6" fill="currentColor"/><circle cx="14.5" cy="9.5" r=".6" fill="currentColor"/></svg>';
+    function stickers() {
+        if (!C.th) return toast(L('Open a chat to send a sticker'));
+        sheet(`<p class="sc-sh-t">${STK_IC} ${LE('Stickers')}</p><div class="kc-stkg">${STK.map(k => `<button type="button" class="kc-stk sm" style="--h:${k[3]}" onclick="CLUB.stkSend('${k[0]}')" aria-label="${esc(k[2])}"><span class="kc-stk-e">${k[1]}</span><b>${esc(k[2])}</b></button>`).join('')}</div>`, 'kc-sheet kc-stksheet');
+    }
+    function stkSend(id) { const k = STKM[id]; if (!k || !C.th) return; closeSheet(); vib(8); sendDm({ sk: id }, k[1] + ' ' + k[2]); }
+
     /* ---------- edit your own message ---------- */
     const EDIT_MS = 48 * 3600e3;
-    function canEdit(r) { return r && r.me && r.ctx === 'dm' && !r.m.v && !(r.m.f && r.m.f.k) && (r.dec.k === 't' || r.dec.k === 'r') && now() - (r.m.t || 0) < EDIT_MS; }
+    function canEdit(r) { return r && r.me && r.ctx === 'dm' && !r.m.v && !r.m.sk && !(r.m.f && r.m.f.k) && (r.dec.k === 't' || r.dec.k === 'r') && now() - (r.m.t || 0) < EDIT_MS; }
     function mEdit(id) {
         const r = C.msgs[id]; if (!canEdit(r)) return; replyClear();
         C.edit = { id, dec: r.dec, m: r.m };
@@ -1083,7 +1102,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
         });
     }
     const pinBarOn = () => !!lsGet('lr_club_pinbar', 0);
-    function setPinBar(on) { lsSet('lr_club_pinbar', on ? 1 : 0); toast(on ? '📌 ' + L('Pinned messages show at the top of chats') : L('Pinned bar hidden. Pinned messages stay marked in the chat.')); }
+    function setPinBar(on) { lsSet('lr_club_pinbar', on ? 1 : 0); try { pinPaint(); } catch (e) { } toast(on ? '📌 ' + L('Pinned messages show at the top of chats') : L('Pinned bar hidden. Pinned messages stay marked in the chat.')); }
     function pinPaint() {
         const b = $('kc-pinbar'), th = C.th; if (!b || !th) return;
         const pid = th.pin ? th.pin.id : '';
@@ -1219,13 +1238,14 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
     }
     /*−*/
     function openThreadSubs() {
-        const th = C.th; if (!th || th.on) return; th.on = true;
+        const th = C.th; if (!th || th.on) return; th.on = true; setTimeout(() => { if (C.th === th) outqPaint(th); }, 900);
         const base = C.db.ref('club/dm/' + th.cid); let first = true; const t0 = Date.now();
         const mq = base.child('m').orderByChild('t').limitToLast(150);
         th.q = Promise.resolve(); const s1 = listen(mq, 'child_added', s => { const raw = s.val(), key = s.key; if (!raw || C.th !== th) return; if (typeof raw.ex === 'number' && expire(th, key, raw.ex)) return; const late = !first; th.q = th.q.then(() => openMsg(th.u, dmChat(th.cid), key, raw)).then(m => { if (!m || C.th !== th) return; m._cid = th.cid; pushNode(msgNode(key, m, 'dm')); mediaFill($('sc-msgs')); if (th.pin && th.pin.id === key) pinPaint(); if (late && m.u !== C.uid && Date.now() - t0 > 800) pop(); paintTicks(); }).catch(e => console.warn('[dm]', e)); }, e => { if (denied(e)) { sysMsg('This chat needs the new database rules.'); permWarn('chats'); } });
         setTimeout(() => { first = false; const b = $('sc-msgs'); if (b && !b.querySelector('.sc-m,.sc-ev') && C.th === th) { const p = uinfo(th.u); const d = document.createElement('div'); d.className = 'sc-hello sc-empty-m'; d.innerHTML = `${av(th.u, 72, { dot: false, flag: 1 })}<b>${esc(p.n || 'Your friend')}</b><span>You are friends. Send a message, a voice note, or call.</span>`; pushNode(d); } }, 900);
         const s2 = listen(base.child('r'), 'value', s => { th.read = s.val() || {}; paintTicks(); });
         const s3 = listen(base.child('ty/' + th.u), 'value', s => { const t = s.val(); th.typ = t && now() - t < 6000; C.typingIn = C.typingIn || {}; C.typingIn[th.cid] = th.typ; paintTyping(); clearTimeout(th.tyT); if (th.typ) th.tyT = setTimeout(() => { th.typ = false; paintTyping(); }, 6000); });
+        th.subs.push(listen(mq, 'child_removed', s => { if (C.th !== th) return; const n = document.querySelector('#club-root .sc-m[data-id="' + CSS.escape(s.key) + '"]'); if (n) n.remove(); delete C.msgs[s.key]; }));
         const s4 = listen(mq, 'child_changed', s => { const raw = s.val(), key = s.key; if (!raw || C.th !== th) return; th.q = th.q.then(() => openMsg(th.u, dmChat(th.cid), key, raw)).then(m => { if (!m || C.th !== th) return; m._cid = th.cid; const old = document.querySelector('#club-root .sc-m[data-id="' + CSS.escape(key) + '"]'); if (!old) return; const nn = msgNode(key, m, 'dm'); old.replaceWith(nn); if (C.buf) { const i = C.buf.indexOf(old); if (i >= 0) C.buf[i] = nn; } mediaFill($('sc-msgs')); if (th.pin && th.pin.id === key) pinPaint(); paintTicks(); }).catch(e => console.warn('[dm]', e)); }); th.subs = [s1, s2, s3, s4, rxOn(th), pinOn(th), ttlOn(th)]; markRead(); setTimeout(() => { if (C.th === th) upsBack(th); }, 950);
     }
     function closeThreadSubs() { const th = C.th; if (!th) return; mediaFree(th.cid); (th.exT || []).forEach(clearTimeout); th.exT = []; C.srch = null; if (C.edit) editClear(true); (th.subs || []).forEach(f => f()); th.subs = []; th.on = false; clearTimeout(th.tyT); if (C.db) C.db.ref('club/dm/' + th.cid + '/ty/' + C.uid).remove().catch(() => { }); }
@@ -1252,10 +1272,10 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
         toast('Open a chat to send a voice message');
     }
     function markSent(id, bad) { if (C.pendIds) C.pendIds.delete(id); const n = document.querySelector(`.sc-m[data-id="${CSS.escape(id)}"]`); if (!n) return; n.classList.remove('pend'); n.classList.toggle('fail', !!bad); }
-    async function sendDm(body, pv, mid, th0) {
-        const th = th0 || C.th; if (!th || !C.db) return;
-        if (!C.fr[th.u]) return toast('You need to be friends to chat');
-        const id = mid || C.db.ref('club/dm/' + th.cid + '/m').push().key, up = {};
+    async function sendDm(body, pv, mid, th0, quiet) {
+        const th = th0 || C.th; if (!th || !C.db) return false;
+        if (!C.fr[th.u]) { toast('You need to be friends to chat'); return false; }
+        const id = mid || C.db.ref('club/dm/' + th.cid + '/m').push().key, up = {}, body0 = body;
         try {
             if (body.vd) { up['dmv/' + th.cid + '/' + id] = await sealStr(th.u, 'voice|' + th.cid, id, body.vd); body = Object.assign({}, body); delete body.vd; (C.pendIds = C.pendIds || new Set()).add(id); }
             up['dm/' + th.cid + '/m/' + id] = await sealMsg(th.u, dmChat(th.cid), id, body);
@@ -1264,10 +1284,56 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
             up['dm/' + th.cid + '/ty/' + C.uid] = null; tyLast = 0;
             up['inbox/' + C.uid + '/' + th.cid] = { x: pvx, t: C.TS, f: C.uid, n: 0 };
             const ib = 'inbox/' + th.u + '/' + th.cid + '/'; up[ib + 'x'] = pvx; up[ib + 't'] = C.TS; up[ib + 'f'] = C.uid; up[ib + 'n'] = firebase.database.ServerValue.increment(1);
-        } catch (e) { markSent(id, true); return toast(e && e.message === 'nokey' ? '⏳ ' + ((uinfo(th.u) || {}).n || 'Your friend') + ' needs to open the new Speaking Club once before you can chat (it sets up encryption).' : e && e.message === 'restore' ? '🔐 Restore your chat backup first (Me → Chat backup)' : '⚠ Could not encrypt the message'); }
-        try { await C.db.ref('club').update(up); if (th === C.th) sent(); markSent(id); }
-        catch (e) { markSent(id, true); if (denied(e)) permWarn('chats'); else toast('⚠ Message not sent. Check your connection.'); }
+        } catch (e) {
+            if (e && e.message === 'nokey') { if (!quiet) { outqAdd(th, body0, pv, id); toast('🕓 Saved. It goes to ' + ((uinfo(th.u) || {}).n || 'your friend') + ' as soon as they open LunaRise.'); } return false; }
+            markSent(id, true); toast(e && e.message === 'nokey' ? '' : e && e.message === 'restore' ? '🔐 Restore your chat backup first (Me → Chat backup)' : '⚠ Could not encrypt the message'); return false; }
+        try { await C.db.ref('club').update(up); if (th === C.th) sent(); markSent(id); return true; }
+        catch (e) { markSent(id, true); if (denied(e)) permWarn('chats'); else if (!quiet) toast('⚠ Message not sent. Check your connection.'); return false; }
     }
+    /* A friend who has not opened the new Club yet has no encryption key. The message waits on this device
+       (never on the server unsealed) and goes out by itself the moment their key appears. */
+    const OQK = () => 'lr_club_outq_' + C.uid, OQW = {}, OQM = [];
+    const outq = () => { const a = lsGet(OQK(), []); return Array.isArray(a) ? a : []; };
+    function outqSet(a) { try { localStorage.setItem(OQK(), JSON.stringify(a.slice(-60))); } catch (e) { lsSet(OQK(), a.slice(-8)); } }
+    function outqAdd(th, body, pv, id) {
+        const a = outq(); if (a.some(o => o.id === id)) return;
+        a.push({ id, cid: th.cid, u: th.u, body, pv: String(pv).slice(0, 80), t: Date.now() }); outqSet(a); outqWatch(th.u); outqPaint(th);
+    }
+    function outqPaint(th) {
+        th = th || C.th; if (!th || !$('sc-msgs')) return;
+        outq().filter(o => o.cid === th.cid).forEach(o => {
+            const q = '#club-root .sc-m[data-id="' + CSS.escape(o.id) + '"]'; if (document.querySelector(q)) return;
+            const m = Object.assign({}, o.body, { u: C.uid, t: o.t, _cid: o.cid }); delete m.vd;
+            try { pushNode(msgNode(o.id, m, 'dm')); } catch (e) { return; }
+            const n = document.querySelector(q); if (n) { n.classList.add('pend', 'wait'); n.title = 'Waiting — delivered when they open LunaRise'; }
+        });
+    }
+    function outqWatch(u) {
+        if (!C.db || OQW[u]) return;
+        const ref = C.db.ref('club/keys/' + u);
+        const f = ref.on('value', s => { const r = s.val(); if (r && LRE2E.validJwk(r)) { delete E.peers[u]; outqFlush(u); } }, () => { });
+        OQW[u] = () => ref.off('value', f);
+    }
+    let oqBusy = false;
+    async function outqFlush(u) {
+        if (oqBusy || !C.db) return; oqBusy = true;
+        try {
+            for (const o of outq().filter(x => !u || x.u === u)) {
+                if (!C.fr[o.u]) continue;
+                try { await peerKey(o.u); } catch (e) { continue; }
+                const n = document.querySelector('#club-root .sc-m[data-id="' + CSS.escape(o.id) + '"]'); if (n) n.remove();
+                if (await sendDm(Object.assign({}, o.body), o.pv, o.id, { u: o.u, cid: o.cid, ttl: 0 }, true)) outqSet(outq().filter(x => x.id !== o.id));
+            }
+            for (const j of OQM.splice(0)) { if (!u || j.th.u === u) mediaRetry(j); else OQM.push(j); }
+            if (u && !outq().some(x => x.u === u) && !OQM.some(j => j.th.u === u) && OQW[u]) { OQW[u](); delete OQW[u]; }
+        } finally { oqBusy = false; }
+    }
+    function mediaRetry(j) {
+        MEDIA.up[j.mid] = j; const node = j.node;
+        if (node && C.th && C.th.cid === j.th.cid && $('sc-msgs')) pushNode(node);
+        upChain = upChain.then(() => run(j, node)).catch(() => { });
+    }
+    function outqBoot() { [...new Set(outq().map(o => o.u))].forEach(outqWatch); }
     function filter(q) { C.q = q; paintConvs(); }
 
     /* ================= sheets: profiles, safety ================= */
@@ -1716,6 +1782,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
             delete MEDIA.up[job.mid]; dropNode(node);
             const m = String(e && e.message || e);
             if (m === 'cancelled') return;
+            if (m === 'nokey' && !job.waited) { job.waited = 1; OQM.push(job); outqWatch(job.th.u); return toast('🕓 Saved. It goes to ' + ((uinfo(job.th.u) || {}).n || 'your friend') + ' as soon as they open LunaRise. Keep LunaRise open.'); }
             console.warn('[club media]', m);
             toast(await whyFail(m, job.p.f.name));
         }
@@ -2438,7 +2505,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
     }
 
     /* ================= small painters ================= */
-    function totalOnline() { const pn = Object.keys(C.pres).filter(u => C.pres[u] && C.pres[u].on === 1).length; if (pn) return pn; const s = new Set(); Object.keys(C.online || {}).forEach(r => Object.keys(C.online[r] || {}).forEach(u => s.add(u))); return s.size; }
+    function totalOnline() { const pn = onlineList().length + (isOn(C.uid) ? 1 : 0); if (Object.keys(C.pres).length) return pn; const s = new Set(); Object.keys(C.online || {}).forEach(r => Object.keys(C.online[r] || {}).forEach(u => s.add(u))); return s.size; }
     /*−*/
     /*−*/
     function paintConn() { const e = $('sc-conn'); if (e) e.hidden = C.conn !== false; }
@@ -2750,7 +2817,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
     /* =================== Partners =================== */
     const PF = [['all', 'All'], ['online', 'Online'], ['level', 'My level'], ['A2', 'A2'], ['B1', 'B1'], ['B2', 'B2'], ['C1', 'C1'], ['IELTS', 'IELTS']];
     function tPartners() {
-        const f = C.pf || 'all', n = onlineList().length;
+        const f = C.pf || 'all', n = totalOnline();
         return `<section class="kc-hero">
                 <div class="kc-hero-t"><p class="kc-kick">${I('sparkle')} ${LE('Practise with real people')}</p><h2>${LE('Find your English partner')}</h2><p>${LE('Learners from every country, online right now. Tap a card to say hi, or call someone in one tap.')}</p>
                 <div class="kc-hero-b"><button class="kc-btn big" onclick="CLUB.callNow()">${I('phone')}<span>${LE('Call someone now')}</span></button><button class="kc-btn big alt" onclick="CLUB.find()">${I('dice')}<span>${LE('Random chat')}</span></button></div></div>
@@ -3031,7 +3098,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
         if (p[1] === 'D') return { k: 'd' };
         return { k: 't', x: x.replace(new RegExp(SEP, 'g'), '') };
     }
-    function decPreview(x) { const d = decMsg(x); return d.k === 'c' ? '✎ ' + d.f : d.k === 'r' ? d.x : d.k === 'd' ? L('Message deleted') : d.x; }
+    function decPreview(x) { const d = decMsg(x); return d.k === 'c' ? '✎ ' + d.f : d.k === 'r' ? d.x : d.k === 'd' ? '' : d.x; }
     const plainOf = (d) => d.k === 'c' ? d.f : d.k === 'd' ? '' : d.x || '';
 
     function threadInner(u) {
@@ -3057,6 +3124,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
             <div class="kc-comp-row">
             ${o.attach ? `<button type="button" class="kc-cb sc-att" onclick="CLUB.attach()" aria-label="${LE('Send a photo, video or file')}">${I('plus')}</button>` : ''}
             <div class="kc-comp-in"><textarea id="sc-x" rows="1" maxlength="${o.max || 600}" placeholder="${esc(o.ph || L('Message'))}" oninput="CLUB.typing(this)" onkeydown="CLUB.key(event)" enterkeyhint="send"></textarea>
+                ${o.attach ? `<button type="button" class="kc-cb sm" id="kc-stkb" onclick="CLUB.stickers()" aria-label="${LE('Stickers')}" title="${LE('Stickers')}">${STK_IC}</button>` : ''}
                 <button type="button" class="kc-cb sm" id="kc-trb" onclick="CLUB.trDraft()" aria-label="${LE('Write in your language, send in English')}" title="${LE('Write in your language, send in English')}">${I('lang')}</button>
                 <button type="button" class="kc-cb sm sc-fixb" id="sc-fixb" onclick="CLUB.fix()" aria-label="${LE('AI: better English, or reply ideas')}" title="${LE('AI: better English, or reply ideas')}">${I('wand')}</button></div>
             ${o.voice ? `<button type="button" class="kc-cb mic sc-rec" id="sc-recb" onclick="CLUB.rec()" aria-label="${LE('Record a voice message')}">${I('mic')}</button>` : ''}
@@ -3084,7 +3152,8 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
         const tick = me && ctx === 'dm' ? `<span class="sc-tk" aria-label="${LE('sent')}">${I('check')}${I('check')}</span>` : '';
         let body;
         if (m.f && typeof m.f === 'object' && !['img', 'vid', 'file'].includes(m.f.k)) m.f = null;
-        if (m.f && m.f.k && ctx === 'dm') { MEDIA.msgs[id] = m; body = mediaHtml(id, m.f, m.x); d.classList.add('media', 'mk-' + m.f.k); if (!m.x && m.f.k !== 'file') d.classList.add('bare'); }
+        if (m.sk && STKM[m.sk] && !(m.f && m.f.k)) { const k = STKM[m.sk]; body = `<div class="kc-stk" style="--h:${k[3]}"><span class="kc-stk-e">${k[1]}</span><b>${esc(k[2])}</b></div>`; d.classList.add('stk', 'bare'); }
+        else if (m.f && m.f.k && ctx === 'dm') { MEDIA.msgs[id] = m; body = mediaHtml(id, m.f, m.x); d.classList.add('media', 'mk-' + m.f.k); if (!m.x && m.f.k !== 'file') d.classList.add('bare'); }
         else if (m.v) {
             const tx = vttGet(id);
             body = `<div class="sc-voice kc-voice" data-vid="${esc(id)}"><button type="button" class="sc-vplay" onclick="event.stopPropagation();CLUB.playV('${jq(id)}')" aria-label="${LE('Play voice message')}">${I('play')}</button><span class="sc-wave">${bars(m.w, id)}</span><time>${dur(m.d)}</time></div>`
@@ -3095,16 +3164,17 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
         else if (dec.k === 'r') { const qn = dec.qu === C.uid ? L('You') : (uinfo(dec.qu).n || L('Learner')); body = `<div class="kc-quote"><b>${esc(qn)}</b><span>${esc(dec.qx)}</span></div><p>${esc(scrub(dec.x)).replace(/\n/g, '<br>')}</p>`; }
         else body = `<p>${esc(scrub(dec.x)).replace(/\n/g, '<br>')}</p>`;
         const can = dec.k !== 'd';
-        d.innerHTML = (showAv ? `<span class="kc-mav">${cont ? '' : av(m.u, 30, { dot: false })}</span>` : '') + `<div class="sc-b kc-b"${can ? ` onclick="CLUB.mMenu('${jq(id)}')" oncontextmenu="event.preventDefault();CLUB.mMenu('${jq(id)}')"` : ''}>${name}${body}<span class="kc-meta"><i class="kc-pini" aria-label="${LE('Pinned')}">${I('pin')}</i>${m.ex ? `<i class="kc-exi" title="${LE('Disappearing')}">${I('clock')}</i>` : ''}${m.ed && dec.k !== 'd' ? `<i class="kc-edl">${LE('edited')}</i>` : ''}<time>${hhmm(m.t)}</time>${tick}</span></div>${ctx === 'dm' ? `<div class="kc-rxs">${rxHtml(id)}</div>` : ''}`;
+        d.innerHTML = (showAv ? `<span class="kc-mav">${cont ? '' : av(m.u, 30, { dot: false })}</span>` : '') + `<div class="sc-b kc-b"${can ? ` onclick="CLUB.mMenu('${jq(id)}')" oncontextmenu="event.preventDefault();CLUB.mMenu('${jq(id)}')"` : ''}>${name}${body}<span class="kc-meta"><i class="kc-pini" aria-label="${LE('Pinned')}">${I('pin')}</i>${m.ex ? `<i class="kc-exi" title="${LE('Disappearing')}">${I('clock')}</i>` : ''}${m.ed && dec.k !== 'd' ? `<i class="kc-edl" title="${LE('edited')}" aria-label="${LE('edited')}">${I('pen')}</i>` : ''}<time>${hhmm(m.t)}</time>${tick}</span></div>${ctx === 'dm' ? `<div class="kc-rxs">${rxHtml(id)}</div>` : ''}`;
         if (m.v) { C.vnotes = C.vnotes || {}; C.vnotes[id] = { v: m.v, d: m.d, u: m.u, src: ctx === 'pair' ? 'callv' : 'dmv', cid: ctx === 'pair' ? (C.pair && C.pair.cid) : (C.th && C.th.cid), peer: ctx === 'pair' ? (C.pair && C.pair.peer.uid) : (C.th && C.th.u) }; }
         if (ctx === 'room' && !me) ensureUser(m.u);
+        if (dec.k === 'd') { d.hidden = true; d.classList.add('gone'); C.lastAuthor = null; }   // unsent: gone for both, no trace left
         return d;
     }
     /* the action sheet: everything a learner can do with a message */
     function mMenu(id) {
         const r = C.msgs[id]; if (!r) return; const { m, dec, me, ctx } = r; const txt = plainOf(dec), voice = !!m.v, media = !!(m.f && m.f.k);
         if (window.getSelection && String(window.getSelection()).trim().length > 1) return;
-        const canRecall = me && ctx === 'dm' && !media && Date.now() - (m.t || 0) < 10 * 60000 && dec.k !== 'd';
+        const canRecall = me && ctx === 'dm' && dec.k !== 'd';
         const b = (ic, t, fn, cls) => `<button class="kc-mi${cls ? ' ' + cls : ''}" onclick="CLUB.closeSheet();${fn}">${I(ic)}<span>${LE(t)}</span></button>`;
         const q = jq(id);
         const pinned = ctx === 'dm' && C.th && C.th.pin && C.th.pin.id === id, mr = ctx === 'dm' && C.th && C.th.rx && C.th.rx[id] && C.th.rx[id][C.uid];
@@ -3119,7 +3189,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
             ${txt ? b('bookmark', 'Save', `CLUB.mSave('${q}')`) : ''}
             ${canEdit(r) ? b('edit', 'Edit', `CLUB.mEdit('${q}')`) : ''}
             ${ctx === 'dm' && dec.k !== 'd' ? b('pin', pinned ? 'Unpin' : 'Pin', pinned ? `CLUB.pin(null)` : `CLUB.pin('${q}')`) : ''}
-            ${canRecall ? b('trash', 'Unsend', `CLUB.mRecall('${q}')`, 'red') : ''}
+            ${canRecall ? b('trash', 'Delete for everyone', `CLUB.mRecall('${q}')`, 'red') : ''}
         </div>`, 'kc-sheet kc-msheet');
     }
     function mReply(id) {
@@ -3213,11 +3283,11 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
     async function mRecall(id) {
         const r = C.msgs[id]; if (!r || !C.th) return;
         try {
-            { const th = C.th, up = {}; up['dm/' + th.cid + '/m/' + id] = Object.assign(await sealMsg(th.u, dmChat(th.cid), id, { x: SEP + 'D' }), { t: r.m.t }, r.m.ex ? { ex: r.m.ex } : {}); if (th.pin && th.pin.id === id) up['dm/' + th.cid + '/pin'] = null; up['dm/' + th.cid + '/rx/' + id] = null; up['dmv/' + th.cid + '/' + id] = null; up['dmf/' + th.cid + '/' + id] = null; await C.db.ref('club').update(up); }
+            { const th = C.th, up = {}; up['dm/' + th.cid + '/m/' + id] = null; if (r.m.v) up['dmv/' + th.cid + '/' + id] = null; if (th.pin && th.pin.id === id) up['dm/' + th.cid + '/pin'] = null; up['dm/' + th.cid + '/rx/' + id] = null; up['dmv/' + th.cid + '/' + id] = null; up['dmf/' + th.cid + '/' + id] = null; await C.db.ref('club').update(up); }
             const n = document.querySelector('#club-root .sc-m[data-id="' + CSS.escape(id) + '"]');
-            if (n) { const nn = msgNode(id, { u: C.uid, t: r.m.t, x: SEP + 'D' }, 'dm'); n.replaceWith(nn); }
+            if (n) n.remove(); delete C.msgs[id];
             try { if ((C.inbox[C.th.cid] || {}).f === C.uid) { const th = C.th, d = await sealStr(th.u, 'ib|' + th.cid, 'ib', SEP + 'D'), up = {}; up['inbox/' + C.uid + '/' + th.cid + '/x'] = d; up['inbox/' + th.u + '/' + th.cid + '/x'] = d; C.db.ref('club').update(up).catch(() => { }); } } catch (e) { }
-            toast(L('Message unsent'));
+            toast(L('Deleted for everyone'));
         } catch (e) { toast(L('This message cannot be unsent any more')); }
     }
     /* write in your own language, send in English */
@@ -4067,10 +4137,10 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
     window.addEventListener('resize', () => { clearTimeout(C.rs3); C.rs3 = setTimeout(() => { if (!isClubVisible()) return; frameMode(); const w = wide(); if (C.wasWide !== undefined && C.wasWide !== w && C.v === 'shell' && C.tab === 'chats') render(); C.wasWide = w; }, 200); });
     document.addEventListener('visibilitychange', () => { if (!document.hidden && C.vr) vrSync(); });
 
-    window.CLUB = { exit, upgrade, _tm: { add: tmAdd, left: tmLeft, start: meterStart }, cs, prSay, prGo, prLv, prSkip, prStop, prCancel, prAgain, prType, enter, away, tab, home, back, join, cancelEdit, pickLv, edit, setW, setOn, open, fill, key, send, typing, find, cancel, leave, next, ice, ask, addFriend, acceptReq, declineReq, unfriend, dm, filter, who, menu, block, unblock, report, blockedList, rules, closeSheet, photo, photoHub, photoFile, cropSave, photoSet, rec, recCancel, playV, callU, vcall, callPair, accept, decline, hang, mute, cam, flip, react, rxMenu, fix, hideFix, useFix, useIdea, tr, minCall, maxCall, callChat, speaker, attach, pick, unpick, closeMediaSheet, sendPicked, cancelUp, viewMedia, closeViewer, vidFail, imgFail, liveText, alerts, alertsHide, popHelp, popHide, alertsAuto: () => autoAlerts(), _C: C, _push: PUSH, _scrub: scrub, _tuneOpus: tuneOpus, _media: MEDIA };
+    window.CLUB = { exit, upgrade, _tm: { add: tmAdd, left: tmLeft, start: meterStart }, cs, prSay, prGo, prLv, prSkip, prStop, prCancel, prAgain, prType, enter, away, tab, home, back, join, cancelEdit, pickLv, edit, setW, setOn, open, fill, key, send, typing, find, cancel, leave, next, ice, ask, addFriend, acceptReq, declineReq, unfriend, dm, filter, who, menu, block, unblock, report, blockedList, rules, closeSheet, photo, photoHub, photoFile, cropSave, photoSet, rec, recCancel, playV, callU, vcall, callPair, accept, decline, hang, mute, cam, flip, react, rxMenu, fix, hideFix, useFix, useIdea, tr, minCall, maxCall, callChat, speaker, attach, pick, unpick, closeMediaSheet, sendPicked, cancelUp, viewMedia, closeViewer, vidFail, imgFail, liveText, alerts, alertsHide, popHelp, popHide, alertsAuto: () => (nat() ? (C.db && !lsGet(LSOFF, 0) ? pushRefresh() : 0) : autoAlerts()), _C: C, _push: PUSH, _scrub: scrub, _tuneOpus: tuneOpus, _media: MEDIA };
     Object.assign(window.CLUB, {
         setLang: setClubLang, langSheet, pf, pq, pmore, callNow, pickInt, toastL, speak, saveText, savedSheet, unsave, trSheet, trGo, trClose, trPick, trSetL, trSwap, trIn, trClear, trPaste, trHist, trHistClr, trAct, trMic, trDraft, vtt,
-        mMenu, mReply, replyClear, mCopy, mListen, mCorrect, corrPrev, corrAI, corrSend, mExplain, mSave, mRecall,
+        mMenu, stickers, stkSend, mReply, replyClear, mCopy, mListen, mCorrect, corrPrev, corrAI, corrSend, mExplain, mSave, mRecall,
         mf, moNew, moTxt, moTag, moUnpick, moPhoto, moRec, moFix, moUseFix, moPost, moLike, moCmts, moCmt, moCmtDel, moCorrect, moCorrSend, moTr, moSay, moMenu, moDel, moReport, moRefresh, moView, moPlay,
         vrJoin, vrLeave, vrMin, vrOpen, vrNew, vrPick, vrCreate, vrQuick, vrInvite, vrInviteGo, vrKick, vrForget, vrSeat, vrSeatTap, vrMute, vrHand, vrReact, vrRxSheet, vrTopicNext, vrChatSend, vrTapAudio,
         safety, verify, keyReplace, mReact, mEdit, editClear, pin, pinGo, setPinBar, srch, srchRun, srchStep, srchClose, ttlSheet, ttlSet, thMenu, backupAsk, backupSave, restoreGo, restoreSkip, dlMedia,
