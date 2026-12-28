@@ -340,9 +340,11 @@ function frame(ts){
  /* hidden, or fully covered by the opening film: nothing to draw, so the film gets the whole graphics chip */
  if(D.hidden||openShow())return;
  /* a full-screen app (Club, Tutor, Dictionary) covers the sky: keep the last picture and leave the frame to the app */
- if(H.classList.contains('lrc-full')||H.classList.contains('lt-full')||H.classList.contains('dz-full')){last=ts;return}
+ if(H.classList.contains('lrc-full')||H.classList.contains('lt-full')||H.classList.contains('dz-full')||COVER.test(H.className)){last=ts;return}
  clock+=dt;var T=clock+spin*20;
  var nv=D.body&&D.body.dataset.view||'dashboard';if(nv!==view||!tgt){var first=!tgt&&!qEnd;target();settle=ts+2500;fcount=0;ema=17;if(first)qEnd=ts+14000}
+ /* away from the hub the sky is only a backdrop: once the planet has settled, keep the last picture instead of redrawing it 25 times a second (every glass panel above it was re-blurred each time) */
+ if(nv!=='dashboard'&&!SM){var fk=readyKey+'|'+tgt.t+'|'+tgt.c+'|'+pw+'x'+ph+'|'+nebDone;if(fk!==frzK){frzK=fk;settle=Math.max(settle,ts+2500)}else if(ts>settle&&!bgDirty){last=ts;return}}else frzK='';
  if(!nebDone)renderNebula();
  var k=Math.min(1,dt*3.2),key=[tgt.t,tgt.c].join();
  if(key!==cur.key){cur.a=Math.max(0,cur.a-dt*3.2);if(cur.a<=.01){cur.key=key;cur.t=tgt.t;cur.x=tgt.x;cur.y=tgt.y;cur.r=tgt.r;cur.m=tgt.m;cur.ca=tgt.ca}}
@@ -368,7 +370,7 @@ function frame(ts){
  /* adaptive quality: lower the resolution (and finally give up) if frames are slow */
  /* only in the first seconds, so the picture never changes sharpness later; a slow device then simply draws fewer frames, the planet never stops */
  if(!scroll&&ts>settle&&!slowF){ema=ema*.92+Math.min(td,120)*.08;if(++fcount>=40){fcount=0;if(ema>30){if(ts<qEnd&&sci<(weak()?SCALES.length-1:2)){sci++;size();ema=17}else slowF=true}}}}
-var held=false,lostN=0,slowF=false,qEnd=0,drawnN=0;
+var held=false,lostN=0,slowF=false,qEnd=0,drawnN=0,frzK='',COVER=/(^|\s)(?!lr-open)[a-z0-9-]+-(lock|full|run)(?=\s|$)|(^|\s)(lab-on|cn-on|gv-open|dp-open)(?=\s|$)/;
 /* while the opening show runs, the sky is not even set up: the tablet's graphics memory is the show's alone (too little memory made the screen flicker). It starts under the finished picture, just before the show fades. */
 function openShow(){return H.classList.contains('lr-open-on')&&!H.classList.contains('lr-open-pre')}D.addEventListener('visibilitychange',function(){if(D.visibilityState==='visible'&&failed&&lostN&&lostN<6&&!held)setTimeout(function(){hold(false)},400)});
 function start(){if(alive||failed||frozen||held)return;if(!mount())return;alive=true;stillT=performance.now();H.classList.add('gl-space');t0=0;last=0;target();size();raf=requestAnimationFrame(frame)}

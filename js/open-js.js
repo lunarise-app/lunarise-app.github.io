@@ -10,9 +10,9 @@
     window.__lrOpenRun = 1;   // the page's safety net (app.html) sees the opening is running
     if (!root || !H.classList.contains('lr-open-on')) { if (root) root.remove(); return; }
 
-    const T_SHOW = 6.6;     // the tagline and the light line are fully in (the flight stops at about 3 s)
+    const T_SHOW = 6.1;     // the tagline and the light line are fully in (the flight stops at about 3 s)
     const T_FIN = 1.2;      // the finished picture only (opened again, reduce motion)
-    const T_MAX = 15, T_EXIT = 0.8;
+    const T_MAX = 15, T_EXIT = 0.6;
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const t0 = performance.now();
     let ended = false, leaving = false, finAt = 0;
@@ -39,7 +39,7 @@
         const drawn = () => { try { return !window.LRGL || !window.LRGL.drawn || window.LRGL.drawn(); } catch (e) { return true; } };
         (function step() {
             const t = performance.now() - p0;
-            if (t >= 3000 || (t >= 550 && drawn())) return sky();
+            if (t >= 3000 || (t >= 350 && drawn())) return sky();
             setTimeout(step, 60);
         })();
         /* the 3D sky has not drawn (it failed, or is slow): the still sky is made first, so the app is never shown on an empty background */
