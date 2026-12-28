@@ -1285,7 +1285,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
             up['inbox/' + C.uid + '/' + th.cid] = { x: pvx, t: C.TS, f: C.uid, n: 0 };
             const ib = 'inbox/' + th.u + '/' + th.cid + '/'; up[ib + 'x'] = pvx; up[ib + 't'] = C.TS; up[ib + 'f'] = C.uid; up[ib + 'n'] = firebase.database.ServerValue.increment(1);
         } catch (e) {
-            if (e && e.message === 'nokey') { if (!quiet) { outqAdd(th, body0, pv, id); toast('🕓 Saved. It goes to ' + ((uinfo(th.u) || {}).n || 'your friend') + ' as soon as they open LunaRise.'); } return false; }
+            if (e && e.message === 'nokey') { if (!quiet) outqAdd(th, body0, pv, id); return false; }
             markSent(id, true); toast(e && e.message === 'nokey' ? '' : e && e.message === 'restore' ? '🔐 Restore your chat backup first (Me → Chat backup)' : '⚠ Could not encrypt the message'); return false; }
         try { await C.db.ref('club').update(up); if (th === C.th) sent(); markSent(id); return true; }
         catch (e) { markSent(id, true); if (denied(e)) permWarn('chats'); else if (!quiet) toast('⚠ Message not sent. Check your connection.'); return false; }
@@ -1788,7 +1788,7 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
             delete MEDIA.up[job.mid]; dropNode(node);
             const m = String(e && e.message || e);
             if (m === 'cancelled') return;
-            if (m === 'nokey' && !job.waited) { job.waited = 1; OQM.push(job); outqWatch(job.th.u); return toast('🕓 Saved. It goes to ' + ((uinfo(job.th.u) || {}).n || 'your friend') + ' as soon as they open LunaRise. Keep LunaRise open.'); }
+            if (m === 'nokey' && !job.waited) { job.waited = 1; OQM.push(job); outqWatch(job.th.u); return; }
             console.warn('[club media]', m);
             toast(await whyFail(m, job.p.f.name));
         }
