@@ -17,7 +17,7 @@
         return 4294967296 * (2097151 & h2) + (h1 >>> 0);
     }
     const key = (t) => cyrb53(norm(t)).toString(36);
-    const url = (t) => { const k = key(t); return 'audio/hv/' + k.slice(0, 2) + '/' + k + '.mp3'; };
+    const url = (t) => { const k = key(t); return (/\/r\/\d+\//.test(location.pathname) ? '../../' : '') + 'audio/hv/' + k.slice(0, 2) + '/' + k + '.mp3'; };
 
     /* ---- fetching clips: memory cache, misses remembered, a few at a time ---- */
     const mem = new Map(), miss = new Set(), wait = new Map(); let act = 0; const Q = [];
