@@ -20,9 +20,12 @@
     const nat = () => { const n = lsGet(LSN, null); return n && n.tok ? n : null; };
     const webOk = () => !!(window.isSecureContext && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window);
     const isIOS = () => /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    const inApp = () => /Telegram|Instagram|FBAN|FBAV|Line\/|; wv\)/.test(navigator.userAgent);
+    /* inside the LunaRise Android app the phone itself shows notifications: the app asks Android, never "Open in Chrome" */
+    const shell = () => { try { return !!(window.LRShell && LRShell.askNotify && LRShell.notifyAllowed); } catch (e) { return false; } };
+    const natOk = () => { try { return !!LRShell.notifyAllowed(); } catch (e) { return true; } };
+    const inApp = () => !shell() && /Telegram|Instagram|FBAN|FBAV|Line\/|; wv\)/.test(navigator.userAgent);
     const standalone = () => { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) { return false; } };
-    const allowed = () => !!nat() || (webOk() && Notification.permission === 'granted');
+    const allowed = () => shell() ? (natOk() && !!nat()) : (!!nat() || (webOk() && Notification.permission === 'granted'));
     const isOn = () => st().on === true && allowed();
     const hourOf = () => { const h = +st().h; return HOURS.indexOf(h) >= 0 ? h : DEF_H; };
     const fmtH = (h) => pad(h) + ':00';
@@ -38,6 +41,7 @@
     (function () { try { const q = new URLSearchParams(location.search); if (/^(app|twa)$/.test(q.get('source') || '') || /^android-app:\/\/(io\.github\.lunariseapp|uz\.lunarise\.app)/.test(document.referrer)) sessionStorage.setItem('lr_app', '1'); } catch (e) { } })();
     const appMode = () => { try { return sessionStorage.getItem('lr_app') === '1'; } catch (e) { return false; } };
     function nState() {
+        if (shell()) return !natOk() ? 'app-off' : nat() ? 'on' : 'app-wait';   // the LunaRise app: Android's own switch
         if (nat()) return 'on';                                   // the LunaRise app shows them itself
         if (inApp()) return 'inapp';                              // Telegram, Instagram… built-in browsers have no notifications
         if (!webOk()) return isIOS() && !standalone() ? 'ios' : 'unsupported';
@@ -98,6 +102,9 @@
                 steps: popSteps(), tip: app ? '<b>Best:</b> the LunaRise app for Android rings full screen, like a normal phone call, even when the phone is locked.' : (isAndroid() ? 'Quicker next time: press and hold any LunaRise notification, then tap ⚙.' : ''),
                 go: web ? 'Send a test call' : 'Done', no: 'Close', app };
         }
+        if (kind === 'app-off') return { ic: '🔔', t: 'Allow notifications', p: 'Then friends’ calls ring on your phone and Luna’s reminders arrive even when LunaRise is closed. Tap Allow, then choose <b>Allow</b> on the next question.', go: 'Allow', no: 'Not now' };
+        if (kind === 'app-blocked') return { ic: '🔕', t: 'Turn on notifications for LunaRise', p: 'Android is blocking notifications for LunaRise. Tap <b>Open settings</b>, switch on <b>Allow notifications</b>, then come back. Calls and reminders switch on by themselves.', tip: SLOW, go: 'Open settings', no: 'Close' };
+        if (kind === 'app-wait') return { ic: '📡', t: 'Connecting notifications…', p: 'Notifications are allowed. LunaRise is now getting this phone’s notification address from Google. Check that you are online and that <b>Google Play services</b> is up to date, then tap Try again.', go: 'Try again', no: 'Close' };
         if (kind === 'prime') return { ic: '🔔', t: 'Allow notifications?', p: 'Then your phone can ring when a friend calls you, Luna can say hi 3 times a day, and you’ll know when a teacher goes live or posts a new lesson. You can switch either off in Settings.', go: 'Allow notifications', no: 'Not now' };
         if (kind === 'denied') return { ic: '🔕', t: 'Notifications are blocked', p: 'Your phone is blocking LunaRise, so calls from friends can’t ring and reminders can’t arrive. Only you can unblock it, and it takes a few seconds:', steps: unblockSteps(), tip: isAndroid() ? SLOW : '', go: 'Check again', no: 'Close' };
         if (kind === 'inapp') return { ic: '🌐', t: 'Open LunaRise in Chrome', p: 'This app’s built-in browser can’t show notifications, so calls and reminders won’t reach you here.',
@@ -130,6 +137,9 @@
         go.addEventListener('click', () => {
             if (kind === 'popup') { if (d.go === 'Send a test call') return testCall(); return closeSheet(); }
             if (kind === 'prime') { closeSheet(); return reqPerm(); }
+            if (kind === 'app-off') { closeSheet(); return appAsk(); }
+            if (kind === 'app-blocked') { try { LRShell.notifySettings(); } catch (e) { } return closeSheet(); }
+            if (kind === 'app-wait') { closeSheet(); return appToken(true); }
             if (kind === 'denied') { const s = nState(); if (s === 'granted') return granted(true); if (s === 'default') { closeSheet(); return reqPerm(); } return toast('Still blocked. Follow the steps above, then come back.'); }
             if (d.open) { location.href = 'intent://' + location.host + location.pathname + '#Intent;scheme=https;package=com.android.chrome;end'; return; }
             copyLink();
@@ -145,6 +155,28 @@
         lastPerm = p;
         if (p === 'granted') granted(true); else if (p === 'denied') sheet('denied'); else toast('Notifications stay off for now');
     }
+    /* the LunaRise app: Android asks "Allow notifications?" once; if the learner said no before, only the phone's settings can change it */
+    let appWaitT = 0;
+    function appAsk() {
+        if (natOk()) return appToken(true);
+        try { LRShell.askNotify(); } catch (e) { }
+        const t0 = Date.now(); clearInterval(appWaitT);
+        appWaitT = setInterval(() => {
+            if (natOk()) { clearInterval(appWaitT); return appToken(true); }
+            // no question appeared (Android asks only twice): send the learner to the switch in Settings
+            if (Date.now() - t0 > 2500 && document.hasFocus()) { clearInterval(appWaitT); paint(); return sheet('app-blocked'); }
+        }, 400);
+        setTimeout(() => clearInterval(appWaitT), 60000);
+    }
+    window.__lrNotify = function (ok) { if (ok) { clearInterval(appWaitT); appToken(true); } else { clearInterval(appWaitT); paint(); sheet('app-blocked'); } };
+    function appToken(say) {
+        if (nat()) return granted(say);
+        try { if (LRShell.pushRetry) LRShell.pushRetry(); } catch (e) { }
+        const t0 = Date.now(); let tm = setInterval(() => {
+            if (nat()) { clearInterval(tm); return granted(say); }
+            if (Date.now() - t0 > 12000) { clearInterval(tm); paint(); sheet('app-wait'); }
+        }, 500);
+    }
     /* allowed: switch on everything the learner has not switched off on purpose */
     let saidOn = 0;
     function granted(say) {
@@ -154,8 +186,9 @@
         if (say && Date.now() - saidOn > 5000) { saidOn = Date.now(); toast('🔔 Notifications are on'); }
         paint();
     }
-    let lastPerm = webOk() ? Notification.permission : '';
+    let lastPerm = shell() ? nState() : webOk() ? Notification.permission : '';
     function permCheck() {
+        if (shell()) { const p = nState(); if (p === lastPerm) return; if (!/^(on|app-)/.test(lastPerm)) { lastPerm = p; return paint(); } const was = lastPerm; lastPerm = p; if (p === 'on') granted(was !== 'on'); else if (p === 'app-wait' && was === 'app-off') appToken(true); else paint(); return; }
         if (!webOk() || nat()) return;
         const p = Notification.permission; if (p === lastPerm) return;
         const was = lastPerm; lastPerm = p;
@@ -163,10 +196,11 @@
     }
     try { if (navigator.permissions) navigator.permissions.query({ name: 'notifications' }).then(s => { s.onchange = permCheck; }).catch(() => { }); } catch (e) { }
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') permCheck(); });
+    addEventListener('focus', () => permCheck());   // back from the phone's settings
     window.LRNotify = {
         state: nState,
         // from a tap: ask now, or show how to unblock
-        ask() { const s = nState(); if (s === 'default') return reqPerm(); sheet(s); },
+        ask() { const s = nState(); if (s === 'default') return reqPerm(); if (s === 'app-off') return appAsk(); if (s === 'app-wait') return appToken(true); sheet(s); },
         help() { sheet(nState()); },
         // calls arrive but only show quietly at the top: how to make them pop up (and the app, if it is on the site)
         popup() { const s = nState(); if (s !== 'granted' && s !== 'on') return sheet(s === 'default' ? 'prime' : s); apk().then(() => sheet('popup')); },
@@ -174,7 +208,7 @@
         // a gentle one-time explanation; the browser's own question comes only after the learner taps Allow
         prime() {
             const s = nState(), m = lsGet(NLS, {}) || {};
-            if (sheetEl || !(s === 'default' || s === 'inapp' || s === 'ios')) return false;
+            if (sheetEl || !(s === 'default' || s === 'inapp' || s === 'ios' || s === 'app-off')) return false;
             if ((m.n || 0) >= 4 || Date.now() - (m.t || 0) < (s === 'default' ? 20 : 72) * 3600e3) return false;
             const ob = $('modal-onboarding'); if (ob && !ob.classList.contains('hidden')) return false;
             lsSet(NLS, { n: (m.n || 0) + 1, t: Date.now() }); sheet(s); return true;
@@ -242,6 +276,7 @@
         busy = true; paint();
         try {
             const n = nat();
+            if (shell() && (!natOk() || !n)) { if (ask) { const k = nState(); setTimeout(() => k === 'app-off' ? appAsk() : appToken(true), 0); } return false; }   // the app: Android's switch first
             if (!n) {
                 if (!webOk()) { if (ask) sheet(nState()); return false; }
                 let p = Notification.permission;
