@@ -1,0 +1,32 @@
+LunaRise - img/g3 asset credits
+================================
+
+All assets below are released under CC0 1.0 (public domain). Attribution is not required;
+it is given here as a courtesy to the authors. Thank you!
+
+Sources: Poly Haven (https://polyhaven.com, CC0) and ambientCG (https://ambientcg.com, CC0).
+
+Modifications: HDRIs were tone-mapped to LDR sRGB JPEG (ACES curve, per-map exposure) and downscaled;
+textures were re-encoded to 1024x1024 JPEG; asphalt was made darker/glossier (wet look);
+marble, fabric and plastic albedos were slightly darkened; some roughness/normal maps lightly blurred for size.
+
+Environment maps:
+  env/sunny*  <- "meadow_2" by Sergej Majboroda, Poly Haven, https://polyhaven.com/a/meadow_2 (CC0)
+  env/sunset*  <- "spruit_sunrise" by Greg Zaal, Poly Haven, https://polyhaven.com/a/spruit_sunrise (CC0)
+  env/night_city*  <- "shanghai_bund" by Greg Zaal, Poly Haven, https://polyhaven.com/a/shanghai_bund (CC0)
+  env/studio*  <- "studio_small_08" by Sergej Majboroda, Poly Haven, https://polyhaven.com/a/studio_small_08 (CC0)
+  env/carnival_evening*  <- "golden_bay" by Greg Zaal, Poly Haven, https://polyhaven.com/a/golden_bay (CC0)
+  env/meadow*  <- "lilienstein" by Andreas Mischok, Poly Haven, https://polyhaven.com/a/lilienstein (CC0)
+
+PBR textures:
+  tex/wood_light_*  <- "oak_veneer_01" by Jenelle van Heerden, Poly Haven, https://polyhaven.com/a/oak_veneer_01 (CC0)
+  tex/wood_dark_*  <- "dark_wood" by Dario Barresi (Baking), Dimitrios Savva (Photography), Rico Cilliers (Tiling), Poly Haven, https://polyhaven.com/a/dark_wood (CC0)
+  tex/marble_white_*  <- "Marble021" by ambientCG (Lennart Demes), https://ambientcg.com/a/Marble021 (CC0)
+  tex/grass_*  <- "Grass005" by ambientCG (Lennart Demes), https://ambientcg.com/a/Grass005 (CC0)
+  tex/asphalt_*  <- "asphalt_02" by Rob Tuytel, Poly Haven, https://polyhaven.com/a/asphalt_02 (CC0)
+  tex/concrete_*  <- "concrete_floor_worn_001" by Dimitrios Savva (Photography), Rico Cilliers (Processing), Poly Haven, https://polyhaven.com/a/concrete_floor_worn_001 (CC0)
+  tex/metal_painted_*  <- "blue_metal_plate" by Rob Tuytel, Poly Haven, https://polyhaven.com/a/blue_metal_plate (CC0)
+  tex/fabric_canvas_*  <- "Fabric036" by ambientCG (Lennart Demes), https://ambientcg.com/a/Fabric036 (CC0)
+  tex/plastic_*  <- "Plastic013A" by ambientCG (Lennart Demes), https://ambientcg.com/a/Plastic013A (CC0)
+  tex/dirt_*  <- "dirt_floor" by eye-candy.xyz, Poly Haven, https://polyhaven.com/a/dirt_floor (CC0)
+  tex/brick_*  <- "red_brick_03" by Rob Tuytel, Poly Haven, https://polyhaven.com/a/red_brick_03 (CC0)
