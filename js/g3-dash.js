@@ -979,7 +979,7 @@
             hair: pm({ color: '#2a1a12', roughness: .5, sheen: .8, sheenColor: new T3.Color('#6a4630') }),
             glow: pm({ color: '#ff8a3d', emissive: '#ff8a3d', emissiveIntensity: .6, roughness: .4 })
         } : {
-            armor: pm({ color: K.armor, metalness: .75, roughness: .28, clearcoat: 1, clearcoatRoughness: .12 }),
+            armor: pm({ color: K.armor, metalness: .5, roughness: .3, clearcoat: 1, clearcoatRoughness: .12 }),
             dark: pm({ color: K.dark, metalness: .5, roughness: .45 }),
             joint: pm({ color: K.joint, metalness: .85, roughness: .35 }),
             glow: pm({ color: glowC, emissive: glowC, emissiveIntensity: 2.2, roughness: .3, toneMapped: false })
@@ -1258,7 +1258,7 @@
         let k;
         if (!run) {
             const a = Math.sin(t * .18) * .35;
-            const R = port ? 6.4 : 5.6; camPos.set(Math.sin(a) * R + .6, 1.9, -Math.cos(a) * R); camTgt.set(port ? 0 : -1.3, port ? 1.3 : 1.1, 0); k = 1 - Math.exp(-dt * 2.2);
+            const R = port ? 6.6 : 6.4; camPos.set(Math.sin(a) * R + .6, 2.5, -Math.cos(a) * R); camTgt.set(port ? 0 : -1.4, port ? 1.35 : 1.05, 0); k = 1 - Math.exp(-dt * 2.2);
         } else if (S.mode === 'crash' || S.mode === 'save' || S.mode === 'saveWait' || S.mode === 'over') {
             camPos.set(S.x + 2.6, 2.4 + S.camY, 5.2); camTgt.set(S.x, .9 + S.camY, -1); k = 1 - Math.exp(-dt * 2.4);
         } else {

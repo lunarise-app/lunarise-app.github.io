@@ -756,7 +756,7 @@
        ===================================================================== */
     function globePlace() {
         const w = st.w, h = st.h, land = w / h > 1.15, th = Math.tan(st.camera.fov * RAD / 2); let cx, cy, rad;
-        if (S.mode === 'travel') { cx = w / 2; cy = h * .5; rad = Math.min(w, h) * .62; }
+        if (S.mode === 'travel') { cx = w / 2; cy = h * .5; rad = Math.min(w, h) * .5; }
         else if (land) { const panel = Math.min(470, w * .42); cx = (w - panel) / 2; cy = h * .53; rad = Math.min((w - panel) * .4, h * .36); }
         else { const card = S.cardH || h * .5, top = 64, avail = Math.max(160, h - card - top - 8); cx = w / 2; cy = top + avail * .52; rad = Math.min(w * .4, avail * .42); }
         const Dd = h / (2 * rad * th); return { D: Dd, gx: (cx - w / 2) / (h / 2) * Dd * th, gy: -(cy - h / 2) / (h / 2) * Dd * th };

@@ -163,7 +163,7 @@
         const es = new T.Scene(); es.background = new T.Color(0x03040a);
         const bx = new T.BoxGeometry(1, 1, 1), mats = [];
         const add = (c, i, p, s) => { const m = new T.MeshBasicMaterial({ color: new T.Color(c).multiplyScalar(i) }); mats.push(m); const me = new T.Mesh(bx, m); me.position.set(p[0], p[1], p[2]); me.scale.set(s[0], s[1], s[2]); es.add(me); };
-        add(0xff2e88, 5, [-7, 2, -2], [.3, 5, 8]); add(0x2ef2ff, 5, [7, 3, -1], [.3, 6, 8]); add(0x9fb4ff, 1.6, [0, 9, 0], [14, .2, 14]);
+        add(0xff2e88, 4, [-4, 6, -2], [.3, 1.2, 6]); add(0x2ef2ff, 4, [4, 6.5, -1], [.3, 1.2, 6]); add(0x9fb4ff, 1.6, [0, 9, 0], [14, .2, 14]);
         add(0xffb020, 1.2, [0, 3.2, -9], [5, .5, .3]); add(0x7a3cff, 1.4, [0, 2, 9], [10, 3, .3]); add(0x120818, 1, [0, -3, 0], [30, .2, 30]);
         const pm = new T.PMREMGenerator(st.renderer); const rt = pm.fromScene(es, .03);
         bx.dispose(); mats.forEach((m) => m.dispose()); pm.dispose();
@@ -245,7 +245,7 @@
                     'float trim=step(vTop-.32,yy)*step(.45,fract(vSeed*3.7));',
                     'vec3 nc=mix(vec3(1.,.16,.52),vec3(.16,.94,1.),step(.5,fract(vSeed*11.3)));',
                     'float stripe=step(.86,fract(vSeed*5.31))*(1.-step(.12,abs(fract(u/7.)-.5)))*base;',
-                    'totalEmissiveRadiance+=win;}',
+                    'totalEmissiveRadiance+=win+nc*(trim*2.6+stripe*1.6);}',
                     'else{totalEmissiveRadiance+=vec3(.01,.012,.03);}}'
                 ].join('\n'));
         };
@@ -1239,5 +1239,5 @@
     }
 
     W.G3G = W.G3G || {};
-    W.G3G.typer = { open, close, root: '#g3-typer', _S: S, _type: (c) => typeChar(c), _start: () => start(), _over: () => { S.hp = 1; if (S.drones[0]) { S.drones[0].k = .999; } }, _perk: (i) => takePerk(i), _tier: () => st && st.tier };
+    W.G3G.typer = { open, close, root: '#g3-typer', _S: S, _type: (c) => typeChar(c), _start: () => start(), _over: () => { S.hp = 1; if (S.drones[0]) { S.drones[0].k = .999; } }, _perk: (i) => takePerk(i), _tier: () => st && st.tier, _scene: () => st && st.scene };
 })();

@@ -457,7 +457,7 @@
         if (par) par.add(o); return o;
     }
     const grp = (par, p, r) => { const g = new T.Group(); if (p) g.position.set(p[0], p[1], p[2]); if (r) g.rotation.set(r[0], r[1], r[2]); if (par) par.add(g); return g; };
-    const ball = (m, par, p, s, r) => mesh(G_.sph(), m, par, p, s, r);
+    const ball = (m, par, p, s, r) => mesh((typeof s === 'number' ? s : Math.max(s[0], s[1], s[2])) < .13 ? G_.sphL() : G_.sph(), m, par, p, s, r);
     const ballL = (m, par, p, s, r) => mesh(G_.sphL(), m, par, p, s, r);
     const cyl = (m, par, p, rad, h, r, seg) => mesh(G_.cyl(seg), m, par, p, [rad, h, rad], r);
     const cone = (m, par, p, rad, h, r) => mesh(G_.cone(), m, par, p, [rad, h, rad], r);
@@ -514,8 +514,8 @@
         const S = SKY[k] || SKY.park;
         return ctex('sky' + k, 512, 256, (x, w, h) => {
             const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, S[0]); g.addColorStop(1, S[1]); x.fillStyle = g; x.fillRect(0, 0, w, h);
-            const puff = (cx, cy, s, c) => { x.fillStyle = c; [[0, 0, 1], [-.9, .25, .7], [.9, .25, .75], [-.4, -.35, .7], [.45, -.3, .65]].forEach(([a, b, r]) => { x.beginPath(); x.arc(cx + a * s, cy + b * s, r * s, 0, TAU); x.fill(); }); };
-            if (S[2] === 'hills' || S[2] === 'sea' || S[2] === 'snowhills') { puff(110, 70, 22, 'rgba(255,255,255,.85)'); puff(370, 52, 18, 'rgba(255,255,255,.75)'); }
+            const puff = (cx, cy, s, c) => { x.fillStyle = c; x.beginPath(); [[0, -.25, .85], [-.85, .15, .6], [.85, .15, .65], [-.4, -.1, .7], [.45, -.05, .7]].forEach(([a, b, r]) => { x.moveTo(cx + a * s + r * s, cy + b * s); x.arc(cx + a * s, cy + b * s, r * s, 0, TAU); }); x.rect(cx - 1.1 * s, cy + .1 * s, 2.2 * s, .62 * s); x.fill(); };
+            if (S[2] === 'hills' || S[2] === 'sea' || S[2] === 'snowhills') { puff(110, 64, 22, 'rgba(255,255,255,.85)'); puff(370, 50, 17, 'rgba(255,255,255,.75)'); }
             if (S[2] === 'clouds') { const c = k === 'rain' ? 'rgba(120,132,154,.95)' : 'rgba(255,255,255,.92)'; puff(90, 60, 30, c); puff(260, 42, 34, c); puff(420, 66, 28, c); }
             if (S[2] === 'hills' || S[2] === 'snowhills') {
                 const c1 = S[2] === 'hills' ? '#8fd17a' : '#ffffff', c2 = S[2] === 'hills' ? '#6fbf5f' : '#e3ebf7';
@@ -1075,7 +1075,7 @@
         const blades = new T.InstancedMesh(bg, bm, N), m4 = new T.Matrix4(), q = new T.Quaternion(), e = new T.Euler(), sv = new T.Vector3(), pv = new T.Vector3(), cc = new T.Color();
         const gc = ['#5aa843', '#6dbb4f', '#4f9b3b', '#80c95e', '#93d36d'].map(c => new T.Color(c));
         for (let i = 0; i < N; i++) {
-            const z = 7 - Math.pow(Math.random(), .8) * 34, x = (Math.random() * 2 - 1) * (8 + (7 - z) * .55);
+            const z = 2.5 - Math.pow(Math.random(), .8) * 30, x = (Math.random() * 2 - 1) * (8 + (7 - z) * .55);
             e.set((Math.random() - .5) * .4, Math.random() * PI, (Math.random() - .5) * .4); q.setFromEuler(e); const s = .7 + Math.random() * .9;
             m4.compose(pv.set(x, 0, z), q, sv.set(s, s * (.7 + Math.random() * .7), s)); blades.setMatrixAt(i, m4); blades.setColorAt(i, cc.copy(gc[i % gc.length]));
         }
@@ -1088,7 +1088,7 @@
         const heads = new T.InstancedMesh(hg, windify(new T.MeshPhysicalMaterial({ color: '#ffffff', roughness: .55, sheen: .5 })), FN);
         const fc = ['#ff6fae', '#ffd23f', '#ffffff', '#b388ff', '#ff8a5c', '#7cc8ff'].map(c => new T.Color(c));
         for (let i = 0; i < FN; i++) {
-            const z = 6 - Math.pow(Math.random(), .9) * 30, x = (Math.random() * 2 - 1) * (8 + (6 - z) * .6), s = .8 + Math.random() * .8;
+            const z = 2.5 - Math.pow(Math.random(), .9) * 27, x = (Math.random() * 2 - 1) * (8 + (6 - z) * .6), s = .8 + Math.random() * .8;
             m4.compose(pv.set(x, 0, z), q.identity(), sv.set(s, s, s)); stems.setMatrixAt(i, m4); heads.setMatrixAt(i, m4); heads.setColorAt(i, fc[i % fc.length]);
         }
         heads.castShadow = !lo; S.add(stems); S.add(heads);
@@ -1225,6 +1225,9 @@
 #g3-listen .gl-chip[aria-pressed=true]{background:#dbeafe;box-shadow:inset 0 0 0 2px #3b82f6}
 #g3-listen .gl-chip:disabled{opacity:.45}
 #g3-listen:not(.land) .gl-chip .t{display:none}
+#g3-listen:not(.land) .gl-chip{min-width:46px;padding:0 8px}
+#g3-listen:not(.land) .gl-wave,#g3-listen:not(.land) .gl-time{display:none}
+#g3-listen:not(.land) .gl-listen b{font-size:17px}
 #g3-listen .gl-pa{flex:1;min-height:100px;pointer-events:none!important}
 #g3-listen .gl-pick{position:absolute;appearance:none;border:0;background:transparent;border-radius:28px;cursor:pointer;padding:0;touch-action:manipulation}
 #g3-listen .gl-pick .n{position:absolute;left:8px;top:8px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:15px;color:var(--ink);background:rgba(255,251,242,.92);box-shadow:0 3px 10px rgba(50,40,90,.18);transition:opacity 200ms,transform 300ms cubic-bezier(.34,1.56,.64,1)}
@@ -1283,7 +1286,7 @@
     /* ---------- slots: a diorama with its motion state ---------- */
     function mkSlot(p, idx, rect, opt) {
         const d = buildPic(p); STG.scene.add(d.g);
-        const s = { d, p, idx, rect, en: G3.spring(0, 'bouncy'), sq: G3.spring(1, { k: 380, c: 14 }), dim: G3.spring(1, 'gentle'), hy: 0, vy: 0, air: false, mode: 'idle', mt: 0, ph: Math.random() * 9, dead: false, opt: opt || {} };
+        const s = { d, p, idx, rect, en: G3.spring(0, { k: 260, c: 17 }), sq: G3.spring(1, { k: 380, c: 14 }), dim: G3.spring(1, 'gentle'), hy: 0, vy: 0, air: false, mode: 'idle', mt: 0, ph: Math.random() * 9, dead: false, opt: opt || {} };
         s.en.to(1); s.bb = fit(d.g, rect, PROBE_D); s.s = d.g.userData.s; d.g.scale.setScalar(0.0001);
         return s;
     }
@@ -1647,5 +1650,5 @@
         W.dispatchEvent(new CustomEvent('g3:closed', { detail: { id: 'listen' } }));
     }
     W.G3G = W.G3G || {};
-    W.G3G.listen = { open, close, root: '#g3-listen', _g: () => G, _slots: () => SL, _round: makeRound, _describe: describe, _build: (p) => buildPic(p), _snap: (p) => snap(p), _dbg: () => ({ show: SHOW.length, sl: SL.length, off: OFF.length, kids: STG ? STG.scene.children.length : -1, scr: SCR }), _show: () => SHOW.map(s => ({ r: s.rect, bb: s.bb, s: s.s, pos: s.d.g.position.toArray() })), _stats: () => STG && STG.renderer.info.render };
+    W.G3G.listen = { open, close, root: '#g3-listen', _g: () => G, _slots: () => SL, _round: makeRound, _describe: describe, _build: (p) => buildPic(p), _snap: (p) => snap(p), _dbg: () => ({ show: SHOW.length, sl: SL.length, off: OFF.length, kids: STG ? STG.scene.children.length : -1, scr: SCR }), _sl: () => SL.map(s => ({ r: s.rect, bb: s.bb, s: +s.s.toFixed(3), pos: s.d.g.position.toArray().map(v => +v.toFixed(2)) })), _show: () => SHOW.map(s => ({ r: s.rect, bb: s.bb, s: s.s, pos: s.d.g.position.toArray() })), _stg: () => STG, _stats: () => STG && STG.renderer.info.render };
 })();

@@ -456,6 +456,7 @@
 @keyframes m3ban{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}30%{transform:translate(-50%,-50%) scale(1)}82%{opacity:1}100%{opacity:0;transform:translate(-50%,-58%) scale(.98)}}
 .m3-tools{position:absolute;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 14px);display:flex;gap:10px;z-index:3;opacity:0;transform:translateY(20px);transition:opacity 260ms ease-out,transform 480ms cubic-bezier(.34,1.56,.64,1);pointer-events:none}
 .m3-ingame .m3-tools{opacity:1;transform:none;pointer-events:auto}
+.m3-ingame.m3-res .m3-tools{opacity:0;transform:translateY(20px);pointer-events:none}
 .m3-tool{appearance:none;border:0;font:inherit;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:52px;padding:0 18px;border-radius:20px;font-weight:750;font-size:16px;color:#16305f;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(232,242,255,.88));box-shadow:0 2px 0 #fff inset,0 -3px 0 rgba(20,50,110,.08) inset,0 12px 26px rgba(25,55,120,.25);transition-property:transform,opacity;transition-duration:150ms;transition-timing-function:ease-out}
 .m3-tool:active{transform:scale(.95)}
 .m3-tool:focus-visible{outline:3px solid #4d96ff;outline-offset:2px}
@@ -899,7 +900,7 @@
         });
         if (S.trees) {
             const v = atZ(-40), m4 = new S.T.Matrix4();
-            S.treeSeed.forEach((sd, i) => { const xx = (sd[0] - .5) * v.hw * 2.2; const near = S.hills.filter(hh => hh.userData.li === 2); let top = -v.hh; near.forEach(hh => { const dx = (xx - hh.position.x) / hh.scale.x; if (Math.abs(dx) < 1) top = Math.max(top, hh.position.y + hh.scale.y * Math.sqrt(1 - dx * dx)); }); m4.makeScale(sd[1], sd[1], sd[1]); m4.setPosition(xx, top - .6, -40 + sd[0] * 3); S.trees.setMatrixAt(i, m4); });
+            S.treeSeed.forEach((sd, i) => { const xx = (sd[0] - .5) * v.hw * 2.2; const near = S.hills.filter(hh => hh.userData.li === 2); let top = -v.hh; near.forEach(hh => { const dx = (xx - hh.position.x) / hh.scale.x; if (Math.abs(dx) < 1) top = Math.max(top, hh.position.y + hh.scale.y * Math.sqrt(1 - dx * dx)); }); const ts = sd[1] * clamp(v.hw / 34, .45, 1); m4.makeScale(ts, ts, ts); m4.setPosition(xx, top - .6, -40 + sd[0] * 3); S.trees.setMatrixAt(i, m4); });
             S.trees.instanceMatrix.needsUpdate = true;
         }
         /* panel + friend + balloon field */
@@ -1164,7 +1165,7 @@
         requestAnimationFrame(() => hm.classList.add('on'));
     }
     function home(first) {
-        stopGame(); PH = 'home'; ROOT.classList.remove('m3-ingame');
+        stopGame(); PH = 'home'; ROOT.classList.remove('m3-ingame', 'm3-res');
         UI.prog.style.display = UI.score.style.display = 'none'; UI.teams.style.display = 'none'; UI.xb.innerHTML = G3.ui.ICON.close; UI.xb.setAttribute('aria-label', 'Close');
         UI.ans.innerHTML = ''; const sh = ROOT.querySelector('.g3-sheet'); if (sh) sh.remove();
         const wasBook = !!UI.home.querySelector('#m3-book'); if (wasBook) UI.home.scrollTop = 0;
@@ -1194,7 +1195,7 @@
             turn: 0, best: 0, right: 0, asked: 0, left: 60, hurried: false, hearts: 3 };
         if (tables) { G.n = 5; G.types = ['sums']; G.ops = ['mul', 'div']; }
         if (daily) { G.types = avail(lv); G.ops = lv === 10 ? ['add', 'sub'] : ['add', 'sub', 'mul', 'div']; G.pre = dailySet(lv); }
-        PH = 'game'; ROOT.classList.add('m3-ingame'); UI.home.classList.remove('on'); UI.home.style.display = 'none';
+        PH = 'game'; ROOT.classList.add('m3-ingame'); ROOT.classList.remove('m3-res'); UI.home.classList.remove('on'); UI.home.style.display = 'none';
         UI.xb.innerHTML = SVG.back; UI.xb.setAttribute('aria-label', 'Back to menu');
         UI.prog.style.display = ''; UI.score.style.display = team ? 'none' : ''; UI.teams.style.display = team ? '' : 'none';
         UI.prog.innerHTML = time ? '<span class="m3-ring"><svg viewBox="0 0 34 34"><circle class="bg" cx="17" cy="17" r="14"/><circle class="fg" cx="17" cy="17" r="14" stroke-dasharray="87.96" stroke-dashoffset="0"/></svg></span><b>60</b><span class="lab">s</span>'
@@ -1307,7 +1308,7 @@
     function badgesCheck(s) { const got = []; BADGES.forEach(b => { if (!s.bdg.includes(b[0]) && b[4](s)) { s.bdg.push(b[0]); got.push(b); } }); return got; }
     function end() {
         if (!G) return; clearInterval(TMR); TMR = 0; clearTimeout(NUDGE); const g = G; G = null; hush();
-        PH = 'result'; clearBalloons(false); UI.ans.innerHTML = '';
+        PH = 'result'; ROOT.classList.add('m3-res'); clearBalloons(false); UI.ans.innerHTML = '';
         const s = ST(); s.games++; s.combo = Math.max(s.combo, g.best);
         let o = {}, speech = '';
         const extra = [];

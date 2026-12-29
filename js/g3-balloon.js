@@ -496,14 +496,14 @@
     /* ================= balloons ================= */
     const BS = .95, SEG = 5, SEGL = .16;
     function balloonMat(col, gold) { return phys(gold ? { color: 0xf6c445, metalness: .9, roughness: .2, clearcoat: 1, clearcoatRoughness: .08 } : { color: col, roughness: .38, clearcoat: 1, clearcoatRoughness: .1, sheen: .5, sheenColor: new T.Color(col).lerp(new T.Color(0xffffff), .5), sheenRoughness: .35, emissive: col, emissiveIntensity: .06 }); }
-    function makeBalloon(spec, slot, i) {
-        const g = new T.Group(), gold = spec.topic === 'gold', sl = G.slots[slot] || [0, 5, .78];
+    function makeBalloon(spec, slot, i, pos, bs) {
+        const g = new T.Group(), gold = spec.topic === 'gold', sl = pos || G.slots[slot] || [0, 5, .78];
         g.position.set(sl[0], sl[1], sl[2]); g.scale.setScalar(.001);
         const mat = balloonMat(spec.col, gold), shell = mesh(GEO.balloon, mat); g.add(shell);
         let lab = null;
         if (spec.item || gold || spec.topic === 'storm') { lab = mesh(GEO.label, std({ map: labelTex(spec.item, spec.topic), transparent: true, roughness: .35, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }), { cast: false }); g.add(lab); }
         st.scene.add(g);
-        const b = { g, shell, mat, lab, spec, slot, base: sl.slice(), ph: rnd(0, TAU), st: 'in', delay: i * .07, s: G3.spring(0, 'bouncy'), wob: 0, wobV: 0, hint: 0, vy: 0, x0: sl[0], str: new Float32Array((SEG + 1) * 3), strP: new Float32Array((SEG + 1) * 3), sc: 1 };
+        const b = { g, shell, mat, lab, spec, slot, base: sl.slice(), ph: rnd(0, TAU), st: 'in', delay: i * .07, s: G3.spring(0, 'bouncy'), wob: 0, wobV: 0, hint: 0, vy: 0, x0: sl[0], str: new Float32Array((SEG + 1) * 3), strP: new Float32Array((SEG + 1) * 3), bs: bs || BS, sc: (bs || BS) / BS };
         initString(b); return b;
     }
     function knot(b, out) { const s = b.g.scale.x; out.set(Math.sin(b.g.rotation.z) * 1.3 * s + b.g.position.x, b.g.position.y - Math.cos(b.g.rotation.z) * 1.3 * s, b.g.position.z); return out; }
@@ -532,9 +532,28 @@
     function removeBalloon(b) { st.scene.remove(b.g); b.mat.dispose(); if (b.lab) b.lab.material.dispose(); }
     function clearBoard() { S.balloons.forEach(removeBalloon); S.balloons = []; S.darts.forEach(d => st.scene.remove(d.g)); S.darts = []; }
     function fillBoard(task) {
-        const slots = shuffle(G.slots.map((_, i) => i));
+        const L = taskLayout(task.specs.length);
         S.balloons.forEach(b => { if (b.st !== 'pop') { b.st = 'away'; b.vy = rnd(2.5, 3.5); } });
-        task.specs.forEach((sp, i) => S.balloons.push(makeBalloon(sp, slots[i % slots.length], i)));
+        task.specs.forEach((sp, i) => S.balloons.push(makeBalloon(sp, L.idx[i % L.idx.length], i, L.pos[i % L.pos.length], L.bs)));
+    }
+    /* spread n balloons over the whole board: the fewer there are, the bigger they get */
+    function taskLayout(n) {
+        const iw = G.bw - .8, top = G.wallTop - .1, bot = G.wallBot + .1, ih = top - bot; let best = null;
+        for (let r = 1; r <= G.rows; r++) for (let c = 1; c <= G.cols; c++) {
+            if (c * r < n || c * r - n >= Math.max(c, r)) continue;
+            const f = Math.min(iw / c / 2.3, ih / r / 2.62), sc = f * 100 - (c * r - n) * 4;
+            if (!best || sc > best.sc) best = { c, r, f, sc };
+        }
+        if (!best) best = { c: G.cols, r: G.rows, f: 1 };
+        const { c, r } = best, f = Math.min(best.f, 1.3), cw = iw / c, ch = ih / r, cells = [];
+        for (let j = 0; j < r; j++) for (let i = 0; i < c; i++) cells.push([i, j]);
+        const use = shuffle(cells).slice(0, n), pos = [], idx = [];
+        use.forEach(([i, j]) => {
+            /* a little jitter keeps it hand-made */
+            const x = -iw / 2 + cw * (i + .5) + rnd(-.12, .12) * f, y = top - ch * (j + .5) + .38 * f * BS + rnd(-.08, .08);
+            pos.push([x, y, .78]); idx.push(Math.min(G.slots.length - 1, j * G.cols + i));
+        });
+        return { pos, idx, bs: BS * f };
     }
 
     /* ================= pop shards (instanced latex pieces) ================= */
@@ -545,7 +564,7 @@
         SH.m4 = new T.Matrix4(); SH.q = new T.Quaternion(); SH.e = new T.Euler(); SH.v = new T.Vector3(); SH.sv = new T.Vector3(); SH.c = new T.Color();
     }
     function burst(b) {
-        const n = st.tier === 'low' ? 8 : 14, o = b.g.position, r = BS * (b.g.scale.x / BS);
+        const n = st.tier === 'low' ? 8 : 14, o = b.g.position, r = b.g.scale.x;
         SH.c.copy(b.mat.color);
         for (let k = 0; k < n; k++) { const p = SH.P[SH.i], a = k / n * TAU + rnd(-.3, .3), up = rnd(-.8, 1); p.life = 1; p.x = o.x + Math.cos(a) * r * .5; p.y = o.y + up * r * .5; p.z = o.z + Math.sin(a) * r * .3; p.vx = Math.cos(a) * rnd(2, 5.5); p.vy = up * 4 + 2.5; p.vz = Math.sin(a) * rnd(1, 3) + 1; p.rx = rnd(0, TAU); p.ry = rnd(0, TAU); p.wx = rnd(-12, 12); p.wy = rnd(-12, 12); p.s = rnd(.6, 1.25) * r; SH.im.setColorAt(SH.i, SH.c); SH.i = (SH.i + 1) % SH.max; }
         SH.im.instanceColor.needsUpdate = true;
@@ -655,7 +674,7 @@
     function rushSpawn() {
         const c = G.cam, dz = rnd(2.4, 3.6), hw = (c.d - dz) * c.t * (st.w / st.h) * .8, r = Math.random();
         const sp = r < .38 ? { col: '#f6c445', cname: 'gold', topic: 'gold', gold: 1 } : r < .52 ? { col: '#4a5161', cname: 'grey', topic: 'storm', storm: 1 } : (cc => ({ col: cc[1], cname: cc[0], topic: 'plain' }))(pick(BC));
-        const b = makeBalloon(sp, 0, 0); b.st = 'rise'; b.s.set(.82); b.g.scale.setScalar(.82 * BS);
+        const b = makeBalloon(sp, 0, 0); b.st = 'rise'; b.s.set(.82); b.g.scale.setScalar(.82 * b.bs);
         b.g.position.set(c.tg[0] + rnd(-hw, hw), c.tg[1] - (c.d - dz) * c.t - 2.8, dz); b.x0 = b.g.position.x; b.vy = rnd(2.6, 3.6) * (S.slow ? .6 : 1) * (1 + (S.L.loop || 0) * .15); initString(b); S.balloons.push(b);
     }
     function rushTap(b) {
@@ -687,10 +706,10 @@
         const topY = CAM.tg.y + G.cam.d * G.cam.t + 5;
         for (let i = S.balloons.length - 1; i >= 0; i--) {
             const b = S.balloons[i], g = b.g;
-            if (b.st === 'pop') { b.t += dt; const k = 1 + b.t / .08 * .35; g.scale.setScalar(BS * k); b.mat.opacity = 1; if (b.t > .07) { removeBalloon(b); S.balloons.splice(i, 1); } continue; }
+            if (b.st === 'pop') { b.t += dt; const k = 1 + b.t / .08 * .35; g.scale.setScalar(b.bs * k); b.mat.opacity = 1; if (b.t > .07) { removeBalloon(b); S.balloons.splice(i, 1); } continue; }
             if (b.st === 'away' || b.st === 'rise') {
                 g.position.y += b.vy * dt; g.position.x = b.x0 + Math.sin(t * .9 + b.ph) * .35; g.rotation.z = Math.sin(t * 1.3 + b.ph) * .12; if (b.st === 'away') { b.vy += dt * 4; b.s.to(1); }
-                b.s.step(dt); g.scale.setScalar(BS * Math.max(.001, b.s.x)); stepString(b, dt, t);
+                b.s.step(dt); g.scale.setScalar(b.bs * Math.max(.001, b.s.x)); stepString(b, dt, t);
                 if (g.position.y > topY) { removeBalloon(b); S.balloons.splice(i, 1); } continue;
             }
             if (b.st === 'in') { b.delay -= dt; if (b.delay <= 0) { b.s.to(1); if (b.s.x > .97 && Math.abs(b.s.v) < .4) b.st = 'idle'; } }
@@ -700,7 +719,7 @@
             const hintOn = S.mode === 'play' && b.spec.ok && (S.hintT > 9 || S.wand) && S.task && S.task.mode !== 'count';
             b.hint += ((hintOn ? 1 : 0) - b.hint) * Math.min(1, dt * 6);
             const pulse = b.hint * (Math.sin(t * 8) * .5 + .5);
-            const sc = BS * Math.max(.001, b.s.x) * (1 + pulse * .06);
+            const sc = b.bs * Math.max(.001, b.s.x) * (1 + pulse * .06);
             g.scale.set(sc * (1 - b.wob * .05), sc * (1 + Math.abs(b.wob) * .04), sc);
             g.position.set(b.base[0] + Math.sin(t * .8 + b.ph) * .06, b.base[1] + Math.sin(t * 1.1 + b.ph) * .09, b.base[2]);
             g.rotation.z = Math.sin(t * 1.0 + b.ph) * .05 + b.wob * .5; g.rotation.x = -.1 + Math.sin(t * .7 + b.ph) * .04; g.rotation.y = Math.sin(t * .5 + b.ph) * .12;
@@ -1028,7 +1047,7 @@
         G = layoutGrid(); buildBooth(); fitCamera(); setWorld(level(data().lv).world, true);
         CAM.p = new T.Vector3(G.mcam.p[0], G.mcam.p[1] + 3, G.mcam.p[2] + 6); CAM.tg = new T.Vector3(G.mcam.tg[0], G.mcam.tg[1], 0);
         buildLumi(); placeLumi(true);
-        st.onResize = () => { if (!G) return; const ng = layoutGrid(); const rebuild = ng.key !== G.key; G = ng; if (rebuild) { buildBooth(); S.balloons.forEach(b => { if (b.st !== 'rise' && b.st !== 'away') { b.slot = Math.min(b.slot, G.slots.length - 1); b.base = G.slots[b.slot].slice(); } }); } fitCamera(); placeLumi(); };
+        st.onResize = () => { if (!G) return; const ng = layoutGrid(); const rebuild = ng.key !== G.key; G = ng; if (rebuild) { buildBooth(); const bl = S.balloons.filter(b => b.st !== 'rise' && b.st !== 'away' && b.st !== 'pop'), L = taskLayout(bl.length || 1); bl.forEach((b, i) => { b.slot = L.idx[i]; b.base = L.pos[i].slice(); b.bs = L.bs; b.sc = L.bs / BS; }); } fitCamera(); placeLumi(); };
         /* HUD */
         ui = {}; const pauseB = G3.ui.el('button', 'g3-ib', G3.ui.ICON.pause); pauseB.setAttribute('aria-label', 'Pause'); pauseB.onclick = () => { G3.sfx.tap(); pause(); }; ui.pauseB = pauseB;
         ui.scr = G3.ui.el('div', 'lb3-scr'); root.appendChild(ui.scr);

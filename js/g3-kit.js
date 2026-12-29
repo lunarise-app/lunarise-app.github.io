@@ -147,11 +147,18 @@
         const cam = new T.PerspectiveCamera(o.fov || 45, 1, o.near || .1, o.far || 200);
         let pm = null;
         if (o.env !== false) { pm = new T.PMREMGenerator(r); const env = pm.fromScene(new T.RoomEnvironment(), .04).texture; scene.environment = env; if (o.envIntensity != null) scene.environmentIntensity = o.envIntensity; }
-        let bloom = null, comp = null;
-        if (o.bloom && tr === 'high' && T.EffectComposer) {
-            comp = new T.EffectComposer(r); comp.addPass(new T.RenderPass(scene, cam));
-            bloom = new T.UnrealBloomPass(new T.Vector2(256, 256), o.bloom.strength || .5, o.bloom.radius || .4, o.bloom.threshold || .85);
-            comp.addPass(bloom); comp.addPass(new T.OutputPass());
+        /* cinematic pipeline (mid/high): multisampled target + optional bloom + vignette/grade + output.
+           o.post === false turns it off; o.bloom {strength, radius, threshold}; o.vignette {offset, darkness} */
+        let bloom = null, comp = null, vig = null;
+        const wantPost = o.post !== false && tr !== 'low' && T.EffectComposer && (o.post || o.bloom || o.vignette);
+        if (wantPost) {
+            try {
+                const rt = new T.WebGLRenderTarget(256, 256, { type: T.HalfFloatType, samples: r.capabilities.isWebGL2 ? (tr === 'high' ? 4 : 2) : 0 });
+                comp = new T.EffectComposer(r, rt); comp.setPixelRatio(dpr); comp.addPass(new T.RenderPass(scene, cam));
+                if (o.bloom) { const b = o.bloom; bloom = new T.UnrealBloomPass(new T.Vector2(256, 256), b.strength != null ? b.strength : .45, b.radius != null ? b.radius : .5, b.threshold != null ? b.threshold : .9); comp.addPass(bloom); }
+                comp.addPass(new T.OutputPass());
+                if (o.vignette !== false && T.VignetteShader) { vig = new T.ShaderPass(T.VignetteShader); const v = o.vignette || {}; vig.uniforms.offset.value = v.offset != null ? v.offset : 1.0; vig.uniforms.darkness.value = v.darkness != null ? v.darkness : 1.05; comp.addPass(vig); }
+            } catch (e) { comp = null; bloom = null; }
         }
         const fns = new Set(); let run = false, raf = 0, lt = 0, w = 0, h = 0;
         const shake = { a: 0, x: 0, y: 0 };
@@ -169,8 +176,8 @@
             const ms = Math.min(100, now - (lt || now)); lt = now; const dt = ms / 1000;
             /* adaptive resolution: hold 60 fps on slower devices */
             fAvg += (ms - fAvg) * .05;
-            if (fAvg > 21) { if (++slowN > 90 && dpr > .75) { dpr = Math.max(.75, dpr - .15); r.setPixelRatio(dpr); size(); slowN = 0; } } else slowN = 0;
-            if (fAvg < 15 && dpr < Math.min(W.devicePixelRatio || 1, maxDpr)) { if (++fastN > 240) { dpr = Math.min(maxDpr, dpr + .1); r.setPixelRatio(dpr); size(); fastN = 0; } } else fastN = 0;
+            if (fAvg > 21) { if (++slowN > 90 && dpr > .75) { dpr = Math.max(.75, dpr - .15); r.setPixelRatio(dpr); if (comp) comp.setPixelRatio(dpr); size(); slowN = 0; } } else slowN = 0;
+            if (fAvg < 15 && dpr < Math.min(W.devicePixelRatio || 1, maxDpr)) { if (++fastN > 240) { dpr = Math.min(maxDpr, dpr + .1); r.setPixelRatio(dpr); if (comp) comp.setPixelRatio(dpr); size(); fastN = 0; } } else fastN = 0;
             for (const f of fns) { try { f(dt, now); } catch (e) { console.error(e); } }
             let sx = 0, sy = 0;
             if (shake.a > .001) { shake.a *= Math.pow(.02, dt); sx = (Math.random() - .5) * shake.a; sy = (Math.random() - .5) * shake.a; cam.position.x += sx; cam.position.y += sy; }
@@ -181,7 +188,7 @@
         D.addEventListener('visibilitychange', vis);
         const ray = new T.Raycaster(), v2 = new T.Vector2();
         const st = {
-            T, renderer: r, scene, camera: cam, canvas: cv, tier: tr, bloom,
+            T, renderer: r, scene, camera: cam, canvas: cv, tier: tr, bloom, composer: comp, vignette: vig,
             get w() { return w; }, get h() { return h; },
             add(f) { fns.add(f); return () => fns.delete(f); },
             start() { if (run) return st; run = true; lt = 0; raf = requestAnimationFrame(frame); return st; },
@@ -247,6 +254,43 @@
             const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; return t;
         }
     };
+
+    /* ---------- real assets: CC0 environment maps and PBR textures in img/g3/ (see img/g3/manifest.json) ---------- */
+    const AB = 'img/g3/';
+    const texCache = new Map();
+    function loadTex(T, url, srgb) {
+        const k = url + (srgb ? '|s' : '');
+        if (texCache.has(k)) return texCache.get(k);
+        const p = new Promise((res) => { new T.TextureLoader().load(url, (t) => { if (srgb) t.colorSpace = T.SRGBColorSpace; res(t); }, undefined, () => res(null)); });
+        texCache.set(k, p); return p;
+    }
+    /* G3.env(st, 'sunny'|'sunset'|'night_city'|'studio'|'carnival_evening'|'meadow', {background, blur, intensity, rotation})
+       lights the scene from a real photo of the sky; resolves to true when applied, false on failure (scene keeps its room light) */
+    async function env(st, name, o) {
+        o = o || {}; const T = st.T, small = st.tier === 'low';
+        const t = await loadTex(T, AB + 'env/' + name + (small ? '_s' : '') + '.jpg', true);
+        if (!t || !st.renderer) return false;
+        t.mapping = T.EquirectangularReflectionMapping;
+        const pm = new T.PMREMGenerator(st.renderer); const rt = pm.fromEquirectangular(t); pm.dispose();
+        if (st.scene.environment && st.scene.environment !== rt.texture) { try { st.scene.environment.dispose(); } catch (e) { } }
+        st.scene.environment = rt.texture;
+        if (o.intensity != null) st.scene.environmentIntensity = o.intensity;
+        if (o.rotation != null && st.scene.environmentRotation) st.scene.environmentRotation.y = o.rotation;
+        if (o.background) { st.scene.background = t; st.scene.backgroundBlurriness = o.blur != null ? o.blur : 0; if (o.bgIntensity != null) st.scene.backgroundIntensity = o.bgIntensity; if (o.rotation != null && st.scene.backgroundRotation) st.scene.backgroundRotation.y = o.rotation; }
+        return true;
+    }
+    /* G3.pbr(T, 'wood_light'|'wood_dark'|'marble_white'|'grass'|'asphalt'|'concrete'|'metal_painted'|'fabric_canvas'|'plastic'|'dirt'|'brick', {repeat:[x,y], ao}) -> Promise<{map, normalMap, roughnessMap, aoMap?}|null>
+       spread the result into a MeshStandardMaterial / MeshPhysicalMaterial; textures are shared, clone() before changing repeat per material */
+    async function pbr(T, name, o) {
+        o = o || {}; const b = AB + 'tex/' + name;
+        const [c, n, r] = await Promise.all([loadTex(T, b + '_c.jpg', true), loadTex(T, b + '_n.jpg'), loadTex(T, b + '_r.jpg')]);
+        if (!c) return null;
+        const out = { map: c }; if (n) out.normalMap = n; if (r) out.roughnessMap = r;
+        if (o.ao) { const a = await loadTex(T, b + '_ao.jpg'); if (a) out.aoMap = a; }
+        const rep = o.repeat || [1, 1];
+        for (const k in out) { const t = out[k] = out[k].clone(); t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(rep[0], rep[1]); t.anisotropy = 8; t.needsUpdate = true; }
+        return out;
+    }
 
     /* ---------- particles: confetti + sparks (one instanced mesh per burst, auto-removed) ---------- */
     const fx = {
@@ -406,5 +450,5 @@
         }
     };
 
-    W.G3 = { load, glOk, tier, M, ease, spring, tween, wait, sfx, buzz, stage, H, fx, ui, REDUCED };
+    W.G3 = { load, glOk, tier, M, ease, spring, tween, wait, sfx, buzz, stage, H, fx, ui, env, pbr, REDUCED };
 })();
