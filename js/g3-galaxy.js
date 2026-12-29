@@ -114,7 +114,8 @@ ${P} .grx-pts{border-radius:999px;background:rgba(255,181,74,.16);border-color:r
 ${P} .grx-pd .st{border-radius:18px 18px 0 0}
 ${P} .grx-pd small{color:var(--gt);font-variant-numeric:tabular-nums}
 /* end screen (player): text sits low, the 3D podium fills the top */
-${P}.gr3 .grx-scr.center:has(.grx-place){justify-content:flex-end;padding-bottom:calc(28px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent 42%,rgba(3,5,14,.55) 62%,rgba(3,5,14,.85))}
+${P}.gr3 .grx-scr.center:has(.grx-place){justify-content:flex-end;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+${P}.gr3:has(.grx-place) .grx-ui{background:linear-gradient(180deg,transparent 45%,rgba(3,5,14,.55) 64%,rgba(3,5,14,.88))}
 ${P}.gr3 .grx-scr.center:has(.grx-place) .grx-place{margin-top:0}
 /* 3D on: the WebGL scene draws the podium; keep the DOM podium compact and see-through */
 ${P}.gr3 .grx-podium{min-height:200px}
@@ -223,7 +224,7 @@ float fin=1.-smoothstep(.0,.2,abs(abs(z+uLen)-1.)-1.);float chk=mod(floor(x*1.25
 float st=(1.-smoothstep(.04,.16,abs(z)))*1.3;
 vec3 cy=mix(vec3(.25,.7,1.),vec3(1.,.72,.28),uGold),cv=mix(vec3(.45,.35,1.),vec3(1.,.5,.2),uGold);
 float dist=length(vW-cameraPosition);float fade=(1.-smoothstep(60.,170.,dist))*(1.-smoothstep(10.,24.,z))*smoothstep(-uLen-40.,-uLen-8.,z);
-vec3 c=cy*(line*.8+pulse+st)+cv*edge+vec3(1.,.95,.85)*fin*chk*1.3+cy*.035;
+vec3 c=cy*(line*.8+pulse+st)+cv*edge+vec3(1.,.95,.85)*fin*chk*.45*(1.-smoothstep(4.,14.,length(vW-cameraPosition))*.6)+cy*.035;
 c+=vec3(.0,.02,.05);
 gl_FragColor=vec4(c*fade,1.);}`;
     /* instanced engine trails (additive): white-hot at the nozzle, player colour, fading to nothing */

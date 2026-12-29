@@ -184,8 +184,8 @@
         sc.add(new T.HemisphereLight(0x5a5cff, 0x12060f, .55));
         const moon = new T.DirectionalLight(0xa9b8ff, 1.1); moon.position.set(-14, 30, 18); moon.target.position.set(0, 0, 0); sc.add(moon); sc.add(moon.target);
         if (st.renderer.shadowMap.enabled) { moon.castShadow = true; const c = moon.shadow.camera; c.left = -14; c.right = 14; c.top = 14; c.bottom = -14; c.near = 1; c.far = 80; moon.shadow.mapSize.set(tier === 'high' ? 2048 : 1024, tier === 'high' ? 2048 : 1024); moon.shadow.bias = -.0005; moon.shadow.normalBias = .03; moon.shadow.radius = 5; }
-        const pl1 = new T.PointLight(0xff2e88, 120, 40, 1.6); pl1.position.set(-5, 6, -6); sc.add(pl1);
-        const pl2 = new T.PointLight(0x2ef2ff, 120, 40, 1.6); pl2.position.set(5, 7, -18); sc.add(pl2);
+        const pl1 = new T.PointLight(0xff2e88, 60, 22, 1.8); pl1.position.set(-5, 6, -6); sc.add(pl1);
+        const pl2 = new T.PointLight(0x2ef2ff, 60, 22, 1.8); pl2.position.set(5, 7, -18); sc.add(pl2);
         Z.flash = new T.PointLight(0xffa060, 0, 45, 1.7); Z.flash.position.set(0, 3, -10); sc.add(Z.flash);
 
         buildGround(); buildCity(); buildSigns(); buildTraffic(); buildRain(); buildTurret(); buildShield(); buildPools(); buildDroneTemplates();
@@ -225,7 +225,7 @@
 
     /* instanced towers whose lit windows are drawn in the shader from world position (crisp at any size) */
     function towerMat() {
-        const m = new T.MeshStandardMaterial({ color: 0x0c0e18, roughness: .55, metalness: .45, envMapIntensity: .7 });
+        const m = new T.MeshStandardMaterial({ color: 0x0c0e18, roughness: .78, metalness: .25, envMapIntensity: .12 });
         m.onBeforeCompile = (sh) => {
             sh.uniforms.uT = Z.U.time;
             sh.vertexShader = 'attribute float aSeed;attribute float aTop;varying vec3 vWp;varying vec3 vOn;varying float vSeed;varying float vTop;\n' +
@@ -245,7 +245,7 @@
                     'float trim=step(vTop-.32,yy)*step(.45,fract(vSeed*3.7));',
                     'vec3 nc=mix(vec3(1.,.16,.52),vec3(.16,.94,1.),step(.5,fract(vSeed*11.3)));',
                     'float stripe=step(.86,fract(vSeed*5.31))*(1.-step(.12,abs(fract(u/7.)-.5)))*base;',
-                    'totalEmissiveRadiance+=win+nc*(trim*2.6+stripe*1.6);}',
+                    'totalEmissiveRadiance+=win;}',
                     'else{totalEmissiveRadiance+=vec3(.01,.012,.03);}}'
                 ].join('\n'));
         };
@@ -994,6 +994,7 @@
 .nt-words.miss button{background:rgba(255,59,78,.14);box-shadow:inset 0 0 0 1px rgba(255,59,78,.4)}
 .nt-def{min-height:18px;margin:8px 2px 0;font-size:13px;line-height:1.4;color:rgba(255,255,255,.78)}
 .nt-ime{position:absolute;left:0;bottom:0;width:1px;height:1px;opacity:0;border:0;padding:0;font-size:16px;pointer-events:none;caret-color:transparent}
+@media (min-width:700px){#g3-typer.kboff .nt-read{top:calc(env(safe-area-inset-top,0px) + 12px);bottom:auto;max-width:46%}#g3-typer.kboff .nt-combo{top:calc(env(safe-area-inset-top,0px) + 84px)}}
 @media (max-height:560px){.nt-kb button{height:42px}.nt-core,.nt-st{top:calc(env(safe-area-inset-top,0px) + 56px)}}
 @media (prefers-reduced-motion:reduce){.nt-pc,.nt-menu,.nt-pan{animation:none}.nt-ban{animation-duration:2.2s}}
 `;
@@ -1163,7 +1164,7 @@
     function toast(m, ms) { G3.ui.toast(root, m, ms || 1600); }
     function sayAgain() { const d = S.lock || S.drones.slice().sort((a, b) => b.k - a.k)[0]; if (d) speak(d.ans); }
     function setKb(on) {
-        UI.kbOn = !!on; UI.kb.classList.toggle('on', UI.kbOn);
+        UI.kbOn = !!on; UI.kb.classList.toggle('on', UI.kbOn); root.classList.toggle('kboff', !UI.kbOn);
         const h = UI.kbOn ? UI.kb.offsetHeight : 0; root.style.setProperty('--kbh', h + 'px');
         if (S.mode === 'play') { if (UI.kbOn) blurIme(); else focusIme(true); }
     }
@@ -1171,7 +1172,7 @@
     function blurIme() { try { if (UI.ime && Dc.activeElement === UI.ime) UI.ime.blur(); } catch (e) { } }
     function layout() {
         if (!Z) return; const w = st.w, h = st.h, port = w / h < 1;
-        Z.cam = port ? { pos: [0, 6.4, 21.5], tgt: [0, 6.2, -30], fov: 64 } : { pos: [0, 7.4, 21.5], tgt: [0, 5.0, -30], fov: 46 };
+        Z.cam = port ? { pos: [0, 6.4, 21.5], tgt: [0, 6.2, -30], fov: 64 } : { pos: [0, 8.6, 27], tgt: [0, 4.6, -30], fov: 44 };
         Z.mcam = port ? { pos: [5.4, 2.2, 13.5], tgt: [-1.6, 4.2, -14], fov: 60 } : { pos: [7.5, 2.4, 12], tgt: [-1, 3.8, -12], fov: 48 };
         if (UI.kbOn) root.style.setProperty('--kbh', UI.kb.offsetHeight + 'px');
         Z.labPx = clamp(w * (port ? .44 : .2), 150, 250);

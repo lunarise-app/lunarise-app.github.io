@@ -445,7 +445,7 @@
         const cur = curTrip(), done = W().lv >= NPRE;
         for (let i = 0; i < TRIPS.length - 1; i++) {
             const a = ll2v(TRIPS[i].ll[0], TRIPS[i].ll[1]), b = ll2v(TRIPS[i + 1].ll[0], TRIPS[i + 1].ll[1]), om = Math.acos(clamp(a.dot(b), -1, 1)), N = Math.max(16, Math.round(om * 70)), past = i < cur || done, nxt = i === cur && !done;
-            const pt = (k) => { const t = k / N, v = slerpV(a, b, t, new T.Vector3()); return v.multiplyScalar(1.012 + Math.sin(Math.PI * t) * (.02 + om * .07)); };
+            const pt = (k) => { const t = k / N, v = slerpV(a, b, t, new T.Vector3()); return v.multiplyScalar(1.012 + Math.sin(Math.PI * t) * (.015 + Math.min(om, 2) * .03)); };
             let geo;
             if (past || !nxt) { const P = []; for (let k = 0; k <= N; k++) P.push(pt(k)); geo = new T.TubeGeometry(new T.CatmullRomCurve3(P), N * 2, past ? .0042 : .0022, 6, false); }
             else { const parts = []; for (let k = 0; k < N; k += 2) parts.push(new T.TubeGeometry(new T.LineCurve3(pt(k), pt(Math.min(N, k + 1))), 1, .0034, 5, false)); geo = T.mergeGeometries(parts); parts.forEach((p) => p.dispose()); }
@@ -529,6 +529,7 @@
         R.world = wd; const gl = wd === 'globe';
         R.globe.visible = R.stars.visible = R.balG.visible = gl; R.dio.visible = !gl;
         if (gl) {
+            R.rain.visible = false; S.storm = 0; S.flash = 0;
             st.scene.fog = null; st.scene.environment = R.envRoom; st.scene.environmentIntensity = .5;
             R.skyBase.top.set('#02040c'); R.skyBase.mid.set('#071029'); R.skyBase.bot.set('#02040c'); R.skyU.sunI.value = 0;
             R.key.position.set(-3.5, 2.3, 5); R.key.target.position.set(0, 0, 0); R.key.intensity = 2.7; R.key.color.set('#fff3e0'); R.key.castShadow = false;
@@ -536,7 +537,7 @@
         } else {
             buildDio(trip); const L = LOOK[trip.id];
             R.skyBase.top.set(L.top); R.skyBase.mid.set(L.mid); R.skyBase.bot.set(L.bot); R.skyU.sunDir.value.set(L.sun[0], L.sun[1], L.sun[2]); R.skyU.sunI.value = L.night ? .25 : 1; R.skyU.sunC.value.set(L.night ? '#cfe0ff' : '#fff0d0');
-            R.fog.color.set(L.mid); R.fog.near = 30; R.fog.far = L.night ? 120 : 150; st.scene.fog = R.fog;
+            R.fog.color.set(L.mid); R.fog.near = 42; R.fog.far = L.night ? 140 : 190; st.scene.fog = R.fog;
             st.scene.environment = R.envSky; st.scene.environmentIntensity = L.night ? .35 : .75;
             R.key.position.set(L.sun[0] > 0 ? 14 : -14, L.night ? 14 : 20, 16); R.key.target.position.set(0, 2, -2); R.key.intensity = L.night ? .9 : L.soft ? 1.8 : 2.7; R.key.color.set(L.night ? '#b8ccff' : '#fff1dc'); R.key.castShadow = st.renderer.shadowMap.enabled;
             R.hemi.color.set(L.night ? '#38507a' : '#dbe9ff'); R.hemi.groundColor.set(L.g2); R.hemi.intensity = L.night ? .35 : .55; R.fill.intensity = .2;
@@ -761,8 +762,8 @@
         const Dd = h / (2 * rad * th); return { D: Dd, gx: (cx - w / 2) / (h / 2) * Dd * th, gy: -(cy - h / 2) / (h / 2) * Dd * th };
     }
     function dioCam() {
-        const a = st.w / st.h, land = a > 1.15, dz = clamp(12 / (2 * Math.tan(st.camera.fov * RAD / 2) * a), 17, 44), visH = 2 * dz * Math.tan(st.camera.fov * RAD / 2);
-        return { x: land ? -1.5 : 0, y: 3 + dz * .1, z: dz - 3, tx: land ? -1.5 : 0, ty: 4.2 - (land ? 0 : visH * .06), tz: -4 };
+        const a = st.w / st.h, land = a > 1.15, dz = clamp(12 / (2 * Math.tan(st.camera.fov * RAD / 2) * a), 27, 44), visH = 2 * dz * Math.tan(st.camera.fov * RAD / 2);
+        return { x: land ? -1.5 : 0, y: 3 + dz * (land ? .16 : .1), z: dz - 3, tx: land ? -1.5 : 0, ty: 4.2 - (land ? 0 : visH * .06), tz: -4 };
     }
     function frame(dt, now) {
         if (!R) return; const t = now / 1000;
@@ -981,7 +982,7 @@
     }
     function layoutGrid() {
         const b = q('#vy3-boardw'), g = q('#vy3-grid'), bd = q('#vy3-board'); if (!b || !g) return; const L = G.L, land = ROOT.classList.contains('land');
-        const bw = b.clientWidth - 28, bh = b.clientHeight - 28, cs = Math.floor(Math.max(20, Math.min(bw / L.cols, bh / L.rows, land ? 84 : 62)));
+        const bw = b.clientWidth - 28, bh = b.clientHeight - 28, cs = Math.floor(Math.max(20, Math.min(bw / L.cols, bh / L.rows, land ? 96 : 62)));
         ROOT.style.setProperty('--cs', cs + 'px'); g.style.width = cs * L.cols + 'px'; g.style.height = cs * L.rows + 'px'; if (bd) bd.style.borderRadius = Math.round(cs * .42 + 10) + 'px';
     }
     function paint() {
@@ -1147,7 +1148,7 @@
             } else coins = Math.round(coins / 3);
         }
         if (G.storm && G.storm.beat) { coins += 40; rows.push(['⛈️ Beat the storm', 40]); w.st.storms = (w.st.storms || 0) + 1; }
-        if (G.treGot) rows.push(['💰 Treasure', G.treGot * 10 + ' (collected)']);
+        if (G.treGot) rows.push(['💰 Treasure', G.treGot * 10]);
         addCoins(coins); try { if (typeof kgPoints === 'function') kgPoints(coins * 2, 'Word Voyage: ' + m.title); } catch (e) { } if (w.prog) delete w.prog[i]; save(); updPills();
         const praise = stars === 3 ? pick(['Perfect!', 'Flawless!', 'Brilliant!']) : pick(['Splendid!', 'Great job!', 'Well done!']), qn = questsReady();
         const nxt = i === 'daily' ? '' : stamp && S.pend ? `Fly to ${flag(TRIPS[S.pend.b])} ${E(TRIPS[S.pend.b].n)}` : 'Next level';

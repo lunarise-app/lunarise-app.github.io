@@ -696,8 +696,8 @@
         S.hillMats = HL.map((l, li) => S.hills.find(h => h.userData.li === li).material);
         /* little trees on the near hills */
         if (!low) {
-            const tg = new T.ConeGeometry(.9, 2.6, 7); tg.translate(0, 1.3, 0);
-            const tm = new T.MeshStandardMaterial({ color: 0x2f8a4e, roughness: .9 });
+            const tg = new T.SphereGeometry(1, 12, 10); tg.scale(.75, 1.15, .75); tg.translate(0, 1.1, 0);
+            const tm = new T.MeshStandardMaterial({ color: 0x3d8f52, roughness: .95 });
             S.trees = new T.InstancedMesh(tg, tm, 14); S.trees.frustumCulled = false; sc.add(S.trees);
             S.treeSeed = Array.from({ length: 14 }, () => [Math.random(), .6 + Math.random() * .7]);
         }
@@ -905,10 +905,10 @@
         /* panel + friend + balloon field */
         const top = 62 + (G && G.mode === 'team' ? 54 : 0);
         if (PH === 'game' || PH === 'result') {
-            const pwpx = port ? Math.min(w - 24, 560) : Math.min(780, w * .58, (h - top) * .45 * PCW / PCH);
+            const pwpx = port ? Math.min(w - 20, 560) : Math.min(720, w * .52, (h - top) * .34 * PCW / PCH);
             const phpx = pwpx * PCH / PCW;
             const [px, py] = P(w / 2, top + 6 + phpx / 2);
-            setPanelSize(pwpx * k, phpx * k);
+            setPanelSize(pwpx * k * (CZ - .6) / CZ / 1.04, phpx * k * (CZ - .6) / CZ / 1.04);
             S.pX.to(px); S.pY.to(py); S.pS.to(PH === 'game' ? 1 : .001);
             const fh = port ? Math.min(150, h * .18) : Math.min(230, h * .3), fs = fh * k / 3.3;
             const fx = port ? 78 : Math.max(120, Math.min(w * .12, 200)), fyB = h - (port ? 16 : 22);
@@ -944,10 +944,10 @@
         const f = SC.field, port = SC.port, W2 = f.r - f.l, H2 = f.b - f.t;
         let cols = port ? (n <= 4 ? 2 : 3) : (n <= 6 ? n : 4); if (!port && W2 / cols < 120) cols = Math.max(2, Math.floor(W2 / 120));
         const rows = Math.ceil(n / cols), cw = W2 / cols, ch = H2 / rows;
-        const D2 = Math.min(cw * .74, ch * .6, 175), out = [];
+        const D2 = Math.min(cw * .72, ch * .56, 165), out = [];
         for (let i = 0; i < n; i++) {
             const r = Math.floor(i / cols), inRow = Math.min(cols, n - r * cols), c = i % cols, off = (cols - inRow) * cw / 2;
-            const px = f.l + off + (c + .5) * cw + (Math.random() - .5) * cw * .08, py = f.t + (r + .42) * ch + (c % 2 ? ch * .06 : -ch * .03) + (Math.random() - .5) * ch * .05;
+            const px = f.l + off + (c + .5) * cw + (Math.random() - .5) * cw * .08, py = f.t + (r + .45) * ch + (c % 2 ? ch * .06 : -ch * .03) + (Math.random() - .5) * ch * .05;
             const [x, y] = f.P(px, py); out.push({ x, y, s: D2 / 2 * f.k / .92 });
         }
         return out;
@@ -1408,7 +1408,7 @@
         try { if (D.fonts && D.fonts.load) await Promise.race([D.fonts.load('700 40px Fredoka'), sleep(700)]); } catch (e) { }
         if (!ROOT) { OPENING = false; return; }
         try {
-            STG = G3.stage(ROOT, { fov: FOV, far: 300, exposure: 1.02, bloom: { strength: .32, radius: .55, threshold: .94 } });
+            STG = G3.stage(ROOT, { fov: FOV, far: 300, exposure: 1 });
         } catch (e) { stopL(); OPENING = false; const r = ROOT; ROOT = null; W.removeEventListener('popstate', onPop); r.remove(); fallback(); return; }
         SC = build(STG);
         STG.add(frame);

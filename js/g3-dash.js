@@ -184,7 +184,7 @@
 .wd-bank{display:flex;align-items:center;gap:8px;height:44px;padding:0 16px 0 10px;border-radius:999px;background:rgba(14,16,26,.55);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-weight:900;font-size:17px;font-variant-numeric:tabular-nums}
 .wd-bank .cn{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6c8,#ffcf3d 40%,#c98a00 100%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
 .wd-mb{display:flex;flex-direction:column;align-items:center;gap:12px;width:min(520px,100%);margin:0 auto}
-.wd-logo{text-align:center;margin-bottom:4px}
+.wd-logo{text-align:center;margin-top:18px}
 .wd-logo h1{margin:0;font-size:clamp(44px,12vw,72px);line-height:.92;font-weight:950;letter-spacing:-1.5px;font-style:italic;text-transform:uppercase;background:linear-gradient(180deg,#fff 30%,#ffd9a8);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 18px rgba(0,0,0,.45))}
 .wd-logo .ln{display:flex;gap:6px;justify-content:center;margin:10px 0 6px}.wd-logo .ln i{width:38px;height:6px;border-radius:9px}
 .wd-logo p{margin:0;color:rgba(255,255,255,.82);font-weight:700;font-size:15px;text-shadow:0 2px 10px rgba(0,0,0,.5)}
@@ -235,8 +235,8 @@
 .wd-ms{display:flex;flex-direction:column;gap:8px;text-align:left}
 .wd-ms>div{display:flex;align-items:center;gap:12px;padding:12px;border-radius:18px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
 .wd-ms>div.ok{box-shadow:inset 0 0 0 1px rgba(94,240,195,.45);background:rgba(94,240,195,.08)}
-.wd-ms i{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-style:normal;font-weight:900;background:rgba(255,255,255,.08);flex:none}
-.wd-ms>div.ok i{background:#22c58b}
+.wd-ms>div>i{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-style:normal;font-weight:900;background:rgba(255,255,255,.08);flex:none}
+.wd-ms>div.ok>i{background:#22c58b}
 .wd-ms span{flex:1;min-width:0}.wd-ms b{display:block;font-size:14px;font-weight:800;text-wrap:pretty}
 .wd-ms .g3-bar{margin:6px 0 4px;height:6px}
 .wd-ms small{font-size:12px;color:rgba(255,255,255,.6);font-variant-numeric:tabular-nums}
@@ -259,6 +259,8 @@
 .wd-wl .em{font-size:24px}.wd-wl b{font-weight:850;font-size:16px}.wd-wl small{color:rgba(255,255,255,.6);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .wd-wl i{font-style:normal;color:#ffc62e;letter-spacing:1px;white-space:nowrap}.wd-wl i s{text-decoration:none;color:rgba(255,255,255,.2)}
 .wd-lab{font-size:12px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.55);margin:8px 0 8px;text-align:left}
+.wd-card .g3-stats{text-align:center}
+.wd-end .wd-card>.g3-row{position:sticky;bottom:-18px;margin:14px -18px -18px;padding:12px 18px 16px;background:linear-gradient(180deg,rgba(14,16,28,0),rgba(14,16,28,.96) 30%)}
 .wd-none{text-align:center;color:rgba(255,255,255,.65);font-size:14px;margin:0 0 12px;text-wrap:pretty}
 @media (prefers-reduced-motion:reduce){.wd-play:not(:active){animation:none}.wd-chip.nx{animation:none}.wd-card{transition:opacity 150ms}.wd-ban{transition:opacity 150ms}}
 @media (max-height:620px){.wd-board{top:calc(env(safe-area-inset-top,0px) + 56px)}.wd-sign .em{font-size:28px}.wd-chip{height:38px}}
@@ -991,7 +993,7 @@
         const hips = grp(); piv.add(hips);
         const torso = grp(0, .06, 0); hips.add(torso);
         const A = boy ? M.top : M.armor, J = boy ? M.top : M.joint, Lg = boy ? M.legs : M.armor, Ft = boy ? M.shoe : M.dark;
-        hips.add(sph(.2, boy ? M.legs : M.dark, 1.25, .75, .9));
+        hips.add(sph(.15, boy ? M.legs : M.dark, 1.3, .8, .95));
         const chest = boy ? cap(.2, .24, M.top) : rb(.5, .5, .32, .12, M.armor); chest.position.y = .3; if (boy) chest.scale.set(1.15, 1, .8); torso.add(chest);
         const ab = boy ? cap(.16, .08, M.top) : rb(.36, .2, .26, .08, M.dark); ab.position.y = .08; torso.add(ab);
         /* back detail the camera sees: a glowing spine strip / a backpack */
@@ -1256,8 +1258,7 @@
         let k;
         if (!run) {
             const a = Math.sin(t * .18) * .35;
-            camPos.set(Math.sin(a) * 5.2 + 1.2, 1.75, -Math.cos(a) * 5.2 + .2); camTgt.set(port ? 0 : -.9, port ? 1.55 : 1.25, 0); k = 1 - Math.exp(-dt * 2.2);
-            if (!port) camPos.x += 1.4;
+            const R = port ? 6.4 : 5.6; camPos.set(Math.sin(a) * R + .6, 1.9, -Math.cos(a) * R); camTgt.set(port ? 0 : -1.3, port ? 1.3 : 1.1, 0); k = 1 - Math.exp(-dt * 2.2);
         } else if (S.mode === 'crash' || S.mode === 'save' || S.mode === 'saveWait' || S.mode === 'over') {
             camPos.set(S.x + 2.6, 2.4 + S.camY, 5.2); camTgt.set(S.x, .9 + S.camY, -1); k = 1 - Math.exp(-dt * 2.4);
         } else {
@@ -1345,8 +1346,7 @@
     function menuEl() {
         if (ui.menu) ui.menu.remove();
         const d = Dd(), ms = msList(), nd = ms.filter(m => m.done).length, own2 = BOOSTS.filter(b => d.inv[b.id] > 0), C = 2 * Math.PI * 17;
-        const m = el('div', 'wd-menu', `<div class="wd-mt"><button class="wd-lv" data-a="missions" aria-label="Missions and level"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" class="bg"/><circle cx="20" cy="20" r="17" class="fg" style="stroke-dasharray:${(C * nd / 3).toFixed(1)} ${C.toFixed(1)}"/><text x="20" y="25">${d.lvl + 1}</text></svg><span><small>Level · start ×${1 + d.lvl}</small><b>Best ${NF(d.best)}</b></span></button><div class="wd-bank" aria-label="Coins"><span class="cn"></span>${NF(d.bank)}</div></div>
-            <div class="wd-logo"><h1>Word<br>Dash</h1><div class="ln"><i style="background:#e5383b"></i><i style="background:#ffc62e"></i><i style="background:#1fa463"></i><i style="background:#2d7ff9"></i></div><p>Metro rush · spell words on the run</p></div>
+        const m = el('div', 'wd-menu', `<div class="wd-tp"><div class="wd-mt"><button class="wd-lv" data-a="missions" aria-label="Missions and level"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" class="bg"/><circle cx="20" cy="20" r="17" class="fg" style="stroke-dasharray:${(C * nd / 3).toFixed(1)} ${C.toFixed(1)}"/><text x="20" y="25">${d.lvl + 1}</text></svg><span><small>Level · start ×${1 + d.lvl}</small><b>Best ${NF(d.best)}</b></span></button><div class="wd-bank" aria-label="Coins"><span class="cn"></span>${NF(d.bank)}</div></div><div class="wd-logo"><h1>Word<br>Dash</h1><div class="ln"><i style="background:#e5383b"></i><i style="background:#ffc62e"></i><i style="background:#1fa463"></i><i style="background:#2d7ff9"></i></div><p>Metro rush · spell words on the run</p></div></div>
             <div class="wd-mb">${own2.length ? `<div class="wd-load" aria-label="Boosts for the next run">${own2.map(b => `<button class="${d.use[b.id] !== false ? 'on' : ''}" data-a="tog:${b.id}" aria-label="${esc(b.n)}" aria-pressed="${d.use[b.id] !== false}">${b.ic}<em>${d.inv[b.id]}</em></button>`).join('')}</div>` : ''}
                 <button class="g3-btn pri wd-play" data-a="start">Tap to run</button>
                 <div class="wd-dock"><button data-a="shop:2">${ICO.bot}<span>Runners</span></button><button data-a="missions">${ICO.target}<span>Missions</span><u>${nd}/3</u></button><button data-a="shop:0">${ICO.cart}<span>Shop</span></button><button data-a="how">${ICO.help}<span>How to play</span></button></div></div>`);

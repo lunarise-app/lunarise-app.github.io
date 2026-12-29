@@ -322,7 +322,7 @@
         const domeG = new T.SphereGeometry(.27, 28, 16, 0, Math.PI * 2, 0, Math.PI / 2); domeG.rotateX(Math.PI / 2);
         const xTex = xMarkTex(T);
         for (let i = 0; i < 3; i++) {
-            const m = new T.MeshPhysicalMaterial({ color: 0x3a0a10, emissive: new T.Color('#ff2238'), emissiveIntensity: 0, roughness: .12, clearcoat: 1, transparent: true, opacity: .95 });
+            const m = new T.MeshPhysicalMaterial({ color: 0x14070a, emissive: new T.Color('#ff1236'), emissiveIntensity: 0, roughness: .18, metalness: .1, clearcoat: 1, clearcoatRoughness: .05 });
             const dm = new T.Mesh(domeG, m); dm.position.set((i - 1) * .72, 0, .17); su.add(dm);
             const xm = new T.Mesh(new T.PlaneGeometry(.3, .3), new T.MeshBasicMaterial({ map: xTex, transparent: true, depthWrite: false, opacity: .35 })); xm.position.set((i - 1) * .72, 0, .45); su.add(xm);
             G.strikes.push({ m, x: xm.material, v: 0 });
@@ -414,7 +414,7 @@
         const fov = port ? 56 : 46; G.fov = fov;
         const lc = G.layoutCam; lc.fov = fov; lc.aspect = asp; lc.position.set(0, 2.25, 10); lc.lookAt(0, 2.55, 0); lc.updateProjectionMatrix(); lc.updateMatrixWorld();
         const tf = Math.tan(fov * Math.PI / 360), { CW, CH } = G.dims;
-        const wp = Math.min(w * .9, G.availH * .9 * CW / CH, 780);
+        const wp = Math.min(w * .9, G.availH * .86 * CW / CH, 700);
         const d = CW * h / (2 * tf * wp), cy = top + G.availH / 2;
         const v = G.tmpV.set(0, 1 - 2 * cy / h, .5).unproject(lc).sub(lc.position).normalize(), fw = G.tmpV2.set(0, 0, -1).applyQuaternion(lc.quaternion);
         const t = d / v.dot(fw); G.anchor.position.copy(lc.position).addScaledVector(v, t); G.anchor.quaternion.copy(lc.quaternion);
@@ -428,7 +428,7 @@
         const v2 = G.tmpV.set(0, 1 - 2 * (top - 8 + gap / 2) / h, .5).unproject(lc).sub(lc.position).normalize();
         const t2 = 8.2 / v2.dot(fw); su.position.copy(lc.position).addScaledVector(v2, t2); su.quaternion.copy(lc.quaternion);
         su.scale.setScalar(clamp(gap / 120, .4, .62));
-        su.visible = S.mode !== 'menu' && S.mode !== 'shop' && S.kind !== 'practice' && gap > 40;
+        G.suOk = gap > 40;
     }
 
     function placeAudience(t, cheer) {
@@ -528,7 +528,7 @@
             x.fillStyle = hexA(i % 2 ? th.a : th.b, .1 + (i % 3) * .035); x.beginPath(); x.moveTo(w / 2, h * 1.02); x.lineTo(w / 2 + Math.sin(a - sw) * len, h - Math.cos(a - sw) * len); x.lineTo(w / 2 + Math.sin(a + sw) * len, h - Math.cos(a + sw) * len); x.closePath(); x.fill();
         }
         const by = ((t * .12) % 1.3 - .15) * h, bg = x.createLinearGradient(0, by - h * .12, 0, by + h * .12); bg.addColorStop(0, 'rgba(255,255,255,0)'); bg.addColorStop(.5, hexA(th.a, .2)); bg.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = bg; x.fillRect(0, by - h * .12, w, h * .24);
-        if (S.flashA > .01) { x.fillStyle = S.flashGood ? 'rgba(40,255,150,' + (.55 * S.flashA) + ')' : 'rgba(255,40,70,' + (.6 * S.flashA) + ')'; x.fillRect(0, 0, w, h); }
+        if (S.flashA > .01) { x.globalCompositeOperation = 'source-over'; x.fillStyle = S.flashGood ? 'rgba(20,230,130,' + (.7 * S.flashA) + ')' : 'rgba(235,20,50,' + (.78 * S.flashA) + ')'; x.fillRect(0, 0, w, h); }
         x.globalCompositeOperation = 'source-over';
         /* text */
         const wt = S.wallTxt || {}; x.textAlign = 'center'; x.textBaseline = 'middle';
@@ -632,7 +632,7 @@
         G.tmpV.set(lerp(0, 0, k), lerp(2.55, 3.1, k), lerp(0, -1.5, k)); cam.lookAt(G.tmpV);
         if (cam.fov !== G.fov) { cam.fov = G.fov; cam.updateProjectionMatrix(); }
         /* flashes */
-        S.flashA = Math.max(0, S.flashA - dt * 1.5); const fa = S.flashA, fc = S.flashGood ? G.green : G.red;
+        S.flashA = Math.max(0, S.flashA - dt * 1.15); const fa = S.flashA, fc = S.flashGood ? G.green : G.red;
         /* moving heads */
         const rush = S.cheer > 0 ? 1.8 : 1;
         for (let i = 0; i < G.spots.length; i++) {
@@ -650,8 +650,9 @@
         /* host looks at the card */
         if (G.hostHead) { G.hostHead.rotation.y = Math.sin(t * .5) * .2 - .45; G.hostFig.rotation.z = Math.sin(t * .7) * .015 * R; }
         /* strike lamps */
-        for (let i = 0; i < 3; i++) { const sl = G.strikes[i], on = i < S.strikes ? 1 : 0; sl.v += (on - sl.v) * Math.min(1, dt * 10); sl.m.emissiveIntensity = sl.v * (3.2 + Math.sin(t * 8) * .4) + .05; sl.x.opacity = .3 + sl.v * .7; }
+        for (let i = 0; i < 3; i++) { const sl = G.strikes[i], on = i < S.strikes ? 1 : 0; sl.v += (on - sl.v) * Math.min(1, dt * 10); sl.m.emissiveIntensity = sl.v * (1.3 + Math.sin(t * 8) * .15); sl.x.opacity = .18 + sl.v * .8; }
         G.strikeLight.intensity = Math.max(0, G.strikeLight.intensity - dt * 30);
+        G.strikeUnit.visible = G.suOk && (S.mode === 'play' || S.mode === 'intro' || S.mode === 'over') && S.kind !== 'practice' && S.round < 2;
         /* podium buttons spring back */
         [G.btnN, G.btnY].forEach((b) => { b.position.y += (1.24 - b.position.y) * Math.min(1, dt * 10); b.material.emissiveIntensity += (.5 - b.material.emissiveIntensity) * Math.min(1, dt * 4); });
         stepCards(dt);
@@ -739,7 +740,7 @@
 .sw-logo h1 i{font-style:italic;font-weight:800;font-size:.55em;color:color-mix(in srgb,var(--swa) 55%,#fff);margin:0 .08em}
 .sw-play{min-height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:22px}
 .sw-play b{font-size:21px;font-weight:900}
-.sw-play small{font-size:13px;font-weight:700;opacity:.85;font-variant-numeric:tabular-nums}
+.sw-play small{font-size:13px;font-weight:700;color:rgba(255,255,255,.88);font-variant-numeric:tabular-nums}
 .sw-modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .sw-modes .g3-opt{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:64px;padding:10px}
 .sw-modes .g3-opt b{font-size:16px}
@@ -1066,7 +1067,7 @@
         const er = el('div', 'sw-earn', '+' + S.gems + ' 💎 <small>You have ' + d.gems + '</small>'); card.insertBefore(er, card.querySelector('.g3-row'));
         if (wrong.length) { const rv = el('div', 'sw-rev', '<h3>Learn from your mistakes</h3>' + wrong.map((r) => '<div><s>' + esc(r.c.s) + '</s><b>' + (r.c.ok ? 'This sentence is correct.' : '✓ ' + esc(r.c.fix)) + '</b>' + (r.c.why ? '<small>' + esc(r.c.why) + '</small>' : '') + '</div>').join('')); card.insertBefore(rv, card.querySelector('.g3-row')); }
         else if (S.n) card.insertBefore(el('p', '', 'No mistakes. Perfect!'), card.querySelector('.g3-row'));
-        const shb = el('button', 'g3-btn ghost', 'Challenge a friend'); shb.style.width = '100%'; shb.style.marginTop = '10px'; shb.onclick = () => { G3.sfx.tap(); share(); }; card.appendChild(shb);
+        const shb = el('button', 'g3-btn ghost', 'Challenge a friend'); shb.onclick = (e) => { e.stopPropagation(); G3.sfx.tap(); share(); }; card.querySelector('.g3-row').appendChild(shb);
         S.res = res;
     }
     function share() {
@@ -1082,7 +1083,7 @@
         clearLater(); closeOverlays(); fbHide();
         S.mode = 'menu'; S.round = -1; S.strikes = 0; S.streak = 0; S.busy = false; S.cur = null;
         G.cards.forEach((k) => { if (k.st !== 'none') flyCard(k, 1, 7); });
-        playUI(false); S.wallTxt = { top: 'TONIGHT ON LUNARISE', big: 'REAL or WRONG?', sub: 'THE QUIZ SHOW OF ENGLISH MISTAKES', live: 1 };
+        playUI(false); S.wallTxt = { top: 'TONIGHT ON LUNARISE', big: 'ON AIR', sub: 'THE QUIZ SHOW OF ENGLISH MISTAKES', live: 1 };
         const d = SD(), dd = d.daily[dayKey()], best = d.best.show || d.best.blitz || 0;
         const decks = [['mix', '🎲 Mixed']].concat(Object.keys(DECKS).map((k) => [k, DECKS[k].ic + ' ' + DECKS[k].n]));
         S.ui.menu.innerHTML = '<div class="sw-mp"><div class="sw-logo"><small>Tonight on LunaRise</small><h1>Real <i>or</i> Wrong?</h1></div>' +
