@@ -1092,6 +1092,14 @@ var LR_TURN = null;    // optional TURN servers for voice on strict networks, e.
         if (now() - (ed.m.t || 0) >= EDIT_MS) return toast(L('This message can’t be edited any more'));
         const body = ed.dec.k === 'r' ? encReply(ed.dec.qu, ed.dec.qx, x) : x;
         if (body === ed.m.x) return;
+        /* a message still waiting on this device (the friend has not opened LunaRise yet): change the waiting copy, it goes out edited */
+        { const a = outq(), o = a.find(q => q.id === ed.id && q.cid === th.cid);
+          if (o) {
+              o.body = Object.assign({}, o.body, { x: body.slice(0, 700), ed: 1 }); o.pv = String(x).slice(0, 80); outqSet(a);
+              const n = document.querySelector('#club-root .sc-m[data-id="' + CSS.escape(ed.id) + '"]');
+              if (n) { const m = Object.assign({}, o.body, { u: C.uid, t: o.t, _cid: o.cid }); delete m.vd; const nn = msgNode(ed.id, m, 'dm'); nn.classList.add('pend', 'wait'); nn.title = n.title; n.replaceWith(nn); if (C.buf) { const i = C.buf.indexOf(n); if (i > -1) C.buf[i] = nn; } }
+              return;
+          } }
         try {
             const msg = await sealMsg(th.u, dmChat(th.cid), ed.id, { x: body.slice(0, 700), ed: 1 });
             msg.t = ed.m.t; if (ed.m.ex) msg.ex = ed.m.ex;
