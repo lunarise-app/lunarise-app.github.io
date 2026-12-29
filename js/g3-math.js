@@ -1364,10 +1364,10 @@
     }
     function onPointer(e) {
         if (!SC || !STG) return; G3.sfx.unlock();
-        const hit = STG.pick(e.clientX, e.clientY, [SC.buddyHit].concat(SC.balloons.filter(b => b.st === 'in').map(b => b.hit)), false);
-        if (!hit) return;
-        if (hit.object === SC.buddyHit) { sfx('boing'); mood('boing', 1200); say(Math.random() < .5 ? line('tap') : line('joke')); return; }
-        const b = hit.object.userData.b; if (!b) return;
+        /* the balloon whose centre is nearest the finger wins (hit areas are generous and may overlap) */
+        const r0 = STG.canvas.getBoundingClientRect(), mx = e.clientX - r0.left, my = e.clientY - r0.top; let b = null, bd = 1e9;
+        for (const x of SC.balloons) { if (x.st !== 'in') continue; const q = STG.toScreen(SC.tmpV.copy(x.grp.position)), rp = x.s * x.sc.x * 1.25 / SC.k, d = Math.hypot(q.x - mx, (q.y - my) * .85); if (d < rp && d < bd) { bd = d; b = x; } }
+        if (!b) { if (STG.pick(e.clientX, e.clientY, [SC.buddyHit], false)) { sfx('boing'); mood('boing', 1200); say(Math.random() < .5 ? line('tap') : line('joke')); } return; }
         if (b.deco) { b.st = 'pop'; popFx(b, false); hideBalloon(b); sfx('pop'); mood('clap', 900); later(() => { if (PH === 'home') { const fr = freeBalloons(1)[0]; if (fr) { const a = SC.homeArea; const px = a.l + Math.random() * (a.r - a.l), py = a.t + 30 + Math.random() * (a.b - a.t - 60); showBalloon(fr, String(R(1, 9)), pick(COLS), { x: (px - SC.w / 2) * SC.k, y: (SC.h / 2 - py) * SC.k, s: (SC.port ? 34 : 50) * SC.k / .92 }, 0, true); } } }, 1400); return; }
         choose(b);
     }
