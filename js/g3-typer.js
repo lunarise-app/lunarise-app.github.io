@@ -446,7 +446,7 @@
     function ring(p, col, size) { for (const r of Z.rings) if (!r.m.visible) { r.m.visible = true; r.m.position.copy(p); r.m.lookAt(st.camera.position); r.t = 0; r.s = size; r.m.material.color.set(col); return; } }
     function explode(p, col, big) {
         sparks(p, col, big ? 110 : 46, big ? 11 : 7); sparks(p, '#ffd9a0', big ? 40 : 16, big ? 5 : 3);
-        fireball(p, big ? 9 : 3.4, '#ffb46a'); fireball(p, big ? 4.5 : 1.6, '#fff1d0'); ring(p, col, big ? 10 : 4.2);
+        fireball(p, big ? 12 : 5, '#ff9a4a'); fireball(p, big ? 6 : 2.4, '#fff1d0'); ring(p, col, big ? 10 : 4.2);
         debris(p, big ? 30 : 12, big ? 8 : 5);
         Z.flash.position.copy(p); Z.flash.intensity = big ? 900 : 380; Z.flash.color.set(big ? '#ff9a6a' : '#ffb070');
         st.shake(big ? .55 : .2); boomS(big); G3.buzz(big ? 40 : 14);
