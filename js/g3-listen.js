@@ -1157,6 +1157,7 @@
     /* ===================== HUD: warm storybook glass, big kid-friendly targets ===================== */
     const CSS = `
 #g3-listen{font-family:Fredoka,ui-rounded,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#bfe3ff;color:#2b2350;--ink:#2b2350;--lc:#f59e0b;--paper:rgba(255,251,242,.86)}
+#g3-listen .g3-stats b{color:#fff}
 #g3-listen .gl-ui{position:absolute;inset:0;pointer-events:none}
 #g3-listen .gl-ui>*{pointer-events:auto}
 #g3-listen .g3-top{z-index:3}
@@ -1224,9 +1225,10 @@
 #g3-listen .gl-chip:active{transform:scale(.95)}
 #g3-listen .gl-chip[aria-pressed=true]{background:#dbeafe;box-shadow:inset 0 0 0 2px #3b82f6}
 #g3-listen .gl-chip:disabled{opacity:.45}
-#g3-listen:not(.land) .gl-chip .t{display:none}
-#g3-listen:not(.land) .gl-chip{min-width:46px;padding:0 8px}
-#g3-listen:not(.land) .gl-wave,#g3-listen:not(.land) .gl-time{display:none}
+#g3-listen:not(.land) .gl-ctl{flex-wrap:wrap}
+#g3-listen:not(.land) .gl-listen{flex:1 1 100%;min-height:54px}
+#g3-listen:not(.land) .gl-chip{flex:1;min-height:46px;padding:0 8px;font-size:14px}
+#g3-listen:not(.land) .gl-time{font-size:12px}
 #g3-listen:not(.land) .gl-listen b{font-size:17px}
 #g3-listen .gl-pa{flex:1;min-height:100px;pointer-events:none!important}
 #g3-listen .gl-pick{position:absolute;appearance:none;border:0;background:transparent;border-radius:28px;cursor:pointer;padding:0;touch-action:manipulation}
