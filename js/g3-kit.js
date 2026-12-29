@@ -17,6 +17,7 @@
     function tier() {
         try {
             const b = D.body, h = D.documentElement;
+            try { const ov = (W.location.search.match(/[?&]g3tier=(low|mid|high)/) || [])[1] || W.localStorage.getItem('g3_tier'); if (ov === 'low' || ov === 'mid' || ov === 'high') return ov; } catch (e) { }
             if ((b && (b.classList.contains('lite') || b.classList.contains('fx-off'))) || (h && h.classList.contains('lite'))) return 'low';
             const cores = navigator.hardwareConcurrency || 4, mem = navigator.deviceMemory || 4;
             if (cores <= 4 || mem <= 2) return 'low';
