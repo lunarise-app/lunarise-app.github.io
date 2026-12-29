@@ -150,12 +150,12 @@
         /* cinematic pipeline (mid/high): multisampled target + optional bloom + vignette/grade + output.
            o.post === false turns it off; o.bloom {strength, radius, threshold}; o.vignette {offset, darkness} */
         let bloom = null, comp = null, vig = null;
-        const wantPost = o.post !== false && tr !== 'low' && T.EffectComposer && (o.post || o.bloom || o.vignette);
+        const wantPost = o.post !== false && tr !== 'low' && T.EffectComposer && (o.post || o.vignette || (o.bloom && tr === 'high'));
         if (wantPost) {
             try {
                 const rt = new T.WebGLRenderTarget(256, 256, { type: T.HalfFloatType, samples: r.capabilities.isWebGL2 ? (tr === 'high' ? 4 : 2) : 0 });
                 comp = new T.EffectComposer(r, rt); comp.setPixelRatio(dpr); comp.addPass(new T.RenderPass(scene, cam));
-                if (o.bloom) { const b = o.bloom; bloom = new T.UnrealBloomPass(new T.Vector2(256, 256), b.strength != null ? b.strength : .45, b.radius != null ? b.radius : .5, b.threshold != null ? b.threshold : .9); comp.addPass(bloom); }
+                if (o.bloom && (tr === 'high' || o.bloom.mid)) { const b = o.bloom; bloom = new T.UnrealBloomPass(new T.Vector2(256, 256), b.strength != null ? b.strength : .45, b.radius != null ? b.radius : .5, b.threshold != null ? b.threshold : .9); comp.addPass(bloom); }
                 comp.addPass(new T.OutputPass());
                 if (o.vignette !== false && T.VignetteShader) { vig = new T.ShaderPass(T.VignetteShader); const v = o.vignette || {}; vig.uniforms.offset.value = v.offset != null ? v.offset : 1.0; vig.uniforms.darkness.value = v.darkness != null ? v.darkness : 1.05; comp.addPass(vig); }
             } catch (e) { comp = null; bloom = null; }
