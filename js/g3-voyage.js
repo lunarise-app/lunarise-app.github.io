@@ -344,14 +344,26 @@
     function slerpV(a, b, t, out) { const d = clamp(a.dot(b), -1, 1), om = Math.acos(d); if (om < 1e-4) return out.copy(a); const s = Math.sin(om), ka = Math.sin((1 - t) * om) / s, kb = Math.sin(t * om) / s; return out.set(a.x * ka + b.x * kb, a.y * ka + b.y * kb, a.z * ka + b.z * kb); }
     const smooth = (e0, e1, x) => { const t = clamp((x - e0) / (e1 - e0), 0, 1); return t * t * (3 - 2 * t); };
 
+    /* real CC0 photo light (G3.env) rendered into our own PMREM target, cached per open */
+    function photoEnv(name) {
+        if (!R.penv[name]) R.penv[name] = (async () => { const tmp = { T, tier: st.tier, renderer: st.renderer, scene: { environment: null } }; let ok = false; try { ok = await G3.env(tmp, name, {}); } catch (e) { } return ok && R ? tmp.scene.environment : null; })();
+        return R.penv[name];
+    }
+    function pbrInto(mat, name, rep, keys, extra) {
+        if (!G3.pbr) return; G3.pbr(T, name, { repeat: rep }).then((p) => { if (!p || !R) { if (p) Object.values(p).forEach((t) => t.dispose()); return; } Object.keys(p).forEach((k) => { R.xtex.push(p[k]); if (!keys || keys.includes(k)) mat[k] = p[k]; }); if (extra) extra(mat); mat.needsUpdate = true; }).catch(() => { });
+    }
+    const ENVN = { egypt: 'sunset', turkey: 'sunset', morocco: 'sunset', kenya: 'sunset', usa: 'sunset', uzbek: 'sunset', india: 'sunset', italy: 'sunset', spain: 'sunset', norway: 'night_city', japan: 'meadow', china: 'meadow', mexico: 'meadow', peru: 'meadow', brazil: 'meadow', uk: 'meadow', canada: 'meadow', france: 'meadow' };
+
     function init3D(host) {
         T = Wn.THREE; R = { tier: G3.tier() };
-        st = G3.stage(host, { fov: 36, far: 420, near: .02, bloom: { strength: .42, radius: .55, threshold: .9 }, exposure: 1.02, envIntensity: .55 });
+        st = G3.stage(host, { fov: 36, far: 420, near: .02, post: true, bloom: { strength: .38, radius: .6, threshold: .86 }, vignette: { offset: .95, darkness: 1.1 }, exposure: 1.04, envIntensity: .55 });
+        R.penv = {}; R.xtex = [];
         R.tier = st.tier; R.low = st.tier === 'low';
         R.envRoom = st.scene.environment; R.pm = new T.PMREMGenerator(st.renderer); R.envSky = null;
         R.v1 = new T.Vector3(); R.v2 = new T.Vector3(); R.v3 = new T.Vector3(); R.v4 = new T.Vector3(); R.q1 = new T.Quaternion(); R.up = new T.Vector3(0, 1, 0); R.c1 = new T.Color();
         makeSky(); makeLights(); makeStars(); buildGlobe();
         R.balG = makeBalloon(!R.low); R.balG.scale.setScalar(.085); st.scene.add(R.balG); scaleLight(R.balG);
+        R.windU = { value: new T.Vector2(0, 1) };
         R.dio = new T.Group(); R.dio.visible = false; st.scene.add(R.dio); R.dioFor = null; R.dbag = null;
         R.fog = new T.Fog(0xffffff, 30, 140);
         makeRain();
@@ -370,10 +382,10 @@
             vertexShader: 'varying vec3 vw;void main(){vw=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
             fragmentShader: 'uniform vec3 top;uniform vec3 mid;uniform vec3 bot;uniform vec3 sunDir;uniform vec3 sunC;uniform float sunI;varying vec3 vw;' +
                 'void main(){vec3 d=normalize(vw);float h=d.y;vec3 c=h>0.?mix(mid,top,pow(clamp(h*1.3,0.,1.),.55)):mix(mid,bot,pow(clamp(-h*4.,0.,1.),.5));' +
-                'float s=max(dot(d,normalize(sunDir)),0.);c+=sunC*sunI*(pow(s,900.)*4.+pow(s,30.)*.3+pow(s,5.)*.16);gl_FragColor=vec4(c,1.);\n#include <colorspace_fragment>\n}'
+                'float s=max(dot(d,normalize(sunDir)),0.);c+=sunC*sunI*(pow(s,900.)*4.+pow(s,30.)*.3+pow(s,5.)*.16);c=max(mix(vec3(dot(c,vec3(.299,.587,.114))),c,1.3),0.);gl_FragColor=vec4(c,1.);\n#include <colorspace_fragment>\n}'
         });
         R.sky = new T.Mesh(new T.SphereGeometry(200, 40, 24), m); R.sky.renderOrder = -10; R.sky.frustumCulled = false; R.skyU = u; st.scene.add(R.sky);
-        R.skyBase = { top: new T.Color(), mid: new T.Color(), bot: new T.Color() }; R.skyStorm = { top: new T.Color('#2b3442'), mid: new T.Color('#6c7684'), bot: new T.Color('#3e4650') };
+        R.skyBase = { top: new T.Color(), mid: new T.Color(), bot: new T.Color() }; R.skyStorm = { top: new T.Color('#1d232e'), mid: new T.Color('#4a5260'), bot: new T.Color('#2c323b') };
     }
     function makeLights() {
         R.hemi = new T.HemisphereLight(0xcfe4ff, 0x3a2e22, .4); st.scene.add(R.hemi);
@@ -417,18 +429,20 @@
             fragmentShader: back ? 'uniform vec3 c;uniform float a;uniform float b;varying vec3 vN;varying vec3 vV;void main(){float s=clamp(-dot(vN,vV),0.,1.);float i=pow(clamp(s/a,0.,1.),b)*smoothstep(1.,.55,s/a);gl_FragColor=vec4(c*i,1.);}'
                 : 'uniform vec3 c;uniform float a;uniform float b;varying vec3 vN;varying vec3 vV;void main(){float s=1.-clamp(dot(vN,vV),0.,1.);float i=pow(s,b)*a;gl_FragColor=vec4(c*i,1.);}'
         });
-        R.atmo = new T.Mesh(new T.SphereGeometry(1.085, 64, 32), fres(true, '#5ab0ff', .42, 1.6)); g.add(R.atmo);
-        R.rim = new T.Mesh(new T.SphereGeometry(1.016, 64, 32), fres(false, '#7cc4ff', .85, 3.2)); g.add(R.rim);
+        R.atmo = new T.Mesh(new T.SphereGeometry(1.055, 64, 32), fres(true, '#6cbcff', .34, 1.9)); g.add(R.atmo);
+        R.rim = new T.Mesh(new T.SphereGeometry(1.016, 64, 32), fres(false, '#8fd0ff', .7, 3.6)); g.add(R.rim);
         /* ports */
-        R.pinGeo = { stem: new T.CylinderGeometry(.0035, .0035, .05, 6).translate(0, .025, 0), head: new T.SphereGeometry(.0145, 18, 12).translate(0, .055, 0), ring: new T.TorusGeometry(.03, .0032, 8, 40).rotateX(Math.PI / 2) };
+        R.pinGeo = { stem: new T.CylinderGeometry(.0035, .0035, .05, 6).translate(0, .025, 0), head: new T.SphereGeometry(.016, 20, 14).scale(1, 1.15, 1).translate(0, .058, 0), halo: new T.CircleGeometry(.05, 32).rotateX(-Math.PI / 2).translate(0, .002, 0), ring: new T.TorusGeometry(.03, .0032, 8, 40).rotateX(Math.PI / 2) };
         const pm = (c, e, ei) => new T.MeshStandardMaterial({ color: c, emissive: e, emissiveIntensity: ei, metalness: .35, roughness: .3 });
-        R.pinMat = { done: pm('#ffd36a', '#ffb020', .7), now: pm('#7ff5df', '#2de0c0', .9), lock: pm('#a9b4c6', '#000000', 0), sel: pm('#ffffff', '#ffffff', .6) };
+        R.pinMat = { done: pm('#ffd36a', '#ffb020', .7), now: pm('#7ff5df', '#2de0c0', .9), lock: pm('#9aa6bd', '#000000', 0), sel: pm('#ffffff', '#ffffff', .6) };
+        R.metPin = new T.MeshStandardMaterial({ color: '#d9dde4', metalness: 1, roughness: .3 });
+        { const c = D.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(255,214,120,.9)'); g.addColorStop(.35, 'rgba(255,190,80,.35)'); g.addColorStop(1, 'rgba(255,170,60,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); R.haloT = ctex(c); R.haloM = new T.MeshBasicMaterial({ map: R.haloT, transparent: true, depthWrite: false, blending: T.AdditiveBlending }); }
         R.pins = TRIPS.map((t, i) => {
             const v = ll2v(t.ll[0], t.ll[1]), g2 = new T.Group(); g2.position.copy(v); g2.quaternion.setFromUnitVectors(R.up, v);
-            const stem = new T.Mesh(R.pinGeo.stem, R.pinMat.lock), head = new T.Mesh(R.pinGeo.head, R.pinMat.lock), ring = new T.Mesh(R.pinGeo.ring, R.pinMat.lock);
-            g2.add(stem, head, ring); spin.add(g2); return { g: g2, stem, head, ring, v, i, st: 'lock' };
+            const stem = new T.Mesh(R.pinGeo.stem, R.metPin), head = new T.Mesh(R.pinGeo.head, R.pinMat.lock), ring = new T.Mesh(R.pinGeo.ring, R.pinMat.lock), halo = new T.Mesh(R.pinGeo.halo, R.haloM);
+            g2.add(stem, head, ring, halo); spin.add(g2); return { g: g2, stem, head, ring, halo, v, i, st: 'lock' };
         });
-        R.arcs = []; R.arcMat = { past: new T.MeshStandardMaterial({ color: '#ffd36a', emissive: '#ffb020', emissiveIntensity: .9, roughness: .4 }), next: new T.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: .95 }), lock: new T.MeshBasicMaterial({ color: '#c7d2e3', transparent: true, opacity: .28, depthWrite: false }) };
+        R.arcs = []; R.arcMat = { past: new T.MeshStandardMaterial({ color: '#ffd36a', emissive: '#ffb020', emissiveIntensity: .9, roughness: .4 }), next: new T.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: .95 }), lock: new T.MeshBasicMaterial({ color: '#c7d2e3', transparent: true, opacity: .14, depthWrite: false }) };
         routes();
         R.V = { lat: 20, lon: 10, tlat: 20, tlon: 10 };
         loadWorld().then((l) => { if (!l || !R || !R.earth) return; const c = earthCanvas(); R.earthTex.image = c; R.earthTex.needsUpdate = true; R.roughTex.image = roughCanvas(); R.roughTex.needsUpdate = true; hlFor = null; highlight(); });
@@ -451,7 +465,7 @@
             else { const parts = []; for (let k = 0; k < N; k += 2) parts.push(new T.TubeGeometry(new T.LineCurve3(pt(k), pt(Math.min(N, k + 1))), 1, .0034, 5, false)); geo = T.mergeGeometries(parts); parts.forEach((p) => p.dispose()); }
             const m = new T.Mesh(geo, past ? R.arcMat.past : nxt ? R.arcMat.next : R.arcMat.lock); R.spin.add(m); R.arcs.push(m);
         }
-        R.pins.forEach((p) => { p.st = p.i < cur || done ? 'done' : p.i === cur ? 'now' : 'lock'; const m = R.pinMat[p.st]; p.stem.material = p.head.material = p.ring.material = m; });
+        R.pins.forEach((p) => { p.st = p.i < cur || done ? 'done' : p.i === cur ? 'now' : 'lock'; const m = R.pinMat[p.st]; p.head.material = p.ring.material = m; p.ring.visible = p.st === 'now'; p.halo.visible = p.st !== 'lock'; p.head.scale.setScalar(p.st === 'lock' ? .7 : 1); });
     }
 
     /* ---------- the balloon: twelve fabric gores, wicker basket, ropes, burner with a live flame ---------- */
@@ -486,12 +500,13 @@
         R.bp = {
             env, rope, basket: new T.RoundedBoxGeometry(.28, .22, .28, 2, .035), rim: new T.RoundedBoxGeometry(.31, .035, .31, 2, .015),
             ring: new T.TorusGeometry(.1, .008, 6, 28).rotateX(Math.PI / 2), burner: new T.CylinderGeometry(.045, .055, .07, 14), flame: new T.ConeGeometry(.045, .2, 14, 1, true), core: new T.ConeGeometry(.022, .12, 10),
-            envM: new T.MeshPhysicalMaterial({ map: envT, roughness: .62, metalness: 0, sheen: 1, sheenRoughness: .5, sheenColor: new T.Color('#ffffff'), side: T.DoubleSide }),
+            envM: new T.MeshPhysicalMaterial({ map: envT, roughness: .58, metalness: 0, clearcoat: .25, clearcoatRoughness: .5, sheen: 1, sheenRoughness: .45, sheenColor: new T.Color('#ffffff'), side: T.DoubleSide }),
             wickM: new T.MeshStandardMaterial({ map: wk, bumpMap: wk, bumpScale: 2, roughness: .9 }), rimM: new T.MeshStandardMaterial({ color: '#4a2c16', roughness: .55 }),
             ropeM: new T.MeshStandardMaterial({ color: '#3b2a1a', roughness: .8 }), metM: new T.MeshStandardMaterial({ color: '#c9ccd2', metalness: .9, roughness: .25 }),
             flM: new T.MeshBasicMaterial({ color: '#ff9a3a', transparent: true, opacity: .85, blending: T.AdditiveBlending, depthWrite: false }), coM: new T.MeshBasicMaterial({ color: '#fff2b0', transparent: true, opacity: .95, blending: T.AdditiveBlending, depthWrite: false }),
             envT
         };
+        pbrInto(R.bp.envM, 'fabric_canvas', [10, 5], ['normalMap'], (m) => { m.normalScale.set(.5, .5); });
         skinBalloon();
         return R.bp;
     }
@@ -522,6 +537,9 @@
         for (let i = 0; i < n; i++) { const x = (rr() - .5) * 50, y = rr() * 30, z = (rr() - .5) * 40 + 2; p[i * 6] = x; p[i * 6 + 1] = y; p[i * 6 + 2] = z; p[i * 6 + 3] = x - .12; p[i * 6 + 4] = y - .9; p[i * 6 + 5] = z; }
         const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.BufferAttribute(p, 3));
         R.rain = new T.LineSegments(geo, new T.LineBasicMaterial({ color: '#cfdcf0', transparent: true, opacity: 0, depthWrite: false })); R.rain.frustumCulled = false; R.rain.visible = false; st.scene.add(R.rain);
+        R.boltP = new Float32Array(24 * 3); const bg = new T.BufferGeometry(); bg.setAttribute('position', new T.BufferAttribute(R.boltP, 3));
+        R.bolt = new T.Line(bg, new T.LineBasicMaterial({ color: '#eef4ff', transparent: true, opacity: 1, blending: T.AdditiveBlending, depthWrite: false, fog: false })); R.bolt.visible = false; R.bolt.frustumCulled = false; st.scene.add(R.bolt);
+        R.boltL = new T.PointLight(0xd8e6ff, 0, 120, 1.2); R.boltL.position.set(0, 26, -30); st.scene.add(R.boltL);
     }
 
     /* ---------- world switching (globe <-> diorama) ---------- */
@@ -537,10 +555,11 @@
         } else {
             buildDio(trip); const L = LOOK[trip.id];
             R.skyBase.top.set(L.top); R.skyBase.mid.set(L.mid); R.skyBase.bot.set(L.bot); R.skyU.sunDir.value.set(L.sun[0], L.sun[1], L.sun[2]); R.skyU.sunI.value = L.night ? .25 : 1; R.skyU.sunC.value.set(L.night ? '#cfe0ff' : '#fff0d0');
-            R.fog.color.set(L.mid); R.fog.near = 42; R.fog.far = L.night ? 140 : 190; st.scene.fog = R.fog;
+            R.fog.color.set(L.mid); R.fog.near = 26; R.fog.far = L.night ? 140 : 165; st.scene.fog = R.fog;
             st.scene.environment = R.envSky; st.scene.environmentIntensity = L.night ? .35 : .75;
-            R.key.position.set(L.sun[0] > 0 ? 14 : -14, L.night ? 14 : 20, 16); R.key.target.position.set(0, 2, -2); R.key.intensity = L.night ? .9 : L.soft ? 1.8 : 2.7; R.key.color.set(L.night ? '#b8ccff' : '#fff1dc'); R.key.castShadow = st.renderer.shadowMap.enabled;
-            R.hemi.color.set(L.night ? '#38507a' : '#dbe9ff'); R.hemi.groundColor.set(L.g2); R.hemi.intensity = L.night ? .35 : .55; R.fill.intensity = .2;
+            R.key.position.set(L.sun[0] > 0 ? 17 : -17, L.night ? 14 : 11, 12); R.key.target.position.set(0, 2, -4); R.key.intensity = L.night ? .9 : L.soft ? 2 : 3.1; R.key.color.set(L.night ? '#b8ccff' : ENVN[trip.id] === 'sunset' ? '#ffd29a' : '#fff1dc'); R.key.castShadow = st.renderer.shadowMap.enabled;
+            R.hemi.color.set(L.night ? '#38507a' : '#b9d2ff'); R.hemi.groundColor.set(L.g2); R.hemi.intensity = L.night ? .35 : .5; R.fill.intensity = .25; R.fill.color.set('#9cc4ff');
+            const want = trip.id; photoEnv(ENVN[trip.id] || 'sunny').then((t) => { if (t && R && R.world === 'dio' && R.dioFor === want) { st.scene.environment = t; st.scene.environmentIntensity = L.night ? .45 : .8; } });
         }
         skyNow(0);
     }
@@ -576,7 +595,7 @@
         const tp = tg.attributes.position, col = new Float32Array(tp.count * 3), c1 = new T.Color(L.g1), c2 = new T.Color(L.g2), cs = new T.Color('#e8d6a8'), cc = new T.Color();
         for (let i = 0; i < tp.count; i++) { const x = tp.getX(i), z = tp.getZ(i), h = hgt(x, z); tp.setY(i, h); const n = .5 + .5 * Math.sin(x * .37 + Math.sin(z * .29) * 1.7) * Math.cos(z * .41 - x * .13); cc.copy(c1).lerp(c2, n); if (water && h < .25) cc.lerp(cs, clamp((.25 - h) * 2.2, 0, 1)); col[i * 3] = cc.r; col[i * 3 + 1] = cc.g; col[i * 3 + 2] = cc.b; }
         tg.setAttribute('color', new T.BufferAttribute(col, 3)); tg.computeVertexNormals();
-        const ter = put(tg, M('#ffffff', { vertexColors: true, roughness: .96 })); ter.castShadow = false;
+        const terM = M('#ffffff', { vertexColors: true, roughness: .96 }), ter = put(tg, terM); ter.castShadow = false; pbrInto(terM, L.dunes || L.g1 > '#b' ? 'dirt' : 'grass', [36, 36], ['normalMap', 'roughnessMap'], (m) => { m.normalScale.set(L.dunes ? 1.4 : 1, L.dunes ? 1.4 : 1); });
         if (water) { const wm = new T.MeshPhysicalMaterial({ color: L.water, roughness: .06, metalness: 0, clearcoat: 1, clearcoatRoughness: .1, transparent: true, opacity: .9 }); bag.add(wm); const wg = Gm(new T.PlaneGeometry(400, 400)); wg.rotateX(-Math.PI / 2); const wv = put(wg, wm, 0, -.55, 0); wv.castShadow = false; }
         /* distant mountains */
         const mg = Gm(new T.ConeGeometry(1, 1, low ? 14 : 22, 6)); { const p = mg.attributes.position; for (let i = 0; i < p.count; i++) { const y = p.getY(i) + .5; if (y > .02 && y < .98) { const a = Math.atan2(p.getZ(i), p.getX(i)), f = 1 + Math.sin(a * 5 + y * 7) * .12 + Math.sin(a * 11) * .05; p.setX(i, p.getX(i) * f); p.setZ(i, p.getZ(i) * f); } } mg.computeVertexNormals(); }
@@ -590,6 +609,7 @@
         const trees = (kind, n, minR, maxR, spread) => {
             if (low) n = Math.ceil(n * .55); if (!n) return;
             const def = { round: ['#6b4a2e', '#4f8a3c', 'sph'], sakura: ['#5c3b28', '#f6b7cf', 'sph'], pine: ['#5a3d24', '#2f5f3a', 'cone'], palm: ['#8a6a44', '#4f9a3e', 'palm'], cypress: ['#5a3d24', '#2e5a32', 'cyp'], acacia: ['#5a3d24', '#6f8a3a', 'aca'] }[kind];
+            if (kind === 'palm') return palms(n, minR, maxR, spread);
             const trunk = Gm(new T.CylinderGeometry(.06, .1, 1, 6).translate(0, .5, 0)), crown = Gm(def[2] === 'cone' ? new T.ConeGeometry(.55, 1.6, 9).translate(0, 1.6, 0) : def[2] === 'cyp' ? new T.SphereGeometry(.32, 10, 8).scale(1, 3.4, 1).translate(0, 1.6, 0) : def[2] === 'aca' ? new T.SphereGeometry(.9, 12, 6).scale(1, .22, 1).translate(0, 1.25, 0) : def[2] === 'palm' ? T.mergeGeometries([0, 1, 2, 3, 4, 5].map((i) => new T.ConeGeometry(.12, 1.1, 4).rotateZ(Math.PI / 2 + .5).translate(.5, 0, 0).rotateY(i * TAU / 6).translate(0, 1.45, 0))) : new T.IcosahedronGeometry(.6, 1).translate(0, 1.25, 0));
             const ti = new T.InstancedMesh(trunk, M(def[0]), n), ci = new T.InstancedMesh(crown, M(def[1], { roughness: .9 }), n), m4 = new T.Matrix4(), q = new T.Quaternion(), s = new T.Vector3(), p = new T.Vector3(), e = new T.Euler(), cvar = new T.Color();
             for (let i = 0; i < n; i++) {
@@ -598,10 +618,27 @@
             }
             ti.castShadow = ci.castShadow = true; ci.receiveShadow = true; root.add(ti, ci); bag.add(ti); bag.add(ci);
         };
+        /* palms: curved ringed trunk + drooping leaflet fronds that sway in the wind (vertex shader) */
+        const palms = (n, minR, maxR, spread) => {
+            const pts = []; for (let k = 0; k <= 8; k++) { const t = k / 8; pts.push(new T.Vector3(Math.sin(t * 1.4) * .32, t * 2.3, 0)); }
+            const tc = new T.CatmullRomCurve3(pts), trunk = Gm(new T.TubeGeometry(tc, 24, .085, 8, false)); { const p = trunk.attributes.position, u = trunk.attributes.uv; for (let i = 0; i < p.count; i++) { const t = u.getX(i), k = 1 - t * .35 + .07 * Math.pow(Math.abs(Math.sin(t * 60)), 4); const c = tc.getPointAt(t); p.setX(i, c.x + (p.getX(i) - c.x) * k); p.setZ(i, c.z + (p.getZ(i) - c.z) * k); } trunk.computeVertexNormals(); }
+            const top = tc.getPointAt(1), fr = [];
+            for (let i = 0; i < 9; i++) { const g = new T.PlaneGeometry(1.45, .5, 12, 1).translate(.72, 0, 0), p = g.attributes.position; for (let j = 0; j < p.count; j++) { const x = p.getX(j), y = p.getY(j); p.setY(j, -.55 * Math.pow(x / 1.45, 2) + .25 * x * .4); p.setZ(j, y * (1 - x / 1.6)); } g.rotateX(.25 * (i % 2 ? 1 : -1)); g.rotateZ(.35 - (i % 3) * .12); g.rotateY(i * TAU / 9 + (i % 2) * .2); g.translate(top.x, top.y, top.z); fr.push(g); }
+            const crown = Gm(T.mergeGeometries(fr)); fr.forEach((g) => g.dispose()); crown.computeVertexNormals();
+            if (!R.leafT) { const c = D.createElement('canvas'); c.width = 256; c.height = 64; const x = c.getContext('2d'); x.strokeStyle = '#fff'; x.lineCap = 'round'; x.lineWidth = 4; x.beginPath(); x.moveTo(0, 32); x.lineTo(256, 32); x.stroke(); x.lineWidth = 5; for (let k = 6; k < 250; k += 9) { const l = 28 * Math.sin(Math.PI * (k / 256) * .95 + .1); x.beginPath(); x.moveTo(k, 32); x.lineTo(k + 14, 32 - l); x.moveTo(k, 32); x.lineTo(k + 14, 32 + l); x.stroke(); } R.leafT = new T.CanvasTexture(c); R.xtex.push(R.leafT); }
+            const bark = M('#7a5b3c', { roughness: .92 }), leaf = M('#4f9a3e', { alphaMap: R.leafT, alphaTest: .5, side: T.DoubleSide, roughness: .7 });
+            pbrInto(bark, 'wood_dark', [1, 4], ['normalMap', 'roughnessMap']);
+            leaf.onBeforeCompile = (sh) => { sh.uniforms.uW = R.windU; sh.vertexShader = 'uniform vec2 uW;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nfloat ph = 0.;\n#ifdef USE_INSTANCING\nph = instanceMatrix[3].x * .7 + instanceMatrix[3].z * .4;\n#endif\nfloat h = max(position.y - 1.6, 0.) + length(position.xz) * .5;\ntransformed.x += sin(uW.x * 1.7 + ph) * .07 * h * uW.y;\ntransformed.y += sin(uW.x * 2.3 + ph + position.x * 3.) * .05 * h * uW.y;'); };
+            leaf.customProgramCacheKey = () => 'vy3leaf';
+            const ti = new T.InstancedMesh(trunk, bark, n), ci = new T.InstancedMesh(crown, leaf, n), m4 = new T.Matrix4(), q = new T.Quaternion(), s = new T.Vector3(), p = new T.Vector3(), e = new T.Euler(), cv = new T.Color();
+            for (let i = 0; i < n; i++) { const a = spread ? spread[0] + rr() * (spread[1] - spread[0]) : rr() * TAU, r = minR + rr() * (maxR - minR), x = Math.cos(a) * r, z = Math.sin(a) * r - 2, h = hgt(x, z); if (water && h < .1) s.set(0, 0, 0); else s.setScalar(.85 + rr() * .6); p.set(x, h - .05, z); e.set(0, rr() * TAU, 0); q.setFromEuler(e); m4.compose(p, q, s); ti.setMatrixAt(i, m4); ci.setMatrixAt(i, m4); cv.setHSL(.27 + rr() * .05, .45, .32 + rr() * .1); ci.setColorAt(i, cv); }
+            ti.castShadow = ci.castShadow = true; ti.receiveShadow = ci.receiveShadow = true; root.add(ti, ci); bag.add(ti); bag.add(ci);
+        };
         /* drifting clouds */
         const pg = Gm(T.mergeGeometries([[0, 0, 0, 1.6], [1.5, -.2, .2, 1.2], [-1.5, -.3, -.1, 1.15], [.6, .7, .1, 1.1], [-.7, .5, -.2, .95], [2.6, -.5, 0, .8], [-2.6, -.6, .1, .75]].map(([x, y, z, r]) => new T.IcosahedronGeometry(r, low ? 1 : 2).translate(x, y, z))));
         const cm = M('#ffffff', { roughness: 1, emissive: L.night ? '#111827' : '#c9d6e6', emissiveIntensity: L.night ? .4 : .28 });
         R.dioClouds = []; for (let k = 0; k < (low ? 5 : 9); k++) { const c = put(pg, cm, (rr() - .5) * 90, 17 + rr() * 12, -25 - rr() * 45); c.scale.set(1.6 + rr() * 1.6, 1 + rr() * .5, 1.4 + rr()); c.castShadow = false; c.receiveShadow = false; c.userData.v = .25 + rr() * .5; R.dioClouds.push(c); }
+        R.dust = null; if (L.dunes || ENVN[trip.id] === 'sunset') { const n = low ? 16 : 70, dp = new Float32Array(n * 3); for (let i = 0; i < n; i++) { dp[i * 3] = (rr() - .5) * 40; dp[i * 3 + 1] = rr() * 6; dp[i * 3 + 2] = (rr() - .5) * 26; } const dg = Gm(new T.BufferGeometry()); dg.setAttribute('position', new T.BufferAttribute(dp, 3)); const dm = new T.PointsMaterial({ color: '#fff0d0', size: .09, transparent: true, opacity: .55, depthWrite: false }); bag.add(dm); R.dust = new T.Points(dg, dm); R.dust.frustumCulled = false; root.add(R.dust); }
         /* the landmark */
         const ctx = { root, M, Gm, put, box, cyl, cone, dome, onion, lattice, windows, trees, rr, hgt, L, bag };
         try { (LMK[trip.id] || LMK.egypt)(ctx); } catch (e) { console.error(e); }
@@ -611,7 +648,7 @@
                 fragmentShader: 'uniform float t;varying vec2 vu;void main(){float x=vu.x*6.;float w=sin(x*1.7+t*.4)*.12+sin(x*3.1-t*.7)*.06;float y=vu.y-.25-w;float band=smoothstep(0.,.08,y)*smoothstep(.75,.05,y);float rays=.6+.4*sin(vu.x*90.+sin(vu.x*13.+t)*3.);float a=band*rays*smoothstep(0.,.15,vu.x)*smoothstep(1.,.85,vu.x);vec3 c=mix(vec3(.1,1.,.55),vec3(.55,.3,1.),smoothstep(.25,.7,y));gl_FragColor=vec4(c*a*.9,1.);}' });
             bag.add(am); const ag = Gm(new T.PlaneGeometry(170, 50)); R.aurora = new T.Mesh(ag, am); R.aurora.position.set(0, 42, -95); R.aurora.rotation.x = .25; root.add(R.aurora);
         }
-        R.dioBal = makeBalloon(!R.low); R.dioBal.scale.setScalar(2.1); root.add(R.dioBal); scaleLight(R.dioBal); R.dioBal.userData.home = new T.Vector3(-6.5, 9.5, -6);
+        R.dioBal = makeBalloon(!R.low); R.dioBal.scale.setScalar(2.5); root.add(R.dioBal); scaleLight(R.dioBal); R.dioBal.userData.home = new T.Vector3(-6.5, 9.5, -6);
         R.dioFor = trip.id;
         /* image based light from this sky, so water and glass reflect the right colors */
         const es = new T.Scene(), sk = new T.Mesh(R.sky.geometry, R.sky.material); es.add(sk);
@@ -623,7 +660,14 @@
 
     /* the landmark of every country, built from simple solids */
     const LMK = {
-        egypt(c) { const s = c.M('#d8b47a', { roughness: .95 }), py = (r, h, x, z) => { const m = c.put(c.Gm(new T.ConeGeometry(r, h, 4, 1)), s, x, h / 2, z); m.rotation.y = Math.PI / 4; }; py(4.2, 5.6, 0, -4); py(3, 4, 6.5, -1); py(2, 2.8, -6, 0); c.box(1.4, 1.1, 3, c.M('#c9a066'), -3, 0, 3.2); c.trees('palm', 14, 10, 22); },
+        egypt(c) {
+            const s = c.M('#e9c48a', { roughness: .92 }); pbrInto(s, 'concrete', [3, 3], ['normalMap', 'roughnessMap']);
+            const step = (n) => { const gs = []; for (let k = 0; k < n; k++) { const f = 1 - k / n, g = new T.BoxGeometry(f + .012, 1 / n * 1.02, f + .012); g.translate(0, (k + .5) / n, 0); gs.push(g); } const m = T.mergeGeometries(gs); gs.forEach((g) => g.dispose()); return c.Gm(m); };
+            const pg = step(16), py = (w, h, x, z, ry) => { const m = c.put(pg, s, x, c.hgt(x, z) - .3, z); m.scale.set(w, h, w); m.rotation.y = ry || 0; return m; };
+            py(8.4, 5.8, 1.5, -6, .12); py(5.6, 3.9, 8.5, -2.5, .3); py(3.8, 2.6, -5.5, -1.5, .05); const f1 = py(12, 7.5, -22, -42, .2), f2 = py(9, 5.5, 18, -48, .4); f1.castShadow = f2.castShadow = false;
+            const cap = c.put(c.Gm(new T.ConeGeometry(.38, .42, 4)), c.M('#f1d39a', { metalness: .3, roughness: .4 }), 1.5, c.hgt(1.5, -6) - .3 + 5.8 + .05, -6); cap.rotation.y = Math.PI / 4 + .12;
+            c.trees('palm', 16, 9, 24, [Math.PI * .05, Math.PI * .95]); c.trees('palm', 7, 12, 22, [Math.PI * 1.1, Math.PI * 1.9]);
+        },
         france(c) {
             const l = c.lattice('#7b5e44'); l.t.repeat.set(4, 3);
             const leg = c.put(c.Gm(new T.CylinderGeometry(1.05, 3, 3.4, 4, 1, true)), l.m, 0, 1.7, -3); leg.rotation.y = Math.PI / 4;
@@ -756,7 +800,7 @@
        ===================================================================== */
     function globePlace() {
         const w = st.w, h = st.h, land = w / h > 1.15, th = Math.tan(st.camera.fov * RAD / 2); let cx, cy, rad;
-        if (S.mode === 'travel') { cx = w / 2; cy = h * .5; rad = Math.min(w, h) * .5; }
+        if (S.mode === 'travel') { cx = w / 2; cy = h * .47; rad = Math.min(w, h) * .95; }
         else if (land) { const panel = Math.min(470, w * .42); cx = (w - panel) / 2; cy = h * .53; rad = Math.min((w - panel) * .4, h * .36); }
         else { const card = S.cardH || h * .5, top = 64, avail = Math.max(160, h - card - top - 8); cx = w / 2; cy = top + avail * .52; rad = Math.min(w * .4, avail * .42); }
         const Dd = h / (2 * rad * th); return { D: Dd, gx: (cx - w / 2) / (h / 2) * Dd * th, gy: -(cy - h / 2) / (h / 2) * Dd * th };
@@ -780,11 +824,11 @@
         const k = 1 - Math.exp(-dt * (F ? 6 : 3.2));
         if (!S.drag) { V.lat += (V.tlat - V.lat) * k; V.lon += lonD(V.lon, V.tlon) * k; }
         R.spin.rotation.set(V.lat * RAD, -(90 + V.lon) * RAD, 0);
-        const C = R.cam; C.D.to(P.D * (F ? 1 + .45 * F.alt : 1)); C.x.to(P.gx); C.y.to(P.gy); C.D.step(dt); C.x.step(dt); C.y.step(dt);
+        const C = R.cam; C.D.to(P.D * (F ? 1 + .3 * F.alt : 1)); C.x.to(P.gx); C.y.to(P.gy); C.D.step(dt); C.x.step(dt); C.y.step(dt);
         st.camera.position.set(0, 0, C.D.x); st.camera.rotation.set(0, 0, 0); R.globe.position.set(C.x.x, C.y.x, 0);
         R.clouds.rotation.y += dt * .007; R.cloudSh.rotation.y = R.clouds.rotation.y - .004;
         const ps = 1 + .4 * (.5 + .5 * Math.sin(t * 4)), cur = curTrip();
-        for (let i = 0; i < R.pins.length; i++) { const p = R.pins[i]; const s = p.i === cur && p.st === 'now' ? ps : p.i === S.sel ? 1.3 : 1; p.ring.scale.set(s, s, s); p.head.scale.setScalar(p.i === S.sel ? 1.25 : 1); }
+        for (let i = 0; i < R.pins.length; i++) { const p = R.pins[i]; const s = p.i === cur && p.st === 'now' ? ps : p.i === S.sel ? 1.3 : 1; p.ring.scale.set(s, s, s); p.head.scale.setScalar((p.st === 'lock' ? .7 : 1) * (p.i === S.sel ? 1.25 : 1)); if (p.halo.visible) p.halo.scale.setScalar(p.i === cur ? ps * 1.1 : 1); }
         R.globe.updateMatrixWorld(true);
         /* the balloon stands upright over its port, whichever way the globe turns */
         const vb = F ? R.v4 : R.pins[cur].v, pw = R.v1.copy(vb).applyMatrix4(R.spin.matrixWorld), nr = R.v2.copy(pw).sub(R.globe.position).normalize(), up = R.v3.copy(nr).multiplyScalar(.55).add(R.up).normalize();
@@ -805,8 +849,10 @@
         st.camera.position.set(c.x + Math.sin(t * .07) * .9, c.y + Math.sin(t * .11) * .25 + dc.y.x, c.z + dc.z.x + Math.sin(t * .05) * .4);
         R.v1.set(c.tx, c.ty, c.tz); st.camera.lookAt(R.v1);
         if (R.dioClouds) for (let i = 0; i < R.dioClouds.length; i++) { const k = R.dioClouds[i]; k.position.x += dt * k.userData.v; if (k.position.x > 60) k.position.x = -60; }
-        const b = R.dioBal; if (b) { const h = b.userData.home; b.position.set(h.x + Math.sin(t * .23) * 1.4, h.y + Math.sin(t * .7) * .3, h.z + Math.cos(t * .17) * .8); b.rotation.y += dt * .12; b.rotation.z = Math.sin(t * .5) * .03; balloonTick(b, dt, t); }
+        const b = R.dioBal; if (b) { const h = b.userData.home; const u = b.userData; u.lift = (u.lift || 0) + ((S.lifting ? 7 : 0) - (u.lift || 0)) * Math.min(1, dt * 1.1); b.position.set(h.x + Math.sin(t * .23) * 1.4, h.y + u.lift + Math.sin(t * .7) * .3, h.z + Math.cos(t * .17) * .8); b.rotation.y += dt * .12; b.rotation.z = Math.sin(t * .5) * .03; balloonTick(b, dt, t); }
         if (R.aurora) R.aurora.material.uniforms.t.value = t;
+        R.windU.value.set(t * (1 + S.storm * 1.6), 1 + S.storm * 2.5);
+        if (R.dust) { const p = R.dust.geometry.attributes.position, a = p.array, sp = dt * (.6 + S.storm * 7); for (let i = 0; i < a.length; i += 3) { a[i] += sp * (1 + (i % 7) * .1); a[i + 1] += Math.sin(t + i) * dt * .15; if (a[i] > 20) a[i] = -20; } p.needsUpdate = true; }
         /* storm: darker sky, rain and lightning */
         const s = G.storm, tgt = S.mode === 'play' && s && !s.over && !G.busy ? 1 : 0; S.storm += (tgt - S.storm) * Math.min(1, dt * 1.2);
         skyNow(S.storm * .85); R.key.intensity = (LOOK[R.dioFor] && LOOK[R.dioFor].night ? .9 : 2.6) * (1 - .5 * S.storm);
@@ -815,11 +861,16 @@
             R.rain.material.opacity = .4 * S.storm; const p = R.rainP, n = R.rainN, cx = st.camera.position.x, cz = st.camera.position.z - 14;
             for (let i = 0; i < n; i++) { const o = i * 6; let y = p[o + 1] - dt * 26; if (y < 0) { y += 30; p[o] = cx + (Math.random() - .5) * 50; p[o + 2] = cz + (Math.random() - .5) * 36; p[o + 3] = p[o] - .12; p[o + 5] = p[o + 2]; } p[o + 1] = y; p[o + 4] = y - .9; }
             R.rain.geometry.attributes.position.needsUpdate = true;
-            if (S.storm > .6 && Math.random() < dt * .3) { S.flash = 1; boom(); flashDom(); }
+            if (S.storm > .6 && Math.random() < dt * .3) { S.flash = 1; bolt(); boom(); flashDom(); st.shake(.35); }
         }
-        if (S.flash > 0) { S.flash -= dt * 4; R.hemi.intensity = .55 + Math.max(0, S.flash) * 3; } else if (R.hemi.intensity > .56) R.hemi.intensity = .55;
+        if (S.flash > 0) { S.flash -= dt * 4; const f = Math.max(0, S.flash); R.hemi.intensity = .5 + f * 3; R.boltL.intensity = f * 900; R.bolt.visible = f > .35; R.bolt.material.opacity = f; } else if (R.boltL.intensity > 0) { R.hemi.intensity = .5; R.boltL.intensity = 0; R.bolt.visible = false; }
     }
 
+    function bolt() {
+        const p = R.boltP, x0 = (Math.random() - .5) * 50, z = -30 - Math.random() * 25; let x = x0, y = 34;
+        for (let i = 0; i < 24; i++) { p[i * 3] = x; p[i * 3 + 1] = y; p[i * 3 + 2] = z; x += (Math.random() - .5) * 3.2; y -= 1.45; }
+        R.bolt.geometry.attributes.position.needsUpdate = true; R.boltL.position.set(x0, 26, z + 8);
+    }
     /* ---------- globe input: drag to turn, tap a port ---------- */
     function gDown(e) { if (S.mode !== 'map' || S.flight || !e.isPrimary) return; S.drag = { x0: e.clientX, y0: e.clientY, lat: R.V.lat, lon: R.V.lon, moved: 0 }; try { st.canvas.setPointerCapture(e.pointerId); } catch (x) { } }
     function gMove(e) {
@@ -889,17 +940,17 @@
         const today = wvDay(), dDone = w.daily === today, spinOk = w.spin !== today, qn = questsReady();
         const lms = t.lm.map((l, li) => {
             const a = s0 + li * LPL, ls = w.lv >= a + LPL ? 'done' : w.lv >= a ? 'now' : 'lock'; let n = 0; for (let j = 0; j < LPL; j++) n += w.stars[a + j] || 0; const sr = Math.round(n / LPL);
-            return `<button class="vy3-lm ${ls}" ${ls === 'lock' ? 'disabled' : `data-act="play" data-a="${ls === 'now' ? w.lv : a}"`}><i>${ls === 'done' ? '✓' : ls === 'now' ? '▶' : '🔒'}</i><b>${E(l)}</b><small>${ls === 'done' ? '<em>' + '★'.repeat(sr) + '</em><u>' + '★'.repeat(3 - sr) + '</u>' : ls === 'now' ? `${(w.lv - a) + 1} of ${LPL}` : 'Locked'}</small></button>`;
+            return `<button class="vy3-lm ${ls}" ${ls === 'lock' ? 'disabled' : `data-act="play" data-a="${ls === 'now' ? w.lv : a}"`}><i>${ls === 'done' ? '✓' : ls === 'now' ? '<svg viewBox="0 0 24 24"><path d="M8.5 5.5v13l10-6.5z" fill="currentColor"/></svg>' : IC.lock}</i><b>${E(l)}</b><small>${ls === 'done' ? '<em>' + '★'.repeat(sr) + '</em><u>' + '★'.repeat(3 - sr) + '</u>' : ls === 'now' ? `${(w.lv - a) + 1} of ${LPL}` : 'Locked'}</small></button>`;
         }).join('');
         const flying = !!S.flight, goTxt = flying ? `Flying to ${E(TRIPS[cur].n)}…` : plus ? `Play Voyage+ · Level ${w.lv + 1}` : `${w.prog && w.prog[w.lv] ? 'Continue' : 'Set sail'} · Level ${w.lv + 1}`;
         const status = plus ? 'World tour complete' : stt === 'done' ? 'Stamped in your passport' : stt === 'now' ? `Now exploring · Level ${w.lv + 1}` : `Locked · finish ${E(TRIPS[cur].n)} first`;
         const act = (a, ic, n, s, cls, badge) => `<button class="vy3-act ${cls || ''}" data-act="${a}"><i>${ic}</i><b>${n}</b><small>${s}</small>${badge ? `<em>${badge}</em>` : ''}</button>`;
         UI.innerHTML = `<div class="vy3-map"><div class="vy3-mcard" style="--tc:${t.c}">
-            <div class="vy3-brand"><b>Word Voyage</b><span>Around the world in words</span></div>
+            <div class="vy3-brand">${BAL_SVG}<div><b>Word Voyage</b><span>Around the world in words</span></div></div>
             <div class="vy3-ct"><button class="vy3-ar" data-act="sel" data-a="-1" aria-label="Previous country"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="vy3-cn"><span class="vy3-fl">${flag(t)}</span><div><small class="${stt}">${status}</small><h2>${E(t.n)}</h2></div></div><button class="vy3-ar" data-act="sel" data-a="1" aria-label="Next country"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
             <div class="vy3-lms">${lms}</div>
-            <button class="g3-btn pri vy3-go" ${flying ? 'disabled' : ''} data-act="play">${goTxt}</button>
-            <div class="vy3-acts">${act('daily', '📅', 'Daily', dDone ? 'Done ✓' : '+40 coins', dDone ? 'done' : 'hot')}${act('spin', '🎡', 'Spin', spinOk ? 'Free' : 'Tomorrow', spinOk ? 'hot' : '')}${act('quests', '🏆', 'Quests', qn ? qn + ' ready' : 'Goals', qn ? 'hot' : '', qn)}${act('book', '📖', 'Words', fmt(Object.keys(w.book).length))}${act('shop', '🛍️', 'Shop', 'Boosters')}${act('settings', '⚙️', 'Settings', 'Help')}</div>
+            <button class="g3-btn pri vy3-go" ${flying ? 'disabled' : ''} data-act="play">${goTxt}</button>${w.lv === 0 && !w.tut5 ? '<p class="vy3-hint">🎈 Tap “Set sail” to start your trip around the world</p>' : ''}
+            <div class="vy3-acts">${act('daily', IC.daily, 'Daily', dDone ? 'Done ✓' : '+40 coins', dDone ? 'done' : 'hot')}${act('spin', IC.spin, 'Spin', spinOk ? 'Free' : 'Tomorrow', spinOk ? 'hot' : '')}${act('quests', IC.quests, 'Quests', qn ? qn + ' ready' : 'Goals', qn ? 'hot' : '', qn)}${act('book', IC.book, 'Words', fmt(Object.keys(w.book).length))}${act('shop', IC.shop, 'Shop', 'Boosters')}${act('settings', IC.settings, 'Settings', 'Help')}</div>
             <div class="g3-bar vy3-wp"><i style="--p:${(Math.min(w.lv, NPRE) / NPRE).toFixed(4)}"></i></div><div class="vy3-wpl">${fmt(Math.min(w.lv, NPRE))} / ${NPRE} levels · ${fmt(w.words || 0)} words · ${fmt(w.bonus || 0)} bonus</div>
         </div></div>`;
         S.tag.innerHTML = `<span>${flag(t)}</span><b>${E(t.n)}</b>`; S.tag.style.setProperty('--tc', t.c);
@@ -907,7 +958,7 @@
     }
     function selectTrip(i) { S.sel = (i + TRIPS.length) % TRIPS.length; viewTo(TRIPS[S.sel].ll); renderMap(); const cn = q('.vy3-cn'); anim(cn, RISE()); }
     async function toMap() {
-        closeModal(); persist(); hush(); G.busy = false; G.L = null; S.sel = curTrip();
+        closeModal(); persist(); hush(); G.busy = false; G.L = null; S.sel = curTrip(); S.lifting = false;
         await toWorld('globe', null, () => {
             S.mode = 'map'; routes();
             if (S.pend) {
@@ -918,7 +969,7 @@
                 const tp = q('#vy3-tp'), dur = 4 + om * 1.6;
                 if (tp) { tp.style.transition = `transform ${dur}s cubic-bezier(.65,0,.35,1)`; requestAnimationFrame(() => requestAnimationFrame(() => { tp.style.setProperty('--p', 1); })); }
                 S.flight = { a, b, om, t: 0, dur, alt: 0, done: () => arrive(p.b) };
-            } else { viewTo(TRIPS[S.sel].ll); renderMap(); }
+            } else { viewTo(TRIPS[S.sel].ll); renderMap(); later(dailyReward, 900); }
         });
     }
     function arrive(bi) {
@@ -928,8 +979,31 @@
     }
 
     /* ---------- PLAY ---------- */
-    const TOOL_IC = { hint: '💡', pick: '🎯', rocket: '🚀', clue: '📖', ear: '🔊' };
-    function boostBtn(k) { const b = BOOST[k], n = W().inv[k] || 0; return `<button class="vy3-tool ${n ? '' : 'empty'}" data-act="use" data-a="${k}" data-b="${k}" aria-label="${b.n}: ${b.d}"><span>${TOOL_IC[k]}</span><em>${n || '+'}</em><small>${b.n}</small></button>`; }
+    const SV = (d) => `<svg class="vy3-i" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+    const IC = {
+        hint: SV('<path class="f" d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/><path d="M9.5 18.5h5M10.5 21h3M12 6.5a3 3 0 0 0-3 3"/>'),
+        pick: SV('<circle class="f" cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><path d="M12 1.8v3M12 19.2v3M1.8 12h3M19.2 12h3"/>'),
+        rocket: SV('<path class="f" d="M12 2.5c3.5 2.3 5 6 4.4 10.5L14 16h-4l-2.4-3C7 8.5 8.5 4.8 12 2.5z"/><circle cx="12" cy="9" r="1.8"/><path d="M8 12.5l-3 3.3 3.4.4M16 12.5l3 3.3-3.4.4M10.5 18.5L12 21.5l1.5-3"/>'),
+        clue: SV('<path class="f" d="M3 5.5c3-1 6-1 9 1 3-2 6-2 9-1V19c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 6.5V20M5.5 9c1.5-.3 3-.2 4 .3M5.5 12.5c1.5-.3 3-.2 4 .3"/>'),
+        ear: SV('<path class="f" d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18.2 6.5a7.5 7.5 0 0 1 0 11"/>'),
+        bottle: SV('<path class="f" d="M10 2.5h4v4.2c2 1 3 2.8 3 5V20a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 7 20v-8.3c0-2.2 1-4 3-5z"/><path d="M10 4.6h4M7.4 13.5h9.2M9.5 16.5h3"/>'),
+        daily: SV('<rect class="f" x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M9 14.8l2 2 4-4"/>'),
+        spin: SV('<circle class="f" cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/><circle cx="12" cy="12" r="2.3" fill="currentColor"/>'),
+        quests: SV('<path class="f" d="M7 3.5h10v5a5 5 0 0 1-10 0z"/><path d="M7 5.5H4.5c0 3 1.2 4.5 3 4.8M17 5.5h2.5c0 3-1.2 4.5-3 4.8M12 13.5v3.5M8.5 20.5h7l-1-3.5h-5z"/>'),
+        book: SV('<path class="f" d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3M9 7.5h6M9 11h4"/>'),
+        shop: SV('<path class="f" d="M5 8h14l-1.2 12.5H6.2z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/>'),
+        settings: SV('<path class="f" d="M12 2.5l2 2.3 3-.5.7 3 2.7 1.5-1.2 2.8 1.2 2.8-2.7 1.5-.7 3-3-.5-2 2.3-2-2.3-3 .5-.7-3L3.6 15l1.2-2.8L3.6 9.3l2.7-1.5.7-3 3 .5z"/><circle cx="12" cy="12" r="3"/>'),
+        lock: SV('<rect class="f" x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2.5"/>'),
+        fire: SV('<path class="f" d="M12 2.5c1 3.5 5.5 5.5 5.5 11a5.5 5.5 0 0 1-11 0c0-3 1.5-4.5 2.5-6 .5 2 1.5 3 2.5 3.5-.5-3 0-6 .5-8.5z"/><path d="M12 20.5a2.6 2.6 0 0 1-2.6-2.6c0-1.7 1.6-2.6 2.6-4.4 1 1.8 2.6 2.7 2.6 4.4a2.6 2.6 0 0 1-2.6 2.6z"/>'),
+        swipe: SV('<circle class="f" cx="6" cy="8" r="3"/><circle class="f" cx="18" cy="8" r="3"/><circle class="f" cx="12" cy="17" r="3"/><path d="M6 8l12 0-6 9"/>'),
+        coin: SV('<circle class="f" cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5.5"/><path d="M12 9.5v5"/>'),
+        wind: SV('<path d="M3 8.5h11a3 3 0 1 0-3-3M3 12.5h16a3 3 0 1 1-3 3M3 16.5h7"/>'),
+        storm: SV('<path class="f" d="M7 15.5a4.5 4.5 0 0 1-.6-8.9A6 6 0 0 1 18 7.5a4 4 0 0 1 0 8z"/><path d="M12.5 13.5l-2 4h3l-2 4"/>'),
+        stamp: SV('<rect class="f" x="4" y="4" width="16" height="16" rx="2"/><path d="M4 7.5h-1M4 11h-1M4 14.5h-1M20 7.5h1M20 11h1M20 14.5h1M8 15l2.5-3.5 2 2.5 1.5-2 2 3"/><circle cx="9" cy="8.5" r="1.3"/>')
+    };
+    const BAL_SVG = '<svg class="vy3-logo-b" viewBox="0 0 40 52" aria-hidden="true"><defs><linearGradient id="vy3bl" x1="0" x2="1"><stop offset="0" stop-color="#e2553f"/><stop offset=".5" stop-color="#ffb547"/><stop offset="1" stop-color="#c2412e"/></linearGradient></defs><path d="M20 2C9.5 2 3 9.5 3 18.5 3 27 11 33 15 38h10c4-5 12-11 12-19.5C37 9.5 30.5 2 20 2z" fill="url(#vy3bl)"/><path d="M20 2c-5 6-6 26-5 36M20 2c5 6 6 26 5 36" fill="none" stroke="rgba(255,240,210,.65)" stroke-width="1.4"/><path d="M15.5 38l1 6M24.5 38l-1 6" stroke="#5a3a1c" stroke-width="1.2"/><rect x="15.5" y="44" width="9" height="6.5" rx="1.6" fill="#8a5a2c"/></svg>';
+
+    function boostBtn(k) { const b = BOOST[k], n = W().inv[k] || 0; return `<button class="vy3-tool ${n ? '' : 'empty'}" data-act="use" data-a="${k}" data-b="${k}" aria-label="${b.n}: ${b.d}"><span>${IC[k]}</span><em>${n || '+'}</em><small>${b.n}</small></button>`; }
     function play(i) {
         if (!data()) { toast('Puzzles could not load. Please reopen the game.'); return; }
         const w = W(); if (i == null || i === '') i = w.lv; if (i !== 'daily') { i = +i; if (i > w.lv) i = w.lv; }
@@ -940,7 +1014,7 @@
         w.prog = w.prog || {}; const pc = w.prog[i];
         if (pc && pc.l === G.L.letters) { (pc.f || []).forEach((x) => G.found.add(x)); (pc.r || []).forEach((x) => G.rev.add(x)); (pc.b || []).forEach((x) => G.bon.add(x)); G.used = pc.u || 0; G.wrong = pc.x || 0; G.wind = pc.wd || 0; G.treGot = pc.tg || 0; if (pc.tr) G.tre = pc.tr; if (G.storm && pc.sl != null) { G.storm.left = pc.sl; G.storm.over = pc.so || false; } }
         G.order = shuffle(G.L.letters.split(''));
-        S.sel = m.ti; S.mode = 'play'; S.storm = 0;
+        S.sel = m.ti; S.mode = 'play'; S.storm = 0; S.lifting = false; G.combo = 0; if (R) R.dc.y.to(0);
         toWorld('dio', m.trip, () => { renderPlay(); persist(); });
         if (G.storm && !G.storm.over && !pc) later(() => banner('⛈️ Storm crossing!', 'Find every word before the storm reaches you: +40 coins'), 700);
         if (!w.tut5) later(howTo, 800);
@@ -958,10 +1032,10 @@
               <div class="vy3-wheel" id="vy3-wheel"><div class="vy3-bez"></div>
                 <svg class="vy3-ticks" viewBox="0 0 100 100" aria-hidden="true"><circle class="w0" cx="50" cy="50" r="47.6"/><circle class="w1" id="vy3-wind" cx="50" cy="50" r="47.6" transform="rotate(-90 50 50)"/>${Array.from({ length: 48 }, (_, k) => { const a = k / 48 * TAU, r0 = k % 12 === 0 ? 41.2 : k % 4 === 0 ? 42.4 : 43.4; return `<line x1="${(50 + Math.cos(a) * r0).toFixed(2)}" y1="${(50 + Math.sin(a) * r0).toFixed(2)}" x2="${(50 + Math.cos(a) * 44.6).toFixed(2)}" y2="${(50 + Math.sin(a) * 44.6).toFixed(2)}"/>`; }).join('')}<path class="n" d="M50 2.6 L52.8 8.6 L50 7.4 L47.2 8.6Z"/></svg>
                 <div class="vy3-face"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8 L55 45 L92 50 L55 55 L50 92 L45 55 L8 50 L45 45Z"/><path class="b" d="M50 22 L52.6 47.4 L78 50 L52.6 52.6 L50 78 L47.4 52.6 L22 50 L47.4 47.4Z" transform="rotate(45 50 50)"/></svg></div>
-                <svg class="vy3-line" id="vy3-line"><polyline class="g" points=""/><polyline class="c" points=""/></svg>
+                <svg class="vy3-line" id="vy3-line"><defs><linearGradient id="vy3lg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="240" y2="240"><stop offset="0" stop-color="#ff6f61"/><stop offset=".55" stop-color="#ff9e5a"/><stop offset="1" stop-color="#ffd36a"/></linearGradient></defs><polyline class="g" points=""/><polyline class="c" points=""/><polyline class="d" points=""/></svg>
                 <button class="vy3-mix" data-act="shuffle" aria-label="Shuffle letters"><svg viewBox="0 0 24 24"><path d="M4 7h3.5c2 0 3 1 4.5 3.5S14.5 17 16.5 17H20M4 17h3.5c1.3 0 2.2-.5 3-1.5M14 8.5c.7-1 1.4-1.5 2.5-1.5H20M17.5 4.5L20 7l-2.5 2.5M17.5 14.5L20 17l-2.5 2.5"/></svg></button>
               </div>
-              <div class="vy3-col">${boostBtn('clue')}${boostBtn('ear')}<button class="vy3-tool vy3-bot" id="vy3-bot" data-act="bottle" aria-label="Bonus words"><span>🍾</span><em id="vy3-botn">${w.jar || 0}/5</em><small>Bonus</small></button></div>
+              <div class="vy3-col">${boostBtn('clue')}${boostBtn('ear')}<button class="vy3-tool vy3-bot" id="vy3-bot" data-act="bottle" aria-label="Bonus words"><span>${IC.bottle}</span><em id="vy3-botn">${w.jar || 0}/5</em><small>Bonus</small></button></div>
             </div></div>`;
         buildGrid(); buildWheel(); bindWheel(); progress(); drawWind(); stormUi(); clueUi(); updPills();
         const bw = q('#vy3-board'); anim(bw, POP(), { duration: POP().ms * 1.3 }); anim(q('.vy3-deck'), RISE(), { delay: 80 });
@@ -996,7 +1070,7 @@
     function layoutWheel() {
         const wh = q('#vy3-wheel'); if (!wh) return; const S2 = wh.clientWidth, n = G.order.length, Rr = S2 * (n > 6 ? .318 : .3), ls = S2 * (n > 6 ? .2 : n > 5 ? .215 : .235); G.wR = ls / 2; G.wc = [];
         wh.querySelectorAll('.vy3-l').forEach((d, i) => { const a = -Math.PI / 2 + i / n * TAU, x = S2 / 2 + Math.cos(a) * Rr, y = S2 / 2 + Math.sin(a) * Rr; G.wc[i] = [x, y]; d.style.cssText = `left:${(x - ls / 2).toFixed(1)}px;top:${(y - ls / 2).toFixed(1)}px;width:${ls.toFixed(1)}px;height:${ls.toFixed(1)}px;font-size:${(ls * .5).toFixed(1)}px`; });
-        const ln = q('#vy3-line'); if (ln) { ln.setAttribute('viewBox', `0 0 ${S2} ${S2}`); ln.style.setProperty('--lw', Math.max(6, ls * .16).toFixed(1) + 'px'); } drawSel();
+        const ln = q('#vy3-line'); if (ln) { ln.setAttribute('viewBox', `0 0 ${S2} ${S2}`); const lg = q('#vy3lg'); if (lg) { lg.setAttribute('x2', S2); lg.setAttribute('y2', S2); } ln.style.setProperty('--lw', Math.max(6, ls * .16).toFixed(1) + 'px'); } drawSel();
     }
     function hitLetter(e) { const r = q('#vy3-wheel').getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; for (let i = 0; i < G.wc.length; i++) { const c = G.wc[i]; if (Math.hypot(c[0] - x, c[1] - y) < G.wR * 1.15) return i; } return -1; }
     function bindWheel() {
@@ -1007,7 +1081,7 @@
             try { wh.setPointerCapture(e.pointerId); } catch (x) { } G.drag = true; G.sel = [i]; note(0); buzz(6); drawSel(e);
         };
         wh.onpointermove = (e) => { if (!G.drag) return; const i = hitLetter(e); if (i >= 0) { if (!G.sel.includes(i)) { G.sel.push(i); note(G.sel.length - 1); buzz(5); } else if (G.sel.length > 1 && G.sel[G.sel.length - 2] === i) G.sel.pop(); } drawSel(e); };
-        const up = () => { if (!G.drag) return; G.drag = false; const word = G.sel.map((i) => G.order[i]).join(''); G.sel = []; drawSel(); submit(word); };
+        const up = () => { if (!G.drag) return; G.drag = false; const word = G.sel.map((i) => G.order[i]).join(''); G.pickd = G.sel.slice(); G.sel = []; drawSel(); submit(word); };
         wh.onpointerup = up; wh.onpointercancel = up; wh.onlostpointercapture = up;
     }
     let lastSel = '';
@@ -1021,33 +1095,50 @@
         if (wd) { p.innerHTML = wd.split('').map((c) => `<b>${c}</b>`).join('') + (W().tap || G.typed ? '<i>✓</i>' : ''); p.className = 'vy3-word on' + (W().tap || G.typed ? ' tap' : ''); clearTimeout(p._t); const lb = p.lastElementChild && p.lastElementChild.tagName === 'B' ? p.lastElementChild : p.querySelector('b:last-of-type'); anim(lb, POP(), { duration: 240 }); }
         else if (!/ (ok|bad|dup|bonus)/.test(p.className)) p.className = 'vy3-word';
     }
-    function tapSubmit() { if (!G.sel.length || G.drag) return; const word = G.sel.map((i) => G.order[i]).join(''); G.sel = []; G.typed = false; drawSel(); submit(word); }
-    function pill(t, cls) { const p = q('#vy3-word'); if (!p) return; p.innerHTML = t.split('').map((c) => `<b>${c}</b>`).join(''); p.className = 'vy3-word on ' + cls; lastSel = '#'; clearTimeout(p._t); p._t = setTimeout(() => { if (!G.drag && !G.sel.length && p.isConnected) { p.className = 'vy3-word'; lastSel = ''; } }, cls === 'bad' ? 650 : 950); }
+    function tapSubmit() { if (!G.sel.length || G.drag) return; const word = G.sel.map((i) => G.order[i]).join(''); G.pickd = G.sel.slice(); G.sel = []; G.typed = false; drawSel(); submit(word); }
+    function pill(t, cls) { const p = q('#vy3-word'); if (!p) return; p.innerHTML = t.toUpperCase().split('').map((c) => `<b>${c}</b>`).join(''); p.className = 'vy3-word on ' + cls; lastSel = '#'; clearTimeout(p._t); p._t = setTimeout(() => { if (!G.drag && !G.sel.length && p.isConnected) { p.className = 'vy3-word'; lastSel = ''; } }, cls === 'bad' ? 650 : 950); }
     function isBonus(w) { return w.length >= 3 && WVE.fits(w, WVE.counts(G.L.letters.toLowerCase())) && (w.length >= 4 ? dict().has(w) || POOLSET.has(w) : POOLSET.has(w)); }
     function submit(word) {
         if (!G.L || G.busy) return; const w = word.toLowerCase(); if (w.length < 2) { const p = q('#vy3-word'); if (p) p.className = 'vy3-word'; return; }
         const o = G.L.words.find((x) => x.w === w);
-        if (o) { if (G.found.has(w)) { pill(word, 'dup'); G3.sfx.tick(); flash(o); return; } pill(word, 'ok'); foundWord(o, true); return; }
+        if (o) { if (G.found.has(w)) { pill(word, 'dup'); G3.sfx.tick(); flash(o); toast('Already found'); return; } pill(word, 'ok'); foundWord(o, true); return; }
         if (isBonus(w)) {
             if (G.bon.has(w)) { pill(word, 'dup'); G3.sfx.tick(); toast('You already found this bonus word'); return; }
             G.bon.add(w); pill(word, 'bonus'); G3.sfx.ok(); buzz(10); learn(w); const st2 = W(); st2.bonus = (st2.bonus || 0) + 1; st2.jar = (st2.jar || 0) + 1; wind(12); flyTo('🍾', q('#vy3-word'), q('#vy3-bot'));
             if (st2.jar >= 5) { st2.jar = 0; later(() => { addCoins(25); toast('🍾 Message in a bottle: +25 coins!'); }, 700); }
             const bn = q('#vy3-botn'); if (bn) bn.textContent = st2.jar + '/5'; persist(); return;
         }
-        G.wrong++; pill(word, 'bad'); G3.sfx.bad(); buzz([20, 40, 20]); wind(-12);
+        G.wrong++; G.combo = 0; pill(word, 'bad'); G3.sfx.bad(); buzz([20, 40, 20]); wind(-12);
+        const wl = qa('.vy3-l'); (G.pickd || []).forEach((i, n) => { const d = wl[i]; if (!d || RM()) return; d.classList.add('bad'); d.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(-5px)' }, { transform: 'translateX(4px)' }, { transform: 'translateX(0)' }], { duration: 300, delay: n * 20, easing: 'ease-out' }); setTimeout(() => d.classList.remove('bad'), 420); });
     }
     function flash(o) { cellsOf(o).forEach((k, n) => { const c = cellEl(k); if (c && !RM()) c.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.14)', filter: 'brightness(1.3)' }, { transform: 'scale(1)' }], { duration: 380, delay: n * 45, easing: G3.M.e.bounce }); }); }
     function flyTo(txt, a, b) { if (!a || !b) return; const r1 = a.getBoundingClientRect(), r2 = b.getBoundingClientRect(), rb = ROOT.getBoundingClientRect(), f = D.createElement('div'); f.className = 'vy3-fly2'; f.textContent = txt; f.style.cssText = `left:${r1.left + r1.width / 2 - 16 - rb.left}px;top:${r1.top - rb.top}px`; ROOT.appendChild(f); const dx = r2.left + r2.width / 2 - (r1.left + r1.width / 2), dy = r2.top - r1.top; f.animate([{ transform: 'translate(0,0) scale(1)', opacity: 1 }, { transform: `translate(${dx * .5}px,${dy * .5 - 60}px) scale(1.2)`, opacity: 1 }, { transform: `translate(${dx}px,${dy}px) scale(.5)`, opacity: .3 }], { duration: 620, easing: 'cubic-bezier(.5,0,.3,1)' }).onfinish = () => { f.remove(); anim(b, POP(), { duration: 300 }); }; }
+    function praise(w) {
+        G.combo = (G.combo || 0) + 1; const n = w.length, c = G.combo, t = n >= 6 || c >= 5 ? 'Excellent!' : n >= 5 || c >= 4 ? 'Amazing!' : n >= 4 || c >= 2 ? 'Great!' : 'Good!';
+        const bw = q('#vy3-boardw'); if (!bw) return; const old = ROOT.querySelector('.vy3-praise'); if (old) old.remove();
+        const r = bw.getBoundingClientRect(), rb = ROOT.getBoundingClientRect(), e = D.createElement('div'); e.className = 'vy3-praise'; e.textContent = t; e.style.left = (r.left + r.width / 2 - rb.left) + 'px'; e.style.top = (r.top + r.height * .5 - rb.top) + 'px'; ROOT.appendChild(e);
+        if (RM()) { later(() => e.remove(), 900); return; }
+        e.animate([{ transform: 'translate(-50%,-50%) scale(.3) rotate(-8deg)', opacity: 0 }, { transform: 'translate(-50%,-50%) scale(1.18) rotate(2deg)', opacity: 1, offset: .22 }, { transform: 'translate(-50%,-50%) scale(1) rotate(0)', opacity: 1, offset: .36 }, { transform: 'translate(-50%,-50%) scale(1)', opacity: 1, offset: .78 }, { transform: 'translate(-50%,-90%) scale(.9)', opacity: 0 }], { duration: 1150, easing: 'cubic-bezier(.2,.8,.3,1)' }).onfinish = () => e.remove();
+        coinFly(q('#vy3-word'), 2);
+    }
+    function coinFly(from, n) {
+        if (!from || !TB || RM()) return; const pe = TB.pills.coins.el, r1 = from.getBoundingClientRect(), r2 = pe.getBoundingClientRect(), rb = ROOT.getBoundingClientRect();
+        for (let k = 0; k < Math.min(5, n + 1); k++) {
+            const f = D.createElement('div'); f.className = 'vy3-cfly'; f.innerHTML = COIN_SVG; f.style.cssText = `left:${r1.left + r1.width / 2 - 11 - rb.left + (k - 1) * 12}px;top:${r1.top - rb.top}px`; ROOT.appendChild(f);
+            const dx = r2.left + 18 - (r1.left + r1.width / 2 + (k - 1) * 12), dy = r2.top + 6 - r1.top;
+            f.animate([{ transform: 'translate(0,0) scale(.4)', opacity: 0 }, { transform: `translate(${dx * .2}px,${-40 - k * 8}px) scale(1.1)`, opacity: 1, offset: .3 }, { transform: `translate(${dx}px,${dy}px) scale(.7)`, opacity: 1 }], { duration: 720, delay: 120 + k * 70, easing: 'cubic-bezier(.5,0,.4,1)', fill: 'backwards' }).onfinish = () => { f.remove(); anim(pe, POP(), { duration: 260 }); };
+        }
+    }
     function foundWord(o, byYou) {
         G.found.add(o.w); const st2 = W(); st2.words = (st2.words || 0) + 1; G3.sfx.ok(); buzz(15); addCoins(2, true); learn(o.w);
-        if (byYou) { const now = Date.now(), quick = now - G.lastOk < 8000 && G.lastOk; G.lastOk = now; wind(22 + (quick ? 18 : 0)); if (quick) { const p = q('#vy3-word'); if (p) { const r = p.getBoundingClientRect(), rb = ROOT.getBoundingClientRect(); G3.ui.float(ROOT, r.left + r.width / 2 - rb.left, r.top - 6 - rb.top, '💨 Quick!', '#7ff5df'); } } }
+        if (byYou) { praise(o.w); const now = Date.now(), quick = now - G.lastOk < 8000 && G.lastOk; G.lastOk = now; wind(22 + (quick ? 18 : 0)); if (quick) { const p = q('#vy3-word'); if (p) { const r = p.getBoundingClientRect(), rb = ROOT.getBoundingClientRect(); G3.ui.float(ROOT, r.left + r.width / 2 - rb.left, r.top - 6 - rb.top, '💨 Quick!', '#7ff5df'); } } }
         if (st2.say) later(() => say(o.w), 350);
         if (G.clue && G.clue.w === o.w) { G.clue = null; clueUi(); }
         const src = q('#vy3-word'), letters = src ? src.querySelectorAll('b') : [], cells = cellsOf(o), rb = ROOT.getBoundingClientRect();
         cells.forEach((k, n) => {
             const c = cellEl(k); if (!c) return; const tre = byYou && G.tre.includes(k);
             const done = () => {
-                const was = c.classList.contains('on'); c.classList.add('on'); c.classList.remove('rv', 'cl', 'tre'); if (!was) anim(c.firstChild, FLIP()); sparkle(c);
+                const was = c.classList.contains('on'); c.classList.add('on'); c.classList.remove('rv', 'cl', 'tre'); if (!was) { c.style.setProperty('--tilt', ((Math.random() - .5) * 2.2).toFixed(2) + 'deg'); anim(c.firstChild, FLIP()); } sparkle(c);
                 if (tre) { G.tre = G.tre.filter((x) => x !== k); G.treGot++; W().st.treasure = (W().st.treasure || 0) + 1; addCoins(10); const r = c.getBoundingClientRect(); G3.ui.float(ROOT, r.left + r.width / 2 - rb.left, r.top - rb.top, '+10 coins', '#ffd166'); sparkle(c, ['#ffd166', '#f59e0b', '#fff3c4'], 10); }
             };
             if (!byYou || c.classList.contains('on') || RM()) return later(done, n * 60);
@@ -1058,7 +1149,7 @@
             f.animate([{ transform: `translate(${dx}px,${dy}px) scale(${sc})`, opacity: .2 }, { transform: `translate(${dx * .45}px,${dy * .45 - 40}px) scale(1.15)`, opacity: 1, offset: .45 }, { transform: 'translate(0,0) scale(1)', opacity: 1 }], { duration: 460, delay: n * 55, easing: 'cubic-bezier(.3,.1,.25,1)', fill: 'both' }).onfinish = () => { f.remove(); done(); };
         });
         progress(); persist();
-        if (G.L.words.every((x) => G.found.has(x.w))) { G.busy = true; if (G.storm && !G.storm.over) G.storm.beat = true; later(win, 950 + cells.length * 55); }
+        if (G.L.words.every((x) => G.found.has(x.w))) { G.busy = true; if (G.storm && !G.storm.over) G.storm.beat = true; later(winBeat, 700 + cells.length * 55); }
     }
     /* tailwind: quick words fill the sail; a full sail opens a free letter */
     function wind(n) { if (G.busy) return; G.wind = clamp(G.wind + n, 0, 100); drawWind(); if (G.wind >= 100) { G.wind = 0; later(gust, 450); later(drawWind, 300); } }
@@ -1123,7 +1214,7 @@
     }
     function outOf(k) {
         const b = BOOST[k], w = W(); G3.sfx.tap();
-        modal(`<div class="vy3-out"><div class="vy3-oic">${b.ic}</div><h2>Out of ${b.n}</h2><p>${E(b.d)}. Buy ${b.pack} more with coins.</p><div class="g3-row col"><button class="g3-btn pri" data-act="buy" data-a="${k}">Buy ×${b.pack} · ${b.price} coins</button><button class="g3-btn ghost" data-act="shop">Open the shop</button></div><p class="sm">You have ${fmt(w.coins)} coins</p></div>`);
+        modal(`<div class="vy3-out"><div class="vy3-oic">${IC[k]}</div><h2>Out of ${b.n}</h2><p>${E(b.d)}. Buy ${b.pack} more with coins.</p><div class="g3-row col"><button class="g3-btn pri" data-act="buy" data-a="${k}">Buy ×${b.pack} · ${b.price} coins</button><button class="g3-btn ghost" data-act="shop">Open the shop</button></div><p class="sm">You have ${fmt(w.coins)} coins</p></div>`);
     }
     function buy(k) {
         const w = W(), b = BOOST[k]; if (w.coins < b.price) { G3.sfx.bad(); toast(`You need ${b.price - w.coins} more coins`); return; }
@@ -1134,6 +1225,13 @@
     /* ---------- WIN ---------- */
     function postcard(t, li, fresh) { return `<div class="vy3-post ${fresh ? 'fresh' : ''}" style="--tc:${t.c}"><div class="p1"><small>Greetings from</small><b>${E(t.lm[li])}</b><p>${E(t.f[li])}</p></div><div class="p2"><div class="pst"><span>${flag(t)}</span></div><i>${E(t.n)}</i><svg class="pm" viewBox="0 0 60 60"><circle cx="30" cy="30" r="24"/><path d="M2 22c10-5 18 5 28 0s18-5 28 0M2 30c10-5 18 5 28 0s18-5 28 0M2 38c10-5 18 5 28 0s18-5 28 0"/></svg></div></div>`; }
     function stampHtml(t, on, extra) { return `<div class="vy3-stamp ${on ? 'on' : ''}" style="--tc:${t.c}">${extra || ''}<span>${flag(t)}</span><b>${E(t.n)}</b><small>Word Voyage</small></div>`; }
+    function winBeat() {
+        if (!G.L || S.mode !== 'play') return; G3.sfx.ok(); buzz([15, 30, 15]);
+        if (!RM()) qa('.vy3-c').forEach((c) => { const x = +c.style.getPropertyValue('--x'), y = +c.style.getPropertyValue('--y'); c.animate([{ transform: 'translateY(0) scale(1)' }, { transform: 'translateY(-14px) scale(1.08)', filter: 'brightness(1.25)' }, { transform: 'translateY(0) scale(1)' }], { duration: 520, delay: (x + y * .5) * 55, easing: 'cubic-bezier(.3,1.4,.6,1)' }); });
+        later(() => { burst3D(160); const b = q('#vy3-board'); if (b) { sparkle(b, ['#ffd36a', '#fff3c4', '#ff9e5a'], 18); } }, 300);
+        S.lifting = true; if (R) R.dc.y.to(2.4);
+        later(win, 1450);
+    }
     function win() {
         const w = W(), i = G.i, m = G.m; G3.sfx.win(); burst3D(); buzz([20, 40, 30]);
         const stars = Math.max(1, 3 - (G.used ? 1 : 0) - (G.wrong >= 5 ? 1 : 0)); let coins = 10 + (stars === 3 ? 10 : stars === 2 ? 4 : 0); const rows = [];
@@ -1154,12 +1252,14 @@
         const nxt = i === 'daily' ? '' : stamp && S.pend ? `Fly to ${flag(TRIPS[S.pend.b])} ${E(TRIPS[S.pend.b].n)}` : 'Next level';
         const c = modal(`<div class="g3-stars">${[0, 1, 2].map(() => '<i></i>').join('')}</div><h2>${praise}</h2><p class="sub">${E(m.title)} · ${E(m.sub)}${stars < 3 ? `<small>${G.used ? 'Boosters used' : 'Too many wrong words'} · 3 ★ needs no boosters and fewer than 5 mistakes</small>` : ''}</p>
             ${post ? postcard(post.t, post.li, true) : ''}${stamp ? `<div class="vy3-stampw">${stampHtml(m.trip, true, '<i class="ink"></i>')}<p>Passport stamp ${w.st.countries} of ${TRIPS.length}!</p></div>` : ''}
-            <div class="vy3-earn"><b>+${coins} coins</b>${rows.map((r) => `<span>${r[0]} <em>+${r[1]}</em></span>`).join('')}</div>
+            <div class="vy3-earn"><b><span id="vy3-cnt">+0</span> coins</b>${rows.map((r) => `<span>${r[0]} <em>+${r[1]}</em></span>`).join('')}</div>
             <div class="vy3-lab">Words you found — tap one to learn it</div><div class="vy3-chips">${G.L.words.map((o) => `<button data-act="define" data-a="${o.w}">${o.w.toUpperCase()}</button>`).join('')}</div>
             ${G.bon.size ? `<div class="vy3-lab">Bonus words</div><div class="vy3-chips sm">${[...G.bon].map((b) => `<button data-act="define" data-a="${b}">${b.toUpperCase()}</button>`).join('')}</div>` : ''}
             ${qn ? `<button class="vy3-qr" data-act="quests">🏆 ${qn} quest reward${qn > 1 ? 's' : ''} ready</button>` : ''}
-            <div class="g3-row">${nxt ? `<button class="g3-btn pri" data-act="next">${nxt}</button>` : ''}<button class="g3-btn ghost" data-act="toMap">Map</button></div>`, { cls: 'vy3-win', lock: true, noX: true, keep: true });
-        c.querySelectorAll('.g3-stars i').forEach((s, k) => { if (k < stars) later(() => { s.classList.add('on'); G3.sfx.coin(); buzz(12); }, 420 + k * 260); });
+            <div class="g3-row vy3-foot">${nxt ? `<button class="g3-btn pri vy3-breathe" data-act="next">${nxt}</button>` : ''}<button class="g3-btn ghost" data-act="toMap">Map</button></div>`, { cls: 'vy3-win', lock: true, noX: true, keep: true });
+        c.querySelectorAll('.g3-stars i').forEach((s, k) => { if (k < stars) later(() => { s.classList.add('on'); note(k * 2 + 2); G3.sfx.coin(); buzz(12); sparkle(s, ['#ffd36a', '#fff3c4', '#ffb547'], 9); }, 380 + k * 220); });
+        { const cn = c.querySelector('#vy3-cnt'), t0 = performance.now() + 900, dur = 900; const step = (now) => { if (!S.open || !cn.isConnected) return; const k = clamp((now - t0) / dur, 0, 1), e = 1 - Math.pow(1 - k, 3); cn.textContent = '+' + Math.round(coins * e); if (k < 1) requestAnimationFrame(step); else { anim(cn.parentNode, POP(), { duration: 300 }); coinFly(cn, 4); } }; if (RM()) cn.textContent = '+' + coins; else requestAnimationFrame(step); }
+        c.querySelectorAll('.vy3-chips button, .vy3-earn > span').forEach((b, k) => anim(b, RISE(), { delay: 600 + k * 45 }));
         const pc = c.querySelector('.vy3-post.fresh'); if (pc) anim(pc, sprKF('card', -90, 0, { k: 150, c: 14 }, (x) => `perspective(900px) rotateY(${x.toFixed(2)}deg)`), { delay: 500 });
         const sp = c.querySelector('.vy3-stampw .vy3-stamp'); if (sp) { sp.style.opacity = '0'; later(() => { sp.style.opacity = ''; anim(sp, STAMP()); G3.sfx.thud(); buzz(30); if (st) st.shake(.12); const ink = sp.querySelector('.ink'); if (ink && !RM()) ink.animate([{ opacity: .9, transform: 'scale(.6)' }, { opacity: 0, transform: 'scale(1.6)' }], { duration: 600, easing: 'ease-out' }); }, post ? 1300 : 700); }
     }
@@ -1205,7 +1305,7 @@
     function dailyReward() {
         if (S.mode !== 'map' || S.modal) return; const w = W(), today = wvDay(); w.streak = w.streak || { d: '', n: 0, got: '' }; if (w.streak.got === today) return;
         const s = w.streak; s.n = s.d === wvDay(-1) ? s.n + 1 : s.d === today ? s.n : 1; s.d = today; const day = ((s.n - 1) % 7) + 1, P = [20, 30, 40, 50, 60, 80, 150], prize = P[day - 1];
-        modal(`<div class="vy3-streak"><div class="fire">🔥</div><h2>Day ${s.n} streak!</h2><p>Come back every day for bigger rewards.</p><div class="days">${P.map((p, d) => `<div class="${d + 1 < day ? 'got' : d + 1 === day ? 'now' : ''}"><small>Day ${d + 1}</small><b>${d === 6 ? '🎁' : '🪙'}</b><span>${p}</span></div>`).join('')}</div><div class="g3-row"><button class="g3-btn pri" data-act="claimDay" data-a="${prize}">Claim ${prize} coins${day === 7 ? ' + 🚀' : ''}</button></div></div>`);
+        modal(`<div class="vy3-streak"><div class="fire">${IC.fire}</div><h2>Day ${s.n} streak!</h2><p>Come back every day for bigger rewards.</p><div class="days">${P.map((p, d) => `<div class="${d + 1 < day ? 'got' : d + 1 === day ? 'now' : ''}"><small>Day ${d + 1}</small><b>${d === 6 ? '🎁' : '🪙'}</b><span>${p}</span></div>`).join('')}</div><div class="g3-row"><button class="g3-btn pri" data-act="claimDay" data-a="${prize}">Claim ${prize} coins${day === 7 ? ' + 🚀' : ''}</button></div></div>`);
         save();
     }
     function claimDay(prize) { const w = W(); if (w.streak.got === wvDay()) return closeModal(); w.streak.got = wvDay(); addCoins(+prize); if (((w.streak.n - 1) % 7) + 1 === 7) w.inv.rocket = (w.inv.rocket || 0) + 1; save(); closeModal(); if (S.mode === 'map') renderMap(); }
@@ -1216,17 +1316,17 @@
             <div class="g3-row"><button class="g3-btn ghost" data-act="howTo">How to play</button></div>`);
     }
     function toggle(k) { const w = W(); w[k] = !w[k]; save(); settings(); if (k === 'tap') { G.sel = []; lastSel = '#'; drawSel(); } }
-    function howTo() {
-        const w = W(); w.tut5 = 1; save();
-        modal(`<h2>How to play</h2><div class="vy3-how">
-            <div><i>👆</i><p><b>Swipe</b> across the letters on the compass to make a word. Let go to check it.</p></div>
-            <div><i>🧩</i><p>Each word opens its squares in the crossword. Fill them all to fly on.</p></div>
-            <div><i>🪙</i><p><b>Treasure squares</b> hold coins. Find their word yourself to keep the coins (boosters lose them).</p></div>
-            <div><i>💨</i><p><b>Tailwind:</b> words found quickly fill the ring around the compass. A full ring opens a free letter.</p></div>
-            <div><i>⛈️</i><p><b>Storm crossing:</b> the last level of every country has a timer. Beat the storm for +40 coins.</p></div>
-            <div><i>🍾</i><p>Other real words are <b>bonus words</b>. 5 bonus words = 25 coins.</p></div>
-            <div><i>📮</i><p>Every landmark gives a <b>postcard</b>, every country a <b>passport stamp</b>.</p></div>
-            <div><i>📖</i><p>Tap a found word to see its meaning and translation.</p></div></div><div class="g3-row"><button class="g3-btn pri" data-act="closeM">Let's go!</button></div>`, { cls: 'wide' });
+    const HOW = [
+        ['swipe', 'Swipe to spell', '<b>Swipe</b> across the letters on the compass to make a word. Let go to check it.', 'Each word opens its squares in the crossword. Fill them all to fly on.'],
+        ['coin', 'Treasure and tailwind', '<b>Treasure squares</b> hold coins. Find their word yourself to keep the coins (boosters lose them).', '<b>Tailwind:</b> words found quickly fill the ring around the compass. A full ring opens a free letter.'],
+        ['storm', 'Storms and bonus words', '<b>Storm crossing:</b> the last level of every country has a timer. Beat the storm for +40 coins.', 'Other real words are <b>bonus words</b>. 5 bonus words = 25 coins.'],
+        ['stamp', 'Souvenirs', 'Every landmark gives a <b>postcard</b>, every country a <b>passport stamp</b>.', 'Tap a found word to see its meaning and translation.']
+    ];
+    function howTo(pg) {
+        const w = W(); w.tut5 = 1; save(); pg = +pg || 0; const h = HOW[pg], last = pg === HOW.length - 1;
+        const demo = pg === 0 ? '<div class="vy3-demo"><svg viewBox="0 0 160 110"><circle cx="40" cy="34" r="17"/><circle cx="120" cy="34" r="17"/><circle cx="80" cy="84" r="17"/><polyline class="ln" points="40,34 120,34 80,84"/><text x="40" y="40">C</text><text x="120" y="40">A</text><text x="80" y="90">T</text></svg><i class="hand"></i></div>' : `<div class="vy3-hic">${IC[h[0]]}</div>`;
+        const c = modal(`<div class="vy3-howc">${demo}<h2>${h[1]}</h2><p>${h[2]}</p><p>${h[3]}</p><div class="vy3-dots">${HOW.map((_, k) => `<i class="${k === pg ? 'on' : ''}"></i>`).join('')}</div><div class="g3-row">${pg ? `<button class="g3-btn ghost" data-act="howTo" data-a="${pg - 1}">Back</button>` : ''}<button class="g3-btn pri" data-act="${last ? 'closeM' : 'howTo'}" data-a="${pg + 1}">${last ? "Let's go!" : 'Next'}</button></div></div>`);
+        anim(c.querySelector('.vy3-howc'), RISE());
     }
     function pauseM() {
         modal(`<h2>Paused</h2><p>${G.m ? E(G.m.title) + ' · ' + E(G.m.sub) : ''}</p><div class="g3-row col"><button class="g3-btn pri" data-act="closeM">Resume</button><button class="g3-btn ghost" data-act="howTo">How to play</button><button class="g3-btn ghost" data-act="toMap">Back to the map</button><button class="g3-btn ghost" data-act="exit">Leave the game</button></div>`);
@@ -1262,7 +1362,7 @@
         const item = (ic, n, d, p, act, a, extra) => `<div class="vy3-si"><i ${extra || ''}>${ic}</i><div><b>${n}</b><small>${d}</small></div>${act}</div>`;
         const buyB = (p, a, dis) => `<button class="g3-btn ${dis ? 'ghost' : 'pri'} sm" ${dis ? 'disabled' : ''} data-act="sbuy" data-a="${a}">${p} coins</button>`;
         let body = '';
-        if (tab === 0) body = Object.keys(BOOST).map((k) => item(BOOST[k].ic, BOOST[k].n + ' ×' + BOOST[k].pack, BOOST[k].d + ' · you have ' + (w.inv[k] || 0), BOOST[k].price, buyB(BOOST[k].price, 'b_' + k, w.coins < BOOST[k].price))).join('') + BUNDLES.map((b) => item(b.ic, b.n, Object.entries(b.g).map(([k, v]) => BOOST[k].ic + '×' + v).join(' ') + ' · was ' + b.was, b.price, buyB(b.price, 'p_' + b.id, w.coins < b.price))).join('');
+        if (tab === 0) body = Object.keys(BOOST).map((k) => item(IC[k], BOOST[k].n + ' ×' + BOOST[k].pack, BOOST[k].d + ' · you have ' + (w.inv[k] || 0), BOOST[k].price, buyB(BOOST[k].price, 'b_' + k, w.coins < BOOST[k].price))).join('') + BUNDLES.map((b) => item(b.ic, b.n, Object.entries(b.g).map(([k, v]) => BOOST[k].ic + '×' + v).join(' ') + ' · was ' + b.was, b.price, buyB(b.price, 'p_' + b.id, w.coins < b.price))).join('');
         else body = SKINS.map((s) => { const own = !s.p || w.own.includes(s.id), on = (w.eq.bal || 'classic') === s.id; return item('', s.n + ' balloon', s.p ? 'Your balloon on the globe' : 'The first balloon', s.p, on ? '<em class="eq">In use</em>' : own ? `<button class="g3-btn ghost sm" data-act="sbuy" data-a="s_${s.id}">Use</button>` : buyB(s.p, 's_' + s.id, w.coins < s.p), `class="sw" style="background:linear-gradient(90deg,${s.cols.join(',')})"`); }).join('');
         modal(`<h2>🛍️ Voyage shop</h2><div class="vy3-tabs"><button class="${tab === 0 ? 'on' : ''}" data-act="shop" data-a="0">Boosters</button><button class="${tab === 1 ? 'on' : ''}" data-act="shop" data-a="1">Balloons</button></div><div class="vy3-coins">You have <b>${fmt(w.coins)}</b> coins</div><div class="vy3-sl">${body}</div><p class="sm">Earn coins for every word, level, treasure, storm, postcard and quest.</p>${Wn.WV && WV.coins ? '<div class="g3-row"><button class="g3-btn ghost" data-act="coinShop">Get more coins with a bank card</button></div>' : ''}`, { cls: 'wide' });
     }
@@ -1290,7 +1390,6 @@
 .vy3 .g3-top{z-index:4}
 .vy3 .g3-top .vy3-xb{display:none}
 .vy3 .g3-top.play .vy3-xb{display:grid}
-.vy3 .g3-top.travel .g3-pill{opacity:.6}
 .vy3 .g3-pill{cursor:pointer;transition-property:transform,background-color;transition-duration:150ms}
 .vy3 .g3-pill:active{transform:scale(.95)}
 .vy3 .g3-pill svg{width:20px;height:20px;flex:none}
@@ -1462,8 +1561,8 @@
 .vy3-win .sub small{display:block;margin-top:4px;font-size:12px;font-weight:600;color:rgba(255,255,255,.55)}
 .vy3-earn{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:10px 0}
 .vy3-earn b{width:100%;font-size:26px;font-weight:900;color:#ffd36a;font-variant-numeric:tabular-nums}
-.vy3-earn span{font-size:12.5px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.07);font-weight:700}
-.vy3-earn em{font-style:normal;color:#ffd36a}
+.vy3-earn>span{font-size:12.5px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.07);font-weight:700}
+.vy3-earn>span em{font-style:normal;color:#ffd36a}
 .vy3-lab{margin:10px 0 6px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.55)}
 .vy3-chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
 .vy3-chips button{border:0;min-height:36px;padding:0 12px;border-radius:12px;font:inherit;font-weight:800;font-size:14px;letter-spacing:.05em;color:var(--ink);background:linear-gradient(180deg,#fffaf0,#efdfbf);box-shadow:0 2px 0 #c4a36d;cursor:pointer}
@@ -1551,7 +1650,91 @@
 .vy3-out .vy3-oic{font-size:48px}
 @media (prefers-reduced-motion:reduce){.vy3-route s,.vy3-route span,.vy3-ticks .w1{transition:none}.vy3-tr{animation:none}}
 .vy3.low .vy3-line .g{filter:none;opacity:.25}
-.vy3.low .vy3-board,.vy3.low .vy3-tool{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(12,17,32,.5)}
+.vy3.low .vy3-c::before{backdrop-filter:none;-webkit-backdrop-filter:none;background:linear-gradient(180deg,rgba(255,250,240,.42),rgba(255,250,240,.28))}
+/* ===== round 1 polish overrides ===== */
+.vy3{--disp:"Noto Serif Display","Noto Serif","Iowan Old Style",Georgia,serif;--sans:"Nunito","Google Sans",Roboto,system-ui,sans-serif;--coral:#ff6f61}
+.vy3 .vy3-i{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.vy3 .vy3-i .f{fill:currentColor;fill-opacity:.26}
+.vy3 h2,.vy3-wt b,.vy3-trav b,.vy3-post .p1 b{font-family:var(--sans)!important;font-weight:900;letter-spacing:-.2px;text-wrap:balance}
+.vy3-cn h2{font-family:var(--disp)!important;font-weight:800;background:linear-gradient(180deg,#fff7de,#f3c766 60%,#d08f2f);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 rgba(60,30,0,.6))}
+.vy3 .g3-btn:active,.vy3-chips button:active,.vy3-tabs button:active,.vy3-qr:active,.vy3-tool:active{transform:scale(.96)}
+/* brand / title hero */
+.vy3-brand{justify-content:flex-start;gap:10px;align-items:center}
+.vy3-brand>div{display:flex;flex-direction:column;gap:1px}
+.vy3-logo-b{width:34px;height:44px;flex:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4));animation:vy3bob 3.2s ease-in-out infinite}
+@keyframes vy3bob{50%{transform:translateY(-4px) rotate(2deg)}}
+.vy3-brand b{font-family:var(--disp);font-size:30px;font-weight:800;background:linear-gradient(100deg,#c98a2e 0%,#f1c46b 22%,#fff6d8 30%,#f1c46b 38%,#c98a2e 60%,#f1c46b 80%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(70,35,0,.75)) drop-shadow(0 6px 14px rgba(0,0,0,.4));animation:vy3shine 4.5s ease-in-out infinite;line-height:1.05}
+.vy3-brand span{text-align:left;font-size:12.5px}
+@keyframes vy3shine{0%{background-position:100% 0}60%,100%{background-position:0 0}}
+.vy3-go{min-height:60px;font-size:19px;font-weight:900;border-radius:20px;animation:vy3breathe 2.4s ease-in-out infinite}
+.vy3-breathe{animation:vy3breathe 2.4s ease-in-out infinite}
+@keyframes vy3breathe{50%{transform:scale(1.035);box-shadow:0 10px 30px color-mix(in srgb,var(--tc) 55%,transparent)}}
+.vy3-hint{margin:8px 0 0;text-align:center;font-size:12.5px;font-weight:700;color:#ffe3a6}
+.vy3-act i{display:grid;place-items:center;color:#ffd36a}
+.vy3-act .vy3-i{width:24px;height:24px}
+.vy3-lm i svg{width:15px;height:15px}
+.vy3-lm.lock i{background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.04));color:#cdd6e6}
+.vy3-lm.lock i .vy3-i{width:16px;height:16px}
+/* board: no grey panel, cells float on the scene */
+.vy3-board{background:radial-gradient(closest-side,rgba(255,236,200,.22),rgba(255,236,200,0));border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:18px}
+.vy3-board::before{display:none}
+.vy3-c::before{background:linear-gradient(180deg,rgba(255,250,240,.34),rgba(255,250,240,.2));box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(80,50,20,.25),0 3px 8px rgba(60,35,10,.28);backdrop-filter:blur(6px) saturate(1.4);-webkit-backdrop-filter:blur(6px) saturate(1.4);border:1px solid rgba(255,255,255,.35)}
+.vy3-f{transform:rotate(var(--tilt,0deg));background:linear-gradient(180deg,#fffdf6 0%,#fff6e2 38%,#f2dcb0 100%);box-shadow:0 calc(var(--cs)*.06) 0 #c09a5e,0 calc(var(--cs)*.12) calc(var(--cs)*.22) rgba(40,20,0,.38),inset 0 2px 0 #fff,inset 0 -2px 3px rgba(150,100,40,.18);color:#3a2410}
+.vy3-f::after{content:'';position:absolute;left:8%;right:8%;top:5%;height:36%;border-radius:calc(var(--cs)*.18) calc(var(--cs)*.18) 40% 40%;background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,0));pointer-events:none}
+.vy3-f span{position:relative;z-index:1;text-shadow:0 1px 0 rgba(255,255,255,.8)}
+/* landscape composition */
+.land .vy3-play{grid-template-columns:minmax(0,1.2fr) minmax(380px,.85fr);grid-template-rows:auto minmax(0,1fr) auto auto;grid-template-areas:"board where" "board ." "board mid" "board deck";column-gap:28px;padding-left:28px;padding-right:28px}
+.land .vy3-deck{gap:16px}
+/* praise + coin flights */
+.vy3-praise{position:absolute;z-index:6;pointer-events:none;font-family:var(--sans);font-weight:900;font-size:46px;letter-spacing:.5px;white-space:nowrap;background:linear-gradient(180deg,#fffbe6,#ffd36a 55%,#ff9e3a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #8a3d0b) drop-shadow(0 0 2px #5a2400) drop-shadow(0 10px 18px rgba(0,0,0,.45));transform:translate(-50%,-50%)}
+.vy3-cfly{position:absolute;z-index:7;width:22px;height:22px;pointer-events:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,.4))}
+.vy3-cfly svg{width:100%;height:100%}
+/* wheel: brass bezel, enamel face, porcelain letters */
+.vy3-bez{background:conic-gradient(from 210deg,#6e4a1c,#f7e2a6 12%,#a87a36 24%,#fff1c4 36%,#80592a 50%,#eacb82 63%,#8e6430 76%,#fbe6ad 88%,#6e4a1c);box-shadow:0 24px 50px rgba(0,0,0,.55),0 6px 12px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,250,220,.55),inset 0 2px 1px rgba(255,255,255,.6)}
+.vy3-bez::after{background:radial-gradient(circle at 50% 35%,#3a2c18 60%,#1e160b);box-shadow:inset 0 3px 6px rgba(0,0,0,.7),0 1px 0 rgba(255,240,200,.45)}
+.vy3-face{background:radial-gradient(circle at 50% 22%,rgba(160,200,255,.22),rgba(255,255,255,0) 50%),radial-gradient(circle at 50% 60%,#1d2b52,#0a1028 75%);box-shadow:inset 0 10px 26px rgba(0,0,0,.7),inset 0 -2px 0 rgba(255,255,255,.1),inset 0 0 0 2px rgba(255,230,170,.12)}
+.vy3-face path{fill:rgba(255,226,160,.09);stroke:rgba(255,226,160,.22)}
+.vy3-l{background:radial-gradient(circle at 36% 26%,#ffffff 0%,#fbf4e4 30%,#efdcb4 70%,#d9bc84 100%);box-shadow:0 .1em 0 #b58d55,0 .22em 0 #8f6a3a,0 .4em .7em rgba(0,0,0,.5),inset 0 -.08em .12em rgba(120,80,30,.25),inset 0 .06em 0 #fff;color:#3a2410}
+.vy3-l::after{content:'';position:absolute;left:22%;top:10%;width:40%;height:24%;border-radius:50%;background:radial-gradient(rgba(255,255,255,.9),rgba(255,255,255,0));pointer-events:none}
+.vy3-l.on{color:#fff;background:radial-gradient(circle at 36% 26%,#ffd2c4 0%,#ff8a6e 35%,#f2533f 75%,#b93424 100%);box-shadow:0 0 0 3px rgba(255,240,220,.9),0 0 26px rgba(255,111,97,.85),0 .3em .6em rgba(0,0,0,.45),inset 0 -.1em .15em rgba(100,20,10,.35);transform:scale(1.08);text-shadow:0 1px 2px rgba(90,20,10,.5)}
+.vy3-l.bad{background:radial-gradient(circle at 36% 26%,#ffd0d0,#ff5a5a 55%,#b52424)!important;color:#fff}
+.vy3-line .g{stroke:#ff8a5a;stroke-width:calc(var(--lw,8px)*2.8);opacity:.5;filter:blur(6px)}
+.vy3-line .c{stroke:url(#vy3lg);stroke-width:var(--lw,8px);filter:drop-shadow(0 0 4px rgba(255,140,90,.9))}
+.vy3-line .d{stroke:#fffbe8;stroke-width:calc(var(--lw,8px)*.42);stroke-dasharray:0 22;stroke-linecap:round;animation:vy3dash .6s linear infinite}
+@keyframes vy3dash{to{stroke-dashoffset:-22}}
+/* boosters: round glossy */
+.vy3-tool{width:60px;height:60px;border-radius:50%;background:radial-gradient(circle at 40% 28%,rgba(120,150,220,.55),rgba(24,34,72,.88) 62%,rgba(10,14,34,.95));box-shadow:0 8px 18px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -3px 6px rgba(0,0,0,.4),0 0 0 2px rgba(255,214,120,.55)}
+.vy3-tool span{color:#ffd36a;filter:drop-shadow(0 2px 2px rgba(0,0,0,.45));display:grid;place-items:center}
+.vy3-tool small{position:absolute;bottom:-17px;left:50%;transform:translateX(-50%);font-size:10.5px;white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,.8);color:#fff}
+.vy3-tool em{top:-4px;right:-4px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.35),0 0 0 2px rgba(10,14,34,.9)}
+.vy3-col{gap:26px}
+.vy3-deck{grid-template-columns:62px var(--ws,240px) 62px;margin-bottom:12px}
+/* word pill: ivory chips */
+.vy3-word b{background:linear-gradient(180deg,#fffdf6,#f2dcb0);box-shadow:0 2px 0 #c09a5e,0 5px 10px rgba(0,0,0,.3),inset 0 1px 0 #fff}
+.vy3-word.bad{background:rgba(220,50,60,.7);box-shadow:0 0 0 2px #ff9a9a,0 0 26px rgba(255,60,60,.5)}
+/* result sheet */
+.vy3-win{padding-bottom:0!important}
+.vy3-foot{position:sticky;bottom:0;margin:14px -18px 0!important;padding:14px 18px calc(16px + env(safe-area-inset-bottom,0px));background:linear-gradient(to top,rgba(15,19,34,1) 72%,rgba(15,19,34,0));z-index:2}
+.vy3-win .g3-stars i.on{animation:vy3star .55s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes vy3star{0%{transform:scale(2.3) rotate(-35deg);opacity:0}60%{opacity:1}100%{transform:scale(1) rotate(0)}}
+.vy3-earn b{font-variant-numeric:tabular-nums}
+@media (max-width:430px){.vy3-post{grid-template-columns:1fr 74px;padding:10px 10px 10px 12px;margin:8px 0}.vy3-post .p1 b{font-size:18px}.vy3-post .p1 p{font-size:12px;line-height:1.35}.vy3-post .pst{width:52px;height:62px;font-size:26px}.vy3-stamp{width:84px;height:84px}.vy3-stamp span{font-size:22px}.vy3-stampw{margin:4px 0}.vy3-win h2{font-size:27px}.vy3-earn{margin:6px 0;gap:5px}.vy3-earn>span{font-size:11.5px;padding:4px 8px}.vy3-win .vy3-lab{margin:6px 0 4px}}
+.vy3-streak .fire{color:#ff9e3a;display:grid;place-items:center}
+.vy3-streak .fire .vy3-i{width:52px;height:52px;filter:drop-shadow(0 0 12px rgba(255,140,40,.6))}
+.vy3-oic{color:#ffd36a}.vy3-oic .vy3-i{width:52px;height:52px}
+.vy3-si>i .vy3-i{color:#ffd36a;width:30px;height:30px}
+/* how to cards */
+.vy3-howc p{margin:6px 0;font-size:15px;color:rgba(255,255,255,.86)}
+.vy3-hic{color:#ffd36a;display:grid;place-items:center;margin:4px 0 6px}.vy3-hic .vy3-i{width:64px;height:64px;filter:drop-shadow(0 0 14px rgba(255,200,90,.4))}
+.vy3-demo{position:relative;width:180px;height:124px;margin:0 auto 6px}
+.vy3-demo svg{width:100%;height:100%}
+.vy3-demo circle{fill:#fbf1dc;stroke:#c09a5e;stroke-width:2}
+.vy3-demo text{font:900 18px system-ui;fill:#3a2410;text-anchor:middle}
+.vy3-demo .ln{fill:none;stroke:#ff7a59;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:200;stroke-dashoffset:200;animation:vy3draw 2.2s ease-in-out infinite;opacity:.85}
+@keyframes vy3draw{0%{stroke-dashoffset:200}55%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}
+.vy3-demo .hand{position:absolute;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 0 0 6px rgba(255,255,255,.25),0 4px 10px rgba(0,0,0,.4);left:22%;top:28%;animation:vy3hand 2.2s ease-in-out infinite}
+@keyframes vy3hand{0%{left:16%;top:18%}30%{left:66%;top:18%}55%,80%{left:42%;top:58%}100%{left:42%;top:58%;opacity:0}}
+.vy3-dots{display:flex;justify-content:center;gap:6px;margin:12px 0 0}.vy3-dots i{width:8px;height:8px;border-radius:4px;background:rgba(255,255,255,.25);transition:width 250ms,background-color 250ms}.vy3-dots i.on{width:22px;background:#ffd36a}
 `;
     function css() { if (D.getElementById('vy3-css')) return; const s = D.createElement('style'); s.id = 'vy3-css'; s.textContent = CSS; D.head.appendChild(s); }
     const COIN_SVG = '<svg viewBox="0 0 24 24"><defs><radialGradient id="vy3cg" cx="35%" cy="30%"><stop offset="0" stop-color="#fff6c8"/><stop offset=".5" stop-color="#f5c542"/><stop offset="1" stop-color="#b9821b"/></radialGradient></defs><circle cx="12" cy="12" r="10" fill="url(#vy3cg)"/><circle cx="12" cy="12" r="6.6" fill="none" stroke="#9a6a12" stroke-width="1.4" opacity=".6"/></svg>';
@@ -1563,7 +1746,7 @@
        ===================================================================== */
     function layoutAll() {
         if (!ROOT || !st) return; const w = st.w, h = st.h, land = w / h > 1.15; ROOT.classList.toggle('land', land);
-        let ws; if (land) { const panel = Math.min(460, w * .38); ws = Math.min(panel - 2 * 58 - 2 * 10 - 6, h - 290, 330); } else ws = Math.min(w - 2 * 58 - 2 * 10 - 20, h * .34, 320);
+        let ws; if (land) ws = Math.min(w * .41 - 160, h - 330, 400); else ws = Math.min(w - 2 * 62 - 2 * 12 - 14, h * .34, 320);
         ROOT.style.setProperty('--ws', Math.max(170, Math.floor(ws)) + 'px');
         if (S.mode === 'play' && G.L) { layoutGrid(); layoutWheel(); }
         else if (S.mode === 'map') { const c = q('.vy3-mcard'); S.cardH = land || !c ? 0 : c.offsetHeight + 16; }
@@ -1609,7 +1792,7 @@
         renderMap(); layoutAll(); const P = globePlace(); R.cam.D.set(P.D * 2.4).to(P.D); R.cam.x.set(P.gx); R.cam.y.set(P.gy);
         doneL(); anim(q('.vy3-mcard'), RISE(), { delay: 200 });
         if (opts.daily) play('daily'); else if (opts.level != null) play(opts.level);
-        else { later(dailyReward, 1100); if (w.lv === 0 && !w.tut5) later(() => toast('🎈 Tap “Set sail” to start your trip around the world', 3400), 1600); }
+        else { ROOT.addEventListener('pointerdown', () => later(dailyReward, 2600), { once: true }); }
     }
     function close(fromUI, quiet) {
         if (!S.open) return; try { persist(); } catch (e) { } S.open = false;

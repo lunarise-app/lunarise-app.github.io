@@ -143,7 +143,7 @@
     };
 
     /* ================= state ================= */
-    const S = { open: false, mode: 'menu', balloons: [], darts: [], L: null, task: null, ti: 0, miss: 0, talk: false, mood: '', moodT: 0, hintT: 0, hinted: false, earn: 0, gold: 0, busy: false, wand: false, paused: false, rushT: 0, spawnT: 0, slow: false, t: 0, world: -1 };
+    const S = { envTok: 0, open: false, mode: 'menu', balloons: [], darts: [], L: null, task: null, ti: 0, miss: 0, talk: false, mood: '', moodT: 0, hintT: 0, hinted: false, earn: 0, gold: 0, busy: false, wand: false, paused: false, rushT: 0, spawnT: 0, slow: false, t: 0, world: -1 };
     let st = null, T = null, root = null, ui = null, top = null, G = null, LU = null, popHandler = null, keyHandler = null, prevPause, timers = [];
     const later = (fn, ms) => { const h = setTimeout(() => { timers = timers.filter(x => x !== h); if (S.open) fn(); }, ms); timers.push(h); return h; };
     const texCache = new Map();
@@ -313,6 +313,9 @@
         if (S.world === i && !instant) return; S.world = i; const w = WORLDS[i] || WORLDS[0];
         WB.from = WB.cur ? wCopy(WB.cur) : wSnap(w); WB.to = wSnap(w); WB.k = instant || G3.REDUCED ? 1 : 0; if (!WB.cur) WB.cur = wSnap(w); applyWorld(WB.k);
         if (root) WORLDS.forEach((x, k) => root.classList.toggle('lb3-w' + k, k === i));
+        /* real CC0 photo light for reflections on the latex (procedural room light stays as the fallback) */
+        const my = st, tok = ++S.envTok;
+        if (G3.env) G3.env(st, ['sunny', 'sunset', 'carnival_evening'][i] || 'sunny').then(ok => { if (ok && my === st && tok === S.envTok) S.envOk = true; }).catch(() => { });
     }
     function wCopy(o) { const c = {}; CK.forEach(k => c[k] = o[k].clone()); NK.forEach(k => c[k] = o[k]); c.kp = o.kp.slice(); c.sp = o.sp.slice(); return c; }
     function applyWorld(k) {
@@ -809,9 +812,10 @@
 #g3-balloon .lb3-helpers button{appearance:none;border:0;cursor:pointer;position:relative;width:66px;height:66px;border-radius:50%;font-size:32px;background:var(--cream);box-shadow:0 10px 24px rgba(20,16,60,.3),inset 0 -4px 0 rgba(0,0,0,.1);transition-property:transform;transition-duration:150ms;transition-timing-function:ease-out}
 #g3-balloon .lb3-helpers button:active{transform:scale(.92)}
 #g3-balloon .lb3-helpers em{position:absolute;top:-2px;right:-2px;min-width:24px;height:24px;border-radius:12px;padding:0 6px;background:var(--red);color:#fff;font-style:normal;font-size:13px;font-weight:900;display:grid;place-items:center;font-variant-numeric:tabular-nums}
-#g3-balloon .lb3-rush{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 64px);transform:translateX(-50%);width:min(520px,100% - 24px);display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:26px;background:var(--cream);color:var(--ink);box-shadow:0 14px 36px rgba(20,16,60,.3)}
+#g3-balloon .lb3-rush{position:absolute;left:12px;right:12px;margin:0 auto;max-width:520px;top:calc(env(safe-area-inset-top,0px) + 64px);display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:26px;background:var(--cream);color:var(--ink);box-shadow:0 14px 36px rgba(20,16,60,.3)}
 #g3-balloon .lb3-rush .gd{display:flex;align-items:center;gap:6px;font-size:28px;font-weight:900;font-variant-numeric:tabular-nums}
-#g3-balloon .lb3-rush .gd.up{animation:lb3ok 380ms cubic-bezier(.34,1.56,.64,1)}
+#g3-balloon .lb3-rush .gd.up{animation:lb3bump 380ms cubic-bezier(.34,1.56,.64,1)}
+@keyframes lb3bump{0%{transform:scale(1)}40%{transform:scale(1.25)}100%{transform:scale(1)}}
 #g3-balloon .lb3-rush .tm{flex:1;height:16px;border-radius:99px;background:rgba(29,27,58,.12);overflow:hidden;position:relative}
 #g3-balloon .lb3-rush .tm i{position:absolute;inset:0;border-radius:inherit;transform-origin:left;transform:scaleX(var(--p,1));background:linear-gradient(90deg,#ff9f1c,#ffd23f)}
 #g3-balloon .lb3-rush .lbl{font-size:16px;font-weight:850;white-space:nowrap}
