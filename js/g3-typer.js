@@ -905,7 +905,7 @@
         later(() => {
             clearAll(); showHud(false);
             let stars = S.wave >= 10 ? 3 : S.wave >= 6 ? 2 : S.wave >= 3 ? 1 : 0; if (isBest && S.score > 0) stars = Math.max(1, stars);
-            const r = G3.ui.result(root, { title: isBest && S.score > 0 ? 'New best!' : 'Shift over', stars, text: fmt(S.score) + ' points · wave ' + S.wave + ' · rank ' + rank(S.score) + ' · +' + S.cr + ' credits',
+            const r = G3.ui.result(root, { title: isBest && S.score > 0 ? 'New best!' : 'Shift over', stars, text: fmt(S.score) + ' points · wave ' + S.wave + ' · rank ' + rank(S.score),
                 stats: [[wpm, 'WPM'], [acc + '%', 'Accuracy'], [S.maxCombo, 'Best combo']],
                 buttons: [{ t: 'Play again', pri: 1, on: () => start() }, { t: 'Menu', ghost: 1, on: () => menu() }] });
             UI.res = r; resultWords(r.el.querySelector('.g3-card')); resultFx(r.el, isBest && S.score > 0);
@@ -1253,7 +1253,7 @@
 .nt-combo.c3 b{color:#ff6fb0;text-shadow:0 0 24px rgba(255,46,136,.9),0 3px 12px rgba(0,0,0,.6)}.nt-combo.c3 i{color:#ff9fcd}
 .nt-side{padding:8px;border-radius:24px;background:rgba(8,10,22,.42);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .nt-pw em{right:3px;top:3px;min-width:17px;height:17px;padding:0 4px;font-size:10px;line-height:17px}
-@media (max-width:699px){.nt-side{top:auto;bottom:calc(var(--kbh) + 64px);transform:none;right:8px;gap:10px;padding:6px}.nt-od{width:52px;height:52px}.nt-od svg{width:18px;height:18px;margin-top:7px}.nt-od em{font-size:10px}.nt-pw{width:44px;height:44px;border-radius:14px}.nt-pw svg{width:19px;height:19px}}
+@media (max-width:699px){.nt-combo{top:calc(env(safe-area-inset-top,0px) + 124px)}.nt-side{top:auto;bottom:calc(var(--kbh) + 64px);transform:none;right:8px;gap:10px;padding:6px}.nt-od{width:52px;height:52px}.nt-od svg{width:18px;height:18px;margin-top:7px}.nt-od em{font-size:10px}.nt-pw{width:44px;height:44px;border-radius:14px}.nt-pw svg{width:19px;height:19px}}
 .nt-flash.soft{background:radial-gradient(110% 90% at 50% 55%,transparent 60%,rgba(255,40,70,.32))}
 .nt-flash.soft.on{animation-duration:.3s}
 .nt-wf{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(80% 70% at 50% 45%,rgba(255,240,220,.9),rgba(255,180,120,.4) 60%,transparent);mix-blend-mode:screen}
@@ -1499,7 +1499,7 @@
     function layout() {
         if (!Z) return; const w = st.w, h = st.h, port = w / h < 1;
         Z.cam = port ? { pos: [0, 7.6, 25], tgt: [0, 6.6, -30], fov: 64 } : { pos: [0, 9.8, 31], tgt: [0, 5.2, -30], fov: 44 };
-        Z.mcam = port ? { pos: [6.2, 2.8, 17.5], tgt: [-1.2, 4.6, -14], fov: 60 } : { pos: [-8.5, 2.6, 15.5], tgt: [3.6, 4.4, -12], fov: 48 };
+        Z.mcam = port ? { pos: [3.2, 5.4, 19.5], tgt: [-.4, -1.2, -6], fov: 58 } : { pos: [-8.5, 2.6, 15.5], tgt: [3.6, 4.4, -12], fov: 48 };
         Z.dScale = port ? 1.25 : 1;
         if (UI.kbOn) root.style.setProperty('--kbh', UI.kb.offsetHeight + 'px');
         Z.labPx = clamp(w * (port ? .34 : .11), 120, 170);

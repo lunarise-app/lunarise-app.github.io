@@ -433,10 +433,28 @@
         const k = kind + '|' + col + (o ? JSON.stringify(o) : ''); let m = MAT.get(k); if (m) return m;
         m = mkMat(kind, new T.Color(col), o, false);
         if (o && o.map) m.map = o.map;
-        else if (kind !== 'soft' && kind !== 'glass' && kind !== 'emis') m.userData.vk = kind + '|' + ((o && o.r) != null ? o.r : '') + '|' + ((o && o.m) || '') + '|' + ((o && o.side) ? 1 : '');
+        else if (UBK[kind]) { m.userData.vk = 'U|' + ((o && o.side) ? 1 : ''); const P = UBK[kind]; m.userData.pbr = [P[0] != null ? P[0] : ((o && o.r) != null ? o.r : .6), P[1], P[2], kind === 'metal' ? 1 : ((o && o.m) || 0)]; }
+        else if (kind === 'basic') m.userData.vk = 'basic|||' + ((o && o.side) ? 1 : '');
+        MAT.set(k, m); return m;
+    }
+    /* the uber material: every plain opaque kind in one shader; roughness, clearcoat, sheen and metalness come per vertex */
+    const UBK = { fur: [.78, 0, 1], cloth: [.72, 0, .6], plastic: [.32, 1, 0], gloss: [.1, 1, 0], metal: [.28, 0, 0], std: [null, 0, 0] };
+    function mtU(side) {
+        const k = 'UBER' + side; let m = MAT.get(k); if (m) return m;
+        const lo = TIER === 'low';
+        m = lo ? new T.MeshStandardMaterial({ color: '#ffffff', vertexColors: true, roughness: 1, metalness: 1 }) : new T.MeshPhysicalMaterial({ color: '#ffffff', vertexColors: true, roughness: 1, metalness: 1, clearcoat: 1, clearcoatRoughness: .08, sheen: 1, sheenRoughness: .6, sheenColor: new T.Color('#cfcfcf') });
+        if (side) m.side = T.DoubleSide;
+        m.onBeforeCompile = (sh) => {
+            sh.vertexShader = 'attribute vec4 pbr;\nvarying vec4 vPbr;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvPbr = pbr;');
+            let f = 'varying vec4 vPbr;\n' + sh.fragmentShader.replace('float roughnessFactor = roughness;', 'float roughnessFactor = vPbr.x;').replace('float metalnessFactor = metalness;', 'float metalnessFactor = vPbr.w;');
+            if (!lo) f = f.replace('material.clearcoat = clearcoat;', 'material.clearcoat = clearcoat * vPbr.y;').replace('material.sheenColor = sheenColor;', 'material.sheenColor = sheenColor * vPbr.z;');
+            sh.fragmentShader = f;
+        };
+        m.customProgramCacheKey = () => 'uber' + (lo ? 'L' : 'H');
         MAT.set(k, m); return m;
     }
     function mtV(vk) {
+        if (vk[0] === 'U') return mtU(vk.split('|')[1] ? 1 : 0);
         let m = MAT.get('V' + vk); if (m) return m;
         const [kind, r, mm, side] = vk.split('|'), o = {}; if (r !== '') o.r = +r; if (mm) o.m = +mm; if (side) o.side = 1;
         m = mkMat(kind, new T.Color('#ffffff'), o, true); MAT.set('V' + vk, m); return m;
@@ -527,6 +545,7 @@
                 q.setAttribute('position', src.attributes.position.clone()); q.setAttribute('normal', src.attributes.normal.clone());
                 q.setAttribute('uv', src.attributes.uv ? src.attributes.uv.clone() : new T.BufferAttribute(new Float32Array(n * 2), 2));
                 if (b.vk) { const a = new Float32Array(n * 3), col = c.material.color; for (let i = 0; i < n; i++) { a[i * 3] = col.r; a[i * 3 + 1] = col.g; a[i * 3 + 2] = col.b; } q.setAttribute('color', new T.BufferAttribute(a, 3)); }
+                if (b.vk && b.vk[0] === 'U') { const P = c.material.userData.pbr, a = new Float32Array(n * 4); for (let i = 0; i < n; i++) a.set(P, i * 4); q.setAttribute('pbr', new T.BufferAttribute(a, 4)); }
                 if (src.index) q.setIndex(src.index.clone()); else { const ix = new (n > 65535 ? Uint32Array : Uint16Array)(n); for (let i = 0; i < n; i++) ix[i] = i; q.setIndex(new T.BufferAttribute(ix, 1)); }
                 q.applyMatrix4(relM(c, g, M)); return q;
             });

@@ -205,7 +205,7 @@
 .wd-play{width:100%;min-height:64px;font-size:21px!important;letter-spacing:.4px;border-radius:22px!important}
 .wd-play:not(:active){animation:wdbr 1.6s ease-in-out infinite}
 @keyframes wdbr{50%{transform:scale(1.04)}}
-#g3-dash .g3-btn:focus:not(:focus-visible){outline:none}#g3-dash .g3-btn.pri:focus-visible{outline:2px solid rgba(255,255,255,.9);outline-offset:3px}
+#g3-dash button:focus:not(:focus-visible){outline:none}.wd-end .g3-stars i:not(.on){transform:scale(.78);opacity:.6}.wd-end .g3-stars i:nth-child(2):not(.on){transform:translateY(-12px) scale(.86)}#g3-dash .g3-btn.pri:focus-visible{outline:2px solid rgba(255,255,255,.9);outline-offset:3px}
 .wd-dock{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%}
 .wd-dock button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:64px;border-radius:18px;border:0;color:#fff;font:inherit;font-size:12px;font-weight:800;background:rgba(14,16,26,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 8px 20px rgba(0,0,0,.2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);cursor:pointer;transition-property:transform,background-color;transition-duration:150ms}
 .wd-dock button:active{transform:scale(.95)}.wd-dock svg{width:24px;height:24px}
@@ -596,7 +596,7 @@
     function buildMaterials() {
         MAT.gravel = std({ map: TX.gravel, roughness: .96, metalness: 0, color: 0xd8d0c6 });
         MAT.conc = std({ map: TX.conc, roughness: .9, color: 0xe8e4de });
-        MAT.sleeper = std({ map: TX.conc, roughness: .85, color: 0x9a948c });
+        MAT.sleeper = std({ map: TX.conc, roughness: .85, color: 0x9a948c, vertexColors: true });
         MAT.steel = std({ color: 0x8b9097, metalness: .9, roughness: .32 });
         MAT.railTop = std({ color: 0xf3ece4, metalness: 1, roughness: .14 });
         MAT.dark = std({ color: 0x2c3036, metalness: .6, roughness: .5 });
@@ -651,6 +651,8 @@
         GEO.bed = merge(bed);
         const sl = []; LX.forEach(x => { for (let z = -SEG / 2 + .33; z < SEG / 2; z += .66) sl.push(bx(2.5, .14, .26, x, .27, z, 1)); });
         sl.push(bx(.36, .55, SEG, -4.55, .27, 0, 2), bx(.36, .55, SEG, 4.55, .27, 0, 2));
+        /* per-sleeper tint jitter (weathering) */
+        sl.forEach((g, i) => { const n = g.attributes.position.count, k = i >= sl.length - 2 ? 1 : .8 + Math.random() * .28, wa = Math.random() * .06, C = new Float32Array(n * 3); for (let j = 0; j < n; j++) { C[j * 3] = k + wa; C[j * 3 + 1] = k; C[j * 3 + 2] = k - wa; } g.setAttribute('color', new T3.BufferAttribute(C, 3)); });
         GEO.conc = merge(sl);
         const rl = [], rt = []; LX.forEach(x => [-.75, .75].forEach(r => { rl.push(bx(.2, .04, SEG, x + r, .36, 0), bx(.05, .1, SEG, x + r, .43, 0)); rt.push(bx(.1, .05, SEG, x + r, .5, 0)); }));
         GEO.railTop = merge(rt);
@@ -801,7 +803,7 @@
         }
         scene.add(sun, sun.target);
         /* cool sky fill from behind the camera: warm/cool contrast on everything facing us */
-        fill = new T3.DirectionalLight(0x8fb2ff, .95); fill.position.set(7, 9, 14); scene.add(fill);
+        fill = new T3.DirectionalLight(0x9db8ff, 1.45); fill.position.set(7, 9, 14); scene.add(fill);
         tunLight = new T3.PointLight(0xffb060, 0, 26, 1.6); tunLight.position.set(0, 4.3, -2); scene.add(tunLight);
         CFOG.open = new T3.Color('#e7a27c'); CFOG.tun = new T3.Color('#1c120c'); fogC = new T3.Color().copy(CFOG.open);
         scene.fog = new T3.Fog(fogC, 18, 150); scene.environmentIntensity = ENVI;
@@ -1093,7 +1095,7 @@
             hair: pm({ color: '#2a1a12', roughness: .5, sheen: .8, sheenColor: new T3.Color('#6a4630') }),
             glow: pm({ color: '#ff8a3d', emissive: '#ff8a3d', emissiveIntensity: .6, roughness: .4 })
         } : {
-            armor: pm({ color: K.armor, metalness: .5, roughness: .3, clearcoat: 1, clearcoatRoughness: .12 }),
+            armor: pm({ color: K.armor, metalness: .22, roughness: .32, clearcoat: 1, clearcoatRoughness: .1 }),
             dark: pm({ color: K.dark, metalness: .5, roughness: .45 }),
             joint: pm({ color: K.joint, metalness: .85, roughness: .35 }),
             glow: pm({ color: glowC, emissive: glowC, emissiveIntensity: 2.2, roughness: .3, toneMapped: false })
@@ -1335,7 +1337,7 @@
         let inT = 0; for (let i = 0; i < SEGN; i++) { const s = SEGS[i]; if (s.kind !== 'tunnel') continue; const z0 = s.g.position.z; if (Math.abs(z0 - 4) < SEG / 2) { inT = 1; break; } }
         tunF += (inT - tunF) * Math.min(1, rdt * 2.6);
         fogC.copy(CFOG.open).lerp(CFOG.tun, tunF); scene.fog.color.copy(fogC); scene.fog.near = lerp(18, 8, tunF); scene.fog.far = lerp(150, 120, tunF);
-        sun.intensity = lerp(3.2, .3, tunF); hemi.intensity = lerp(.42, .22, tunF); fill.intensity = lerp(.95, .25, tunF); scene.environmentIntensity = lerp(ENVI, .25, tunF);
+        sun.intensity = lerp(3.2, .3, tunF); hemi.intensity = lerp(.42, .22, tunF); fill.intensity = lerp(1.45, .3, tunF); scene.environmentIntensity = lerp(ENVI, .25, tunF);
         tunLight.intensity = tunF * (28 + Math.sin(S.dist * TAU / 6) * 14); tunLight.position.set(S.x, 4.3, -1.5);
         sky.material.uniforms.dark.value = tunF; sky.position.copy(cam.position);
         for (let i = 0; i < skyL.length; i++) { const o = skyL[i]; o.position.x = cam.position.x; o.position.z = cam.position.z; o.visible = tunF < .98; o.material.map.offset.x = -S.dist * (i ? .00011 : .00004); }
@@ -1385,8 +1387,8 @@
         S.dip = Math.max(0, (S.dip || 0) - dt * .9); S.roofL = (S.roofL || 0) + ((S.camY > 2 ? 1 : 0) - (S.roofL || 0)) * Math.min(1, dt * 3);
         let k;
         if (!run) {
-            const a = Math.sin(t * .18) * .35, R = port ? 6.6 : 6.2, push = Math.sin(t * .11) * .35;
-            camPos.set(Math.sin(a) * (R - push) + .6, 2.35 + Math.sin(t * .23) * .12, -Math.cos(a) * (R - push)); camTgt.set(port ? 0 : -1.5, port ? 1.45 : 1.2, 0); k = 1 - Math.exp(-dt * 2.2);
+            const a = Math.sin(t * .18) * .35, R = port ? 8.6 : 7.6, push = Math.sin(t * .11) * .4;
+            camPos.set(Math.sin(a) * (R - push) + .6, 2.7 + Math.sin(t * .23) * .12, -Math.cos(a) * (R - push)); camTgt.set(port ? 0 : -1.9, port ? 1.75 : 1.45, 0); k = 1 - Math.exp(-dt * 2.2);
         } else if (S.mode === 'crash' || S.mode === 'save' || S.mode === 'saveWait' || S.mode === 'over') {
             /* crash beat: the camera swings round the fall and pulls back */
             const e = easeIO(clamp(S.crashT / 1.3, 0, 1)), ang = .12 + e * .62 + (S.mode === 'crash' ? 0 : Math.sin(t * .3) * .05), r = 5.4 + e * 1.8;
@@ -1536,7 +1538,7 @@
             const sc = new T3.Scene(); sc.background = new T3.Color('#3a2a3e'); sc.environment = scene.environment; sc.environmentIntensity = 1;
             const hm = new T3.HemisphereLight(0xffd9b8, 0x2a1c2c, 1.1), kl = new T3.DirectionalLight(0xffc890, 3.4), rl = new T3.DirectionalLight(0x8fb2ff, 2.2);
             kl.position.set(-2.5, 3.5, -3); rl.position.set(2.5, 2.5, 3); sc.add(hm, kl, rl);
-            const pc = new T3.PerspectiveCamera(26, 1, .1, 30); pc.position.set(1.4, 1.75, -5.4); pc.lookAt(0, 1.22, 0);
+            const pc = new T3.PerspectiveCamera(26, 1, .1, 30); pc.position.set(1.1, 1.75, -4.3); pc.lookAt(0, 1.3, 0);
             const c2 = cnv(P, P), x = c2.getContext('2d');
             r.setRenderTarget(null); r.setScissorTest(true);
             SKINS.forEach(k => {

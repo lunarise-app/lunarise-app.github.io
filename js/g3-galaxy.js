@@ -326,11 +326,11 @@ gl_FragColor=vec4(c*fade*fog,1.);}`;
     const DECK_FS = `uniform sampler2D uSky;uniform float uHalf;uniform float uLen;uniform float uA;uniform vec3 uSun;uniform float uGold;varying vec3 vW;
 void main(){vec3 V=normalize(vW-cameraPosition);float rip=sin(vW.z*1.7)*.004+sin(vW.x*2.3+vW.z*.6)*.003;vec3 N=normalize(vec3(rip,1.,rip*.7));vec3 Rr=reflect(V,N);
 vec2 uv=vec2(atan(Rr.x,-Rr.z)/6.2831853+.5,asin(clamp(Rr.y,-1.,1.))/3.14159265+.5);vec3 sk=texture2D(uSky,uv).rgb;
-float sd=max(dot(Rr,uSun),0.);float sp=pow(sd,400.)*8.+pow(sd,30.)*.35;
+float sd=max(dot(Rr,uSun),0.);float sp=pow(sd,400.)*2.2+pow(sd,40.)*.12;
 float fr=.05+.95*pow(1.-max(-V.y,0.),5.);
 vec3 c=vec3(.01,.014,.035)+(sk*1.6+vec3(1.,.85,.6)*sp)*(.3+.7*fr);c=mix(c,c*vec3(1.4,1.05,.6),uGold*.6);
 float ex=uHalf-abs(vW.x);float a=smoothstep(0.,.35,ex)*(1.-smoothstep(10.,24.,vW.z))*smoothstep(-uLen-40.,-uLen-8.,vW.z)*exp(-length(vW-cameraPosition)*.006);
-gl_FragColor=vec4(c,a*uA);
+gl_FragColor=vec4(min(c,vec3(.9)),a*uA);
 #include <colorspace_fragment>
 }`;
     const FLAME_VS = 'attribute float fl;varying float vF;varying vec3 vC;varying vec3 vN;varying vec3 vV;void main(){vF=fl;\n#ifdef USE_INSTANCING_COLOR\nvC=instanceColor;\n#else\nvC=vec3(1.);\n#endif\nvec4 mv=modelViewMatrix*instanceMatrix*vec4(position,1.);vN=normalize(mat3(modelViewMatrix*instanceMatrix)*normal);vV=-mv.xyz;gl_Position=projectionMatrix*mv;}';
@@ -423,7 +423,7 @@ gl_FragColor=vec4(vec3(.45,.85,1.)*a*vC.r+vec3(1.)*fr*vC.g,1.);}`;
     /* ---------------------------------------------------------------- the 3D view */
     function build(cv) {
         const T = W.THREE, host = cv.parentElement || D.body, RED = !!G3.REDUCED;
-        const st = G3.stage(host, { fov: 58, far: 4200, near: .1, shadows: false, exposure: 1.05, envIntensity: .5, post: true, bloom: { strength: .8, radius: .55, threshold: .7 }, vignette: { offset: 1.05, darkness: 1.15 } });
+        const st = G3.stage(host, { fov: 58, far: 4200, near: .1, shadows: false, exposure: 1.05, envIntensity: .5, post: true, bloom: { strength: .55, radius: .5, threshold: .86 }, vignette: { offset: 1.05, darkness: 1.15 } });
         const low = st.tier === 'low';
         const scene = st.scene, cam = st.camera, R = st.renderer;
         const disposeList = [];
@@ -475,7 +475,7 @@ gl_FragColor=vec4(vec3(.45,.85,1.)*a*vC.r+vec3(1.)*fr*vC.g,1.);}`;
             /* lens flare: ghosts along the sun-to-centre line, placed in world space just in front of the lens */
             const flTex = glowTex(T, [[0, 'rgba(255,255,255,.9)'], [.3, 'rgba(255,230,190,.35)'], [1, 'rgba(255,200,150,0)']], 128);
             const ringTex = (() => { const c = D.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); const q2 = g.createRadialGradient(64, 64, 34, 64, 64, 62); q2.addColorStop(0, 'rgba(160,200,255,0)'); q2.addColorStop(.6, 'rgba(170,210,255,.45)'); q2.addColorStop(.8, 'rgba(255,200,150,.25)'); q2.addColorStop(1, 'rgba(255,180,120,0)'); g.fillStyle = q2; g.fillRect(0, 0, 128, 128); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t; })();
-            const FLR = [[0, 1.5, flTex, '#ffffff', .0], [.32, .35, flTex, '#9fd0ff', .5], [.48, .9, ringTex, '#ffffff', .55], [.62, .22, flTex, '#ffb070', .6], [.8, .5, flTex, '#7fffd0', .35], [1.05, 1.4, ringTex, '#ffd8a8', .4]];
+            const FLR = [[0, 1.5, flTex, '#ffffff', 0], [.32, .35, flTex, '#9fd0ff', .5], [.48, .9, ringTex, '#ffffff', .3], [.62, .22, flTex, '#ffb070', .6], [.8, .5, flTex, '#7fffd0', .35], [1.05, 1.4, ringTex, '#ffd8a8', .4]];
             const flares = FLR.map((f) => { const sp2 = new T.Sprite(new T.SpriteMaterial({ map: f[2], color: f[3], blending: T.AdditiveBlending, transparent: true, depthWrite: false, depthTest: false, toneMapped: false })); sp2.renderOrder = 9; sp2.userData.f = f; sp2.visible = false; scene.add(sp2); return sp2; });
             const streak = new T.Sprite(new T.SpriteMaterial({ map: flTex, color: '#ffd9a8', blending: T.AdditiveBlending, transparent: true, depthWrite: false, depthTest: false, toneMapped: false })); streak.renderOrder = 9; scene.add(streak);
             /* asteroid field + a beacon station beside the course */
@@ -854,7 +854,7 @@ gl_FragColor=vec4(vec3(.45,.85,1.)*a*vC.r+vec3(1.)*fr*vC.g,1.);}`;
                     col.copy(RCC[s.c % 8]);
                     if (s.x2.x > .02) col.lerp(CG, s.x2.x * .8);
                     if (s.red > .02) col.lerp(CRD, s.red);
-                    iTrim.setColorAt(i, c3.copy(col).multiplyScalar(1.4 + .6 * Math.max(0, s.thrust)));
+                    iTrim.setColorAt(i, c3.copy(col).multiplyScalar(1.15 + .6 * Math.max(0, s.thrust)));
                     c2.setRGB(col.r * .5 + .5, col.g * .5 + .5, col.b * .5 + .5).multiplyScalar(clamp(thr, .2, 1.6));
                     iNoz.setMatrixAt(i, m4); iNoz.setColorAt(i, c2);
                     const fl = (.55 + thr * .7 + Math.max(0, s.thrust) * 1.1) * (1 + .07 * Math.sin(tNow * 41 + s.ph));
