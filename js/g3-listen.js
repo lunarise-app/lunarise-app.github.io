@@ -394,7 +394,7 @@
     const r2 = (v) => Math.round(v * 100) / 100;
     const LQ = () => TIER === 'low' ? 0 : TIER === 'mid' ? 1 : 2;
     const G_ = {
-        sph: () => cg('sph', () => new T.SphereGeometry(1, [11, 18, 22][LQ()], [8, 12, 14][LQ()])),
+        sph: () => cg('sph', () => new T.SphereGeometry(1, [11, 16, 22][LQ()], [8, 11, 14][LQ()])),
         sphL: () => cg('sphL', () => new T.SphereGeometry(1, [7, 10, 12][LQ()], [5, 7, 8][LQ()])),
         hemi: () => cg('hemi', () => new T.SphereGeometry(1, [14, 20, 24][LQ()], 8, 0, TAU, 0, PI / 2)),
         cyl: (seg) => cg('cyl' + (seg || 18), () => new T.CylinderGeometry(1, 1, 1, Math.max(8, Math.round((seg || 18) * [.6, .8, 1][LQ()])))),
@@ -1092,7 +1092,7 @@
     function buildPic(p) {
         const d = p.tp ? TOPB[p.tp](p) : animalDiorama(p); d.p = p; if (!p._still) markAnim(d); else if (d.rig) A_(d.rig.balloon);
         d.ped.traverse(c => { if (c.isMesh && c.material === woodM() && TIER !== 'low') c.castShadow = true; });
-        if (TIER !== 'low') SHAD(d.rig ? d.rig.fig : d.main);
+        if (TIER !== 'low' && d.rig) SHAD(d.rig.fig);
         bake(d.ped); bake(d.hero); return d;
     }
 
@@ -1215,7 +1215,7 @@
         /* clouds: every puff of every cloud in one instanced mesh */
         const cm = new T.MeshStandardMaterial({ color: '#ffffff', emissive: '#ffffff', emissiveIntensity: .35, roughness: 1, fog: false });
         const puffs = []; for (let i = 0; i < 8; i++) { const cx = -70 + i * 20 + Math.random() * 6, cy = 13 + (i % 3) * 4 + Math.random() * 2, cz = -60 - (i % 3) * 14, n = 5 + (i % 3), v = .25 + Math.random() * .35; for (let k = 0; k < n; k++) puffs.push({ c: i, x: cx + (k - n / 2) * 2.4 + Math.random(), y: cy + Math.random() * 1.5 - Math.abs(k - n / 2) * .4, z: cz + Math.random() * 2, sx: 2.6 + Math.random() * 1.2, sy: 1.8 + Math.random() * .8, v }); }
-        const clouds = new T.InstancedMesh(cg('ico1', () => new T.IcosahedronGeometry(1, lo ? 1 : 2)), cm, puffs.length); clouds.frustumCulled = false; S.add(clouds);
+        const clouds = new T.InstancedMesh(cg('ico1', () => new T.IcosahedronGeometry(1, hi ? 2 : 1)), cm, puffs.length); clouds.frustumCulled = false; S.add(clouds);
         const cloudPos = () => { puffs.forEach((p, i) => clouds.setMatrixAt(i, m4.compose(pv.set(p.x, p.y, p.z), q.identity(), sv.set(p.sx, p.sy, 2)))); clouds.instanceMatrix.needsUpdate = true; };
         cloudPos();
         /* the warm sun with a soft glow */
@@ -1922,6 +1922,13 @@
         for (let i = OFF.length - 1; i >= 0; i--) { const s = OFF[i]; s.en.step(dt); s.d.g.scale.setScalar(Math.max(.0001, s.s * Math.max(0, s.en.x))); if (s.en.x < .02 || !s.d.g.parent) OFF.splice(i, 1); }
         for (let i = FX.length - 1; i >= 0; i--) if (FX[i].f(FX[i], dt)) FX.splice(i, 1);
         for (let i = INSTS.length - 1; i >= 0; i--) syncInst(INSTS[i]);
+        /* mid tier: redraw the shadow map only while something big moves, and every 8th frame otherwise */
+        const sm = STG.renderer.shadowMap;
+        if (sm.enabled && TIER === 'mid') {
+            sm.autoUpdate = false;
+            const busy = OFF.length || SL.some(s => s.dy > 0 || s.air || Math.abs(s.en.v) + Math.abs(s.pop.v) + Math.abs(s.yo.v) + Math.abs(s.hov.v) > .03);
+            if (busy || (loop.f = (loop.f || 0) + 1) % 8 === 0) sm.needsUpdate = true;
+        }
     }
     async function open(opts) {
         if (EL || opening) return;

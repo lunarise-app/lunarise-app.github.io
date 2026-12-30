@@ -221,7 +221,7 @@ ${P} .grx-place{animation:g3grPlace 700ms 150ms cubic-bezier(.34,1.56,.64,1) bot
 .g3gr-fly{position:absolute;z-index:21;pointer-events:none;font:900 24px system-ui,sans-serif;color:#ffe08a;text-shadow:0 3px 12px rgba(0,0,0,.6),0 0 18px rgba(255,190,60,.6);font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){${P} .grx-title{animation:none}${P} .grx-scr.rev .grx-res,${P} .grx-scr.rev .grx-lr,${P} .grx-place,${P} .g3gr-rw,${P} .grx-opt.sel,${P} .grx-opt.sel::before,${P} .grx-nova{animation:none!important}}
 /* ---- round 2 ---- */
-${P} .g3i{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;flex:none}
+${P} .g3i{display:inline-block!important;width:1.15em;height:1.15em;vertical-align:-.2em;flex:none;padding:0!important;margin:0 .12em 0 0;border:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;min-height:0!important;font-size:inherit}
 ${P} .g3i svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 ${P} .g3i.gold{color:#ffcf4a}${P} .g3i.silver{color:#dfe6f2}${P} .g3i.bronze{color:#e0915a}${P} .g3i.ok{color:#fff}${P} .g3i.fire{color:#ff7a2e}
 ${P} .grx-big i .g3i,${P} .grx-pub i .g3i{width:22px;height:22px}
@@ -229,8 +229,8 @@ ${P} .grx-opt.dim,${P} .grx-opt.gone{opacity:1;filter:none;transform:translateY(
 ${P} .grx-opt.dim .t,${P} .grx-opt.gone .t,${P} .grx-opt.dim .c,${P} .grx-opt.gone .c{color:#aab4cc;text-shadow:none}
 ${P} .grx-opt.dim .l,${P} .grx-opt.gone .l{filter:saturate(.35) brightness(.8)}
 ${P} .grx-opt .l::after{width:19px;height:19px;font-size:11px}
-${P} .grx-res.bad span,${P} .grx-res.sh span{font-size:15px;font-weight:700;opacity:1}
-${P} .grx-res.bad span::before{content:'Answer: ';font-weight:600;opacity:.85}
+${P} .grx-res.bad span:not(.g3i),${P} .grx-res.sh span:not(.g3i){font-size:15px;font-weight:700;opacity:1}
+${P} .grx-res.bad span:not(.g3i)::before{content:'Answer: ';font-weight:600;opacity:.85}
 ${P} .grx-side{overflow:hidden;border-radius:16px;position:relative}
 ${P} .grx-side .grx-lr{position:relative;background:rgba(12,16,32,.96)}
 ${P} .grx-side .grx-lr.me{z-index:2;background:rgb(84,52,16);box-shadow:0 8px 22px rgba(0,0,0,.45)}
@@ -260,7 +260,7 @@ ${P}.gr3 .grx-scr.center:has(.grx-place)>.grx-row{animation:g3grUp 420ms 1900ms 
 }
 @media (min-width:1180px){
  ${P} .grx-scr.q.rev.play{display:flex;flex-direction:column;max-width:760px}
- ${P} .grx-scr.q.rev.play>.grx-side{position:fixed;top:18px;right:16px;width:250px;margin:0;z-index:3}
+ ${P} .grx-scr.q.rev.play>.grx-side{position:fixed;top:76px;right:16px;width:250px;margin:0;z-index:3}
  ${P} .grx-scr.q.rev.play>.grx-res{order:1;align-self:center;margin:0 0 12px}
  ${P} .grx-scr.q.rev.play>.grx-opts{order:2}
  ${P} .grx-scr.q.rev.play .grx-pu{display:none}
@@ -466,17 +466,19 @@ gl_FragColor=vec4(vec3(.45,.85,1.)*a*vC.r+vec3(1.)*fr*vC.g,1.);}`;
         const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t;
     }
     /* name tag: colour dot, rank, name; redrawn into the ship's own canvas (no texture churn) */
-    function drawLabel(c, text, me, colr, rank) {
+    const TYPE_IC = { planet: 'planet', star: 'star', ship: 'rocket', meteor: 'comet' }, P2D = {};
+    function drawLabel(c, type, text, me, colr, rank) {
         const g = c.getContext('2d'), Hh = c.height, F = 'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif'; g.clearRect(0, 0, c.width, Hh);
         const rk = rank ? '#' + rank : ''; g.font = '800 34px ' + F; const rw = rk ? g.measureText(rk).width + 12 : 0;
-        g.font = '700 40px ' + F; let s = text; while (g.measureText(s).width > 340 && s.length > 3) s = s.slice(0, -2) + '…';
-        const tw = Math.min(c.width - 8, g.measureText(s).width + 74 + rw), x0 = (c.width - tw) / 2, y0 = 8, hh = Hh - 16;
+        g.font = '700 40px ' + F; let s = text; while (g.measureText(s).width > 300 && s.length > 3) s = s.slice(0, -2) + '…';
+        const tw = Math.min(c.width - 8, g.measureText(s).width + 118 + rw), x0 = (c.width - tw) / 2, y0 = 8, hh = Hh - 16;
         g.beginPath(); if (g.roundRect) g.roundRect(x0, y0, tw, hh, hh / 2); else g.rect(x0, y0, tw, hh);
-        g.fillStyle = me ? 'rgba(56,30,4,.88)' : 'rgba(8,11,26,.8)'; g.fill(); g.lineWidth = 3; g.strokeStyle = me ? '#ffd27a' : 'rgba(255,255,255,.2)'; g.stroke();
+        g.fillStyle = me ? 'rgba(56,30,4,.9)' : 'rgba(8,11,26,.84)'; g.fill(); g.lineWidth = 3; g.strokeStyle = me ? '#ffd27a' : 'rgba(255,255,255,.22)'; g.stroke();
         g.beginPath(); g.arc(x0 + 32, Hh / 2, 11, 0, 7); g.fillStyle = colr; g.fill(); g.lineWidth = 3; g.strokeStyle = 'rgba(255,255,255,.85)'; g.stroke();
         g.textBaseline = 'middle'; g.textAlign = 'left';
         if (rk) { g.font = '800 34px ' + F; g.fillStyle = me ? '#ffcf73' : '#9fb4dc'; g.fillText(rk, x0 + 54, Hh / 2 + 1); }
-        g.font = '700 40px ' + F; g.fillStyle = me ? '#ffe9bd' : '#f1f4ff'; g.fillText(s, x0 + 54 + rw, Hh / 2 + 1);
+        const nm = TYPE_IC[type] || 'rocket'; if (W.Path2D) { const p = P2D[nm] || (P2D[nm] = new Path2D(IC[nm])); g.save(); g.translate(x0 + 56 + rw, Hh / 2 - 17); g.scale(34 / 24, 34 / 24); g.lineWidth = 2.2; g.lineCap = g.lineJoin = 'round'; g.strokeStyle = me ? '#ffd27a' : '#cfe0ff'; g.stroke(p); g.restore(); }
+        g.font = '700 40px ' + F; g.fillStyle = me ? '#ffe9bd' : '#f1f4ff'; g.fillText(s, x0 + 100 + rw, Hh / 2 + 1);
     }
     function numAtlas(T) {
         const c = D.createElement('canvas'); c.width = 1024; c.height = 512; const g = c.getContext('2d');
@@ -584,10 +586,12 @@ gl_FragColor=vec4(vec3(.45,.85,1.)*a*vC.r+vec3(1.)*fr*vC.g,1.);}`;
             const flares = FLR.map((f) => { const sp2 = new T.Sprite(new T.SpriteMaterial({ map: f[2], color: f[3], blending: T.AdditiveBlending, transparent: true, depthWrite: false, depthTest: false, toneMapped: false })); sp2.renderOrder = 9; sp2.userData.f = f; sp2.visible = false; scene.add(sp2); return sp2; });
             const streak = new T.Sprite(new T.SpriteMaterial({ map: flTex, color: '#ffd9a8', blending: T.AdditiveBlending, transparent: true, depthWrite: false, depthTest: false, toneMapped: false })); streak.renderOrder = 9; scene.add(streak);
             /* asteroid field + a beacon station beside the course */
-            const NA = low ? 26 : 72, rockG = new T.IcosahedronGeometry(1, 1);
-            { const P = rockG.attributes.position; for (let k = 0; k < P.count; k++) { v0.fromBufferAttribute(P, k); const n = 1 + .28 * Math.sin(v0.x * 3.1 + v0.y * 1.7) * Math.cos(v0.z * 2.3 - v0.x) + .12 * Math.sin(v0.y * 7.3); v0.multiplyScalar(n); P.setXYZ(k, v0.x, v0.y * .8, v0.z); } rockG.computeVertexNormals(); }
-            const rocks = new T.InstancedMesh(rockG, new T.MeshStandardMaterial({ color: '#7b7680', roughness: .92, metalness: .05, flatShading: true }), NA); rocks.frustumCulled = false; scene.add(rocks);
-            const rockD = Array.from({ length: NA }, (_, k) => ({ sd: k % 2 ? 1 : -1, off: 5 + Math.pow(Math.random(), 1.6) * 46, y: -7 + Math.random() * 16, z: 30 - Math.random() * (L + 140), s: .35 + Math.pow(Math.random(), 2.2) * 3.2, ax: Math.random() * 6, ay: Math.random() * 6, w: (Math.random() - .5) * .5 }));
+            const rockM = new T.MeshStandardMaterial({ color: '#8a8290', roughness: .95, metalness: .04, flatShading: !!low });
+            G3.pbr(T, 'concrete', { repeat: [2, 1] }).then((px) => { if (!px || !alive) return; rockM.map = px.map; rockM.normalMap = px.normalMap || null; rockM.normalScale.set(2, 2); rockM.color.set('#b3a9b8'); rockM.needsUpdate = true; disposeList.push(...Object.values(px)); }).catch(() => { });
+            const NA = low ? 18 : 56, rockG = new T.IcosahedronGeometry(1, low ? 1 : 3);
+            { const P = rockG.attributes.position; for (let k = 0; k < P.count; k++) { v0.fromBufferAttribute(P, k); const n = 1 + .26 * Math.sin(v0.x * 3.1 + v0.y * 1.7) * Math.cos(v0.z * 2.3 - v0.x) + .1 * Math.sin(v0.y * 7.3 + v0.z * 4.1) + .05 * Math.sin(v0.x * 13. + v0.z * 11.); v0.multiplyScalar(n); P.setXYZ(k, v0.x, v0.y * .8, v0.z); } rockG.computeVertexNormals(); }
+            const rocks = new T.InstancedMesh(rockG, rockM, NA); rocks.frustumCulled = false; scene.add(rocks);
+            const rockD = Array.from({ length: NA }, (_, k) => ({ sd: k % 2 ? 1 : -1, off: 7 + Math.pow(Math.random(), 1.4) * 46, y: -8 + Math.random() * 15, z: -10 - Math.random() * (L + 120), s: .3 + Math.pow(Math.random(), 2.4) * 1.9, ax: Math.random() * 6, ay: Math.random() * 6, w: (Math.random() - .5) * .5 }));
             const beacon = new T.Group(); scene.add(beacon);
             { const mm = new T.MeshPhysicalMaterial({ color: '#c9d2e6', metalness: 1, roughness: .28, clearcoat: 1 });
                 const mast = new T.Mesh(new T.CylinderGeometry(.18, .32, 9, 16), mm); mast.position.y = 1.5; beacon.add(mast);
@@ -701,7 +705,7 @@ gl_FragColor=vec4(vec3(.45,.85,1.)*a*vC.r+vec3(1.)*fr*vC.g,1.);}`;
 
             /* podium */
             const pod = new T.Group(); pod.position.set(0, -.6, PZ); pod.visible = false; scene.add(pod);
-            const PH = [2.2, 1.5, 1.0], PX = [0, -3.05, 3.05], PCOL = ['#ffcf5a', '#dfe6f2', '#e0915a'];
+            const PSC = .85, PH = [2.2, 1.5, 1.0], PX = [0, -3.05, 3.05], PCOL = ['#ffcf5a', '#dfe6f2', '#e0915a'];
             const pedestals = PH.map((h, i) => {
                 const m = new T.Mesh(T.RoundedBoxGeometry ? new T.RoundedBoxGeometry(2.8, h, 2.5, 4, .14) : new T.BoxGeometry(2.8, h, 2.5), new T.MeshPhysicalMaterial({ color: PCOL[i], metalness: 1, roughness: .2, clearcoat: 1, clearcoatRoughness: .08 }));
                 m.geometry.translate(0, h / 2, 0);
@@ -729,7 +733,7 @@ gl_FragColor=vec4(vec3(.45,.85,1.)*a*vC.r+vec3(1.)*fr*vC.g,1.);}`;
             const ships = new Map(); let seen = 0, list = [], meId = '', nq = 10, lay = { ln: 1, sp: 3, sc: 1, decks: 1 };
             let ui = 'home', goldF = false, region = { s: .2, e: .66 }, lastRev = -1, lastQ = -1, endShown = false, podIds = [], tNow = 0, travel = 0, boostAmt = 0, measureT = 0, focusX = 0, focusY = 0, demo = false, endT = 0, orbit = 0, myOk = 0, lastDomRev = -1, endDom = false, prevRank = new Map(), prevScore = new Map(), meZ = 0, lastMeZ = 0, edgeOn = false;
             const top3 = ['', '', ''], rankArr = [], isTop = (id) => id === top3[0] || id === top3[1] || id === top3[2];
-            const fadeS = G3.spring(1, { k: 40, c: 12 });
+            const fadeS = G3.spring(1, { k: 40, c: 12 }), stp = (sp, d) => { const n = Math.min(4, Math.ceil(d * 30 - 1e-6)) || 1; let v = sp.x; for (let k = 0; k < n; k++) v = sp.step(d / n); return v; }; let shipCorr = 0, hudB = 0, goldWas = false, hidAt = 0;
             const gold = G3.spring(0, { k: 30, c: 11 }), fovS = G3.spring(58, { k: 90, c: 13 }), offX = G3.spring(0, 'gentle'), offY = G3.spring(0, { k: 60, c: 16 });
             offX.c = 16;
             const camP = { x: G3.spring(0, { k: 22, c: 9.5 }), y: G3.spring(3, { k: 22, c: 9.5 }), z: G3.spring(9, { k: 22, c: 9.5 }) };
@@ -737,10 +741,27 @@ gl_FragColor=vec4(vec3(.45,.85,1.)*a*vC.r+vec3(1.)*fr*vC.g,1.);}`;
             const podS = G3.spring(0, { k: 70, c: 12 });
             const RCC = RC.map((c) => new T.Color(c)), RCH = RC.map((c) => new T.Color(1, 1, 1).lerp(new T.Color(c), .28)), CG = new T.Color(1, .8, .35), CRD = new T.Color(1, .25, .3), c2 = new T.Color();
             const v1 = new T.Vector3(), v2 = new T.Vector3(), vS = new T.Vector3(), q = new T.Quaternion(), eu = new T.Euler(), m4 = new T.Matrix4(), m5 = new T.Matrix4(), col = new T.Color(), vLook = new T.Vector3();
-            const labH = () => 26 / Math.max(300, st.h) * 2 * Math.tan(fovS.x * Math.PI / 360), c3 = new T.Color();
+            const labH = () => (st.w > 860 ? 34 : 28) / Math.max(300, st.h) * 2 * Math.tan(fovS.x * Math.PI / 360), c3 = new T.Color();
             /* DOM feedback layers on the overlay */
             const mkEl = (cls) => { const e = D.createElement('div'); e.className = cls; host.appendChild(e); return e; };
-            const edgeEl = mkEl('g3gr-edge'), flashEl = mkEl('g3gr-flash'), streakEl = mkEl('g3gr-streak');
+            const edgeEl = mkEl('g3gr-edge'), flashEl = mkEl('g3gr-flash'), streakEl = mkEl('g3gr-streak'), srEl = mkEl('g3gr-sr'); srEl.setAttribute('role', 'status'); srEl.setAttribute('aria-live', 'polite');
+            /* every gr-js render: swap emoji for icons, mark the chosen answer, start the reveal choreography before first paint */
+            const mo = new MutationObserver(() => {
+                const root = D.getElementById('gr-ui'); if (!root || !alive) return;
+                mo.disconnect();
+                try {
+                    deEmoji(root);
+                    root.querySelectorAll('.grx-opts .grx-opt').forEach((b) => b.setAttribute('aria-pressed', b.classList.contains('sel') ? 'true' : 'false'));
+                    root.querySelectorAll('.grx-lr em').forEach((e) => { if (!e.getAttribute('aria-label')) e.setAttribute('aria-label', 'team ' + (e.textContent.replace('●', '').trim() || 'colour')); });
+                    const R2 = GRS(); if (R2 && R2.rev && R2.rev.i !== lastDomRev && /^(hrev|prev)$/.test(R2.ui) && root.querySelector('.grx-scr.rev')) { lastDomRev = R2.rev.i; domReveal(R2); }
+                } catch (e) { }
+                mo.observe(host, { childList: true, subtree: true });
+            });
+            mo.observe(host, { childList: true, subtree: true });
+            { const r0 = D.getElementById('gr-ui'); if (r0) deEmoji(r0); }
+            /* solo: a hidden tab does not eat the answer time */
+            const onVis = () => { const G = GRS(); if (!G || !G.solo) return; if (D.hidden) hidAt = Date.now(); else if (hidAt) { if (G.ui === 'pq' && G.tEnd) G.tEnd += Date.now() - hidAt; hidAt = 0; } };
+            D.addEventListener('visibilitychange', onVis);
 
             function mkShip(p) {
                 const s = { id: p.id, idx: seen++, name: '', type: '', c: 0, score: 0, born: tNow,
@@ -749,14 +770,14 @@ gl_FragColor=vec4(vec3(.45,.85,1.)*a*vC.r+vec3(1.)*fr*vC.g,1.);}`;
                 s.z.set(4); return s;
             }
             function setLabel(s) {
-                const key = (ICO[s.type] || '🚀') + ' ' + s.name + '|' + (s.id === meId ? 1 : 0) + '|' + s.rank + '|' + s.c;
+                const key = s.type + ' ' + s.name + '|' + (s.id === meId ? 1 : 0) + '|' + s.rank + '|' + s.c;
                 if (s.labKey === key) return; s.labKey = key;
                 if (!s.label) {
                     s.lc = D.createElement('canvas'); s.lc.width = 512; s.lc.height = 80;
                     const tx = new T.CanvasTexture(s.lc); tx.colorSpace = T.SRGBColorSpace; tx.anisotropy = 4;
                     s.label = new T.Sprite(new T.SpriteMaterial({ map: tx, transparent: true, depthWrite: false, depthTest: true, sizeAttenuation: false, toneMapped: false })); s.label.renderOrder = 8; s.label.center.set(.5, 0); scene.add(s.label);
                 }
-                drawLabel(s.lc, (ICO[s.type] || '🚀') + ' ' + s.name, s.id === meId, RC[s.c % 8], demo ? 0 : s.rank); s.label.material.map.needsUpdate = true;
+                drawLabel(s.lc, s.type, s.name, s.id === meId, RC[s.c % 8], demo ? 0 : s.rank); s.label.material.map.needsUpdate = true;
             }
             function dropShip(s) { if (s.label) { scene.remove(s.label); if (s.label.material.map) s.label.material.map.dispose(); s.label.material.dispose(); s.label = null; } ships.delete(s.id); }
             function layout() {
@@ -812,14 +833,15 @@ gl_FragColor=vec4(vec3(.45,.85,1.)*a*vC.r+vec3(1.)*fr*vC.g,1.);}`;
                     const n = row.querySelector('.n'), sEl = row.querySelector('.s'); if (!n || !sEl) return;
                     const name = n.textContent.trim(), now = parseInt(sEl.textContent.replace(/[^0-9]/g, ''), 10) || 0, was = prevScore.has(name) ? prevScore.get(name) : 0, pk = prevRank.get(name);
                     if (k === 0) rowH = row.getBoundingClientRect().height + 6 || 42;
-                    if (!RED) { countUp(sEl, was, now, 600, 260 + k * 40); if (pk != null && pk !== k) row.animate([{ transform: `translateY(${(pk - k) * rowH}px)` }, { transform: 'none' }], { duration: 560, delay: 260 + k * 40, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' }); }
+                    if (!RED) { sEl.textContent = was.toLocaleString('en-US'); countUp(sEl, was, now, 600, 260 + k * 40); if (pk != null && pk !== k && row.offsetParent) { const kEl = row.querySelector('.k'), kNow = kEl && kEl.textContent; if (kEl) kEl.textContent = String(pk + 1); const d = clamp(pk - k, -3, 3); const an = row.animate([{ transform: `translateY(${d * rowH}px)` }, { transform: 'none' }], { duration: 560, delay: 260 + k * 40, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' }); an.onfinish = () => { if (kEl) kEl.textContent = kNow; }; } }
                     nr.set(name, k); ns.set(name, now);
                 });
                 if (nr.size) { prevRank = nr; prevScore = ns; }
                 const r = R2.rev && R2.rev.res && R2.rev.res[meId];
+                if (r) srEl.textContent = r[0] ? 'Correct, plus ' + r[1] + ' points' : r[1] ? 'Wrong, the shield saved ' + r[1] + ' points' : 'Wrong answer';
                 if (r) {
                     const stk = r[0] ? (r[2] | 0) : (r[4] === 'sh' && r[1] > 0 ? (r[2] | 0) : 0);
-                    if (stk > 1) { streakEl.textContent = '🔥 ' + stk; streakEl.classList.add('on'); } else streakEl.classList.remove('on');
+                    if (stk > 1) { streakEl.innerHTML = svgI('fire') + ' ' + stk + ' in a row'; streakEl.classList.add('on'); } else streakEl.classList.remove('on');
                 }
             }
             function domEnd(R2) {
@@ -827,10 +849,11 @@ gl_FragColor=vec4(vec3(.45,.85,1.)*a*vC.r+vec3(1.)*fr*vC.g,1.);}`;
                 const row = R2.end && R2.end.rows && R2.end.rows.find((x) => x[0] === meId); if (!row) return true;
                 const pl = row[6], win = pl <= 3, stars = pl === 1 ? 3 : win ? 2 : myOk > 0 ? 1 : 0, val = win ? (row[7] | 0) : (row[5] | 0), acc = Math.round(myOk / Math.max(1, nq) * 100);
                 const card = D.createElement('div'); card.className = 'g3gr-rw';
-                card.innerHTML = `<div class="g3gr-st">${[0, 1, 2].map((k) => `<i class="${k < stars ? 'on' : ''}" style="animation-delay:${520 + k * 200}ms"></i>`).join('')}</div><div class="row"><div class="ic">${win ? '🪙' : '🚀'}</div><div class="tx"><b class="g3gr-xp">0</b><small>${win ? 'XP added to your profile' : 'race score'} · ${myOk}/${nq} correct</small><div class="bar"><u></u></div></div><span class="g3gr-lv">${acc}%</span></div>`;
+                let lvl = 1, lp = 0; try { const xp = +((W.state && state.user && state.user.gamePts) || 0); lvl = Math.floor(Math.sqrt(xp / 40)) + 1; const a = 40 * (lvl - 1) * (lvl - 1), b = 40 * lvl * lvl; lp = clamp((xp - a) / (b - a), .03, 1); } catch (e) { }
+                card.innerHTML = `<div class="g3gr-st">${[0, 1, 2].map((k) => `<i class="${k < stars ? 'on' : ''}" style="animation-delay:${520 + k * 200}ms"></i>`).join('')}</div><div class="row"><div class="ic">${svgI(win ? 'coin' : 'rocket')}</div><div class="tx"><b>${win ? '+' : ''}<span class="g3gr-xp">0</span>${win ? ' XP' : ''}</b><small>${myOk} of ${nq} correct${win ? '' : ' · score'}</small></div></div><div class="g3gr-lvrow"><span class="g3gr-lv">Level ${lvl}</span><div class="bar"><u></u></div></div>`;
                 const anchor = scr.querySelector('.grx-hint') || scr.querySelector('.grx-sub'); if (anchor) anchor.after(card); else scr.appendChild(card);
                 countUp(card.querySelector('.g3gr-xp'), 0, val, 900, 700);
-                setTimeout(() => { const u = card.querySelector('.bar u'); if (u) u.style.transform = 'scaleX(' + clamp(myOk / Math.max(1, nq), .02, 1) + ')'; }, 750);
+                setTimeout(() => { const u = card.querySelector('.bar u'); if (u) u.style.transform = 'scaleX(' + lp + ')'; }, 750);
                 [0, 1, 2].forEach((k) => { if (k < stars) setTimeout(() => { if (alive) G3.sfx.pop(); }, 520 + k * 200); });
                 if (win && !RED) {
                     const pr = scr.querySelector('.grx-place').getBoundingClientRect(), ic = card.querySelector('.ic'), h0 = hb();
@@ -858,7 +881,7 @@ gl_FragColor=vec4(vec3(.45,.85,1.)*a*vC.r+vec3(1.)*fr*vC.g,1.);}`;
                             if (p) setTimeout(() => { if (!alive) return; const t = tgt(); flyTo('+' + r[1], p.x, p.y - 14, t, () => { const t2 = tgt(); if (t2 && t2.classList) { t2.classList.remove('bump'); void t2.offsetWidth; t2.classList.add('bump'); } }); }, 180);
                             G3.sfx.ok();
                         } else {
-                            if (p) G3.ui.float(host, p.x, p.y - 10, r[1] ? '🛡️ +' + r[1] : r[3] < 0 ? 'Too slow' : 'Stalled', r[1] ? '#8fd3ff' : '#ff9aac');
+                            if (p) G3.ui.float(host, p.x, p.y - 64, r[1] ? 'Shield +' + r[1] : r[3] < 0 ? 'Too slow' : 'Stalled', r[1] ? '#8fd3ff' : '#ff9aac');
                             if (!r[1]) { st.shake(.2); G3.sfx.thud(); G3.buzz([30, 40, 30]); flashRed(); } else st.shake(.06);
                         }
                     }
@@ -885,9 +908,12 @@ gl_FragColor=vec4(vec3(.45,.85,1.)*a*vC.r+vec3(1.)*fr*vC.g,1.);}`;
                 const isQ = /^(hq|pq|hrev|prev)$/.test(ui), isEnd = ui === 'pend' || ui === 'hend';
                 gold.to(goldF ? 1 : 0); U.gold.value = gold.step(dt);
                 if (st.bloom) { st.bloom.strength = .3 - .1 * U.gold.value; st.bloom.threshold = .95; }
+                railM.emissive.setRGB(.55 * U.gold.value, .32 * U.gold.value, .05 * U.gold.value); gMetal.material.emissive.setRGB(.4 * U.gold.value, .24 * U.gold.value, .04 * U.gold.value);
+                if (goldF && !goldWas && /^(hq|pq)$/.test(ui)) { const nv = mkEl('g3gr-nova'); setTimeout(() => nv.remove(), 800); G3.sfx.whoosh(); setTimeout(() => { if (alive) G3.sfx.coin(); }, 260); }
+                goldWas = goldF && /^(hq|pq|hrev|prev)$/.test(ui);
                 const menu = /^(home|setup|join|wait|hlobby|plobby)$/.test(ui);
                 fadeS.to(menu ? .3 : 1); U.fade.value = fadeS.step(dt);
-                for (let k = 0; k < 4; k++) { gFlash[k] *= Math.pow(.08, dt); const f = .55 + gFlash[k] * 2.5; c3.setRGB((.37 + .63 * U.gold.value) * f, (.72 + .1 * U.gold.value) * f, (1 - .7 * U.gold.value) * f); gates.setColorAt(k, c3); gNum[k].material.opacity = .85 + gFlash[k] * .15; gNum[k].scale.setScalar(1.1 + gFlash[k] * .6); }
+                for (let k = 0; k < 4; k++) { gFlash[k] *= Math.pow(.08, dt); const f = .55 + gFlash[k] * 2.5; c3.setRGB((.37 + .63 * U.gold.value) * f, (.72 + .1 * U.gold.value) * f, (1 - .7 * U.gold.value) * f); gates.setColorAt(k, c3); v2.copy(gNum[k].position).project(cam); const gy = (-v2.y * .5 + .5) * st.h; gNum[k].material.opacity = (v2.z < 1 && gy > hudB + 10 ? .85 : 0) + gFlash[k] * .15 * (gy > hudB ? 1 : 0); gNum[k].scale.setScalar(1.1 + gFlash[k] * .6); }
                 gates.instanceColor.needsUpdate = true;
                 /* timer edge glow in the last 3 s */
                 const left = R2 && R2.tEnd ? (R2.tEnd - Date.now()) / 1000 : 99, eo = ui === 'pq' && R2 && R2.ans < 0 && left <= 3 && left > 0;
@@ -896,7 +922,7 @@ gl_FragColor=vec4(vec3(.45,.85,1.)*a*vC.r+vec3(1.)*fr*vC.g,1.);}`;
 
                 /* game events from gr-js state */
                 if (R2) {
-                    if (R2.q && R2.q.i !== lastQ && /^(hq|pq)$/.test(ui)) { lastQ = R2.q.i; onQuestion(R2); }
+                    if (R2.q && R2.q.i !== lastQ && /^(hq|pq)$/.test(ui)) { lastQ = R2.q.i; onQuestion(R2); if (R2.q.i === 0) { measureT = 0; api._snap = 3; } }
                     if (R2.rev && R2.rev.i !== lastRev && /^(hrev|prev)$/.test(ui)) { lastRev = R2.rev.i; onReveal(R2.rev); }
                     if (R2.rev && R2.rev.i !== lastDomRev && /^(hrev|prev)$/.test(ui) && D.querySelector('#gr-ui .grx-scr.rev')) { lastDomRev = R2.rev.i; domReveal(R2); }
                     if (isEnd && endShown && !endDom) endDom = domEnd(R2);
@@ -927,20 +953,22 @@ gl_FragColor=vec4(vec3(.45,.85,1.)*a*vC.r+vec3(1.)*fr*vC.g,1.);}`;
                     if (s.id === meId) me = s;
                     let tx = s.lx || 0, ty = s.ly || 0, tz = -clamp(s.score / (Math.max(1, nq) * 1050), 0, 1) * L;
                     const pi = endShown ? podIds.indexOf(s.id) : -1;
-                    if (pi >= 0) { tx = PX[pi]; ty = PH[pi] - .6 + .72; tz = PZ; if (!s.podIn) { s.podIn = 1; s.landed = 0; s.x.set(tx); s.z.set(tz); s.y.set(ty + 5 + pi); s.y.v = 0; } }
+                    if (pi >= 0) { tx = PX[pi]; ty = -.6 + PH[pi] * ps + .15 * PSC + .01; tz = PZ; const dl = .7 + (2 - pi) * .25; if (!s.podIn) { s.podIn = 1; s.landed = 0; s.x.set(tx); s.z.set(tz); } if (endT < dl) { ty = PH[pi] + 9; s.y.set(ty); s.y.v = 0; } else if (s.podIn === 1) { s.podIn = 2; s.vy = -3; } }
                     else if (endShown) { tz = Math.min(tz, -L * .2); }
-                    if (demo) { tx = (s.idx % 3 - 1) * 2.8; tz = (s.idx % 3 === 1 ? -1.6 : 0); ty = Math.sin(tNow * .7 + s.idx) * .25; }
+                    if (demo) { tx = (s.idx % 3 - 1) * 2.8; tz = (s.idx % 3 === 1 ? -1.6 : 0); ty = Math.sin(tNow * .7 + s.idx) * .25; if (ui === 'home') { if (s.idx) { tz = -60; ty = -30; } else { tx = 0; tz = 0; ty = .3 + Math.sin(tNow * .9) * .15; s.bank = Math.sin(tNow * .5) * .35; } } }
                     s.x.to(tx); s.y.to(ty); s.z.to(tz);
-                    const x = s.x.step(dt), y = s.y.step(dt); let z = s.z.step(dt) + s.kick.step(dt);
+                    if (pi >= 0 && s.podIn === 2 && !s.landed) { s.vy -= 34 * dt; s.y.set(Math.max(ty, s.y.x + s.vy * dt)); s.y.v = 0; }
+                    const x = stp(s.x, dt), y = stp(s.y, dt); let z = stp(s.z, dt) + s.kick.step(dt);
                     s.kick.to(0);
                     /* never let a rival sit between my camera and my ship */
                     if (follow && s.id !== meId) z = Math.min(z, meZ + .4 + Math.abs(x - (me ? me.px : 0)) * .25);
-                    if (pi >= 0 && !s.landed && s.y.x - ty < .06 && s.y.v <= 0) { s.landed = 1; s.sq = 1; emit(smoke, v1.set(x, PH[pi] - .58, PZ), 26, { col: c3.setRGB(.75, .7, .62), speed: 2.6, ring: 1, life: 1.1, size: .35, grow: 2 }); G3.sfx.thud(); }
+                    if (pi >= 0 && s.podIn === 2 && !s.landed && s.y.x - ty < .01) { s.landed = 1; s.sq = .9; st.shake(.05); emit(smoke, v1.set(x, PH[pi] - .58, PZ + .4), 26, { col: c3.setRGB(.75, .7, .62), speed: 2.6, ring: 1, life: 1.1, size: .35, grow: 2 }); G3.sfx.thud(); }
                     s.sq *= Math.pow(.02, dt);
                     const vx = (x - s.lastX) / Math.max(dt, 1e-3); s.lastX = x; s.bank += (clamp(-vx * .25, -.7, .7) - s.bank) * Math.min(1, dt * 6);
                     s.thrust += (0 - s.thrust) * Math.min(1, dt * 1.6); s.wob *= Math.pow(.18, dt); s.red *= Math.pow(.2, dt); s.shFlash *= Math.pow(.1, dt); s.shock = Math.max(0, s.shock - dt * 2.2);
                     if (s.spin > 0) { s.spin = Math.max(0, s.spin - dt * 1.4); }
-                    const age = clamp((tNow - s.born) * 1.6, 0, 1), sc = lay.sc * (pi >= 0 ? 1.1 : 1) * G3.ease.back(age);
+                    const age = clamp((tNow - s.born) * 1.6, 0, 1), sc = (pi >= 0 ? PSC : lay.sc * (demo && ui === 'home' ? (s.idx ? .0001 : 1.25) : 1)) * G3.ease.back(age);
+                    if (s.landed) s.y.set(Math.max(s.y.x, ty));
                     const bob = Math.sin(tNow * 1.4 + s.ph) * .09 * (RED ? .3 : 1), spinA = s.spin > 0 ? (1 - G3.ease.out(1 - s.spin)) * 0 + Math.sin((1 - s.spin) * Math.PI) * 2.4 : 0;
                     const r = s.roll.step(dt) + s.bank + Math.sin(tNow * .9 + s.ph) * .05 + Math.sin(tNow * 24) * s.wob * .45 + spinA;
                     s.roll.to(0);
@@ -953,7 +981,7 @@ gl_FragColor=vec4(vec3(.45,.85,1.)*a*vC.r+vec3(1.)*fr*vC.g,1.);}`;
                     iHull.setColorAt(i, RCH[s.c % 8]); iAcc.setColorAt(i, RCC[s.c % 8]);
                     if (cellA.array[i] !== s.idx % 32) { cellA.array[i] = s.idx % 32; cellA.needsUpdate = true; }
                     const blink = ((tNow * 1.2 + s.ph) % 1) < .1 ? .95 : .18; iNav.setColorAt(i, c3.setScalar(blink));
-                    if (pi === 0) { crown.visible = true; crown.position.set(x, s.py + .62 * sc, z); crown.rotation.set(-.12, tNow * 1.2, 0); crown.scale.setScalar(sc * Math.min(1, ps)); }
+                    if (pi === 0) { crown.visible = true; crown.position.set(x, s.py + .34 * sc, z - .35 * sc); crown.rotation.set(-.12, tNow * 1.2, 0); crown.scale.setScalar(sc * Math.min(1, ps)); }
                     /* engine: nozzle glow, flame cone, long trail, shock ring */
                     const flick = s.thrust < 0 ? (Math.sin(tNow * 47 + s.ph) > 0 ? .25 : .9) : 1;
                     const thr = clamp(.75 + s.thrust * .6, .15, 2.6) * flick * (isEnd && pi < 0 ? .7 : 1);
@@ -978,10 +1006,11 @@ gl_FragColor=vec4(vec3(.45,.85,1.)*a*vC.r+vec3(1.)*fr*vC.g,1.);}`;
                     if (s.thrust < -.3 && Math.random() < dt * 14) emit(smoke, v1.set(x, s.py + .05, z + .9 * sc), 1, { col: c3.setRGB(.2, .2, .24), speed: .4, vz: 2, up: .4, life: 1.2, size: .35, grow: 2 });
                     /* label */
                     if (s.label) {
-                        const vis = !demo && (endShown ? pi >= 0 : (showAll || s.id === meId || isTop(s.id)));
+                        let vis = !demo && (endShown ? pi >= 0 : (showAll || s.id === meId || isTop(s.id)));
+                        if (vis && pi < 0) { v2.set(x, s.py + .62 * sc + .25, z).project(cam); const sx2 = (v2.x * .5 + .5) * st.w, sy2 = (-v2.y * .5 + .5) * st.h; if (sx2 < st.w * .07 || sx2 > st.w * .93 || sy2 < hudB) vis = false; }
                         const dc = cam.position.distanceTo(v1.set(x, s.py, z)), op = clamp((dc - 2.2) / 2.5, 0, 1);
                         s.label.visible = vis && age > .5 && op > .02;
-                        if (s.label.visible) { s.label.position.set(x, s.py + .62 * sc + .25 + (pi === 0 ? .55 * sc : 0), z); s.label.scale.set(lh * 6.4, lh, 1); s.label.material.opacity = op; }
+                        if (s.label.visible) { s.label.position.set(x, s.py + (pi === 0 ? 1.0 : .62) * sc + .25, z); const lk = pi >= 0 && st.w < 640 ? .8 : 1; s.label.scale.set(lh * 6.4 * lk, lh * lk, 1); s.label.material.opacity = op; }
                     }
                     i++;
                 });
@@ -1010,7 +1039,8 @@ gl_FragColor=vec4(vec3(.45,.85,1.)*a*vC.r+vec3(1.)*fr*vC.g,1.);}`;
                     cx = Math.sin(a) * rad; cy = 4.4; cz = PZ + Math.cos(a) * rad; lx = 0; ly = 2.3; lz = PZ;
                 } else if (demo || !N) {
                     orbit += dt * (RED ? .03 : .09);
-                    const rd = st.w / Math.max(1, st.h) < .8 ? 14 : 10; cx = Math.sin(orbit) * rd; cy = 2.6 + Math.sin(orbit * .7) * .6; cz = Math.cos(orbit) * rd - .6; lx = 0; ly = .3; lz = -.6;
+                    if (ui === 'home') { const a = -2.2 + Math.sin(orbit * .8) * .25, rd = st.w / Math.max(1, st.h) < .8 ? 11.5 : 7.5; cx = Math.sin(a) * rd; cy = 2.2; cz = Math.cos(a) * rd; lx = 0; ly = .25; lz = 0; }
+                    else { const rd = st.w / Math.max(1, st.h) < .8 ? 14 : 10; cx = Math.sin(orbit) * rd; cy = 2.6 + Math.sin(orbit * .7) * .6; cz = Math.cos(orbit) * rd - .6; lx = 0; ly = .3; lz = -.6; }
                 } else if (me) {
                     fx = me.px; fy = me.py; fz = me.pz;
                     const port = st.w / Math.max(1, st.h) < .8 ? 1.22 : 1, back = (7.4 + (lay.decks - 1) * 1.4) * port, up = (2.7 + (lay.decks - 1) * .8) * port;
@@ -1023,7 +1053,8 @@ gl_FragColor=vec4(vec3(.45,.85,1.)*a*vC.r+vec3(1.)*fr*vC.g,1.);}`;
                     cx = 0; cy = 3.5 + w * .42; cz = fz + 7 + w * .95; lx = 0; ly = 0; lz = fz - 8;
                 }
                 camP.x.to(cx); camP.y.to(cy); camP.z.to(cz); camL.x.to(lx); camL.y.to(ly); camL.z.to(lz);
-                cam.position.set(camP.x.step(dt), camP.y.step(dt), camP.z.step(dt)); vLook.set(camL.x.step(dt), camL.y.step(dt), camL.z.step(dt));
+                if (!api._cs) { api._cs = 1; camP.x.set(cx); camP.y.set(cy); camP.z.set(cz); camL.x.set(lx); camL.y.set(ly); camL.z.set(lz); }
+                cam.position.set(stp(camP.x, dt), stp(camP.y, dt), stp(camP.z, dt)); vLook.set(stp(camL.x, dt), stp(camL.y, dt), stp(camL.z, dt));
                 cam.up.set(0, 1, 0); cam.lookAt(vLook);
                 if (me && !isEnd && !RED) cam.rotateZ(-me.bank * .12);
 
@@ -1050,16 +1081,22 @@ gl_FragColor=vec4(vec3(.45,.85,1.)*a*vC.r+vec3(1.)*fr*vC.g,1.);}`;
                 if (measureT <= 0) {
                     measureT = .35; let ccx = st.w / 2, ccy = st.h * (region.s + region.e) / 2;
                     if (isQ) { const sp2 = D.querySelector('#gr-ui .grx-spacer'); if (sp2) { const b = sp2.getBoundingClientRect(), hb = host.getBoundingClientRect(); if (b.height > 70 && b.width > 120) { ccx = b.left - hb.left + b.width / 2; ccy = b.top - hb.top + b.height / 2; } } }
-                    else if (ui === 'home') ccy = st.h * (st.w > st.h ? .3 : .2);
+                    else if (ui === 'home') { ccy = st.h * (st.w > st.h ? .27 : .2); }
                     else if (ui === 'pcount' || ui === 'hcount') ccy = st.h * .68;
-                    else if (isEnd) ccy = st.h * (st.w > st.h ? .2 : .25);
-                    else if (ui === 'setup' || ui === 'join' || ui === 'hlobby' || ui === 'plobby' || ui === 'wait') ccy = st.h * 1.6;
+                    else if (isEnd) { if (st.w >= 860) { ccx = st.w * .3; ccy = st.h * .5; } else ccy = st.h * .22; }
+                    else if (ui === 'setup' || ui === 'join' || ui === 'hlobby' || ui === 'plobby' || ui === 'wait') { if (st.w > 1000) { ccx = st.w * .86; ccy = st.h * .5; } else ccy = st.h * 1.6; }
                     else ccy = st.h * .5;
-                    focusX = st.w / 2 - ccx; focusY = st.h / 2 - ccy;
+                    const qt = D.querySelector('#gr-ui .grx-qtext'); hudB = qt ? qt.getBoundingClientRect().bottom - host.getBoundingClientRect().top : 0;
+                    const mm = ships.get(meId), blk = /^(pq|prev)$/.test(ui) && D.querySelector('#gr-ui .grx-pu:not(:empty), #gr-ui .grx-opts');
+                    if (mm && blk && st.w < 860 && !demo) {
+                        const lim = blk.getBoundingClientRect().top - host.getBoundingClientRect().top - 16; v2.set(mm.px, mm.py - .35 * lay.sc, mm.pz + .9 * lay.sc).project(cam);
+                        const sb = (-v2.y * .5 + .5) * st.h - (focusY - offY.x); if (v2.z < 1) shipCorr = clamp(shipCorr + (sb - lim) * .8, 0, st.h * .35);
+                    } else shipCorr *= .5;
+                    focusX = st.w / 2 - ccx; focusY = st.h / 2 - ccy + shipCorr;
                 }
-                if (!api._m) { api._m = 1; offX.set(focusX); offY.set(focusY); }
+                if (!api._m || api._snap) { api._m = 1; if (api._snap) api._snap--; offX.set(focusX); offY.set(focusY); }
                 offX.to(focusX); offY.to(focusY);
-                const ox = offX.step(dt), oy = offY.step(dt);
+                const ox = stp(offX, dt), oy = stp(offY, dt);
                 if (Math.abs(cam.fov - fv) > .01 || cam.view === null || !cam.view || Math.abs(cam.view.offsetX - ox) > .05 || Math.abs(cam.view.offsetY - oy) > .05 || cam.view.fullWidth !== st.w || cam.view.fullHeight !== st.h) {
                     cam.fov = fv; cam.setViewOffset(st.w, st.h, ox, oy, st.w, st.h);
                 }
@@ -1095,12 +1132,13 @@ gl_FragColor=vec4(vec3(.45,.85,1.)*a*vC.r+vec3(1.)*fr*vC.g,1.);}`;
                 boost(v) { if (!alive) return; boostAmt = Math.min(2, boostAmt + (v || 1)); if (!RED) { fovS.v += 90; st.shake(.08); } G3.sfx.whoosh(); G3.buzz(14); },
                 frame(dt, u, g) { ui = u || ui; goldF = !!g; },
                 resize() { },
-                _dbg() { return { ui, demo, n: ships.size, oy: offY.x, fy: focusY, fx: focusX, cam: cam.position.toArray().map((v) => +v.toFixed(2)), view: cam.view && [cam.view.offsetX, cam.view.offsetY] }; },
+                _dbg() { return { fs: st.frameStats, tier: st.tier, ui, demo, n: ships.size, oy: offY.x, fy: focusY, fx: focusX, cam: cam.position.toArray().map((v) => +v.toFixed(2)), view: cam.view && [cam.view.offsetX, cam.view.offsetY] }; },
                 destroy() {
                     if (!alive) return; alive = false;
                     try { ships.forEach(dropShip); } catch (e) { }
                     try { insts.forEach((x) => x.dispose()); gates.dispose(); gMetal.dispose(); rails.dispose(); rocks.dispose(); finPost.dispose(); } catch (e) { }
-                    try { [edgeEl, flashEl, streakEl].forEach((e) => e.remove()); host.querySelectorAll('.g3gr-fly,.g3gr-coin').forEach((e) => e.remove()); } catch (e) { }
+                    try { mo.disconnect(); D.removeEventListener('visibilitychange', onVis); } catch (e) { }
+                    try { [edgeEl, flashEl, streakEl, srEl].forEach((e) => e.remove()); host.querySelectorAll('.g3gr-fly,.g3gr-coin').forEach((e) => e.remove()); } catch (e) { }
                     try { disposeList.forEach((x) => x.dispose()); } catch (e) { }
                     try { st.dispose(); } catch (e) { }
                     cv.style.display = '';

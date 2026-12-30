@@ -423,8 +423,8 @@
         spin.add(R.earth);
         R.hlTex = null; R.hl = new T.Mesh(new T.SphereGeometry(1.0018, seg, seg >> 1), new T.MeshBasicMaterial({ transparent: true, depthWrite: false, opacity: .95 })); R.hl.visible = false; spin.add(R.hl);
         R.cloudTex = ctex(cloudCanvas(false));
-        R.cloudSh = new T.Mesh(new T.SphereGeometry(1.004, seg, seg >> 1), new T.MeshBasicMaterial({ map: R.cloudTex, color: 0x000000, transparent: true, opacity: .28, depthWrite: false })); spin.add(R.cloudSh);
-        R.clouds = new T.Mesh(new T.SphereGeometry(1.014, seg, seg >> 1), new T.MeshStandardMaterial({ map: R.cloudTex, transparent: true, depthWrite: false, roughness: 1, metalness: 0 })); spin.add(R.clouds);
+        R.cloudSh = new T.Mesh(new T.SphereGeometry(1.004, seg, seg >> 1), new T.MeshBasicMaterial({ map: R.cloudTex, color: 0x000000, transparent: true, opacity: .18, depthWrite: false })); spin.add(R.cloudSh);
+        R.clouds = new T.Mesh(new T.SphereGeometry(1.014, seg, seg >> 1), new T.MeshStandardMaterial({ map: R.cloudTex, transparent: true, opacity: .72, depthWrite: false, roughness: 1, metalness: 0 })); spin.add(R.clouds);
         const fres = (back, col, a, b) => new T.ShaderMaterial({
             uniforms: { c: { value: new T.Color(col) }, a: { value: a }, b: { value: b } }, side: back ? T.BackSide : T.FrontSide, blending: T.AdditiveBlending, transparent: true, depthWrite: false,
             vertexShader: 'varying vec3 vN;varying vec3 vV;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);vN=normalize(normalMatrix*normal);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}',
@@ -956,13 +956,13 @@
             },
             function grandCanyon(c) {
                 const band = (h, k, n) => { const b = Math.floor(h * 9 + n * .6); k.set(['#b5532f', '#c96a3a', '#d98a52', '#e6b07a', '#c45f36', '#a8492c', '#e0a06a', '#cf7a45', '#b85a34'][(b % 9 + 9) % 9]); };
-                [[-8, -10, 6, 7], [5, -14, 8, 9], [-16, -22, 9, 11], [16, -20, 8, 10], [0, -30, 12, 12], [-4, -4, 3, 3.2]].forEach(([x, z, r, h]) => c.blob([[r * 1.25, 0], [r * 1.05, h * .3], [r, h * .55], [r * .8, h * .75], [r * .75, h], [0, h]], x, z, band, .16, 56, -.4, 1.6));
+                [[-8, -10, 6, 7], [5, -14, 8, 9], [-16, -22, 9, 11], [16, -20, 8, 10], [0, -30, 12, 12]].forEach(([x, z, r, h]) => c.blob([[r * 1.25, 0], [r * 1.05, h * .3], [r, h * .55], [r * .8, h * .75], [r * .75, h], [0, h]], x, z, band, .16, 56, -.4, 1.6));
                 c.water(40, 2.2, 0, -19, '#3f7d6a', .1); const rl = c.mat('#5a4a3a', { metalness: .4 }); c.box(10, .12, .12, rl, 0, 1, 4); for (let k = -5; k <= 5; k += 2.5) c.cyl(.05, .05, 1, rl, k, 0, 4, 6); c.bird(0, 10, -10, 7, .25); c.bird(4, 12, -14, 5, -.3);
             },
             function liberty(c) {
                 c.water(140, 50, 0, -10, '#2f6f9a', -.1); const st2 = c.stone('#cfc3a8', 'concrete', [2, 2]); c.ex(c.shape(Array.from({ length: 22 }, (_, i) => { const a = i / 22 * TAU, r = i % 2 ? 4.2 : 5.4; return [Math.cos(a) * r, Math.sin(a) * r]; })), 1, st2, 0, .5, -7, 0, .05).rotation.x = -Math.PI / 2;
                 c.box(4, 2.4, 4, st2, 0, .9, -7); c.box(3.2, 3.6, 3.2, st2, 0, 3.3, -7); c.box(3.6, .4, 3.6, st2, 0, 6.9, -7);
-                const cu = c.mat('#5fa58f', { metalness: .35, roughness: .5 }), g = c.grp(0, 7.3, -7); c.lathe([[1.1, 0], [1.2, .4], [1, 2], [.8, 3.6], [.62, 4.6], [.5, 5.1], [0, 5.3]], cu, 0, 0, 0, 24, g); c.put(c.Gm(new T.SphereGeometry(.42, 16, 12)), cu, 0, 5.6, 0, g); for (let k = 0; k < 7; k++) { const a = -Math.PI * .1 - k * Math.PI * .8 / 6, sp = c.cyl(.02, .07, .5, cu, Math.cos(a) * .4, 5.75, Math.sin(a) * .4 + .1, 5, g); sp.rotation.set(Math.sin(a) * .9, 0, -Math.cos(a) * .9); }
+                const cu = c.mat('#5fa58f', { metalness: .35, roughness: .5 }), g = c.grp(0, 7.3, -7); c.lathe([[.72, 0], [.78, .4], [.66, 2], [.52, 3.6], [.4, 4.6], [.32, 5.1], [0, 5.3]], cu, 0, 0, 0, 24, g); c.put(c.Gm(new T.SphereGeometry(.42, 16, 12)), cu, 0, 5.6, 0, g); for (let k = 0; k < 7; k++) { const a = -Math.PI * .1 - k * Math.PI * .8 / 6, sp = c.cyl(.02, .07, .5, cu, Math.cos(a) * .4, 5.75, Math.sin(a) * .4 + .1, 5, g); sp.rotation.set(Math.sin(a) * .9, 0, -Math.cos(a) * .9); }
                 const arm = c.cap(.15, 1.6, cu, .6, 6.2, 0, -.15, g); c.cyl(.12, .16, .4, cu, .78, 7.1, 0, 10, g); const fl = c.put(c.Gm(new T.ConeGeometry(.2, .55, 10)), c.mat('#ffcf4a', { emissive: '#ffb020', emissiveIntensity: 1.6, metalness: .5 }), .8, 7.75, 0, g); c.anim((t) => { fl.scale.y = 1 + Math.sin(t * 9) * .1; }); c.box(.7, .9, .18, cu, -.55, 3.4, .5, g);
                 c.skyline(10, -26, 26, -34, -40, 5, 14, ['#9fb3c8', '#c7d0d9', '#7f95ad']); c.boat(8, -2, Math.PI, 1.5, '#f4f1ea', false, { cabin: '#2f5d8a', sp: -.5 }); c.trees('round', 6, 4.5, 6, [-Math.PI, 0]);
             },
@@ -978,7 +978,7 @@
                 c.water(140, 40, 0, -2, '#1f8aa6', -.2); c.peak(-4, -14, 7, 12, '#3d7b3d', null, null, 1.6, .7, 0); c.blob([[0, 9.9], [.05, 9.9], [0, 9.9]].length ? [[3, 0], [2.4, 2], [1.2, 3.2], [0, 3.4]] : [], -4, -14, '#6f7d72', .1, 28, 9);
                 const wh = c.stone('#eeeae0', 'marble_white', [1, 2]), g = c.grp(-4, 12.8, -14); c.lathe([[.5, 0], [.55, .3], [.42, 1.4], [.3, 2.2], [0, 2.3]], wh, 0, 0, 0, 16, g); c.box(3, .34, .34, wh, 0, 1.9, 0, g); c.put(c.Gm(new T.SphereGeometry(.24, 14, 10)), wh, 0, 2.5, 0, g);
                 c.blob([[3.6, 0], [3.4, 2.5], [2.6, 5.5], [1.4, 7.2], [0, 7.6]], 10, -10, (h, k) => k.set(h < .35 ? '#4f8a46' : '#7a827a'), .08, 40, -.3); c.blob([[2.4, 0], [2.2, 2], [1.4, 3.6], [0, 4]], 4.5, -8, (h, k) => k.set(h < .4 ? '#4f8a46' : '#7a827a'), .08, 32, -.3);
-                const cab = new T.LineCurve3(new T.Vector3(4.5, 3.8, -8), new T.Vector3(10, 7.4, -10)); c.put(c.Gm(new T.TubeGeometry(cab, 4, .02, 4)), c.mat('#333'), 0, 0, 0); const car = c.grp(0, 0, 0); c.box(.5, .4, .4, c.mat('#e8e8e8'), 0, -.45, 0, car); c.anim((t) => { car.position.copy(cab.getPoint((Math.sin(t * .15) + 1) / 2)); }); c.trees('palm', 10, 5, 12, [Math.PI * .1, Math.PI * .9]); c.skyline(8, -14, 2, 0, 2, 2, 5, ['#efe9dc', '#e2d8c4']);
+                const cab = new T.LineCurve3(new T.Vector3(4.5, 3.8, -8), new T.Vector3(10, 7.4, -10)); c.put(c.Gm(new T.TubeGeometry(cab, 4, .02, 4)), c.mat('#333'), 0, 0, 0); const car = c.grp(0, 0, 0); c.box(.5, .4, .4, c.mat('#e8e8e8'), 0, -.45, 0, car); c.anim((t) => { car.position.copy(cab.getPoint((Math.sin(t * .15) + 1) / 2)); }); c.trees('palm', 10, 5, 12, [Math.PI * .1, Math.PI * .9]); c.skyline(6, 12, 24, -6, -10, 2, 5, ['#efe9dc', '#e2d8c4']);
             },
             function amazon(c) {
                 c.water(110, 9, 0, -4, '#7a6a3a'); c.trees('round', 60, 5, 26); c.trees('palm', 16, 5, 16);
@@ -986,7 +986,7 @@
                 c.boat(-4, -4, 0, 1.6, '#e0d3b0', false, { cabin: '#2f7f6a', roof: '#d8462f', sp: .45 }); c.bird(0, 8, -8, 4, .5); c.bird(3, 10, -12, 6, -.4);
             },
             function iguazu(c) {
-                const rk = c.stone('#6b5a4a', 'concrete', [6, 1], { roughness: .95 }), sh = c.shape([]); const s2 = new T.Shape(); s2.absarc(0, 0, 9.5, Math.PI * .05, Math.PI * .95, false); s2.absarc(0, 0, 6.5, Math.PI * .95, Math.PI * .05, true); const cl = c.ex(s2, 5.5, rk, 0, 0, -6, 0, .2); cl.rotation.x = Math.PI / 2; cl.position.y = 5.5;
+                const rk = c.stone('#6b5a4a', 'concrete', [6, 1], { roughness: .95 }), sh = c.shape([]); const s2 = new T.Shape(); s2.absarc(0, 0, 9.5, Math.PI * .05, Math.PI * .95, false); s2.absarc(0, 0, 6.5, Math.PI * .95, Math.PI * .05, true); const cl = c.ex(s2, 5.5, rk, 0, 0, -6, 0, .2); cl.rotation.x = -Math.PI / 2; cl.position.y = 2.75;
                 c.fall(6.6, 5.3, Math.PI * .85, 0, .2, -6); c.water(30, 12, 0, -3, '#4f8f86', .15); c.puffs(0, .5, -4, 10, 50, '#ffffff', 3.5, 3.5, 4);
                 const rb = c.put(c.Gm(new T.TorusGeometry(7, .25, 8, 40, Math.PI)), c.M('#ffffff', { transparent: true, opacity: .28, emissive: '#ffd6a0', emissiveIntensity: .6, depthWrite: false }), 0, 0, -2.5); rb.castShadow = false;
                 c.trees('round', 26, 9, 22, [-Math.PI, 0]); c.trees('palm', 6, 6, 10, [Math.PI * .2, Math.PI * .8]);
@@ -995,7 +995,7 @@
                 c.water(140, 50, 0, -24, '#2a95b8', .02); c.box(60, .08, 8, c.mat('#f1dfb6', { roughness: 1 }), 0, 0, -3); const foam = c.box(60, .06, .5, c.mat('#ffffff', { roughness: .6 }), 0, .02, -7.3); c.anim((t) => { foam.position.z = -7.3 + Math.sin(t * .8) * .5; foam.scale.z = 1 + Math.sin(t * .8 + 1) * .5; });
                 const cv = D.createElement('canvas'); cv.width = cv.height = 64; const q = cv.getContext('2d'); q.fillStyle = '#f4f1ea'; q.fillRect(0, 0, 64, 64); q.strokeStyle = '#222'; q.lineWidth = 7; q.beginPath(); for (let x = 0; x <= 64; x += 2) q.lineTo(x, 32 + Math.sin(x / 64 * TAU) * 16); q.stroke(); const wt = new T.CanvasTexture(cv); wt.colorSpace = T.SRGBColorSpace; wt.wrapS = wt.wrapT = T.RepeatWrapping; wt.repeat.set(30, 2); c.bag.add(wt); c.box(60, .06, 2, c.M('#ffffff', { map: wt }), 0, 0, 2);
                 ['#e84a5f', '#ffd23b', '#3bb8ff', '#ff8a3b', '#7a5cff'].forEach((cc, i) => c.umbrella(-8 + i * 4, -3.5 + (i % 2), cc)); c.trees('palm', 12, 6, 12, [Math.PI * .15, Math.PI * .85]);
-                c.blob([[4, 0], [3.6, 3], [2.6, 6.5], [1.2, 8.2], [0, 8.6]], 14, -26, (h, k) => k.set(h < .3 ? '#4f8a46' : '#7a827a'), .08, 40, -.3); c.skyline(9, -26, 26, 7, 9, 4, 8, ['#efe9dc', '#e2d8c4', '#d8e2e6']); c.boat(-6, -12, 0, 1.2, '#ffffff', true, { sp: .4 });
+                c.blob([[4, 0], [3.6, 3], [2.6, 6.5], [1.2, 8.2], [0, 8.6]], 14, -26, (h, k) => k.set(h < .3 ? '#4f8a46' : '#7a827a'), .08, 40, -.3);  c.boat(-6, -12, 0, 1.2, '#ffffff', true, { sp: .4 });
             }
         ],
         india: [
@@ -1067,7 +1067,7 @@
                 c.water(140, 14, 0, 6, '#2f6f9a', .02); c.boat(-6, 5, 0, 1.4, '#f4f1ea', false, { cabin: '#ffffff', roof: '#d8462f', sp: .5 }); c.trees('cypress', 8, 12, 18, [-Math.PI, 0]);
             },
             function pamukkale(c) {
-                const wh = c.stone('#f6f4ee', 'marble_white', [3, 1], { roughness: .55 }); for (let k = 0; k < 7; k++) { const r0 = 4 + k * 1.6, y = (6 - k) * .9, s = new T.Shape(); s.absarc(0, 0, r0 + 1.6, Math.PI * .1, Math.PI * .9, false); s.absarc(0, 0, r0, Math.PI * .9, Math.PI * .1, true); const m = c.ex(s, y + .9, wh, 0, 0, -16, 0, .15); m.rotation.x = Math.PI / 2; m.position.y = y + .9;
+                const wh = c.stone('#f6f4ee', 'marble_white', [3, 1], { roughness: .55 }); for (let k = 0; k < 7; k++) { const r0 = 4 + k * 1.6, y = (6 - k) * .9, s = new T.Shape(); s.absarc(0, 0, r0 + 1.6, Math.PI * .1, Math.PI * .9, false); s.absarc(0, 0, r0, Math.PI * .9, Math.PI * .1, true); const m = c.ex(s, y + .9, wh, 0, 0, -16, 0, .15); m.rotation.x = -Math.PI / 2; m.position.y = (y + .9) / 2;
                     const pool = c.put(c.Gm(new T.RingGeometry(r0 + .25, r0 + 1.35, 40, 1, Math.PI * 1.12, Math.PI * .76)), c.M('#5fd0d8', { roughness: .05, metalness: .1, transparent: true, opacity: .9, emissive: '#2a8f9a', emissiveIntensity: .15 }), 0, y + .98, -16); pool.rotation.x = -Math.PI / 2; c.bag.add(pool.material); }
                 const mb = c.stone('#e8dcc8', 'marble_white'); c.cols(c.row(5, -12, -6, -18, -20), .3, 3.2, mb); c.cols([[9, -20], [11, -19]], .3, 2.2, mb); c.trees('round', 8, 14, 24, [-Math.PI, 0]);
             },
@@ -1139,11 +1139,11 @@
                 c.peak(12, -44, 18, 16, '#6f6a6a', '#f5f8fc', .72, 1.2, .5, 0); c.puffs(12, 15, -44, 2, 18, '#e8e8e8', 6, 6, 2);
                 const s = c.stone('#e0d8c8', 'marble_white', [1, 4]), gd = c.mat('#e0b23c', { metalness: .75, roughness: .25 }); c.box(4, 2, 4, s, 0, 0, -8); c.box(3, 1.4, 3, s, 0, 2, -8); c.cyl(.6, .7, 10, s, 0, 3.4, -8, 20); c.cyl(.9, .8, .5, s, 0, 13.4, -8, 20);
                 const a = c.grp(0, 13.9, -8); c.cap(.2, .7, gd, 0, .55, 0, 0, a); c.put(c.Gm(new T.SphereGeometry(.17, 12, 8)), gd, 0, 1.25, 0, a); [-1, 1].forEach((sd2) => { const w = c.ex(c.shape([[0, 0], [.9, .5], [1.3, 1.4], [.4, .7]]), .04, gd, 0, .6, -.15, 0, 0, a); w.scale.x = sd2; }); c.cap(.05, .5, gd, .3, 1.3, 0, -.8, a);
-                c.box(6, .05, 30, c.mat('#5a5a5e'), 0, 0, -4); c.skyline(10, -22, 22, -16, -24, 3, 9, ['#d8d0c0', '#c9c0b0', '#e2dbcf']); c.trees('palm', 10, 6, 12, [Math.PI * .2, Math.PI * .8]); c.trees('round', 10, 7, 14, [-Math.PI * .9, -Math.PI * .1]);
+                c.box(5, .05, 12, c.mat('#a39c90'), 0, 0, -12); c.skyline(10, -22, 22, -16, -24, 3, 9, ['#d8d0c0', '#c9c0b0', '#e2dbcf']); c.trees('palm', 10, 6, 12, [Math.PI * .2, Math.PI * .8]); c.trees('round', 10, 7, 14, [-Math.PI * .9, -Math.PI * .1]);
             },
             function cancun(c) {
                 c.water(140, 50, 0, -22, '#27c1c1', .02); c.water(60, 6, 0, -5, '#5fe0d6', .04); c.box(60, .08, 6, c.mat('#f6ecd6', { roughness: 1 }), 0, 0, 0); const foam = c.box(60, .06, .4, c.mat('#ffffff'), 0, .03, -2.8); c.anim((t) => { foam.position.z = -2.8 + Math.sin(t * .9) * .4; });
-                [[-10, 8], [0, 10], [10, 8]].forEach(([x, h]) => { for (let k = 0; k < 6; k++) c.box(8 - k * 1.1, h / 6, 4, c.facade('#f2ece0', false, 5, 1), x, k * h / 6, 6); });
+                [[-13, 7], [13, 8]].forEach(([x, h]) => { for (let k = 0; k < 5; k++) c.box(6 - k * 1.1, h / 5, 3, c.facade('#f2ece0', false, 4, 1), x, k * h / 5, -2); });
                 c.trees('palm', 16, 5, 9, [Math.PI * .1, Math.PI * .9]); ['#ff8a3b', '#3bb8ff', '#ff3b6b', '#ffd23b'].forEach((cc, i) => c.umbrella(-6 + i * 4, 1, cc)); c.boat(-6, -12, 0, 1.4, '#ffffff', true, { sp: .3 });
                 const par = c.grp(6, 9, -14); c.put(c.Gm(new T.SphereGeometry(1.2, 16, 8, 0, TAU, 0, Math.PI / 2)), c.mat('#ff4f7a', { side: T.DoubleSide }), 0, 0, 0, par).scale.y = .4; c.anim((t) => { par.position.x = 6 + Math.sin(t * .2) * 6; });
             },
@@ -1255,7 +1255,7 @@
                 c.house(4, 3, 3, '#7a5a3c', '#2f4a3a', 8, -2, -.4, { rh: 1.6 }); c.trees('pine', 46, 5, 24);
             },
             function niagara(c) {
-                const rk = c.stone('#6b6a5e', 'concrete', [6, 1]), s2 = new T.Shape(); s2.absarc(0, 0, 10, Math.PI * .08, Math.PI * .92, false); s2.absarc(0, 0, 7, Math.PI * .92, Math.PI * .08, true); const cl = c.ex(s2, 5, rk, 0, 0, -8, 0, .2); cl.rotation.x = Math.PI / 2; cl.position.y = 5;
+                const rk = c.stone('#6b6a5e', 'concrete', [6, 1]), s2 = new T.Shape(); s2.absarc(0, 0, 10, Math.PI * .08, Math.PI * .92, false); s2.absarc(0, 0, 7, Math.PI * .92, Math.PI * .08, true); const cl = c.ex(s2, 5, rk, 0, 0, -8, 0, .2); cl.rotation.x = -Math.PI / 2; cl.position.y = 2.5;
                 c.fall(7.1, 4.9, Math.PI * .84, 0, .2, -8); c.water(50, 18, 0, -2, '#3f7f86', .15); c.puffs(0, .5, -6, 12, 60, '#ffffff', 3.5, 4, 5);
                 c.boat(-2, -2, 0, 1.4, '#3b6fb8', false, { cabin: '#2b4a8a', roof: '#3b6fb8', sp: .25 }); c.cyl(.3, .4, 13, c.stone('#d8d8d8'), 12, 0, -14, 10); c.cyl(1.6, 1.2, 1.2, c.mat('#e0b23c', { metalness: .5 }), 12, 13, -14, 20); c.trees('pine', 20, 10, 22, [-Math.PI, 0]);
             },
@@ -1362,7 +1362,7 @@
         skyNow(S.storm * .85); R.key.intensity = (LOOK[R.dioFor] && LOOK[R.dioFor].night ? 1.6 : 2.6) * (1 - .5 * S.storm);
         const rv = S.storm > .03; if (R.rain.visible !== rv) R.rain.visible = rv;
         if (rv) {
-            R.rain.material.opacity = .4 * S.storm; const p = R.rainP, n = R.rainN, cx = st.camera.position.x, cz = st.camera.position.z - 14;
+            R.rain.material.opacity = .62 * S.storm; const p = R.rainP, n = R.rainN, cx = st.camera.position.x, cz = st.camera.position.z - 14;
             for (let i = 0; i < n; i++) { const o = i * 6; let y = p[o + 1] - dt * 26; if (y < 0) { y += 30; p[o] = cx + (Math.random() - .5) * 50; p[o + 2] = cz + (Math.random() - .5) * 36; p[o + 3] = p[o] - .12; p[o + 5] = p[o + 2]; } p[o + 1] = y; p[o + 4] = y - .9; }
             R.rain.geometry.attributes.position.needsUpdate = true;
             if (S.storm > .6 && Math.random() < dt * .3) { S.flash = 1; bolt(); boom(); flashDom(); st.shake(.35); }
@@ -2294,12 +2294,12 @@
 .vy3-tool.nodata{opacity:.45;filter:saturate(.3)}
 .vy3-storm.late{animation:vy3late 1s ease-in-out infinite}
 @keyframes vy3late{50%{box-shadow:0 0 0 3px rgba(255,70,70,.85),0 0 26px rgba(255,40,40,.65)}}
-.vy3-brand{flex-direction:column;align-items:center;gap:4px;text-align:center}
-.vy3-brand .vy3-logo-b{width:46px;height:60px}
-.vy3-brand>div{align-items:center}
-.vy3-brand b{display:flex;flex-direction:column;align-items:center;line-height:.92;font-size:40px;letter-spacing:.5px;filter:drop-shadow(0 3px 0 rgba(90,50,10,.55))}
-.vy3-brand b span{font:inherit;color:inherit;text-align:center}
-.vy3-brand>div>span{text-align:center;font-size:13px}
+.vy3-brand{flex-direction:row;justify-content:center;align-items:center;gap:12px;text-align:left;padding-bottom:4px}
+.vy3-brand .vy3-logo-b{width:40px;height:52px}
+.vy3-brand>div{align-items:flex-start}
+.vy3-brand b{display:flex;flex-direction:column;align-items:flex-start;line-height:.9;font-size:33px;letter-spacing:.5px;filter:drop-shadow(0 3px 0 rgba(90,50,10,.55))}
+.vy3-brand b span{font:inherit;color:inherit;text-align:left}
+.vy3-brand>div>span{text-align:left;font-size:13px}
 .vy3-go{min-height:64px;font-size:21px}
 .vy3-tool small{bottom:-19px}
 `;

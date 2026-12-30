@@ -124,6 +124,9 @@
 #g3-dash{--g3a:#ff8a3d;--g3b:#e8541a;--g3c:#ffd166;background:#1a1220}
 #g3-dash .g3-top{z-index:6}
 #g3-dash .wd-hide{display:none!important}
+.wd-tb{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);display:none;justify-content:space-between;padding:0 12px;pointer-events:none;z-index:4}.wd-tb.on{display:flex}.wd-tb button{pointer-events:auto;width:56px;height:56px;border-radius:50%;border:1.5px solid rgba(255,255,255,.45);background:rgba(16,18,30,.5);color:#fff;display:grid;place-items:center;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}.wd-tb button:active{transform:scale(.92)}.wd-tb .wd-svi{width:26px;height:26px}
+.wd-tog{display:block;margin:12px auto 0;padding:10px 16px;min-height:44px;border-radius:99px;border:1.5px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font:inherit;font-size:14px}
+.wd-board.wd-under{opacity:0;transform:translate(-50%,-8px);transition:opacity .2s,transform .2s}
 .wd-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .wd-svi{width:22px;height:22px;flex:none;vertical-align:middle}
 .wd-sign .em,.wd-ban .em,.wd-wl .em,.wd-q span{display:grid;place-items:center;flex:none;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fffaf0,#f3e3c4 60%,#d9bf8e);box-shadow:inset 0 0 0 2px rgba(255,255,255,.7),inset 0 -3px 6px rgba(120,80,30,.25),0 0 0 2px #b8862e,0 4px 10px rgba(0,0,0,.35)}
@@ -1207,7 +1210,7 @@
             dark: pm({ color: K.dark, metalness: .5, roughness: .45 }),
             joint: pm({ color: K.joint, metalness: .85, roughness: .35 }),
             glow: pm({ color: glowC, emissive: glowC, emissiveIntensity: 2.2, roughness: .3, toneMapped: false }),
-            acc: pm({ color: K.acc || K.armor, emissive: K.acc || K.armor, emissiveIntensity: K.acc ? .12 : .04, metalness: .2, roughness: .36, clearcoat: .8, clearcoatRoughness: .2 })
+            acc: pm({ color: K.acc || K.armor, emissive: K.acc || K.armor, emissiveIntensity: K.acc ? .22 : .06, metalness: .2, roughness: .36, clearcoat: .8, clearcoatRoughness: .2 })
         };
         const G = [];
         const cap = (r, l, m) => { const g = new T3.CapsuleGeometry(r, l, 6, 14); G.push(g); const o = new T3.Mesh(g, m); o.castShadow = true; return o; };
@@ -1261,7 +1264,6 @@
             if (!boy) { const sg = rb(.17, .24, .17, .06, M.armor); sg.position.set(0, -.3, .01); kn.add(sg); }
             const an = grp(0, -.46, 0); kn.add(an);
             const ft = boy ? rb(.14, .1, .28, .045, Ft) : rb(.19, .15, .34, .06, M.acc); ft.position.set(0, boy ? -.02 : -.01, -.06); an.add(ft);
-            if (!boy) { const bs2 = rb(.18, .03, .3, .012, M.joint); bs2.position.set(0, -.085, -.06); an.add(bs2); }
             if (boy) { const so = rb(.15, .035, .29, .015, M.sole); so.position.set(0, -.07, -.06); an.add(so); }
             else { const tg = rb(.1, .03, .05, .01, M.glow); tg.position.set(0, 0, .09); an.add(tg); }
             return { hp, kn, an };
@@ -1550,11 +1552,12 @@
         ui.chase = el('div', 'wd-chase'); ui.flash = el('div', 'wd-flash'); ui.speed = el('div', 'wd-speed');
         ui.live = el('div', 'wd-sr'); ui.live.setAttribute('aria-live', 'polite'); root.appendChild(ui.live);
         ui.ban.setAttribute('aria-live', 'polite'); ui.hint.setAttribute('role', 'status');
-        [ui.speed, ui.chase, ui.board, ui.pw, ui.hint, ui.ban, ui.flash].forEach(e => root.appendChild(e));
+        ui.tb = el('div', 'wd-tb', `<button data-a="tb:l" aria-label="Move left">${svi('swap').replace('M4 9h14l-3.5-3.5M20 15H6l3.5 3.5', 'M15 5l-7 7 7 7')}</button><button data-a="tb:j" aria-label="Jump">${svi('jump')}</button><button data-a="tb:r" aria-label="Roll" style="transform:scaleY(-1)">${svi('jump')}</button><button data-a="tb:rt" aria-label="Move right">${svi('swap').replace('M4 9h14l-3.5-3.5M20 15H6l3.5 3.5', 'M9 5l7 7-7 7')}</button>`);
+        [ui.speed, ui.chase, ui.board, ui.pw, ui.hint, ui.ban, ui.flash, ui.tb].forEach(e => root.appendChild(e));
         liveHud(false);
     }
     function liveHud(on) {
-        [ui.scP, ui.coP, ui.pb, ui.board, ui.pw].forEach(e => e && e.classList.toggle('wd-hide', !on));
+        [ui.scP, ui.coP, ui.pb, ui.board, ui.pw].forEach(e => e && e.classList.toggle('wd-hide', !on)); if (ui.tb) ui.tb.classList.toggle('on', !!(on && Dd().btns));
         if (!on) { ui.hint.className = 'wd-hint'; ui.chase.classList.remove('on'); ui.speed.classList.remove('on'); ui.pwSig = null; ui.pw.innerHTML = ''; }
         ui.hs = -1; ui.hc = -1;
     }
@@ -1592,7 +1595,7 @@
     }
     function banner(w, perfect) {
         const e = ui.ban; e.innerHTML = `<span class="em">${w.em}</span><span><b>${[...w.en].map((c, i) => `<i style="animation-delay:${120 + i * 55}ms">${esc(c)}</i>`).join('')}</b><small>${esc(uzOf(w))}${perfect ? ' · perfect' : ''}</small></span><em>×${S.mult}</em>`;
-        e.className = 'wd-ban'; void e.offsetWidth; e.className = 'wd-ban on'; clearTimeout(e._t); e._t = setTimeout(() => { e.className = 'wd-ban'; }, 2100);
+        e.className = 'wd-ban'; void e.offsetWidth; e.className = 'wd-ban on'; if (ui.board) ui.board.classList.add('wd-under'); clearTimeout(e._t); e._t = setTimeout(() => { e.className = 'wd-ban'; if (ui.board) ui.board.classList.remove('wd-under'); }, 2100);
         clearTimeout(e._f); e._f = setTimeout(() => { if (root && e.classList.contains('on')) flyTo(e.querySelector('em'), ui.mx, '×' + S.mult, 'mx'); }, 900);
     }
     function hint(txt, dir) {
@@ -1818,7 +1821,7 @@
     }
     function pause() {
         if (S.paused || !(S.mode === 'play' || S.mode === 'intro')) return; S.paused = true; hint('');
-        panel(`<h2>Paused</h2><p class="sub">${S.word ? `Spelling: ${esc(uzOf(S.word))} ${S.word.em}` : 'Take a breath.'}</p><div class="g3-row"><button class="g3-btn pri" data-a="resume">Resume</button><button class="g3-btn ghost" data-a="quit">Quit run</button></div>`);
+        panel(`<h2>Paused</h2><p class="sub">${S.word ? `Spelling: ${esc(uzOf(S.word))} ${S.word.em}` : 'Take a breath.'}</p><div class="g3-row"><button class="g3-btn pri" data-a="resume">Resume</button><button class="g3-btn ghost" data-a="quit">Quit run</button></div><button class="wd-tog" data-a="btns" aria-pressed="${!!Dd().btns}">On-screen buttons: <b>${Dd().btns ? 'On' : 'Off'}</b></button>`);
     }
     function resume() { if (!S.paused) return; hidePanel(); S.paused = false; S.ts = S.tutHold ? .04 : 1; G3.sfx.whoosh(); if (S.tutHold) hint(S.tutHold === 'hurdle' ? 'Swipe up to jump' : S.tutHold === 'bar' ? 'Swipe down to roll' : 'Swipe left to change track', S.tutHold === 'hurdle' ? 'up' : S.tutHold === 'bar' ? 'down' : 'left'); }
     function skip() {
@@ -1889,6 +1892,8 @@
             case 'share': share(); break;
             case 'pause': pause(); break;
             case 'resume': resume(); break;
+            case 'btns': { const d = Dd(); d.btns = !d.btns; save(); const b = e.target.closest('button'); if (b) { b.setAttribute('aria-pressed', '' + d.btns); b.querySelector('b').textContent = d.btns ? 'On' : 'Off'; } if (ui.tb) ui.tb.classList.toggle('on', d.btns); break; }
+            case 'tb': if ((S.mode === 'play' || S.mode === 'intro') && !S.paused) { G3.sfx.unlock(); if (arg === 'l') move(-1); else if (arg === 'rt') move(1); else if (arg === 'j') jump(); else roll(); } break;
             case 'say': say(); break;
             case 'skip': skip(); break;
         }
