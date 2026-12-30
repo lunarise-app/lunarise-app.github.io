@@ -394,7 +394,7 @@
     const r2 = (v) => Math.round(v * 100) / 100;
     const LQ = () => TIER === 'low' ? 0 : TIER === 'mid' ? 1 : 2;
     const G_ = {
-        sph: () => cg('sph', () => new T.SphereGeometry(1, [11, 16, 22][LQ()], [8, 11, 14][LQ()])),
+        sph: () => cg('sph', () => new T.SphereGeometry(1, [11, 16, 20][LQ()], [8, 11, 13][LQ()])),
         sphL: () => cg('sphL', () => new T.SphereGeometry(1, [7, 10, 12][LQ()], [5, 7, 8][LQ()])),
         hemi: () => cg('hemi', () => new T.SphereGeometry(1, [14, 20, 24][LQ()], 8, 0, TAU, 0, PI / 2)),
         cyl: (seg) => cg('cyl' + (seg || 18), () => new T.CylinderGeometry(1, 1, 1, Math.max(8, Math.round((seg || 18) * [.6, .8, 1][LQ()])))),
@@ -1092,7 +1092,7 @@
     function buildPic(p) {
         const d = p.tp ? TOPB[p.tp](p) : animalDiorama(p); d.p = p; if (!p._still) markAnim(d); else if (d.rig) A_(d.rig.balloon);
         d.ped.traverse(c => { if (c.isMesh && c.material === woodM() && TIER !== 'low') c.castShadow = true; });
-        if (TIER !== 'low' && d.rig) SHAD(d.rig.fig);
+        if (TIER === 'high' && d.rig) SHAD(d.rig.fig);
         bake(d.ped); bake(d.hero); return d;
     }
 
@@ -1942,7 +1942,7 @@
         if (!EL) { opening = false; return; }
         T = W.THREE; TIER = G3.tier();
         shell();
-        STG = G3.stage(EL, { fov: 44, post: true, vignette: { offset: 1.1, darkness: .9 }, exposure: 1.0, envIntensity: .6 });
+        STG = G3.stage(EL, { fov: 44, post: true, vignette: { offset: .62, darkness: 1 }, exposure: 1.0, envIntensity: .6 });
         { const lim = (p) => Promise.race([p.catch(() => null), sleep(3500).then(() => null)]);
           const [wd, gr] = await Promise.all([lim(G3.pbr(T, 'wood_light', { repeat: [3, 1] })), TIER === 'low' ? null : lim(G3.pbr(T, 'grass', { repeat: [44, 44] })), lim(G3.env(STG, 'meadow', { intensity: .7 }))]);
           if (!EL || !STG) { opening = false; return; }

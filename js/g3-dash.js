@@ -1228,7 +1228,7 @@
         if (boy) { const bp = rb(.34, .36, .16, .07, M.glow); bp.position.set(0, .3, .2); torso.add(bp); const st2 = rb(.36, .05, .17, .02, M.top); st2.position.set(0, .3, .2); torso.add(st2); }
         else { const sp = rb(.08, .34, .05, .025, M.glow); sp.position.set(0, .3, .175); torso.add(sp); const pk = rb(.3, .26, .1, .05, M.dark); pk.position.set(0, .34, .19); torso.add(pk); sp.position.z = .25; }
         if (!boy) {
-            const yoke = rb(.78, .14, .38, .06, M.acc); yoke.position.y = .53; torso.add(yoke);
+            const yoke = rb(.62, .12, .34, .05, M.dark); yoke.position.y = .52; torso.add(yoke);
             const pk2 = rb(.36, .4, .16, .06, M.armor); pk2.position.set(0, .32, .24); torso.add(pk2);
             const gs = rb(.05, .3, .04, .02, M.glow); gs.position.set(-.1, .32, .325); torso.add(gs); const gs2 = gs.clone(); gs2.position.x = .1; torso.add(gs2);
             const belt = rb(.42, .07, .3, .03, M.acc); belt.position.y = -.02; torso.add(belt);
@@ -1333,7 +1333,7 @@
         /* extras */
         if (R.visM) R.visM.scale.y = (t % 3.3) < .13 ? .15 : 1;
         R.stars.visible = R.wHit > .8 && S.mode !== 'over' && !G3.REDUCED; if (R.stars.visible) { R.stars.rotation.y = t * 3.2; R.stars.children.forEach((m, i) => { m.rotation.z = t * 4 + i; m.position.y = Math.sin(t * 5 + i * 2) * .06; }); }
-        const invP = live && S.inv > 0; R.bub.visible = live && (S.pow.shield > 0 || invP); if (R.bub.visible) { R.bub.material.opacity = invP && S.pow.shield <= 0 ? .1 + .1 * (.5 + .5 * Math.sin(t * 16)) : .16 + Math.sin(t * 5) * .05; R.bub.rotation.y = t; }
+        const invP = live && S.inv > 0; R.bub.visible = live && (S.pow.shield > 0 || invP); if (R.bub.visible) { R.bub.material.opacity = invP && S.pow.shield <= 0 ? .05 + .07 * (.5 + .5 * Math.sin(t * 16)) : .16 + Math.sin(t * 5) * .05; R.bub.rotation.y = t; }
         R.ring.visible = live && S.pow.jump > 0; if (R.ring.visible) { R.ring.rotation.z = t * 3; R.ring.material.opacity = .65 + Math.sin(t * 9) * .3; }
         const hAbove = Math.max(0, S.y - (S.ground || 0)); R.blob.position.y = ((S.ground || 0) - S.y) / 1.28 + .03; R.blob.material.opacity = .38 * (1 - Math.min(.85, hAbove / 2.5)); const bs = 1 + hAbove * .25; R.blob.scale.set(bs, 1, bs);
         if (R.vf > 0) { R.vf = Math.max(0, R.vf - dt); R.gm.emissiveIntensity = (R.gm.userData.e0 != null ? R.gm.userData.e0 : 2.2) + R.vf * 12; } else if (R.gm.userData.vfOn) R.gm.emissiveIntensity = R.gm.userData.e0 != null ? R.gm.userData.e0 : 2.2; R.gm.userData.vfOn = R.vf > 0;
@@ -1729,7 +1729,7 @@
         for (const o of S.objs) drop(o); S.objs = []; S.dist = 0; S.mv = null;
         planKind = 'open'; planLeft = 9; lastKind = 'open';
         SEGS.forEach((s, i) => { s.k = i - 1; decorate(s, nextKind()); });
-        train(0, 3, st && st.w > st.h ? 1 : 2, 0, {}); barrier('hurdle', 1, 17); coinLine(1, 6, 4); S.mtr = null; S.mtT = 1.5;
+        if (st && st.w > st.h) train(0, 30, 1, 0, {}); else train(0, 3, 2, 0, {}); barrier('hurdle', 1, 17); coinLine(1, 6, 4); S.mtr = null; S.mtT = 1.5;
         Object.assign(S, { lane: 1, x: 0, y: 0, vy: 0, roll: 0, air: false, camY: 0, ground: 0, crashT: 0, flip: 0, airT: 0, inv: 0, chase: 0, stum: 0, hitT: 0, pow: { magnet: 0, jump: 0, x2: 0, shield: 0 } });
         if (drone) drone.g.position.set(2.3, 3.5, -3);
         if (RN) { RN.root.rotation.set(0, 0, 0); RN.piv.rotation.set(0, 0, 0); RN.wHit = 0; }
