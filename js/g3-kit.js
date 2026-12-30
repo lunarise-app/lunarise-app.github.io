@@ -182,14 +182,16 @@
             for (const f of fns) { try { f(dt, now); } catch (e) { console.error(e); } }
             let sx = 0, sy = 0;
             if (shake.a > .001) { shake.a *= Math.pow(.02, dt); sx = (Math.random() - .5) * shake.a; sy = (Math.random() - .5) * shake.a; cam.position.x += sx; cam.position.y += sy; }
+            r.info.autoReset = false; r.info.reset();
             if (comp) comp.render(dt); else r.render(scene, cam);
+            st.frameStats = { calls: r.info.render.calls, triangles: r.info.render.triangles, geometries: r.info.memory.geometries, textures: r.info.memory.textures, programs: (r.info.programs || []).length };
             if (sx || sy) { cam.position.x -= sx; cam.position.y -= sy; }
         }
         function vis() { if (D.hidden) { if (run) { cancelAnimationFrame(raf); st._was = true; run = false; } } else if (st._was) { st._was = false; st.start(); } }
         D.addEventListener('visibilitychange', vis);
         const ray = new T.Raycaster(), v2 = new T.Vector2();
         const st = {
-            T, renderer: r, scene, camera: cam, canvas: cv, tier: tr, bloom, composer: comp, vignette: vig,
+            T, renderer: r, scene, camera: cam, canvas: cv, tier: tr, bloom, composer: comp, vignette: vig, frameStats: null,
             get w() { return w; }, get h() { return h; },
             add(f) { fns.add(f); return () => fns.delete(f); },
             start() { if (run) return st; run = true; lt = 0; raf = requestAnimationFrame(frame); return st; },
