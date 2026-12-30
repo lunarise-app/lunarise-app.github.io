@@ -66,8 +66,8 @@
     /* worlds: how the fair looks (day 1–8, sunset 9–16, night 17–24) */
     const WORLDS = [
         { n: 'Day fair', top: '#3d8fe8', bot: '#d9efff', fog: '#cfe5fb', fn: 60, ff: 190, key: '#fff3df', keyI: 2.6, kp: [9, 16, 12], hs: '#dcecff', hg: '#6f8f4a', hI: .75, exp: 1.0, env: .85, bulb: 1.15, pt: 0, stars: 0, sun: '#fff6d8', sunS: 34, sp: [34, 46, -130], cloud: '#ffffff', bloom: .12, bt: .97 },
-        { n: 'Sunset fair', top: '#4a3a92', bot: '#ffb486', fog: '#f0a98e', fn: 50, ff: 170, key: '#ffb46e', keyI: 2.3, kp: [-14, 7, 10], hs: '#ffc9a8', hg: '#4b3a3a', hI: .6, exp: 1.02, env: .62, bulb: 2.1, pt: 10, stars: .15, sun: '#ffb067', sunS: 46, sp: [-46, 14, -130], cloud: '#ffc1a0', bloom: .35, bt: .9 },
-        { n: 'Night fair', top: '#050a1f', bot: '#23316c', fog: '#141d44', fn: 45, ff: 150, key: '#a9bcff', keyI: .55, kp: [12, 18, 8], hs: '#4859a8', hg: '#0b1226', hI: .42, exp: 1.08, env: .3, bulb: 3.6, pt: 34, stars: 1, sun: '#dfe6ff', sunS: 16, sp: [30, 50, -130], cloud: '#334273', bloom: .75, bt: .72 }
+        { n: 'Sunset fair', top: '#4a3a92', bot: '#ffb486', fog: '#f0a98e', fn: 50, ff: 170, key: '#ffb46e', keyI: 2.3, kp: [-14, 7, 10], hs: '#ffc9a8', hg: '#4b3a3a', hI: .6, exp: 1.02, env: .62, bulb: 2.1, pt: 10, stars: .15, sun: '#ffb067', sunS: 46, sp: [-46, 14, -130], cloud: '#ffc1a0', bloom: .18, bt: .96 },
+        { n: 'Night fair', top: '#050a1f', bot: '#23316c', fog: '#141d44', fn: 45, ff: 150, key: '#a9bcff', keyI: .55, kp: [12, 18, 8], hs: '#4859a8', hg: '#0b1226', hI: .42, exp: 1.08, env: .3, bulb: 3.6, pt: 18, stars: 1, sun: '#dfe6ff', sunS: 16, sp: [30, 50, -130], cloud: '#334273', bloom: .32, bt: .93 }
     ];
 
     /* ================= small helpers ================= */
@@ -182,10 +182,10 @@
             x.fillStyle = '#ffcf3a'; x.fillRect(0, 0, w, 12); x.fillStyle = '#c99716'; x.fillRect(0, 10, w, 3);
         }, { rep: true }),
         sign: () => tex('sign', 1024, 256, (x, w, h) => {
-            const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#30246e'); g.addColorStop(1, '#1b1740'); x.fillStyle = g; rr(x, 6, 6, w - 12, h - 12, 70); x.fill();
+            x.fillStyle = '#1b1740'; x.fillRect(0, 0, w, h); const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#30246e'); g.addColorStop(1, '#1b1740'); x.fillStyle = g; rr(x, 6, 6, w - 12, h - 12, 70); x.fill();
             x.lineWidth = 16; x.strokeStyle = '#ffcf3a'; x.stroke(); x.lineWidth = 4; x.strokeStyle = '#a8740e'; rr(x, 22, 22, w - 44, h - 44, 56); x.stroke();
             for (let i = 0; i < 24; i++) { const u = 70 + i * (w - 140) / 23;[38, h - 38].forEach(y => { const rg = x.createRadialGradient(u, y, 1, u, y, 11); rg.addColorStop(0, '#fffbe6'); rg.addColorStop(.6, '#ffe08a'); rg.addColorStop(1, 'rgba(255,200,80,0)'); x.fillStyle = rg; x.beginPath(); x.arc(u, y, 11, 0, TAU); x.fill(); }); }
-            x.textAlign = 'center'; x.textBaseline = 'middle'; let fs = 96; x.font = '900 ' + fs + 'px ' + ROUND; while (x.measureText("LUMI'S BALLOON PARTY").width > w - 170 && fs > 40) { fs -= 3; x.font = '900 ' + fs + 'px ' + ROUND; } x.lineJoin = 'round';
+            x.textAlign = 'center'; x.textBaseline = 'middle'; let fs = 96; x.font = '900 ' + fs + 'px ' + ROUND; while (x.measureText("LUMI'S BALLOON PARTY").width > w - 250 && fs > 40) { fs -= 3; x.font = '900 ' + fs + 'px ' + ROUND; } x.lineJoin = 'round';
             x.lineWidth = 22; x.strokeStyle = '#9e1c2c'; x.strokeText("LUMI'S BALLOON PARTY", w / 2, h / 2 + 4);
             x.lineWidth = 10; x.strokeStyle = '#e63946'; x.strokeText("LUMI'S BALLOON PARTY", w / 2, h / 2 + 4);
             const tg = x.createLinearGradient(0, h / 2 - 40, 0, h / 2 + 40); tg.addColorStop(0, '#ffffff'); tg.addColorStop(1, '#ffe7a3'); x.fillStyle = tg; x.fillText("LUMI'S BALLOON PARTY", w / 2, h / 2 + 4);
@@ -343,12 +343,12 @@
         return { cols, rows, sx, sy, bw, bh, wallBot, wallTop, slots, signW, signH, signY, port, asp, lumi, xmin, xmax, ymin, ymax, key: cols + 'x' + rows };
     }
     function fitCamera() {
-        const fov = 40, t = Math.tan(fov * Math.PI / 360), h = st.h, asp = st.w / h, rt = (G.port ? 158 : 150), rb = G.port ? 24 : 16, f = Math.max(.5, 1 - (rt + rb) / h);
+        const fov = 40, t = Math.tan(fov * Math.PI / 360), h = st.h, asp = st.w / h, rt = (G.port ? 182 : 178), rb = G.port ? 20 : 16, f = Math.max(.5, 1 - (rt + rb) / h);
         const Hh = (G.ymax - G.ymin) / 2, Ww = (G.xmax - G.xmin) / 2, d = Math.max(Hh / (t * f * .97), Ww / (t * asp * .95)) + 1.2;
         const hh = d * t, off = (rt - rb) / 2 / (h / 2) * hh, cx = (G.xmin + G.xmax) / 2, cy = (G.ymin + G.ymax) / 2 + off;
         st.camera.fov = fov; st.camera.near = .5; st.camera.far = 400; st.camera.updateProjectionMatrix();
         G.cam = { p: [cx, cy + d * .08, d], tg: [cx, cy, 0], d, t };
-        const wide = asp > 1.2; G.mcam = G.port ? { p: [0, 3.5, 18.5], tg: [0, 3.05, 0] } : wide ? { p: [4.2, 4.6, 21], tg: [3.6, 4.4, 0] } : { p: [1.5, 4.4, 20], tg: [1.2, 4.6, 0] };
+        const wide = asp > 1.2; G.mcam = G.port ? { p: [0, 6.4, 30], tg: [0, 5.2, 0] } : wide ? { p: [5.6, 6.2, 27], tg: [5.0, 6.2, 0] } : { p: [1.5, 5.6, 26], tg: [1.2, 5.6, 0] };
     }
     function buildBooth() {
         if (WV.booth) { st.scene.remove(WV.booth); WV.booth.traverse(o => { if (o.geometry && (o.userData.own || o.geometry.userData.own)) o.geometry.dispose(); const m = o.material; if (m && !m.userData.keep) { if (m.map && !m.map.userData.cached) m.map.dispose(); m.dispose(); } }); }
@@ -401,7 +401,7 @@
         sgn.add(bmesh(G.signW + .1, G.signH + .1, .14, .3, std({ color: 0x1b1740, roughness: .5 }), { p: [0, 0, -.09] }));
         const sm = std({ map: TX.sign(), roughness: .4, emissive: 0xffffff, emissiveMap: TX.sign(), emissiveIntensity: .22 }); WV.signMat = sm;
         sgn.add(mesh(own(new T.PlaneGeometry(G.signW, G.signH)), sm, { cast: false }));
-        [-1, 1].forEach(s => b.add(mesh(GEO.cyl, gold, { p: [s * G.signW * .36, (G.signY + ab + .7) / 2, .45], s: [.05, G.signY - ab - .2, .05] })));
+        { const y0 = ab + .9, y1 = G.signY - G.signH / 2 + .05; [-1, 1].forEach(s => b.add(mesh(GEO.cyl, gold, { p: [s * G.signW * .36, (y0 + y1) / 2, .42], s: [.05, Math.max(.05, y1 - y0), .05] }))); }
         /* bunting from the posts out to the fair */
         if (true) {
             const FC = [0xe63946, 0xffd23f, 0x2ec4b6, 0x6a4c93, 0xff9f1c], fm = std({ side: T.DoubleSide, roughness: .7, color: 0xffffff }), n = 18, im = new T.InstancedMesh(GEO.flag, fm, n * 2), m4 = new T.Matrix4(), q = new T.Quaternion(), e = new T.Euler(), v = new T.Vector3(), sc = new T.Vector3(1, 1, 1), c = new T.Color(); let k = 0;
@@ -411,7 +411,7 @@
         /* soft blob shadow for low tier */
         if (st.tier === 'low') b.add(mesh(own(new T.PlaneGeometry(bw + 2.5, 4)), new T.MeshBasicMaterial({ map: TX.blob(), transparent: true, depthWrite: false, opacity: .5 }), { p: [0, .02, 1.4], r: [-Math.PI / 2, 0, 0], cast: false }));
         WV.plaza.scale.set(bw * .9 + 4, 6.5, 1);
-        WV.pts.forEach((p, i) => p.position.set((i ? 1 : -1) * hw * .5, wt - .4, 3.2));
+        WV.pts.forEach((p, i) => p.position.set((i ? 1 : -1) * hw * .55, wt + .2, 4.6));
     }
 
     /* ================= Lumi: a procedural 3D penguin ================= */
@@ -538,7 +538,7 @@
     }
     /* spread n balloons over the whole board: the fewer there are, the bigger they get */
     function taskLayout(n) {
-        const iw = G.bw - .8, top = G.wallTop - .1, bot = G.wallBot + .1, ih = top - bot; let best = null;
+        const iw = G.bw - .8, top = G.wallTop - .45, bot = G.wallBot + .05, ih = top - bot; let best = null;
         for (let r = 1; r <= G.rows; r++) for (let c = 1; c <= G.cols; c++) {
             if (c * r < n || c * r - n >= Math.max(c, r)) continue;
             const f = Math.min(iw / c / 2.3, ih / r / 2.62), sc = f * 100 - (c * r - n) * 4;
@@ -550,7 +550,7 @@
         const use = shuffle(cells).slice(0, n), pos = [], idx = [];
         use.forEach(([i, j]) => {
             /* a little jitter keeps it hand-made */
-            const x = -iw / 2 + cw * (i + .5) + rnd(-.12, .12) * f, y = top - ch * (j + .5) + .38 * f * BS + rnd(-.08, .08);
+            const x = -iw / 2 + cw * (i + .5) + rnd(-.12, .12) * f, y = top - ch * (j + .5) + .3 * f * BS + rnd(-.08, .08);
             pos.push([x, y, .78]); idx.push(Math.min(G.slots.length - 1, j * G.cols + i));
         });
         return { pos, idx, bs: BS * f };
@@ -873,7 +873,7 @@
 #g3-balloon .g3-top .g3-pill{font-size:16px}
 #g3-balloon .lb3-hidden{display:none!important}
 @media (orientation:landscape) and (max-height:520px){#g3-balloon .lb3-logo{margin-top:56px}#g3-balloon .lb3-logo b{font-size:44px}#g3-balloon .lb3-play{min-height:68px}#g3-balloon .lb3-dock button{min-height:60px}}
-@media (min-width:900px) and (orientation:landscape){#g3-balloon .lb3-mbot{margin-left:auto;margin-right:24px;width:440px}#g3-balloon .lb3-logo{margin-left:auto;margin-right:24px;width:440px}}
+@media (min-width:900px) and (orientation:landscape){#g3-balloon .lb3-mbot{margin-left:auto;margin-right:24px;width:440px}#g3-balloon .lb3-logo{margin-left:auto;margin-right:24px;width:440px}#g3-balloon .lb3-logo b{font-size:62px;white-space:nowrap}}
 @media (prefers-reduced-motion:reduce){#g3-balloon .lb3-logo b i,#g3-balloon .lb3-cell.now{animation:none}}
 `;
     const ICO = { play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 001.5.86l12.5-7.5a1 1 0 000-1.72L8.5 3.64A1 1 0 007 4.5z"/></svg>', spk: G3.ui.ICON.sound };
@@ -1041,7 +1041,7 @@
         if (!S.open) return;
         T = W.THREE; PV = new T.Vector3();
         try {
-            st = G3.stage(root, { fov: 40, bloom: { strength: .5, radius: .55, threshold: .82 }, exposure: 1 });
+            st = G3.stage(root, { fov: 40, post: true, vignette: { offset: 1.05, darkness: .9 }, bloom: { strength: .12, radius: .55, threshold: .97 }, exposure: 1 });
         } catch (e) { console.error(e); doneL(); close(); if (typeof W.kgOpen === 'function') W.kgOpen('balloon'); return; }
         geos(); buildWorld(); buildStrings(); buildShards();
         G = layoutGrid(); buildBooth(); fitCamera(); setWorld(level(data().lv).world, true);

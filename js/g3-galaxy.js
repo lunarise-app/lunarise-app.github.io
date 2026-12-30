@@ -26,7 +26,7 @@
     /* ---------------------------------------------------------------- styles (G3 look for the gr-js DOM) */
     const P = '.gr-ovl:not(#g3_)';
     const CSS = `
-${P}{--ga:#ffb54a;--gb:#ff6b3d;--gi:#8fd3ff;--gk:rgba(13,17,32,.72);--gk2:rgba(20,26,48,.82);--gl:rgba(255,255,255,.13);--gt:rgba(255,255,255,.66);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+${P}{--ga:#ffb54a;--gb:#ff6b3d;--gi:#8fd3ff;--gk:rgba(10,14,30,.84);--gk2:rgba(22,28,52,.9);--gl:rgba(255,255,255,.13);--gt:rgba(255,255,255,.66);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
 ${P} .grx-ui{font-family:inherit;color:#eef2ff}
 ${P} .grx-ui button{font-family:inherit;-webkit-tap-highlight-color:transparent;cursor:pointer}
 ${P} .grx-x{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:16px;color:#fff;background:var(--gk);border:1px solid var(--gl);box-shadow:0 6px 20px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.12);transition-property:transform,background-color;transition-duration:150ms;transition-timing-function:ease-out}
@@ -123,6 +123,95 @@ ${P}.gr3 .grx-pd .st{background:linear-gradient(180deg,rgba(255,255,255,.16),rgb
 ${P}.gr3 .grx-pd.p1 .st{height:120px}${P}.gr3 .grx-pd.p2 .st{height:88px}${P}.gr3 .grx-pd.p3 .st{height:64px}
 @media (min-width:860px){${P} .grx-opt{min-height:76px}}
 @media (prefers-reduced-motion:reduce){${P} .grx-scr.fresh>*,${P} .grx-opt.ok,${P} .grx-opt.bad{animation:none!important}${P} .grx-opt.sel,${P} .grx-opt.gone{transform:none}}
+/* ---- round 1 polish ---- */
+${P} .grx-ui,${P} .grx-ui *{box-sizing:border-box}
+${P} .grx-scr{min-height:100%;padding-bottom:max(16px,env(safe-area-inset-bottom))}
+${P} .grx-scr>.grx-btn.big{position:sticky;bottom:max(12px,env(safe-area-inset-bottom));z-index:3;margin-top:16px}
+${P} .grx-scr.col::after{content:'';position:sticky;bottom:0;display:block;height:0}
+${P} .grx-card,${P} .grx-hl{background:linear-gradient(180deg,rgba(28,34,60,.9),rgba(10,14,30,.92));box-shadow:0 1px 0 rgba(255,255,255,.05),0 18px 48px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12)}
+${P} .grx-set{border-radius:14px}
+/* logo */
+${P} .grx-title{position:relative;font-style:italic;font-weight:900;letter-spacing:-.05em;padding:0 .08em;background:linear-gradient(100deg,#fff6e0 0%,#ffd27a 30%,#ff8a3d 58%,#ff5a3d 72%,#ffe7b8 80%,#ff8a3d 88%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-text-stroke:1.5px rgba(70,20,0,.55);filter:drop-shadow(0 3px 0 rgba(60,16,0,.55)) drop-shadow(0 10px 30px rgba(255,120,40,.45));animation:g3grSweep 4.5s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes g3grSweep{0%,62%{background-position:100% 0}100%{background-position:-60% 0}}
+${P} .grx-scr.center>.grx-title:first-of-type::before{content:'';position:absolute;left:50%;top:50%;width:118%;height:46%;border-radius:50%;border:2px solid rgba(255,190,110,.45);border-left-color:transparent;transform:translate(-50%,-50%) rotate(-12deg);pointer-events:none;-webkit-text-stroke:0;box-shadow:0 0 18px rgba(255,150,60,.25)}
+${P} .grx-scr.center>.grx-title:first-of-type{margin-top:30vh}
+${P} .grx-btns{display:flex;flex-direction:column}
+${P} .grx-big.solo{order:-1;min-height:88px;background:linear-gradient(180deg,#ffcf73,#ff7d3a 70%,#f2582e);border-color:rgba(255,230,190,.6);box-shadow:0 16px 40px rgba(255,110,50,.4),inset 0 2px 0 rgba(255,255,255,.5),inset 0 -4px 0 rgba(120,30,0,.35)}
+${P} .grx-big.solo b{color:#2a0d00;font-size:21px;font-weight:900}${P} .grx-big.solo small{color:rgba(42,13,0,.75);font-weight:650}
+${P} .grx-big.solo i{background:rgba(255,255,255,.28)}
+${P} .grx-big.host,${P} .grx-big.join{min-height:66px}
+/* toggle */
+${P} .pf-switch{position:relative;flex:none;width:51px;height:31px;border-radius:999px;border:0;padding:0;background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);transition:background-color 200ms ease-out}
+${P} .pf-switch::after{content:'';position:absolute;inset:-7px}
+${P} .pf-switch i{position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.35);transition:transform 260ms cubic-bezier(.34,1.56,.64,1)}
+${P} .pf-switch.on{background:linear-gradient(180deg,#5be39f,#22b874)}${P} .pf-switch.on i{transform:translateX(20px)}
+/* timer */
+${P} .grx-time{height:10px;box-shadow:inset 0 1px 2px rgba(0,0,0,.4)}
+${P} .grx-time i{background:linear-gradient(90deg,#3ddc97,#b8f06a 50%,#ffd27a)}
+${P} .grx-time i.low{background:linear-gradient(90deg,#ff4d5e,#ff9a3d);animation:g3grPulse .5s ease-in-out infinite alternate}
+@keyframes g3grPulse{to{filter:brightness(1.5)}}
+${P} .grx-sec.low{animation:g3grBeat 1s cubic-bezier(.22,1,.36,1) infinite}
+@keyframes g3grBeat{0%{transform:scale(1.3)}40%{transform:scale(1)}}
+/* answer tiles: chunky, coloured, 3D edge, shapes for colour-blind play */
+${P} .grx-opt{background:linear-gradient(180deg,color-mix(in srgb,var(--a) 34%,#141a33),color-mix(in srgb,var(--b) 30%,#0b0f22));border:1px solid color-mix(in srgb,var(--a) 45%,rgba(255,255,255,.1));box-shadow:0 4px 0 color-mix(in srgb,var(--b) 70%,#000),0 12px 26px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.18);min-height:68px;margin-bottom:4px}
+${P} .grx-opt:not(:disabled):active{transform:translateY(3px) scale(.97);box-shadow:0 1px 0 color-mix(in srgb,var(--b) 70%,#000),0 6px 14px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.18)}
+${P} .grx-opt .t{font-size:clamp(16px,4.2vw,20px);font-weight:750;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+${P} .grx-opt .l{position:relative}
+${P} .grx-opt .l::after{position:absolute;right:-6px;bottom:-6px;width:17px;height:17px;border-radius:50%;display:grid;place-items:center;font-size:9px;line-height:1;color:#fff;background:#0b1024;box-shadow:0 0 0 2px var(--a)}
+${P} .grx-opts>.grx-opt:nth-child(1) .l::after{content:'▲'}${P} .grx-opts>.grx-opt:nth-child(2) .l::after{content:'◆'}${P} .grx-opts>.grx-opt:nth-child(3) .l::after{content:'●'}${P} .grx-opts>.grx-opt:nth-child(4) .l::after{content:'■'}
+${P} .grx-opt.sel{overflow:hidden;animation:g3grSel 420ms cubic-bezier(.34,1.56,.64,1)}
+${P} .grx-opt.sel::before{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);background-size:250% 100%;animation:g3grShim 1.6s ease-in-out infinite;pointer-events:none}
+@keyframes g3grSel{0%{transform:scale(.96)}55%{transform:scale(1.04)}100%{transform:scale(1.02)}}
+@keyframes g3grShim{0%{background-position:120% 0}100%{background-position:-120% 0}}
+${P} .grx-opt.dim{opacity:.35;filter:saturate(.3);transform:translateY(4px);transition-duration:320ms}
+${P} .grx-opt.ok .chk{animation:g3grBadge 520ms 80ms cubic-bezier(.34,1.56,.64,1) both}
+@keyframes g3grBadge{0%{transform:scale(0) rotate(-40deg)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+/* reveal choreography */
+${P} .grx-scr.rev.fresh>*{animation:none}
+${P} .grx-scr.rev .grx-res{animation:g3grDrop 560ms 120ms cubic-bezier(.34,1.56,.64,1) both}
+${P} .grx-scr.rev .grx-res.bad{animation:g3grDrop 460ms 120ms cubic-bezier(.34,1.56,.64,1) both,g3grShake 420ms 600ms cubic-bezier(.36,.07,.19,.97)}
+@keyframes g3grDrop{from{opacity:0;transform:translateY(-26px) scale(.9)}}
+@keyframes g3grShake{0%,100%{transform:none}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+${P} .grx-scr.rev .grx-lr{animation:g3grRow 380ms cubic-bezier(.22,1,.36,1) both}
+${P} .grx-scr.rev .grx-lr:nth-child(1){animation-delay:250ms}${P} .grx-scr.rev .grx-lr:nth-child(2){animation-delay:290ms}${P} .grx-scr.rev .grx-lr:nth-child(3){animation-delay:330ms}${P} .grx-scr.rev .grx-lr:nth-child(4){animation-delay:370ms}${P} .grx-scr.rev .grx-lr:nth-child(5){animation-delay:410ms}${P} .grx-scr.rev .grx-lr:nth-child(n+6){animation-delay:450ms}
+@keyframes g3grRow{from{opacity:0;transform:translateY(12px)}}
+${P} .grx-lr{min-height:36px;padding:6px 12px}
+${P} .grx-lbl{gap:4px}
+${P} .grx-lr.bump{animation:g3grBump 420ms cubic-bezier(.34,1.56,.64,1)}
+@keyframes g3grBump{50%{transform:scale(1.06)}}
+@media (max-width:859px){${P} .grx-side .grx-lr:nth-child(n+4):not(.me){display:none}${P} .grx-side .grx-dots{display:none}}
+${P} .grx-nova{animation:g3grNova 700ms cubic-bezier(.34,1.56,.64,1) both,grxNova 1.2s .7s ease-in-out infinite}
+@keyframes g3grNova{0%{opacity:0;transform:scale(2.2);filter:blur(6px)}100%{opacity:1;transform:none;filter:none}}
+/* power-ups as round icon buttons */
+${P} .grx-pu{gap:10px;margin:0 0 12px}
+${P} .grx-pub{width:auto;min-width:48px;height:48px;padding:0 14px 0 6px;gap:8px}
+${P} .grx-pub i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:18px;background:rgba(255,255,255,.1)}
+${P} .grx-pub.on{animation:g3grPop 380ms cubic-bezier(.34,1.56,.64,1)}
+${P} .grx-pub.used{position:relative;filter:grayscale(1)}
+${P} .grx-pub.used::after{content:'';position:absolute;left:12px;right:12px;top:50%;height:2px;background:rgba(255,255,255,.6);transform:rotate(-12deg)}
+@keyframes g3grPop{0%{transform:scale(.8)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+/* end screen: rewards */
+${P} .g3gr-rw{width:min(420px,100%);margin:12px auto 0;padding:14px 16px;border-radius:22px;background:linear-gradient(180deg,rgba(28,34,60,.92),rgba(10,14,30,.94));border:1px solid rgba(255,255,255,.14);box-shadow:0 18px 48px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12);animation:g3grUp 480ms 300ms cubic-bezier(.22,1,.36,1) both}
+${P} .g3gr-rw .g3-stars{margin:0 0 10px}${P} .g3gr-rw .g3-stars i{width:44px;height:44px}
+${P} .g3gr-rw .row{display:flex;align-items:center;gap:12px;text-align:left}
+${P} .g3gr-rw .ic{width:44px;height:44px;flex:none;border-radius:14px;display:grid;place-items:center;font-size:22px;background:linear-gradient(180deg,#ffe29a,#ffae3d);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 6px 16px rgba(255,160,40,.35)}
+${P} .g3gr-rw .tx{flex:1;min-width:0}${P} .g3gr-rw .tx b{display:block;font-size:20px;font-weight:900;color:#ffe3a8;font-variant-numeric:tabular-nums}${P} .g3gr-rw .tx small{font-size:12.5px;color:rgba(255,255,255,.65)}
+${P} .g3gr-rw .bar{height:8px;margin-top:6px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}${P} .g3gr-rw .bar u{display:block;height:100%;width:100%;border-radius:inherit;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,#ffd27a,#ff8a3d);transition:transform 900ms cubic-bezier(.22,1,.36,1)}
+${P} .grx-scr.center:has(.grx-place) .grx-pts{display:none}
+${P} .grx-scr.center:has(.grx-place)>.grx-row{width:min(420px,100%);flex-wrap:nowrap}
+${P} .grx-scr.center:has(.grx-place)>.grx-row .grx-btn{min-height:56px}
+${P} .grx-scr.center:has(.grx-place)>.grx-row .grx-btn:first-child{flex:1;color:#2a0d00;background:linear-gradient(180deg,#ffd98a,#ff8a3d 60%,#ff6b3d);box-shadow:0 14px 34px rgba(255,110,50,.42),inset 0 2px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.16);font-size:17px}
+${P} .grx-place{animation:g3grPlace 700ms 150ms cubic-bezier(.34,1.56,.64,1) both}
+@keyframes g3grPlace{from{opacity:0;transform:scale(1.8);filter:blur(8px)}}
+.g3gr-coin{position:absolute;z-index:20;width:22px;height:22px;margin:-11px;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 35% 30%,#fff6c8,#ffd23f 45%,#d98a00);box-shadow:0 0 12px rgba(255,200,60,.8),inset 0 -2px 0 rgba(120,60,0,.4)}
+/* HUD feedback layers */
+.g3gr-edge{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;background:radial-gradient(120% 90% at 50% 50%,transparent 55%,rgba(255,40,70,.6));transition:opacity 300ms ease-out}
+.g3gr-edge.on{opacity:1}
+.g3gr-flash{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;background:radial-gradient(110% 80% at 50% 50%,transparent 45%,rgba(255,30,60,.75))}
+.g3gr-streak{position:absolute;z-index:6;left:max(14px,env(safe-area-inset-left));top:calc(max(14px,env(safe-area-inset-top)) + 52px);height:34px;padding:0 13px;border-radius:999px;display:flex;align-items:center;gap:6px;font:850 14px system-ui,sans-serif;color:#2a0d00;background:linear-gradient(180deg,#ffd98a,#ff8a3d);box-shadow:0 8px 22px rgba(255,110,50,.45),inset 0 1px 0 rgba(255,255,255,.5);font-variant-numeric:tabular-nums;transform:scale(0);transition:transform 380ms cubic-bezier(.34,1.56,.64,1);pointer-events:none}
+.g3gr-streak.on{transform:scale(1)}
+.g3gr-fly{position:absolute;z-index:21;pointer-events:none;font:900 24px system-ui,sans-serif;color:#ffe08a;text-shadow:0 3px 12px rgba(0,0,0,.6),0 0 18px rgba(255,190,60,.6);font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){${P} .grx-title{animation:none}${P} .grx-scr.rev .grx-res,${P} .grx-scr.rev .grx-lr,${P} .grx-place,${P} .g3gr-rw,${P} .grx-opt.sel,${P} .grx-opt.sel::before,${P} .grx-nova{animation:none!important}}
 .g3gr-ld{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;background:radial-gradient(90% 60% at 50% 40%,#101632,#02030b);opacity:0;transition:opacity 200ms ease-out}
 .g3gr-ld.on{opacity:1}
 .g3gr-ld i{width:46px;height:46px;border-radius:50%;border:4px solid rgba(255,255,255,.15);border-top-color:#ffb54a;animation:g3grS .8s linear infinite}
@@ -191,42 +280,61 @@ void main(){vec4 mv=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatr
 float tw=.72+.28*sin(uT*(.8+ph*2.6)+ph*41.);gl_PointSize=sz*uPx*(.85+.15*tw);vC=col;vA=tw;}`;
     const STAR_FS = 'varying vec3 vC;varying float vA;void main(){vec2 p=gl_PointCoord-.5;float r=length(p);float a=smoothstep(.5,0.,r);a*=a;float core=smoothstep(.18,0.,r);gl_FragColor=vec4(vC*(a*.9+core)*vA,1.);}';
     const PLANET_VS = 'varying vec3 vN;varying vec3 vP;varying vec3 vW;void main(){vN=normalize(mat3(modelMatrix)*normal);vP=normal;vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}';
-    const PLANET_FS = NOISE + `uniform vec3 uSun;uniform vec3 uA;uniform vec3 uB;uniform vec3 uC;uniform float uT;varying vec3 vN;varying vec3 vP;varying vec3 vW;
+    const PLANET_FS = NOISE + `uniform vec3 uSun;uniform vec3 uA;uniform vec3 uB;uniform vec3 uC;uniform float uT;uniform float uFade;varying vec3 vN;varying vec3 vP;varying vec3 vW;
 void main(){vec3 N=normalize(vN);float n=fbm4(vP*3.+vec3(0.,0.,uT*.01));
 float b=.5+.5*sin(vP.y*22.+n*5.);float b2=.5+.5*sin(vP.y*57.+n*9.);
 vec3 col=mix(uA,uB,b);col=mix(col,uC,b2*.35);col=mix(col,uC*1.25,smoothstep(.62,.8,fbm4(vP*7.+n))*.5);
 float l=dot(N,uSun);float lit=smoothstep(-.12,.55,l);vec3 V=normalize(cameraPosition-vW);float fr=pow(1.-max(dot(N,V),0.),3.);
-vec3 c=col*(lit*1.15+.015)+vec3(.35,.55,1.)*fr*(.15+lit*.85)*.9;
+vec3 c=(col*(lit*1.15+.015)+vec3(1.,.81,.6)*fr*(.12+lit*.9)*.85)*uFade;
 gl_FragColor=vec4(c,1.);
 #include <colorspace_fragment>
 }`;
     const RING_VS = 'varying vec3 vW;varying float vR;uniform float uR;void main(){vR=length(position.xy)/uR;vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}';
     const RING_FS = `uniform vec3 uSun;uniform vec3 uC;uniform float uR;varying vec3 vW;varying float vR;
 float hh(float x){return fract(sin(x*127.1)*43758.5);}
-void main(){float r=vR;float b=.5+.5*sin(r*96.)*sin(r*41.+1.3);float k=hh(floor(r*60.));
+uniform float uFade;
+void main(){float r=vR;float fw=fwidth(r);float b=mix(.5+.5*sin(r*96.)*sin(r*41.+1.3),.5,clamp(fw*70.,0.,1.));float k=mix(hh(floor(r*60.)),.5,clamp(fw*110.,0.,1.));
 float a=smoothstep(1.32,1.42,r)*(1.-smoothstep(2.25,2.42,r));a*=.25+.75*mix(b,k,.5);a*=1.-.9*(1.-smoothstep(.0,.035,abs(r-1.86)));
 vec3 toP=vW-uC;float t=dot(toP,-uSun);float dd=length(toP+uSun*t);float sh=t>0.?smoothstep(uR*.96,uR*1.04,dd):1.;
 vec3 col=mix(vec3(.62,.55,.48),vec3(.95,.88,.76),b)*(.12+.95*sh);
-gl_FragColor=vec4(col,a*.85);
+gl_FragColor=vec4(col,a*.85*uFade);
 #include <colorspace_fragment>
 }`;
     /* the hyperlane under the ships: lane lines, glowing edges, energy pulses, start + checkered finish */
     const TRACK_VS = 'varying vec3 vW;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}';
     const TRACK_FS = `uniform float uSp;uniform float uLn;uniform float uHalf;uniform float uScroll;uniform float uGold;uniform float uLen;varying vec3 vW;
 void main(){float x=vW.x,z=vW.z;
-float lx=(x+uLn*uSp*.5)/uSp;float f=fract(lx);float dl=min(f,1.-f)*uSp;
-float inL=step(-.01,lx)*step(lx,uLn+.01);
-float line=(1.-smoothstep(.015,.07,dl))*inL*(.35+.65*step(.45,fract(z*.18-uScroll*.6)));
-float ex=uHalf-abs(x);float edge=(1.-smoothstep(0.,.35,ex))*1.4+ (1.-smoothstep(0.,2.2,ex))*.25;
-float pulse=pow(.5+.5*sin(z*.35+uScroll*5.),10.)*.35*inL;
-float grid=(1.-smoothstep(.0,.04,abs(fract(z*.1)-.5)*10.-4.9))*.0;
-float fin=1.-smoothstep(.0,.2,abs(abs(z+uLen)-1.)-1.);float chk=mod(floor(x*1.25)+floor(z*1.25),2.);
-float st=(1.-smoothstep(.04,.16,abs(z)))*1.3;
+float lx=(x+uLn*uSp*.5)/uSp;float f=fract(lx);float dl=min(f,1.-f)*uSp;float inL=step(-.01,lx)*step(lx,uLn+.01);
+float fw=fwidth(dl)*1.5;
+float line=(1.-smoothstep(.012,.05+fw,dl))*inL*(.35+.65*step(.45,fract(z*.18-uScroll*.6)));
+float cx=abs(f-.5)*uSp;float ch=fract((z-cx*1.3)*.11+uScroll*1.6);float chev=smoothstep(.0,.03,ch)*(1.-smoothstep(.05,.1,ch))*(1.-smoothstep(.3,.62,cx))*inL*.5;
+float ex=uHalf-abs(x);float rail=1.-smoothstep(0.,.28,ex);float edge=rail*(1.1+2.2*pow(.5+.5*sin(z*.22+uScroll*11.),14.))+(1.-smoothstep(0.,2.4,ex))*.2;
+float pulse=pow(.5+.5*sin(z*.35+uScroll*5.),10.)*.25*inL;
+float st=(1.-smoothstep(.04,.16,abs(z)))*1.3;float fin=(1.-smoothstep(.06,.35,abs(z+uLen)))*1.8;
 vec3 cy=mix(vec3(.25,.7,1.),vec3(1.,.72,.28),uGold),cv=mix(vec3(.45,.35,1.),vec3(1.,.5,.2),uGold);
-float dist=length(vW-cameraPosition);float fade=(1.-smoothstep(60.,170.,dist))*(1.-smoothstep(10.,24.,z))*smoothstep(-uLen-40.,-uLen-8.,z);
-vec3 c=cy*(line*.8+pulse+st)+cv*edge+vec3(1.,.95,.85)*fin*chk*.45*(1.-smoothstep(4.,14.,length(vW-cameraPosition))*.6)+cy*.035;
-c+=vec3(.0,.02,.05);
-gl_FragColor=vec4(c*fade,1.);}`;
+float dist=length(vW-cameraPosition);float fog=exp(-dist*.014);
+float fade=(1.-smoothstep(10.,24.,z))*smoothstep(-uLen-40.,-uLen-8.,z);
+vec3 c=cy*(line*.8+pulse+st+chev)+cv*edge+vec3(1.,.88,.62)*fin;
+gl_FragColor=vec4(c*fade*fog,1.);}`;
+    /* glossy dark deck under the lane lines: fresnel reflection of the baked nebula + the sun's glint */
+    const DECK_FS = `uniform sampler2D uSky;uniform float uHalf;uniform float uLen;uniform float uA;uniform vec3 uSun;uniform float uGold;varying vec3 vW;
+void main(){vec3 V=normalize(vW-cameraPosition);float rip=sin(vW.z*1.7)*.004+sin(vW.x*2.3+vW.z*.6)*.003;vec3 N=normalize(vec3(rip,1.,rip*.7));vec3 Rr=reflect(V,N);
+vec2 uv=vec2(atan(Rr.x,-Rr.z)/6.2831853+.5,asin(clamp(Rr.y,-1.,1.))/3.14159265+.5);vec3 sk=texture2D(uSky,uv).rgb;
+float sd=max(dot(Rr,uSun),0.);float sp=pow(sd,400.)*8.+pow(sd,30.)*.35;
+float fr=.05+.95*pow(1.-max(-V.y,0.),5.);
+vec3 c=vec3(.01,.014,.035)+(sk*1.6+vec3(1.,.85,.6)*sp)*(.3+.7*fr);c=mix(c,c*vec3(1.4,1.05,.6),uGold*.6);
+float ex=uHalf-abs(vW.x);float a=smoothstep(0.,.35,ex)*(1.-smoothstep(10.,24.,vW.z))*smoothstep(-uLen-40.,-uLen-8.,vW.z)*exp(-length(vW-cameraPosition)*.006);
+gl_FragColor=vec4(c,a*uA);
+#include <colorspace_fragment>
+}`;
+    const FLAME_VS = 'attribute float fl;varying float vF;varying vec3 vC;varying vec3 vN;varying vec3 vV;void main(){vF=fl;\n#ifdef USE_INSTANCING_COLOR\nvC=instanceColor;\n#else\nvC=vec3(1.);\n#endif\nvec4 mv=modelViewMatrix*instanceMatrix*vec4(position,1.);vN=normalize(mat3(modelViewMatrix*instanceMatrix)*normal);vV=-mv.xyz;gl_Position=projectionMatrix*mv;}';
+    const FLAME_FS = 'uniform float uT;varying float vF;varying vec3 vC;varying vec3 vN;varying vec3 vV;void main(){float t=vF;float fr=abs(dot(normalize(vN),normalize(vV)));float fl=.78+.22*sin(uT*57.+t*23.)*sin(uT*31.+t*9.);float a=pow(1.-t,1.6)*fl*(.35+.65*fr);vec3 c=mix(vec3(1.,.97,.9)*1.6,vC,smoothstep(.0,.4,t));gl_FragColor=vec4(c*a*1.5,1.);}';
+    const DECAL_VS = 'attribute float aCell;varying vec2 vUv;void main(){vUv=(uv+vec2(mod(aCell,8.),3.-floor(aCell/8.)))/vec2(8.,4.);gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.);}';
+    const DECAL_FS = 'uniform sampler2D map;varying vec2 vUv;void main(){vec4 c=texture2D(map,vUv);if(c.a<.4)discard;gl_FragColor=vec4(c.rgb*.9,c.a);\n#include <colorspace_fragment>\n}';
+    const PART_VS = 'attribute float sz;attribute float al;attribute vec3 cl;uniform float uPx;varying float vA;varying vec3 vC;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mv;gl_PointSize=sz*uPx*(260./max(.5,-mv.z));vA=al;vC=cl;}';
+    const PART_FS = 'varying float vA;varying vec3 vC;void main(){vec2 p=gl_PointCoord-.5;float r=length(p);float a=smoothstep(.5,0.,r);a*=a;if(vA<.003)discard;gl_FragColor=vec4(vC*a*vA,1.);}';
+    const SMOKE_FS = 'varying float vA;varying vec3 vC;void main(){vec2 p=gl_PointCoord-.5;float r=length(p);float a=smoothstep(.5,.1,r)*vA;if(a<.003)discard;gl_FragColor=vec4(vC,a);}';
+    const BEAM_FS = 'uniform float uA;varying vec2 vUv;void main(){float a=pow(vUv.y,1.6)*uA*(.6+.4*(1.-abs(vUv.x-.5)*2.));gl_FragColor=vec4(vec3(1.,.86,.55)*a,1.);}';
     /* instanced engine trails (additive): white-hot at the nozzle, player colour, fading to nothing */
     const TRAIL_VS = 'varying vec2 vUv;varying vec3 vC;void main(){vUv=uv;\n#ifdef USE_INSTANCING_COLOR\nvC=instanceColor;\n#else\nvC=vec3(1.);\n#endif\ngl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.);}';
     const TRAIL_FS = 'varying vec2 vUv;varying vec3 vC;void main(){float s=1.-vUv.y;float w=1.-pow(abs(vUv.x-.5)*2.,1.6);float a=pow(s,1.7)*w;vec3 c=mix(vC,vec3(1.)*max(max(vC.r,vC.g),vC.b),pow(s,7.)*.9);gl_FragColor=vec4(c*a,1.);}';
