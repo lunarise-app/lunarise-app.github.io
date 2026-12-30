@@ -134,8 +134,8 @@
     function stage(host, o) {
         o = o || {};
         const T = W.THREE, tr = o.tier || tier();
-        const r = new T.WebGLRenderer({ antialias: tr !== 'low', alpha: !!o.alpha, powerPreference: 'high-performance', stencil: false });
-        const maxDpr = tr === 'high' ? 2 : tr === 'mid' ? 1.6 : 1.15;
+        const r = new T.WebGLRenderer({ antialias: true, alpha: !!o.alpha, powerPreference: 'high-performance', stencil: false });
+        const maxDpr = tr === 'high' ? 2 : tr === 'mid' ? 1.6 : 1.5;
         let dpr = Math.min(W.devicePixelRatio || 1, maxDpr);
         r.setPixelRatio(dpr);
         r.outputColorSpace = T.SRGBColorSpace;
