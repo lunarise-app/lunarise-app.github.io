@@ -1392,6 +1392,7 @@
             const a = (i - 1) * 3, j = i * 3, dx = P[j] - P[a], dy = P[j + 1] - P[a + 1], d = Math.sqrt(dx * dx + dy * dy) || 1e-5, df = (d - seg) / d;
             if (i === 1 && !free) { P[j] -= dx * df; P[j + 1] -= dy * df; } else { P[a] += dx * df * .5; P[a + 1] += dy * df * .5; P[j] -= dx * df * .5; P[j + 1] -= dy * df * .5; }
         }
+        if (!free) for (let i = 1; i < NS; i++) { const j = i * 3, lim = P[j - 2] + seg * .35; if (P[j + 1] > lim) { P[j + 1] = lim; Q[j + 1] = Math.max(Q[j + 1], lim); } } /* a hanging ribbon never points up */
         const sp = b.sp, hw = Math.max(.02, 2 * S.k);
         for (let i = 0; i < NS; i++) { const j = i * 3, o = i * 6, cu = Math.sin(i * 1.5 + b.ph) * .06 * b.s * (i / NS), tw = hw * (.6 + .4 * Math.abs(Math.cos(i * 1.5 + b.ph))); sp[o] = P[j] - tw + cu; sp[o + 1] = P[j + 1]; sp[o + 2] = b.z - .02; sp[o + 3] = P[j] + tw + cu; sp[o + 4] = P[j + 1]; sp[o + 5] = b.z - .02; }
         b.sg.attributes.position.needsUpdate = true;
@@ -1465,7 +1466,7 @@
     function showPuzzle(q, fill, swap) {
         const S = SC; if (!S) return;
         if (!swap || REDUCED) { paintPanel(q, fill); return; }
-        S.swap = { t0: S.t, q, fill, done: false };
+        S.sn.visible = false; S.swap = { t0: S.t, q, fill, done: false };
     }
     function paintPanel(q, fill) {
         const S = SC; S.slot = drawPanel(S.pc, q, fill); S.ptex.needsUpdate = true; placeSlotGlow();
@@ -1524,7 +1525,7 @@
             if (S.sgRed > 0) S.slotGlow.material.color.setRGB(2.2, .3 + (1 - S.sgRed) * 1.2, .35 + (1 - S.sgRed) * .1); else S.slotGlow.material.color.setRGB(1.8, 1.4, .4);
             const gs = S.slotGlowBase * (1 + .08 * Math.sin(t * 4) + S.slotPulse * .5 + S.sgRed * .35); S.slotGlow.scale.set(gs * 1.3, gs, 1);
         }
-        if (S.sn.visible) { S.snS.step(dt); const k2 = Math.max(.5, S.snS.x); S.sn.scale.set(S.snW * k2, S.snH * k2, 1); S.sn.material.opacity = fa; }
+        if (S.sn.visible) { S.snS.step(dt); const k2 = Math.max(.5, S.snS.x); S.sn.scale.set(S.snW * k2, S.snH * k2, 1); S.sn.material.opacity = fa; if (Math.abs(S.snS.x - 1) < .004 && Math.abs(S.snS.v) < .02) { S.sn.visible = false; S.ptex.needsUpdate = true; } }
         /* friend */
         S.fx.step(gdt); S.fy.step(gdt); S.fs.step(gdt);
         S.buddy.position.set(S.fx.x, S.fy.x + Math.sin(t * 1.2) * .04 * S.fs.x * red * 3, 0.8); S.buddy.scale.setScalar(Math.max(.001, S.fs.x));

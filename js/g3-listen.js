@@ -394,16 +394,16 @@
     const r2 = (v) => Math.round(v * 100) / 100;
     const LQ = () => TIER === 'low' ? 0 : TIER === 'mid' ? 1 : 2;
     const G_ = {
-        sph: () => cg('sph', () => new T.SphereGeometry(1, [14, 20, 24][LQ()], [10, 14, 16][LQ()])),
-        sphL: () => cg('sphL', () => new T.SphereGeometry(1, [8, 10, 12][LQ()], [6, 8, 9][LQ()])),
+        sph: () => cg('sph', () => new T.SphereGeometry(1, [11, 18, 22][LQ()], [8, 12, 14][LQ()])),
+        sphL: () => cg('sphL', () => new T.SphereGeometry(1, [7, 10, 12][LQ()], [5, 7, 8][LQ()])),
         hemi: () => cg('hemi', () => new T.SphereGeometry(1, [14, 20, 24][LQ()], 8, 0, TAU, 0, PI / 2)),
         cyl: (seg) => cg('cyl' + (seg || 18), () => new T.CylinderGeometry(1, 1, 1, Math.max(8, Math.round((seg || 18) * [.6, .8, 1][LQ()])))),
         cylO: () => cg('cylO', () => new T.CylinderGeometry(1, 1, 1, 18, 1, true)),
         cone: (seg) => cg('cone' + (seg || 16), () => new T.ConeGeometry(1, 1, Math.max(6, Math.round((seg || 16) * [.6, .8, 1][LQ()])))),
         frus: (t) => cg('fr' + r2(t), () => new T.CylinderGeometry(t, 1, 1, [12, 16, 20][LQ()])),
-        cap: (r, l) => cg('cap' + r2(r) + '_' + r2(l), () => new T.CapsuleGeometry(r, l, [3, 4, 4][LQ()], [8, 10, 12][LQ()])),
+        cap: (r, l) => cg('cap' + r2(r) + '_' + r2(l), () => new T.CapsuleGeometry(r, l, [2, 3, 4][LQ()], [7, 9, 12][LQ()])),
         box: (w, h, d, rad) => cg('box' + r2(w) + '_' + r2(h) + '_' + r2(d) + '_' + r2(rad || 0), () => T.RoundedBoxGeometry ? new T.RoundedBoxGeometry(w, h, d, TIER === 'low' ? 1 : 2, Math.min(rad == null ? .04 : rad, Math.min(w, h, d) / 2 - .001)) : new T.BoxGeometry(w, h, d)),
-        tor: (R, t, arc, seg) => cg('tor' + r2(R) + '_' + r2(t) + '_' + r2(arc || TAU) + (seg || ''), () => new T.TorusGeometry(R, t, [5, 6, 8][LQ()], Math.round((seg || 24) * [.6, .8, 1][LQ()]), arc || TAU)),
+        tor: (R, t, arc, seg) => cg('tor' + r2(R) + '_' + r2(t) + '_' + r2(arc || TAU) + (seg || ''), () => new T.TorusGeometry(R, t, [4, 6, 8][LQ()], Math.round((seg || 24) * [.5, .75, 1][LQ()]), arc || TAU)),
         plane: () => cg('plane', () => new T.PlaneGeometry(1, 1)),
         circ: () => cg('circ', () => new T.CircleGeometry(1, 24)),
         star: (n) => cg('star' + (n || 5), () => { const s = new T.Shape(), N = n || 5; for (let i = 0; i < N * 2; i++) { const r = i % 2 ? .45 : 1, a = PI / 2 + i * PI / N; i ? s.lineTo(Math.cos(a) * r, Math.sin(a) * r) : s.moveTo(Math.cos(a) * r, Math.sin(a) * r); } const g = new T.ExtrudeGeometry(s, { depth: .3, bevelEnabled: true, bevelThickness: .12, bevelSize: .1, bevelSegments: 2 }); g.translate(0, 0, -.15); return g; })
