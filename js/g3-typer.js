@@ -217,8 +217,9 @@
         } catch (e) { }
     }
     /* HDR safety: a sharp clear-coat highlight can overflow the half-float buffer (Inf/NaN), which bloom then smears into black; clamp lit materials */
+    const SAFE = new WeakSet();
     function safeMat(m) {
-        if (!m || m.userData.safe || !(m.isMeshStandardMaterial)) return; m.userData.safe = 1; const prev = m.onBeforeCompile, pk = prev ? prev.toString() : '';
+        if (!m || SAFE.has(m) || !(m.isMeshStandardMaterial)) return; SAFE.add(m); const prev = m.onBeforeCompile, pk = prev ? prev.toString() : '';
         m.onBeforeCompile = function (sh, r) { if (prev) prev.call(this, sh, r); sh.fragmentShader = sh.fragmentShader.replace('#include <dithering_fragment>', '#include <dithering_fragment>\nif(any(isnan(gl_FragColor))||any(isinf(gl_FragColor)))gl_FragColor=vec4(0.,0.,0.,1.);gl_FragColor.rgb=clamp(gl_FragColor.rgb,0.,40.);'); };
         m.customProgramCacheKey = () => 'safe|' + pk;
     }
@@ -963,7 +964,7 @@
         Z.shU.uHP.value += ((S.mode === 'menu' ? 1 : S.hp / 100) - Z.shU.uHP.value) * Math.min(1, dt * 4); Z.shU.uWall.value = S.wall ? 1 : 0; Z.shU.uPulse.value *= Math.pow(.05, dtR);
         Z.ring.rotation.z += dt * 1.4;
         /* coils charge with the combo */
-        const ck = clamp(S.combo / 10, 0, 1); Z.coilM.color.set(laserCol(false, true)).multiplyScalar(.6 + ck * 2.6 + (S.od >= 100 ? Math.sin(t * 10) * .8 + .8 : 0));
+        const ck = clamp((S.combo || 0) / 10, 0, 1); Z.coilM.color.set(laserCol(false, true)).multiplyScalar(.6 + ck * 2.6 + (S.od >= 100 ? Math.sin(t * 10) * .8 + .8 : 0));
         stepFx(dtR);
         /* turret aim: lock target, idle scan when nothing is locked */
         let yawT, pitchT;
@@ -1506,7 +1507,7 @@
     function layout() {
         if (!Z) return; const w = st.w, h = st.h, port = w / h < 1;
         Z.cam = port ? { pos: [0, 7.6, 25], tgt: [0, 6.6, -30], fov: 64 } : { pos: [0, 9.8, 31], tgt: [0, 5.2, -30], fov: 44 };
-        Z.mcam = port ? { pos: [3.4, 6.2, 20.5], tgt: [-.3, -1.8, 4.6], fov: 58 } : { pos: [-8.5, 2.6, 15.5], tgt: [3.6, 4.4, -12], fov: 48 };
+        Z.mcam = port ? { pos: [4, 7.6, 24], tgt: [-.3, -1.4, 4.6], fov: 58 } : { pos: [-8.5, 2.6, 15.5], tgt: [3.6, 4.4, -12], fov: 48 };
         Z.dScale = port ? 1.25 : 1;
         if (UI.kbOn) root.style.setProperty('--kbh', UI.kb.offsetHeight + 'px');
         Z.labPx = clamp(w * (port ? .34 : .11), 120, 170);

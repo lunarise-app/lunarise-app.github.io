@@ -351,7 +351,7 @@
         const hh = d * t, off = (rt - rb) / 2 / (h / 2) * hh, cx = (G.xmin + G.xmax) / 2, cy = (G.ymin + G.ymax) / 2 + off;
         st.camera.fov = fov; st.camera.near = .5; st.camera.far = 400; st.camera.updateProjectionMatrix();
         G.cam = { p: [cx, cy + d * .08, d], tg: [cx, cy, 0], d, t };
-        const wide = asp > 1.2; G.mcam = G.port ? { p: [0, 6.4, 30], tg: [0, 5.2, 0] } : wide ? { p: [5.6, 6.2, 27], tg: [5.0, 6.2, 0] } : { p: [1.5, 5.6, 26], tg: [1.2, 5.6, 0] };
+        const wide = asp > 1.2; G.mcam = G.port ? { p: [0, 4.6, 30], tg: [0, 3.0, 0] } : wide ? { p: [5.6, 6.2, 27], tg: [5.0, 6.2, 0] } : { p: [1.5, 5.6, 26], tg: [1.2, 5.6, 0] };
     }
     function buildBooth() {
         if (WV.booth) { st.scene.remove(WV.booth); WV.booth.traverse(o => { if (o.geometry && (o.userData.own || o.geometry.userData.own)) o.geometry.dispose(); const m = o.material; if (m && !m.userData.keep) { if (m.map && !m.map.userData.cached) m.map.dispose(); m.dispose(); } }); }

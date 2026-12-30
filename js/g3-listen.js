@@ -611,10 +611,10 @@
             /* a stepped, bevelled plinth: wide foot, slim waist, rounded top lip */
             const pts = [], rr = .05, H = TOPY, P = (x, y) => pts.push(new T.Vector2(x, y));
             P(0, 0); P(1.2, 0); P(1.24, .025); P(1.24, .07); P(1.2, .095); P(1.13, .1);
-            for (let i = 0; i <= 4; i++) { const a = -PI / 2 + i / 4 * PI / 2; P(1.13 - rr + Math.cos(a) * rr + .02, .1 + rr + Math.sin(a) * rr); }
-            for (let i = 0; i <= 5; i++) { const a = i / 5 * PI / 2; P(1.15 - rr + Math.cos(a) * rr, H - rr + Math.sin(a) * rr); }
+            for (let i = 0; i <= 3; i++) { const a = -PI / 2 + i / 3 * PI / 2; P(1.13 - rr + Math.cos(a) * rr + .02, .1 + rr + Math.sin(a) * rr); }
+            for (let i = 0; i <= 3; i++) { const a = i / 3 * PI / 2; P(1.15 - rr + Math.cos(a) * rr, H - rr + Math.sin(a) * rr); }
             P(0, H);
-            return new T.LatheGeometry(pts, [28, 40, 48][LQ()]);
+            return new T.LatheGeometry(pts, [24, 30, 36][LQ()]);
         });
     }
     function frameGeo() {
@@ -1183,7 +1183,7 @@
         [[-60, -95, 42, '#7cc35e'], [-10, -110, 55, '#6db552'], [50, -100, 46, '#86cc66'], [95, -80, 40, '#79c05c'], [-100, -70, 38, '#82c862'], [20, -70, 26, '#8fd36f'], [-38, -62, 22, '#93d673']].forEach(([x, z, r, c]) => ballL(mt('std', c, { r: 1 }), hills, [x, -r * .62, z], [r, r * .95, r * .7]));
         bake(hills);
         /* trees: one tree baked, then instanced (2 draws for all of them) */
-        const tg = grp(null); tree3(tg, [0, 0, 0], 1); bake(tg); const tm = new T.Matrix4(), tq = new T.Quaternion(), tv = new T.Vector3(), ts = new T.Vector3(), TN = 16;
+        const tg = grp(null); { const fm = mt('fur', '#4fae52'), ico = cg('ico1t', () => new T.IcosahedronGeometry(1, 1)); cyl(mt('std', '#7a4e2c'), tg, [0, .3, 0], .05, .6, null, 8); [[0, .72, 0, .26], [-.16, .58, .05, .17], [.17, .6, -.02, .18]].forEach(([x, y, z, r]) => mesh(ico, fm, tg, [x, y, z], r)); } bake(tg); const tm = new T.Matrix4(), tq = new T.Quaternion(), tv = new T.Vector3(), ts = new T.Vector3(), TN = 16;
         tg.children.filter(o => o.isMesh).forEach(o => {
             const im = new T.InstancedMesh(o.geometry, o.material, TN);
             for (let i = 0; i < TN; i++) { const x = -48 + i * 6.4 + Math.sin(i * 7) * 2, z = -34 - (i % 4) * 5, sc = 2.6 + (i % 3) * .6; tq.setFromAxisAngle(tv.set(0, 1, 0), i); im.setMatrixAt(i, tm.compose(tv.set(x, 0, z), tq, ts.set(sc, sc, sc))); }
@@ -1410,6 +1410,7 @@
 #g3-listen:not(.land) .gl-listen{grid-column:1/-1;min-height:56px}
 #g3-listen:not(.land) .gl-chip{min-width:0;min-height:46px;padding:0 6px;font-size:14px}
 #g3-listen:not(.land) .gl-chip .t{font-size:13px}
+#g3-listen:not(.land) .gl-chip[data-a=vtr]>span:first-child,#g3-listen:not(.land) .gl-chip[data-a=lf1]>span:first-child{display:none}
 #g3-listen .gl-listen.pulse{animation:glpu .5s ease-in-out 2}
 #g3-listen:not(.land) .gl-play .gl-story{margin-left:0;max-height:38vh}
 #g3-listen:not(.land) .gl-title.inplay{visibility:hidden}
@@ -1623,7 +1624,7 @@
         LAND = STG.w > STG.h * 1.08; EL.classList.toggle('land', LAND);
         if (PG) fit(PG.root, penRect(), PROBE_P, .92);
         if (SCR === 'home') {
-            const A = rectOf('.gl-show'); if (A && SHOW.length) { const rs = grid(SHOW.length, { x: A.x, y: A.y, w: A.w, h: A.h }, true); rs.forEach((r, i) => refit(SHOW[i], r)); }
+            const A = rectOf('.gl-show'); if (A && SHOW.length) { const rs = grid(SHOW.length, { x: A.x, y: A.y, w: A.w, h: A.h }, LAND); rs.forEach((r, i) => refit(SHOW[i], r)); }
         } else {
             const A = rectOf('.gl-pa'); if (A && SL.length) {
                 const rs = grid(SL.length, A, LAND);
@@ -1703,7 +1704,7 @@
         requestAnimationFrame(() => {
             if (!EL || SCR !== 'home') return;
             const A = rectOf('.gl-show'); if (!A) return;
-            const rs = grid(3, A, true);
+            const rs = grid(3, A, LAND);
             ans.forEach((an, i) => setTimeout(() => { if (!EL || SCR !== 'home' || G) return; const p = randPic(an); p.place = plc; p.expr = pick(['happy', 'wink', 'happy']); const sl = mkSlot(p, i, rs[i], { still: 1 }); SHOW.push(sl); sl.en.v = 2; if (SHOW.length === 3) { mkInst(SHOW.slice()); clearGrass(); } }, 120 + i * 90));
             setTimeout(() => { if (EL && SCR === 'home') layout(); }, 520);
         });

@@ -361,7 +361,7 @@
 #g3-math input{user-select:text;-webkit-user-select:text}
 #g3-math .g3-canvas{z-index:0}
 #g3-math .m3-ui{position:absolute;inset:0;pointer-events:none;z-index:2}
-#g3-math .m3-ui>*{pointer-events:auto}
+#g3-math .m3-ui>*:not(.m3-bub):not(.m3-tools){pointer-events:auto}
 #g3-math .g3-top{z-index:4}
 #g3-math .g3-pill{height:40px;background:rgba(14,18,32,.66);border:1px solid rgba(255,255,255,.14);box-shadow:0 10px 28px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.14);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);font-weight:800;font-size:16px;font-variant-numeric:tabular-nums}
 #g3-math .g3-ib{background:rgba(14,18,32,.62);border:1px solid rgba(255,255,255,.14);box-shadow:0 10px 28px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.14)}
@@ -373,6 +373,8 @@
 /* ---------- menus ---------- */
 .m3-home{position:absolute;inset:0;pointer-events:none!important;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:calc(env(safe-area-inset-top,0px) + 68px) 12px calc(env(safe-area-inset-bottom,0px) + 16px);display:flex;flex-direction:column;align-items:center}
 .m3-home>*{pointer-events:auto}
+.m3-side .m3-home{align-items:flex-end;padding-right:max(28px,env(safe-area-inset-right,0px))}
+.m3-side .m3-home>.m3-card{width:min(720px,55vw);max-width:none}
 .m3-home .m3-in{opacity:0;transform:translateY(24px)}
 .m3-home.on .m3-in{opacity:1;transform:none;transition:opacity 350ms cubic-bezier(.22,1,.36,1),transform 350ms cubic-bezier(.22,1,.36,1);transition-delay:calc(var(--i,0) * 45ms)}
 .m3-home.out>*{opacity:0;transform:scale(.98);transition:opacity 180ms cubic-bezier(.4,0,.2,1),transform 180ms cubic-bezier(.4,0,.2,1)}
@@ -416,7 +418,7 @@
 .m3-chip span{font-weight:650;opacity:.86;font-size:13px}
 .m3-play{appearance:none;border:0;cursor:pointer;font:inherit;min-width:240px;min-height:72px;padding:10px 34px 12px;border-radius:26px;color:#fff;display:flex;flex-direction:column;align-items:center;gap:0;background:linear-gradient(180deg,#ff8a6b,#ff4f6d 55%,#e8355a);box-shadow:0 0 0 3px rgba(255,255,255,.85),0 5px 0 #b51f45,0 18px 36px rgba(232,53,90,.45),inset 0 2px 0 rgba(255,255,255,.45);animation:m3br 1.8s ease-in-out infinite;transition:transform 120ms ease-out}
 .m3-play b{font-family:Outfit,system-ui,sans-serif;font-size:32px;font-weight:800;letter-spacing:1px;line-height:1.05;text-shadow:0 2px 0 rgba(120,10,40,.45)}
-.m3-play small{font-size:13.5px;font-weight:700;opacity:.95}
+.m3-play small{font-size:14px;font-weight:750;color:#fff;opacity:1;text-shadow:0 1px 0 rgba(120,10,40,.55)}
 .m3-play:active{animation:none;transform:translateY(4px) scale(.96)}
 @keyframes m3br{50%{transform:scale(1.04)}}
 .m3-sec{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
@@ -926,8 +928,10 @@
             x.strokeStyle = '#f2dcae'; x.lineCap = 'round'; x.beginPath(); x.moveTo(W2 * .3, H2 * .5); x.bezierCurveTo(W2 * .18, H2 * .36, W2 * .34, H2 * .22, W2 * .25, H2 * .05);
             x.lineWidth = 64; x.stroke(); x.strokeStyle = '#ffeccc'; x.lineWidth = 34; x.stroke();
         }
-        const fc = ['#ffffff', '#ffd23f', '#ff8fc0', '#ff6b7a', '#b9a6ff'];
-        for (let i = 0; i < 260; i++) { const px = rnd() * W2 * .5, py = H2 * (.04 + rnd() * .44), r = 2.5 + rnd() * 3.5; x.fillStyle = fc[i % fc.length]; x.beginPath(); x.arc(px, py, r, 0, Math.PI * 2); x.fill(); x.fillStyle = 'rgba(255,240,150,.9)'; x.beginPath(); x.arc(px, py, r * .35, 0, Math.PI * 2); x.fill(); }
+        /* grass tufts: short dark and light blades, then small flower clusters (no ring shapes) */
+        for (let i = 0; i < 2200; i++) { const px = rnd() * W2, py = H2 * (.02 + rnd() * .48), hh = 4 + rnd() * 7; x.strokeStyle = rnd() < .6 ? 'rgba(30,90,30,.22)' : 'rgba(230,255,190,.22)'; x.lineWidth = 1.6; x.beginPath(); x.moveTo(px, py); x.lineTo(px + (rnd() - .5) * 4, py - hh); x.stroke(); }
+        const fc = ['#ffffff', '#ffd23f', '#ff9cc8', '#ff7a88', '#c3b2ff'];
+        for (let i = 0; i < 70; i++) { const cx = rnd() * W2 * .5, cy = H2 * (.05 + rnd() * .42), col = fc[i % fc.length], n = 3 + (rnd() * 5 | 0); x.fillStyle = col; for (let k = 0; k < n; k++) { x.beginPath(); x.arc(cx + (rnd() - .5) * 26, cy + (rnd() - .5) * 12, 1.4 + rnd() * 1.6, 0, Math.PI * 2); x.fill(); } }
         const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; return t;
     }
     const tintGeo = (T, g, hex) => { const n = g.attributes.position.count, a = new Float32Array(n * 3), cc = new T.Color(hex); for (let i = 0; i < n; i++) { a[i * 3] = cc.r; a[i * 3 + 1] = cc.g; a[i * 3 + 2] = cc.b; } g.setAttribute('color', new T.BufferAttribute(a, 3)); return g; };
@@ -1258,6 +1262,7 @@
             S.pS.to(0.001); S.pY.to(S.hh + 6);
             if (PH === 'result') { fh = port ? Math.min(190, h * .22) : Math.min(230, h * .27); fx = w / 2; fyB = port ? h + fh + 60 : 66 + fh; }
             else if (PH === 'home') { fh = port ? Math.min(270, h * .31) : Math.min(270, h * .31); fx = w / 2; fyB = h - (port ? 262 : 236); }
+            else if (port && PH === 'friends') { fh = Math.min(280, h * .32); fx = w / 2; fyB = h - 36; }
             else if (!port) { const cardW = Math.min(720, w * .55); fh = Math.min(330, h * .44); fx = (w - cardW - 28) / 2; fyB = h * .5 + fh * .55; }
             else { fh = Math.min(120, h * .14); fx = w - 64; fyB = h + fh * .62; }
             S.homeArea = port ? { l: 10, r: w - 10, t: 230, b: h - 270, cx: w / 2 } : { l: 20, r: w - 20, t: 90, b: h - 250, cx: w / 2 };
@@ -1557,7 +1562,7 @@
         UI = { ui, xb, prog, score, teams, tools, bub, bubi: bub.firstChild, home: homeEl, sr, ans, bx: -1, by: -1, bc: '' };
     }
     function sr(t) { if (UI) UI.sr.textContent = t; }
-    function bubble(text) { if (!UI || PH === 'result') return; UI.bubi.textContent = text; UI.bub.classList.add('on'); clearTimeout(BT); BT = setTimeout(() => UI && UI.bub.classList.remove('on'), Math.max(2200, Math.min(5200, text.length * 70))); }
+    function bubble(text) { if (!UI || PH === 'result' || (SC && SC.port && PH !== 'home' && PH !== 'game')) return; UI.bubi.textContent = text; UI.bub.classList.add('on'); clearTimeout(BT); BT = setTimeout(() => UI && UI.bub.classList.remove('on'), Math.max(2200, Math.min(5200, text.length * 70))); }
     function hideBubble() { if (UI) UI.bub.classList.remove('on'); clearTimeout(BT); }
     /* the speech bubble sits beside the friend's head (or above it when there is no room); never in the result */
     function bubblePos() {
@@ -1565,10 +1570,12 @@
         const S = SC, f = S.fs.x, hp = STG.toScreen(S.tmpV.set(S.buddy.position.x, S.buddy.position.y + 1.95 * f, S.buddy.position.z)), rp = STG.toScreen(S.tmpV.set(S.buddy.position.x + .75 * f, S.buddy.position.y + 1.95 * f, S.buddy.position.z));
         const bw = UI.bubi.offsetWidth || 200, bh = UI.bubi.offsetHeight || 50, room = S.w - rp.x - 10;
         let x, y, c;
-        if (room >= Math.min(bw, 170)) { c = 'l'; x = rp.x + 4; y = hp.y - bh * .55; if (room < bw) UI.bubi.style.maxWidth = Math.max(150, room) + 'px'; }
+        const above = PH === 'game' && !S.port; if (above) UI.bubi.style.maxWidth = Math.max(170, (S.field ? S.field.l : 300) - 24) + 'px'; else if (UI.bc === 'tla') UI.bubi.style.maxWidth = '';
+        if (above) { c = 'tla'; x = 14; y = hp.y - f / S.k * .7 - bh; }
+        else if (room >= Math.min(bw, 170)) { c = 'l'; x = rp.x + 4; y = hp.y - bh * .55; if (room < bw) UI.bubi.style.maxWidth = Math.max(150, room) + 'px'; }
         else { c = 'tl'; x = hp.x - 20; y = hp.y - f / S.k * .7 - bh; }
         x = Math.round(Math.max(8, Math.min(x, S.w - Math.min(bw, room > 150 ? room : bw) - 8))); y = Math.round(Math.max(66, Math.min(y, S.h - bh - 10)));
-        if (c !== UI.bc) { UI.bc = c; UI.bub.className = 'm3-bub on ' + c; }
+        if (c !== UI.bc) { UI.bc = c; UI.bub.className = 'm3-bub on ' + (c === 'tla' ? 'tl' : c); }
         if (x !== UI.bx || y !== UI.by) { UI.bx = x; UI.by = y; UI.bub.style.transform = 'translate(' + x + 'px,' + y + 'px)'; }
     }
 
@@ -1642,7 +1649,7 @@
         SWT = setTimeout(() => { if (!UI) return; hm.classList.remove('out', 'on'); hm.innerHTML = html; hm.scrollTop = 0; void hm.offsetWidth; hm.classList.add('on'); }, 180);
     }
     function menuUI(ph) {
-        stopGame(); PH = ph; ROOT.classList.remove('m3-ingame', 'm3-res');
+        stopGame(); PH = ph; ROOT.classList.remove('m3-ingame', 'm3-res'); if (SC && SC.port && ph !== 'home') hideBubble();
         UI.prog.style.display = UI.score.style.display = 'none'; UI.teams.style.display = 'none';
         UI.xb.innerHTML = ph === 'home' ? G3.ui.ICON.close : SVG.back; UI.xb.setAttribute('aria-label', ph === 'home' ? 'Close' : 'Back');
         UI.ans.innerHTML = ''; const sh = ROOT.querySelector('.g3-sheet'); if (sh) sh.remove();
@@ -1775,7 +1782,7 @@
             else say(t || (G.mode === 'team' ? pick(['Point for the ' + p.name + '! ', 'Go ' + p.name + '! ', '', '']) + okLine() : okLine()));
             sr('Correct! ' + v);
             ST().solved++; paintHud();
-            const g = G; later(() => { if (G === g) next(); }, G.mode === 'time' ? 900 : 1700);
+            const g = G, go = () => { if (G !== g) return; if (SC && SC.flyA && SC.flyA.on) { later(go, 120); return; } next(); }; later(go, G.mode === 'time' ? 900 : 1700);
         } else {
             G.tries++; p.streak = 0; sfx('bad'); mood('sad', 1100); G3.buzz([30, 40, 30]);
             deflate(b); wrongSlot(); wrongCue(sp); STG.shake(.12);

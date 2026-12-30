@@ -326,7 +326,7 @@
 
     function build3D() {
         const T = W.THREE, th = TH();
-        const st = G3.stage(S.root, { bg: 0x05060f, fov: 46, far: 120, post: true, bloom: { strength: .6, radius: .5, threshold: .75, mid: true }, vignette: { offset: 1.0, darkness: 1.15 }, exposure: 1.05, envIntensity: .5 });
+        const st = G3.stage(S.root, { bg: 0x05060f, fov: 46, far: 120, post: true, bloom: { strength: .5, radius: .45, threshold: 1.0, mid: true }, vignette: { offset: 1.0, darkness: 1.15 }, exposure: 1.05, envIntensity: .5 });
         const sc = st.scene, low = st.tier === 'low';
         G = { st, T, low, spots: [], strikes: [], cards: [], halos: [], tmpV: new T.Vector3(), tmpV2: new T.Vector3(), tmpV3: new T.Vector3(), tmpQ: new T.Quaternion(), tmpC: new T.Color(), tmpM: new T.Matrix4(), tmpM2: new T.Matrix4(), green: new T.Color(C_GREEN), red: new T.Color(C_RED), gold: new T.Color(C_GOLD), white: new T.Color('#ffffff') };
         sc.fog = new T.Fog(0x0a0c22, 18, 50);
@@ -344,7 +344,7 @@
         /* --- glossy LED stage floor + mirror world below it (cheap real reflection) --- */
         G.mirror = new T.Group(); G.mirror.scale.y = -1; sc.add(G.mirror);
         const ring = canvasTex(T, low ? 512 : 1024, low ? 512 : 1024); G.ringTex = ring; drawRings(ring);
-        G.floorMat = new T.MeshPhysicalMaterial({ color: 0x07080d, roughness: .14, metalness: .15, clearcoat: 1, clearcoatRoughness: .04, transparent: true, opacity: .8, emissive: new T.Color(th.a), emissiveMap: ring.t, emissiveIntensity: .75 });
+        G.floorMat = new T.MeshPhysicalMaterial({ color: 0x07080d, roughness: .14, metalness: .15, clearcoat: 1, clearcoatRoughness: .04, transparent: true, opacity: .8, emissive: new T.Color(th.a), emissiveMap: ring.t, emissiveIntensity: .75, envMapIntensity: .1 });
         const floor = new T.Mesh(new T.CircleGeometry(17, 96), G.floorMat); floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0, 1); floor.receiveShadow = true; floor.renderOrder = 2; sc.add(floor); G.floor = floor;
         const under = new T.Mesh(new T.CircleGeometry(30, 48), new T.MeshBasicMaterial({ color: 0x020205 })); under.rotation.x = -Math.PI / 2; under.position.y = -9; sc.add(under);
 
@@ -492,10 +492,12 @@
         G.cardLight = new T.PointLight(0xffffff, 0, 9, 1.4); G.anchor.add(G.cardLight);
         G.stampReal = stampTex(T, 'REAL', '#0fb56c'); G.stampWrong = stampTex(T, 'WRONG', C_RED);
         G.backTex = canvasTex(T, 1024, 640);
-        G.capMat = new T.MeshPhysicalMaterial({ color: 0xf4f2ec, roughness: .5, clearcoat: .35, clearcoatRoughness: .25 });
+        G.capMat = new T.MeshPhysicalMaterial({ envMapIntensity: .5, color: 0xf4f2ec, roughness: .5, clearcoat: .35, clearcoatRoughness: .25 });
         G.shadow = new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({ map: poolTex, color: 0x000000, transparent: true, opacity: 0, depthWrite: false }));
         G.shadow.rotation.x = -Math.PI / 2; G.shadow.renderOrder = 3; sc.add(G.shadow);
         for (let i = 0; i < 2; i++) G.cards.push(makeCard(T));
+        /* with bloom on, keep the white card below the glow threshold so it never blows out */
+        if (st.composer) { G.cardKey.intensity = .95; G.capMat.color.setScalar(.82); G.cards.forEach((k) => { k.fm.material.emissiveIntensity = 0; k.fm.material.color.setScalar(.86); k.fm.material.envMapIntensity = .25; k.gu.uA.value = 0; }); G.glowK = .55; }
         G.layoutCam = new T.PerspectiveCamera(46, 1, .1, 120);
         G.dims = null; G.fovK = 0; G.hitStop = 0;
         st.onResize = () => layout();
@@ -517,7 +519,7 @@
         const sideMat = new T.MeshPhysicalMaterial({ color: 0x2f6bff, roughness: .35, clearcoat: .6, emissive: 0x2f6bff, emissiveIntensity: .25 });
         const body = new T.Mesh(new T.BufferGeometry(), [G.capMat, sideMat]); body.castShadow = true; piv.add(body);
         const face = canvasTex(T, 1024, 640);
-        const faceM = new T.MeshPhysicalMaterial({ map: face.t, emissive: 0xffffff, emissiveMap: face.t, emissiveIntensity: .1, roughness: .55, clearcoat: .35, clearcoatRoughness: .25, metalness: 0 });
+        const faceM = new T.MeshPhysicalMaterial({ envMapIntensity: .45, map: face.t, emissive: 0xffffff, emissiveMap: face.t, emissiveIntensity: .1, roughness: .55, clearcoat: .35, clearcoatRoughness: .25, metalness: 0 });
         const fm = new T.Mesh(new T.BufferGeometry(), faceM); piv.add(fm);
         const bm = new T.Mesh(new T.BufferGeometry(), new T.MeshPhysicalMaterial({ map: G.backTex.t, roughness: .4, clearcoat: .6, metalness: .1 })); bm.rotation.y = Math.PI; piv.add(bm);
         const gu = { uC: { value: new T.Color(C_GREEN) }, uA: { value: 0 }, uS: { value: 1 }, uH: { value: new T.Vector2(1.6, 1) }, uG: { value: new T.Vector2(4, 3) } };
@@ -803,9 +805,10 @@
         const glow = (c, b) => { if (!G.low) { x.shadowColor = c; x.shadowBlur = b; } };
         if (wt.attract) {
             const n = Math.floor(t / 3.4), ph = t / 3.4 - n, c = ALL[(n * 37) % ALL.length], a = Math.min(1, ph * 6, (1 - ph) * 6);
-            x.globalAlpha = a; let fs = Math.round(h * .085); x.font = '850 ' + fs + 'px ' + FONT; while (x.measureText(c.s).width > w * tw && fs > 16) { fs -= 2; x.font = '850 ' + fs + 'px ' + FONT; }
-            x.fillStyle = '#ffffff'; glow(th.a, 16); x.fillText('“' + c.s + '”', w / 2, h * .42); x.shadowBlur = 0;
-            if (ph > .38) { const u = Math.min(1, (ph - .38) / .08), sc = 1.6 - .6 * u, col = c.ok ? C_GREEN : C_RED; x.save(); x.translate(w / 2, h * .6); x.rotate(c.ok ? -.12 : .12); x.scale(sc, sc); x.globalAlpha = a * u; x.strokeStyle = col; x.lineWidth = 6; rr(x, -h * .2, -h * .065, h * .4, h * .13, 12); x.stroke(); x.fillStyle = col; x.font = '950 ' + Math.round(h * .08) + 'px ' + FONT; glow(col, 18); x.fillText(c.ok ? 'REAL' : 'WRONG', 0, 2); x.restore(); x.shadowBlur = 0; }
+            x.globalAlpha = a; const fs = Math.round(h * (G.port ? .07 : .085)); x.font = '850 ' + fs + 'px ' + FONT;
+            const lns = [''], wds = (/^["“]/.test(c.s) ? c.s : '“' + c.s + '”').split(' '); wds.forEach((wd) => { const tr = lns[lns.length - 1] ? lns[lns.length - 1] + ' ' + wd : wd; if (lns[lns.length - 1] && x.measureText(tr).width > w * tw) lns.push(wd); else lns[lns.length - 1] = tr; });
+            x.fillStyle = '#ffffff'; glow(th.a, 16); lns.forEach((l, i) => x.fillText(l, w / 2, h * .42 + (i - (lns.length - 1) / 2) * fs * 1.15 - (lns.length > 1 ? fs * .3 : 0))); x.shadowBlur = 0;
+            if (ph > .38) { const u = Math.min(1, (ph - .38) / .08), sc = 1.6 - .6 * u, col = c.ok ? C_GREEN : C_RED; x.save(); x.translate(w / 2, h * .6 + Math.max(0, lns.length - 2) * fs * .7); x.rotate(c.ok ? -.12 : .12); x.scale(sc, sc); x.globalAlpha = a * u; x.strokeStyle = col; x.lineWidth = 6; rr(x, -h * .2, -h * .065, h * .4, h * .13, 12); x.stroke(); x.fillStyle = col; x.font = '950 ' + Math.round(h * .08) + 'px ' + FONT; glow(col, 18); x.fillText(c.ok ? 'REAL' : 'WRONG', 0, 2); x.restore(); x.shadowBlur = 0; }
             x.globalAlpha = 1;
         }
         if (wt.top && !cardUp) { x.font = '800 ' + Math.round(h * .055) + 'px ' + FONT; x.fillStyle = 'rgba(255,255,255,.85)'; glow(th.a, 18); x.fillText(wt.top, w / 2, h * .16); }
@@ -901,13 +904,13 @@
             }
             /* stamp: fades in from 15% of the threshold, full at commit, with a little slam scale */
             const a = Math.min(1, k.amt), so = k.spot ? 0 : clamp((a - .15) / .85, 0, 1), eo = clamp((a - .15) / .85, 0, 1), fade = k.st === 'fly' && k.mode === 'exit' ? clamp(1 - (k.life - k.hitT - .3) / .16, 0, 1) : 1;
-            k.gu.uA.value = a * 1.1 * fade; k.gu.uS.value = k.side; k.gu.uC.value.copy(k.side > 0 ? G.green : G.red);
+            k.gu.uA.value = a * 1.1 * fade * (G.glowK || 1); k.gu.uS.value = k.side; k.gu.uC.value.copy(k.side > 0 ? G.green : G.red);
             k.eu.uA.value = eo * fade; k.eu.uC.value.copy(k.side > 0 ? G.green : G.red);
             const ss = 1 + (1 - so) * .35;
             k.sr.material.opacity = k.side > 0 ? so : 0; k.sw.material.opacity = k.side < 0 ? so : 0;
             [k.sr, k.sw].forEach((s) => { const b = s.userData.b || 1; s.scale.set(b * ss, b * ss * 200 / 512, 1); });
             /* motion trail */
-            k.ghosts.forEach((gm, j) => { const hh = k.hist[(j + 1) * 2]; if (k.st === 'fly' && k.mode === 'exit' && hh) { gm.visible = true; gm.position.set(hh[0], hh[1], hh[2] + .036); gm.rotation.set(0, hh[3], hh[4]); gm.material.opacity = j ? .12 : .25; } else gm.visible = false; });
+            k.ghosts.forEach((gm, j) => { const hh = k.hist[(j + 1) * 2]; if (k.st === 'fly' && k.mode === 'exit' && hh && Math.abs(hh[0] - p.position.x) < G.dims.CW * .35) { gm.visible = true; gm.position.set(hh[0], hh[1], hh[2] + .036); gm.rotation.set(0, hh[3], hh[4]); gm.material.opacity = j ? .12 : .25; } else gm.visible = false; });
             if (k.amt > la) { la = k.amt; lside = k.side; }
         }
         G.cardLight.intensity = Math.min(1, la) * 3; G.cardLight.color.copy(lside > 0 ? G.green : G.red);
