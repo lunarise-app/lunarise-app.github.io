@@ -1769,7 +1769,7 @@
     function init3D() {
         T3 = W.THREE; owned = [];
         const tr = G3.tier(); LOW = tr === 'low'; HIGH = tr === 'high';
-        st = G3.stage(root, { tier: tr, fov: 60, far: 700, near: .1, exposure: 1.08, envIntensity: .55, post: true, bloom: { strength: .5, radius: .6, threshold: .8 }, vignette: { offset: .95, darkness: 1.12 } });
+        st = G3.stage(root, { tier: tr, fov: 60, far: 700, near: .1, exposure: 1.08, envIntensity: .55, post: true, bloom: { strength: .32, radius: .5, threshold: .92 }, vignette: { offset: .95, darkness: 1.12 } });
         scene = st.scene; cam = st.camera; V3 = new T3.Vector3(); camPos = new T3.Vector3(1.2, 1.75, -5); camTgt = new T3.Vector3(0, 1.3, 0); camLook = new T3.Vector3(0, 1.3, 0);
         cam.position.copy(camPos); cam.lookAt(camLook);
         st.canvas.setAttribute('aria-hidden', 'true');

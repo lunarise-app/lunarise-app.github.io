@@ -335,7 +335,7 @@
         L.key.position.set(2.5, 8, 9); G.L = L;
         const front = new T.DirectionalLight(0xffffff, .5); front.position.set(0, 3, 12); sc.add(front);
         /* soft key for the card from high on the left: its highlight falls outside the card, never on the text */
-        G.cardKey = new T.DirectionalLight(0xfff3e4, 1.25); sc.add(G.cardKey); sc.add(G.cardKey.target);
+        G.cardKey = new T.DirectionalLight(0xfff3e4, 1.7); sc.add(G.cardKey); sc.add(G.cardKey.target);
         /* warm rim from the stage onto the crowd */
         const crowdRim = new T.DirectionalLight(0xffb27a, 1.1); crowdRim.position.set(0, 5, -4); crowdRim.target.position.set(0, 0, 7); sc.add(crowdRim, crowdRim.target);
         /* red strobe for wrong answers */
@@ -517,7 +517,7 @@
         const sideMat = new T.MeshPhysicalMaterial({ color: 0x2f6bff, roughness: .35, clearcoat: .6, emissive: 0x2f6bff, emissiveIntensity: .25 });
         const body = new T.Mesh(new T.BufferGeometry(), [G.capMat, sideMat]); body.castShadow = true; piv.add(body);
         const face = canvasTex(T, 1024, 640);
-        const faceM = new T.MeshPhysicalMaterial({ map: face.t, roughness: .55, clearcoat: .35, clearcoatRoughness: .25, metalness: 0 });
+        const faceM = new T.MeshPhysicalMaterial({ map: face.t, emissive: 0xffffff, emissiveMap: face.t, emissiveIntensity: .1, roughness: .55, clearcoat: .35, clearcoatRoughness: .25, metalness: 0 });
         const fm = new T.Mesh(new T.BufferGeometry(), faceM); piv.add(fm);
         const bm = new T.Mesh(new T.BufferGeometry(), new T.MeshPhysicalMaterial({ map: G.backTex.t, roughness: .4, clearcoat: .6, metalness: .1 })); bm.rotation.y = Math.PI; piv.add(bm);
         const gu = { uC: { value: new T.Color(C_GREEN) }, uA: { value: 0 }, uS: { value: 1 }, uH: { value: new T.Vector2(1.6, 1) }, uG: { value: new T.Vector2(4, 3) } };
@@ -594,7 +594,7 @@
         G.suOk = lamps > 0;
         /* menu: pan the camera so the stage sits to the right of the glass panel */
         const panel = w >= 900 && asp >= 4 / 3 ? 420 + Math.max(48, w * .06) : 0;
-        G.menuPan = -panel / 2 * (2 * 14.2 * Math.tan(46 * Math.PI / 360) / h);
+        G.menuPan = -panel / 3.2 * (2 * 14.2 * Math.tan(46 * Math.PI / 360) / h);
     }
 
     function placeAudience(t, cheer, slump) {
@@ -1212,6 +1212,7 @@
  .sw-menu{justify-content:flex-start;align-items:center;padding:24px 0 24px max(24px,env(safe-area-inset-left,0px))}
  .sw-mp{width:420px;border-radius:28px;border-bottom:1px solid rgba(255,255,255,.12);padding:20px 20px 18px;max-height:calc(100% - 48px);overflow-y:auto}
  .sw-decks{justify-content:flex-start}
+ .sw-lcard{font-size:40px}
 }
 @media (max-height:700px) and (orientation:landscape){.sw-lcard{font-size:40px}.sw-play{min-height:62px}}
 @media (prefers-reduced-motion:reduce){.sw-fb,.sw-fb.on,.sw-poll,.sw-ring,.sw-mp{transition:opacity 150ms!important;transform:translate(-50%,0)}.sw-mp{transform:none}.sw-logo small::before,.sw-lcard::after,.sw-play,.sw-play::after,.sw-dots i.c,#g3-swipe.sw-hintb .sw-ab{animation:none}}

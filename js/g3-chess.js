@@ -112,14 +112,14 @@
     }
 
     /* ---------- Staunton pieces ---------- */
-    function buildGeos(T, seg) {
+    function buildGeos(T, seg, lo) {
         const V2 = (p) => new T.Vector2(p[0], p[1]);
         const foot = (R) => [[0, 0], [R, 0], [R, .035], [R * .96, .06], [R * .86, .075], [R * .88, .095], [R * .8, .115]];
         const arc = (cx, cy, a, b, d0, d1, n) => { const o = []; for (let i = 0; i <= n; i++) { const t = (d0 + (d1 - d0) * i / n) * Math.PI / 180; o.push([Math.max(0, cx + a * Math.cos(t)), cy + b * Math.sin(t)]); } return o; };
         const lathe = (pts) => new T.LatheGeometry(pts.map(V2), seg);
         const prep = (g) => { g = g.index ? g.toNonIndexed() : g; g.clearGroups(); for (const k of Object.keys(g.attributes)) if (k !== 'position' && k !== 'normal' && k !== 'uv') g.deleteAttribute(k); return g; };
         const merge = (list) => { const m = T.mergeGeometries(list.map(prep), false); m.computeBoundingSphere(); return m; };
-        const sph = (r, x, y, z) => { const s = new T.SphereGeometry(r, 16, 12); s.translate(x, y, z); return s; };
+        const sph = (r, x, y, z) => { const s = new T.SphereGeometry(r, lo ? 10 : 16, lo ? 8 : 12); s.translate(x, y, z); return s; };
         const G = {}, DARK = {};
         G[1] = merge([lathe(foot(.27).concat([[.17, .15], [.13, .2], [.105, .28], [.095, .34], [.15, .355], [.165, .37], [.15, .385], [.09, .395]], arc(0, .5, .12, .12, -50, 90, 14)))]);
         {
@@ -139,26 +139,30 @@
         }
         {   /* knight: turned base + carved head with forelock, flared jaw, nostril, eye and mane */
             const base = lathe(foot(.3).concat([[.24, .14], [.22, .17], [.2, .185], [0, .185]]));
-            const pts = [[-.22, .32], [-.215, .46], [-.18, .6], [-.13, .7], [-.095, .79], [-.08, .9], [-.035, .955], [-.005, .87], [.05, .835], [.12, .795], [.19, .725], [.25, .635], [.3, .555], [.325, .5], [.318, .458], [.275, .43], [.22, .418], [.15, .44], [.085, .5], [.045, .48], [.05, .4], [.11, .3], [.16, .22], [.17, .17]];
+            const pts = [[-.22, .32], [-.215, .46], [-.185, .6], [-.14, .71], [-.1, .8], [-.07, .88], [-.02, .9], [.04, .86], [.12, .81], [.2, .74], [.27, .66], [.33, .58], [.37, .51], [.365, .46], [.32, .435], [.25, .43], [.18, .45], [.12, .5], [.08, .52], [.04, .46], [.06, .38], [.12, .29], [.16, .22], [.17, .17]];
             const sh = new T.Shape(); sh.moveTo(-.2, .17); sh.splineThru(pts.map(V2)); sh.lineTo(-.2, .17);
-            const dep = .19, head = new T.ExtrudeGeometry(sh, { depth: dep, bevelEnabled: true, bevelThickness: .045, bevelSize: .03, bevelSegments: 3, curveSegments: 32 });
+            const dep = .17, head = new T.ExtrudeGeometry(sh, { depth: dep, bevelEnabled: true, bevelThickness: .04, bevelSize: .03, bevelSegments: lo ? 1 : 3, curveSegments: lo ? 16 : 32 });
             head.translate(0, 0, -dep / 2);
-            const mane = new T.CapsuleGeometry(.045, .36, 4, 10); mane.rotateZ(-.4); mane.translate(-.155, .6, 0);
-            const cheekL = sph(.085, .1, .55, dep / 2 + .02), cheekR = sph(.085, .1, .55, -dep / 2 - .02); cheekL.scale(1, 1, .45); cheekR.scale(1, 1, .45);
-            G[2] = merge([base, head, mane, cheekL, cheekR]);
+            const parts = [base, head];
+            for (let i = 0; i < 5; i++) { const t = i / 4, w = new T.ConeGeometry(.055, .12, 4); w.rotateZ(Math.PI / 2 + .5 - t * .6); w.translate(-.2 + t * .14 - .03, .42 + t * .42, 0); parts.push(w); }
+            for (const z of [.05, -.05]) { const e = new T.ConeGeometry(.04, .13, lo ? 5 : 8); e.rotateZ(.25); e.translate(-.045, .95, z); parts.push(e); }
+            const cheekL = sph(.08, .12, .56, dep / 2 + .02), cheekR = sph(.08, .12, .56, -dep / 2 - .02); cheekL.scale(1, 1, .45); cheekR.scale(1, 1, .45);
+            G[2] = merge(parts.concat([cheekL, cheekR]));
             const z = dep / 2 + .045;
-            DARK[2] = merge([sph(.026, .14, .69, z), sph(.026, .14, .69, -z), sph(.017, .3, .48, z - .02), sph(.017, .3, .48, -z + .02)]);
+            DARK[2] = merge([sph(.026, .13, .7, z), sph(.026, .13, .7, -z), sph(.018, .35, .5, z - .03), sph(.018, .35, .5, -z + .03)]);
         }
         {
             const parts = [lathe(foot(.32).concat([[.22, .15], [.16, .22], [.12, .35], [.1, .55], [.11, .68], [.19, .7], [.2, .72], [.17, .74], [.13, .75], [.12, .78], [.15, .86], [.19, .95], [.2, .975], [.16, .965], [.1, .985], [.07, 1.0], [0, 1.0]])), sph(.05, 0, 1.045, 0)];
-            for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2; parts.push(sph(.034, Math.cos(a) * .19, .99, Math.sin(a) * .19)); }
+            for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2, c = new T.ConeGeometry(.05, .13, lo ? 6 : 10); c.rotateZ(-Math.cos(a) * .35); c.rotateX(Math.sin(a) * .35); c.translate(Math.cos(a) * .2, 1.02, Math.sin(a) * .2); parts.push(c, sph(.03, Math.cos(a) * .23, 1.09, Math.sin(a) * .23)); }
             G[5] = merge(parts);
         }
         {
             const parts = [lathe(foot(.33).concat([[.23, .15], [.17, .22], [.13, .36], [.11, .58], [.12, .72], [.2, .74], [.21, .76], [.18, .78], [.14, .79], [.13, .82], [.17, .92], [.2, 1.0], [.19, 1.02], [.14, 1.035], [.09, 1.06], [.05, 1.08], [0, 1.085]]))];
-            const c1 = new T.RoundedBoxGeometry(.075, .24, .075, 2, .022); c1.translate(0, 1.19, 0); const c2 = new T.RoundedBoxGeometry(.2, .075, .075, 2, .022); c2.translate(0, 1.21, 0);
+            const c1 = new T.RoundedBoxGeometry(.11, .27, .13, 2, .03); c1.translate(0, 1.2, 0); const c2 = new T.RoundedBoxGeometry(.27, .1, .13, 2, .03); c2.translate(0, 1.23, 0);
             parts.push(c1, c2); G[6] = merge(parts);
         }
+        const HS = { 1: 1.12, 2: 1.18, 3: 1.2, 4: 1.15, 5: 1.22, 6: 1.25 };
+        for (const k in G) G[k].scale(1, HS[k], 1); for (const k in DARK) DARK[k].scale(1, HS[k], 1);
         return { G, DARK };
     }
 

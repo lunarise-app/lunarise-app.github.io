@@ -130,6 +130,8 @@ ${P} .grx-scr>.grx-btn.big{position:sticky;bottom:max(12px,env(safe-area-inset-b
 ${P} .grx-scr.col::after{content:'';position:sticky;bottom:0;display:block;height:0}
 ${P} .grx-card,${P} .grx-hl{background:linear-gradient(180deg,rgba(28,34,60,.9),rgba(10,14,30,.92));box-shadow:0 1px 0 rgba(255,255,255,.05),0 18px 48px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12)}
 ${P} .grx-set{border-radius:14px}
+${P} button:focus-visible,${P} .grx-in:focus-visible,${P} .grx-ta:focus-visible{outline:3px solid #ffd27a;outline-offset:3px}
+${P} button:focus:not(:focus-visible){outline:none}
 ${P} .grx-h2{text-shadow:0 2px 12px rgba(0,0,0,.6)}
 /* logo */
 ${P} .grx-title{position:relative;font-style:italic;font-weight:900;letter-spacing:-.05em;padding:0 .08em;background:linear-gradient(100deg,#fff6e0 0%,#ffd27a 30%,#ff8a3d 58%,#ff5a3d 72%,#ffe7b8 80%,#ff8a3d 88%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-text-stroke:1.5px rgba(70,20,0,.55);filter:drop-shadow(0 3px 0 rgba(60,16,0,.55)) drop-shadow(0 10px 30px rgba(255,120,40,.45));animation:g3grSweep 4.5s cubic-bezier(.4,0,.2,1) infinite}
@@ -239,6 +241,15 @@ ${P} .grx-place{animation:g3grPlace 700ms 150ms cubic-bezier(.34,1.56,.64,1) bot
             G3.load().then(go, go);
         };
     }
+    /* keyboard: 1-4 / A-D pick an answer, Esc leaves (only while the race overlay is open and no field has focus) */
+    D.addEventListener('keydown', (e) => {
+        const ov = D.getElementById('gr-ovl'), G = W.__GR; if (!ov || !G || !G.open || e.ctrlKey || e.metaKey || e.altKey) return;
+        const t = e.target, typing = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable);
+        if (e.key === 'Escape') { if (typing) { t.blur(); return; } if (W.GRX && GRX.close) { e.preventDefault(); GRX.close(); } return; }
+        if (typing || !/^(pq)$/.test(G.ui)) return;
+        const k = e.key.toLowerCase(), n = '1234'.indexOf(k) >= 0 ? '1234'.indexOf(k) : 'abcd'.indexOf(k); if (n < 0) return;
+        const b = ov.querySelectorAll('.grx-opts .grx-opt')[n]; if (b && !b.disabled) { e.preventDefault(); b.focus({ preventScroll: true }); b.click(); }
+    });
     function wrap() {
         let ok = false;
         ['grOpen', 'grOpenJoin'].forEach((k) => { const f = W[k]; if (typeof f === 'function') { ok = true; if (!f.__g3) { const w = viaLoad(f); w.__g3 = 1; W[k] = w; } } });
@@ -328,7 +339,7 @@ void main(){vec3 V=normalize(vW-cameraPosition);float rip=sin(vW.z*1.7)*.004+sin
 vec2 uv=vec2(atan(Rr.x,-Rr.z)/6.2831853+.5,asin(clamp(Rr.y,-1.,1.))/3.14159265+.5);vec3 sk=texture2D(uSky,uv).rgb;
 float sd=max(dot(Rr,uSun),0.);float sp=pow(sd,400.)*2.2+pow(sd,40.)*.12;
 float fr=.05+.95*pow(1.-max(-V.y,0.),5.);
-vec3 c=vec3(.01,.014,.035)+(sk*1.6+vec3(1.,.85,.6)*sp)*(.3+.7*fr);c=mix(c,c*vec3(1.4,1.05,.6),uGold*.6);
+vec3 c=vec3(.01,.014,.035)+(sk*1.6+vec3(1.,.85,.6)*sp)*(.3+.7*fr);c=mix(c,c*vec3(1.1,.85,.5),uGold*.6);
 float ex=uHalf-abs(vW.x);float a=smoothstep(0.,.35,ex)*(1.-smoothstep(10.,24.,vW.z))*smoothstep(-uLen-40.,-uLen-8.,vW.z)*exp(-length(vW-cameraPosition)*.006);
 gl_FragColor=vec4(min(c,vec3(.9)),a*uA);
 #include <colorspace_fragment>
@@ -779,6 +790,7 @@ gl_FragColor=vec4(vec3(.45,.85,1.)*a*vC.r+vec3(1.)*fr*vC.g,1.);}`;
                 tNow += dt; U.t.value = tNow; starU.uPx.value = R.getPixelRatio();
                 const isQ = /^(hq|pq|hrev|prev)$/.test(ui), isEnd = ui === 'pend' || ui === 'hend';
                 gold.to(goldF ? 1 : 0); U.gold.value = gold.step(dt);
+                if (st.bloom) { st.bloom.strength = .55 - .3 * U.gold.value; st.bloom.threshold = .86 + .1 * U.gold.value; }
                 const menu = /^(home|setup|join|wait|hlobby|plobby)$/.test(ui);
                 fadeS.to(menu ? .3 : 1); U.fade.value = fadeS.step(dt);
                 for (let k = 0; k < 4; k++) { gFlash[k] *= Math.pow(.08, dt); const f = .55 + gFlash[k] * 2.5; c3.setRGB((.37 + .63 * U.gold.value) * f, (.72 + .1 * U.gold.value) * f, (1 - .7 * U.gold.value) * f); gates.setColorAt(k, c3); gNum[k].material.opacity = .85 + gFlash[k] * .15; gNum[k].scale.setScalar(1.1 + gFlash[k] * .6); }

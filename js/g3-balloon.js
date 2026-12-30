@@ -65,9 +65,9 @@
 
     /* worlds: how the fair looks (day 1–8, sunset 9–16, night 17–24) */
     const WORLDS = [
-        { n: 'Day fair', top: '#3d8fe8', bot: '#d9efff', fog: '#cfe5fb', fn: 60, ff: 190, key: '#fff3df', keyI: 2.6, kp: [9, 16, 12], hs: '#dcecff', hg: '#6f8f4a', hI: .75, exp: 1.0, env: .85, bulb: 1.15, pt: 0, stars: 0, sun: '#fff6d8', sunS: 34, sp: [34, 46, -130], cloud: '#ffffff', bloom: .12, bt: .97 },
-        { n: 'Sunset fair', top: '#4a3a92', bot: '#ffb486', fog: '#f0a98e', fn: 50, ff: 170, key: '#ffb46e', keyI: 2.3, kp: [-14, 7, 10], hs: '#ffc9a8', hg: '#4b3a3a', hI: .6, exp: 1.02, env: .62, bulb: 2.1, pt: 10, stars: .15, sun: '#ffb067', sunS: 46, sp: [-46, 14, -130], cloud: '#ffc1a0', bloom: .18, bt: .96 },
-        { n: 'Night fair', top: '#050a1f', bot: '#23316c', fog: '#141d44', fn: 45, ff: 150, key: '#a9bcff', keyI: .55, kp: [12, 18, 8], hs: '#4859a8', hg: '#0b1226', hI: .42, exp: 1.08, env: .3, bulb: 3.6, pt: 18, stars: 1, sun: '#dfe6ff', sunS: 16, sp: [30, 50, -130], cloud: '#334273', bloom: .32, bt: .93 }
+        { n: 'Day fair', top: '#3d8fe8', bot: '#d9efff', fog: '#cfe5fb', fn: 60, ff: 190, key: '#fff3df', keyI: 2.6, kp: [9, 16, 12], hs: '#dcecff', hg: '#6f8f4a', hI: .75, exp: 1.0, env: .85, bulb: 1.15, pt: 0, stars: 0, sun: '#fff6d8', sunS: 34, sp: [34, 46, -130], cloud: '#ffffff', bloom: .2, bt: .95 },
+        { n: 'Sunset fair', top: '#4a3a92', bot: '#ffb486', fog: '#f0a98e', fn: 50, ff: 170, key: '#ffb46e', keyI: 2.3, kp: [-14, 7, 10], hs: '#ffc9a8', hg: '#4b3a3a', hI: .6, exp: 1.02, env: .62, bulb: 2.1, pt: 10, stars: .15, sun: '#ffb067', sunS: 46, sp: [-46, 14, -130], cloud: '#ffc1a0', bloom: .2, bt: .95 },
+        { n: 'Night fair', top: '#050a1f', bot: '#23316c', fog: '#141d44', fn: 45, ff: 150, key: '#a9bcff', keyI: .55, kp: [12, 18, 8], hs: '#4859a8', hg: '#0b1226', hI: .42, exp: 1.08, env: .3, bulb: 3.6, pt: 18, stars: 1, sun: '#dfe6ff', sunS: 16, sp: [30, 50, -130], cloud: '#334273', bloom: .4, bt: .9 }
     ];
 
     /* ================= small helpers ================= */
@@ -144,7 +144,7 @@
 
     /* ================= state ================= */
     const S = { envTok: 0, open: false, mode: 'menu', balloons: [], darts: [], L: null, task: null, ti: 0, miss: 0, talk: false, mood: '', moodT: 0, hintT: 0, hinted: false, earn: 0, gold: 0, busy: false, wand: false, paused: false, rushT: 0, spawnT: 0, slow: false, t: 0, world: -1 };
-    let st = null, T = null, root = null, ui = null, top = null, G = null, LU = null, popHandler = null, keyHandler = null, prevPause, timers = [];
+    let st = null, T = null, root = null, ui = null, top = null, G = null, LU = null, popHandler = null, keyHandler = null, hideHandler = null, prevPause, timers = [];
     const later = (fn, ms) => { const h = setTimeout(() => { timers = timers.filter(x => x !== h); if (S.open) fn(); }, ms); timers.push(h); return h; };
     const texCache = new Map();
 
@@ -750,6 +750,13 @@
         return best;
     }
     function hitLumi(cx, cy) { if (!LU) return false; const bx = st.canvas.getBoundingClientRect(), s = LU.root.scale.x, p = LU.root.position, c = scr(p.x, p.y + .95 * s, p.z), e = scr(p.x + .9 * s, p.y + .95 * s, p.z), r = Math.abs(e.x - c.x) * 1.1; return Math.hypot(cx - bx.left - c.x, (cy - bx.top - c.y) * .6) < r; }
+    /* keyboard: 1-9 pick balloons left to right, top to bottom (rush: lowest gold first) */
+    function keyPick(n) {
+        if (!S.L) return; ac(); G3.sfx.unlock();
+        if (S.L.mode === 'sky') { const g = S.balloons.filter(b => b.st === 'rise').sort((a, b) => a.g.position.y - b.g.position.y); const b = g[n - 1]; if (b) rushTap(b); return; }
+        const l = S.balloons.filter(b => b.st === 'idle' || b.st === 'in').sort((a, b) => (Math.abs(a.base[1] - b.base[1]) > .5 ? b.base[1] - a.base[1] : a.base[0] - b.base[0])), b = l[n - 1];
+        if (b && !S.busy && S.darts.filter(d => d.st === 'fly').length < 2 && !S.darts.some(d => d.st === 'fly' && d.b === b)) throwDart(b);
+    }
     function onDown(ev) {
         ac(); G3.sfx.unlock();
         if (S.mode !== 'play' || S.paused) { if ((S.mode === 'menu') && hitLumi(ev.clientX, ev.clientY)) { S.mood = 'cheer'; S.moodT = 1; SFX.squeak(); say(pick(['Hi friend!', "Let's play!", 'Hoo hoo!'])); } return; }
@@ -761,7 +768,7 @@
 
     /* ================= HUD + screens ================= */
     const CSS = `
-#g3-balloon{--ink:#1d1b3a;--cream:#fff8ec;--red:#e63946;--yel:#ffd23f;--teal:#2ec4b6;--g3a:#ff5d73;--g3b:#e2324a;--g3c:#ffd23f;font-family:${ROUND};background:#9fd0ff}
+#g3-balloon{--ink:#1d1b3a;--cream:#fff8ec;--red:#e63946;--yel:#ffd23f;--teal:#2ec4b6;--g3a:#d6244a;--g3b:#b0183a;--g3c:#ffd23f;font-family:${ROUND};background:#9fd0ff}
 #g3-balloon .lb3-scr{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;align-items:center}
 #g3-balloon .lb3-scr>*{pointer-events:auto}
 #g3-balloon .lb3-in{animation:lb3in 420ms cubic-bezier(.22,1,.36,1) both}
@@ -775,7 +782,7 @@
 #g3-balloon .lb3-play{appearance:none;border:0;cursor:pointer;display:flex;align-items:center;gap:14px;min-height:84px;padding:10px 22px 10px 12px;border-radius:30px;font:inherit;color:#fff;text-align:left;background:linear-gradient(180deg,#ff6f7f,#e2324a);box-shadow:0 14px 34px rgba(226,50,74,.45),inset 0 2px 0 rgba(255,255,255,.4),inset 0 -5px 0 rgba(0,0,0,.18);transition-property:transform,box-shadow;transition-duration:150ms;transition-timing-function:ease-out}
 #g3-balloon .lb3-play:active{transform:translateY(2px) scale(.97)}
 #g3-balloon .lb3-play .tk{flex:none;width:64px;height:64px;border-radius:22px;background:var(--cream);color:var(--ink);display:grid;place-items:center;align-content:center;box-shadow:inset 0 -3px 0 rgba(0,0,0,.08)}
-#g3-balloon .lb3-play .tk small{font-size:11px;font-weight:800;opacity:.6;line-height:1}
+#g3-balloon .lb3-play .tk small{font-size:12px;font-weight:800;opacity:.6;line-height:1}
 #g3-balloon .lb3-play .tk b{font-size:28px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
 #g3-balloon .lb3-play .tx b{display:block;font-size:30px;font-weight:900;line-height:1}
 #g3-balloon .lb3-play .tx small{display:block;font-size:16px;font-weight:700;opacity:.92;margin-top:4px}
@@ -904,7 +911,7 @@
         S.mode = 'panel'; clearBoard(); showTop(false); G3.sfx.tap(); const d = data(), N = Math.max(24, Math.ceil((d.lv + 2) / 8) * 8); let h = '';
         for (let w = 0; w < N / 8; w++) {
             const Wd = WORLDS[w % 3]; h += `<div class="lb3-wd lb3-wd${w % 3}"><b>${Wd.n}${w >= 3 ? ' · ' + (Math.floor(w / 3) + 1) : ''}</b><div class="lb3-grid">`;
-            for (let i = w * 8 + 1; i <= w * 8 + 8; i++) { const L = level(i), s = d.ls[i] || 0, open = i <= d.lv; h += `<button class="lb3-cell ${open ? '' : 'lock'} ${i === d.lv ? 'now' : ''} ${L.mode === 'sky' ? 'sky' : ''}" ${open ? `data-a="go" data-n="${i}"` : 'disabled'} aria-label="Level ${i}"><span>${open ? lvIcon(L) : '🔒'}</span><b>${i}</b><em>${[0, 1, 2].map(k => `<i class="${k < s ? 'on' : ''}">★</i>`).join('')}</em></button>`; }
+            for (let i = w * 8 + 1; i <= w * 8 + 8; i++) { const L = level(i), s = d.ls[i] || 0, open = i <= d.lv; h += `<button class="lb3-cell ${open ? '' : 'lock'} ${i === d.lv ? 'now' : ''} ${L.mode === 'sky' ? 'sky' : ''}" ${open ? `data-a="go" data-n="${i}"` : 'disabled'} aria-label="Level ${i}${open ? '' : ', locked'}"><span>${open ? lvIcon(L) : '🔒'}</span><b>${i}</b><em>${[0, 1, 2].map(k => `<i class="${k < s ? 'on' : ''}">★</i>`).join('')}</em></button>`; }
             h += '</div></div>';
         }
         panel(`<h2>Levels</h2><p class="sub">Finish a level to open the next one. Three stars win a sticker.</p>${h}<div class="lb3-row"><button class="lb3-btn" data-a="menu">Back</button></div>`);
@@ -1035,17 +1042,17 @@
         opts = opts || {};
         if (S.open) return;
         if (!G3.glOk()) { if (typeof W.kgOpen === 'function') W.kgOpen('balloon'); return; }
-        css(); root = G3.ui.root('g3-balloon', { label: "Lumi's Balloon Party", a: '#ff5d73', b: '#e2324a', c: '#ffd23f' });
+        css(); root = G3.ui.root('g3-balloon', { label: "Lumi's Balloon Party", a: '#d6244a', b: '#b0183a', c: '#ffd23f' });
         S.open = true; const doneL = G3.ui.loading(root);
         prevPause = W.__spPause; W.__spPause = true;
         try { history.pushState({ g3: 'balloon' }, ''); } catch (e) { }
         popHandler = () => close(true); W.addEventListener('popstate', popHandler);
-        keyHandler = (e) => { if (e.key === 'Escape') { e.preventDefault(); const s = root.querySelector('.g3-sheet'); if (s) { const b = s.querySelector('.g3-btn'); if (b) b.click(); } else onX(); } }; W.addEventListener('keydown', keyHandler);
+        keyHandler = (e) => { if (/^[1-9]$/.test(e.key) && S.mode === 'play' && !S.paused && !root.querySelector('.g3-sheet')) { e.preventDefault(); keyPick(+e.key); return; } if (e.key === 'Escape') { e.preventDefault(); const s = root.querySelector('.g3-sheet'); if (s) { const b = s.querySelector('.g3-btn'); if (b) b.click(); } else onX(); } }; W.addEventListener('keydown', keyHandler); hideHandler = () => { if (D.hidden) pause(); }; D.addEventListener('visibilitychange', hideHandler);
         try { await G3.load(); } catch (e) { doneL(); close(); if (typeof W.kgOpen === 'function') W.kgOpen('balloon'); return; }
         if (!S.open) return;
         T = W.THREE; PV = new T.Vector3();
         try {
-            st = G3.stage(root, { fov: 40, post: true, vignette: { offset: 1.05, darkness: .9 }, bloom: { strength: .12, radius: .55, threshold: .97 }, exposure: 1 });
+            st = G3.stage(root, { fov: 40, post: true, vignette: { offset: 1.05, darkness: 1.0 }, bloom: { strength: .2, radius: .5, threshold: .95 }, exposure: 1 });
         } catch (e) { console.error(e); doneL(); close(); if (typeof W.kgOpen === 'function') W.kgOpen('balloon'); return; }
         geos(); buildWorld(); buildStrings(); buildShards();
         G = layoutGrid(); buildBooth(); fitCamera(); setWorld(level(data().lv).world, true);
@@ -1067,7 +1074,7 @@
         if (!S.open) return; S.open = false;
         timers.forEach(clearTimeout); timers = []; stopVoice();
         if (popHandler) W.removeEventListener('popstate', popHandler); popHandler = null;
-        if (keyHandler) W.removeEventListener('keydown', keyHandler); keyHandler = null;
+        if (keyHandler) W.removeEventListener('keydown', keyHandler); keyHandler = null; if (hideHandler) D.removeEventListener('visibilitychange', hideHandler); hideHandler = null;
         try { if (st) { st.canvas.removeEventListener('pointerdown', onDown); clearBoard(); st.dispose(); } } catch (e) { console.error(e); }
         texCache.forEach(t => t.dispose()); texCache.clear();
         Object.keys(GEO).forEach(k => { try { GEO[k].dispose(); } catch (e) { } delete GEO[k]; }); Object.keys(DM).forEach(k => delete DM[k]); Object.keys(WV).forEach(k => delete WV[k]);

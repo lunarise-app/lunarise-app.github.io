@@ -195,6 +195,7 @@
         const mo = new T.Sprite(glowMat(0xc9d4ff, .9)); mo.material.fog = false; mo.position.set(-120, 150, -380); mo.scale.set(70, 70, 1); sc.add(mo);
         const mo2 = new T.Sprite(glowMat(0xe8eeff, 1)); mo2.material.fog = false; mo2.position.copy(mo.position); mo2.scale.set(16, 16, 1); sc.add(mo2);
         Z.fly = Z.TPL.scout.clone(true); Z.flyR = []; Z.fly.traverse((o) => { if (o.name === 'rot') Z.flyR.push(o); }); sc.add(Z.fly);
+        sc.traverse((o) => { if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(safeMat); });
         loadAssets();
     }
     /* real CC0 photo environment + PBR textures; the procedural versions above stay when they are missing */
@@ -214,6 +215,12 @@
             if (asp && Z.groundM) { const g = Z.groundM; g.map = asp.map; if (asp.normalMap) { g.normalMap = asp.normalMap; g.normalScale.set(.55, .55); } g.color.set(0x1b1d27); g.needsUpdate = true; }
             if (met && Z.tMat) Z.tMat.forEach((m, i) => { if (i === 2) return; if (met.normalMap) { m.normalMap = met.normalMap; m.normalScale.set(.6, .6); } if (met.roughnessMap) m.roughnessMap = met.roughnessMap; m.needsUpdate = true; });
         } catch (e) { }
+    }
+    /* HDR safety: a sharp clear-coat highlight can overflow the half-float buffer (Inf/NaN), which bloom then smears into black; clamp lit materials */
+    function safeMat(m) {
+        if (!m || m.userData.safe || !(m.isMeshStandardMaterial)) return; m.userData.safe = 1; const prev = m.onBeforeCompile, pk = prev ? prev.toString() : '';
+        m.onBeforeCompile = function (sh, r) { if (prev) prev.call(this, sh, r); sh.fragmentShader = sh.fragmentShader.replace('#include <dithering_fragment>', '#include <dithering_fragment>\nif(any(isnan(gl_FragColor))||any(isinf(gl_FragColor)))gl_FragColor=vec4(0.,0.,0.,1.);gl_FragColor.rgb=clamp(gl_FragColor.rgb,0.,40.);'); };
+        m.customProgramCacheKey = () => 'safe|' + pk;
     }
     function puffTexture() {
         return canvasTex(128, 128, (x, w) => { for (let i = 0; i < 26; i++) { const r = rnd(14, 34), px = w / 2 + rnd(-26, 26), py = w / 2 + rnd(-26, 26), g = x.createRadialGradient(px, py, 0, px, py, r); g.addColorStop(0, 'rgba(255,255,255,.22)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, w, w); } });
@@ -430,7 +437,7 @@
         Z.rainT = { value: 0 };
         const m = new T.ShaderMaterial({ transparent: true, depthWrite: false, blending: T.AdditiveBlending, uniforms: { uT: Z.rainT, uC: { value: new T.Color(0xb4c8ff) } },
             vertexShader: 'attribute float aE;uniform float uT;varying float vA;void main(){vec3 p=position;p.y=mod(position.y-uT*26.,36.)-1.;p.y+=aE*1.6;p.x+=aE*.18;vA=aE;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}',
-            fragmentShader: 'uniform vec3 uC;varying float vA;void main(){gl_FragColor=vec4(uC*(.03+vA*.3),1.);}' });
+            fragmentShader: 'uniform vec3 uC;varying float vA;void main(){gl_FragColor=vec4(uC*(.02+vA*.2),1.);}' });
         const ls = new T.LineSegments(g, m); ls.frustumCulled = false; st.scene.add(ls);
         /* splashes on the road: tiny rings that pop and fade */
         const sn = Z.tier === 'low' ? 80 : 220, sp = new Float32Array(sn * 3), ph = new Float32Array(sn);
@@ -752,7 +759,7 @@
     function spawn(kind) {
         const Wd = kind === 'boss' ? null : wordFor(kind); if (kind !== 'boss' && !Wd) return false;
         const K = KIND[kind], side = Math.random() < .5 ? -1 : 1, g = Z.TPL[kind].clone(true); let hullM = null;
-        g.traverse((o) => { if (o.isMesh && o.material && o.material.userData && o.material.userData.hull) { if (!hullM) hullM = o.material.clone(); o.material = hullM; } });
+        g.traverse((o) => { if (o.isMesh && o.material && o.material.userData && o.material.userData.hull) { if (!hullM) { hullM = o.material.clone(); safeMat(hullM); } o.material = hullM; } });
         const dr = { id: ++S.id, kind, g, body: g.getObjectByName('body'), rot: [], navs: [], eyes: [], plates: null, ans: kind === 'boss' ? '' : Wd.ans, uz: Wd ? (Wd.uz || '') : '', typed: 0, err: 0, miss: 0, k: 0, ph: rnd(0, TAU), hitT: 0, dead: false, hull: hullM };
         g.traverse((o) => { if (o.name === 'rot') dr.rot.push(o); else if (o.name === 'navg' || o.name === 'nav') dr.navs.push(o); else if (o.name === 'eyeg' || o.name === 'jetg' || o.name === 'coreg') dr.eyes.push(o); });
         const tx = rnd(-.85, .85), ty = rnd(.3, .62), tz = -1, il = 1 / Math.hypot(tx, ty, tz);
@@ -1499,7 +1506,7 @@
     function layout() {
         if (!Z) return; const w = st.w, h = st.h, port = w / h < 1;
         Z.cam = port ? { pos: [0, 7.6, 25], tgt: [0, 6.6, -30], fov: 64 } : { pos: [0, 9.8, 31], tgt: [0, 5.2, -30], fov: 44 };
-        Z.mcam = port ? { pos: [3.2, 5.4, 19.5], tgt: [-.4, -1.2, -6], fov: 58 } : { pos: [-8.5, 2.6, 15.5], tgt: [3.6, 4.4, -12], fov: 48 };
+        Z.mcam = port ? { pos: [3.4, 6.2, 20.5], tgt: [-.3, -1.8, 4.6], fov: 58 } : { pos: [-8.5, 2.6, 15.5], tgt: [3.6, 4.4, -12], fov: 48 };
         Z.dScale = port ? 1.25 : 1;
         if (UI.kbOn) root.style.setProperty('--kbh', UI.kb.offsetHeight + 'px');
         Z.labPx = clamp(w * (port ? .34 : .11), 120, 170);
@@ -1567,5 +1574,5 @@
     }
 
     W.G3G = W.G3G || {};
-    W.G3G.typer = { open, close, root: '#g3-typer', _S: S, _type: (c) => typeChar(c), _start: () => start(), _over: () => { S.hp = 1; if (S.drones[0]) { S.drones[0].k = .999; } }, _perk: (i) => takePerk(i), _tier: () => st && st.tier, _scene: () => st && st.scene, _step: (dt, n) => { if (!st) return; st.stop(); for (let i = 0; i < (n || 1); i++) frame(dt); st.render(); }, _run: () => st && st.start() };
+    W.G3G.typer = { open, close, root: '#g3-typer', _S: S, _type: (c) => typeChar(c), _start: () => start(), _over: () => { S.hp = 1; S.wall = 0; if (S.drones[0]) { S.drones[0].k = .999; } }, _perk: (i) => takePerk(i), _tier: () => st && st.tier, _scene: () => st && st.scene, _step: (dt, n) => { if (!st) return; st.stop(); for (let i = 0; i < (n || 1); i++) frame(dt); st.render(); }, _run: () => st && st.start() };
 })();

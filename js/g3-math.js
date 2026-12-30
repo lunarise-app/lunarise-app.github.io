@@ -303,15 +303,15 @@
     function musicStop() { AU.playing = false; clearInterval(AU.timer); AU.timer = 0; if (AU.ctx && AU.mus) AU.mus.gain.setTargetAtTime(0, AU.ctx.currentTime, .05); }
     function duck(d) { if (AU.ctx && AU.mus && AU.playing) AU.mus.gain.setTargetAtTime(d ? .08 : .24, AU.ctx.currentTime, .15); }
     const XS = {
-        combo() { const t = AU.ctx.currentTime;[0, 4, 7, 12, 16, 19, 24].forEach((n, i) => tone(t + i * .05, hz(n + 12), .2, 'square', .12, AU.sfx)); },
+        combo(k) { const t = AU.ctx.currentTime;[0, 4, 7, 12, 16, 19, 24].forEach((n, i) => tone(t + i * .05, hz(n + 12 + (k || 0)), .2, 'square', .12, AU.sfx)); },
         heart() { const t = AU.ctx.currentTime;[7, 4, 0, -5].forEach((n, i) => tone(t + i * .12, hz(n), .2, 'triangle', .25, AU.sfx)); },
         boing() { const t = AU.ctx.currentTime; tone(t, 200, .35, 'sine', .4, AU.sfx, 600); },
         chime() { const t = AU.ctx.currentTime;[0, 4, 7, 12].forEach((n, i) => tone(t + .02 + i * .07, hz(n + 12), .22, 'triangle', .3, AU.sfx)); },
         fanfare() { const t = AU.ctx.currentTime;[[0, 4, 7], [5, 9, 12], [7, 11, 14], [12, 16, 19, 24]].forEach((ch, i) => ch.forEach(n => tone(t + i * .18, hz(n + 12), i === 3 ? .9 : .2, 'triangle', .16, AU.sfx))); }
     };
-    function sfx(k) {
+    function sfx(k, arg) {
         if (G3.sfx.muted || D.hidden) return;
-        if (XS[k]) { const c = actx(); if (!c) return; try { XS[k](); } catch (e) { } return; }
+        if (XS[k]) { const c = actx(); if (!c) return; try { XS[k](arg); } catch (e) { } return; }
         try { G3.sfx[k] && G3.sfx[k](); } catch (e) { }
     }
 
@@ -1256,7 +1256,7 @@
             S.field = { l: fL, r: fR, t: fTop, b: Math.max(fTop + 170, fBot), k, P };
         } else {
             S.pS.to(0.001); S.pY.to(S.hh + 6);
-            if (PH === 'result') { fh = port ? Math.min(190, h * .22) : Math.min(230, h * .27); fx = w / 2; fyB = 66 + fh; }
+            if (PH === 'result') { fh = port ? Math.min(190, h * .22) : Math.min(230, h * .27); fx = w / 2; fyB = port ? h + fh + 60 : 66 + fh; }
             else if (PH === 'home') { fh = port ? Math.min(270, h * .31) : Math.min(270, h * .31); fx = w / 2; fyB = h - (port ? 262 : 236); }
             else if (!port) { const cardW = Math.min(720, w * .55); fh = Math.min(330, h * .44); fx = (w - cardW - 28) / 2; fyB = h * .5 + fh * .55; }
             else { fh = Math.min(120, h * .14); fx = w - 64; fyB = h + fh * .62; }
@@ -1478,7 +1478,7 @@
     /* ===================== frame loop ===================== */
     function frame(dt) {
         const S = SC; if (!S) return; S.t += dt; const t = S.t;
-        let gdt = dt; if (S.hs > 0) { S.hs -= dt; gdt = 0; }
+        let gdt = dt; if (S.hs > 0) { S.hs -= dt; gdt = 0; } if (S.slowT > 0) { S.slowT -= dt; gdt *= .35; }
         S.wind = Math.sin(t * .37) * .6 + Math.sin(t * 1.13 + 1) * .25;
         /* palette and light ease toward the level's sky */
         const P = PAL[S.pal], ke = Math.min(1, dt * 2.2), C = S.tmpC;
@@ -1536,16 +1536,15 @@
     function el(tag, cls, html) { return G3.ui.el(tag, cls, html); }
     function buildUI() {
         const ui = el('div', 'm3-ui'); ROOT.appendChild(ui);
-        const musicB = el('button', 'g3-ib m3-homeonly', on('music') ? SVG.music : SVG.nomusic); musicB.setAttribute('aria-label', 'Music on or off'); musicB.setAttribute('aria-pressed', on('music'));
+        const musicB = el('button', 'g3-ib m3-homeonly', on('music') ? SVG.music : SVG.nomusic); musicB.setAttribute('aria-label', 'Music'); musicB.setAttribute('aria-pressed', on('music'));
         musicB.onclick = () => { tog('music'); musicB.innerHTML = on('music') ? SVG.music : SVG.nomusic; musicB.setAttribute('aria-pressed', on('music')); sfx('tap'); if (on('music')) musicStart(AU.bpm, AU.tr); else musicStop(); };
-        const voiceB = el('button', 'g3-ib m3-homeonly', on('voice') ? SVG.talk : SVG.notalk); voiceB.setAttribute('aria-label', 'Your friend talks: on or off'); voiceB.setAttribute('aria-pressed', on('voice'));
+        const voiceB = el('button', 'g3-ib m3-homeonly', on('voice') ? SVG.talk : SVG.notalk); voiceB.setAttribute('aria-label', 'Your friend talks'); voiceB.setAttribute('aria-pressed', on('voice'));
         voiceB.onclick = () => { tog('voice'); voiceB.innerHTML = on('voice') ? SVG.talk : SVG.notalk; voiceB.setAttribute('aria-pressed', on('voice')); sfx('tap'); if (!on('voice')) hush(); else say('Yay! I can talk again!'); };
-        const tb = G3.ui.topbar(ROOT, [], () => { if (PH !== 'home') home(); else close(true); }, { extra: [musicB, voiceB] });
+        const tb = G3.ui.topbar(ROOT, [], () => back(), { extra: [musicB, voiceB] });
         const xb = tb.bar.firstChild;
-        /* the sound button of the kit also stops the music */
         const snd = tb.bar.lastChild; snd.addEventListener('click', () => { if (G3.sfx.muted) musicStop(); else musicStart(AU.bpm, AU.tr); });
         const prog = el('div', 'g3-pill m3-pill'), score = el('div', 'g3-pill m3-pill');
-        prog.setAttribute('aria-live', 'polite'); prog.style.display = 'none'; score.style.display = 'none';
+        prog.setAttribute('role', 'status'); prog.style.display = 'none'; score.style.display = 'none';
         tb.bar.insertBefore(score, xb.nextSibling); tb.bar.insertBefore(prog, xb.nextSibling);
         const teams = el('div', 'm3-teams'); teams.style.display = 'none'; ui.appendChild(teams);
         const tools = el('div', 'm3-tools', '<button type="button" class="m3-tool" data-a="hint" aria-label="Fifty fifty: remove half of the wrong balloons">' + SVG.half + '<span>50 : 50</span><b></b></button><button type="button" class="m3-tool" data-a="hear">' + SVG.ear + '<span>Hear it</span></button>');
@@ -1555,90 +1554,150 @@
         const sr = el('div', 'm3-sr'); sr.setAttribute('aria-live', 'polite'); ui.appendChild(sr);
         const ans = el('div', 'm3-sr'); ui.appendChild(ans);
         ui.addEventListener('click', onClick); ui.addEventListener('input', onInput);
-        UI = { ui, xb, prog, score, teams, tools, bub, bubi: bub.firstChild, home: homeEl, sr, ans, bx: -1, by: -1 };
+        UI = { ui, xb, prog, score, teams, tools, bub, bubi: bub.firstChild, home: homeEl, sr, ans, bx: -1, by: -1, bc: '' };
     }
     function sr(t) { if (UI) UI.sr.textContent = t; }
-    function bubble(text) { if (!UI) return; UI.bubi.textContent = text; UI.bub.classList.add('on'); clearTimeout(BT); BT = setTimeout(() => UI && UI.bub.classList.remove('on'), Math.max(2400, text.length * 75)); }
+    function bubble(text) { if (!UI || PH === 'result') return; UI.bubi.textContent = text; UI.bub.classList.add('on'); clearTimeout(BT); BT = setTimeout(() => UI && UI.bub.classList.remove('on'), Math.max(2200, Math.min(5200, text.length * 70))); }
+    function hideBubble() { if (UI) UI.bub.classList.remove('on'); clearTimeout(BT); }
+    /* the speech bubble sits beside the friend's head (or above it when there is no room); never in the result */
     function bubblePos() {
         if (!UI || !SC || !UI.bub.classList.contains('on')) return;
-        const S = SC, v = S.tmpV.set(S.buddy.position.x + .35 * S.fs.x, S.buddy.position.y + 2.35 * S.fs.x, S.buddy.position.z), p = STG.toScreen(v);
-        let x = Math.round(p.x), y = Math.round(p.y);
-        const bw = UI.bubi.offsetWidth || 200; x = Math.min(x, S.w - bw - 10); x = Math.max(8, x); y = Math.max(70 + UI.bubi.offsetHeight, y);
-        if (x !== UI.bx || y !== UI.by) { UI.bx = x; UI.by = y; UI.bub.style.transform = 'translate(' + x + 'px,' + y + 'px) translateY(-100%)'; }
+        const S = SC, f = S.fs.x, hp = STG.toScreen(S.tmpV.set(S.buddy.position.x, S.buddy.position.y + 1.95 * f, S.buddy.position.z)), rp = STG.toScreen(S.tmpV.set(S.buddy.position.x + .75 * f, S.buddy.position.y + 1.95 * f, S.buddy.position.z));
+        const bw = UI.bubi.offsetWidth || 200, bh = UI.bubi.offsetHeight || 50, room = S.w - rp.x - 10;
+        let x, y, c;
+        if (room >= Math.min(bw, 170)) { c = 'l'; x = rp.x + 4; y = hp.y - bh * .55; if (room < bw) UI.bubi.style.maxWidth = Math.max(150, room) + 'px'; }
+        else { c = 'tl'; x = hp.x - 20; y = hp.y - f / S.k * .7 - bh; }
+        x = Math.round(Math.max(8, Math.min(x, S.w - Math.min(bw, room > 150 ? room : bw) - 8))); y = Math.round(Math.max(66, Math.min(y, S.h - bh - 10)));
+        if (c !== UI.bc) { UI.bc = c; UI.bub.className = 'm3-bub on ' + c; }
+        if (x !== UI.bx || y !== UI.by) { UI.bx = x; UI.by = y; UI.bub.style.transform = 'translate(' + x + 'px,' + y + 'px)'; }
     }
 
-    /* ---------- HOME ---------- */
-    function homeHTML() {
-        const s = ST(), md = SET.mode, d = s.daily;
-        const lvT = (k) => {
-            const st = md === 'daily' ? (d[k] === today() ? 3 : 0) : (s.best['s' + k] || 0);
-            const sub2 = md === 'time' ? (s.ta[k] ? 'Best race: ' + s.ta[k] + ' XP' : 'No race yet') : md === 'surv' ? (s.sv[k] ? 'Best: ' + s.sv[k] + ' right' : 'Not played yet') : md === 'daily' ? (d[k] === today() ? 'Done today 👑' : 'Today\'s challenge is ready') : (s.best[k] ? 'Best: ' + s.best[k] + ' XP' : 'Not played yet');
-            return '<button type="button" class="m3-lv" data-a="go" data-lv="' + k + '" style="--lc:' + ({ 10: '#2fcf7a', 20: '#ff9a1f', 100: '#9257e8' })[k] + '"><span class="m3-lvn">' + k + '</span><span class="m3-lvt"><b>' + LV[k].name + '</b><em>' + LV[k].nick + '</em>' + (md === 'daily' ? '' : starRow(st)) + '<small>' + sub2 + '</small></span></button>';
-        };
-        const logo = 'Math Sky Pop'.split('').map((ch, i) => ch === ' ' ? ' ' : '<span style="--c:' + ['#ff5a5f', '#ff9f1c', '#f7c600', '#2fcf7a', '', '#4d96ff', '#9b5de5', '#f15bb5', '', '#2ec4b6', '#ff5a5f', '#ff9f1c'][i] + '">' + ch + '</span>').join('');
-        let h = '<div class="m3-card"><div class="m3-logo" role="heading" aria-level="1">' + logo + '</div><p class="m3-sub">Find the hidden number and pop the right balloon!</p>';
-        h += '<div class="m3-lab">Your math friend</div><div class="m3-row m3-frs">' + Object.keys(FR).map(k => '<button type="button" class="m3-ch' + (fid() === k ? ' on' : '') + '" data-a="friend" data-f="' + k + '" aria-pressed="' + (fid() === k) + '"><span class="e">' + FR[k].e + '</span><b>' + FR[k].name + '</b><small>the ' + FR[k].what + '</small></button>').join('') + '</div>';
-        h += '<div class="m3-lab">How do you want to play?</div><div class="m3-row m3-modes" role="radiogroup" aria-label="Game mode">' + MODES.map(x => '<button type="button" role="radio" aria-checked="' + (md === x[0]) + '" class="m3-ch' + (md === x[0] ? ' on' : '') + '" data-a="mode" data-m="' + x[0] + '"><span class="e">' + x[1] + '</span><b>' + x[2] + '</b><small>' + x[3] + '</small></button>').join('') + '</div>';
-        if (md === 'team') h += '<div class="m3-team"><label class="m3-tn" style="--tc:#3a78f0"><span>👦</span><input id="m3-ta" maxlength="14" value="' + esc(SET.tA) + '" aria-label="Team one name"></label><span class="m3-vs">VS</span><label class="m3-tn" style="--tc:#ec3f8c"><span>👧</span><input id="m3-tb" maxlength="14" value="' + esc(SET.tB) + '" aria-label="Team two name"></label>' +
-            '<div class="m3-turns">Turns for each team: ' + [3, 5, 10].map(n => '<button type="button" class="m3-ch' + (SET.turns === n ? ' on' : '') + '" data-a="turns" data-n="' + n + '" aria-pressed="' + (SET.turns === n) + '"><b>' + n + '</b></button>').join('') + '</div></div>';
-        if (md === 'tables') h += '<div class="m3-lab">Choose a times table</div><div class="m3-row m3-tbs">' + [2, 3, 4, 5, 6, 7, 8, 9, 10].map(t => '<button type="button" class="m3-ch" data-a="table" data-t="' + t + '"><b>×' + t + '</b>' + starRow(s.tb[t] || 0) + '</button>').join('') + '<button type="button" class="m3-ch" data-a="table" data-t="0"><b>Mix</b><small>2 to 10</small></button></div>';
-        else {
-            if (md !== 'daily') h += '<div class="m3-lab">Pick your signs</div><div class="m3-row m3-ops">' + Object.keys(SG).map(o => '<button type="button" class="m3-ch' + (SET.ops.includes(o) ? ' on' : '') + '" data-a="op" data-o="' + o + '" aria-pressed="' + SET.ops.includes(o) + '"><b>' + SG[o] + '</b><small>' + OPN[o] + '</small></button>').join('') + '</div>' +
-                '<p class="m3-hint">Every puzzle uses only the signs you pick.</p><div class="m3-lab">Puzzle types</div><div class="m3-tys">' + Object.keys(TYPES).map(t => '<button type="button" class="m3-ch' + (SET.types.includes(t) ? ' on' : '') + (typeOk(t, SET.ops) ? '' : ' dim') + '" data-a="type" data-t="' + t + '" aria-pressed="' + SET.types.includes(t) + '"><span>' + TYPES[t].e + '</span><b>' + TYPES[t].n + '</b>' + (!typeOk(t, SET.ops) ? '<small>needs ' + (t === 'tens' ? '+' : '+ or −') + '</small>' : TYPES[t].lv.length < 3 ? '<small>' + TYPES[t].lv.map(x => 'to ' + x).join(', ') + '</small>' : '') + '</button>').join('') + '</div>';
-            h += '<div class="m3-lab">' + (md === 'daily' ? 'Today\'s challenge: pick a level' : 'Choose a level to start') + '</div><div class="m3-row m3-lvs">' + lvT(10) + lvT(20) + lvT(100) + '</div>';
-        }
-        h += '<div class="m3-foot"><span>🧮 ' + s.solved + ' solved</span><span>🔥 Best streak ' + s.combo + '</span><button type="button" class="m3-ch" data-a="book">' + SVG.book.replace('<svg', '<svg width="20" height="20"') + ' <b>Stickers & badges ' + (s.stk.length + s.bdg.length) + '</b></button></div></div>';
-        return h;
+    /* ---------- MENUS: title, modes, setup, friends, book ---------- */
+    const LCOL = { 10: '#2fcf7a', 20: '#ff9a1f', 100: '#9257e8' };
+    const lastLv = () => { const v = +LS.get('mg_lastlv', '10'); return LV[v] ? v : 10; };
+    const modeName = (m) => (MODES.find(x => x[0] === m) || MODES[0])[2];
+    function logoSVG() {
+        const L1 = [['M', 0, '#ff5a5f'], ['a', 1, '#ff9f1c'], ['t', 2, '#ffd23f'], ['h', 3, '#3ddc84']], L2 = [['S', 4, '#2ec4b6'], ['k', 5, '#4d96ff'], ['y', 6, '#9b5de5'], ['P', 7, '#ff5aa8'], ['o', 8, '#ff5a5f'], ['p', 9, '#ff9f1c']];
+        const w1 = { M: 82, a: 58, t: 38, h: 58 }, w2 = { S: 56, k: 56, y: 54, P: 60, o: 60, p: 60 };
+        const row = (L, W2, y, fs, gap, sp) => { let tot = L.reduce((a, l) => a + W2[l[0]], 0) + gap * (L.length - 1) + (sp || 0), x = (520 - tot) / 2, out = ''; L.forEach((l, i) => { if (sp && i === 3) x += sp; const cx = x + W2[l[0]] / 2; out += '<text class="lt" style="--i:' + l[1] + '" x="' + cx.toFixed(1) + '" y="' + y + '" font-size="' + fs + '" fill="' + l[2] + '">' + l[0] + '</text>'; x += W2[l[0]] + gap; }); return out; };
+        const txt = row(L1, w1, 98, 104, 4) + row(L2, w2, 206, 112, 2, 30);
+        return '<svg viewBox="0 0 520 230" role="img" aria-label="Math Sky Pop"><defs><linearGradient id="m3sg" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="m3lc">' + txt.replace(/class="lt" style="--i:\d+" /g, '') + '</clipPath></defs>' +
+            '<g font-family="Outfit,\'Plus Jakarta Sans\',system-ui,sans-serif" font-weight="800" text-anchor="middle" stroke="#1b2350" stroke-width="12" stroke-linejoin="round" paint-order="stroke fill">' + txt + '</g>' +
+            '<g clip-path="url(#m3lc)" font-family="Outfit,system-ui,sans-serif" font-weight="800" text-anchor="middle"><rect class="shine" x="0" y="0" width="200" height="230" fill="url(#m3sg)" transform="skewX(-20)"/></g></svg>';
     }
-    function showHome(html) {
-        const hm = UI.home, sc = hm.scrollTop; hm.innerHTML = html; hm.style.display = ''; hm.scrollTop = sc;
-        requestAnimationFrame(() => hm.classList.add('on'));
+    function totalStars(s) { return [10, 20, 100].reduce((a, k) => a + (s.best['s' + k] || 0), 0) + Object.values(s.tb).reduce((a, v) => a + (+v || 0), 0); }
+    function titleHTML() {
+        const s = ST(), md = SET.mode, lv = lastLv(), tbv = +LS.get('mg_lasttb', '0') || 0;
+        const sub = modeName(md) + ' · ' + (md === 'tables' ? (tbv ? '×' + tbv : 'Mix') : LV[lv].name);
+        return '<div class="m3-title"><h1 class="m3-logo m3-in" style="--i:0;margin:0">' + logoSVG() + '</h1><div style="flex:1"></div>' +
+            '<div class="m3-tbot"><div class="m3-prog m3-in" style="--i:1"><span class="m3-chip">' + ic(ICO.star) + totalStars(s) + ' <span>stars</span></span><span class="m3-chip">' + ic(ICO.abacus) + s.solved + ' <span>solved</span></span><span class="m3-chip">' + ic(ICO.fire) + s.combo + ' <span>best streak</span></span></div>' +
+            '<button type="button" class="m3-play m3-in" style="--i:2" data-a="play"><b>PLAY</b><small>' + esc(sub) + '</small></button>' +
+            '<div class="m3-sec m3-in" style="--i:3"><button type="button" class="m3-sb" data-a="modes">' + ic(ICO.grid) + '<span>Modes<small>' + esc(modeName(md)) + '</small></span></button><button type="button" class="m3-sb" data-a="friends">' + ic(ICO[FICO[fid()]]) + '<span>Friend<small>' + esc(F().name) + '</small></span></button><button type="button" class="m3-sb" data-a="book">' + ic(ICO.medal) + '<span>Badges<small>' + (s.stk.length + s.bdg.length) + ' won</small></span></button></div></div></div>';
+    }
+    function modesHTML() {
+        return '<div class="m3-card m3-in" style="--i:0"><h2 class="m3-h">How do you want to play?</h2><p class="m3-sub">Pick a mode, then a level.</p><div class="m3-row m3-modes">' +
+            MODES.map((x, i) => '<button type="button" class="m3-mc m3-in' + (SET.mode === x[0] ? ' on' : '') + '" style="--i:' + Math.min(6, i + 1) + ';--mc:' + MCOL[x[0]] + '" data-a="mode" data-m="' + x[0] + '" aria-pressed="' + (SET.mode === x[0]) + '">' + ic(MICO[x[0]]()) + '<b>' + x[2] + '</b><small>' + x[3] + '</small></button>').join('') + '</div></div>';
+    }
+    function mapHTML(md) {
+        const s = ST(), d = s.daily, cur = lastLv(), pos = [[17, 62], [50, 40], [83, 62]];
+        const node = (k, i) => {
+            const st = md === 'daily' ? (d[k] === today() ? 3 : 0) : (s.best['s' + k] || 0);
+            const sub2 = md === 'time' ? (s.ta[k] ? 'Best ' + s.ta[k] + ' XP' : 'No race yet') : md === 'surv' ? (s.sv[k] ? 'Best ' + s.sv[k] + ' right' : 'Not played') : md === 'daily' ? (d[k] === today() ? 'Done today' : 'Ready') : (s.best[k] ? 'Best ' + s.best[k] + ' XP' : 'Not played');
+            return '<button type="button" class="m3-node' + (k === cur ? ' cur' : '') + '" style="left:' + pos[i][0] + '%;top:' + pos[i][1] + '%;--lc:' + LCOL[k] + '" data-a="go" data-lv="' + k + '" aria-label="' + LV[k].name + ', ' + LV[k].nick + ', ' + sub2 + '"><i>' + k + '</i><b>' + LV[k].name + '</b>' + (md === 'daily' ? (d[k] === today() ? ic(ICO.crown) : '') : starRow(st)) + '<small>' + sub2 + '</small></button>';
+        };
+        return '<div class="m3-map m3-in" style="--i:1"><svg class="path" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M17 44 C 30 44, 34 22, 50 22 S 70 44, 83 44" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke-width:14px"/><path d="M17 44 C 30 44, 34 22, 50 22 S 70 44, 83 44" fill="none" stroke="#ffc53d" stroke-dasharray="2 10" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke-width:6px"/></svg>' + [10, 20, 100].map(node).join('') + '</div>';
+    }
+    function setupHTML() {
+        const s = ST(), md = SET.mode;
+        let h = '<div class="m3-card m3-in" style="--i:0"><h2 class="m3-h">' + esc(modeName(md)) + '</h2>';
+        if (md === 'tables') {
+            h += '<p class="m3-sub">Choose a times table.</p><div class="m3-row m3-tbs m3-in" style="--i:1">' + [2, 3, 4, 5, 6, 7, 8, 9, 10].map(t => '<button type="button" class="m3-ch" data-a="table" data-t="' + t + '"><b>×' + t + '</b>' + starRow(s.tb[t] || 0) + '</button>').join('') + '<button type="button" class="m3-ch" data-a="table" data-t="0"><b>Mix</b><small>2 to 10</small></button></div>';
+            return h + '</div>';
+        }
+        h += '<p class="m3-sub">' + (md === 'daily' ? 'Today\'s challenge: pick a level.' : 'Tap a level to start.') + '</p>';
+        if (md === 'team') h += '<div class="m3-team m3-in" style="--i:1"><label class="m3-tn" style="--tc:#2f74e8">' + ic(ICO.boy) + '<input id="m3-ta" maxlength="14" value="' + esc(SET.tA) + '" aria-label="Team one name"></label><span class="m3-vs">VS</span><label class="m3-tn" style="--tc:#e0337f">' + ic(ICO.girl) + '<input id="m3-tb" maxlength="14" value="' + esc(SET.tB) + '" aria-label="Team two name"></label>' +
+            '<div class="m3-turns">Turns for each team: ' + [3, 5, 10].map(n => '<button type="button" class="m3-ch' + (SET.turns === n ? ' on' : '') + '" data-a="turns" data-n="' + n + '" aria-pressed="' + (SET.turns === n) + '"><b>' + n + '</b></button>').join('') + '</div></div>';
+        h += mapHTML(md);
+        if (md !== 'daily') h += '<div class="m3-lab m3-in" style="--i:2">Pick your signs</div><div class="m3-row m3-ops m3-in" style="--i:2">' + Object.keys(SG).map(o => '<button type="button" class="m3-ch' + (SET.ops.includes(o) ? ' on' : '') + '" data-a="op" data-o="' + o + '" aria-pressed="' + SET.ops.includes(o) + '"><b>' + SG[o] + '</b><small>' + OPN[o] + '</small></button>').join('') + '</div>' +
+            '<p class="m3-hint m3-in" style="--i:3">Every puzzle uses only the signs you pick.</p><div class="m3-lab m3-in" style="--i:3">Puzzle types</div><div class="m3-tys m3-in" style="--i:4">' + Object.keys(TYPES).map(t => '<button type="button" class="m3-ch' + (SET.types.includes(t) ? ' on' : '') + (typeOk(t, SET.ops) ? '' : ' dim') + '" data-a="type" data-t="' + t + '" aria-pressed="' + SET.types.includes(t) + '">' + ic(ICO[TICO[t]]) + '<b>' + TYPES[t].n + '</b>' + (!typeOk(t, SET.ops) ? '<small>needs ' + (t === 'tens' ? '+' : '+ or −') + '</small>' : TYPES[t].lv.length < 3 ? '<small>' + TYPES[t].lv.map(x => 'to ' + x).join(', ') + '</small>' : '') + '</button>').join('') + '</div>';
+        return h + '</div>';
+    }
+    function friendsHTML() {
+        return '<div class="m3-card m3-in" style="--i:0"><h2 class="m3-h">Your math friend</h2><p class="m3-sub">Who will play with you today?</p><div class="m3-row m3-frs">' +
+            Object.keys(FR).map((k, i) => '<button type="button" class="m3-mc m3-in' + (fid() === k ? ' on' : '') + '" style="--i:' + (i + 1) + ';--mc:' + ['#5b6a8c', '#c07a42', '#8a93ad'][FR[k].K] + '" data-a="friend" data-f="' + k + '" aria-pressed="' + (fid() === k) + '">' + ic(ICO[FICO[k]]) + '<b>' + FR[k].name + '</b><small>the ' + FR[k].what + '</small></button>').join('') + '</div><button type="button" class="g3-btn pri m3-back m3-in" style="--i:4" data-a="home">Done</button></div>';
+    }
+    function bookHTML() {
+        const s = ST();
+        return '<div class="m3-card m3-in" id="m3-book" style="--i:0"><h2 class="m3-h">My badges</h2><div class="m3-bdg m3-in" style="--i:1">' +
+            BADGES.map(b => { const got = s.bdg.includes(b[0]); return '<div class="m3-bg' + (got ? '' : ' off') + '">' + ic(got ? BICO[b[0]]() : ICO.lock) + '<b>' + b[2] + '</b><small>' + b[3] + '</small></div>'; }).join('') + '</div>' +
+            '<h2 class="m3-h m3-in" style="--i:2;margin-top:18px">My sticker book</h2><p class="m3-sub m3-in" style="--i:2">Win a sticker every time you get 2 or 3 stars.</p><div class="m3-stks m3-in" style="--i:3">' +
+            STICKERS.map((e, i) => s.stk.includes(e) ? '<span class="m3-stk" style="--r:' + ((i * 37) % 17 - 8) + 'deg">' + e + '</span>' : '<span class="m3-stk off" aria-label="Locked sticker">' + ic(ICO.lock) + '</span>').join('') + '</div><button type="button" class="g3-btn pri m3-back m3-in" style="--i:4" data-a="home">Back</button></div>';
+    }
+    let SWT = 0;
+    /* screen change: old content 180 ms sharp out, new content 350 ms in with a 45 ms stagger */
+    function showHome(html, instant) {
+        const hm = UI.home; clearTimeout(SWT); hm.style.display = '';
+        if (instant || !hm.firstChild || REDUCED) { const sc = hm.scrollTop; hm.classList.remove('out'); hm.innerHTML = html; if (!instant) { hm.classList.remove('on'); void hm.offsetWidth; } hm.classList.add('on'); hm.scrollTop = instant ? sc : 0; return; }
+        hm.classList.add('out');
+        SWT = setTimeout(() => { if (!UI) return; hm.classList.remove('out', 'on'); hm.innerHTML = html; hm.scrollTop = 0; void hm.offsetWidth; hm.classList.add('on'); }, 180);
+    }
+    function menuUI(ph) {
+        stopGame(); PH = ph; ROOT.classList.remove('m3-ingame', 'm3-res');
+        UI.prog.style.display = UI.score.style.display = 'none'; UI.teams.style.display = 'none';
+        UI.xb.innerHTML = ph === 'home' ? G3.ui.ICON.close : SVG.back; UI.xb.setAttribute('aria-label', ph === 'home' ? 'Close' : 'Back');
+        UI.ans.innerHTML = ''; const sh = ROOT.querySelector('.g3-sheet'); if (sh) sh.remove();
     }
     function home(first) {
-        stopGame(); PH = 'home'; ROOT.classList.remove('m3-ingame', 'm3-res');
-        UI.prog.style.display = UI.score.style.display = 'none'; UI.teams.style.display = 'none'; UI.xb.innerHTML = G3.ui.ICON.close; UI.xb.setAttribute('aria-label', 'Close');
-        UI.ans.innerHTML = ''; const sh = ROOT.querySelector('.g3-sheet'); if (sh) sh.remove();
-        const wasBook = !!UI.home.querySelector('#m3-book'); if (wasBook) UI.home.scrollTop = 0;
-        showHome(homeHTML());
-        SC.pal = 'day'; clearBalloons(true); layout(); musicStart(112, 0);
-        if (first) later(() => { mood('wave', 1800); say(F().intro); }, 600);
+        const fromGame = PH === 'game' || PH === 'result';
+        menuUI('home'); showHome(titleHTML(), false);
+        setPal('day'); clearBalloons(true); layout(); musicStart(112, 0);
+        if (first) later(() => { mood('wave', 1800); say(F().intro); }, 600); else if (fromGame) mood('wave', 1200);
     }
-    function book() {
-        PH = 'book'; const s = ST(); UI.xb.innerHTML = SVG.back; UI.xb.setAttribute('aria-label', 'Back');
-        UI.home.scrollTop = 0;
-        showHome('<div class="m3-card" id="m3-book"><div class="m3-logo" style="font-size:30px;color:#16305f">My badges</div><div class="m3-bdg">' +
-            BADGES.map(b => { const got = s.bdg.includes(b[0]); return '<div class="m3-bg' + (got ? '' : ' off') + '"><span>' + (got ? b[1] : '🔒') + '</span><b>' + b[2] + '</b><small>' + b[3] + '</small></div>'; }).join('') + '</div>' +
-            '<div class="m3-logo" style="font-size:30px;color:#16305f;margin-top:18px">My sticker book</div><p class="m3-sub">Win a sticker every time you get 2 or 3 stars.</p><div class="m3-stks">' +
-            STICKERS.map(e => s.stk.includes(e) ? '<span class="m3-stk">' + e + '</span>' : '<span class="m3-stk off">?</span>').join('') + '</div><button type="button" class="g3-btn pri m3-back" data-a="home">Back</button></div>');
-    }
+    function modes() { menuUI('modes'); showHome(modesHTML()); clearBalloons(true); layout(); }
+    function setup() { menuUI('setup'); showHome(setupHTML()); layout(); }
+    function friends() { menuUI('friends'); showHome(friendsHTML()); clearBalloons(true); layout(); }
+    function book() { menuUI('book'); showHome(bookHTML()); clearBalloons(true); layout(); }
+    function back() { if (PH === 'home') close(true); else if (PH === 'setup') modes(); else home(); }
 
     /* ---------- GAME ---------- */
     function stopGame() { clearInterval(TMR); TMR = 0; clearTimeout(NUDGE); G = null; }
+    function decoBurst() { if (!SC) return; let i = 0; SC.balloons.forEach(b => { if (b.st === 'in' && b.deco) { const bb = b; bb.clickable = false; later(() => { if (bb.st === 'in') { bb.st = 'prepop'; bb.pt = SC.t; } }, 60 * i++); } }); }
     function start(lv, tb) {
         lv = +lv || 100; if (!LV[lv]) return; G3.sfx.unlock(); actx();
         const sh = ROOT.querySelector('.g3-sheet'); if (sh) sh.remove();
         const md = SET.mode, team = md === 'team', time = md === 'time', surv = md === 'surv', tables = md === 'tables', daily = md === 'daily';
-        stopGame();
-        G = { lv, ops: SET.ops.slice(), types: SET.types.slice(), mode: md, used: new Set(), q: null, i: 0, tries: 0, lock: true, n: LV[lv].n,
+        if (!tables) LS.set('mg_lastlv', String(lv)); else LS.set('mg_lasttb', String(+tb || 0));
+        stopGame(); hideBubble();
+        G = { lv, ops: SET.ops.slice(), types: SET.types.slice(), mode: md, used: new Set(), q: null, i: 0, tries: 0, lock: true, n: LV[lv].n, marks: [],
             total: team ? SET.turns * 2 : (time || surv ? 9999 : 10), tb: tables ? +tb || 0 : 0, bucket: tables ? 'tb' + (+tb || 0) : String(lv),
-            teams: team ? [{ name: SET.tA || 'Boys', e: '👦', pts: 0, ok: 0, streak: 0, hint: 1 }, { name: SET.tB || 'Girls', e: '👧', pts: 0, ok: 0, streak: 0, hint: 1 }] : [{ name: 'You', pts: 0, ok: 0, streak: 0, hint: time ? 3 : 2 }],
+            teams: team ? [{ name: SET.tA || 'Boys', ic: 'boy', pts: 0, ok: 0, streak: 0, hint: 1 }, { name: SET.tB || 'Girls', ic: 'girl', pts: 0, ok: 0, streak: 0, hint: 1 }] : [{ name: 'You', pts: 0, ok: 0, streak: 0, hint: time ? 3 : 2 }],
             turn: 0, best: 0, right: 0, asked: 0, left: 60, hurried: false, hearts: 3 };
         if (tables) { G.n = 5; G.types = ['sums']; G.ops = ['mul', 'div']; }
         if (daily) { G.types = avail(lv); G.ops = lv === 10 ? ['add', 'sub'] : ['add', 'sub', 'mul', 'div']; G.pre = dailySet(lv); }
-        PH = 'game'; ROOT.classList.add('m3-ingame'); ROOT.classList.remove('m3-res'); UI.home.classList.remove('on'); UI.home.style.display = 'none';
-        UI.xb.innerHTML = SVG.back; UI.xb.setAttribute('aria-label', 'Back to menu');
-        UI.prog.style.display = ''; UI.score.style.display = team ? 'none' : ''; UI.teams.style.display = team ? '' : 'none';
-        UI.prog.innerHTML = time ? '<span class="m3-ring"><svg viewBox="0 0 34 34"><circle class="bg" cx="17" cy="17" r="14"/><circle class="fg" cx="17" cy="17" r="14" stroke-dasharray="87.96" stroke-dashoffset="0"/></svg></span><b>60</b><span class="lab">s</span>'
-            : surv ? '<span class="m3-hearts">' + [0, 1, 2].map(() => '<i>' + G3.ui.ICON.heart + '</i>').join('') + '</span><b>0</b>' : '<b>0 / ' + G.total + '</b><span class="lab">' + (team ? 'turn' : 'puzzle') + '</span>';
-        UI.score.innerHTML = G3.ui.ICON.star.replace('<svg', '<svg width="18" height="18" style="color:#ffd166"') + '<b>0</b><span class="m3-fire"></span>';
-        SC.pal = tables ? 'dusk' : LV[lv].sky; clearBalloons(true);
-        layout(); { const ty = SC.pY.target; SC.pY.set(SC.hh + 4); SC.pY.to(ty); SC.pS.set(.6); SC.pS.to(1); } showPuzzle(null, null, false);
+        const g = G, wasHome = PH !== 'game' && PH !== 'result';
+        if (wasHome) decoBurst();
+        /* cloud wipe into the round */
+        if (!REDUCED) { const wp = el('div', 'm3-wipe'); ROOT.appendChild(wp); setTimeout(() => wp.remove(), 950); sfx('whoosh'); }
+        UI.home.classList.add('out');
+        const setupRound = () => {
+            if (G !== g || !ROOT) return;
+            PH = 'game'; ROOT.classList.add('m3-ingame'); ROOT.classList.remove('m3-res', 'm3-side'); UI.home.classList.remove('on', 'out'); UI.home.style.display = 'none'; UI.home.innerHTML = '';
+            UI.xb.innerHTML = SVG.back; UI.xb.setAttribute('aria-label', 'Back to menu');
+            UI.prog.style.display = ''; UI.score.style.display = team ? 'none' : ''; UI.teams.style.display = team ? '' : 'none';
+            UI.prog.innerHTML = time ? '<span class="m3-ring"><svg viewBox="0 0 34 34"><circle class="bg" cx="17" cy="17" r="14"/><circle class="fg" cx="17" cy="17" r="14" stroke-dasharray="87.96" stroke-dashoffset="0"/></svg></span><b>60</b><span class="lab">s</span>'
+                : surv ? '<span class="m3-hearts">' + [0, 1, 2].map(() => '<i>' + G3.ui.ICON.heart + '</i>').join('') + '</span><b>0</b>' : '<span class="m3-trk' + (G.total > 10 ? ' dots' : '') + '">' + Array.from({ length: G.total }, () => '<i></i>').join('') + '</span>';
+            UI.score.innerHTML = G3.ui.ICON.star.replace('<svg', '<svg width="20" height="20" style="color:#ffd23f"') + '<b>0</b><span class="m3-fire">' + ic(ICO.fire) + '<b></b></span>';
+            setPal(tables ? 'dusk' : LV[lv].sky); clearBalloons(true); SC.sn.visible = false;
+            layout(); { const ty = SC.pY.target; SC.pY.set(SC.hh + 4); SC.pY.to(ty); SC.pS.set(.6); SC.pS.to(1); } showPuzzle(null, null, false);
+            paintHud();
+        };
+        later(setupRound, REDUCED ? 0 : 380);
         musicStart((tables ? 122 : LV[lv].bpm) + (time ? 14 : 0), LV[lv].tr);
         mood('happy', 1200);
         say(team ? 'Boys and girls, get ready! ' + G.teams[0].name + ' go first!' : time ? 'You have sixty seconds. Pop as many as you can. Go!' : surv ? 'Survival! You have three hearts. How far can you go?' : tables ? (G.tb ? 'Let\'s practise the ' + G.tb + ' times table!' : 'Times tables mix! Let\'s go!') : daily ? 'Here is today\'s special challenge! Ten puzzles. Let\'s go!' : line('start'));
-        if (time && !D.hidden) TMR = setInterval(tickTime, 1000); else if (time) VIS.tmr = true;
-        paintHud();
-        const g = G; later(() => { if (G === g) next(); }, team ? 900 : 1000);
+        /* "Ready, set, pop!" beat */
+        if (!REDUCED) { const rs = el('div', 'm3-rsp'); rs.setAttribute('aria-hidden', 'true'); ['Ready', 'Set', 'Pop!'].forEach((w2, i) => later(() => { if (G !== g || !ROOT) { rs.remove(); return; } if (!rs.parentNode) ROOT.appendChild(rs); rs.innerHTML = '<i>' + w2 + '</i>'; sfx(i < 2 ? 'tick' : 'pop'); }, 520 + i * 330)); later(() => rs.remove(), 1600); }
+        later(() => { if (G === g && time && !TMR) { if (!D.hidden) TMR = setInterval(tickTime, 1000); else VIS.tmr = true; } if (G === g) next(); }, REDUCED ? 400 : 1560);
     }
     function tickTime() {
         if (!G || G.mode !== 'time') return; G.left--;
@@ -1649,16 +1708,16 @@
     }
     const Pl = () => G.teams[G.mode === 'team' ? G.turn : 0];
     function paintHud() {
-        if (!G || !UI) return; const p = Pl();
+        if (!G || !UI || PH !== 'game') return; const p = Pl();
         if (G.mode === 'time') {
             const f = UI.prog.querySelector('.fg'); if (f) f.setAttribute('stroke-dashoffset', (87.96 * (1 - Math.max(0, G.left) / 60)).toFixed(2));
-            UI.prog.querySelector('b').textContent = Math.max(0, G.left); UI.prog.classList.toggle('m3-low', G.left <= 10);
+            UI.prog.querySelector('b').textContent = Math.max(0, G.left); UI.prog.classList.toggle('m3-low', G.left <= 10); UI.prog.setAttribute('aria-label', Math.max(0, G.left) + ' seconds left');
         } else if (G.mode === 'surv') {
-            UI.prog.querySelectorAll('.m3-hearts i').forEach((h, i) => h.classList.toggle('off', i >= G.hearts)); UI.prog.querySelector('b').textContent = G.right;
-        } else UI.prog.querySelector('b').textContent = Math.min(G.i, G.total) + ' / ' + G.total;
-        const sb = UI.score.querySelector('b'); if (sb && sb.textContent !== String(p.pts)) { sb.textContent = p.pts; if (!REDUCED) UI.score.animate([{ transform: 'scale(1.14)' }, { transform: 'scale(1)' }], { duration: 300, easing: G3.M.e.bounce }); }
-        const fire = UI.score.querySelector('.m3-fire'); if (fire) { const mult = p.streak >= 6 ? 3 : p.streak >= 3 ? 2 : 1, txt = '🔥 ×' + mult; if (p.streak >= 3) { if (!fire.classList.contains('on') || fire.textContent !== txt) { fire.textContent = txt; fire.classList.remove('on'); void fire.offsetWidth; fire.classList.add('on'); } } else fire.classList.remove('on'); }
-        if (G.mode === 'team') UI.teams.innerHTML = G.teams.map((t, i) => '<div class="m3-tp ' + (i ? 'b' : 'a') + (i === G.turn ? ' on' : '') + '"><span>' + t.e + '</span><b>' + esc(t.name) + '</b><em>' + t.pts + '</em></div>').join('');
+            UI.prog.querySelectorAll('.m3-hearts i').forEach((h, i) => h.classList.toggle('off', i >= G.hearts)); UI.prog.querySelector('b').textContent = G.right; UI.prog.setAttribute('aria-label', G.hearts + ' of 3 lives, ' + G.right + ' right');
+        } else { const segs = UI.prog.querySelectorAll('.m3-trk i'); segs.forEach((s2, i) => { s2.className = G.marks[i] || (i === G.i - 1 ? 'cur' : ''); }); UI.prog.setAttribute('aria-label', 'Puzzle ' + Math.min(G.i, G.total) + ' of ' + G.total); }
+        const sb = UI.score.querySelector(':scope > b'); if (sb && sb.textContent !== String(p.pts)) { sb.textContent = p.pts; if (!REDUCED) UI.score.animate([{ transform: 'scale(1.14)' }, { transform: 'scale(1)' }], { duration: 300, easing: G3.M.e.bounce }); }
+        const fire = UI.score.querySelector('.m3-fire'); if (fire) { const mult = p.streak >= 6 ? 3 : p.streak >= 3 ? 2 : 1, txt = '×' + mult, fb = fire.querySelector('b'); if (p.streak >= 3) { fire.classList.toggle('l2', p.streak >= 6 && p.streak < 8); fire.classList.toggle('l3', p.streak >= 8); if (!fire.classList.contains('on') || fb.textContent !== txt) { fb.textContent = txt; fire.classList.remove('on'); void fire.offsetWidth; fire.classList.add('on'); } } else fire.classList.remove('on', 'l2', 'l3'); fire.setAttribute('aria-label', p.streak >= 3 ? 'Streak ' + p.streak + ', points times ' + mult : ''); }
+        if (G.mode === 'team') UI.teams.innerHTML = G.teams.map((t, i) => '<div class="m3-tp ' + (i ? 'b' : 'a') + (i === G.turn ? ' on' : '') + '">' + ic(ICO[t.ic]) + '<b>' + esc(t.name) + '</b><em>' + t.pts + '</em></div>').join('');
         const hb = UI.tools.querySelector('[data-a="hint"]'); hb.querySelector('b').textContent = p.hint; hb.disabled = !p.hint;
     }
     async function next() {
@@ -1666,25 +1725,25 @@
         if (G.mode !== 'time' && G.mode !== 'surv' && G.i >= G.total) return end();
         if (G.mode === 'time' && G.left <= 0) return;
         if (G.mode === 'surv' && G.hearts <= 0) return end();
-        G.i++; G.tries = 0; G.lock = true; clearTimeout(NUDGE);
+        G.i++; G.tries = 0; G.lock = true; clearTimeout(NUDGE); hideBubble();
         if (G.mode === 'surv') G.n = Math.min(8, LV[G.lv].n + Math.floor(G.right / 6));
         clearBalloons(true);
         if (G.mode === 'team') {
             G.turn = (G.i - 1) % 2; paintHud();
-            const t = Pl(), bn = el('div', 'm3-banner ' + (G.turn ? 'b' : 'a'), '<span>' + t.e + '</span> ' + esc(t.name) + '\'s turn!');
+            const t = Pl(), bn = el('div', 'm3-banner ' + (G.turn ? 'b' : 'a'), ic(ICO[t.ic]) + '<span>' + esc(t.name) + '\'s turn!</span>');
             UI.ui.appendChild(bn); sfx('whoosh'); if (G.i > 1) say(pick([t.name + ', your turn!', 'Go, ' + t.name + '!', t.name + ', show us your power!', 'Come on, ' + t.name + '!', 'All eyes on the ' + t.name + '!']));
             const g = G; await sleep(REDUCED ? 300 : 1100); bn.remove(); if (!G || G !== g) return;
         }
         const q = G.q = nextQ(); G.asked++;
         paintHud(); showPuzzle(q, null, G.i > 1);
         const cols = shuf(COLS), pos = fieldSlots(q.opts.length); let fr = freeBalloons(q.opts.length);
-        if (fr.length < q.opts.length) { SC.balloons.forEach(b => { if (b.st === 'gone') hideBalloon(b); }); fr = freeBalloons(q.opts.length); }
-        q.opts.forEach((v, i) => { if (fr[i]) { showBalloon(fr[i], v, cols[i % cols.length], pos[i], 120 + i * 90); fr[i].qi = i; } });
+        if (fr.length < q.opts.length) { freeAll(); fr = freeBalloons(q.opts.length); }
+        q.opts.forEach((v, i) => { if (fr[i]) { showBalloon(fr[i], v, cols[i % cols.length], pos[i], 40 + i * 70); fr[i].qi = i; } });
         G.bl = fr; sfx('whoosh');
         UI.ans.innerHTML = q.opts.map((v, i) => '<button type="button" data-a="ans" data-i="' + i + '">Answer ' + (i + 1) + ': ' + esc(SAYSIGN[v] || v) + '</button>').join('');
         sr('New puzzle: ' + q.say);
         lookAt(SC.panel.position.x, SC.panel.position.y, 2.5);
-        later(() => { if (G && G.q === q) G.lock = false; }, REDUCED ? 80 : 450);
+        later(() => { if (G && G.q === q) G.lock = false; }, REDUCED ? 80 : 300);
         mood('think', 1100);
         if (G.mode !== 'time' && G.mode !== 'daily' && G.i > 1 && G.i % 4 === 0) later(() => { if (G && G.q === q) say(line(Math.random() < .5 ? 'wise' : 'joke')); }, 500);
         if (G.mode !== 'time') NUDGE = setTimeout(() => { if (G && G.q === q && !G.lock) { say(line('nudge')); mood('wave', 1500); } }, 16000);
@@ -1694,37 +1753,42 @@
         L.tx = clamp((x - b.x) / (s * 2.2), -1, 1); L.ty = clamp((y - b.y - s * .6) / (s * 2.2), -1, 1); L.until = SC.t + (sec || 2);
     }
     function screenOf(b) { return STG.toScreen(SC.tmpV.copy(b.grp.position)); }
+    const CMB = { 3: ['Combo ×3!', '#ff9f1c', '#ff5a3d'], 5: ['On fire!', '#ff4f6d', '#e0337f'], 8: ['Unstoppable!', '#9b5de5', '#4d5bff'] };
+    function comboBanner(n) { const c = CMB[n >= 8 ? 8 : n >= 5 ? 5 : 3]; const bn = el('div', 'm3-combo', '<div style="--cb1:' + c[1] + ';--cb2:' + c[2] + '">' + ic(ICO.fire) + '<span>' + c[0] + '</span></div>'); bn.setAttribute('aria-hidden', 'true'); UI.ui.appendChild(bn); setTimeout(() => bn.remove(), 1250); }
+    function wrongCue(sp) {
+        if (!REDUCED) { const f = el('div', 'm3-flash'); UI.ui.appendChild(f); setTimeout(() => f.remove(), 340); }
+        const x = el('div', 'm3-x', ICO.cross); x.style.left = sp.x + 'px'; x.style.top = sp.y + 'px'; x.setAttribute('aria-hidden', 'true'); UI.ui.appendChild(x); setTimeout(() => x.remove(), 950);
+    }
     function choose(b) {
         if (!G || G.lock || !G.q || !b || !b.clickable || b.st !== 'in') return;
         const q = G.q, v = b.v, right = q.ans === v, p = Pl(); clearTimeout(NUDGE); lookAt(b.grp.position.x, b.grp.position.y, 1.5);
         const sp = screenOf(b);
         if (right) {
-            G.lock = true; b.clickable = false; b.st = 'pop'; popFx(b, true); hideBalloon(b); sfx('pop'); G3.buzz(18);
+            G.lock = true; b.clickable = false; b.st = 'prepop'; b.pt = SC.t; G3.buzz(12); sfx('tap');
+            G.marks[G.i - 1] = G.tries ? 'miss' : 'ok';
             p.streak++; p.ok++; G.right++; G.best = Math.max(G.best, p.streak);
             const mult = p.streak >= 6 ? 3 : p.streak >= 3 ? 2 : 1, gain = (G.tries ? 5 : 10) * mult; p.pts += gain;
-            G3.ui.float(ROOT, sp.x, sp.y - 30, '+' + gain + (mult > 1 ? ' ×' + mult : ''), '#fff6b0');
-            flyTo(b, v, () => { if (G && G.q === q) { showPuzzle(q, { v }, false); sfx('chime'); } });
+            b.onPop = () => { if (!G || G.q !== q) return; G3.ui.float(ROOT, sp.x, sp.y - 30, '+' + gain + (mult > 1 ? ' ×' + mult : ''), '#fff3a6'); flyTo(b, v, () => { if (G && G.q === q) { paintPanel(q, { v }); slotPop(); sfx('chime'); } }); };
             let t = null; if (p.streak === 3) t = line('combo3'); else if (p.streak === 5) t = line('combo5'); else if (p.streak === 8 || (p.streak > 8 && p.streak % 5 === 0)) t = line('combo8');
-            if (t) { later(() => sfx('combo'), 300); if (p.streak >= 5) { G3.fx.confetti(STG, SC.panel.position, { n: 90, speed: 4 }); mood('dance', 2600); } else mood('clap', 1500); } else mood('happy', 1200);
+            if (t) { later(() => { sfx('combo', p.streak >= 8 ? 4 : p.streak >= 5 ? 2 : 0); comboBanner(p.streak); }, 300); if (p.streak >= 5) { G3.fx.confetti(STG, SC.panel.position, { n: 90, speed: 4 }); mood('dance', 2600); } else mood('clap', 1500); } else mood('happy', 1200);
             if (G.mode === 'time') { if (t) say(t); else if (G.right % 3 === 0) say(okLine()); }
             else say(t || (G.mode === 'team' ? pick(['Point for the ' + p.name + '! ', 'Go ' + p.name + '! ', '', '']) + okLine() : okLine()));
             sr('Correct! ' + v);
             ST().solved++; paintHud();
-            const g = G; later(() => { if (G === g) next(); }, G.mode === 'time' ? 750 : 1500);
+            const g = G; later(() => { if (G === g) next(); }, G.mode === 'time' ? 900 : 1700);
         } else {
-            G.tries++; p.streak = 0; b.clickable = false; sfx('bad'); mood('sad', 1100); G3.buzz(60);
-            b.rz.v += (Math.random() < .5 ? -1 : 1) * 9; b.sc.v -= 2.5; b.grey = .6; STG.shake(.04);
-            const bb = b; later(() => sendAway(bb), 420);
-            if (G.mode === 'time') { G.left = Math.max(1, G.left - 2); G3.ui.float(ROOT, sp.x, sp.y - 30, '−2s', '#ffd0d6'); paintHud(); return; }
+            G.tries++; p.streak = 0; sfx('bad'); mood('sad', 1100); G3.buzz([30, 40, 30]);
+            deflate(b); wrongSlot(); wrongCue(sp); STG.shake(.12);
+            if (G.mode === 'time') { G.left = Math.max(1, G.left - 2); G3.ui.float(ROOT, sp.x, sp.y - 40, '−2s', '#ffd0d6'); sr('Not this one. Minus two seconds.'); paintHud(); return; }
             paintHud();
             if (G.mode === 'surv' || G.tries >= 2) {
-                G.lock = true; const ok = SC.balloons.find(x => x.st === 'in' && x.v === q.ans && !x.deco);
+                G.lock = true; G.marks[G.i - 1] = 'miss'; const ok = SC.balloons.find(x => x.st === 'in' && x.v === q.ans && !x.deco);
                 if (ok) { ok.glow = 1; ok.clickable = false; ok.sc.v += 3; }
-                showPuzzle(q, { v: q.ans, cls: 'shown' }, false); sr('The answer is ' + q.ans);
+                later(() => { if (G && G.q === q) { paintPanel(q, { v: q.ans, cls: 'shown' }); slotPop(); } }, 380); sr('Not this one. The answer is ' + (SAYSIGN[q.ans] || q.ans));
                 if (G.mode === 'surv') { G.hearts--; sfx('heart'); paintHud(); say(line('heart', SAYSIGN[q.ans] || q.ans)); }
                 else say(line('reveal', SAYSIGN[q.ans] || q.ans));
-                later(() => { if (ok && ok.st === 'in') { ok.st = 'pop'; popFx(ok, false); hideBalloon(ok); sfx('pop'); } }, 1500);
-                const g = G; later(() => { if (G === g) next(); }, 2700);
+                later(() => { if (ok && ok.st === 'in') { ok.st = 'prepop'; ok.pt = SC.t; } }, 1500);
+                const g = G; later(() => { if (G === g) next(); }, 2800);
             } else { say(line('no')); sr('Not this one. Try again.'); }
         }
     }
@@ -1732,46 +1796,70 @@
         if (!G || G.lock || !G.q) return; const p = Pl(); if (!p.hint) return;
         const wrong = shuf(SC.balloons.filter(b => b.st === 'in' && !b.deco && b.v !== G.q.ans));
         const k = Math.floor((wrong.length + 1) / 2); if (!k) return;
-        p.hint--; wrong.slice(0, k).forEach((b, i) => { b.clickable = false; later(() => { b.sc.v += 2; sendAway(b, true); }, i * 120); });
+        p.hint--; wrong.slice(0, k).forEach((b, i) => { b.clickable = false; later(() => { b.sc.v += 2; puff(SC, b.grp.position.x, b.grp.position.y, b.z, b.s * 1.4); sendAway(b, true); }, i * 120); });
         sfx('whoosh'); mood('happy', 900); say(pick(['Poof! Some balloons flew away.', 'Magic! Fewer balloons now.', 'There you go, a little help!', 'Abracadabra! Now it\'s easier.'])); paintHud();
     }
     function badgesCheck(s) { const got = []; BADGES.forEach(b => { if (!s.bdg.includes(b[0]) && b[4](s)) { s.bdg.push(b[0]); got.push(b); } }); return got; }
+    /* count a number up inside an element */
+    function countUp(e, to, ms, delay) { const n = +to; if (!e || !isFinite(n) || REDUCED) return; const pre = e.textContent.replace(/^[\d]+/, ''), suf = String(to).replace(/^[\d]+/, ''); e.textContent = '0' + suf; void pre; setTimeout(() => { const t0 = performance.now(); const tick = (now) => { if (!e.isConnected) return; const p = Math.min(1, (now - t0) / ms), v = Math.round(n * (1 - Math.pow(1 - p, 3))); e.textContent = v + suf; if (p < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); }, delay); }
+    function sparkle(host, cx, cy) { if (REDUCED) return; for (let i = 0; i < 8; i++) { const s2 = el('i', 'm3-spk'), a = i / 8 * Math.PI * 2; s2.style.left = (cx - 5) + 'px'; s2.style.top = (cy - 5) + 'px'; s2.style.setProperty('--dx', Math.cos(a) * 46 + 'px'); s2.style.setProperty('--dy', Math.sin(a) * 46 + 'px'); host.appendChild(s2); setTimeout(() => s2.remove(), 650); } }
     function end() {
         if (!G) return; clearInterval(TMR); TMR = 0; clearTimeout(NUDGE); const g = G; G = null; hush();
-        PH = 'result'; ROOT.classList.add('m3-res'); clearBalloons(false); UI.ans.innerHTML = '';
+        PH = 'result'; ROOT.classList.add('m3-res'); clearBalloons(false); UI.ans.innerHTML = ''; SC.slowT = .3;
         const s = ST(); s.games++; s.combo = Math.max(s.combo, g.best);
-        let o = {}, speech = '';
-        const extra = [];
+        let o = {}, speech = '', lose = false, icon = null, stk = null, isBest = false;
         if (g.mode === 'team') {
             const [A, B] = g.teams, win = A.pts === B.pts ? -1 : A.pts > B.pts ? 0 : 1; s.team++;
-            o = { title: '🏆 ' + (win < 0 ? 'It\'s a tie!' : g.teams[win].name + ' win!'), stats: [[A.pts + ' XP', A.e + ' ' + A.name + ' · ' + A.ok + '/' + g.total / 2], [B.pts + ' XP', B.e + ' ' + B.name + ' · ' + B.ok + '/' + g.total / 2], [g.best, 'best streak']] };
+            o = { title: (win < 0 ? 'It\'s a tie!' : g.teams[win].name + ' win!'), stats: [[A.pts + ' XP', A.name + ' · ' + A.ok + '/' + g.total / 2], [B.pts + ' XP', B.name + ' · ' + B.ok + '/' + g.total / 2], [g.best, 'best streak']] }; icon = ICO.trophy;
             speech = win < 0 ? 'It\'s a tie! Everyone is a winner! Great teamwork!' : 'The ' + g.teams[win].name + ' win! What a team! ' + g.teams[1 - win].name + ', you were super too. Let\'s play again!';
         } else {
             const p = g.teams[0], acc = g.asked ? g.right / (g.mode === 'time' || g.mode === 'surv' ? g.asked : g.total) : 0;
-            const stars = g.mode === 'time' ? (p.pts >= 200 ? 3 : p.pts >= 110 ? 2 : p.pts >= 40 ? 1 : 0) : g.mode === 'surv' ? (g.right >= 25 ? 3 : g.right >= 12 ? 2 : g.right >= 5 ? 1 : 0) : (acc >= .9 ? 3 : acc >= .7 ? 2 : acc >= .4 ? 1 : 0);
-            let isBest = false;
+            let stars = g.mode === 'time' ? (p.pts >= 200 ? 3 : p.pts >= 110 ? 2 : p.pts >= 40 ? 1 : 0) : g.mode === 'surv' ? (g.right >= 25 ? 3 : g.right >= 12 ? 2 : g.right >= 5 ? 1 : 0) : (acc >= .9 ? 3 : acc >= .7 ? 2 : acc >= .4 ? 1 : 0);
             if (g.mode === 'time') { isBest = p.pts > (s.ta[g.lv] || 0) && p.pts > 0; if (isBest) s.ta[g.lv] = p.pts; }
             else if (g.mode === 'surv') { isBest = g.right > (s.sv[g.lv] || 0) && g.right > 0; if (isBest) s.sv[g.lv] = g.right; }
-            else if (g.mode === 'tables') { if (g.tb) s.tb[g.tb] = Math.max(s.tb[g.tb] || 0, stars); }
             else if (g.mode === 'daily') { if (s.daily[g.lv] !== today()) { s.daily[g.lv] = today(); s.daily.n = (s.daily.n || 0) + 1; } }
-            else { isBest = p.pts > (s.best[g.lv] || 0) && p.pts > 0; if (isBest) s.best[g.lv] = p.pts; s.best['s' + g.lv] = Math.max(s.best['s' + g.lv] || 0, stars); }
-            let stk = null; if (stars >= 2) { const free = STICKERS.filter(e => !s.stk.includes(e)); if (free.length) { stk = pick(free); s.stk.push(stk); } }
-            const sv = g.mode === 'surv';
-            o = { stars, title: g.mode === 'daily' ? 'Challenge done! 👑' : stars === 3 ? 'Superstar!' : stars === 2 ? 'Great job!' : stars === 1 ? 'Good try!' : 'Keep going!',
+            else if (g.mode !== 'tables') { isBest = p.pts > (s.best[g.lv] || 0) && p.pts > 0; if (isBest) s.best[g.lv] = p.pts; }
+            if (isBest && !stars) stars = 1;
+            if (g.mode === 'tables') { if (g.tb) s.tb[g.tb] = Math.max(s.tb[g.tb] || 0, stars); }
+            else if (g.mode === 'solo') s.best['s' + g.lv] = Math.max(s.best['s' + g.lv] || 0, stars);
+            if (stars >= 2) { const free = STICKERS.filter(e => !s.stk.includes(e)); if (free.length) { stk = pick(free); s.stk.push(stk); } }
+            const sv = g.mode === 'surv'; lose = stars === 0 && g.mode !== 'daily';
+            o = { stars, title: g.mode === 'daily' ? 'Challenge done!' : stars === 3 ? 'Superstar!' : stars === 2 ? 'Great job!' : stars === 1 ? 'Good try!' : 'Keep going!',
                 stats: [[p.pts, 'XP'], [g.right + (g.mode === 'time' || sv ? '' : '/' + g.total), g.mode === 'time' ? 'popped' : 'right'], [g.best, 'best streak']] };
-            if (isBest) extra.push('New best!'); if (stk) extra.push(stk + ' New sticker for your book!');
+            if (g.mode === 'daily') icon = ICO.crown;
             speech = (g.mode === 'daily' ? 'Daily challenge complete! You earned a golden crown! ' : '') + line('e' + stars) + (isBest ? ' ' + line('best') : '') + (stk ? ' ' + line('sticker') : '');
         }
         const nb = badgesCheck(s);
-        if (nb.length) { nb.forEach(b => extra.push(b[1] + ' New badge: ' + b[2])); speech += ' And you got a new badge: ' + nb.map(b => b[2]).join(' and ') + '!'; }
-        const pts = g.teams.reduce((a, t) => a + t.pts, 0); try { const u = U(); u.gamePts = (u.gamePts || 0) + Math.round(pts / 10); } catch (e) { }
+        if (nb.length) speech += ' And you got a new badge: ' + nb.map(b => b[2]).join(' and ') + '!';
+        const pts = g.teams.reduce((a, t) => a + t.pts, 0), coins = Math.round(pts / 10); try { const u = U(); u.gamePts = (u.gamePts || 0) + coins; } catch (e) { }
         save(); paintCard();
-        o.text = extra.join('  ·  ');
-        o.buttons = [{ t: 'Play again', pri: true, on: () => start(g.lv, g.tb) }, { t: 'Menu', ghost: true, on: () => home() }];
-        sfx('fanfare'); G3.fx.confetti(STG, SC.panel.position, { n: g.mode === 'team' ? 140 : 100, speed: 4.5 }); mood('dance', 4000);
+        o.buttons = [{ t: lose ? 'Try again' : 'Play again', pri: true, on: () => start(g.lv, g.tb) }, { t: 'Menu', ghost: true, on: () => home() }];
+        sfx('fanfare'); G3.fx.confetti(STG, SC.panel.position, { n: g.mode === 'team' ? 140 : 100, speed: 4.5 }); mood(lose ? 'wave' : 'dance', 4000);
+        layout();
+        later(() => {
+            if (PH !== 'result' || !ROOT) return;
+            const r = G3.ui.result(ROOT, o), card = r.el.querySelector('.g3-card'); if (!card) return;
+            if (lose) card.classList.add('m3-lose');
+            const h2 = card.querySelector('h2'); if (h2 && icon) h2.insertAdjacentHTML('afterbegin', ic(icon));
+            /* the friend's line printed in the sheet (the bubble never covers the buttons) */
+            const say2 = el('div', 'm3-say', ic(ICO[FICO[fid()]]) + '<span>' + esc(speech) + '</span>'); const row = card.querySelector('.g3-row'); card.insertBefore(say2, row);
+            /* rewards: coins, best, sticker, badges */
+            let rw = '<div class="m3-rw">';
+            rw += '<div class="m3-rc" style="--d:1500ms">' + ic(ICO.coin) + '<span><b class="m3-cn">+' + coins + '</b><small>coins</small></span></div>';
+            if (isBest) rw += '<div class="m3-rc new" style="--d:1650ms">' + ic(ICO.trophy) + '<span><b>New best!</b><small>' + esc(modeName(g.mode)) + '</small></span></div>';
+            if (stk) rw += '<div class="m3-rc new" style="--d:1800ms"><em>' + stk + '</em><span><b>New sticker</b><small>for your book</small></span></div>';
+            nb.forEach((b, i) => { rw += '<div class="m3-rc new" style="--d:' + (1950 + i * 150) + 'ms">' + ic(BICO[b[0]]()) + '<span><b>' + esc(b[2]) + '</b><small>new badge</small></span></div>'; });
+            card.insertBefore(el('div', '', rw + '</div>').firstChild, say2);
+            card.querySelectorAll('.g3-stats b').forEach((e, i) => { const m = /^(\d+)/.exec(e.textContent); if (m) countUp(e, e.textContent, 700, 700 + i * 120); });
+            countUp(card.querySelector('.m3-cn b') || null, 0, 0, 0);
+            const stE = card.querySelectorAll('.g3-stars i'); stE.forEach((st2, i) => { if (i < (o.stars || 0)) setTimeout(() => { if (!st2.isConnected) return; const rr = st2.getBoundingClientRect(), rc = card.getBoundingClientRect(); sparkle(card, rr.left - rc.left + rr.width / 2, rr.top - rc.top + rr.height / 2); }, 380 + i * 260); });
+            /* coins fly from the card into the coin counter */
+            if (coins > 0 && !REDUCED) setTimeout(() => { const cn = card.querySelector('.m3-cn'); if (!cn || !ROOT) return; const tr = cn.getBoundingClientRect(), rr = ROOT.getBoundingClientRect(), sx = rr.width / 2, sy = rr.height * .45;
+                for (let i = 0; i < Math.min(8, coins); i++) { const c2 = el('div', 'm3-coin', ICO.coin); c2.style.left = sx + 'px'; c2.style.top = sy + 'px'; ROOT.appendChild(c2); const dx = tr.left - rr.left + 10 - sx, dy = tr.top - rr.top + 10 - sy; c2.animate([{ transform: 'translate(-50%,-50%) scale(.6)', opacity: 0 }, { transform: 'translate(calc(-50% + ' + (dx * .3 + (i - 4) * 14) + 'px),calc(-50% + ' + (dy * .3 - 60) + 'px)) scale(1.2)', opacity: 1, offset: .4 }, { transform: 'translate(calc(-50% + ' + dx + 'px),calc(-50% + ' + dy + 'px)) scale(.8)', opacity: 1 }], { duration: 700, delay: i * 60, easing: 'cubic-bezier(.45,0,.55,1)', fill: 'forwards' }); setTimeout(() => { c2.remove(); try { G3.sfx.coin(); } catch (e) { } }, 760 + i * 60); }
+                cn.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.3)' }, { transform: 'scale(1)' }], { duration: 320, delay: 760 }); }, 1600);
+        }, 1000);
+        later(() => { if (PH === 'result') say(speech); }, 1100);
         SC.pS.to(.001);
-        later(() => { if (PH === 'result' && ROOT) { G3.ui.result(ROOT, o); } }, 650);
-        later(() => { if (PH === 'result') say(speech); }, 900);
     }
 
     /* ---------- input ---------- */
@@ -1780,13 +1868,16 @@
         const b = e.target.closest('[data-a]'); if (!b || !ROOT) return; const a = b.dataset.a; G3.sfx.unlock(); actx();
         if (a === 'ans') { if (G && G.bl) choose(G.bl.find(x => x.qi === +b.dataset.i && x.st === 'in')); return; }
         sfx('tap');
-        if (a === 'friend') { LS.set('mg_friend', b.dataset.f); makeFriend(SC, fid()); SC.ani.c.sq.v = -3; showHome(homeHTML()); mood('wave', 1800); say(F().intro); }
-        else if (a === 'mode') { SET.mode = b.dataset.m; LS.set('mg_mode', SET.mode); showHome(homeHTML()); }
-        else if (a === 'turns') { SET.turns = +b.dataset.n; LS.set('mg_turns', SET.turns); showHome(homeHTML()); }
-        else if (a === 'op') { const o = b.dataset.o, i = SET.ops.indexOf(o); if (i >= 0) { if (SET.ops.length > 1) SET.ops.splice(i, 1); else say('Pick at least one sign!'); } else SET.ops.push(o); LS.set('mg_ops', SET.ops.join(',')); showHome(homeHTML()); }
-        else if (a === 'type') { const t = b.dataset.t, i = SET.types.indexOf(t); if (i >= 0) { if (SET.types.length > 1) SET.types.splice(i, 1); else say('Pick at least one puzzle type!'); } else SET.types.push(t); LS.set('mg_types', SET.types.join(',')); showHome(homeHTML()); }
+        if (a === 'friend') { LS.set('mg_friend', b.dataset.f); makeFriend(SC, fid()); SC.ani.c.sq.v = -3; showHome(friendsHTML(), true); mood('wave', 1800); say(F().intro); }
+        else if (a === 'mode') { SET.mode = b.dataset.m; LS.set('mg_mode', SET.mode); setup(); }
+        else if (a === 'turns') { SET.turns = +b.dataset.n; LS.set('mg_turns', SET.turns); showHome(setupHTML(), true); }
+        else if (a === 'op') { const o = b.dataset.o, i = SET.ops.indexOf(o); if (i >= 0) { if (SET.ops.length > 1) SET.ops.splice(i, 1); else say('Pick at least one sign!'); } else SET.ops.push(o); LS.set('mg_ops', SET.ops.join(',')); showHome(setupHTML(), true); }
+        else if (a === 'type') { const t = b.dataset.t, i = SET.types.indexOf(t); if (i >= 0) { if (SET.types.length > 1) SET.types.splice(i, 1); else say('Pick at least one puzzle type!'); } else SET.types.push(t); LS.set('mg_types', SET.types.join(',')); showHome(setupHTML(), true); }
         else if (a === 'go') start(b.dataset.lv);
         else if (a === 'table') start(100, b.dataset.t);
+        else if (a === 'play') { if (SET.mode === 'tables') start(100, +LS.get('mg_lasttb', '0') || 0); else start(lastLv()); }
+        else if (a === 'modes') modes();
+        else if (a === 'friends') friends();
         else if (a === 'home') home();
         else if (a === 'book') book();
         else if (a === 'hint') hint();
@@ -1798,7 +1889,7 @@
         const r0 = STG.canvas.getBoundingClientRect(), mx = e.clientX - r0.left, my = e.clientY - r0.top; let b = null, bd = 1e9;
         for (const x of SC.balloons) { if (x.st !== 'in') continue; const q = STG.toScreen(SC.tmpV.copy(x.grp.position)), rp = x.s * x.sc.x * 1.25 / SC.k, d = Math.hypot(q.x - mx, (q.y - my) * .85); if (d < rp && d < bd) { bd = d; b = x; } }
         if (!b) { if (STG.pick(e.clientX, e.clientY, [SC.buddyHit], false)) { sfx('boing'); mood('boing', 1200); say(Math.random() < .5 ? line('tap') : line('joke')); } return; }
-        if (b.deco) { b.st = 'pop'; popFx(b, false); hideBalloon(b); sfx('pop'); mood('clap', 900); later(() => { if (PH === 'home') { const fr = freeBalloons(1)[0]; if (fr) { const a = SC.homeArea; const px = a.l + Math.random() * (a.r - a.l), py = a.t + 30 + Math.random() * (a.b - a.t - 60); showBalloon(fr, String(R(1, 9)), pick(COLS), { x: (px - SC.w / 2) * SC.k, y: (SC.h / 2 - py) * SC.k, s: (SC.port ? 34 : 50) * SC.k / .92 }, 0, true); } } }, 1400); return; }
+        if (b.deco) { if (!b.clickable && PH !== 'home') return; b.st = 'prepop'; b.pt = SC.t; mood('clap', 900); later(() => { if (PH === 'home' && SC) { const fr = freeBalloons(1)[0]; if (fr) { const a = SC.homeArea; const left = Math.random() < .5, px = left ? a.l + 40 + Math.random() * 60 : a.r - 40 - Math.random() * 60, py = a.t + 30 + Math.random() * Math.max(40, a.b - a.t - 60); showBalloon(fr, String(R(1, 9)), pick(COLS), { x: (px - SC.w / 2) * SC.k, y: (SC.h / 2 - py) * SC.k, s: (SC.port ? 36 : 54) * SC.k / .92 }, 0, true); } } }, 1400); return; }
         choose(b);
     }
     function onMove(e) {
@@ -1808,61 +1899,80 @@
     }
     function onKey(e) {
         if (!ROOT) return;
-        if (e.key === 'Escape') { if (ROOT.querySelector('.g3-sheet')) { home(); return; } if (PH !== 'home') home(); else close(true); return; }
+        if (e.key === 'Escape') { if (ROOT.querySelector('.g3-sheet')) { home(); return; } back(); return; }
         if (G && G.q && !G.lock && /^[1-8]$/.test(e.key) && G.bl) { const list = G.bl.filter(b => b.st === 'in' && b.clickable).sort((a, b) => a.grp.position.x - b.grp.position.x || b.grp.position.y - a.grp.position.y); const b = list[+e.key - 1]; if (b) choose(b); }
     }
     function onPop() {
         if (!ROOT || closing) return;
-        if (PH !== 'home') { try { history.pushState({ g3: 'math' }, ''); } catch (e) { } home(); }
+        if (PH !== 'home') { try { history.pushState({ g3: 'math' }, ''); } catch (e) { } back(); }
         else close(false);
     }
+    /* auto-pause when the app is hidden, resume when it is back */
+    function onHidden() { if (!ROOT) return; if (TMR) { clearInterval(TMR); TMR = 0; VIS.tmr = true; } if (AU.playing) VIS.music = true; musicStop(); hush(); if (AU.ctx && AU.ctx.state === 'running') try { AU.ctx.suspend().catch(() => { }); } catch (e) { } }
     function onVis() {
-        if (!ROOT) return;
-        if (D.hidden) { if (TMR) { clearInterval(TMR); TMR = 0; VIS.tmr = true; } if (AU.playing) VIS.music = true; musicStop(); hush(); if (AU.ctx && AU.ctx.state === 'running') try { AU.ctx.suspend().catch(() => { }); } catch (e) { } }
-        else { if (AU.ctx && AU.ctx.state !== 'running') try { AU.ctx.resume().catch(() => { }); } catch (e) { } if (VIS.tmr && !TMR && G && G.mode === 'time' && G.left > 0) TMR = setInterval(tickTime, 1000); if (VIS.music && on('music')) musicStart(AU.bpm, AU.tr); VIS.tmr = false; VIS.music = false; }
+        if (!ROOT || D.hidden) return;
+        if (AU.ctx && AU.ctx.state !== 'running') try { AU.ctx.resume().catch(() => { }); } catch (e) { } if (VIS.tmr && !TMR && G && G.mode === 'time' && G.left > 0) TMR = setInterval(tickTime, 1000); if (VIS.music && on('music')) musicStart(AU.bpm, AU.tr); VIS.tmr = false; VIS.music = false;
     }
 
     /* ===================== open / close ===================== */
     function paintCard() { try { const e = D.getElementById('gm-mg-live'); if (e) { const s = ST(); e.textContent = s.solved ? s.solved + ' puzzles solved' : ''; } } catch (e) { } }
     function fallback() { try { if (W.LRMG && typeof W.LRMG.open === 'function') { W.LRMG.open(); return true; } } catch (e) { } return false; }
+    /* branded loader: a bouncing balloon and a filling bar (only shown when loading takes over 250 ms) */
+    function loader() {
+        const l = el('div', 'm3-load', '<div>' + ICO.balloon('#ff6b7a').replace('<svg', '<svg width="84" height="110"') + '<i><b></b></i></div>'); l.setAttribute('role', 'status'); l.setAttribute('aria-label', 'Loading Math Sky Pop'); ROOT.appendChild(l);
+        const bar = l.querySelector('i b');
+        return { set(p) { bar.style.width = Math.round(p * 100) + '%'; }, done() { l.style.opacity = '0'; setTimeout(() => l.remove(), 340); } };
+    }
+    let unHide = null;
     async function open(opts) {
         if (ROOT || OPENING) return;
         if (!W.G3 || !G3.glOk()) { fallback(); return; }
         OPENING = true; closing = false;
         css();
-        if (!D.getElementById('lf-font') && !D.getElementById('mg-font')) { const l = D.createElement('link'); l.id = 'mg-font'; l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap'; D.head.appendChild(l); }
         ROOT = G3.ui.root('g3-math', { label: 'Math Sky Pop' });
-        const stopL = G3.ui.loading(ROOT);
+        const LD = loader();
+        const fail = () => { LD.done(); OPENING = false; const r = ROOT; ROOT = null; W.removeEventListener('popstate', onPop); if (r) r.remove(); try { if (history.state && history.state.g3 === 'math') history.back(); } catch (x) { } fallback(); };
         try { history.pushState({ g3: 'math' }, ''); } catch (e) { }
         W.addEventListener('popstate', onPop);
-        try { await G3.load(); } catch (e) { stopL(); OPENING = false; const r = ROOT; ROOT = null; W.removeEventListener('popstate', onPop); r.remove(); try { if (history.state && history.state.g3 === 'math') history.back(); } catch (x) { } fallback(); return; }
-        try { if (D.fonts && D.fonts.load) await Promise.race([D.fonts.load('700 40px Fredoka'), sleep(700)]); } catch (e) { }
+        try { await G3.load(); } catch (e) { fail(); return; }
+        LD.set(.35);
+        try { if (D.fonts && D.fonts.load) await Promise.race([Promise.all([D.fonts.load('800 40px Outfit'), D.fonts.load('700 16px "Plus Jakarta Sans"')]), sleep(800)]); } catch (e) { }
         if (!ROOT) { OPENING = false; return; }
         try {
-            STG = G3.stage(ROOT, { fov: FOV, far: 300, exposure: 1 });
-        } catch (e) { stopL(); OPENING = false; const r = ROOT; ROOT = null; W.removeEventListener('popstate', onPop); r.remove(); fallback(); return; }
-        SC = build(STG);
+            STG = G3.stage(ROOT, { fov: FOV, far: 300, exposure: 1, shadows: false, post: true, bloom: { strength: .3, radius: .5, threshold: 1.05 }, vignette: { offset: 1.1, darkness: .95 } });
+            if (STG.T.NeutralToneMapping != null) STG.renderer.toneMapping = STG.T.NeutralToneMapping;
+        } catch (e) { fail(); return; }
+        if (STG.tier === 'low') ROOT.classList.add('m3-low3');
+        SC = build(STG); LD.set(.6);
         STG.add(frame);
         STG.onResize = () => { if (SC) { SC.pSize = ''; layout(); if (G && G.q && G.bl && PH === 'game') { const pos = fieldSlots(G.bl.length); G.bl.forEach((b, i) => { if (b.st === 'in') { b.x.to(pos[i].x); b.ty = pos[i].y; b.y.to(pos[i].y); b.s = pos[i].s; } }); } } };
         buildUI();
         STG.canvas.addEventListener('pointerdown', onPointer);
         ROOT.addEventListener('pointermove', onMove, { passive: true });
-        D.addEventListener('keydown', onKey); D.addEventListener('visibilitychange', onVis);
-        try { if (STG.renderer.compileAsync) await Promise.race([STG.renderer.compileAsync(STG.scene, STG.camera), sleep(2500)]); } catch (e) { }
+        D.addEventListener('keydown', onKey); D.addEventListener('visibilitychange', onVis); unHide = G3.ui.onHide(onHidden);
+        SC.envName = 'sunny';
+        try { await Promise.race([G3.env(STG, 'sunny', { intensity: PAL.day.envI }), sleep(1500)]); } catch (e) { }
         if (!ROOT || !SC) { OPENING = false; return; }
-        layout(); { const fx = SC.fx.target, fy = SC.fy.target, fs = SC.fs.target; SC.fx.set(fx); SC.fy.set(fy - 1.5); SC.fy.to(fy); SC.fs.set(fs * .6); SC.fs.to(fs); }
-        STG.start();
-        stopL(); OPENING = false;
+        LD.set(.8);
+        layout();
+        /* warm every shader the round will use (balloons, strips, number, slot) before the first frame */
+        { const b0 = SC.balloons[0], B0 = SC.bursts[0], vis = [b0.grp, b0.str, B0.im, SC.fly, SC.sn, SC.rings[0].s, SC.trail[0].s, SC.puffs[0].s];
+            b0.grp.position.set(0, 0, -2); vis.forEach(o => o.visible = true);
+            try { if (STG.renderer.compileAsync) await Promise.race([STG.renderer.compileAsync(STG.scene, STG.camera), sleep(2500)]); } catch (e) { }
+            if (SC) vis.forEach(o => o.visible = false); }
+        if (!ROOT || !SC) { OPENING = false; return; }
+        { const fx = SC.fx.target, fy = SC.fy.target, fs = SC.fs.target; SC.fx.set(fx); SC.fy.set(fy - 1.5); SC.fy.to(fy); SC.fs.set(fs * .6); SC.fs.to(fs); }
+        STG.start(); LD.set(1);
+        LD.done(); OPENING = false;
+        if (opts && opts.mode && MODES.some(m => m[0] === opts.mode)) { SET.mode = opts.mode; LS.set('mg_mode', SET.mode); }
         home(true); warm();
-        if (opts && opts.mode && MODES.some(m => m[0] === opts.mode)) { SET.mode = opts.mode; showHome(homeHTML()); }
     }
     function close(fromUI) {
         if (!ROOT || closing) return; closing = true;
-        stopGame(); hush(); musicStop(); clearTimeout(BT);
+        stopGame(); hush(); musicStop(); clearTimeout(BT); clearTimeout(SWT);
         TIMERS.forEach(h => clearTimeout(h)); TIMERS.clear();
-        W.removeEventListener('popstate', onPop); D.removeEventListener('keydown', onKey); D.removeEventListener('visibilitychange', onVis);
+        W.removeEventListener('popstate', onPop); D.removeEventListener('keydown', onKey); D.removeEventListener('visibilitychange', onVis); if (unHide) { unHide(); unHide = null; }
         try { if (STG) { STG.canvas.removeEventListener('pointerdown', onPointer); STG.dispose(); } } catch (e) { }
-        if (SC && SC.fur) try { SC.fur.dispose(); } catch (e) { }
         STG = null; SC = null; UI = null;
         const r = ROOT; ROOT = null; PH = 'home';
         r.remove();
@@ -1874,5 +1984,5 @@
 
     setTimeout(paintCard, 1500);
     W.G3G = W.G3G || {};
-    W.G3G.math = { open, close, root: '#g3-math', _t: { get G() { return G; }, get SC() { return SC; }, get PH() { return PH; }, start, choose, hint, end, home, LV, TYPES } };
+    W.G3G.math = { open, close, root: '#g3-math', _t: { get G() { return G; }, get SC() { return SC; }, get PH() { return PH; }, start, choose, hint, end, home, modes, setup, LV, TYPES } };
 })();
