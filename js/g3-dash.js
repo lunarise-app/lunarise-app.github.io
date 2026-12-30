@@ -124,6 +124,22 @@
 #g3-dash{--g3a:#ff8a3d;--g3b:#e8541a;--g3c:#ffd166;background:#1a1220}
 #g3-dash .g3-top{z-index:6}
 #g3-dash .wd-hide{display:none!important}
+.wd-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wd-svi{width:22px;height:22px;flex:none;vertical-align:middle}
+.wd-sign .em,.wd-ban .em,.wd-wl .em,.wd-q span{display:grid;place-items:center;flex:none;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fffaf0,#f3e3c4 60%,#d9bf8e);box-shadow:inset 0 0 0 2px rgba(255,255,255,.7),inset 0 -3px 6px rgba(120,80,30,.25),0 0 0 2px #b8862e,0 4px 10px rgba(0,0,0,.35)}
+.wd-sign .em{width:48px;height:48px;font-size:28px!important;margin:0 2px}.wd-sign .em.ic{color:#1f6f78}.wd-sign .em.ic .wd-svi{width:28px;height:28px}
+.wd-wl .em{width:34px;height:34px;font-size:19px!important}.wd-q span{width:88px;height:88px;font-size:50px!important}
+.wd-ban .em{width:60px;height:60px;font-size:36px!important}
+.wd-ban b i{display:inline-block;font-style:normal}.wd-ban.on b i{animation:wdlb .5s cubic-bezier(.34,1.56,.64,1) both}@keyframes wdlb{0%{transform:translateY(14px) scale(.6);opacity:0}100%{transform:none;opacity:1}}
+.wd-chip.ok::after,.wd-chip.no::after{position:absolute;right:-5px;top:-6px;width:17px;height:17px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:900;color:#fff;box-shadow:0 0 0 2px rgba(10,12,22,.8)}
+.wd-chip.ok::after{content:'✓';background:#16a56f}.wd-chip.no::after{content:'✕';background:#d2264a}
+.wd-x{position:absolute;z-index:6;pointer-events:none;font-size:40px;font-weight:950;color:#ff3a55;-webkit-text-stroke:2px #fff;paint-order:stroke fill;text-shadow:0 4px 14px rgba(0,0,0,.4);transform:translate(-50%,-50%)}
+.wd-why{text-align:center;margin:-2px 0 8px;font-size:14px;font-weight:700;color:#ffd9a0}
+.wd-dock button .wd-svi,.wd-dock svg{width:24px;height:24px}.wd-seg .wd-svi,.wd-seg svg{width:18px;height:18px;margin-right:6px}
+.wd-ms>div>i .wd-svi{width:20px;height:20px}.wd-how i .wd-svi{width:22px;height:22px}.wd-gift .g .wd-svi{width:30px;height:30px;color:#ffd166}.wd-it i .wd-svi{width:30px;height:30px;color:#ffd166}
+.wd-pw i .wd-svi{width:20px;height:20px}.wd-load button .wd-svi{width:26px;height:26px;color:#ffd166}
+.wd-it em .cn,.wd-ms em .cn{display:inline-block;width:14px;height:14px;margin-right:4px;vertical-align:-2px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6c8,#ffcf3d 40%,#c98a00 100%)}
+
 .wd-pill{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 14px 0 6px;border-radius:999px;background:rgba(14,16,26,.55);border:1px solid rgba(255,255,255,.14);box-shadow:0 6px 20px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.12);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);font-weight:850;font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none}
 .wd-pill.co{padding-left:8px}
 .wd-pill .cn{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6c8,#ffcf3d 40%,#c98a00 100%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.35),0 2px 6px rgba(201,138,0,.5)}
@@ -133,7 +149,7 @@
 .wd-sign{display:flex;align-items:center;gap:10px;width:100%;padding:8px 8px 8px 12px;border-radius:22px;background:linear-gradient(180deg,rgba(18,22,36,.72),rgba(10,12,22,.62));border:1px solid rgba(255,255,255,.14);box-shadow:0 12px 30px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.12);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);transition-property:opacity,transform;transition-duration:260ms;transition-timing-function:cubic-bezier(.22,1,.36,1)}
 .wd-sign .em{font-size:34px;line-height:1;width:44px;text-align:center;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35))}
 .wd-sign .tx{flex:1;min-width:0;display:flex;flex-direction:column}
-.wd-sign small{font-size:11px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;color:#ffcf8a}
+.wd-sign small{font-size:13px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;color:#ffcf8a}
 .wd-sign b{font-size:20px;font-weight:850;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wd-ib{pointer-events:auto;width:44px;height:44px;flex:none;border-radius:14px;display:grid;place-items:center;border:0;color:#fff;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);cursor:pointer;transition-property:transform,background-color;transition-duration:150ms;transition-timing-function:ease-out}
 .wd-ib:active{transform:scale(.92)}.wd-ib svg{width:20px;height:20px}
@@ -149,7 +165,7 @@
 .wd-chip.nx{border-color:#ffd166;box-shadow:0 0 0 2px rgba(255,209,102,.35),0 0 18px rgba(255,190,80,.45);animation:wdnx 1.4s ease-in-out infinite}
 .wd-chip.ok{background:linear-gradient(180deg,#2fd396,#119a6a);border-color:#8affd0;animation:wdok .5s cubic-bezier(.34,1.56,.64,1)}
 .wd-chip.no{background:linear-gradient(180deg,#ff5a76,#c8213f);border-color:#ffb0bf;animation:wdno .42s cubic-bezier(.36,.07,.19,.97)}
-.wd-chip.gh{color:rgba(255,255,255,.45)}
+.wd-chip.gh{color:rgba(255,255,255,.7)}
 .wd-chips.done .wd-chip{background:linear-gradient(180deg,#ffe27a,#ffad1f);color:#2a1700;border-color:#fff3c2}
 @keyframes wdnx{50%{box-shadow:0 0 0 2px rgba(255,209,102,.6),0 0 26px rgba(255,190,80,.7)}}
 @keyframes wdok{0%{transform:scale(.7)}60%{transform:scale(1.14)}100%{transform:scale(1)}}
@@ -164,8 +180,8 @@
 .wd-hint .ar{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#ffb35c,#f06d22);font-size:17px;font-style:normal}
 .wd-hint .ar.up{animation:wdup 1s ease-in-out infinite}.wd-hint .ar.down{animation:wddn 1s ease-in-out infinite}.wd-hint .ar.left{animation:wdlf 1s ease-in-out infinite}.wd-hint .ar.right{animation:wdrt 1s ease-in-out infinite}
 @keyframes wdup{50%{transform:translateY(-5px)}}@keyframes wddn{50%{transform:translateY(5px)}}@keyframes wdlf{50%{transform:translateX(-5px)}}@keyframes wdrt{50%{transform:translateX(5px)}}
-.wd-ban{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%) scale(.7);overflow:hidden;display:flex;align-items:center;gap:14px;padding:14px 20px 14px 16px;border-radius:26px;background:linear-gradient(180deg,rgba(30,36,58,.88),rgba(14,18,30,.9));border:1px solid rgba(255,214,120,.4);box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 40px rgba(255,180,60,.25);opacity:0;pointer-events:none;transition:opacity 200ms ease-out,transform 520ms cubic-bezier(.34,1.56,.64,1);z-index:5;white-space:nowrap}
-.wd-ban.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.wd-ban{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 62px);transform:translate(-50%,0) scale(.7);overflow:hidden;display:flex;align-items:center;gap:14px;padding:14px 20px 14px 16px;border-radius:26px;background:linear-gradient(180deg,rgba(30,36,58,.88),rgba(14,18,30,.9));border:1px solid rgba(255,214,120,.4);box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 40px rgba(255,180,60,.25);opacity:0;pointer-events:none;transition:opacity 200ms ease-out,transform 520ms cubic-bezier(.34,1.56,.64,1);z-index:5;white-space:nowrap}
+.wd-ban.on{opacity:1;transform:translate(-50%,0) scale(1)}
 .wd-ban::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,240,200,.45) 50%,transparent 65%);transform:translateX(-110%);pointer-events:none}
 .wd-ban.on::after{animation:wdsw 900ms 180ms cubic-bezier(.4,0,.2,1)}@keyframes wdsw{to{transform:translateX(110%)}}
 .wd-ban b{background:linear-gradient(180deg,#fff,#ffd98a);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -176,7 +192,7 @@
 @keyframes wdch{50%{box-shadow:inset 0 0 120px 24px rgba(255,40,60,.45)}}
 .wd-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:7;transition:opacity 500ms ease-out}
 .wd-flash.on{opacity:.75;transition:none}
-.wd-flash.red{background:radial-gradient(ellipse 75% 70% at 50% 50%,rgba(255,40,60,0) 40%,rgba(255,30,55,.85))}.wd-flash.red.on{opacity:1}
+.wd-flash.red{background:radial-gradient(ellipse 80% 75% at 50% 50%,rgba(255,40,60,0) 55%,rgba(255,30,55,.35))}.wd-flash.red.on{opacity:1}
 .wd-speed{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 70% 60% at 50% 55%,transparent 60%,rgba(255,240,220,.10));opacity:0;transition:opacity 400ms;z-index:2}
 .wd-speed.on{opacity:1}
 /* menu */
@@ -195,8 +211,8 @@
 .wd-logo{text-align:center;margin-top:18px}
 .wd-logo h1{margin:0;font-size:clamp(50px,13.5vw,84px);line-height:.88;font-weight:950;letter-spacing:-2px;font-style:italic;text-transform:uppercase;background:linear-gradient(100deg,transparent 42%,rgba(255,255,255,.95) 50%,transparent 58%) no-repeat,linear-gradient(180deg,#fffaf0 8%,#ffd27a 52%,#ff8a3d 92%);background-size:260% 100%,100% 100%;background-position:160% 0,0 0;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #6a2408) drop-shadow(0 12px 26px rgba(0,0,0,.5));animation:wdsh 4.2s 1s ease-in-out infinite}
 @keyframes wdsh{0%,55%{background-position:160% 0,0 0}100%{background-position:-60% 0,0 0}}
-.wd-logo .ln{display:flex;gap:6px;justify-content:center;margin:10px 0 6px}.wd-logo .ln i{width:38px;height:6px;border-radius:9px}
-.wd-logo p{margin:0;color:rgba(255,255,255,.82);font-weight:700;font-size:15px;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.wd-logo .ln{display:flex;justify-content:center;margin:8px 0 8px}.wd-logo .ln svg{width:190px;height:16px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+.wd-logo p{display:inline-block;margin:0;padding:5px 14px;border-radius:99px;background:rgba(20,14,24,.45);color:#fff;font-weight:750;font-size:15px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .wd-load{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .wd-load button{position:relative;width:52px;height:52px;border-radius:16px;border:0;font-size:24px;color:#fff;background:rgba(14,16,26,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);opacity:.55;cursor:pointer;transition-property:transform,opacity,box-shadow;transition-duration:160ms}
 .wd-load button.on{opacity:1;box-shadow:inset 0 0 0 2px #ffd166,0 0 18px rgba(255,209,102,.35)}
@@ -207,9 +223,9 @@
 @keyframes wdbr{50%{transform:scale(1.04)}}
 #g3-dash button:focus:not(:focus-visible){outline:none}.wd-end .g3-stars i:not(.on){transform:scale(.78);opacity:.6}.wd-end .g3-stars i:nth-child(2):not(.on){transform:translateY(-12px) scale(.86)}#g3-dash .g3-btn.pri:focus-visible{outline:2px solid rgba(255,255,255,.9);outline-offset:3px}
 .wd-dock{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%}
-.wd-dock button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:64px;border-radius:18px;border:0;color:#fff;font:inherit;font-size:12px;font-weight:800;background:rgba(14,16,26,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 8px 20px rgba(0,0,0,.2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);cursor:pointer;transition-property:transform,background-color;transition-duration:150ms}
+.wd-dock button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:64px;border-radius:18px;border:0;color:#fff;font:inherit;font-size:13px;font-weight:800;background:rgba(14,16,26,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 8px 20px rgba(0,0,0,.2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);cursor:pointer;transition-property:transform,background-color;transition-duration:150ms}
 .wd-dock button:active{transform:scale(.95)}.wd-dock svg{width:24px;height:24px}
-.wd-dock u{position:absolute;right:8px;top:6px;text-decoration:none;font-size:11px;font-weight:900;padding:1px 6px;border-radius:9px;background:#ffd166;color:#241500}
+.wd-dock u{position:absolute;right:8px;top:6px;text-decoration:none;font-size:13px;font-weight:900;padding:1px 6px;border-radius:9px;background:#ffd166;color:#241500}
 @media (orientation:landscape) and (min-width:900px){
  .wd-menu{flex-direction:row;align-items:flex-end;padding-left:28px;padding-right:28px}
  .wd-mt{position:absolute;left:28px;right:28px;top:calc(env(safe-area-inset-top,0px) + 64px)}
@@ -221,7 +237,7 @@
 .wd-sheet.on{opacity:1}
 .wd-card{width:min(560px,100%);max-height:calc(100% - 8px);overflow:auto;overscroll-behavior:contain;padding:22px 18px 18px;border-radius:30px;background:linear-gradient(180deg,rgba(32,36,58,.92),rgba(14,16,28,.94));border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 80px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.14);transform:translateY(22px) scale(.97);opacity:0;transition:transform 480ms cubic-bezier(.34,1.56,.64,1),opacity 220ms ease-out;scrollbar-width:thin}
 .wd-sheet.on .wd-card{transform:none;opacity:1}
-.wd-card h2{margin:2px 0 6px;font-size:26px;font-weight:900;letter-spacing:-.3px;text-align:center;text-wrap:balance}
+.wd-card h2:focus{outline:none}.wd-card h2{margin:2px 0 6px;font-size:26px;font-weight:900;letter-spacing:-.3px;text-align:center;text-wrap:balance}
 .wd-card p.sub{margin:0 0 14px;text-align:center;color:rgba(255,255,255,.7);font-size:15px;line-height:1.45;text-wrap:pretty}
 .wd-card .g3-row{margin-top:14px}
 .wd-seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:4px;border-radius:16px;background:rgba(255,255,255,.06);margin:10px 0}
@@ -276,11 +292,32 @@
 .wd-wl i{font-style:normal;color:#ffc62e;letter-spacing:1px;white-space:nowrap}.wd-wl i s{text-decoration:none;color:rgba(255,255,255,.2)}
 .wd-lab{font-size:12px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.55);margin:8px 0 8px;text-align:left}
 .wd-card .g3-stats{text-align:center}
-.wd-end .wd-card>.g3-row{position:sticky;bottom:-18px;margin:14px -18px -18px;padding:30px 18px 16px;background:linear-gradient(180deg,rgba(14,16,28,0),rgba(14,16,28,.97) 42%)}
+.wd-end .wd-card{display:flex;flex-direction:column;overflow:hidden;padding-bottom:16px}.wd-scr{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:22px 2px 18px;margin:-22px -2px 0;-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 26px),transparent);scrollbar-width:thin}.wd-end .wd-card>.g3-row{flex:none;margin-top:8px}
 .wd-none{text-align:center;color:rgba(255,255,255,.65);font-size:14px;margin:0 0 12px;text-wrap:pretty}
 @media (prefers-reduced-motion:reduce){.wd-play:not(:active){animation:none}.wd-chip.nx{animation:none}.wd-card{transition:opacity 150ms}.wd-ban{transition:opacity 150ms}}
 @media (max-height:620px){.wd-board{top:calc(env(safe-area-inset-top,0px) + 56px)}.wd-sign .em{font-size:28px}.wd-chip{height:38px}}
 `;
+    const SVP = {
+        shield: '<path d="M12 3l7 3v5.2c0 4.4-3 8-7 9.8-4-1.8-7-5.4-7-9.8V6z" fill="currentColor" fill-opacity=".25"/><path d="M12 3l7 3v5.2c0 4.4-3 8-7 9.8-4-1.8-7-5.4-7-9.8V6z"/><path d="M9 12l2 2 4-4"/>',
+        magnet: '<path d="M6 4h4v7a2 2 0 004 0V4h4v7a6 6 0 01-12 0z" fill="currentColor" fill-opacity=".25"/><path d="M6 4h4v7a2 2 0 004 0V4h4v7a6 6 0 01-12 0z"/><path d="M6 8h4M14 8h4"/>',
+        x2: '<rect x="3" y="5" width="18" height="14" rx="5" fill="currentColor" fill-opacity=".2"/><path d="M7 10l4 4M11 10l-4 4M14 10.2a1.9 1.9 0 013.6.8c0 1.4-3.6 2.6-3.6 3h3.8"/>',
+        heart: '<path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0112 7.4a4.2 4.2 0 017.5 2.4C19.5 15.4 12 20 12 20z" fill="currentColor" fill-opacity=".25"/><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0112 7.4a4.2 4.2 0 017.5 2.4C19.5 15.4 12 20 12 20z"/>',
+        lens: '<circle cx="10.5" cy="10.5" r="6" fill="currentColor" fill-opacity=".2"/><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M8.5 8.5a3 3 0 013-1"/>',
+        jump: '<path d="M12 3l6 7h-3.5v5h-5v-5H6z" fill="currentColor" fill-opacity=".25"/><path d="M12 3l6 7h-3.5v5h-5v-5H6z"/><path d="M7 20h10"/>',
+        target: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/>',
+        gift: '<rect x="4" y="9" width="16" height="11" rx="2" fill="currentColor" fill-opacity=".2"/><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M3 9h18M12 9v11M12 9c-2-4-6-4-6-1.5S10 9 12 9zm0 0c2-4 6-4 6-1.5S14 9 12 9z"/>',
+        bolt: '<path d="M13 2L4.5 13.5H11L10 22l8.5-11.5H12z" fill="currentColor" fill-opacity=".25"/><path d="M13 2L4.5 13.5H11L10 22l8.5-11.5H12z"/>',
+        up: '<circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".2"/><path d="M12 17V7M7.5 11.5L12 7l4.5 4.5"/>',
+        train: '<rect x="5" y="3" width="14" height="14" rx="4" fill="currentColor" fill-opacity=".2"/><rect x="5" y="3" width="14" height="14" rx="4"/><path d="M5 10h14M9 14h.01M15 14h.01M8 21l2-4M16 21l-2-4"/>',
+        drone: '<rect x="8" y="10" width="8" height="5" rx="2" fill="currentColor" fill-opacity=".25"/><path d="M8 12H4M16 12h4M4 8.5h0"/><ellipse cx="4" cy="9" rx="3" ry="1"/><ellipse cx="20" cy="9" rx="3" ry="1"/><path d="M4 9v3M20 9v3M10 17.5h4"/>',
+        letters: '<path d="M3 18l4.5-12L12 18M4.7 14h5.6"/><path d="M15 11.5a2.8 2.8 0 015.5.5v6M20.5 14.5c-2 0-5 .2-5 2 0 2.2 4 1.8 5-.5"/>',
+        swap: '<path d="M4 9h14l-3.5-3.5M20 15H6l3.5 3.5"/>',
+        check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+        star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" fill="currentColor"/>'
+    };
+    const svi = (k) => `<svg class="wd-svi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SVP[k] || ''}</svg>`;
+    const BIC = { shield: 'shield', magnet: 'magnet', x2: 'x2', heart: 'heart', glass: 'lens', jump: 'jump' };
+    const CNI = '<span class="cn" aria-hidden="true"></span>';
     const ICO = {
         say: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 010 7"/></svg>',
         skip: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 5.5v13a1 1 0 001.6.8l8.4-6.5a1 1 0 000-1.6L6.6 4.7A1 1 0 005 5.5z"/><rect x="16.5" y="5" width="2.6" height="14" rx="1.2"/></svg>',
@@ -1038,11 +1075,12 @@
         const wz = S.dist - o.dn, p = proj(LX[o.lane], o.y, wz);
         if (o.ch === need) {
             S.got++; S.missAt = 0; S.score += 20 * S.mult; letterTone(S.got); G3.buzz(12);
+            if (ui.live) ui.live.textContent = `${o.ch} correct`;
             if (p && S.got < w.en.length && !G3.REDUCED) flyLetter(p.x, p.y, S.got - 1, o.ch); else flap(S.got - 1, 'ok');
             emit(LX[o.lane], o.y, wz, 0xffe08a, 40, 6.5, 1.2, .8); emit(LX[o.lane], o.y, wz, 0xffffff, 14, 4, 1, .5);
             if (S.got >= w.en.length) wordDone(); else { S.need = true; retarget(); }
         } else {
-            S.wmiss++; S.missAt++; G3.sfx.bad(); G3.buzz([18, 40, 18]); flap(S.got, 'no', o.ch); st.shake(.26); S.need = true;
+            S.wmiss++; S.missAt++; if (ui.live) ui.live.textContent = `${o.ch} is not the next letter`; G3.sfx.bad(); G3.buzz([18, 40, 18]); flap(S.got, 'no', o.ch); st.shake(.26); S.need = true;
             o.it.body.material = MAT.tokBad; o.it.glow.material = MAT.tokGlowH; o.bad = 1;
             emit(LX[o.lane], o.y, wz, 0xff3a4e, 34, 7.5, 1, .75, 11); emit(LX[o.lane], o.y, wz, 0xffb0b8, 12, 4, 1, .4);
             if (RN) { RN.sq.x = .86; RN.sq.v = 0; } S.hitT = .25;
@@ -1070,11 +1108,11 @@
         if (S.mode === 'menu' || S.mode === 'shop') return; const d = Dd(); let ch = false;
         msList().forEach(m => {
             if (m.k !== k || m.done) return; const p = m.run ? Math.max(m.p, v) : m.p + v; d.ms.p[m.i] = p;
-            if (p >= m.t) { d.ms.done[m.i] = 1; d.bank += mRew(d.lvl); S.msNew++; ch = true; G3.sfx.coin(); G3.ui.toast(root, `🎯 Mission done · +${mRew(d.lvl)} coins`, 2400); }
+            if (p >= m.t) { d.ms.done[m.i] = 1; d.bank += mRew(d.lvl); S.msNew++; ch = true; G3.sfx.coin(); toast(`🎯 Mission done · +${mRew(d.lvl)} coins`, 2400); }
         });
         if (ch && d.ms.done.every(Boolean)) {
             d.lvl++; d.ms = { lvl: d.lvl, p: [0, 0, 0], done: [0, 0, 0] }; const bonus = 100 + 50 * d.lvl; d.bank += bonus; S.mult = Math.min(30, S.mult + 1); xHud(true);
-            setTimeout(() => { if (!root) return; G3.ui.toast(root, `⭐ Level ${d.lvl + 1}! Runs now start at ×${1 + d.lvl} · +${bonus} coins`, 3000); try { G3.fx.confetti(st, { x: S.x, y: S.y + 3, z: -6 }, { n: 120 }); } catch (e) { } }, 2500);
+            setTimeout(() => { if (!root) return; toast(`⭐ Level ${d.lvl + 1}! Runs now start at ×${1 + d.lvl} · +${bonus} coins`, 3000); try { G3.fx.confetti(st, { x: S.x, y: S.y + 3, z: -6 }, { n: 120 }); } catch (e) { } }, 2500);
         }
         save();
     }
@@ -1254,7 +1292,7 @@
     }
     function getBox(o) {
         o.gone = true; const z = S.dist - o.dn; emit(LX[o.lane], 1.25, z, 0xb07cff, 30, 6, 1, .8); emit(LX[o.lane], 1.25, z, 0xffc62e, 20, 5, 1, .7); G3.sfx.pop();
-        const r = Math.random(); if (r < .3) pw('magnet'); else if (r < .56) pw('jump'); else if (r < .78) pw('x2'); else if (r < .94) pw('shield'); else { const c = pick([15, 20, 30]); S.coins += c; G3.sfx.win(); G3.ui.toast(root, `🪙 +${c} coins!`, 1300); }
+        const r = Math.random(); if (r < .3) pw('magnet'); else if (r < .56) pw('jump'); else if (r < .78) pw('x2'); else if (r < .94) pw('shield'); else { const c = pick([15, 20, 30]); S.coins += c; G3.sfx.win(); toast(`🪙 +${c} coins!`, 1300); }
     }
     function step(dt) {
         if (S.mode === 'intro') { S.introT += dt; S.speed = BASE * Math.min(1, S.introT / .55); if (S.introT > .55) S.mode = 'play'; }
@@ -1409,16 +1447,18 @@
     /* =====================================================================
        HUD
        ===================================================================== */
+    const toast = (m, ms) => { if (root) G3.ui.toast(root, String(m).replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\uFE0F]/gu, '').replace(/\s+/g, ' ').trim(), ms); };
     const el = (tag, cls, html) => { const e = D.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
     function buildHud() {
         const pb = el('button', 'g3-ib', G3.ui.ICON.pause); pb.setAttribute('aria-label', 'Pause'); pb.dataset.a = 'pause';
         const tb = G3.ui.topbar(root, [], () => closeUi(), { extra: [pb] }); ui.bar = tb.bar; ui.pb = pb;
-        const sc = el('div', 'wd-pill', '<span class="wd-mx">×1</span><b>0</b>'); sc.setAttribute('aria-label', 'Score');
-        const co = el('div', 'wd-pill co', '<span class="cn"></span><b>0</b>'); co.setAttribute('aria-label', 'Coins');
+        const sc = el('div', 'wd-pill', '<span class="wd-mx">×1</span><b>0</b>'); sc.setAttribute('role', 'group'); sc.setAttribute('aria-label', 'Score and multiplier');
+        const co = el('div', 'wd-pill co', '<span class="cn"></span><b>0</b>'); co.setAttribute('role', 'group'); co.setAttribute('aria-label', 'Coins');
         tb.bar.insertBefore(co, tb.bar.children[1]); tb.bar.insertBefore(sc, co);
         ui.sc = sc.querySelector('b'); ui.mx = sc.querySelector('.wd-mx'); ui.co = co.querySelector('b'); ui.scP = sc; ui.coP = co;
         ui.board = el('div', 'wd-board'); ui.pw = el('div', 'wd-pw'); ui.hint = el('div', 'wd-hint'); ui.ban = el('div', 'wd-ban');
         ui.chase = el('div', 'wd-chase'); ui.flash = el('div', 'wd-flash'); ui.speed = el('div', 'wd-speed');
+        ui.live = el('div', 'wd-sr'); ui.live.setAttribute('aria-live', 'polite'); root.appendChild(ui.live);
         ui.ban.setAttribute('aria-live', 'polite'); ui.hint.setAttribute('role', 'status');
         [ui.speed, ui.chase, ui.board, ui.pw, ui.hint, ui.ban, ui.flash].forEach(e => root.appendChild(e));
         liveHud(false);
@@ -1430,7 +1470,7 @@
     }
     function board() {
         const e = ui.board; if (!e) return; const w = S.word;
-        if (!w) { e.className = 'wd-board wait'; e.innerHTML = '<div class="wd-sign"><span class="em">🚉</span><span class="tx"><small>Next word</small><b>Get ready…</b></span></div>'; return; }
+        if (!w) { e.className = 'wd-board wait'; e.innerHTML = '<div class="wd-sign"><span class="em ic">' + svi('train') + '</span><span class="tx"><small>Next word</small><b>Get ready…</b></span></div>'; return; }
         e.className = 'wd-board'; const n = w.en.length;
         e.innerHTML = `<div class="wd-sign"><span class="em">${w.em}</span><span class="tx"><small>Spell in English</small><b>${esc(uzOf(w))}</b></span><button class="wd-ib" data-a="say" aria-label="Hear the word again">${ICO.say}</button><button class="wd-ib" data-a="skip" aria-label="Skip this word">${ICO.skip}</button></div>` +
             `<div class="wd-chips n${n}">${[...w.en].map((c, i) => `<b class="wd-chip ${i < S.got ? 'ok' : i === S.got ? 'nx' : ''}">${i < S.got ? c : ''}</b>`).join('')}</div>`;
@@ -1461,7 +1501,7 @@
         if (pop && !G3.REDUCED) ui.mx.animate([{ transform: 'scale(1.5)' }, { transform: 'scale(1)' }], { duration: 420, easing: G3.M.e.bounce });
     }
     function banner(w, perfect) {
-        const e = ui.ban; e.innerHTML = `<span class="em">${w.em}</span><span><b>${esc(w.en)}</b><small>${esc(uzOf(w))}${perfect ? ' · perfect' : ''}</small></span><em>×${S.mult}</em>`;
+        const e = ui.ban; e.innerHTML = `<span class="em">${w.em}</span><span><b>${[...w.en].map((c, i) => `<i style="animation-delay:${120 + i * 55}ms">${esc(c)}</i>`).join('')}</b><small>${esc(uzOf(w))}${perfect ? ' · perfect' : ''}</small></span><em>×${S.mult}</em>`;
         e.className = 'wd-ban'; void e.offsetWidth; e.className = 'wd-ban on'; clearTimeout(e._t); e._t = setTimeout(() => { e.className = 'wd-ban'; }, 2100);
         clearTimeout(e._f); e._f = setTimeout(() => { if (root && e.classList.contains('on')) flyTo(e.querySelector('em'), ui.mx, '×' + S.mult, 'mx'); }, 900);
     }
@@ -1475,7 +1515,7 @@
         hudAcc += dt; if (hudAcc < .1) return; hudAcc = 0;
         const sc = Math.floor(S.score); if (sc !== ui.hs) { ui.hs = sc; ui.sc.textContent = NF(sc); }
         let sig = ''; for (const k in POW) if (S.pow[k] > 0) sig += k;
-        if (sig !== ui.pwSig) { ui.pwSig = sig; ui.pw.innerHTML = Object.keys(POW).filter(k => S.pow[k] > 0).map(k => `<div style="--c:${POW[k].col}"><i>${POW[k].ic === '2×' ? '💰' : POW[k].ic}</i><u><s data-k="${k}"></s></u></div>`).join(''); ui.pwS = ui.pw.querySelectorAll('s'); xHud(); }
+        if (sig !== ui.pwSig) { ui.pwSig = sig; ui.pw.innerHTML = Object.keys(POW).filter(k => S.pow[k] > 0).map(k => `<div style="--c:${POW[k].col}"><i style="color:${POW[k].col}">${svi(BIC[k])}</i><u><s data-k="${k}"></s></u></div>`).join(''); ui.pwS = ui.pw.querySelectorAll('s'); xHud(); }
         if (ui.pwS) ui.pwS.forEach(s => { const k = s.dataset.k; s.style.transform = `scaleX(${clamp(S.pow[k] / (S.powMax[k] || 1), 0, 1).toFixed(3)})`; });
         ui.speed.classList.toggle('on', (S.mode === 'play' && S.speed > 25) || (S.pow.jump > 0 && S.air));
         ui.chase.classList.toggle('on', S.chase > 0 && S.mode === 'play' && S.stum > 0);
@@ -1484,26 +1524,26 @@
     /* =====================================================================
        Panels (menu, shop, missions, how to play, second chance, results)
        ===================================================================== */
-    let sheet = null;
+    let sheet = null, kbd = false;
     function panel(html, cls) {
         hidePanel(true); const s = el('div', 'wd-sheet' + (cls ? ' ' + cls : '')), c = el('div', 'wd-card', html); c.setAttribute('role', 'dialog'); c.setAttribute('aria-modal', 'true');
         s.appendChild(c); root.appendChild(s); sheet = s;
-        requestAnimationFrame(() => requestAnimationFrame(() => { if (!s.isConnected) return; s.classList.add('on'); const f = c.querySelector('button.pri, button'); if (f) setTimeout(() => { try { f.focus({ preventScroll: true }); } catch (e) { } }, 280); }));
+        requestAnimationFrame(() => requestAnimationFrame(() => { if (!s.isConnected) return; s.classList.add('on'); const h = c.querySelector('h2'), f = kbd ? c.querySelector('button.pri, button') : h; if (h) h.tabIndex = -1; if (f) setTimeout(() => { try { f.focus({ preventScroll: true }); } catch (e) { } }, 280); }));
         return c;
     }
     function hidePanel(now) { const s = sheet; sheet = null; if (!s) return; if (now) { s.remove(); return; } s.classList.remove('on'); setTimeout(() => s.remove(), 240); }
     function menuEl() {
         if (ui.menu) ui.menu.remove();
         const d = Dd(), ms = msList(), nd = ms.filter(m => m.done).length, own2 = BOOSTS.filter(b => d.inv[b.id] > 0), C = 2 * Math.PI * 17;
-        const m = el('div', 'wd-menu', `<div class="wd-tp"><div class="wd-mt"><button class="wd-lv" data-a="missions" aria-label="Missions and level"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" class="bg"/><circle cx="20" cy="20" r="17" class="fg" style="stroke-dasharray:${(C * nd / 3).toFixed(1)} ${C.toFixed(1)}"/><text x="20" y="25">${d.lvl + 1}</text></svg><span><small>Level ${d.lvl + 1} · ${nd}/3 missions</small><b>Best ${NF(d.best)}</b></span></button><div class="wd-bank" aria-label="Coins"><span class="cn"></span>${NF(d.bank)}</div></div><div class="wd-logo"><h1>Word<br>Dash</h1><div class="ln"><i style="background:#e5383b"></i><i style="background:#ffc62e"></i><i style="background:#1fa463"></i><i style="background:#2d7ff9"></i></div><p>Metro rush · spell words on the run</p></div></div>
-            <div class="wd-mb">${own2.length ? `<div class="wd-load" aria-label="Boosts for the next run">${own2.map(b => `<button class="${d.use[b.id] !== false ? 'on' : ''}" data-a="tog:${b.id}" aria-label="${esc(b.n)}" aria-pressed="${d.use[b.id] !== false}">${b.ic}<em>${d.inv[b.id]}</em></button>`).join('')}</div>` : ''}
+        const m = el('div', 'wd-menu', `<div class="wd-tp"><div class="wd-mt"><button class="wd-lv" data-a="missions" aria-label="Missions and level"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" class="bg"/><circle cx="20" cy="20" r="17" class="fg" style="stroke-dasharray:${(C * nd / 3).toFixed(1)} ${C.toFixed(1)}"/><text x="20" y="25">${d.lvl + 1}</text></svg><span><small>Level ${d.lvl + 1} · ${nd}/3 missions</small><b>Best ${NF(d.best)}</b></span></button><div class="wd-bank" aria-label="Coins"><span class="cn"></span>${NF(d.bank)}</div></div><div class="wd-logo"><h1>Word<br>Dash</h1><div class="ln"><svg viewBox="0 0 190 16" aria-hidden="true">${Array.from({ length: 16 }, (_, i) => `<rect x="${3 + i * 11.6}" y="2" width="6" height="12" rx="1.5" fill="#7a3a14"/>`).join('')}<rect x="0" y="3.5" width="190" height="3" rx="1.5" fill="#ffd27a"/><rect x="0" y="9.5" width="190" height="3" rx="1.5" fill="#ffb25b"/></svg></div><p>Metro rush · spell words on the run</p></div></div>
+            <div class="wd-mb">${own2.length ? `<div class="wd-load" aria-label="Boosts for the next run">${own2.map(b => `<button class="${d.use[b.id] !== false ? 'on' : ''}" data-a="tog:${b.id}" aria-label="${esc(b.n)}" aria-pressed="${d.use[b.id] !== false}">${svi(BIC[b.id])}<em>${d.inv[b.id]}</em></button>`).join('')}</div>` : ''}
                 <button class="g3-btn pri wd-play" data-a="start">Tap to run</button>
                 <div class="wd-dock"><button data-a="shop:2">${ICO.bot}<span>Runners</span></button><button data-a="missions">${ICO.target}<span>Missions</span><u>${nd}/3</u></button><button data-a="shop:0">${ICO.cart}<span>Shop</span></button><button data-a="how">${ICO.help}<span>How to play</span></button></div></div>`);
         root.appendChild(m); ui.menu = m; requestAnimationFrame(() => m.classList.add('on'));
     }
     function msHtml(list) {
         const d = Dd();
-        return `<div class="wd-ms">${list.map(m => `<div class="${m.done ? 'ok' : ''}"><i>${m.done ? '✓' : '🎯'}</i><span><b>${esc(m.n.replace('{t}', NF(m.t)))}</b><div class="g3-bar" style="--p:${clamp(m.p / m.t, 0, 1).toFixed(3)}"><i></i></div><small>${m.done ? 'Done' : `${NF(Math.min(m.p, m.t))} / ${NF(m.t)}`}${m.run ? ' · in one run' : ''}</small></span><em>+${mRew(d.lvl)} 🪙</em></div>`).join('')}</div>`;
+        return `<div class="wd-ms">${list.map(m => `<div class="${m.done ? 'ok' : ''}"><i>${m.done ? svi('check') : svi('target')}</i><span><b>${esc(m.n.replace('{t}', NF(m.t)))}</b><div class="g3-bar" style="--p:${clamp(m.p / m.t, 0, 1).toFixed(3)}"><i></i></div><small>${m.done ? 'Done' : `${NF(Math.min(m.p, m.t))} / ${NF(m.t)}`}${m.run ? ' · in one run' : ''}</small></span><em>+${mRew(d.lvl)} ${CNI}</em></div>`).join('')}</div>`;
     }
     function missions() {
         S.mode = 'shop'; const d = Dd();
@@ -1512,21 +1552,21 @@
     function how() {
         S.mode = 'shop';
         panel(`<h2>How to play</h2><div class="wd-how">
-            <div><i>⇆</i><span><b>Swipe left or right</b>Change track. Don't run into a train.</span></div>
-            <div><i>⇡</i><span><b>Swipe up</b>Jump over low hurdles.</span></div>
-            <div><i>⇣</i><span><b>Swipe down</b>Roll under high barriers. In the air it pulls you down fast.</span></div>
-            <div><i>🔤</i><span><b>Spell the word</b>You hear a word and see it in Uzbek. Grab its English letters in the right order. Each finished word adds +1 to your multiplier.</span></div>
-            <div><i>🚆</i><span><b>Ramps</b>Run up a ramp to ride along the train roofs.</span></div>
-            <div><i>🎁</i><span><b>Mystery boxes</b>Coin magnet, super jump, 2× score or a shield.</span></div>
-            <div><i>🛸</i><span><b>Patrol drone</b>Bump into the side of a train and the drone comes close. Bump again quickly and it catches you.</span></div>
-            <div><i>💚</i><span><b>Second chance</b>After a crash, pick the right English word to keep running.</span></div></div>
+            <div><i>${svi('swap')}</i><span><b>Swipe left or right</b>Change track. Don't run into a train.</span></div>
+            <div><i>${svi('jump')}</i><span><b>Swipe up</b>Jump over low hurdles.</span></div>
+            <div><i style="transform:scaleY(-1)">${svi('jump')}</i><span><b>Swipe down</b>Roll under high barriers. In the air it pulls you down fast.</span></div>
+            <div><i>${svi('letters')}</i><span><b>Spell the word</b>You hear a word and see it in Uzbek. Grab its English letters in the right order. Each finished word adds +1 to your multiplier.</span></div>
+            <div><i>${svi('train')}</i><span><b>Ramps</b>Run up a ramp to ride along the train roofs.</span></div>
+            <div><i>${svi('gift')}</i><span><b>Mystery boxes</b>Coin magnet, super jump, 2× score or a shield.</span></div>
+            <div><i>${svi('drone')}</i><span><b>Patrol drone</b>Bump into the side of a train and the drone comes close. Bump again quickly and it catches you.</span></div>
+            <div><i>${svi('heart')}</i><span><b>Second chance</b>After a crash, pick the right English word to keep running.</span></div></div>
             <p class="wd-fine">Keyboard: arrow keys or W A S D, Space to jump, P to pause.</p><div class="g3-row"><button class="g3-btn pri" data-a="back">Back</button></div>`);
     }
     let shopTab = 0;
     function shopItems(tab) {
         const d = Dd();
-        if (tab === 0) return BOOSTS.map(b => ({ id: b.id, kind: 'use', ic: b.ic, n: b.n, d: b.d, p: b.p, max: b.max }));
-        if (tab === 1) return Object.keys(POW).map(k => { const lv = d.up[k] || 0; return { id: 'up_' + k, k, kind: 'now', ic: POW[k].ic === '2×' ? '💰' : POW[k].ic, n: `${POW[k].n} · ${lv}/5`, d: lv >= 5 ? `${dur(k)} s · top level` : `${dur(k)} s → ${dur(k) + POW[k].step} s`, p: lv >= 5 ? 0 : UPC[lv], lock: lv >= 5 }; });
+        if (tab === 0) return BOOSTS.map(b => ({ id: b.id, kind: 'use', ic: svi(BIC[b.id]), n: b.n, d: b.d, p: b.p, max: b.max }));
+        if (tab === 1) return Object.keys(POW).map(k => { const lv = d.up[k] || 0; return { id: 'up_' + k, k, kind: 'now', ic: svi(BIC[k]), n: `${POW[k].n} · ${lv}/5`, d: lv >= 5 ? `${dur(k)} s · top level` : `${dur(k)} s → ${dur(k) + POW[k].step} s`, p: lv >= 5 ? 0 : UPC[lv], lock: lv >= 5 }; });
         return SKINS.map(x => { const u = PORT[x.id], bg = u ? `center/cover url(${u})` : x.kind === 'boy' ? 'linear-gradient(160deg,#f0c39d,#1c1e22 55%,#28477c)' : `linear-gradient(160deg,${SK[x.sk].armor},${SK[x.sk].dark} 70%,${SK[x.sk].glow})`; return { id: x.id, kind: 'look', ic: u ? '' : x.kind === 'boy' ? '🧑' : '🤖', bg, n: x.n, d: x.d, p: x.price, pic: !!u }; });
     }
     /* runner portraits: each rig is rendered once into a corner of the canvas and copied out (cached until close) */
@@ -1555,37 +1595,37 @@
         const NOTE = ['Boosts switch on at the start of your next run.', 'Power-ups from mystery boxes last longer.', 'Tap a runner you own to play as them.'];
         const card = it => {
             const have = (d.inv || {})[it.id] || 0, own2 = it.kind === 'look' && (!it.p || d.skins.indexOf(it.id) >= 0), on = it.kind === 'look' && d.skin === it.id;
-            const price = it.p ? `🪙 ${NF(it.p)}` : 'Free', tag = it.kind === 'look' ? (on ? '✓ Using' : own2 ? 'Use' : price) : it.lock ? 'Max' : price;
+            const price = it.p ? `${CNI}${NF(it.p)}` : 'Free', tag = it.kind === 'look' ? (on ? '✓ Using' : own2 ? 'Use' : price) : it.lock ? 'Max' : price;
             return `<button class="wd-it ${on ? 'on' : ''} ${!own2 && !on && it.p > coins ? 'poor' : ''} ${it.lock ? 'lock' : ''}" data-a="buy:${it.id}"><i class="${it.pic ? 'pic' : ''}" style="${it.bg ? 'background:' + it.bg : ''}">${it.ic}</i><b>${esc(it.n)}</b><small>${esc(it.d || '')}</small><em>${tag}</em>${it.kind === 'use' ? `<u class="${have ? '' : 'z'}">×${have}</u>` : ''}</button>`;
         };
         const keep = sheet && sheet.querySelector('.wd-card') && sheet.dataset.k === 'shop' ? sheet.querySelector('.wd-card').scrollTop : 0;
         const c = panel(`<h2>Metro shop</h2><div class="wd-bal"><div class="wd-bank"><span class="cn"></span>${NF(coins)}</div></div>
-            <button class="wd-gift ${giftOk ? '' : 'off'}" data-a="gift"><span class="g">🎁</span><span><b>${giftOk ? 'Free daily gift' : 'Gift collected today'}</b><small>${giftOk ? 'Tap to open: +60 coins' : 'Come back tomorrow for a new gift'}</small></span>${giftOk ? '<em>OPEN</em>' : ''}</button>
-            <div class="wd-seg" role="tablist">${['⚡ Boosts', '⬆ Upgrades', '🤖 Runners'].map((n, i) => `<button role="tab" aria-selected="${i === shopTab}" class="${i === shopTab ? 'on' : ''}" data-a="tab:${i}">${n}</button>`).join('')}</div>
+            <button class="wd-gift ${giftOk ? '' : 'off'}" data-a="gift"><span class="g">${svi('gift')}</span><span><b>${giftOk ? 'Free daily gift' : 'Gift collected today'}</b><small>${giftOk ? 'Tap to open: +60 coins' : 'Come back tomorrow for a new gift'}</small></span>${giftOk ? '<em>OPEN</em>' : ''}</button>
+            <div class="wd-seg" role="tablist">${[svi('bolt') + 'Boosts', svi('up') + 'Upgrades', ICO.bot.replace('<svg', '<svg class="wd-svi"') + 'Runners'].map((n, i) => `<button role="tab" aria-selected="${i === shopTab}" class="${i === shopTab ? 'on' : ''}" data-a="tab:${i}">${n}</button>`).join('')}</div>
             <p class="wd-note">${NOTE[shopTab]}</p><div class="wd-grid">${shopItems(shopTab).map(card).join('')}</div>
             <p class="wd-note">Earn coins on the tracks, from finished words, mystery boxes and missions.</p><div class="g3-row"><button class="g3-btn pri" data-a="back">Back</button></div>`);
         sheet.dataset.k = 'shop'; sheet.classList.add('on'); c.scrollTop = keep;
     }
     function shopAct(id) {
         const d = Dd(), it = [0, 1, 2].reduce((a, t) => a || shopItems(t).find(x => x.id === id), null); if (!it) return;
-        const coins = d.bank || 0, need = n => { G3.sfx.bad(); G3.ui.toast(root, `You need 🪙 ${n - coins} more`); };
+        const coins = d.bank || 0, need = n => { G3.sfx.bad(); toast(`You need 🪙 ${n - coins} more`); };
         if (it.kind === 'look') {
             const own2 = !it.p || d.skins.indexOf(it.id) >= 0;
             if (own2) { if (d.skin === it.id) return; G3.sfx.tap(); }
-            else { if (coins < it.p) return need(it.p); d.bank = coins - it.p; d.skins.push(it.id); G3.sfx.win(); G3.ui.toast(root, `🎉 ${it.n} unlocked!`); }
+            else { if (coins < it.p) return need(it.p); d.bank = coins - it.p; d.skins.push(it.id); G3.sfx.win(); toast(`🎉 ${it.n} unlocked!`); }
             d.skin = it.id; save(); reskin(); RN.sq.x = 1.25; S.waveT = 1.6;
         } else if (it.kind === 'now') {
-            if (it.lock) { G3.sfx.tap(); G3.ui.toast(root, 'This upgrade is at the top level'); return; }
-            if (coins < it.p) return need(it.p); d.bank = coins - it.p; G3.sfx.coin(); d.up[it.k] = (d.up[it.k] || 0) + 1; G3.ui.toast(root, `${it.ic} Upgraded to ${dur(it.k)} s`, 1400);
+            if (it.lock) { G3.sfx.tap(); toast('This upgrade is at the top level'); return; }
+            if (coins < it.p) return need(it.p); d.bank = coins - it.p; G3.sfx.coin(); d.up[it.k] = (d.up[it.k] || 0) + 1; toast(`Upgraded to ${dur(it.k)} s`, 1400);
         } else {
-            const have = d.inv[it.id] || 0; if (it.max && have >= it.max) { G3.sfx.tap(); G3.ui.toast(root, `You can hold up to ${it.max}`); return; }
-            if (coins < it.p) return need(it.p); d.bank = coins - it.p; d.inv[it.id] = have + 1; G3.sfx.coin(); G3.ui.toast(root, `${it.ic} ${it.n} +1`, 1200);
+            const have = d.inv[it.id] || 0; if (it.max && have >= it.max) { G3.sfx.tap(); toast(`You can hold up to ${it.max}`); return; }
+            if (coins < it.p) return need(it.p); d.bank = coins - it.p; d.inv[it.id] = have + 1; G3.sfx.coin(); toast(`${it.n} +1`, 1200);
         }
         save(); shop();
     }
     function gift() {
-        const d = Dd(), t = dayKey(); if (d.gift === t) { G3.sfx.tap(); G3.ui.toast(root, 'Your next gift is ready tomorrow 🎁'); return; }
-        d.gift = t; d.bank = (d.bank || 0) + 60; G3.sfx.win(); G3.ui.toast(root, '🎁 +60 coins!'); try { G3.fx.confetti(st, { x: 0, y: 2.2, z: 0 }, { n: 80 }); } catch (e) { } save(); shop();
+        const d = Dd(), t = dayKey(); if (d.gift === t) { G3.sfx.tap(); toast('Your next gift is ready tomorrow 🎁'); return; }
+        d.gift = t; d.bank = (d.bank || 0) + 60; G3.sfx.win(); toast('🎁 +60 coins!'); try { G3.fx.confetti(st, { x: 0, y: 2.2, z: 0 }, { n: 80 }); } catch (e) { } save(); shop();
     }
 
     /* =====================================================================
@@ -1612,8 +1652,8 @@
             pow: { magnet: 0, jump: 0, x2: 0, shield: 0 }, powMax: {}, inv: 0, chase: 2.4, stum: 0, slowT: 0, hitT: 0, ts: 1, saves: 1, savedN: 0, msNew: 0, lens: 0, lensOn: false, dive: false, rollQ: false, flip: 0, airT: 0, won: false, crashT: 0,
             stats: { jump: 0, roll: 0, roof: 0, coins: 0, power: 0 }, early: !d.tut || d.lvl < 1, missAt: 0, dip: 0, tut: !d.tut, tutQ: null, tutHold: null, tutLet: 0, ground: 0, roofAcc: 0, paused: false, fovKick: 3
         });
-        const on = []; BOOSTS.forEach(b => { if (d.inv[b.id] > 0 && d.use[b.id] !== false) { d.inv[b.id]--; on.push(b.ic); if (b.id === 'shield') pw('shield', true); if (b.id === 'magnet') pw('magnet', true); if (b.id === 'x2') { S.pow.x2 = S.powMax.x2 = 30; } if (b.id === 'heart') S.saves++; if (b.id === 'glass') S.lens = 3; } });
-        if (on.length) { save(); setTimeout(() => { if (root) G3.ui.toast(root, 'Boosts on: ' + on.join(' '), 1800); }, 300); }
+        const on = []; BOOSTS.forEach(b => { if (d.inv[b.id] > 0 && d.use[b.id] !== false) { d.inv[b.id]--; on.push(b.n); if (b.id === 'shield') pw('shield', true); if (b.id === 'magnet') pw('magnet', true); if (b.id === 'x2') { S.pow.x2 = S.powMax.x2 = 30; } if (b.id === 'heart') S.saves++; if (b.id === 'glass') S.lens = 3; } });
+        if (on.length) { save(); setTimeout(() => { if (root) toast('Boosts on: ' + on.join(', '), 1800); }, 300); }
         if (S.tut) { S.tutQ = [{ k: 'hurdle', d: 44 }, { k: 'bar', d: 84 }, { k: 'side', d: 124 }]; S.nextRow = 44; }
         liveHud(true); board(); xHud(); G3.sfx.whoosh();
         if (!S.tut) { hint('Swipe ← → to switch · ↑ jump · ↓ roll', 'none'); setTimeout(() => { if (S.mode === 'play' && !S.tutHold) hint(''); }, 2600); }
@@ -1621,12 +1661,12 @@
     }
     function pw(k, quiet) {
         const t = dur(k); S.pow[k] = t; S.powMax[k] = t;
-        if (!quiet) { S.stats.power++; mev('power', 1); G3.sfx.ok(); G3.ui.toast(root, `${POW[k].ic === '2×' ? '💰' : POW[k].ic} ${POW[k].n}!`, 1300); S.fovKick = Math.max(S.fovKick, 4); }
+        if (!quiet) { S.stats.power++; mev('power', 1); G3.sfx.ok(); toast(`${POW[k].n}!`, 1300); S.fovKick = Math.max(S.fovKick, 4); }
         xHud(k === 'x2');
     }
     function hit(o) {
         if (S.inv > 0 || S.mode !== 'play') return;
-        if (S.pow.shield > 0) { S.pow.shield = 0; S.inv = 1.4; st.shake(.35); G3.sfx.thud(); o.ghost = true; emit(S.x, S.y + 1.2, 0, 0x9cc8ff, 40, 7, 1, .7); G3.ui.toast(root, '🛡️ Your shield saved you!', 1400); return; }
+        if (S.pow.shield > 0) { S.pow.shield = 0; S.inv = 1.4; st.shake(.35); G3.sfx.thud(); o.ghost = true; emit(S.x, S.y + 1.2, 0, 0x9cc8ff, 40, 7, 1, .7); toast('🛡️ Your shield saved you!', 1400); return; }
         crash();
     }
     function stumble() {
@@ -1665,13 +1705,15 @@
         points(Math.round(score / 40) + S.spelled * 5, `Word Dash · ${score} XP · ${S.spelled} word${S.spelled === 1 ? '' : 's'} spelled`); save();
         const stars = S.spelled >= 6 ? 3 : S.spelled >= 3 ? 2 : S.spelled >= 1 ? 1 : 0, ws = m => m === 0 ? 3 : m === 1 ? 2 : 1;
         const canShare = (W.KGX && typeof KGX.share === 'function') || !!navigator.share;
-        const c = panel(`<div class="g3-stars">${[0, 1, 2].map(() => '<i></i>').join('')}</div><h2>${best ? 'New best!' : 'Run over'}</h2>
+        const nextS = stars >= 3 ? 'Top run: 3 stars!' : `Spell ${[1, 3, 6][stars]} word${[1, 3, 6][stars] === 1 ? '' : 's'} in a run for ${stars + 1} star${stars ? 's' : ''}`;
+        const c = panel(`<div class="wd-scr"><div class="g3-stars" role="img" aria-label="${stars} of 3 stars">${[0, 1, 2].map(() => '<i></i>').join('')}</div><h2>${best ? 'New best!' : stars >= 2 ? 'Great run!' : 'Run over'}</h2><p class="wd-why">${nextS}</p>
             <div class="wd-big" data-v="${score}">0</div><div class="wd-sub2">Best ${NF(d.best)} · multiplier ×${S.mult}</div>
             <div class="g3-stats"><div><b>${NF(dist)} m</b><span>Distance</span></div><div><b>+${S.coins}</b><span>Coins</span></div><div><b>${S.spelled}</b><span>Words</span></div></div>
             ${S.doneW.length ? `<div class="wd-wl">${S.doneW.map(x => `<div><span class="em">${x.w.em}</span><b>${esc(x.w.en.toLowerCase())}</b><small>${esc(uzOf(x.w))}</small><i>${'★'.repeat(ws(x.miss))}<s>${'★'.repeat(3 - ws(x.miss))}</s></i></div>`).join('')}</div>` : ''}
-            <div class="wd-lab">Missions · level ${d.lvl + 1}</div>${msHtml(msList())}
+            <div class="wd-lab">Missions · level ${d.lvl + 1}</div>${msHtml(msList())}</div>
             <div class="g3-row"><button class="g3-btn pri" data-a="again">Run again</button>${canShare ? '<button class="g3-btn ghost" data-a="share">Share</button>' : ''}<button class="g3-btn ghost" data-a="menu">Menu</button></div>`, 'wd-end');
-        c.querySelectorAll('.g3-stars i').forEach((s2, i) => { if (i < stars) setTimeout(() => { if (!s2.isConnected) return; s2.classList.add('on'); G3.sfx.coin(); G3.buzz(12); }, 420 + i * 260); });
+        c.querySelectorAll('.wd-scr .g3-stars i').length;
+        c.querySelectorAll('.wd-scr .g3-stars i').forEach((s2, i) => { if (i < stars) setTimeout(() => { if (!s2.isConnected) return; s2.classList.add('on'); G3.sfx.coin(); G3.buzz(12); }, 420 + i * 260); });
         const big = c.querySelector('.wd-big'), t0 = performance.now(), D2 = G3.REDUCED ? 1 : 1100;
         const cnt = () => { if (!big.isConnected) return; const p = Math.min(1, (performance.now() - t0) / D2), e = 1 - Math.pow(1 - p, 3); big.textContent = NF(Math.round(score * e)); if (p < 1) requestAnimationFrame(cnt); else if (best) big.classList.add('best'); };
         requestAnimationFrame(cnt);
@@ -1689,7 +1731,7 @@
     function resume() { if (!S.paused) return; hidePanel(); S.paused = false; S.ts = S.tutHold ? .04 : 1; G3.sfx.whoosh(); if (S.tutHold) hint(S.tutHold === 'hurdle' ? 'Swipe up to jump' : S.tutHold === 'bar' ? 'Swipe down to roll' : 'Swipe left to change track', S.tutHold === 'hurdle' ? 'up' : S.tutHold === 'bar' ? 'down' : 'left'); }
     function skip() {
         if (!S.word || (S.mode !== 'play' && S.mode !== 'intro')) return; G3.sfx.tap(); const w = S.word; S.mult = 1; xHud(true);
-        G3.ui.toast(root, 'Skipped: ' + w.en + ' = ' + uzOf(w)); S.word = null; S.need = false; retarget(true); board(); clearTimeout(S.wT);
+        toast('Skipped: ' + w.en + ' = ' + uzOf(w)); S.word = null; S.need = false; retarget(true); board(); clearTimeout(S.wT);
         S.wT = setTimeout(() => { if (S.mode === 'play' || S.mode === 'intro') nextWord(); }, 1100);
     }
 
@@ -1714,10 +1756,10 @@
     function tutGo() { S.tutHold = null; S.ts = 1; hint(''); }
     let sw = null;
     const uiHit = e => e.target && e.target.closest && e.target.closest('button,.wd-card,.wd-sheet,a,input');
-    function onDown(e) { if (uiHit(e)) return; G3.sfx.unlock(); sw = { x: e.clientX, y: e.clientY, t: performance.now(), used: false }; if ((S.mode === 'menu') && !(S.waveT > 0)) { S.waveT = 1.6; G3.sfx.pop(); if (RN) { RN.sq.x = 1.15; } } }
+    function onDown(e) { kbd = false; if (uiHit(e)) return; G3.sfx.unlock(); sw = { x: e.clientX, y: e.clientY, t: performance.now(), used: false }; if ((S.mode === 'menu') && !(S.waveT > 0)) { S.waveT = 1.6; G3.sfx.pop(); if (RN) { RN.sq.x = 1.15; } } }
     function onMove(e) { const s = sw; if (!s || s.used) return; const dx = e.clientX - s.x, dy = e.clientY - s.y; if (Math.max(Math.abs(dx), Math.abs(dy)) < 26) return; s.used = true; if (Math.abs(dx) > Math.abs(dy)) move(dx > 0 ? 1 : -1); else if (dy < 0) jump(); else roll(); }
     function onUp(e) { const s = sw; sw = null; if (!s || s.used || S.mode !== 'play' || S.paused) return; if (performance.now() - s.t > 400) return; const w = st.w; const x = e.clientX - root.getBoundingClientRect().left; if (x < w * .33) move(-1); else if (x > w * .67) move(1); else jump(); }
-    function onKey(e) {
+    function onKey(e) { if (e.key === 'Tab' || e.key === 'Enter') kbd = true;
         if (!root) return; const k = e.key;
         if (k === 'Escape') {
             e.preventDefault();
@@ -1820,7 +1862,7 @@
         if (root) return;
         if (!G3.glOk()) { if (typeof W.kgOpen === 'function') W.kgOpen('dash'); return; }
         css(); G3.ui.css();
-        root = G3.ui.root('g3-dash', { label: 'Word Dash', a: '#ff8a3d', b: '#e8541a', c: '#ffd166' });
+        root = G3.ui.root('g3-dash', { label: 'Word Dash', a: '#b84a0a', b: '#933800', c: '#ffd166' });
         const stopL = G3.ui.loading(root);
         prevPause = W.__spPause; W.__spPause = true;
         try { history.pushState({ g3: 'dash' }, ''); pushed = true; } catch (e) { pushed = false; }
