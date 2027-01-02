@@ -103,6 +103,39 @@
         }
     ];
     const GM = {}; G.forEach((g) => { GM[g.id] = g; });
+
+    /* ---------- Games 2.0: the 3D versions, loaded on demand (map of file hashes in app.html #g3-map) ---------- */
+    const G3MAP = (() => { try { const e = D.getElementById('g3-map'); return e ? JSON.parse(e.textContent) : null; } catch (e) { return null; } })();
+    const G3_IDS = { balloon: 1, listen: 1, math: 1, dash: 1, typer: 1, swipe: 1, voyage: 1 };
+    let G3K = null; const G3F = {};
+    function g3gl() { try { if (LS_('g3_off') === '1') return false; const c = D.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } }
+    function LS_(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+    function g3js(src, id, three) {
+        return new Promise((res, rej) => {
+            const s = D.createElement('script'); s.src = src; s.async = true; if (id) s.id = id; if (three) s.setAttribute('data-three', three);
+            s.onload = () => res(); s.onerror = () => { s.remove(); rej(new Error('load ' + src)); }; D.head.appendChild(s);
+        });
+    }
+    function g3get(id) {
+        if (!G3MAP || !G3MAP.kit || !G3MAP[id] || !g3gl()) return Promise.reject(new Error('no 3d'));
+        if (!G3K) G3K = (W.G3 ? Promise.resolve() : g3js('js/g3-kit.js?v=' + G3MAP.kit, 'g3-kit', G3MAP.three)).catch((e) => { G3K = null; throw e; });
+        return G3K.then(() => G3F[id] || (G3F[id] = g3js('js/g3-' + id + '.js?v=' + G3MAP[id]).catch((e) => { delete G3F[id]; throw e; })));
+    }
+    W.LRG3 = { get: g3get, ids: G3_IDS };
+    Object.keys(G3_IDS).forEach((id) => {
+        const g = GM[id], old = g.run, oldRoot = g.root;
+        g.root = '#g3-' + id + ', ' + oldRoot;
+        g.run = () => {
+            const fall = () => { if (!RUN || RUN.id !== id) return; RUN.g3 = false; bk(true); try { old(); } catch (e) { toast('The game is still loading. Try again in a moment.'); back2(); } };
+            g3get(id).then(() => {
+                if (!RUN || RUN.id !== id) return;
+                const x = W.G3G && W.G3G[id]; if (!x) { fall(); return; }
+                RUN.g3 = true;
+                Promise.resolve().then(() => x.open()).catch((e) => { console.error(e); fall(); });
+            }, fall);
+        };
+    });
+    { const gx = GM.galaxy, old = gx.run; gx.run = () => { const go = () => { if (RUN && RUN.id === 'galaxy') old(); }; g3get('galaxy').then(go, go); }; }
     const CATS = [['all', 'All', 'fa-border-all'], ['kids', 'Kids', 'fa-child-reaching'], ['listening', 'Listening', 'fa-headphones'], ['spelling', 'Spelling', 'fa-spell-check'],
         ['grammar', 'Grammar', 'fa-pen-nib'], ['quiz', 'Quiz', 'fa-circle-question'], ['action', 'Action', 'fa-bolt'], ['puzzle', 'Puzzle', 'fa-puzzle-piece'],
         ['maths', 'Maths', 'fa-calculator'], ['strategy', 'Strategy', 'fa-chess-knight'], ['party', 'With friends', 'fa-user-group'], ['reading', 'Reading', 'fa-book-open']];
@@ -347,10 +380,10 @@
         const g = GM[id]; if (!g || RUN) return;
         buzz(10);
         const s = st(id), t0 = Date.now(); s.n++; s.l = t0; const d = day(t0); if (!(s.d || (s.d = [])).includes(d)) s.d.push(d); if (s.d.length > 60) s.d = s.d.slice(-60); save();
-        if (id === 'chess') { RUN = null; g.run(); chessWatch(); return; }
-        try { g.run(); } catch (e) { s.n--; save(); toast('The game is still loading. Try again in a moment.'); return; }
+        if (id === 'chess') { RUN = null; const go = () => { g.run(); chessWatch(); }; g3get('chess').then(go, go); return; }
         RUN = { id, t0, seen: false, n: 0 };
-        if (BK_IDS[id]) bk(true);
+        try { g.run(); } catch (e) { RUN = null; s.n--; save(); toast('The game is still loading. Try again in a moment.'); return; }
+        if (BK_IDS[id] && !G3_IDS[id]) bk(true);
         if (id === 'galaxy') try { history.pushState({ ga: 1, run: 1 }, ''); } catch (e) { }
         EL && EL.classList.add('away');
         const tick = () => {
@@ -395,7 +428,7 @@
         if (!RUN) { bk(false); return; }
         const id = RUN.id;
         if (id === 'galaxy' && !popped) try { if (history.state && history.state.run) { closedAt = Date.now(); history.back(); } } catch (e) { }
-        try { if (id === 'galaxy') { W.GRX && W.GRX.close(); } else if (W.KGX) { W.KGX.close(); } } catch (e) { }
+        try { if (id === 'galaxy') { W.GRX && W.GRX.close(); } else if (RUN.g3 && W.G3G && W.G3G[id]) { W.G3G[id].close(); } else if (W.KGX) { W.KGX.close(); } else if (id === 'math' && W.LRMG && W.LRMG.close) { W.LRMG.close(); } else if (id === 'listen' && W.LRLF && W.LRLF.close) { W.LRLF.close(); } } catch (e) { }
         setTimeout(() => { if (RUN && RUN.id === id) back2(); }, 450);
     }
     /* chess is a page, not an overlay: show the arrow, and when the player leaves the chess page by any way, open the Arcade again */
