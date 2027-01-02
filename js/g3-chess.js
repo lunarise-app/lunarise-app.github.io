@@ -333,7 +333,7 @@ body.ch3-ui #ch-result .ch-card .pf-btn:not(.primary){background:rgba(255,255,25
         coordMat = new T.MeshBasicMaterial({ transparent: true, depthWrite: false, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -2 });
         { const p = new T.Mesh(new T.PlaneGeometry(2 * OH, 2 * OH), coordMat); p.rotation.x = -Math.PI / 2; p.position.y = .037; p.renderOrder = 2; sc.add(p); }
         // felt trays for captured pieces, in front of each player
-        { const fm = new T.MeshStandardMaterial({ color: 0x3f7d60, roughness: .95 }), rm = new T.MeshPhysicalMaterial({ color: 0x5a3a22, roughness: .45, clearcoat: .5 });
+        { const fm = new T.MeshStandardMaterial({ color: 0x2e634b, roughness: .95 }), rm = new T.MeshPhysicalMaterial({ color: 0x5a3a22, roughness: .45, clearcoat: .5 });
             for (const z of [-TRAY_Z, TRAY_Z]) { const g = new T.Group(); const rimG = new T.Mesh(new T.RoundedBoxGeometry(8.9, .07, .8, 2, .03), rm); rimG.position.set(0, -.385, 0); rimG.receiveShadow = true; if (!lo) g.add(rimG); const f = new T.Mesh(new T.PlaneGeometry(8.7, .64), fm); f.rotation.x = -Math.PI / 2; f.position.set(0, TRAY_Y - .002, 0); f.receiveShadow = true; g.add(f); g.position.z = z; sc.add(g); trayGrp.push(g); } }
         // marks overlay (last move, selection, hint arrow)
         markCv = D.createElement('canvas'); markCv.width = markCv.height = 512; markCtx = markCv.getContext('2d');
@@ -613,7 +613,7 @@ body.ch3-ui #ch-result .ch-card .pf-btn:not(.primary){background:rgba(255,255,25
             if (late) mover.onLand = fire; else fire();
         }
         checkMate(s, mover);
-        if (spotS) { const G = game(); spotS.to(G && G.pos ? (G.pos.side ? -2.2 : 2.2) : 0); }
+        if (spotS) { const G = game(), v = G && G.pos ? (G.pos.side ? -2.2 : 2.2) : 0; if (REDUCED) spotS.set(v); else spotS.to(v); }
         a11ySync(s, anim, prev);
         wake();
     }
@@ -805,7 +805,7 @@ body.ch3-ui #ch-result .ch-card .pf-btn:not(.primary){background:rgba(255,255,25
             sc.add(new T.HemisphereLight(0xfff0dc, 0x2a1c12, 1.1)); const k = new T.DirectionalLight(0xfff0d8, 2.4); k.position.set(-3, 5, 4); sc.add(k); const r = new T.DirectionalLight(0xffffff, 1.2); r.position.set(3, 2, -4); sc.add(r);
             const ty = code & 7, g = new T.Group(), m = new T.Mesh(geos.G[ty], mats[code >> 3 ? 'b' : 'w']); g.add(m); if (geos.DARK[ty]) g.add(new T.Mesh(geos.DARK[ty], mats.dark));
             g.rotation.y = yaw != null ? yaw : ty === 2 ? .2 : 0; sc.add(g);
-            const cam = new T.PerspectiveCamera(26, 1, .1, 50); cam.position.set(0, 1.35, 4.1); cam.lookAt(0, .72, 0);
+            const cam = new T.PerspectiveCamera(28, 1, .1, 50); cam.position.set(0, 1.25, 3.35); cam.lookAt(0, .76, 0);
             const cc = new T.Color(); rd.getClearColor(cc); const ca = rd.getClearAlpha(), prev = rd.getRenderTarget();
             rd.setClearColor(0x000000, 0); rd.setRenderTarget(rt); rd.clear(); rd.render(sc, cam);
             const px = new Uint8Array(N * N * 4); rd.readRenderTargetPixels(rt, 0, 0, N, N, px); rd.setRenderTarget(prev); rd.setClearColor(cc, ca); rt.dispose();

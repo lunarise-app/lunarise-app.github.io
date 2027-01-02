@@ -1991,5 +1991,5 @@
     }
 
     W.G3G = W.G3G || {};
-    W.G3G.dash = { open, close: () => close(false), root: '#g3-dash', _s: S, _words: WL };
+    W.G3G.dash = { open, close: () => close(false), root: '#g3-dash', _s: S, _words: WL, get _st() { return st; } };
 })();

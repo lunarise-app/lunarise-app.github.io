@@ -386,7 +386,7 @@
 .m3-row{display:grid;gap:8px}
 .m3-ops{grid-template-columns:repeat(4,1fr)}
 .m3-tys{display:flex;flex-wrap:wrap;gap:8px}
-.m3-tbs{grid-template-columns:repeat(5,1fr)}
+.m3-tbs{grid-template-columns:repeat(5,minmax(0,1fr))}.m3-tbs .m3-ch{min-width:0;padding-left:4px;padding-right:4px}
 .m3-ch{appearance:none;border:0;font:inherit;color:var(--ink);cursor:pointer;min-height:48px;border-radius:18px;background:#fff;box-shadow:0 1px 0 #fff inset,0 0 0 1.5px rgba(40,80,160,.14),0 4px 0 rgba(40,80,160,.10),0 8px 16px rgba(30,60,130,.08);transition-property:transform,box-shadow,background-color,color;transition-duration:160ms;transition-timing-function:ease-out;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 6px;text-align:center;position:relative}
 .m3-ch:active{transform:translateY(3px) scale(.96)}
 .m3-ch:focus-visible,.m3-play:focus-visible,.m3-node:focus-visible,.m3-mc:focus-visible,.m3-sb:focus-visible{outline:3px solid #1f6fe8;outline-offset:3px}
@@ -714,6 +714,11 @@
             x.save(); x.translate(w / 2, h / 2); x.rotate(-.12); x.lineCap = 'round'; const r = Math.min(w, h) * .36;
             x.lineWidth = 64; x.strokeStyle = '#fff'; x.beginPath(); x.moveTo(-r, -r); x.lineTo(r, r); x.moveTo(r, -r); x.lineTo(-r, r); x.stroke();
             x.lineWidth = 40; x.strokeStyle = '#FF3B4E'; x.stroke(); x.restore();
+        }
+        if (o.ok) { /* green check badge: "this is the one" */
+            const r = Math.min(w, h) * .17, bx = w * .8, by = h * .2; x.save(); x.fillStyle = '#fff'; x.beginPath(); x.arc(bx, by, r + 7, 0, Math.PI * 2); x.fill();
+            x.fillStyle = '#2BD48F'; x.beginPath(); x.arc(bx, by, r, 0, Math.PI * 2); x.fill(); x.lineCap = x.lineJoin = 'round'; x.lineWidth = r * .32; x.strokeStyle = '#fff';
+            x.beginPath(); x.moveTo(bx - r * .5, by + r * .02); x.lineTo(bx - r * .1, by + r * .42); x.lineTo(bx + r * .55, by - r * .38); x.stroke(); x.restore();
         }
     }
     function darker(hex, k) { const n = parseInt(hex.slice(1), 16), r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255; return 'rgb(' + Math.round(r * k) + ',' + Math.round(g * k) + ',' + Math.round(b * k) + ')'; }
@@ -1458,8 +1463,10 @@
     /* the slot's own pop: the filled slot region of the panel is copied to a plane that springs 1 -> 1.35 -> 1 */
     function slotPop() {
         const S = SC; if (!S || !S.slot) return; const sl = S.slot;
-        const rh = Math.max(sl.h + 56, (sl.w + 56) / 1.25), rw = rh * 1.25, x = S.snc.getContext('2d');
-        x.clearRect(0, 0, 320, 256); x.drawImage(S.pc, sl.x - rw / 2, sl.y - rh / 2, rw, rh, 0, 0, 320, 256); S.sntex.needsUpdate = true;
+        /* copy only the rounded answer tile (transparent around it), so neighbouring digits are never chopped */
+        const rw = sl.w + 6, rh = sl.h + 6, x = S.snc.getContext('2d'), rr = Math.min(320, 256) * .2;
+        x.clearRect(0, 0, 320, 256); x.save(); x.beginPath(); if (x.roundRect) x.roundRect(0, 0, 320, 256, rr); else x.rect(0, 0, 320, 256); x.clip();
+        x.drawImage(S.pc, sl.x - rw / 2, sl.y - rh / 2, rw, rh, 0, 0, 320, 256); x.restore(); S.sntex.needsUpdate = true;
         S.snW = rw / PCW * S.pw; S.snH = rh / PCH * S.ph; S.sn.visible = true; S.snS.set(1); S.snS.v = REDUCED ? 0 : 7.5;
     }
     /* the panel swaps puzzles with a fade-and-slide, never an edge-on sliver */
@@ -1791,12 +1798,17 @@
             paintHud();
             if (G.mode === 'surv' || G.tries >= 2) {
                 G.lock = true; G.marks[G.i - 1] = 'miss'; const ok = SC.balloons.find(x => x.st === 'in' && x.v === q.ans && !x.deco);
-                if (ok) { ok.glow = 1; ok.clickable = false; ok.sc.v += 3; }
+                if (ok) { /* teach: the right balloon grows, glows gold, moves to the middle and wears a check; the rest float away */
+                    ok.glow = 1; ok.clickable = false; ok.sc.v += 3; ok.col0 = ok.col;
+                    drawNum(ok.dc, ok.v, darker(ok.col, .5), { pat: Math.max(0, COLS.indexOf(ok.col)), ok: true }); ok.dt.needsUpdate = true;
+                    SC.balloons.filter(x => x !== ok && x.st === 'in' && !x.deco).forEach((x, i) => later(() => sendAway(x), 120 + i * 70));
+                    const f = SC.field; if (f) { const [cx, cy] = f.P((f.l + f.r) / 2, f.t + (f.b - f.t) * .45); ok.x.to(cx); ok.ty = cy; ok.y.to(cy); }
+                    ok.s *= 1.25; ok.sc.x /= 1.25; }
                 later(() => { if (G && G.q === q) { paintPanel(q, { v: q.ans, cls: 'shown' }); slotPop(); } }, 380); sr('Not this one. The answer is ' + (SAYSIGN[q.ans] || q.ans));
                 if (G.mode === 'surv') { G.hearts--; sfx('heart'); paintHud(); say(line('heart', SAYSIGN[q.ans] || q.ans)); }
                 else say(line('reveal', SAYSIGN[q.ans] || q.ans));
-                later(() => { if (ok && ok.st === 'in') { ok.st = 'prepop'; ok.pt = SC.t; } }, 1500);
-                const g = G; later(() => { if (G === g) next(); }, 2800);
+                const g = G; later(() => { if (G === g && ok && ok.st === 'in') { ok.st = 'prepop'; ok.pt = SC.t; } }, 2350);
+                later(() => { if (G === g) next(); }, 2800);
             } else { say(line('no')); sr('Not this one. Try again.'); }
         }
     }
@@ -1947,7 +1959,7 @@
         try { if (D.fonts && D.fonts.load) await Promise.race([Promise.all([D.fonts.load('800 40px Outfit'), D.fonts.load('700 16px "Plus Jakarta Sans"')]), sleep(800)]); } catch (e) { }
         if (!ROOT) { OPENING = false; return; }
         try {
-            STG = G3.stage(ROOT, { fov: FOV, far: 300, exposure: 1, shadows: false, post: true, bloom: { strength: .3, radius: .5, threshold: 1.05 }, vignette: { offset: 1.1, darkness: .95 } });
+            STG = G3.stage(ROOT, { fov: FOV, far: 300, exposure: 1, shadows: false, post: true, bloom: { strength: .3, radius: .5, threshold: 1.05 }, vignette: { offset: 1.1, darkness: .3 } });
             if (STG.T.NeutralToneMapping != null) STG.renderer.toneMapping = STG.T.NeutralToneMapping;
         } catch (e) { fail(); return; }
         if (STG.tier === 'low') ROOT.classList.add('m3-low3');

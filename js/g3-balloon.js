@@ -457,7 +457,7 @@
         b.add(bmesh(bw + 1.4, .1, .06, .02, gold, { p: [0, 1.38, 2.55] })); b.add(bmesh(bw + 1.4, .1, .06, .02, gold, { p: [0, .1, 2.55] }));
         b.add(bmesh(bw + 1.2, 1.4, .1, .03, std({ color: 0x8a5532, roughness: .8 }), { p: [0, .72, .9], cast: false }));
         /* a tin cup of darts on the counter (decor) */
-        const cupX = hw - .2, cup = new T.Group(); cup.position.set(cupX, 1.6, 2.0); b.add(cup);
+        const cupX = hw - .2, cup = new T.Group(); cup.position.set(cupX, 1.6, 2.0); if (st.tier !== 'low') b.add(cup);
         cup.add(mesh(new T.CylinderGeometry(.22, .18, .42, 18, 1, true), std({ color: 0xc8ced8, metalness: .9, roughness: .3, side: T.DoubleSide }), { p: [0, .21, 0] }));
         for (let i = 0; i < 4; i++) { const d = dartMesh(i); d.scale.setScalar(.8); d.position.set(Math.cos(i * 1.7) * .07, .45, Math.sin(i * 1.7) * .07); d.rotation.set(Math.PI + rnd(-.15, .15), 0, rnd(-.2, .2)); cup.add(d); }
         /* awning: sloped striped canvas + scalloped valance */
@@ -531,7 +531,7 @@
         L.blob = mesh(new T.PlaneGeometry(2, 2), new T.MeshBasicMaterial({ map: TX.blob(), transparent: true, depthWrite: false, opacity: .45 }), { p: [0, .015, .1], r: [-Math.PI / 2, 0, 0], s: [.75, .6, 1], cast: false }); L.blob.userData.own = 1; L.root.add(L.blob);
         L.hat = new T.Group(); L.hat.position.set(0, 1.72, 0); L.body.add(L.hat); hat(L, d.eq.hat || 'cap');
         L.sp.hop = G3.spring(0, 'bouncy'); L.sp.fl0 = G3.spring(.18, 'gentle'); L.sp.fl1 = G3.spring(.18, 'gentle'); L.sp.tilt = G3.spring(0, 'gentle'); L.sp.yaw = G3.spring(0, 'gentle'); L.sp.sq = G3.spring(1, 'bouncy'); L.sp.brow = G3.spring(0, 'gentle');
-        if (st.tier === 'low') { mergeStatic(L.body, o => o.isGroup || L.brows.indexOf(o) >= 0); mergeStatic(L.root, o => o.isGroup); L.root.traverse(o => { if (o.isMesh) o.castShadow = false; }); }
+        if (st.tier === 'low') { mergeStatic(L.hat, o => o === L.tassel); mergeStatic(L.eyes, o => L.pup.indexOf(o) >= 0); mergeStatic(L.body, o => o.isGroup || L.brows.indexOf(o) >= 0); mergeStatic(L.root, o => o.isGroup); L.root.traverse(o => { if (o.isMesh) o.castShadow = false; }); }
         L.blink = 0; L.nextBlink = 2; L.hopT = 0;
         if (G) placeLumi(true);
         return L;

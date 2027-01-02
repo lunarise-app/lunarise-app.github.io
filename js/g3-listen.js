@@ -1486,7 +1486,7 @@
         opt = opt || {};
         if (opt.still) p = Object.assign({}, p, { _still: 1 });
         const d = buildPic(p); STG.scene.add(d.g);
-        const s = { tc: new T.Color(1, 1, 1), tv: 0, rc: new T.Color(RIMC.idle), rv: 0, rs: 'idle', d, p, idx, rect, en: G3.spring(REDUCED ? 1 : .55, { k: 240, c: 18 }), sq: G3.spring(1, { k: 380, c: 14 }), dim: G3.spring(1, 'gentle'),
+        const s = { tc: new T.Color(1, 1, 1), tv: 0, rc: new T.Color(RIMC.idle), rv: 0, rs: 'idle', d, p, idx, rect, en: G3.spring(REDUCED ? 1 : .55, { k: 240, c: 18 }), sq: G3.spring(1, { k: 380, c: 14 }), dim: G3.spring(1, { k: 190, c: 24 }),
             yo: G3.spring(0, { k: 200, c: 20 }), pop: G3.spring(0, { k: 190, c: 13 }), hov: G3.spring(0, { k: 420, c: 26 }), dy: REDUCED || opt.noDrop ? 0 : 1.7, dv: 0, shk: 0, fl: 0,
             hy: 0, vy: 0, air: false, mode: 'idle', mt: 0, ph: Math.random() * 9, dead: false, opt };
         s.en.to(1); refit(s, rect); d.g.scale.setScalar(0.0001);
@@ -1819,12 +1819,12 @@
                 if (g.combo >= 5) G3.fx.confetti(STG, slotTop(s, 2.6), { n: 140 });
             }, 700);
             const line = pick(g.tries ? ['Yes! You found it!', 'Well done!', 'Good job!'] : ['Wow, super!', 'Great job!', 'You are a star!', 'Amazing!', 'Yes! Perfect!']);
-            const t = VT; await Promise.all([say(line, t), sleep(1400)]);
+            const t = VT; await Promise.all([say(line, t), clk(1.4)]);
             if (G !== g) return;
             /* the board and the card leave together, quietly; then the next story */
             const c = EL.querySelector('.gl-story'); if (c) c.classList.add('out');
             SL.forEach(x => { x.en.to(0); if (x.btn) x.btn.style.opacity = '0'; });
-            await sleep(REDUCED ? 60 : 240); if (G !== g) return; g.i++; nextRound();
+            await clk(REDUCED ? .06 : .24); if (G !== g) return; g.i++; nextRound();
         } else {
             g.tries++; g.combo = 0; s.btn.classList.add('no'); s.btn.disabled = true; s.btn.querySelector('.n').textContent = '✕'; s.btn.setAttribute('aria-label', s.lab + ', not correct');
             s.mode = 'no'; s.mt = 0; rimState(s, 'no'); s.shk = .3; s.fl = .45; s.sq.v += 2; s.dim.to(.9); setTimeout(() => { if (!s.dead) s.yo.to(-.08); }, 300);
@@ -1910,8 +1910,12 @@
 
     /* ===================== OPEN / CLOSE ===================== */
     let opening = false;
+    /* waits measured in game time, so a slow device still sees the whole celebration */
+    let WAITS = [];
+    const clk = (sec) => new Promise(r => WAITS.push({ t: CLOCK + sec, r }));
     function loop(dt) {
         CLOCK += dt; const t = CLOCK;
+        if (WAITS.length) WAITS = WAITS.filter(w => (CLOCK >= w.t ? (w.r(), false) : true));
         if (WORLD) WORLD.update(dt, t);
         if (PG) PG.update(dt);
         /* build at most one new diorama per frame: no long frame */
@@ -1964,7 +1968,7 @@
     }
     function close(fromPop) {
         if (!EL) return;
-        hush(); G = null; QUEUE = []; SNAPQ = []; FX = []; INSTS = [];
+        hush(); G = null; QUEUE = []; SNAPQ = []; FX = []; INSTS = []; WAITS.forEach(w => w.r()); WAITS = [];
         D.removeEventListener('keydown', onKey); D.removeEventListener('visibilitychange', onVis); W.removeEventListener('lrg-lang', onLang);
         if (popOn) { W.removeEventListener('popstate', onPop); popOn = false; }
         try { if (STG) STG.dispose(); } catch (e) { }
