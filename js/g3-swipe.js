@@ -1265,6 +1265,9 @@
 .sw-no.hl{box-shadow:0 5px 0 #6a0820,0 0 30px 4px rgba(255,42,60,.45)}
 .sw-yes.hl{box-shadow:0 5px 0 #023a23,0 0 30px 4px rgba(31,224,138,.4)}
 .sw-ab{text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.sw-ab.hl,.sw-ab:active,.sw-ab.dn{filter:none}
+#g3-swipe.sw-hintb .sw-ab{animation:swhint2 1s ease-in-out infinite}
+@keyframes swhint2{50%{outline:3px solid rgba(255,255,255,.75);outline-offset:3px}}
 #g3-swipe .g3-ib{width:44px;height:44px}
 .sw-round small{font-size:13px}
 .sw-modes .g3-opt small,.sw-gift small,.sw-it small,.sw-note,.sw-rank{font-size:13px}
@@ -1297,7 +1300,7 @@
 .sw-shf{flex:none;padding:10px 0 calc(env(safe-area-inset-bottom,0px) + 14px);background:linear-gradient(180deg,rgba(14,18,30,0),rgba(14,18,30,.95) 30%)}
 .sw-it i{color:#fff}
 .sw-gift i svg{width:26px;height:26px}
-#g3-swipe .g3-sheet .g3-row .g3-btn.ghost{padding:0 12px}
+#g3-swipe .g3-sheet .g3-row .g3-btn.ghost{padding:0 12px;font-size:14px}
 #g3-swipe .g3-sheet .g3-btn:focus:not(:focus-visible){outline:none;box-shadow:none}
 #g3-swipe .g3-stars i:not(.on){opacity:1;background:transparent;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
 .sw-rbody{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 28px),transparent)}
@@ -1603,7 +1606,7 @@
         const again = S.kind === 'daily' ? 'show' : S.kind;
         const res = G3.ui.result(S.root, {
             stars, title: done ? "That's the show!" : 'Three strikes', text: 'Rank: ' + rank(S.score) + (S.fin ? ' · finale bonus +' + S.fin : ''),
-            stats: [[S.ok + '/' + S.n, 'Correct'], [acc + '%', 'Accuracy'], ['🔥 ' + S.best, 'Best streak']],
+            stats: [[S.ok + '/' + S.n, 'Correct'], [acc + '%', 'Accuracy'], [String(S.best), 'Best streak']],
             buttons: [{ t: 'Play again', pri: 1, on: () => go(again) }, { t: 'Menu', ghost: 1, on: () => menu() }]
         });
         const card = res.el.querySelector('.g3-card'), h2 = card.querySelector('h2'), sc = el('div', 'sw-score', '0'); card.insertBefore(sc, h2);

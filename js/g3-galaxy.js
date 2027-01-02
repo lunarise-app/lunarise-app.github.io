@@ -1044,7 +1044,7 @@ gl_FragColor=vec4(min(vec3(.3,.8,1.)*a*vC.r+vec3(.6,.9,1.)*fr*vC.g*.45,vec3(.85)
                         if (vis && pi < 0) { v2.set(x, s.py + .62 * sc + .25, z).project(cam); const sx2 = (v2.x * .5 + .5) * st.w, sy2 = (-v2.y * .5 + .5) * st.h; if (sx2 < st.w * .07 || sx2 > st.w * .93 || sy2 < hudB) vis = false; }
                         const dc = cam.position.distanceTo(v1.set(x, s.py, z)), op = clamp((dc - 2.2) / 2.5, 0, 1);
                         s.label.visible = vis && age > .5 && op > .02;
-                        if (s.label.visible) { s.label.position.set(x, s.py + (pi === 0 ? 1.0 : .62) * sc + .25, z); const lk = pi >= 0 && st.w < 640 ? .8 : 1; s.label.scale.set(lh * 6.4 * lk, lh * lk, 1); s.label.material.opacity = op; }
+                        if (s.label.visible) { s.label.position.set(x, s.py + (pi === 0 ? 1.75 : .62) * sc + .25, z); const lk = pi >= 0 && st.w < 640 ? .8 : 1; s.label.scale.set(lh * 6.4 * lk, lh * lk, 1); s.label.material.opacity = op; }
                     }
                     i++;
                 });
@@ -1116,7 +1116,7 @@ gl_FragColor=vec4(min(vec3(.3,.8,1.)*a*vC.r+vec3(.6,.9,1.)*fr*vC.g*.45,vec3(.85)
                 if (measureT <= 0 || api._snap) {
                     measureT = .35; let ccx = st.w / 2, ccy = st.h * (region.s + region.e) / 2;
                     if (isQ) { const sp2 = D.querySelector('#gr-ui .grx-spacer'); if (sp2) { const b = sp2.getBoundingClientRect(), hb = host.getBoundingClientRect(); if (b.height > 70 && b.width > 120) { ccx = b.left - hb.left + b.width / 2; ccy = b.top - hb.top + b.height / 2; } } }
-                    else if (ui === 'home') { ccy = st.h * (st.w > st.h ? .27 : .2); }
+                    else if (ui === 'home') { ccy = st.h * (st.w > st.h ? .27 : .235); if (st.w < st.h) ccx = st.w * .43; }
                     else if (ui === 'pcount' || ui === 'hcount') ccy = st.h * .68;
                     else if (isEnd) { if (st.w >= 860) { ccx = st.w * .3; ccy = st.h * .5; } else ccy = st.h * .27; }
                     else if (ui === 'setup' || ui === 'join' || ui === 'hlobby' || ui === 'plobby' || ui === 'wait') { if (st.w > 1000) { ccx = st.w * .86; ccy = st.h * .5; } else ccy = st.h * 1.6; }
