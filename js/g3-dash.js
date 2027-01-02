@@ -998,8 +998,9 @@
     let CHK = null, PRING = null;
     function chunks(x, y, z, mat, n, sp, sc) {
         if (G3.REDUCED || !scene) return;
-        if (!CHK) { CHK = []; for (let i = 0; i < 14; i++) { const m = new T3.Mesh(GEO.chunk, mat); m.visible = false; scene.add(m); CHK.push({ m, v: new T3.Vector3(), w: new T3.Vector3(), l: 0, s: 1 }); } }
-        for (let k = 0; k < n; k++) { const c = CHK.find(q => q.l <= 0); if (!c) break; c.m.material = mat; c.m.position.set(x, y, z); const a = k / n * TAU + Math.random() * .4; c.v.set(Math.cos(a) * sp, Math.random() * sp * .6 + 2, Math.sin(a) * sp * .5); c.w.set(Math.random() * 12, Math.random() * 12, Math.random() * 6); c.l = .75; c.s = sc || 1; c.m.scale.setScalar(c.s); c.m.visible = true; }
+        if (!CHK) { CHK = { im: {}, list: [], d: new T3.Object3D() }; }
+        let im = CHK.im[mat.uuid]; if (!im) { im = CHK.im[mat.uuid] = new T3.InstancedMesh(GEO.chunk, mat, 12); im.count = 0; im.frustumCulled = false; scene.add(im); im.P = []; for (let i = 0; i < 12; i++) im.P.push({ p: new T3.Vector3(), v: new T3.Vector3(), r: new T3.Euler(), w: new T3.Vector3(), l: 0, s: 1 }); CHK.list.push(im); }
+        for (let k = 0; k < n; k++) { const c = im.P.find(q => q.l <= 0); if (!c) break; c.p.set(x, y, z); const a = k / n * TAU + Math.random() * .4; c.v.set(Math.cos(a) * sp, Math.random() * sp * .6 + 2, Math.sin(a) * sp * .5); c.w.set(Math.random() * 12, Math.random() * 12, Math.random() * 6); c.l = .75; c.s = sc || 1; }
     }
     function ringPop(x, y, z) {
         if (G3.REDUCED || !scene) return;
@@ -1007,7 +1008,7 @@
         PRING.position.set(x, y, z); PRING.t = 0; PRING.visible = true;
     }
     function stepChunks(dt, worldV) {
-        if (CHK) for (const c of CHK) { if (c.l <= 0) continue; c.l -= dt; if (c.l <= 0) { c.m.visible = false; continue; } c.v.y -= 11 * dt; c.m.position.x += c.v.x * dt; c.m.position.y = Math.max(.45, c.m.position.y + c.v.y * dt); c.m.position.z += (c.v.z + worldV) * dt; c.m.rotation.x += c.w.x * dt; c.m.rotation.y += c.w.y * dt; c.m.scale.setScalar(c.s * Math.min(1, c.l / .3)); }
+        if (CHK) for (const im of CHK.list) { let j = 0; const d = CHK.d; for (const c of im.P) { if (c.l <= 0) continue; c.l -= dt; if (c.l <= 0) continue; c.v.y -= 11 * dt; c.p.x += c.v.x * dt; c.p.y = Math.max(.45, c.p.y + c.v.y * dt); c.p.z += (c.v.z + worldV) * dt; c.r.x += c.w.x * dt; c.r.y += c.w.y * dt; d.position.copy(c.p); d.rotation.copy(c.r); d.scale.setScalar(c.s * Math.min(1, c.l / .3)); d.updateMatrix(); im.setMatrixAt(j++, d.matrix); } im.count = j; if (j) im.instanceMatrix.needsUpdate = true; }
         if (PRING && PRING.visible) { PRING.t += dt; const k = PRING.t / .32; if (k >= 1) PRING.visible = false; else { PRING.scale.setScalar(.6 + k * 2.4); PRING.material.opacity = (1 - k) * .9; PRING.position.z += worldV * dt; } }
     }
     function stepParticles(dt, worldV) {

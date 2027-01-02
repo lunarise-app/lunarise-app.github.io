@@ -411,11 +411,11 @@
             const g = new T.Group(); g.position.set(x, 7.25, z); rig.add(g);
             const pv = new T.Group(); g.add(pv);
             const hb = new T.Group(); const yoke = new T.Mesh(yokeG, headMat); yoke.rotation.z = Math.PI; yoke.position.y = .25; hb.add(yoke, new T.Mesh(headG, headMat)); mergeByMat(T, hb); pv.add(hb.children[0]);
-            const lensM = new T.MeshBasicMaterial({ color: 0xffffff }); if (!low) { const lens = new T.Mesh(lensG, lensM); lens.position.y = -.265; pv.add(lens); }
+            const lensM = new T.MeshBasicMaterial({ color: 0xffffff }); if (high) { const lens = new T.Mesh(lensG, lensM); lens.position.y = -.265; pv.add(lens); }
             const cm = new T.ShaderMaterial({ uniforms: { uC: { value: new T.Color(i % 2 ? th.b : th.a) }, uI: { value: .5 }, uT: { value: 0 } }, vertexShader: CONE_VS, fragmentShader: CONE_FS, transparent: true, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide, fog: false });
             const cone = new T.Mesh(coneG, cm); cone.position.y = -.25; cone.renderOrder = 5; pv.add(cone);
             const pm = new T.MeshBasicMaterial({ map: poolTex, color: new T.Color(i % 2 ? th.b : th.a), transparent: true, depthWrite: false, blending: T.AdditiveBlending, fog: false, opacity: .6 });
-            const pool = new T.Mesh(new T.PlaneGeometry(3.6, 3.6), pm); pool.rotation.x = -Math.PI / 2; pool.renderOrder = 3; if (!low) sc.add(pool);
+            const pool = new T.Mesh(new T.PlaneGeometry(3.6, 3.6), pm); pool.rotation.x = -Math.PI / 2; pool.renderOrder = 3; if (high) sc.add(pool);
             const halo = new T.Sprite(new T.SpriteMaterial({ map: poolTex, color: 0xffffff, transparent: true, depthWrite: false, blending: T.AdditiveBlending, fog: false, opacity: low ? .9 : .5 }));
             halo.scale.setScalar(low ? 1.3 : .8); halo.position.y = -.34; pv.add(halo);
             G.spots.push({ g: pv, cone: cm, pool, poolM: pm, lens: lensM, halo: halo.material, ph: i * 1.37, fan: -x * .035, base: i % 2 ? 'b' : 'a' });
@@ -511,7 +511,7 @@
         G.m4 = new T.Matrix4(); G.e = new T.Euler(); G.sv = new T.Vector3(); G.audY = 0; sc.add(G.aud, G.arms); placeAudience(0, 0, 0);
         const ph = []; G.seats.forEach((s) => { if (Math.random() < .1) ph.push(s.p[0] + .18, s.p[1] + .82 * s.s, s.p[2] - .28); });
         const pg = new T.BufferGeometry(); pg.setAttribute('position', new T.BufferAttribute(new Float32Array(ph), 3));
-        G.phones = new T.Points(pg, new T.PointsMaterial({ size: .09, map: poolTex, color: 0xdfe8ff, transparent: true, depthWrite: false, blending: T.AdditiveBlending })); if (!low) sc.add(G.phones);
+        G.phones = new T.Points(pg, new T.PointsMaterial({ size: .09, map: poolTex, color: 0xdfe8ff, transparent: true, depthWrite: false, blending: T.AdditiveBlending })); if (high) sc.add(G.phones);
 
         /* --- confetti cannons (own pool: bigger pieces, aimed at the card) --- */
         const NC = low ? 110 : 280;
@@ -632,6 +632,7 @@
         G.suOk = lamps > 0;
         /* menu: pan the camera so the stage sits to the right of the glass panel */
         const panel = w >= 900 && asp >= 4 / 3 ? 420 + Math.max(48, w * .06) : short ? Math.min(430, w * .52) + 16 : 0;
+        const mp = port && S.ui && S.ui.menu && S.ui.menu.querySelector('.sw-mp'); G.menuTy = mp && mp.offsetHeight ? clamp(-.6 - 16 * (mp.offsetHeight / h - .45), -3.2, 1.2) : -.6;
         G.menuPan = -panel / 2.9 * (2 * 14.2 * Math.tan(46 * Math.PI / 360) / h);
     }
 
@@ -989,7 +990,7 @@
         const inMenu = S.mode === 'menu' || S.mode === 'shop';
         S.camK += ((inMenu ? 1 : 0) - S.camK) * Math.min(1, dt * 1.8);
         const k = S.camK * S.camK * (3 - 2 * S.camK), cam = G.st.camera, R = G3.REDUCED ? 0 : 1;
-        const ang = Math.sin(t * Math.PI * 2 / 12) * .07 * R, pan = G.menuPan || 0, md = G.port ? 15 : 14.1, ty = G.port ? -.6 : 3.1;
+        const ang = Math.sin(t * Math.PI * 2 / 12) * .07 * R, pan = G.menuPan || 0, md = G.port ? 15 : 14.1, ty = G.port ? (G.menuTy || -.6) : 3.1;
         const mpx = pan + Math.sin(ang) * md, mpz = -1.5 + Math.cos(ang) * md, mpy = G.port ? 3.6 : 3.3;
         cam.position.set(lerp(Math.sin(t * .23) * .14 * R, mpx, k), lerp(2.25 + Math.sin(t * .31) * .05 * R, mpy, k), lerp(10, mpz, k));
         G.tmpV.set(lerp(0, pan, k), lerp(2.55, ty, k), lerp(0, -1.5, k)); cam.lookAt(G.tmpV);
@@ -1304,6 +1305,8 @@
 #g3-swipe .g3-sheet .g3-btn:focus:not(:focus-visible){outline:none;box-shadow:none}
 #g3-swipe .g3-stars i:not(.on){opacity:1;background:transparent;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
 .sw-rbody{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 28px),transparent)}
+@media (max-aspect-ratio:4/5) and (max-height:700px){.sw-modes .g3-opt small{display:none}.sw-modes .g3-opt{min-height:46px!important}.sw-lcard{font-size:26px!important}.sw-play{min-height:52px!important}.sw-play small{display:none}}
+.sw-mrow .g3-btn{white-space:nowrap}
 @media (max-aspect-ratio:4/5){.sw-mp{gap:8px;padding-top:12px}.sw-lcard{font-size:30px;margin:4px 0 0}.sw-logo small{display:none}.sw-play{min-height:58px}.sw-modes .g3-opt{min-height:54px;padding:8px}}
 @media (max-height:500px) and (min-aspect-ratio:6/5){
  .sw-menu{justify-content:flex-start;align-items:stretch;padding:8px 0 8px max(64px,env(safe-area-inset-left,0px))}
