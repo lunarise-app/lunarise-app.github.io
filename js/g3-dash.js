@@ -772,9 +772,10 @@
           N.push(vc(cyl(.07, .08, 3.4, 8, -4.7, 1.7, 4), '#2b2f36'), vc(bx(.36, .8, .26, -4.7, 3.4, 4), '#1d2026'), vc(ico(.09, -4.7, 3.62, 4.14), '#ff4a3a'), vc(ico(.09, -4.7, 3.3, 4.14), '#3dff8a'), vc(bx(.5, .5, .04, -4.7, 3.4, 3.86), '#111317'));
           GEO.near = merge(N); }
         GEO.awn = own(new T3.BoxGeometry(1.5, .1, 1)); GEO.awn.translate(.75, 0, 0);
+        for (const k in GEO) if (GEO[k] && GEO[k].isBufferGeometry) GEO[k].name = k;
         BPROTO = [[10, 14, 10], [11, 22, 11], [9, 30, 10], [10, 18, 11], [11, 38, 10], [10, 26, 11], [9, 46, 10], [12, 12, 10], [8, 34, 10], [11, 20, 11]].map(p => bldGeo(p[0], p[1], p[2]));
         /* obstacles */
-        GEO.coin = (() => { const pts = [[0, -.07], [.38, -.07], [.4, -.055], [.44, -.075], [.49, -.06], [.5, -.035], [.5, .035], [.49, .06], [.44, .075], [.4, .055], [.38, .07], [0, .07]].map(p => new T3.Vector2(p[0] * .82, p[1] * 1.15)); const g = new T3.LatheGeometry(pts, LOW ? 18 : 28); g.rotateX(Math.PI / 2); return own(g); })();
+        GEO.coin = (() => { const pts = [[0, -.07], [.38, -.07], [.4, -.055], [.44, -.075], [.49, -.06], [.5, -.035], [.5, .035], [.49, .06], [.44, .075], [.4, .055], [.38, .07], [0, .07]].map(p => new T3.Vector2(p[0] * .82, p[1] * 1.15)); const g = new T3.LatheGeometry(LOW ? [pts[0], pts[1], pts[5], pts[6], pts[10], pts[11]] : pts, LOW ? 12 : 24); g.rotateX(Math.PI / 2); return own(g); })();
         GEO.tok = own(new T3.RoundedBoxGeometry(1.62, 1.62, .4, 4, .26));
         GEO.face = own(new T3.PlaneGeometry(1.4, 1.4)); GEO.face.translate(0, 0, .215);
         GEO.beam = own(new T3.CylinderGeometry(.5, .62, 1.3, 20, 1, true)); GEO.beam.translate(0, .65 - 2.1, -.5); GEO.bring = own(new T3.RingGeometry(.62, .86, 28)); GEO.bring.rotateX(-Math.PI / 2); GEO.bring.translate(0, .03 - 2.1, -.5);
@@ -794,6 +795,7 @@
         cb.translate(0, 0, -(depth + .12)); cb.computeVertexNormals(); GEO.car = own(cb);
         const sideL = CARL - 1.2; GEO.sideR = own(new T3.PlaneGeometry(sideL, 2.05)); GEO.sideR.rotateY(Math.PI / 2); GEO.sideR.translate(1.158, 1.5, -(CARL - .4) / 2);
         GEO.sideL = own(new T3.PlaneGeometry(sideL, 2.05)); GEO.sideL.rotateY(-Math.PI / 2); GEO.sideL.translate(-1.158, 1.5, -(CARL - .4) / 2);
+        GEO.sides = merge([GEO.sideR.clone(), GEO.sideL.clone()]);
         GEO.front = own(new T3.PlaneGeometry(2.1, 2.5)); GEO.front.translate(0, 1.7, .005);
         GEO.back = own(new T3.PlaneGeometry(2.1, 2.5)); GEO.back.rotateY(Math.PI); GEO.back.translate(0, 1.7, -(CARL - .4) - .005);
         const gear = [bx(2.0, .3, CARL - 1.4, 0, .32, -(CARL - .4) / 2)];
@@ -803,7 +805,7 @@
         [-1, 1].forEach(s => { const a = cyl(.025, .025, 1.05, 5, 0, 0, 0, 0, 0); a.rotateX(s * .9); a.translate(0, 3.42, pz + s * .3); pan.push(a); pan.push(cyl(.02, .02, 1.3, 5, 0, 3.78, pz + s * .08, 0, Math.PI / 2)); });
         pan.push(bx(1.5, .04, .1, 0, 3.86, pz));
         GEO.roofU = merge(pan);
-        GEO.hglow = own(new T3.PlaneGeometry(1.1, 1.1)); GEO.hglow.translate(0, .95, .06);
+        GEO.hglow = merge([new T3.PlaneGeometry(1.1, 1.1).translate(-.72, .95, .06), new T3.PlaneGeometry(1.1, 1.1).translate(.72, .95, .06)]);
         GEO.lights = merge([new T3.CircleGeometry(.13, 16).translate(-.72, .95, .02), new T3.CircleGeometry(.13, 16).translate(.72, .95, .02)]);
         /* ramp wedge + legs */
         const h = TOP - .03, w = 1.12, P = [], N = [], U = [], l = Math.hypot(RL, h), ny = RL / l, nz = h / l;
@@ -831,16 +833,16 @@
     }
     function buildSeg() {
         const g = new T3.Group(), s = { g, k: 0, kind: 'open' };
-        g.add(mesh(GEO.bed, MAT.gravel, false, true), mesh(GEO.conc, MAT.sleeper, false, true), mesh(GEO.steel, MAT.steel, !LOW, true), mesh(GEO.railTop, MAT.railTop, false, true));
+        g.add(mesh(GEO.bed, MAT.gravel, false, true), mesh(GEO.conc, MAT.sleeper, false, true), mesh(GEO.steel, MAT.steel, false, true), mesh(GEO.railTop, MAT.railTop, false, true));
         s.open = new T3.Group(); s.open.add(mesh(GEO.street, MAT.asph, false, true), mesh(GEO.walk, MAT.conc, false, true), mesh(GEO.lampPole, MAT.dark), mesh(GEO.lampHead, MAT.lamp));
         s.b = []; for (let i = 0; i < 4; i++) { const m = mesh(BPROTO[0], MAT.bld[0], false, !LOW); m.aw = mesh(GEO.awn, MAT.awn[0]); m.add(m.aw); s.b.push(m); s.open.add(m); }
-        s.pr = [mesh(GEO.props[0], MAT.prop, !LOW && HIGH, true), mesh(GEO.props[1], MAT.prop, !LOW && HIGH, true)]; s.pr[1].rotation.y = Math.PI; s.open.add(s.pr[0], s.pr[1]);
+        s.pr = [mesh(GEO.props[0], MAT.prop, false, true), mesh(GEO.props[1], MAT.prop, false, true)]; s.pr[1].rotation.y = Math.PI; s.open.add(s.pr[0], s.pr[1]);
         g.add(mesh(GEO.near, MAT.prop, false, true));
-        s.catP = mesh(GEO.catP, MAT.steel, !LOW); s.cat1 = mesh(GEO.cat1, MAT.steel, !LOW); g.add(s.catP, s.cat1);
+        s.catP = mesh(GEO.catP, MAT.steel); s.cat1 = mesh(GEO.cat1, MAT.steel); g.add(s.catP, s.cat1);
         if (!LOW) { s.ray = mesh(GEO.ray, MAT.ray); s.ray.quaternion.setFromUnitVectors(new T3.Vector3(0, -1, 0), new T3.Vector3().copy(SUND).negate()); s.ray.renderOrder = 4; s.open.add(s.ray); }
         s.tun = new T3.Group(); s.tun.add(mesh(GEO.tun, MAT.tun, false, true), mesh(GEO.tunLight, MAT.tunLight), mesh(GEO.tunTray, MAT.dark), mesh(GEO.tunPool, MAT.tunPool));
         s.portal = new T3.Group(); s.portal.add(mesh(GEO.portal, MAT.tun, false, true), mesh(GEO.metro, MAT.metro));
-        s.sta = new T3.Group(); s.sta.add(mesh(GEO.plat, MAT.plat, false, true), mesh(GEO.platAO, MAT.ao), mesh(GEO.pyel, MAT.yellow), mesh(GEO.pillar, MAT.white, !LOW), mesh(GEO.canopy, MAT.canopy), mesh(GEO.canLight, MAT.lamp), mesh(GEO.sign, MAT.sign), mesh(GEO.signF, MAT.dark, !LOW)); s.adL = mesh(GEO.adL, MAT.ad[0]); s.adR = mesh(GEO.adR, MAT.ad[1]); s.sta.add(s.adL, s.adR);
+        s.sta = new T3.Group(); s.sta.add(mesh(GEO.plat, MAT.plat, false, true), mesh(GEO.platAO, MAT.ao), mesh(GEO.pyel, MAT.yellow), mesh(GEO.pillar, MAT.white), mesh(GEO.canopy, MAT.canopy), mesh(GEO.canLight, MAT.lamp), mesh(GEO.sign, MAT.sign), mesh(GEO.signF, MAT.dark, !LOW)); s.adL = mesh(GEO.adL, MAT.ad[0]); s.adR = mesh(GEO.adR, MAT.ad[1]); s.sta.add(s.adL, s.adR);
         g.add(s.open, s.tun, s.portal, s.sta);
         scene.add(g); return s;
     }
@@ -931,19 +933,19 @@
     const MAKE = {
         car() {
             const g = new T3.Group(), L = LV[0];
-            const body = mesh(GEO.car, L.body, true, true), sR = mesh(GEO.sideR, L.side), sL = mesh(GEO.sideL, L.side), fr = mesh(GEO.front, L.front), bk = mesh(GEO.back, L.front);
-            const gear = mesh(GEO.gear, MAT.dark, !LOW), roof = mesh(GEO.roofU, L.roof, !LOW), lt = mesh(GEO.lights, MAT.tail), hg1 = mesh(GEO.hglow, MAT.hglow), hg2 = mesh(GEO.hglow, MAT.hglow), sh = mesh(GEO.carBlob, MAT.carBlob); sh.renderOrder = 1;
-            hg1.position.x = -.72; hg2.position.x = .72; hg1.renderOrder = hg2.renderOrder = 4; g.add(sh, body, sR, sL, fr, bk, gear, roof, lt, hg1, hg2); g.visible = false; scene.add(g); return { g, body, sR, sL, fr, bk, roof, lt, hg1, hg2 };
+            const body = mesh(GEO.car, L.body, true, true), sR = mesh(GEO.sides, L.side), sL = sR, fr = mesh(GEO.front, L.front), bk = mesh(GEO.back, L.front);
+            const gear = mesh(GEO.gear, MAT.dark), roof = mesh(GEO.roofU, L.roof), lt = mesh(GEO.lights, MAT.tail), hg1 = mesh(GEO.hglow, MAT.hglow), hg2 = hg1, sh = mesh(GEO.carBlob, MAT.carBlob); sh.renderOrder = 1;
+            hg1.renderOrder = 4; g.add(sh, body, sR, fr, bk, gear, roof, lt, hg1); g.visible = false; scene.add(g); return { g, body, sR, sL, fr, bk, roof, lt, hg1, hg2 };
         },
         ramp() { const g = new T3.Group(); g.add(mesh(GEO.ramp, MAT.ramp, !LOW, true), mesh(GEO.rampLegs, MAT.post)); g.visible = false; scene.add(g); return { g }; },
         hurdle() { const g = new T3.Group(), lamp = mesh(GEO.lampS, MAT.amber); lamp.position.set(-1.06, 1.18, 0); g.add(bblob(1.9, .8), mesh(GEO.hurBoard, MAT.board[0], !LOW), mesh(GEO.hurPost, MAT.post, !LOW), lamp); g.visible = false; scene.add(g); return { g, lamp }; },
         bar() { const g = new T3.Group(), lamp = mesh(GEO.lampS, MAT.amber); lamp.position.set(1.14, 2.75, 0); g.add(bblob(2.1, .8), mesh(GEO.barBoard, MAT.board[1], !LOW), mesh(GEO.barPost, MAT.post, !LOW), lamp); g.visible = false; scene.add(g); return { g, lamp }; },
         block() { const g = new T3.Group(), lamp = mesh(GEO.lampS, MAT.red); lamp.position.set(0, 1.8, -.55); lamp.scale.setScalar(1.2); g.add(bblob(2.2, 1.9), mesh(GEO.blk, MAT.block, true, true), mesh(GEO.blkHz, MAT.hz), lamp); g.visible = false; scene.add(g); return { g, lamp }; },
         tok() {
-            const g = new T3.Group(), body = mesh(GEO.tok, MAT.tok, !LOW), face = mesh(GEO.face, letterMat('A')), glow = new T3.Sprite(MAT.tokGlow), beam = mesh(GEO.beam, MAT.beam); beam.add(mesh(GEO.bring, MAT.bring));
-            glow.scale.set(3.2, 3.2, 1); glow.position.z = -.35; face.renderOrder = 3; beam.renderOrder = 4; beam.visible = false; g.add(glow, body, face, beam); g.visible = false; scene.add(g); return { g, body, face, glow, beam };
+            const g = new T3.Group(), body = mesh(GEO.tok, MAT.tok), face = mesh(GEO.face, letterMat('A')), glow = new T3.Sprite(MAT.tokGlow), beam = mesh(GEO.beam, MAT.beam); beam.add(mesh(GEO.bring, MAT.bring));
+            glow.scale.set(3.2, 3.2, 1); glow.position.z = -.35; glow.visible = !LOW; face.renderOrder = 3; beam.renderOrder = 4; beam.visible = false; g.add(glow, body, face, beam); g.visible = false; scene.add(g); return { g, body, face, glow, beam };
         },
-        box() { const g = new T3.Group(), m = mesh(GEO.box, MAT.box, !LOW), glow = new T3.Sprite(MAT.boxGlow); glow.scale.set(2.4, 2.4, 1); g.add(glow, m); g.visible = false; scene.add(g); return { g, m }; }
+        box() { const g = new T3.Group(), m = mesh(GEO.box, MAT.box), glow = new T3.Sprite(MAT.boxGlow); glow.scale.set(2.4, 2.4, 1); g.add(glow, m); g.visible = false; scene.add(g); return { g, m }; }
     };
     /* coins: one instanced mesh */
     let COIN = null;
@@ -1276,6 +1278,15 @@
         const rgG = new T3.TorusGeometry(.55, .035, 8, 40); G.push(rgG); const ring = new T3.Mesh(rgG, ringM); ring.rotation.x = Math.PI / 2; ring.position.y = .06; ring.visible = false; rootG.add(ring);
         const blob = new T3.Mesh(GEO.blob, MAT.blob); blob.position.y = .03; blob.renderOrder = 1; rootG.add(blob);
         const stars = grp(0, 2.05, 0); [0, 1, 2].forEach(i => { const m = new T3.Mesh(GEO.chunk, MAT.star); m.position.set(Math.cos(i * TAU / 3) * .38, 0, Math.sin(i * TAU / 3) * .38); m.scale.setScalar(.8); stars.add(m); }); stars.visible = false; rootG.add(stars);
+        /* merge same-material parts per bone group: far fewer draw calls */
+        const keep = new Set([visM, bub, ring, blob]);
+        const mk = (gn) => {
+            if (gn === stars) return; const by = new Map();
+            gn.children.forEach(ch => { if (ch.isMesh && !keep.has(ch) && !ch.children.length) { if (!by.has(ch.material)) by.set(ch.material, []); by.get(ch.material).push(ch); } });
+            by.forEach((arr, m) => { if (arr.length < 2) return; const gs = arr.map(o => { o.updateMatrix(); const g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone(); g.applyMatrix4(o.matrix); return g; }); const mg = T3.mergeGeometries(gs, false); gs.forEach(g => g.dispose()); if (!mg) return; G.push(mg); const mm = new T3.Mesh(mg, m); mm.castShadow = true; arr.forEach(o => gn.remove(o)); gn.add(mm); });
+            gn.children.forEach(ch => { if (!ch.isMesh) mk(ch); });
+        };
+        mk(rootG);
         rootG.scale.setScalar(1.28); scene.add(rootG);
         return { visM, stars, gm: M.glow, vf: 0, root: rootG, squash, piv, hips, torso, neck, head, aL, aR, lL, lR, bub, ring, blob, mats, G, ph: 0, wAir: 0, wTuck: 0, wHit: 0, wIdle: 1, sq: G3.spring(1, 'bouncy'), lean: 0, boy, lastS: 0, wRun: 0 };
     }
@@ -1425,10 +1436,10 @@
     }
     function world(dt, t, rdt) {
         const SEGN = SEGS.length;
-        for (let i = 0; i < SEGN; i++) { const s = SEGS[i]; let z = S.dist - (s.k * SEG + SEG / 2); if (z - SEG / 2 > 14) { s.k += SEGN; decorate(s, nextKind()); z = S.dist - (s.k * SEG + SEG / 2); } s.g.position.z = z; }
+        for (let i = 0; i < SEGN; i++) { const s = SEGS[i]; let z = S.dist - (s.k * SEG + SEG / 2); if (z - SEG / 2 > 14) { s.k += SEGN; decorate(s, nextKind()); z = S.dist - (s.k * SEG + SEG / 2); } s.g.position.z = z; s.g.visible = !LOW || z + SEG / 2 > -100; }
         /* letters, coins, boxes, barriers, trains */
         const blink = Math.sin(t * 7) > 0; if (blink !== lampOn) { lampOn = blink; }
-        const px = S.x, py = S.y + 1; let coinDirty = COIN.dirty; COIN.dirty = false; const dm = COIN.dm;
+        const px = S.x, py = S.y + 1; let coinDirty = COIN.dirty; COIN.dirty = false; const dm = COIN.dm; let cMax = -1;
         for (const o of S.objs) {
             const z = S.dist - o.dn;
             if (o.k === 'coin') {
@@ -1436,8 +1447,8 @@
                 if (o.gone) { COIN.im.setMatrixAt(o.idx, COIN.zero); coinDirty = true; continue; }
                 let x = LX[o.lane], y = o.y, zz = z;
                 if (o.pull) { o.pull = Math.min(1, o.pull + rdt * 4); const k = easeIO(o.pull); x = lerp(x, px, k); y = lerp(y, py, k); zz = lerp(z, 0, k); if (o.pull >= 1 && !o.gone) { getCoin(o); COIN.im.setMatrixAt(o.idx, COIN.zero); coinDirty = true; continue; } }
-                if (zz < -VIEW - 10 || (zz > (S.mode === 'crash' || S.mode === 'save' || S.mode === 'saveWait' ? -5 : 1.6) && !o.pull)) { COIN.im.setMatrixAt(o.idx, COIN.zero); coinDirty = true; continue; }
-                dm.position.set(x, y, zz); dm.rotation.set(0, t * 4.5 + o.ph, 0); dm.scale.setScalar(1); dm.updateMatrix(); COIN.im.setMatrixAt(o.idx, dm.matrix); coinDirty = true;
+                if (zz < (LOW ? -92 : -VIEW - 10) || (zz > (S.mode === 'crash' || S.mode === 'save' || S.mode === 'saveWait' ? -5 : 1.6) && !o.pull)) { COIN.im.setMatrixAt(o.idx, COIN.zero); coinDirty = true; continue; }
+                if (o.idx > cMax) cMax = o.idx; dm.position.set(x, y, zz); dm.rotation.set(0, t * 4.5 + o.ph, 0); dm.scale.setScalar(1); dm.updateMatrix(); COIN.im.setMatrixAt(o.idx, dm.matrix); coinDirty = true;
             } else if (o.k === 'train') {
                 const x = LX[o.lane];
                 for (let k = 0; k < o.cars.length; k++) o.cars[k].g.position.set(x, 0, z - k * CARL);
@@ -1448,7 +1459,7 @@
                 const nxt = S.word && o.ch === S.word.en[S.got] && !o.row.res && !o.gone, hint = nxt && S.lensOn, bm = nxt && (S.lensOn || S.missAt >= 2 || (S.early && S.spelled < 1 && S.got < 2));
                 if (hint !== o.hint) { o.hint = hint; it.body.material = hint ? MAT.tokHint : MAT.tok; it.glow.material = hint ? MAT.tokGlowH : MAT.tokGlow; }
                 if (bm !== o.bm) { o.bm = bm; it.beam.visible = bm; if (!hint) it.glow.material = bm ? MAT.tokGlowH : MAT.tokGlow; }
-                if (z > 2.2 && !o.gone) g.visible = false;
+                g.visible = !((z > 2.2 && !o.gone) || (LOW && z < -92));
                 if (o.sp > 0) { o.sp = Math.max(0, o.sp - rdt * 3); g.rotation.y += o.sp * TAU; }
                 if (o.gone) { o.pop = (o.pop || 1) + rdt * 2.5; const p = o.pop - 1, s = p < .15 ? 1 + p / .15 * .25 : 1.25 - (p - .15) * .6; g.scale.set(s * (1 - p * .7), s * (1 - p * .7), s * (1 - p * .7)); g.position.y += p * 1.5; if (p > .3) g.visible = false; }
                 else if (o.fade) { o.fade += rdt * 2.2; const s = Math.max(.01, 1 - (o.fade - 1) / .4); g.scale.set(s, s, s); }
@@ -1461,12 +1472,12 @@
                 if (o.ghost) g.visible = false;
             }
         }
-        if (coinDirty) COIN.im.instanceMatrix.needsUpdate = true;
+        if (coinDirty) COIN.im.instanceMatrix.needsUpdate = true; COIN.im.count = cMax + 1;
         /* lights: key light follows the runner; fog + light shift inside tunnels */
         sun.target.position.set(S.x * .5, 0, -15); sun.position.copy(SUND).multiplyScalar(60).add(sun.target.position);
         let inT = 0; for (let i = 0; i < SEGN; i++) { const s = SEGS[i]; if (s.kind !== 'tunnel') continue; const z0 = s.g.position.z; if (Math.abs(z0 - 4) < SEG / 2) { inT = 1; break; } }
         tunF += (inT - tunF) * Math.min(1, rdt * 2.6);
-        fogC.copy(CFOG.open).lerp(CFOG.tun, tunF); scene.fog.color.copy(fogC); scene.fog.near = lerp(18, 8, tunF); scene.fog.far = lerp(150, 120, tunF);
+        fogC.copy(CFOG.open).lerp(CFOG.tun, tunF); scene.fog.color.copy(fogC); scene.fog.near = lerp(LOW ? 14 : 18, 8, tunF); scene.fog.far = lerp(LOW ? 96 : 150, LOW ? 80 : 120, tunF);
         sun.intensity = lerp(3.2, .3, tunF); hemi.intensity = lerp(.42, .22, tunF); fill.intensity = lerp(1.45, .3, tunF); rim.intensity = lerp(1.6, .5, tunF); scene.environmentIntensity = lerp(ENVI, .25, tunF);
         tunLight.intensity = tunF * (28 + Math.sin(S.dist * TAU / 6) * 14); tunLight.position.set(S.x, 4.3, -1.5);
         sky.material.uniforms.dark.value = tunF; sky.position.copy(cam.position);

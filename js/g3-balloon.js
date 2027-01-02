@@ -1282,24 +1282,22 @@
 #g3-balloon .lb3-gift i{width:44px;height:44px}
 #g3-balloon .lb3-gift i svg{width:44px;height:44px}
 /* result: painted booth card */
-#g3-balloon .lb3-res .g3-card{background:#fff8ec;color:#1d1b3a;border:0;box-shadow:0 0 0 6px #E5484D,0 0 0 10px #FFC53D,0 30px 80px rgba(0,0,0,.5);padding-top:30px;position:relative;overflow:visible}
-#g3-balloon .lb3-res .lb3-rib{position:absolute;left:-18px;right:-18px;top:-22px;height:56px;background:linear-gradient(180deg,#ef4a5a,#c22238);clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%);box-shadow:0 6px 0 rgba(0,0,0,.15)}
-#g3-balloon .lb3-res h2{position:relative;margin-top:-58px;margin-bottom:26px;color:#fff;font-size:32px;text-shadow:0 2px 0 #8c1527}
-#g3-balloon .lb3-res .g3-stars{order:2;gap:4px;align-items:flex-end;margin:0 0 10px}
+#g3-balloon .lb3-res .g3-card{background:#fff8ec;color:#1d1b3a;border:0;box-shadow:0 0 0 6px #E5484D,0 0 0 10px #FFC53D,0 30px 80px rgba(0,0,0,.5);padding-top:30px;position:relative;overflow:visible;margin-top:30px}
+#g3-balloon .lb3-res .g3-card>h2{order:1;margin:-52px -34px 18px;padding:12px 40px 14px;color:#fff;font-size:32px;text-shadow:0 2px 0 #8c1527;background:linear-gradient(180deg,#ef4a5a,#c22238);clip-path:polygon(0 0,100% 0,95% 50%,100% 100%,0 100%,5% 50%)}
+#g3-balloon .lb3-res .g3-card>.g3-stars{order:2;gap:4px;align-items:flex-end;margin:0 0 10px}
 #g3-balloon .lb3-res .g3-stars i{width:64px;height:64px;background:rgba(43,47,107,.15)}
 #g3-balloon .lb3-res .g3-stars i:nth-child(2){width:84px;height:84px}
 #g3-balloon .lb3-res .g3-stars i.on{background:linear-gradient(180deg,#ffe27a,#ffb01f);filter:drop-shadow(0 0 0 #2B2F6B) drop-shadow(0 4px 10px rgba(255,170,30,.6));animation:lb3slam 420ms cubic-bezier(.34,1.56,.64,1)}
 @keyframes lb3slam{0%{transform:scale(2.2);opacity:0}60%{transform:scale(.92);opacity:1}100%{transform:scale(1)}}
 #g3-balloon .lb3-res .g3-card{display:flex;flex-direction:column}
 #g3-balloon .lb3-res .g3-card>*{order:3}
-#g3-balloon .lb3-res .lb3-rib,#g3-balloon .lb3-res h2{order:1}
 #g3-balloon .lb3-res .g3-card p{color:#45426a;font-weight:700;font-size:16px}
 #g3-balloon .lb3-earn{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 auto 16px;padding:8px 18px;border-radius:20px;background:#2B2F6B;color:#fff;font-weight:900}
 #g3-balloon .lb3-earn .lb3-ti{width:40px;height:40px}
 #g3-balloon .lb3-earn b{font-size:30px;font-variant-numeric:tabular-nums;min-width:2.2ch}
 #g3-balloon .lb3-earn span{font-size:16px}
 #g3-balloon .lb3-earn.done{animation:lb3bump 380ms cubic-bezier(.34,1.56,.64,1)}
-#g3-balloon .lb3-res .g3-row{order:9;display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center}
+#g3-balloon .lb3-res .g3-card>.g3-row{order:9;display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center}
 #g3-balloon .lb3-res .g3-btn{min-height:64px;border-radius:22px;font-size:24px;font-weight:900}
 #g3-balloon .lb3-res .g3-btn.pri{display:flex;align-items:center;justify-content:center;gap:10px;color:#fff;background:linear-gradient(180deg,#e8384f,#b81d36);box-shadow:0 10px 24px rgba(200,30,60,.4),inset 0 -5px 0 rgba(0,0,0,.2)}
 #g3-balloon .lb3-res .g3-btn.pri svg{width:30px;height:30px}
@@ -1499,7 +1497,6 @@
             if (bt[0]) bt[0].innerHTML = `<span>Next</span>${ICO.next}`;
             if (bt[1]) { bt[1].innerHTML = ICO.again; bt[1].setAttribute('aria-label', 'Play again'); bt[1].classList.add('rd'); }
             if (bt[2]) { bt[2].innerHTML = ICO.map; bt[2].setAttribute('aria-label', 'Levels'); bt[2].classList.add('rd'); }
-            const h2 = card.querySelector('h2'); if (h2) h2.insertAdjacentHTML('beforebegin', '<div class="lb3-rib" aria-hidden="true"></div>');
             const p = card.querySelector('p'); if (p) p.insertAdjacentHTML('afterend', `<div class="lb3-earn">${TKI}<b>+0</b><span>tickets</span></div>`);
             /* ticket count-up */
             const eb = card.querySelector('.lb3-earn b'), tot = S.earn, t0 = performance.now() + 900;

@@ -972,7 +972,7 @@
                 fragmentShader: 'uniform float op;varying float vA;void main(){vec2 d=gl_PointCoord-.5;float r=length(d);float a=smoothstep(.5,.0,r);a+=smoothstep(.06,0.,abs(d.x))*smoothstep(.5,.1,abs(d.y))*.5+smoothstep(.06,0.,abs(d.y))*smoothstep(.5,.1,abs(d.x))*.5;gl_FragColor=vec4(vec3(1.,.97,.9)*a*vA*op,1.);}' }));
             S.stars.frustumCulled = false; sc.add(S.stars); }
         /* hills: far and middle layers instanced, the near meadow painted */
-        const hg = new T.SphereGeometry(1, low ? 40 : 56, low ? 16 : 22);
+        const hg = new T.SphereGeometry(1, low ? 28 : 56, low ? 12 : 22);
         S.hills = [];
         const HL = [{ z: -100, n: 5, f: .3 }, { z: -68, n: 4, f: .22 }, { z: -42, n: 3, f: .14 }];
         S.hillMats = HL.map((l, li) => new T.MeshStandardMaterial({ color: PAL.day.hill[li], roughness: .95, metalness: 0 }));
@@ -1009,7 +1009,7 @@
         /* painted clouds, one sprite each */
         S.cloudTex = [0, 1, 2, 3].map(i => cloudTex(T, i + 1));
         S.clouds = [];
-        const nC = low ? 6 : 9;
+        const nC = low ? 4 : 9;
         for (let i = 0; i < nC; i++) {
             const z = -24 - Math.random() * 60, wd = 10 + Math.random() * 9;
             const s = new T.Sprite(new T.SpriteMaterial({ map: S.cloudTex[i % 4], transparent: true, depthWrite: false, color: 0xffffff }));
@@ -1038,7 +1038,7 @@
         S.pX = G3.spring(0, 'gentle'); S.pY = G3.spring(6, 'gentle'); S.pS = G3.spring(0, 'gentle'); S.pO = 0; S.swap = null; S.pVis = 0;
         /* balloons: body + knot + lip in one mesh */
         const prof = []; for (let i = 0; i <= 30; i++) { const t = i / 30, th = t * Math.PI; const r = Math.max(.002, Math.sin(th) * (.8 + .2 * t) * (1 + .05 * Math.sin(th * 2))); const y = -Math.cos(th) * 1.1 - .1 * Math.pow(1 - t, 3); prof.push(new T.Vector2(r, y)); }
-        { const lathe = new T.LatheGeometry(prof, low ? 28 : 40), kn = new T.ConeGeometry(.11, .16, 12); kn.rotateX(Math.PI); kn.translate(0, -1.26, 0);
+        { const lathe = new T.LatheGeometry(prof, low ? 24 : 40), kn = new T.ConeGeometry(.11, .16, 12); kn.rotateX(Math.PI); kn.translate(0, -1.26, 0);
             const lip = new T.TorusGeometry(.085, .035, 8, 16); lip.rotateX(Math.PI / 2); lip.translate(0, -1.2, 0);
             S.bGeo = T.mergeGeometries([lathe, kn, lip]); [lathe, kn, lip].forEach(g => g.dispose()); }
         const rAt = (y) => { for (let i = 1; i < prof.length; i++) { if (prof[i].y >= y) { const a = prof[i - 1], b = prof[i], k = (y - a.y) / Math.max(1e-5, b.y - a.y); return a.x + (b.x - a.x) * k; } } return 0; };
@@ -1083,7 +1083,7 @@
         S.fur = furTex(T);
         S.buddy = new T.Group(); sc.add(S.buddy);
         { const parts = [[0, 0, 0, .8], [.7, -.08, .1, .6], [-.7, -.08, .1, .6], [.34, .26, -.16, .6], [-.4, .22, -.1, .55], [1.2, -.2, 0, .44], [-1.2, -.2, 0, .44], [0, -.22, .38, .6], [.55, -.26, .32, .46], [-.55, -.26, .32, .46], [.95, .05, -.2, .42], [-.95, .05, -.2, .42], [1.5, -.32, .1, .3], [-1.5, -.32, .1, .3]];
-            const gs = parts.map(p => { const g = new T.SphereGeometry(p[3], 32, 20); g.translate(p[0], p[1], p[2]); return g; });
+            const gs = parts.map(p => { const g = new T.SphereGeometry(p[3], low ? 18 : 32, low ? 12 : 20); g.translate(p[0], p[1], p[2]); return g; });
             const cg = T.mergeGeometries(gs); gs.forEach(g => g.dispose()); cg.scale(1, .7, .9);
             { const p = cg.attributes.position, n = p.count, col = new Float32Array(n * 3); for (let i = 0; i < n; i++) { const y = p.getY(i), k = clamp((y + .55) / .9, 0, 1), kk = k * k * (3 - 2 * k); col[i * 3] = .74 + .26 * kk; col[i * 3 + 1] = .79 + .21 * kk; col[i * 3 + 2] = .95 + .05 * kk; } cg.setAttribute('color', new T.BufferAttribute(col, 3)); }
             S.cloud = new T.Mesh(cg, new T.MeshStandardMaterial({ color: 0xffffff, vertexColors: true, roughness: 1, emissive: 0x3a4466, emissiveIntensity: .35 }));
@@ -1504,6 +1504,7 @@
         S.starU.op.value += (P.stars - S.starU.op.value) * ke; S.starU.t.value = t; S.starU.px.value = STG.renderer.getPixelRatio();
         S.moon.material.opacity += (P.moon - S.moon.material.opacity) * ke; S.sunCore.material.opacity = .95 * (1 - S.moon.material.opacity);
         S.sun.material.opacity = (.5 + Math.sin(t * .8) * .04) * (1 - .7 * S.moon.material.opacity);
+        S.stars.visible = S.starU.op.value > .01; S.moon.visible = S.moon.material.opacity > .01; S.sunCore.visible = S.sunCore.material.opacity > .01; /* no draw calls for invisible sky bits */
         /* clouds, birds, windmill, trees */
         for (const c of S.clouds) { const u = c.userData, hw = (CZ - u.z) * TANH * S.w / S.h + 12; c.position.x += u.v * dt * (1 + S.wind * .2); if (c.position.x > hw) c.position.x = -hw; c.position.y = (CZ - u.z) * TANH * (u.fy * 2 - 1) * .9 + (u.fy - .5) * 2; }
         { const m4 = S.m4, q = S.q4, e = S.e4, v = S.p4, sv = S.s4;
@@ -1528,7 +1529,7 @@
         const ps = Math.max(.001, S.pS.x * dip); S.panel.scale.setScalar(ps); S.panel.visible = ps > .01;
         if (S.slotGlow.visible) {
             S.slotPulse = Math.max(0, (S.slotPulse || 0) - dt * 1.4); S.sgRed = Math.max(0, (S.sgRed || 0) - dt * 2);
-            S.sgO += (S.sgT + S.sgRed * .6 - S.sgO) * Math.min(1, dt * 10); S.slotGlow.material.opacity = S.sgO * fa;
+            S.sgO += (S.sgT + S.sgRed * .6 - S.sgO) * Math.min(1, dt * 10); S.slotGlow.material.opacity = S.sgO * fa; S.slotGlow.visible = S.sgT > 0 || S.sgRed > 0 || S.sgO * fa > .005;
             if (S.sgRed > 0) S.slotGlow.material.color.setRGB(2.2, .3 + (1 - S.sgRed) * 1.2, .35 + (1 - S.sgRed) * .1); else S.slotGlow.material.color.setRGB(1.8, 1.4, .4);
             const gs = S.slotGlowBase * (1 + .08 * Math.sin(t * 4) + S.slotPulse * .5 + S.sgRed * .35); S.slotGlow.scale.set(gs * 1.3, gs, 1);
         }
@@ -1854,7 +1855,7 @@
         const pts = g.teams.reduce((a, t) => a + t.pts, 0), coins = Math.round(pts / 10); try { const u = U(); u.gamePts = (u.gamePts || 0) + coins; } catch (e) { }
         save(); paintCard();
         o.buttons = [{ t: lose ? 'Try again' : 'Play again', pri: true, on: () => start(g.lv, g.tb) }, { t: 'Menu', ghost: true, on: () => home() }];
-        sfx('fanfare'); G3.fx.confetti(STG, SC.panel.position, { n: g.mode === 'team' ? 140 : 100, speed: 4.5 }); mood(lose ? 'wave' : 'dance', 4000);
+        const zero = !lose && coins <= 0 && g.mode !== 'team'; if (!lose && !zero) { sfx('fanfare'); G3.fx.confetti(STG, SC.panel.position, { n: g.mode === 'team' ? 140 : 100, speed: 4.5 }); } mood(lose ? 'wave' : 'dance', 4000);
         layout();
         later(() => {
             if (PH !== 'result' || !ROOT) return;
@@ -1865,7 +1866,7 @@
             const say2 = el('div', 'm3-say', ic(ICO[FICO[fid()]]) + '<span>' + esc(speech) + '</span>'); const row = card.querySelector('.g3-row'); card.insertBefore(say2, row);
             /* rewards: coins, best, sticker, badges */
             let rw = '<div class="m3-rw">';
-            rw += '<div class="m3-rc" style="--d:1500ms">' + ic(ICO.coin) + '<span><b class="m3-cn">+' + coins + '</b><small>coins</small></span></div>';
+            if (coins > 0) rw += '<div class="m3-rc" style="--d:1500ms">' + ic(ICO.coin) + '<span><b class="m3-cn">+' + coins + '</b><small>coins</small></span></div>';
             if (isBest) rw += '<div class="m3-rc new" style="--d:1650ms">' + ic(ICO.trophy) + '<span><b>New best!</b><small>' + esc(modeName(g.mode)) + '</small></span></div>';
             if (stk) rw += '<div class="m3-rc new" style="--d:1800ms"><em>' + stk + '</em><span><b>New sticker</b><small>for your book</small></span></div>';
             nb.forEach((b, i) => { rw += '<div class="m3-rc new" style="--d:' + (1950 + i * 150) + 'ms">' + ic(BICO[b[0]]()) + '<span><b>' + esc(b[2]) + '</b><small>new badge</small></span></div>'; });
