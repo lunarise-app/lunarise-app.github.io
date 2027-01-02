@@ -1116,7 +1116,7 @@ gl_FragColor=vec4(min(vec3(.3,.8,1.)*a*vC.r+vec3(.6,.9,1.)*fr*vC.g*.45,vec3(.85)
                 if (measureT <= 0 || api._snap) {
                     measureT = .35; let ccx = st.w / 2, ccy = st.h * (region.s + region.e) / 2;
                     if (isQ) { const sp2 = D.querySelector('#gr-ui .grx-spacer'); if (sp2) { const b = sp2.getBoundingClientRect(), hb = host.getBoundingClientRect(); if (b.height > 70 && b.width > 120) { ccx = b.left - hb.left + b.width / 2; ccy = b.top - hb.top + b.height / 2; } } }
-                    else if (ui === 'home') { ccy = st.h * (st.w > st.h ? .27 : .235); if (st.w < st.h) ccx = st.w * .43; }
+                    else if (ui === 'home') { ccy = st.h * (st.w > st.h ? .27 : .235); }
                     else if (ui === 'pcount' || ui === 'hcount') ccy = st.h * .68;
                     else if (isEnd) { if (st.w >= 860) { ccx = st.w * .3; ccy = st.h * .5; } else ccy = st.h * .27; }
                     else if (ui === 'setup' || ui === 'join' || ui === 'hlobby' || ui === 'plobby' || ui === 'wait') { if (st.w > 1000) { ccx = st.w * .86; ccy = st.h * .5; } else ccy = st.h * 1.6; }
