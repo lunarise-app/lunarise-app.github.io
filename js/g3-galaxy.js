@@ -225,7 +225,7 @@ ${P} .grx-place{animation:g3grPlace 700ms 150ms cubic-bezier(.34,1.56,.64,1) bot
 .g3gr-flash{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;background:radial-gradient(110% 80% at 50% 50%,transparent 45%,rgba(255,30,60,.75))}
 .g3gr-streak{position:absolute;z-index:6;left:max(14px,env(safe-area-inset-left));top:calc(max(14px,env(safe-area-inset-top)) + 52px);height:34px;padding:0 13px;border-radius:999px;display:flex;align-items:center;gap:6px;font:850 14px system-ui,sans-serif;color:#2a0d00;background:linear-gradient(180deg,#ffd98a,#ff8a3d);box-shadow:0 8px 22px rgba(255,110,50,.45),inset 0 1px 0 rgba(255,255,255,.5);font-variant-numeric:tabular-nums;transform:scale(0);transition:transform 380ms cubic-bezier(.34,1.56,.64,1);pointer-events:none}
 .g3gr-streak.on{transform:scale(1)}
-.g3gr-fly{position:absolute;z-index:21;pointer-events:none;font:900 24px system-ui,sans-serif;color:#ffe08a;text-shadow:0 3px 12px rgba(0,0,0,.6),0 0 18px rgba(255,190,60,.6);font-variant-numeric:tabular-nums}
+.g3gr-fly{position:absolute;z-index:21;pointer-events:none;font:900 19px system-ui,sans-serif;color:#ffe08a;text-shadow:0 3px 12px rgba(0,0,0,.6),0 0 18px rgba(255,190,60,.6);font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){${P} .grx-title{animation:none}${P} .grx-scr.rev .grx-res,${P} .grx-scr.rev .grx-lr,${P} .grx-place,${P} .g3gr-rw,${P} .grx-opt.sel,${P} .grx-opt.sel::before,${P} .grx-nova{animation:none!important}}
 /* ---- round 2 ---- */
 ${P} .g3i{display:inline-block!important;width:1.15em;height:1.15em;vertical-align:-.2em;flex:none;padding:0!important;margin:0 .12em 0 0;border:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;min-height:0!important;font-size:inherit}
@@ -623,9 +623,8 @@ gl_FragColor=vec4(min(vec3(.3,.8,1.)*a*vC.r+vec3(.6,.9,1.)*fr*vC.g*.45,vec3(.85)
             const rockD = Array.from({ length: NA }, (_, k) => ({ sd: k % 2 ? 1 : -1, off: 7 + Math.pow(Math.random(), 1.4) * 46, y: -8 + Math.random() * 15, z: -10 - Math.random() * (L + 120), s: .3 + Math.pow(Math.random(), 2.4) * 1.9, ax: Math.random() * 6, ay: Math.random() * 6, w: (Math.random() - .5) * .5 }));
             const beacon = new T.Group(); scene.add(beacon);
             { const mm = new T.MeshPhysicalMaterial({ color: '#c9d2e6', metalness: 1, roughness: .28, clearcoat: 1 });
-                const mast = new T.Mesh(new T.CylinderGeometry(.18, .32, 9, 16), mm); mast.position.y = 1.5; beacon.add(mast);
-                const hab = new T.Mesh(new T.TorusGeometry(2.2, .32, 14, 48), mm); hab.rotation.x = Math.PI / 2; hab.position.y = 3.6; beacon.add(hab);
-                const hub = new T.Mesh(new T.SphereGeometry(.75, 24, 16), mm); hub.position.y = 3.6; beacon.add(hub);
+                const gm = new T.CylinderGeometry(.18, .32, 9, 16); gm.translate(0, 1.5, 0); const gh = new T.TorusGeometry(2.2, .32, 14, 48); gh.rotateX(Math.PI / 2); gh.translate(0, 3.6, 0); const gb = new T.SphereGeometry(.75, 24, 16); gb.translate(0, 3.6, 0);
+                beacon.add(new T.Mesh(T.mergeGeometries([gm, gh, gb].map((g) => g.index ? g.toNonIndexed() : g), false), mm)); /* one draw for the station body */
                 const band = new T.Mesh(new T.TorusGeometry(2.2, .06, 8, 64), new T.MeshBasicMaterial({ color: '#7fd8ff', toneMapped: false })); band.rotation.x = Math.PI / 2; band.position.y = 3.95; beacon.add(band);
                 beacon.userData.lamp = new T.Sprite(new T.SpriteMaterial({ map: flTex, color: '#ff4d5e', blending: T.AdditiveBlending, transparent: true, depthWrite: false, toneMapped: false })); beacon.userData.lamp.position.y = 6.2; beacon.userData.lamp.scale.setScalar(2.2); beacon.add(beacon.userData.lamp); }
 
@@ -854,7 +853,7 @@ gl_FragColor=vec4(min(vec3(.3,.8,1.)*a*vC.r+vec3(.6,.9,1.)*fr*vC.g*.45,vec3(.85)
             function flyTo(text, x, y, target, done) {
                 const e = D.createElement('div'); e.className = 'g3gr-fly'; e.textContent = text; e.style.left = x + 'px'; e.style.top = y + 'px'; host.appendChild(e);
                 const r = target && target.getBoundingClientRect(), h0 = hb(), tx = r ? r.left - h0.left + r.width * .7 - x : 0, ty = r ? r.top - h0.top + r.height / 2 - y : -60;
-                const an = e.animate([{ transform: 'translate(-50%,-50%) scale(.6)', opacity: 0 }, { transform: 'translate(-50%,-120%) scale(1.25)', opacity: 1, offset: .25 }, { transform: `translate(calc(-50% + ${tx}px),calc(-50% + ${ty}px)) scale(.7)`, opacity: .9 }], { duration: RED ? 300 : 820, easing: 'cubic-bezier(.5,0,.25,1)', fill: 'forwards' });
+                const an = e.animate([{ transform: 'translate(-50%,-50%) scale(.6)', opacity: 0 }, { transform: 'translate(-50%,-120%) scale(.95)', opacity: 1, offset: .25 }, { transform: `translate(calc(-50% + ${tx}px),calc(-50% + ${ty}px)) scale(.7)`, opacity: .9 }], { duration: RED ? 300 : 820, easing: 'cubic-bezier(.5,0,.25,1)', fill: 'forwards' });
                 an.onfinish = () => { e.remove(); if (done) done(); };
             }
             function flashRed() { if (RED) return; flashEl.animate([{ opacity: 0 }, { opacity: 1, offset: .15 }, { opacity: 0 }], { duration: 650, easing: 'ease-out' }); }
@@ -910,7 +909,7 @@ gl_FragColor=vec4(min(vec3(.3,.8,1.)*a*vC.r+vec3(.6,.9,1.)*fr*vC.g*.45,vec3(.85)
                         if (r[0]) {
                             myOk++;
                             const tgt = () => D.querySelector('#gr-ui .grx-side .grx-lr.me') || D.querySelector('#gr-ui .grx-lr.me') || D.querySelector('#gr-ui .grx-res b');
-                            if (p) setTimeout(() => { if (!alive) return; const t = tgt(); flyTo('+' + r[1], p.x, p.y - 14, t, () => { const t2 = tgt(); if (t2 && t2.classList) { t2.classList.remove('bump'); void t2.offsetWidth; t2.classList.add('bump'); } }); }, 180);
+                            if (p) setTimeout(() => { if (!alive) return; const t = tgt(), rp = D.querySelector('#gr-ui .grx-res'), hb = host.getBoundingClientRect(), rb = rp && rp.getBoundingClientRect(), fx0 = rb && rb.width ? rb.left - hb.left + rb.width / 2 : p.x, fy0 = rb && rb.width ? rb.bottom - hb.top + 4 : p.y - 14; flyTo('+' + r[1], fx0, fy0, t, () => { const t2 = tgt(); if (t2 && t2.classList) { t2.classList.remove('bump'); void t2.offsetWidth; t2.classList.add('bump'); } }); }, 180);
                             G3.sfx.ok();
                         } else {
                             if (p) G3.ui.float(host, p.x, p.y - 64, r[1] ? 'Shield +' + r[1] : r[3] < 0 ? 'Too slow' : 'Stalled', r[1] ? '#8fd3ff' : '#ff9aac');
@@ -996,7 +995,7 @@ gl_FragColor=vec4(min(vec3(.3,.8,1.)*a*vC.r+vec3(.6,.9,1.)*fr*vC.g*.45,vec3(.85)
                     s.kick.to(0);
                     /* never let a rival sit between my camera and my ship */
                     if (follow && s.id !== meId) z = Math.min(z, meZ + .4 + Math.abs(x - (me ? me.px : 0)) * .25);
-                    if (pi >= 0 && s.podIn === 2 && !s.landed && s.y.x - ty < .01) { s.landed = 1; s.sq = .9; st.shake(.05); emit(smoke, v1.set(x, PH[pi] - .58, PZ + .4), 26, { col: c3.setRGB(.75, .7, .62), speed: 2.6, ring: 1, life: 1.1, size: .35, grow: 2 }); G3.sfx.thud(); }
+                    if (pi >= 0 && s.podIn === 2 && !s.landed && s.y.x - ty < .01) { s.landed = 1; s.sq = .9; st.shake(.15); emit(smoke, v1.set(x, PH[pi] - .58, PZ + .4), 26, { col: c3.setRGB(.75, .7, .62), speed: 2.6, ring: 1, life: 1.1, size: .35, grow: 2 }); G3.sfx.thud(); }
                     s.sq *= Math.pow(.02, dt);
                     const vx = (x - s.lastX) / Math.max(dt, 1e-3); s.lastX = x; s.bank += (clamp(-vx * .25, -.7, .7) - s.bank) * Math.min(1, dt * 6);
                     s.thrust += (0 - s.thrust) * Math.min(1, dt * 1.6); s.wob *= Math.pow(.18, dt); s.red *= Math.pow(.2, dt); s.shFlash *= Math.pow(.1, dt); s.shock = Math.max(0, s.shock - dt * 2.2);
@@ -1006,7 +1005,7 @@ gl_FragColor=vec4(min(vec3(.3,.8,1.)*a*vC.r+vec3(.6,.9,1.)*fr*vC.g*.45,vec3(.85)
                     const bob = Math.sin(tNow * 1.4 + s.ph) * .09 * (RED ? .3 : 1), spinA = s.spin > 0 ? (1 - G3.ease.out(1 - s.spin)) * 0 + Math.sin((1 - s.spin) * Math.PI) * 2.4 : 0;
                     const r = s.roll.step(dt) + s.bank + Math.sin(tNow * .9 + s.ph) * .05 + Math.sin(tNow * 24) * s.wob * .45 + spinA;
                     s.roll.to(0);
-                    const pitch = -s.thrust * .05 + Math.sin(tNow * 1.1 + s.ph) * .02 + (pi >= 0 ? .08 : 0), yaw = Math.sin(tNow * .6 + s.ph) * .03 + s.wob * Math.sin(tNow * 13) * .12 + (pi >= 0 ? Math.sin(tNow * .8 + pi) * .25 : 0);
+                    const pitch = -s.thrust * .05 + Math.sin(tNow * 1.1 + s.ph) * .02 + (pi >= 0 ? .08 : 0), yaw = Math.sin(tNow * .6 + s.ph) * .03 + s.wob * Math.sin(tNow * 13) * .12 + (pi >= 0 ? Math.PI - .7 + (pi ? (pi === 1 ? .25 : -.25) : 0) + Math.sin(tNow * .8 + pi) * .1 : 0);
                     s.px = x; s.py = y + bob; s.pz = z;
                     if (s.id === meId) { meZ = z; for (let k = 0; k < 4; k++) if (!demo && lastMeZ > gZ[k] && z <= gZ[k] && ui !== 'home') { gFlash[k] = 1; gShock.visible = true; gShock.userData.t = 0; gShock.position.set(0, -.62, gZ[k]); G3.sfx.tick(); } lastMeZ = z; }
                     const sqv = s.sq * Math.cos((1 - s.sq) * 14);
@@ -1016,7 +1015,7 @@ gl_FragColor=vec4(min(vec3(.3,.8,1.)*a*vC.r+vec3(.6,.9,1.)*fr*vC.g*.45,vec3(.85)
                     if (cellA.array[i] !== s.idx % 32) { cellA.array[i] = s.idx % 32; cellA.needsUpdate = true; }
                     { const kk = KIND[s.type] || 0; if (kdA.array[i] !== kk) { kdA.array[i] = kk; kdA.needsUpdate = true; } }
                     const blink = ((tNow * 1.2 + s.ph) % 1) < .1 ? .95 : .18; iNav.setColorAt(i, c3.setScalar(blink));
-                    if (pi === 0) { crown.visible = true; crown.position.set(x, s.py + .34 * sc, z - .35 * sc); crown.rotation.set(-.12, tNow * 1.2, 0); crown.scale.setScalar(sc * Math.min(1, ps)); }
+                    if (pi === 0) { crown.visible = true; crown.position.set(x, s.py + .75 * sc, z); crown.rotation.set(-.12, tNow * 1.2, 0); crown.scale.setScalar(sc * 2.4 * Math.min(1, ps)); }
                     /* engine: nozzle glow, flame cone, long trail, shock ring */
                     const flick = s.thrust < 0 ? (Math.sin(tNow * 47 + s.ph) > 0 ? .25 : .9) : 1;
                     const thr = clamp(.75 + s.thrust * .6, .15, 2.6) * flick * (isEnd && pi < 0 ? .7 : 1);
@@ -1029,7 +1028,7 @@ gl_FragColor=vec4(min(vec3(.3,.8,1.)*a*vC.r+vec3(.6,.9,1.)*fr*vC.g*.45,vec3(.85)
                     const fl = (.55 + thr * .7 + Math.max(0, s.thrust) * 1.1) * (1 + .07 * Math.sin(tNow * 41 + s.ph));
                     m5.makeTranslation(0, 0, .92); m5.scale(vS.set(1, 1, fl)); m5.premultiply(m4); iFlame.setMatrixAt(i, m5); iFlame.setColorAt(i, c3.copy(col).multiplyScalar(clamp(.5 + thr * .3, .2, 1)));
                     const tl = (1.6 + thr * 2.4 + (s.thrust > 0 ? s.thrust * 3.2 : 0)) * (1 + .06 * Math.sin(tNow * 31 + s.ph));
-                    m5.makeTranslation(0, 0, 1.0); m5.scale(vS.set(1 + thr * .2, 1 + thr * .2, tl)); m5.premultiply(m4);
+                    m5.makeTranslation(0, 0, 1.0); m5.scale(vS.set(1 + thr * .2, 1 + thr * .2, pi >= 0 ? 1e-4 : tl)); m5.premultiply(m4);
                     iTrail.setMatrixAt(i, m5); iTrail.setColorAt(i, c3.copy(col).multiplyScalar(clamp(.35 + thr * .3, .1, .9)));
                     const shk = s.shock > 0 ? sc * (.4 + (1 - s.shock) * 2.6) : 0;
                     m5.compose(v1.set(x, s.py - .02 * sc, z + 1.0 * sc), q, vS.set(shk, shk, shk)); iShock.setMatrixAt(i, m5); iShock.setColorAt(i, c3.copy(col).multiplyScalar(Math.min(.85, s.shock * .95)));
@@ -1070,7 +1069,7 @@ gl_FragColor=vec4(min(vec3(.3,.8,1.)*a*vC.r+vec3(.6,.9,1.)*fr*vC.g*.45,vec3(.85)
                 let fx = 0, fy = 0, fz = 0, cx, cy, cz, lx, ly, lz; camBack = 0;
                 if (isEnd && endShown) {
                     endT += dt; orbit += dt * (RED ? .04 : .14);
-                    const a = Math.sin(orbit) * .5, asp = st.w / Math.max(1, st.h), hf = Math.atan(Math.tan(fovS.x * Math.PI / 360) * asp), rad = Math.max(asp > 1 ? 17.5 : 13, 6.4 / Math.tan(hf) + 2.5) - Math.min(1.5, endT * .5);
+                    const a = Math.sin(orbit) * .5, asp = st.w / Math.max(1, st.h), hf = Math.atan(Math.tan(fovS.x * Math.PI / 360) * asp), rad = asp < .8 ? Math.max(9.5, 5.1 / Math.tan(hf) + 2) : Math.max(asp > 1 ? 17.5 : 13, 6.4 / Math.tan(hf) + 2.5) - Math.min(1.5, endT * .5);
                     cx = Math.sin(a) * rad; cy = 4.4; cz = PZ + Math.cos(a) * rad; lx = 0; ly = 2.3; lz = PZ;
                 } else if (demo || !N) {
                     orbit += dt * (RED ? .03 : .09);
@@ -1119,7 +1118,7 @@ gl_FragColor=vec4(min(vec3(.3,.8,1.)*a*vC.r+vec3(.6,.9,1.)*fr*vC.g*.45,vec3(.85)
                     if (isQ) { const sp2 = D.querySelector('#gr-ui .grx-spacer'); if (sp2) { const b = sp2.getBoundingClientRect(), hb = host.getBoundingClientRect(); if (b.height > 70 && b.width > 120) { ccx = b.left - hb.left + b.width / 2; ccy = b.top - hb.top + b.height / 2; } } }
                     else if (ui === 'home') { ccy = st.h * (st.w > st.h ? .27 : .2); }
                     else if (ui === 'pcount' || ui === 'hcount') ccy = st.h * .68;
-                    else if (isEnd) { if (st.w >= 860) { ccx = st.w * .3; ccy = st.h * .5; } else ccy = st.h * .22; }
+                    else if (isEnd) { if (st.w >= 860) { ccx = st.w * .3; ccy = st.h * .5; } else ccy = st.h * .27; }
                     else if (ui === 'setup' || ui === 'join' || ui === 'hlobby' || ui === 'plobby' || ui === 'wait') { if (st.w > 1000) { ccx = st.w * .86; ccy = st.h * .5; } else ccy = st.h * 1.6; }
                     else ccy = st.h * .5;
                     const qt = D.querySelector('#gr-ui .grx-qtext'); hudB = qt ? qt.getBoundingClientRect().bottom - host.getBoundingClientRect().top : 0;

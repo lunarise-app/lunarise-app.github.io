@@ -410,7 +410,7 @@
         const slots = []; for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) slots.push([(c - (cols - 1) / 2) * sx, y0 + (rows - 1 - r) * sy, .78]);
         const signW = Math.min(bw * .5, 5.6), signH = signW / 3.2, signY = wallTop + 1.25 + signH / 2;
         /* Lumi hosts from the counter, at the front-left corner of the opening */
-        const ls = port ? 1.0 : 1.25, lumi = { x: -(hw - (port ? .5 : .65)), y: .62, z: 1.95, s: ls, w: 1.95 * ls, h: 2.45 * ls };
+        const ls = port ? 1.0 : 1.25, lumi = { x: -(hw - (port ? .5 : .98 * ls)), y: .62, z: 1.95, s: ls, w: 1.95 * ls, h: 2.45 * ls };
         /* slot under Lumi stays free (the old game had 12 slots: keep at least 11) */
         const free = slots.filter(p => !(p[0] < lumi.x + lumi.w * .5 + .6 && p[1] < lumi.y + lumi.h));
         return { cols, rows, sx, sy, bw, bh, wallBot, wallTop, slots: free.length >= 11 ? free : slots, signW, signH, signY, port, asp, lumi, key: cols + 'x' + rows };

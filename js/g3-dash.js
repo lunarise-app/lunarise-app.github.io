@@ -627,7 +627,7 @@
        ===================================================================== */
     const MAT = {}, GEO = {};
     let LV = [];          // livery materials
-    let SEGS = [], BPROTO = [], segN = 0;
+    let SEGS = [], BPROTO = [], BPAIR = [], segN = 0;
     let dust = null, rim = null, fill = null, ENVI = .55, SUND = null;
     let sky = null, skyL = [], sun = null, hemi = null, tunLight = null, fogC = null, streaks = null, STREAK = null, drone = null;
     const CFOG = { open: null, tun: null };
@@ -660,6 +660,7 @@
         MAT.pring = own(new T3.MeshBasicMaterial({ color: 0xffd27a, transparent: true, opacity: .9, depthWrite: false, blending: T3.AdditiveBlending, side: T3.DoubleSide }));
         { const c = cnv(4, 64), x = c.getContext('2d'), gr = x.createLinearGradient(0, 0, 0, 64); gr.addColorStop(0, 'rgba(0,0,0,.3)'); gr.addColorStop(.18, 'rgba(0,0,0,.12)'); gr.addColorStop(.55, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,.6)'); x.fillStyle = gr; x.fillRect(0, 0, 4, 64); TX.ao = ctex(c); }
         MAT.ao = own(new T3.MeshBasicMaterial({ map: TX.ao, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }));
+        MAT.trk = std({ vertexColors: true, roughness: .6, metalness: .35 });
         MAT.prop = std({ vertexColors: true, roughness: .8, metalness: .05 });
         MAT.awn = ['#c8402e', '#2f7f8d', '#e3a33a', '#4b5a78', '#e9e2d3'].map(c => std({ color: c, roughness: .7, side: T3.DoubleSide }));
         MAT.bld = []; TX.fac.forEach((t, i) => ['#ffffff', i === 2 ? '#d8e6f2' : '#f0e0cf'].forEach(tint => MAT.bld.push(std({ map: t, color: tint, emissive: 0xffffff, emissiveMap: TX.facE[i], emissiveIntensity: .62, roughnessMap: TX.facR[i], roughness: 1, metalness: i === 2 ? .3 : .05 }))));
@@ -701,12 +702,12 @@
         /* chamfered concrete sleepers: octagon profile extruded across the track, small random yaw */
         const sp = new T3.Shape(), q = .14, qh = .08, ch = .035; sp.moveTo(-q + ch, -qh); sp.lineTo(q - ch, -qh); sp.lineTo(q, -qh + ch); sp.lineTo(q, qh - ch); sp.lineTo(q - ch, qh); sp.lineTo(-q + ch, qh); sp.lineTo(-q, qh - ch); sp.lineTo(-q, -qh + ch); sp.closePath();
         const slp = () => { const g = new T3.ExtrudeGeometry(sp, { depth: 2.5, bevelEnabled: false, steps: 1 }); g.translate(0, 0, -1.25); g.rotateY(Math.PI / 2); const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * .8, uv.getY(i) * .8); return g; };
-        const sl = []; LX.forEach(x => { for (let z = -SEG / 2 + .3; z < SEG / 2; z += .6) { const g = slp(); g.rotateY((Math.random() - .5) * .07); g.translate(x + (Math.random() - .5) * .04, .28, z + (Math.random() - .5) * .05); sl.push(g); } });
+        const sl = []; LX.forEach(x => { for (let z = -SEG / 2 + .3; z < SEG / 2; z += LOW ? .75 : .6) { const g = LOW ? bx(2.5, .16, .28, 0, 0, 0, 1) : slp(); g.rotateY((Math.random() - .5) * .07); g.translate(x + (Math.random() - .5) * .04, .28, z + (Math.random() - .5) * .05); sl.push(g); } });
         sl.push(bx(.36, .55, SEG, -4.55, .27, 0, 2), bx(.36, .55, SEG, 4.55, .27, 0, 2));
         /* per-sleeper tint jitter (weathering) */
         sl.forEach((g, i) => { const n = g.attributes.position.count, k = i >= sl.length - 2 ? 1 : .8 + Math.random() * .28, wa = Math.random() * .06, C = new Float32Array(n * 3); for (let j = 0; j < n; j++) { C[j * 3] = k + wa; C[j * 3 + 1] = k; C[j * 3 + 2] = k - wa; } g.setAttribute('color', new T3.BufferAttribute(C, 3)); });
         GEO.conc = merge(sl);
-        const rl = [], rt = []; LX.forEach(x => [-.75, .75].forEach(r => { rl.push(bx(.2, .03, SEG, x + r, .375, 0), cyl(.045, .045, SEG, 8, x + r, .385, 0, Math.PI / 2), bx(.045, .1, SEG, x + r, .44, 0)); rt.push(rbox(.11, .06, SEG, .02, x + r, .5, 0)); }));
+        const rl = [], rt = []; LX.forEach(x => [-.75, .75].forEach(r => { rl.push(bx(.2, .03, SEG, x + r, .375, 0), cyl(.045, .045, SEG, 8, x + r, .385, 0, Math.PI / 2), bx(.045, .1, SEG, x + r, .44, 0)); rt.push(LOW ? bx(.11, .06, SEG, x + r, .5, 0) : rbox(.11, .06, SEG, .02, x + r, .5, 0)); }));
         /* fastener plates + clips on every second sleeper (mid/high) */
         if (!LOW) LX.forEach(x => { for (let z = -SEG / 2 + .3; z < SEG / 2; z += 1.2) [-.75, .75].forEach(r => { rl.push(bx(.3, .03, .2, x + r, .375, z)); rl.push(bx(.05, .05, .07, x + r - .12, .41, z), bx(.05, .05, .07, x + r + .12, .41, z)); }); });
         GEO.railTop = merge(rt);
@@ -770,10 +771,13 @@
         { const N = []; [-1, 1].forEach(s => { N.push(vc(bx(.34, .2, SEG, s * 4.62, .66, 0), '#6b6f76'), vc(bx(.3, .04, SEG, s * 4.62, .77, 0), '#8c9098'), vc(cyl(.06, .06, SEG, 8, s * 4.38, .5, 0, Math.PI / 2), '#3d4a5c'));
             for (let z = -SEG / 2 + 2; z < SEG / 2; z += 4) N.push(vc(bx(.06, .36, .06, s * 4.4, .55, z), '#3a3f47')); });
           N.push(vc(cyl(.07, .08, 3.4, 8, -4.7, 1.7, 4), '#2b2f36'), vc(bx(.36, .8, .26, -4.7, 3.4, 4), '#1d2026'), vc(ico(.09, -4.7, 3.62, 4.14), '#ff4a3a'), vc(ico(.09, -4.7, 3.3, 4.14), '#3dff8a'), vc(bx(.5, .5, .04, -4.7, 3.4, 3.86), '#111317'));
-          GEO.near = merge(N); }
+          GEO.near = merge(N);
+          if (LOW) { GEO.propsLow = [0, 1, 2, 3].map(i => merge([GEO.props[i].clone(), GEO.props[(i + 1) % 4].clone().rotateY(Math.PI), vc(GEO.lampPole.clone(), '#2b2f36'), vc(GEO.lampHead.clone(), '#fff1c8')])); GEO.swLow = merge([vc(GEO.street.clone(), '#56555c'), vc(GEO.walk.clone(), '#b5ada3')]); }
+          if (LOW) { const cl = (g, c) => { const q = g.clone(); if (c) vc(q, c); return q; }; GEO.trackLow = merge([cl(GEO.bed, '#b3aa9f'), cl(GEO.conc), cl(GEO.steel, '#858b93'), cl(GEO.railTop, '#d2cbc2'), cl(GEO.near)]); } }
         GEO.awn = own(new T3.BoxGeometry(1.5, .1, 1)); GEO.awn.translate(.75, 0, 0);
         for (const k in GEO) if (GEO[k] && GEO[k].isBufferGeometry) GEO[k].name = k;
         BPROTO = [[10, 14, 10], [11, 22, 11], [9, 30, 10], [10, 18, 11], [11, 38, 10], [10, 26, 11], [9, 46, 10], [12, 12, 10], [8, 34, 10], [11, 20, 11]].map(p => bldGeo(p[0], p[1], p[2]));
+        if (LOW) BPAIR = [0, 1, 2, 3, 4, 5, 6, 7].map(i => { const a = BPROTO[(i * 3) % 10], b = BPROTO[(i * 7 + 2) % 10], L = [a.clone().translate(-(12.5 + a.userData.w / 2 + Math.random() * 2), 0, SEG / 4 + rnd(-1, 1))]; if (i % 4 !== 3) L.push(b.clone().translate(-(12.5 + b.userData.w / 2 + Math.random() * 2), 0, -SEG / 4 + rnd(-1, 1))); return merge(L); });
         /* obstacles */
         GEO.coin = (() => { const pts = [[0, -.07], [.38, -.07], [.4, -.055], [.44, -.075], [.49, -.06], [.5, -.035], [.5, .035], [.49, .06], [.44, .075], [.4, .055], [.38, .07], [0, .07]].map(p => new T3.Vector2(p[0] * .82, p[1] * 1.15)); const g = new T3.LatheGeometry(LOW ? [pts[0], pts[1], pts[5], pts[6], pts[10], pts[11]] : pts, LOW ? 12 : 24); g.rotateX(Math.PI / 2); return own(g); })();
         GEO.tok = own(new T3.RoundedBoxGeometry(1.62, 1.62, .4, 4, .26));
@@ -833,11 +837,12 @@
     }
     function buildSeg() {
         const g = new T3.Group(), s = { g, k: 0, kind: 'open' };
-        g.add(mesh(GEO.bed, MAT.gravel, false, true), mesh(GEO.conc, MAT.sleeper, false, true), mesh(GEO.steel, MAT.steel, false, true), mesh(GEO.railTop, MAT.railTop, false, true));
-        s.open = new T3.Group(); s.open.add(mesh(GEO.street, MAT.asph, false, true), mesh(GEO.walk, MAT.conc, false, true), mesh(GEO.lampPole, MAT.dark), mesh(GEO.lampHead, MAT.lamp));
-        s.b = []; for (let i = 0; i < 4; i++) { const m = mesh(BPROTO[0], MAT.bld[0], false, !LOW); m.aw = mesh(GEO.awn, MAT.awn[0]); m.add(m.aw); s.b.push(m); s.open.add(m); }
-        s.pr = [mesh(GEO.props[0], MAT.prop, false, true), mesh(GEO.props[1], MAT.prop, false, true)]; s.pr[1].rotation.y = Math.PI; s.open.add(s.pr[0], s.pr[1]);
-        g.add(mesh(GEO.near, MAT.prop, false, true));
+        if (LOW) g.add(mesh(GEO.trackLow, MAT.trk)); else g.add(mesh(GEO.bed, MAT.gravel, false, true), mesh(GEO.conc, MAT.sleeper, false, true), mesh(GEO.steel, MAT.steel, false, true), mesh(GEO.railTop, MAT.railTop, false, true));
+        s.open = new T3.Group(); s.lh = mesh(GEO.lampHead, MAT.lamp);
+        if (LOW) { s.lp = null; s.open.add(mesh(GEO.swLow, MAT.prop)); } else { s.lp = mesh(GEO.lampPole, MAT.dark); s.open.add(mesh(GEO.street, MAT.asph, false, true), mesh(GEO.walk, MAT.conc, false, true), s.lp, s.lh); }
+        s.b = []; if (LOW) { [0, 1].forEach(i => { const m = mesh(BPAIR[0], MAT.bld[0]); m.rotation.y = i * Math.PI; s.b.push(m); s.open.add(m); }); } else for (let i = 0; i < 4; i++) { const m = mesh(BPROTO[0], MAT.bld[0], false, !LOW); m.aw = mesh(GEO.awn, MAT.awn[0]); if (!LOW) m.add(m.aw); s.b.push(m); s.open.add(m); }
+        s.pr = LOW ? [mesh(GEO.propsLow[0], MAT.prop)] : [mesh(GEO.props[0], MAT.prop, false, true), mesh(GEO.props[1], MAT.prop, false, true)]; if (s.pr[1]) s.pr[1].rotation.y = Math.PI; s.pr.forEach(p => s.open.add(p));
+        if (!LOW) g.add(mesh(GEO.near, MAT.prop, false, true));
         s.catP = mesh(GEO.catP, MAT.steel); s.cat1 = mesh(GEO.cat1, MAT.steel); g.add(s.catP, s.cat1);
         if (!LOW) { s.ray = mesh(GEO.ray, MAT.ray); s.ray.quaternion.setFromUnitVectors(new T3.Vector3(0, -1, 0), new T3.Vector3().copy(SUND).negate()); s.ray.renderOrder = 4; s.open.add(s.ray); }
         s.tun = new T3.Group(); s.tun.add(mesh(GEO.tun, MAT.tun, false, true), mesh(GEO.tunLight, MAT.tunLight), mesh(GEO.tunTray, MAT.dark), mesh(GEO.tunPool, MAT.tunPool));
@@ -848,15 +853,16 @@
     }
     function decorate(s, kind) {
         s.kind = kind; s.open.visible = kind !== 'tunnel'; s.tun.visible = kind === 'tunnel'; s.portal.visible = kind === 'tunnel' && lastKind !== 'tunnel'; s.sta.visible = kind === 'station';
-        s.open.children[2].visible = s.open.children[3].visible = kind === 'open';
-        for (let i = 0; i < 4; i++) {
+        s.lh.visible = kind === 'open'; if (s.lp) s.lp.visible = kind === 'open';
+        if (LOW) s.b.forEach(m => { m.geometry = pick(BPAIR); m.material = MAT.bld[(Math.random() * MAT.bld.length) | 0]; m.visible = kind !== 'tunnel'; });
+        else for (let i = 0; i < 4; i++) {
             const m = s.b[i], side = i < 2 ? -1 : 1, pi = (Math.random() * BPROTO.length) | 0; m.geometry = BPROTO[pi]; m.material = MAT.bld[(Math.random() * MAT.bld.length) | 0];
             const dx = m.geometry.userData.w; m.position.set(side * (12.5 + dx / 2 + Math.random() * 2.5), 0, (i % 2 ? -SEG / 4 : SEG / 4) + rnd(-1.4, 1.4));
             m.visible = kind !== 'tunnel' && Math.random() > .22;
             m.aw.visible = Math.random() < .55; m.aw.material = pick(MAT.awn); m.aw.position.set(-side * dx / 2, 3.7 + Math.random() * .4, 0); m.aw.rotation.set(0, side > 0 ? Math.PI : 0, -.32); m.aw.scale.set(1, 1, 3 + Math.random() * 4);
         }
         segN++; s.catP.visible = segN % 2 === 0; s.cat1.visible = !s.catP.visible;
-        s.pr.forEach(p => { p.visible = kind === 'open' && Math.random() < .85; p.geometry = pick(GEO.props); });
+        s.pr.forEach(p => { p.visible = kind === 'open' && (LOW || Math.random() < .85); p.geometry = pick(LOW ? GEO.propsLow : GEO.props); });
         if (s.ray) { s.ray.visible = kind === 'open' && Math.random() < .7; s.ray.position.set(-9.5 - Math.random() * 3, rnd(7, 12), rnd(-8, 8)); }
         if (kind === 'station') { s.adL.material = pick(MAT.ad); s.adR.material = pick(MAT.ad); }
         lastKind = kind;
@@ -870,7 +876,7 @@
             fragmentShader: 'uniform vec3 top;uniform vec3 mid;uniform vec3 hor;uniform vec3 sunC;uniform vec3 sunD;uniform vec3 fogC;uniform float dark;varying vec3 vw;void main(){vec3 d=normalize(vw);float h=d.y;vec3 c=mix(hor,mid,smoothstep(.0,.3,h));c=mix(c,top,smoothstep(.25,.9,h));float s=max(dot(d,sunD),0.);c=mix(c,fogC,(1.-smoothstep(-.02,.14,h))*.75);c+=sunC*(smoothstep(.9994,.9998,s)*2.6+pow(s,320.)*.7+pow(s,28.)*.27+pow(s,5.)*.12);c=mix(c,fogC,smoothstep(.0,-.08,h));c*=1.-dark*.6;gl_FragColor=vec4(c,1.);\n#include <colorspace_fragment>\n}'
         }));
         sky = new T3.Mesh(own(new T3.SphereGeometry(320, 32, 16)), m); sky.renderOrder = -2; sky.frustumCulled = false; scene.add(sky);
-        skyL = [0, 1, 2].map(L => {
+        skyL = (LOW ? [0, 1] : [0, 1, 2]).map(L => {
             const R = [250, 175, 128][L], H = [110, 70, 52][L], g = own(new T3.CylinderGeometry(R, R, H, 48, 1, true, Math.PI - 1.9, 3.8));
             const tx = L === 2 ? own(TX.sky[1].clone()) : TX.sky[L]; if (L === 2) { tx.repeat.set(1.4, 1); tx.offset.x = .37; tx.needsUpdate = true; }
             const mm = own(new T3.MeshBasicMaterial({ map: tx, transparent: true, depthWrite: false, fog: false, side: T3.BackSide, color: L === 2 ? 0x9a8f9e : 0xffffff }));
@@ -1279,11 +1285,11 @@
         const blob = new T3.Mesh(GEO.blob, MAT.blob); blob.position.y = .03; blob.renderOrder = 1; rootG.add(blob);
         const stars = grp(0, 2.05, 0); [0, 1, 2].forEach(i => { const m = new T3.Mesh(GEO.chunk, MAT.star); m.position.set(Math.cos(i * TAU / 3) * .38, 0, Math.sin(i * TAU / 3) * .38); m.scale.setScalar(.8); stars.add(m); }); stars.visible = false; rootG.add(stars);
         /* merge same-material parts per bone group: far fewer draw calls */
-        const keep = new Set([visM, bub, ring, blob]);
+        const keep = new Set([visM, bub, ring, blob]), bodyM = pm({ vertexColors: true, metalness: boy ? 0 : .25, roughness: boy ? .6 : .36, clearcoat: boy ? 0 : .7, clearcoatRoughness: .15, sheen: boy ? .4 : 0 });
         const mk = (gn) => {
             if (gn === stars) return; const by = new Map();
-            gn.children.forEach(ch => { if (ch.isMesh && !keep.has(ch) && !ch.children.length) { if (!by.has(ch.material)) by.set(ch.material, []); by.get(ch.material).push(ch); } });
-            by.forEach((arr, m) => { if (arr.length < 2) return; const gs = arr.map(o => { o.updateMatrix(); const g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone(); g.applyMatrix4(o.matrix); return g; }); const mg = T3.mergeGeometries(gs, false); gs.forEach(g => g.dispose()); if (!mg) return; G.push(mg); const mm = new T3.Mesh(mg, m); mm.castShadow = true; arr.forEach(o => gn.remove(o)); gn.add(mm); });
+            gn.children.forEach(ch => { if (ch.isMesh && !keep.has(ch) && !ch.children.length) { const k = ch.material === M.glow ? M.glow : bodyM; if (!by.has(k)) by.set(k, []); by.get(k).push(ch); } });
+            by.forEach((arr, m) => { if (m === M.glow && arr.length < 2) return; const gs = arr.map(o => { o.updateMatrix(); const g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone(); g.applyMatrix4(o.matrix); const c = o.material.color, n = g.attributes.position.count, C = new Float32Array(n * 3); for (let i = 0; i < n; i++) { C[i * 3] = c.r; C[i * 3 + 1] = c.g; C[i * 3 + 2] = c.b; } g.setAttribute('color', new T3.BufferAttribute(C, 3)); return g; }); const mg = T3.mergeGeometries(gs, false); gs.forEach(g => g.dispose()); if (!mg) return; G.push(mg); const mm = new T3.Mesh(mg, m); mm.castShadow = true; arr.forEach(o => gn.remove(o)); gn.add(mm); });
             gn.children.forEach(ch => { if (!ch.isMesh) mk(ch); });
         };
         mk(rootG);
@@ -1436,7 +1442,7 @@
     }
     function world(dt, t, rdt) {
         const SEGN = SEGS.length;
-        for (let i = 0; i < SEGN; i++) { const s = SEGS[i]; let z = S.dist - (s.k * SEG + SEG / 2); if (z - SEG / 2 > 14) { s.k += SEGN; decorate(s, nextKind()); z = S.dist - (s.k * SEG + SEG / 2); } s.g.position.z = z; s.g.visible = !LOW || z + SEG / 2 > -100; }
+        for (let i = 0; i < SEGN; i++) { const s = SEGS[i]; let z = S.dist - (s.k * SEG + SEG / 2); if (z - SEG / 2 > 14) { s.k += SEGN; decorate(s, nextKind()); z = S.dist - (s.k * SEG + SEG / 2); } s.g.position.z = z; s.g.visible = !LOW || z + SEG / 2 > -80; }
         /* letters, coins, boxes, barriers, trains */
         const blink = Math.sin(t * 7) > 0; if (blink !== lampOn) { lampOn = blink; }
         const px = S.x, py = S.y + 1; let coinDirty = COIN.dirty; COIN.dirty = false; const dm = COIN.dm; let cMax = -1;
@@ -1447,7 +1453,7 @@
                 if (o.gone) { COIN.im.setMatrixAt(o.idx, COIN.zero); coinDirty = true; continue; }
                 let x = LX[o.lane], y = o.y, zz = z;
                 if (o.pull) { o.pull = Math.min(1, o.pull + rdt * 4); const k = easeIO(o.pull); x = lerp(x, px, k); y = lerp(y, py, k); zz = lerp(z, 0, k); if (o.pull >= 1 && !o.gone) { getCoin(o); COIN.im.setMatrixAt(o.idx, COIN.zero); coinDirty = true; continue; } }
-                if (zz < (LOW ? -92 : -VIEW - 10) || (zz > (S.mode === 'crash' || S.mode === 'save' || S.mode === 'saveWait' ? -5 : 1.6) && !o.pull)) { COIN.im.setMatrixAt(o.idx, COIN.zero); coinDirty = true; continue; }
+                if (zz < (LOW ? -78 : -VIEW - 10) || (zz > (S.mode === 'crash' || S.mode === 'save' || S.mode === 'saveWait' ? -5 : 1.6) && !o.pull)) { COIN.im.setMatrixAt(o.idx, COIN.zero); coinDirty = true; continue; }
                 if (o.idx > cMax) cMax = o.idx; dm.position.set(x, y, zz); dm.rotation.set(0, t * 4.5 + o.ph, 0); dm.scale.setScalar(1); dm.updateMatrix(); COIN.im.setMatrixAt(o.idx, dm.matrix); coinDirty = true;
             } else if (o.k === 'train') {
                 const x = LX[o.lane];
@@ -1459,7 +1465,7 @@
                 const nxt = S.word && o.ch === S.word.en[S.got] && !o.row.res && !o.gone, hint = nxt && S.lensOn, bm = nxt && (S.lensOn || S.missAt >= 2 || (S.early && S.spelled < 1 && S.got < 2));
                 if (hint !== o.hint) { o.hint = hint; it.body.material = hint ? MAT.tokHint : MAT.tok; it.glow.material = hint ? MAT.tokGlowH : MAT.tokGlow; }
                 if (bm !== o.bm) { o.bm = bm; it.beam.visible = bm; if (!hint) it.glow.material = bm ? MAT.tokGlowH : MAT.tokGlow; }
-                g.visible = !((z > 2.2 && !o.gone) || (LOW && z < -92));
+                g.visible = !((z > 2.2 && !o.gone) || (LOW && z < -78));
                 if (o.sp > 0) { o.sp = Math.max(0, o.sp - rdt * 3); g.rotation.y += o.sp * TAU; }
                 if (o.gone) { o.pop = (o.pop || 1) + rdt * 2.5; const p = o.pop - 1, s = p < .15 ? 1 + p / .15 * .25 : 1.25 - (p - .15) * .6; g.scale.set(s * (1 - p * .7), s * (1 - p * .7), s * (1 - p * .7)); g.position.y += p * 1.5; if (p > .3) g.visible = false; }
                 else if (o.fade) { o.fade += rdt * 2.2; const s = Math.max(.01, 1 - (o.fade - 1) / .4); g.scale.set(s, s, s); }
@@ -1477,7 +1483,7 @@
         sun.target.position.set(S.x * .5, 0, -15); sun.position.copy(SUND).multiplyScalar(60).add(sun.target.position);
         let inT = 0; for (let i = 0; i < SEGN; i++) { const s = SEGS[i]; if (s.kind !== 'tunnel') continue; const z0 = s.g.position.z; if (Math.abs(z0 - 4) < SEG / 2) { inT = 1; break; } }
         tunF += (inT - tunF) * Math.min(1, rdt * 2.6);
-        fogC.copy(CFOG.open).lerp(CFOG.tun, tunF); scene.fog.color.copy(fogC); scene.fog.near = lerp(LOW ? 14 : 18, 8, tunF); scene.fog.far = lerp(LOW ? 96 : 150, LOW ? 80 : 120, tunF);
+        fogC.copy(CFOG.open).lerp(CFOG.tun, tunF); scene.fog.color.copy(fogC); scene.fog.near = lerp(LOW ? 14 : 18, 8, tunF); scene.fog.far = lerp(LOW ? 84 : 150, LOW ? 72 : 120, tunF);
         sun.intensity = lerp(3.2, .3, tunF); hemi.intensity = lerp(.42, .22, tunF); fill.intensity = lerp(1.45, .3, tunF); rim.intensity = lerp(1.6, .5, tunF); scene.environmentIntensity = lerp(ENVI, .25, tunF);
         tunLight.intensity = tunF * (28 + Math.sin(S.dist * TAU / 6) * 14); tunLight.position.set(S.x, 4.3, -1.5);
         sky.material.uniforms.dark.value = tunF; sky.position.copy(cam.position);
