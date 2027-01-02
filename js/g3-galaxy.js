@@ -236,7 +236,7 @@ ${P} .grx-opt.dim,${P} .grx-opt.gone{opacity:1;filter:none;transform:translateY(
 ${P} .grx-opt.dim .t,${P} .grx-opt.gone .t,${P} .grx-opt.dim .c,${P} .grx-opt.gone .c{color:#aab4cc;text-shadow:none}
 ${P} .grx-opt.dim .l,${P} .grx-opt.gone .l{filter:saturate(.35) brightness(.8)}
 ${P} .grx-opt .l::after{width:19px;height:19px;font-size:11px}
-${P} .grx-res.bad span:not(.g3i),${P} .grx-res.sh span:not(.g3i){font-size:15px;font-weight:700;opacity:1}
+${P} .grx-res.bad span:not(.g3i),${P} .grx-res.sh span:not(.g3i){font-size:15px;font-weight:700;opacity:1;color:#fff}${P} .grx-res.sh{white-space:nowrap;font-size:16px;padding:10px 16px}${P} .grx-res.sh span:not(.g3i)::before{content:'· '}@media(max-width:420px){${P} .grx-res.sh{font-size:15px;padding:9px 12px}${P} .grx-res.sh span:not(.g3i){font-size:13px}}
 ${P} .grx-res.bad span:not(.g3i)::before{content:'Answer: ';font-weight:600;opacity:.85}
 ${P} .grx-side{overflow:hidden;border-radius:16px;position:relative}
 ${P} .grx-side .grx-lr{position:relative;background:rgba(12,16,32,.96)}
@@ -448,7 +448,7 @@ gl_FragColor=vec4(min(c,vec3(.72)),a*uA);
     const FLAME_FS = 'uniform float uT;varying float vF;varying vec3 vC;varying vec3 vN;varying vec3 vV;void main(){float t=vF;float fr=abs(dot(normalize(vN),normalize(vV)));float fl=.78+.22*sin(uT*57.+t*23.)*sin(uT*31.+t*9.);float a=pow(1.-t,1.6)*fl*(.35+.65*fr);vec3 c=mix(vec3(1.,.97,.9)*1.6,vC,smoothstep(.0,.4,t));gl_FragColor=vec4(min(c*a*.75,vec3(.62)),1.);}';
     const DECAL_VS = 'attribute float aCell;attribute float kd;attribute float aKd;varying vec2 vUv;void main(){vUv=(uv+vec2(mod(aCell,8.),3.-floor(aCell/8.)))/vec2(8.,4.);vec3 p=abs(kd-aKd)>.5?vec3(0.):position;gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(p,1.);}';
     const DECAL_FS = 'uniform sampler2D map;varying vec2 vUv;void main(){vec4 c=texture2D(map,vUv);if(c.a<.4)discard;gl_FragColor=vec4(c.rgb*.8,c.a);\n#include <colorspace_fragment>\n}';
-    const PART_VS = 'attribute float sz;attribute float al;attribute vec3 cl;uniform float uPx;varying float vA;varying vec3 vC;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mv;gl_PointSize=min(sz*uPx*(260./max(.5,-mv.z)),uPx*90.);vA=al;vC=cl;}';
+    const PART_VS = 'attribute float sz;attribute float al;attribute vec3 cl;uniform float uPx;varying float vA;varying vec3 vC;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mv;gl_PointSize=min(sz*uPx*(260./max(.5,-mv.z)),uPx*40.);vA=al;vC=cl;}';
     const PART_FS = 'varying float vA;varying vec3 vC;void main(){vec2 p=gl_PointCoord-.5;float r=length(p);float a=smoothstep(.5,0.,r);a*=a;if(vA<.003)discard;gl_FragColor=vec4(min(vC*a*vA*.6,vec3(.55)),1.);}';
     const SMOKE_FS = 'varying float vA;varying vec3 vC;void main(){vec2 p=gl_PointCoord-.5;float r=length(p);float a=smoothstep(.5,.1,r)*vA;if(a<.003)discard;gl_FragColor=vec4(vC,a);}';
     const BEAM_FS = 'uniform float uA;varying vec2 vUv;void main(){float a=pow(vUv.y,1.6)*uA*(.6+.4*(1.-abs(vUv.x-.5)*2.));gl_FragColor=vec4(vec3(1.,.86,.55)*a,1.);}';
@@ -972,7 +972,7 @@ gl_FragColor=vec4(min(vec3(.3,.8,1.)*a*vC.r+vec3(.6,.9,1.)*fr*vC.g*.45,vec3(.85)
                 /* travel feel */
                 boostAmt *= Math.pow(.25, dt);
                 const spd = 26 + boostAmt * 110 + (isEnd ? -18 : 0);
-                travel += dt * spd; spU.uTr.value = travel; spU.uLen.value = 1.5 + boostAmt * 9; spU.uOp.value = (RED ? .1 : .2) + boostAmt * .9;
+                travel += dt * spd; spU.uTr.value = travel; spU.uLen.value = 1.5 + boostAmt * 9; spU.uOp.value = (RED ? .1 : .18) + boostAmt * .42;
                 trU.uScroll.value = travel * .02;
 
                 /* ships */
@@ -994,7 +994,7 @@ gl_FragColor=vec4(min(vec3(.3,.8,1.)*a*vC.r+vec3(.6,.9,1.)*fr*vC.g*.45,vec3(.85)
                     const x = stp(s.x, dt), y = stp(s.y, dt); let z = stp(s.z, dt) + s.kick.step(dt);
                     s.kick.to(0);
                     /* never let a rival sit between my camera and my ship */
-                    if (follow && s.id !== meId) z = Math.min(z, meZ + .4 + Math.abs(x - (me ? me.px : 0)) * .25);
+                    if (follow && s.id !== meId) z = Math.min(z, meZ + .4 + (s.lz || 0) + Math.abs(x - (me ? me.px : 0)) * .08);
                     if (pi >= 0 && s.podIn === 2 && !s.landed && s.y.x - ty < .01) { s.landed = 1; s.sq = .9; st.shake(.15); emit(smoke, v1.set(x, PH[pi] - .58, PZ + .4), 26, { col: c3.setRGB(.75, .7, .62), speed: 2.6, ring: 1, life: 1.1, size: .35, grow: 2 }); G3.sfx.thud(); }
                     s.sq *= Math.pow(.02, dt);
                     const vx = (x - s.lastX) / Math.max(dt, 1e-3); s.lastX = x; s.bank += (clamp(-vx * .25, -.7, .7) - s.bank) * Math.min(1, dt * 6);

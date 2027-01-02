@@ -431,7 +431,7 @@
         core.position.copy(a).add(b).multiplyScalar(.5); core.quaternion.setFromUnitVectors(Z.up, d.normalize()); core.userData.st = 1; st.scene.add(core);
         const gl = vc(new T.Mesh(new T.CapsuleGeometry((r || .07) * 6, L, 4, 8), Z.tubeG), col);
         gl.position.copy(core.position); gl.quaternion.copy(core.quaternion); gl.userData.st = 1; st.scene.add(gl);
-        if (Z.tier !== 'low') Z.mirror.add(core.clone());
+
     }
     function buildSigns() {
         const L = [['NOODLES', '#ff2e88', -1, 7, -30, 0], ['HOTEL', '#2ef2ff', 1, 11, -52, 0], ['OPEN 24', '#ffb020', -1, 4, -78, 0], ['CYBER', '#7dff6a', 1, 15, -104, 0], ['LUNA', '#a78bfa', -1, 19, -132, 0],
@@ -599,9 +599,9 @@
                 'void main(){vec3 V=normalize(cameraPosition-vW);float fr=pow(1.-abs(dot(normalize(vN),V)),2.6);',
                 'vec2 h=vec2(atan(vP.z,vP.x)*6.,vP.y*2.4);h.x+=mod(floor(h.y),2.)*.5;vec2 f=abs(fract(h)-.5);float cell=smoothstep(.44,.5,max(f.x,f.y));float fill=1.-smoothstep(.3,.44,max(f.x,f.y));',
                 'float rip=0.;float hc=0.;for(int i=0;i<4;i++){float a=uT-uHit[i].w;if(a>0.&&a<1.8){float d=distance(vW,uHit[i].xyz);rip+=exp(-pow((d-a*6.)*1.4,2.))*exp(-a*1.8)+exp(-d*1.)*exp(-a*5.)*2.;hc+=exp(-d*.55)*exp(-a*3.)*(.6+.4*sin(a*40.));}}',
-                'float scan=smoothstep(.06,0.,abs(fract(vP.y*.2-uT*.3)-.5)-.44);',
+                'float scan=smoothstep(.035,0.,abs(fract(vP.y*.2-uT*.3)-.5));',
                 'float base=.01+.018*uHP+uWall*.08;vec3 c=mix(uR,uC,clamp(uHP*1.4,0.,1.));',
-                'vec3 col=c*(fr*fr*(.75+uWall*.5)+cell*(.012+fr*.1)+base+scan*.02)+mix(c,uR,.7)*(rip*1.6+hc*fill*1.2)+uC*uPulse*(fr+.3+cell);',
+                'vec3 col=c*(fr*fr*(.75+uWall*.5)+cell*(.012+fr*.1)+base+scan*.02)+mix(c,uR,.7)*(rip*1.6+hc*fill*1.2)+uC*uPulse*(fr+.12+cell*.4);',
                 'gl_FragColor=vec4(col,1.);}'
             ].join('\n') });
         const dome = new T.Mesh(new T.SphereGeometry(SH_R, 64, 32, 0, TAU, 0, Math.PI / 2), m); dome.position.set(0, 0, TURZ); dome.renderOrder = 5; st.scene.add(dome); Z.dome = dome;
@@ -728,7 +728,7 @@
         const G = { hull: new RB(1.0, .34, 1.2, 3, .12), arm: new RB(.86, .08, .13, 2, .035), duct: new T.TorusGeometry(.33, .05, 8, 28), hub: new T.CylinderGeometry(.06, .06, .1, 10), bl: new T.BoxGeometry(.6, .014, .07), disc: new T.CircleGeometry(.31, 24), canopy: new T.SphereGeometry(.3, 24, 16), nav: new T.SphereGeometry(.035, 8, 6), eye: new T.SphereGeometry(.07, 12, 8), core: new T.CylinderGeometry(.16, .2, .08, 20), stripe: new T.BoxGeometry(.03, .04, .9), pod: new RB(.72, .42, .72, 3, .08), strap: new T.BoxGeometry(.76, .05, .06), plate: new T.OctahedronGeometry(.28, 0), spike: new T.ConeGeometry(.07, .4, 8) };
         Z.droneGeo = G;
         Object.keys(KIND).forEach((kind) => {
-            const K = KIND[kind], g = new T.Group(), body = new T.Group(); body.name = 'body'; g.add(body); const sc = K.s * DSZ; body.scale.setScalar(sc);
+            const K = KIND[kind], g = new T.Group(), body = new T.Group(); body.name = 'body'; g.add(body); const sc = K.s * DSZ; body.scale.set(sc, sc * 1.3, sc);
             const hullC = kind === 'bomber' ? 0x3a1218 : kind === 'carrier' ? 0x3a3326 : kind === 'boss' ? 0x2a1030 : 0x262b36;
             const hull = rimMat(new T.MeshPhysicalMaterial({ color: 0xffffff, vertexColors: true, metalness: .8, roughness: .28, clearcoat: 1, clearcoatRoughness: .14, emissive: 0xffffff, emissiveIntensity: 0, fog: false })); hull.userData.hull = 1;
             const em = 'em', gEm = new T.Color(K.col).getHex(); COL.em = new T.Color(K.col).multiplyScalar(3); COL.hull = hullC;
@@ -771,7 +771,7 @@
                 vertexShader: 'varying vec2 vU;void main(){vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
                 fragmentShader: 'uniform vec3 uC;varying vec2 vU;void main(){gl_FragColor=vec4(uC*pow(vU.y,2.2)*.32,1.);}' });
             if (Z.tier !== 'low') { const cone = new T.Mesh(Z.coneG || (Z.coneG = (() => { const c = new T.CylinderGeometry(.18, 1.2, 3.2, 20, 1, true); c.translate(0, -1.6, 0); return c; })()), cm); cone.position.y = -.2; body.add(cone); }
-            glow(gEm, [0, .02, .75], .8, 'jetg'); glow(gEm, [0, 0, 0], kind === 'boss' ? 4.2 : 3.4, 'halo', .3);
+            glow(gEm, [0, .02, .75], .8, 'jetg'); glow(gEm, [0, 0, 0], kind === 'boss' ? 4.2 : 3.2, 'halo', .5);
             bake(body, (o) => /^plate/.test(o.name));
             TPL[kind] = g;
         });
@@ -1135,7 +1135,7 @@
             const px = lerp(d.p0[0], d.p1[0], e) + Math.sin(t * 1.3 + d.ph) * b * 2.2, py = lerp(d.p0[1], d.p1[1], e * e * (3 - 2 * e)) + Math.sin(t * 2.1 + d.ph) * .3 * b, pz = lerp(d.p0[2], d.p1[2], e);
             const vx = (px - d.g.position.x) / Math.max(dt, 1e-3);
             d.g.position.set(px, py, pz);
-            d.body.rotation.y = Math.atan2(px, pz - TURZ); d.body.rotation.z = clamp(-vx * .04, -.5, .5) + Math.sin(t * 2 + d.ph) * .08; d.body.rotation.x = .16;
+            d.body.rotation.y = Math.atan2(px, pz - TURZ); d.body.rotation.z = clamp(-vx * .04, -.5, .5) + Math.sin(t * 2 + d.ph) * .08; d.body.rotation.x = .5;
             if (S.modeK === 'tr' && pk <= .5 && d.k > .5) drawLabel(d);
             if (d.k >= 1) { damage(d); if (S.mode !== 'play') return; }
         }
@@ -1345,7 +1345,7 @@
 .nt-combo.c3 b{color:#ff6fb0;text-shadow:0 0 24px rgba(255,46,136,.9),0 3px 12px rgba(0,0,0,.6)}.nt-combo.c3 i{color:#ff9fcd}
 .nt-side{padding:8px;border-radius:24px;background:rgba(8,10,22,.42);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .nt-pw em{right:3px;top:3px;min-width:17px;height:17px;padding:0 4px;font-size:10px;line-height:17px}
-@media (max-width:699px){.nt-combo{top:calc(env(safe-area-inset-top,0px) + 124px)}.nt-side{top:auto;bottom:calc(var(--kbh) + 64px);transform:none;right:8px;gap:10px;padding:6px}.nt-od{width:52px;height:52px}.nt-od svg{width:18px;height:18px;margin-top:7px}.nt-od em{font-size:10px}.nt-pw{width:44px;height:44px;border-radius:14px}.nt-pw svg{width:19px;height:19px}}
+@media (max-width:699px){#g3-typer .g3-toast{top:calc(env(safe-area-inset-top,0px) + 150px)}.nt-combo{top:calc(env(safe-area-inset-top,0px) + 124px)}.nt-side{top:auto;bottom:calc(var(--kbh) + 64px);transform:none;right:8px;gap:10px;padding:6px}.nt-od{width:52px;height:52px}.nt-od svg{width:18px;height:18px;margin-top:7px}.nt-od em{font-size:10px}.nt-pw{width:44px;height:44px;border-radius:14px}.nt-pw svg{width:19px;height:19px}}
 .nt-flash.soft{background:radial-gradient(110% 90% at 50% 55%,transparent 50%,rgba(255,40,70,.45))}
 .nt-flash.soft.on{animation-duration:.3s}
 .nt-wf{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(80% 70% at 50% 45%,rgba(255,240,220,.9),rgba(255,180,120,.4) 60%,transparent);mix-blend-mode:screen}

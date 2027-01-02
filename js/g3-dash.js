@@ -518,7 +518,7 @@
         if (LT[ch]) return LT[ch];
         const c = cnv(192, 192), x = c.getContext('2d'); x.clearRect(0, 0, 192, 192);
         const rr = (a, r) => { x.beginPath(); x.moveTo(a + r, a); x.arcTo(192 - a, a, 192 - a, 192 - a, r); x.arcTo(192 - a, 192 - a, a, 192 - a, r); x.arcTo(a, 192 - a, a, a, r); x.arcTo(a, a, 192 - a, a, r); x.closePath(); };
-        rr(4, 34); x.fillStyle = '#ffb25b'; x.fill(); rr(13, 27); const bg = x.createLinearGradient(0, 13, 0, 179); bg.addColorStop(0, '#fffaf0'); bg.addColorStop(1, '#f1e2c4'); x.fillStyle = bg; x.fill();
+        if (LOW) { rr(0, 40); x.fillStyle = '#1c2a5a'; x.fill(); rr(11, 30); x.fillStyle = '#ffb25b'; x.fill(); rr(19, 24); } else { rr(4, 34); x.fillStyle = '#ffb25b'; x.fill(); rr(13, 27); } const bg = x.createLinearGradient(0, 13, 0, 179); bg.addColorStop(0, '#fffaf0'); bg.addColorStop(1, '#f1e2c4'); x.fillStyle = bg; x.fill();
         x.font = '900 128px system-ui,-apple-system,Segoe UI,Roboto,sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round';
         x.fillStyle = '#16204a'; x.fillText(ch, 96, 104);
         const m = own(new T3.MeshBasicMaterial({ map: ctex(c), transparent: true, depthWrite: false, toneMapped: false, fog: false, color: 0xe6e6e6 }));
@@ -627,7 +627,7 @@
        ===================================================================== */
     const MAT = {}, GEO = {};
     let LV = [];          // livery materials
-    let SEGS = [], BPROTO = [], BPAIR = [], segN = 0;
+    let SEGS = [], BPROTO = [], BPAIR = [], BAWN = [], segN = 0;
     let dust = null, rim = null, fill = null, ENVI = .55, SUND = null;
     let sky = null, skyL = [], sun = null, hemi = null, tunLight = null, fogC = null, streaks = null, STREAK = null, drone = null;
     const CFOG = { open: null, tun: null };
@@ -660,6 +660,8 @@
         MAT.pring = own(new T3.MeshBasicMaterial({ color: 0xffd27a, transparent: true, opacity: .9, depthWrite: false, blending: T3.AdditiveBlending, side: T3.DoubleSide }));
         { const c = cnv(4, 64), x = c.getContext('2d'), gr = x.createLinearGradient(0, 0, 0, 64); gr.addColorStop(0, 'rgba(0,0,0,.3)'); gr.addColorStop(.18, 'rgba(0,0,0,.12)'); gr.addColorStop(.55, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,.6)'); x.fillStyle = gr; x.fillRect(0, 0, 4, 64); TX.ao = ctex(c); }
         MAT.ao = own(new T3.MeshBasicMaterial({ map: TX.ao, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }));
+        MAT.awnV = std({ vertexColors: true, roughness: .7, side: T3.DoubleSide });
+        MAT.metV = std({ vertexColors: true, metalness: .85, roughness: .34 });
         MAT.trk = std({ vertexColors: true, roughness: .6, metalness: .35 });
         MAT.prop = std({ vertexColors: true, roughness: .8, metalness: .05 });
         MAT.awn = ['#c8402e', '#2f7f8d', '#e3a33a', '#4b5a78', '#e9e2d3'].map(c => std({ color: c, roughness: .7, side: T3.DoubleSide }));
@@ -758,7 +760,7 @@
         GEO.props = [0, 1, 2, 3].map(v => {
             const P = [], r = Math.random;
             for (let z = -10 + r() * 3; z < 11; z += 5 + r() * 4) { if (r() < .25) continue; const s = .8 + r() * .5;
-                P.push(vc(cyl(.08 * s, .12 * s, 2.4 * s, 6, -7.7, 1.2 * s + .2, z), '#5a4030'), vc(ico(1.05 * s, -7.7, 3.1 * s + .2, z), pick(['#4f7d3a', '#5d8a40', '#6b8f3a', '#3f6e3a']), .2), vc(ico(.7 * s, -7.5 + r() * .4 - .2, 3.9 * s + .2, z + .3), '#6f9a45', .2), vc(cyl(.5, .5, .12, 10, -7.7, .26, z), '#7d6a58')); }
+                P.push(vc(cyl(.08 * s, .12 * s, 2.4 * s, 6, -7.7, 1.2 * s + .2, z), '#5a4030'), vc(ico(1.05 * s, -7.7, 3.1 * s + .2, z), pick(['#4f7d3a', '#5d8a40', '#6b8f3a', '#3f6e3a']), .2), vc(ico(.7 * s, -7.5 + r() * .4 - .2, 3.9 * s + .2, z + .3), '#6f9a45', .2), vc(cyl(.5, .5, .12, 10, -7.7, .26, z), '#7d6a58'), vc(cyl(1.25 * s, 1.25 * s, .02, 14, -7.5, .205, z + .2), '#6e665d')); }
             const kc = ['#c8553d', '#2f8f9d', '#e0a43a', '#55627a'][v], kz = -6 + r() * 8;
             if (v !== 3) { P.push(vc(bx(1.7, 2.3, 2.4, -10.6, 1.15, kz), kc), vc(bx(.04, 1.1, 1.9, -9.73, 1.35, kz), '#f6e6c4'), vc(bx(1.0, .09, 2.8, -9.4, 2.35, kz), v === 1 ? '#f2efe6' : '#d23c3c'), vc(bx(1.9, .12, 2.6, -10.6, 2.36, kz), '#3a3a40')); }
             const fz = v % 2 ? 4 : -9; for (let z = 0; z <= 8; z += 1.6) P.push(vc(bx(.08, 1.1, .08, -12.1, .55, fz + z), '#3a3f47'));
@@ -772,17 +774,24 @@
             for (let z = -SEG / 2 + 2; z < SEG / 2; z += 4) N.push(vc(bx(.06, .36, .06, s * 4.4, .55, z), '#3a3f47')); });
           N.push(vc(cyl(.07, .08, 3.4, 8, -4.7, 1.7, 4), '#2b2f36'), vc(bx(.36, .8, .26, -4.7, 3.4, 4), '#1d2026'), vc(ico(.09, -4.7, 3.62, 4.14), '#ff4a3a'), vc(ico(.09, -4.7, 3.3, 4.14), '#3dff8a'), vc(bx(.5, .5, .04, -4.7, 3.4, 3.86), '#111317'));
           GEO.near = merge(N);
-          if (LOW) { GEO.propsLow = [0, 1, 2, 3].map(i => merge([GEO.props[i].clone(), GEO.props[(i + 1) % 4].clone().rotateY(Math.PI), vc(GEO.lampPole.clone(), '#2b2f36'), vc(GEO.lampHead.clone(), '#fff1c8')])); GEO.swLow = merge([vc(GEO.street.clone(), '#56555c'), vc(GEO.walk.clone(), '#b5ada3')]); }
+          if (LOW) GEO.staLow = merge([vc(GEO.plat.clone(), '#d6d0c6'), vc(GEO.pyel.clone(), '#e9b913'), vc(GEO.pillar.clone(), '#e3e6ea'), vc(GEO.canopy.clone(), '#39404a'), vc(GEO.signF.clone(), '#2c3036'), vc(GEO.canLight.clone(), '#fff4d8')]);
+          { GEO.propsLow = [0, 1, 2, 3].map(i => merge([GEO.props[i].clone(), GEO.props[(i + 1) % 4].clone().rotateY(Math.PI), vc(GEO.lampPole.clone(), '#2b2f36'), vc(GEO.lampHead.clone(), '#fff1c8')])); if (LOW) GEO.swLow = merge([vc(GEO.street.clone(), '#56555c'), vc(GEO.walk.clone(), '#b5ada3')]); else GEO.metal = merge([vc(GEO.steel.clone(), '#8b9097'), vc(GEO.railTop.clone(), '#c9c2ba')]); }
           if (LOW) { const cl = (g, c) => { const q = g.clone(); if (c) vc(q, c); return q; }; GEO.trackLow = merge([cl(GEO.bed, '#b3aa9f'), cl(GEO.conc), cl(GEO.steel, '#858b93'), cl(GEO.railTop, '#d2cbc2'), cl(GEO.near)]); } }
         GEO.awn = own(new T3.BoxGeometry(1.5, .1, 1)); GEO.awn.translate(.75, 0, 0);
         for (const k in GEO) if (GEO[k] && GEO[k].isBufferGeometry) GEO[k].name = k;
         BPROTO = [[10, 14, 10], [11, 22, 11], [9, 30, 10], [10, 18, 11], [11, 38, 10], [10, 26, 11], [9, 46, 10], [12, 12, 10], [8, 34, 10], [11, 20, 11]].map(p => bldGeo(p[0], p[1], p[2]));
-        if (LOW) BPAIR = [0, 1, 2, 3, 4, 5, 6, 7].map(i => { const a = BPROTO[(i * 3) % 10], b = BPROTO[(i * 7 + 2) % 10], L = [a.clone().translate(-(12.5 + a.userData.w / 2 + Math.random() * 2), 0, SEG / 4 + rnd(-1, 1))]; if (i % 4 !== 3) L.push(b.clone().translate(-(12.5 + b.userData.w / 2 + Math.random() * 2), 0, -SEG / 4 + rnd(-1, 1))); return merge(L); });
+        /* buildings pre-merged in pairs (one draw per street side) + their awnings as one vertex-coloured draw */
+        BAWN = []; BPAIR = Array.from({ length: LOW ? 8 : 12 }, (_, i) => {
+            const a = BPROTO[(i * 3) % 10], b = BPROTO[(i * 7 + 2) % 10], L = [], A = [], put = (p, zc) => { const xo = -(12.5 + p.userData.w / 2 + Math.random() * 2.5), z = zc + rnd(-1.4, 1.4); L.push(p.clone().translate(xo, 0, z));
+                if (!LOW && Math.random() < .6) { const g = new T3.BoxGeometry(1.5, .1, 3 + Math.random() * 4); g.translate(.75, 0, 0); g.rotateZ(-.32); g.translate(xo + p.userData.w / 2, 3.7 + Math.random() * .4, z); A.push(vc(g, pick(['#c8402e', '#2f7f8d', '#e3a33a', '#4b5a78', '#e9e2d3']))); } };
+            put(a, SEG / 4); if (i % 4 !== 3) put(b, -SEG / 4);
+            BAWN.push(A.length ? merge(A) : null); return merge(L);
+        });
         /* obstacles */
         GEO.coin = (() => { const pts = [[0, -.07], [.38, -.07], [.4, -.055], [.44, -.075], [.49, -.06], [.5, -.035], [.5, .035], [.49, .06], [.44, .075], [.4, .055], [.38, .07], [0, .07]].map(p => new T3.Vector2(p[0] * .82, p[1] * 1.15)); const g = new T3.LatheGeometry(LOW ? [pts[0], pts[1], pts[5], pts[6], pts[10], pts[11]] : pts, LOW ? 12 : 24); g.rotateX(Math.PI / 2); return own(g); })();
         GEO.tok = own(new T3.RoundedBoxGeometry(1.62, 1.62, .4, 4, .26));
-        GEO.face = own(new T3.PlaneGeometry(1.4, 1.4)); GEO.face.translate(0, 0, .215);
-        GEO.beam = own(new T3.CylinderGeometry(.5, .62, 1.3, 20, 1, true)); GEO.beam.translate(0, .65 - 2.1, -.5); GEO.bring = own(new T3.RingGeometry(.62, .86, 28)); GEO.bring.rotateX(-Math.PI / 2); GEO.bring.translate(0, .03 - 2.1, -.5);
+        GEO.face = own(new T3.PlaneGeometry(LOW ? 1.62 : 1.4, LOW ? 1.62 : 1.4)); GEO.face.translate(0, 0, .215);
+        GEO.beam = own(new T3.CylinderGeometry(.5, .62, 1.3, 20, 1, true)); GEO.beam.translate(0, .65 - 2.35, -.5); GEO.bring = own(new T3.RingGeometry(.62, .86, 28)); GEO.bring.rotateX(-Math.PI / 2); GEO.bring.translate(0, .03 - 2.35, -.5);
         GEO.carBlob = own(new T3.PlaneGeometry(3.1, CARL + .4)); GEO.carBlob.rotateX(-Math.PI / 2); GEO.carBlob.translate(0, .37, -(CARL - .4) / 2);
         GEO.ray = merge([new T3.PlaneGeometry(4.5, 38).translate(0, -19, 0), new T3.PlaneGeometry(4.5, 38).rotateY(Math.PI / 2).translate(0, -19, 0)]);
         GEO.box = own(new T3.RoundedBoxGeometry(.9, .9, .9, 4, .13));
@@ -837,24 +846,24 @@
     }
     function buildSeg() {
         const g = new T3.Group(), s = { g, k: 0, kind: 'open' };
-        if (LOW) g.add(mesh(GEO.trackLow, MAT.trk)); else g.add(mesh(GEO.bed, MAT.gravel, false, true), mesh(GEO.conc, MAT.sleeper, false, true), mesh(GEO.steel, MAT.steel, false, true), mesh(GEO.railTop, MAT.railTop, false, true));
+        if (LOW) g.add(mesh(GEO.trackLow, MAT.trk)); else g.add(mesh(GEO.bed, MAT.gravel, false, true), mesh(GEO.conc, MAT.sleeper, false, true), mesh(GEO.metal, MAT.metV, false, true));
         s.open = new T3.Group(); s.lh = mesh(GEO.lampHead, MAT.lamp);
-        if (LOW) { s.lp = null; s.open.add(mesh(GEO.swLow, MAT.prop)); } else { s.lp = mesh(GEO.lampPole, MAT.dark); s.open.add(mesh(GEO.street, MAT.asph, false, true), mesh(GEO.walk, MAT.conc, false, true), s.lp, s.lh); }
-        s.b = []; if (LOW) { [0, 1].forEach(i => { const m = mesh(BPAIR[0], MAT.bld[0]); m.rotation.y = i * Math.PI; s.b.push(m); s.open.add(m); }); } else for (let i = 0; i < 4; i++) { const m = mesh(BPROTO[0], MAT.bld[0], false, !LOW); m.aw = mesh(GEO.awn, MAT.awn[0]); if (!LOW) m.add(m.aw); s.b.push(m); s.open.add(m); }
-        s.pr = LOW ? [mesh(GEO.propsLow[0], MAT.prop)] : [mesh(GEO.props[0], MAT.prop, false, true), mesh(GEO.props[1], MAT.prop, false, true)]; if (s.pr[1]) s.pr[1].rotation.y = Math.PI; s.pr.forEach(p => s.open.add(p));
+        if (LOW) { s.lp = null; s.open.add(mesh(GEO.swLow, MAT.prop)); } else { s.lp = null; s.open.add(mesh(GEO.street, MAT.asph, false, true), mesh(GEO.walk, MAT.conc, false, true)); }
+        s.b = []; s.aw = []; if (true) { [0, 1].forEach(i => { const m = mesh(BPAIR[0], MAT.bld[0], false, !LOW); m.rotation.y = i * Math.PI; s.b.push(m); s.open.add(m); if (!LOW) { const a = mesh(BAWN.find(x => x) || GEO.awn, MAT.awnV); a.rotation.y = i * Math.PI; s.aw.push(a); s.open.add(a); } }); } else for (let i = 0; i < 4; i++) { const m = mesh(BPROTO[0], MAT.bld[0], false, !LOW); m.aw = mesh(GEO.awn, MAT.awn[0]); if (!LOW) m.add(m.aw); s.b.push(m); s.open.add(m); }
+        s.pr = [mesh(GEO.propsLow[0], MAT.prop, false, !LOW)]; if (s.pr[1]) s.pr[1].rotation.y = Math.PI; s.pr.forEach(p => s.open.add(p));
         if (!LOW) g.add(mesh(GEO.near, MAT.prop, false, true));
         s.catP = mesh(GEO.catP, MAT.steel); s.cat1 = mesh(GEO.cat1, MAT.steel); g.add(s.catP, s.cat1);
         if (!LOW) { s.ray = mesh(GEO.ray, MAT.ray); s.ray.quaternion.setFromUnitVectors(new T3.Vector3(0, -1, 0), new T3.Vector3().copy(SUND).negate()); s.ray.renderOrder = 4; s.open.add(s.ray); }
         s.tun = new T3.Group(); s.tun.add(mesh(GEO.tun, MAT.tun, false, true), mesh(GEO.tunLight, MAT.tunLight), mesh(GEO.tunTray, MAT.dark), mesh(GEO.tunPool, MAT.tunPool));
         s.portal = new T3.Group(); s.portal.add(mesh(GEO.portal, MAT.tun, false, true), mesh(GEO.metro, MAT.metro));
-        s.sta = new T3.Group(); s.sta.add(mesh(GEO.plat, MAT.plat, false, true), mesh(GEO.platAO, MAT.ao), mesh(GEO.pyel, MAT.yellow), mesh(GEO.pillar, MAT.white), mesh(GEO.canopy, MAT.canopy), mesh(GEO.canLight, MAT.lamp), mesh(GEO.sign, MAT.sign), mesh(GEO.signF, MAT.dark, !LOW)); s.adL = mesh(GEO.adL, MAT.ad[0]); s.adR = mesh(GEO.adR, MAT.ad[1]); s.sta.add(s.adL, s.adR);
+        s.sta = new T3.Group(); if (LOW) s.sta.add(mesh(GEO.staLow, MAT.prop), mesh(GEO.platAO, MAT.ao), mesh(GEO.sign, MAT.sign)); else s.sta.add(mesh(GEO.plat, MAT.plat, false, true), mesh(GEO.platAO, MAT.ao), mesh(GEO.pyel, MAT.yellow), mesh(GEO.pillar, MAT.white), mesh(GEO.canopy, MAT.canopy), mesh(GEO.canLight, MAT.lamp), mesh(GEO.sign, MAT.sign), mesh(GEO.signF, MAT.dark, !LOW)); s.adL = mesh(GEO.adL, MAT.ad[0]); s.adR = mesh(GEO.adR, MAT.ad[1]); s.sta.add(s.adL, s.adR);
         g.add(s.open, s.tun, s.portal, s.sta);
         scene.add(g); return s;
     }
     function decorate(s, kind) {
         s.kind = kind; s.open.visible = kind !== 'tunnel'; s.tun.visible = kind === 'tunnel'; s.portal.visible = kind === 'tunnel' && lastKind !== 'tunnel'; s.sta.visible = kind === 'station';
         s.lh.visible = kind === 'open'; if (s.lp) s.lp.visible = kind === 'open';
-        if (LOW) s.b.forEach(m => { m.geometry = pick(BPAIR); m.material = MAT.bld[(Math.random() * MAT.bld.length) | 0]; m.visible = kind !== 'tunnel'; });
+        if (true) s.b.forEach((m, j) => { const pi = (Math.random() * BPAIR.length) | 0; m.geometry = BPAIR[pi]; m.material = MAT.bld[(Math.random() * MAT.bld.length) | 0]; m.visible = kind !== 'tunnel'; const a = s.aw[j]; if (a) { a.visible = m.visible && !!BAWN[pi]; if (BAWN[pi]) a.geometry = BAWN[pi]; } });
         else for (let i = 0; i < 4; i++) {
             const m = s.b[i], side = i < 2 ? -1 : 1, pi = (Math.random() * BPROTO.length) | 0; m.geometry = BPROTO[pi]; m.material = MAT.bld[(Math.random() * MAT.bld.length) | 0];
             const dx = m.geometry.userData.w; m.position.set(side * (12.5 + dx / 2 + Math.random() * 2.5), 0, (i % 2 ? -SEG / 4 : SEG / 4) + rnd(-1.4, 1.4));
@@ -862,7 +871,7 @@
             m.aw.visible = Math.random() < .55; m.aw.material = pick(MAT.awn); m.aw.position.set(-side * dx / 2, 3.7 + Math.random() * .4, 0); m.aw.rotation.set(0, side > 0 ? Math.PI : 0, -.32); m.aw.scale.set(1, 1, 3 + Math.random() * 4);
         }
         segN++; s.catP.visible = segN % 2 === 0; s.cat1.visible = !s.catP.visible;
-        s.pr.forEach(p => { p.visible = kind === 'open' && (LOW || Math.random() < .85); p.geometry = pick(LOW ? GEO.propsLow : GEO.props); });
+        s.pr.forEach(p => { p.visible = kind === 'open'; p.geometry = pick(GEO.propsLow); });
         if (s.ray) { s.ray.visible = kind === 'open' && Math.random() < .7; s.ray.position.set(-9.5 - Math.random() * 3, rnd(7, 12), rnd(-8, 8)); }
         if (kind === 'station') { s.adL.material = pick(MAT.ad); s.adR.material = pick(MAT.ad); }
         lastKind = kind;
@@ -949,7 +958,7 @@
         block() { const g = new T3.Group(), lamp = mesh(GEO.lampS, MAT.red); lamp.position.set(0, 1.8, -.55); lamp.scale.setScalar(1.2); g.add(bblob(2.2, 1.9), mesh(GEO.blk, MAT.block, true, true), mesh(GEO.blkHz, MAT.hz), lamp); g.visible = false; scene.add(g); return { g, lamp }; },
         tok() {
             const g = new T3.Group(), body = mesh(GEO.tok, MAT.tok), face = mesh(GEO.face, letterMat('A')), glow = new T3.Sprite(MAT.tokGlow), beam = mesh(GEO.beam, MAT.beam); beam.add(mesh(GEO.bring, MAT.bring));
-            glow.scale.set(3.2, 3.2, 1); glow.position.z = -.35; glow.visible = !LOW; face.renderOrder = 3; beam.renderOrder = 4; beam.visible = false; g.add(glow, body, face, beam); g.visible = false; scene.add(g); return { g, body, face, glow, beam };
+            glow.scale.set(3.2, 3.2, 1); glow.position.z = -.35; glow.visible = !LOW; body.visible = !LOW; face.renderOrder = 3; beam.renderOrder = 4; beam.visible = false; g.add(glow, body, face, beam); g.visible = false; scene.add(g); return { g, body, face, glow, beam };
         },
         box() { const g = new T3.Group(), m = mesh(GEO.box, MAT.box), glow = new T3.Sprite(MAT.boxGlow); glow.scale.set(2.4, 2.4, 1); g.add(glow, m); g.visible = false; scene.add(g); return { g, m }; }
     };
@@ -1102,7 +1111,7 @@
         const w = S.word; if (!w) return false; const need = w.en[S.got], dec = S.spelled === 0 && S.got < 2 ? 1 : 2;
         const lanes = shuffle(free.filter(l => !anyHit(l, d - 5, d + 5) && !barNear(l, d))); if (!lanes.length) return false;
         const use = lanes.slice(0, Math.min(lanes.length, dec + 1)), L = rowLetters(need, use.length), row = { id: ++S.rowId, res: null, tokens: [], need };
-        use.forEach((l, i) => letterTok(l, d, L[i], row, 2.1));
+        use.forEach((l, i) => letterTok(l, d, L[i], row, 2.35));
         S.need = false; S.letRow = S.rowN; return true;
     }
     /* a new word: put letter rows into the stretch of track that is already built */
@@ -1317,31 +1326,33 @@
         /* idle / menu: breathing + a friendly wave */
         const br = Math.sin(t * 1.8);
         const wave = S.waveT > 0 ? Math.sin(Math.min(1, (1.6 - S.waveT) * 3) * Math.PI / 2) : 0;
-        const iTh = .04, iKn = -.08, iSh = .05, iEl = .3 + br * .03, iTor = .02 + br * .015;
+        const iTh = .04, iKn = -.08, iSh = .05, iThR = .2, iKnR = -.4, iEl = .3 + br * .03, iTor = .02 + br * .015;
         const iShR = lerp(-.05, 2.7, wave), iElR = lerp(.3, .5 + Math.sin(t * 12) * .45, wave);
         const wi = R.wIdle;
-        thL = lerp(thL, iTh, wi); thR = lerp(thR, -iTh, wi); knL = lerp(knL, iKn, wi); knR = lerp(knR, iKn, wi); anL = lerp(anL, 0, wi); anR = lerp(anR, 0, wi);
+        thL = lerp(thL, iTh, wi); thR = lerp(thR, iThR, wi); knL = lerp(knL, iKn, wi); knR = lerp(knR, iKnR, wi); anL = lerp(anL, 0, wi); anR = lerp(anR, 0, wi);
         shL = lerp(shL, iSh, wi); shR = lerp(shR, iShR, wi); elL = lerp(elL, iEl, wi); elR = lerp(elR, iElR, wi); tor = lerp(tor, iTor, wi); twist = lerp(twist, Math.sin(t * .7) * .08, wi); bob = lerp(bob, br * .012, wi); headX = lerp(headX, Math.sin(t * .9) * .05, wi);
         /* jump: one knee up, arms reach */
         const wa = R.wAir, up = clamp(S.vy / 12, -1, 1);
         thL = lerp(thL, 1.15, wa); knL = lerp(knL, -1.5, wa); thR = lerp(thR, -.35 + up * .2, wa); knR = lerp(knR, -.55, wa);
-        shL = lerp(shL, -.9 - up * .4, wa); shR = lerp(shR, 1.6 + up * .5, wa); elL = lerp(elL, .9, wa); elR = lerp(elR, .7, wa); tor = lerp(tor, -.12, wa);
+        shL = lerp(shL, 1.9 + up * .6, wa); shR = lerp(shR, 2.1 + up * .5, wa); elL = lerp(elL, .9, wa); elR = lerp(elR, .7, wa); tor = lerp(tor, -.12, wa);
         const apx = wa * (1 - clamp(Math.abs(S.vy) / 6, 0, 1)); thR = lerp(thR, .95, apx); knR = lerp(knR, -1.7, apx); thL = lerp(thL, 1.45, apx); tor = lerp(tor, -.32, apx);
         /* roll: tight tuck */
         const wt = R.wTuck;
         thL = lerp(thL, 2.1, wt); thR = lerp(thR, 2.1, wt); knL = lerp(knL, -2.3, wt); knR = lerp(knR, -2.3, wt); shL = lerp(shL, 1.3, wt); shR = lerp(shR, 1.3, wt); elL = lerp(elL, 1.9, wt); elR = lerp(elR, 1.9, wt); tor = lerp(tor, -.9, wt); headX = lerp(headX, -.4, wt);
         /* hit: knocked back, arms out */
         const wh = R.wHit;
-        thL = lerp(thL, .5, wh); thR = lerp(thR, .1, wh); knL = lerp(knL, -.6, wh); knR = lerp(knR, -.3, wh); shL = lerp(shL, 1.9, wh); shR = lerp(shR, 2.2, wh); elL = lerp(elL, .4, wh); elR = lerp(elR, .5, wh); tor = lerp(tor, .45, wh); headX = lerp(headX, .35, wh);
+        const sit = live ? 0 : wh, ws = live ? wh : 0;
+        thL = lerp(thL, .5, ws); thR = lerp(thR, .1, ws); knL = lerp(knL, -.6, ws); knR = lerp(knR, -.3, ws); shL = lerp(shL, 1.9, ws); shR = lerp(shR, 2.2, ws); elL = lerp(elL, .4, ws); elR = lerp(elR, .5, ws); tor = lerp(tor, .45, ws); headX = lerp(headX, .35, ws);
+        thL = lerp(thL, 1.5, sit); thR = lerp(thR, 1.3, sit); knL = lerp(knL, -.25, sit); knR = lerp(knR, -.55, sit); shL = lerp(shL, -.55, sit); shR = lerp(shR, -.45, sit); elL = lerp(elL, .25, sit); elR = lerp(elR, .35, sit); tor = lerp(tor, .22, sit); headX = lerp(headX, .3 + Math.sin(t * 2.2) * .06, sit);
         R.lL.hp.rotation.x = thL; R.lR.hp.rotation.x = thR; R.lL.kn.rotation.x = knL; R.lR.kn.rotation.x = knR; R.lL.an.rotation.x = anL; R.lR.an.rotation.x = anR;
         R.aL.sh.rotation.x = shL; R.aR.sh.rotation.x = shR; R.aL.el.rotation.x = elL; R.aR.el.rotation.x = elR;
-        R.aL.sh.rotation.z = lerp(-.12, -.9, wh) - wave * 0; R.aR.sh.rotation.z = lerp(.12, .9, wh) + wave * .4;
+        R.aL.sh.rotation.z = lerp(-.12, live ? -.9 : -.3, wh) - wave * 0; R.aR.sh.rotation.z = lerp(.12, live ? .9 : .3, wh) + wave * .4;
         R.torso.rotation.x = tor; R.torso.rotation.y = twist; R.hips.rotation.y = -twist * .6; R.head.rotation.x = headX; R.head.rotation.y = -twist * .5;
         /* body root: bob, roll spin, crash fall */
         let py = 1.0 + bob * (1 - wa) * (1 - wt), rx = 0;
         if (S.roll > 0 && live) { const p = 1 - S.roll / ROLL; rx = -easeIO(p) * TAU; py = 1 - .45 * Math.sin(p * Math.PI); }
         else if (S.flip && S.air && live) { rx = -easeIO(clamp(S.airT / .8, 0, 1)) * TAU; }
-        if (wh > .01 && !live) { const f = clamp(S.crashT / .55, 0, 1); rx = lerp(0, 1.25, easeIO(f)) * wh; py = lerp(1, .42, easeIO(f) * wh); }
+        if (wh > .01 && !live) { const f = clamp(S.crashT / .7, 0, 1), e = easeIO(f); rx = (G3.REDUCED ? 0 : TAU * e) * wh; py = lerp(1, .5, e * wh) + Math.sin(f * Math.PI) * .55 * wh; }
         R.wRun = k(live && !S.air && S.roll <= 0 && !hitP ? 1 : 0, R.wRun, 8); rx -= .2 * R.wRun * (1 - wh);
         R.piv.position.y = py; R.piv.rotation.x = rx;
         if (live && R.wRun > .5 && S.mode === 'play') { const sg = s > 0 ? 1 : -1; if (sg !== R.lastS) { R.lastS = sg; emit(S.x + sg * .2, S.y + .06, .25, 0xd9c3a6, 2, 1.3, .45, .38, 2.5); } }
@@ -1384,7 +1395,7 @@
             if (S.tut && o.tut && !o.tutDone && rel < (o.tut === 'side' ? 9 : Math.max(3, S.speed * .42)) && rel > 0) { o.tutDone = true; S.tutHold = o.tut; S.ts = .04; hint(o.tut === 'hurdle' ? 'Swipe up to jump' : o.tut === 'bar' ? 'Swipe down to roll' : 'Swipe left to change track', o.tut === 'hurdle' ? 'up' : o.tut === 'bar' ? 'down' : 'left'); if (o.tut === 'side' && S.lane === 0) tutGo(); }
             if (o.solid) { if (!o.ghost && dx < 1.2 && prev > .25 && rel <= .25 && S.y < o.top - .5) hit(o); if (o.v && !o.horn && rel < 85) { o.horn = 1; horn(); } continue; }
             if (o.k === 'hurdle' || o.k === 'bar') { if (!o.done && prev > 0 && rel <= 0) { o.done = true; if (dx < 1.05) { if (o.k === 'hurdle') { if (S.y > .9) { S.stats.jump++; mev('jump', 1); } else hit(o); } else { if ((S.roll > 0 && S.y < .5) || S.y > 2.55) { S.stats.roll++; mev('roll', 1); } else hit(o); } } } continue; }
-            const near = dx < 1.05 && rel < 1 && prev > -1 && Math.abs(o.y - (S.y + 1)) < 1.35;
+            const near = dx < 1.05 && rel < 1 && prev > -1 && Math.abs(o.y - (S.y + 1)) < (o.k === 'let' ? 1.65 : 1.35);
             if (o.k === 'coin') { if (o.pull) continue; if (S.pow.magnet > 0 && rel < 18 && rel > -1) { o.pull = .001; continue; } if (near) getCoin(o); continue; }
             if (o.k === 'let') { if (o.fade) continue; if (S.tut && !S.tutLet && rel < 34) { S.tutLet = 1; hint('Grab the letters of the word, in order', 'none'); setTimeout(() => { if (!S.tutHold) hint(''); }, 2800); } if (!o.row.res && near) takeLetter(o); else if (!o.row.res && rel < -2.5 && o.row.tokens.every(x => x.rel != null && x.rel < -2.5)) { o.row.res = 'miss'; S.need = true; S.missAt++; if (S.missAt === 1) say(); } continue; }
             if (o.k === 'box') { if (near) getBox(o); }
@@ -1508,7 +1519,7 @@
         if (RN) {
             const live = S.mode === 'play' || S.mode === 'intro', menuish = S.mode === 'menu' || S.mode === 'shop';
             RN.root.position.set(S.x, S.y, 0);
-            const wantY = menuish ? Math.sin(t * .5) * .25 : 0;
+            const wantY = menuish ? .55 + Math.sin(t * .5) * .12 : 0;
             const ry = RN.root.rotation.y, dy = wantY - ry; RN.root.rotation.y = ry + dy * Math.min(1, rdt * (S.mode === 'intro' ? 7 : 5));
             const lean = live ? clamp((S.x - LX[S.lane]) * .14, -.17, .17) : 0; RN.lean += (lean - RN.lean) * Math.min(1, rdt * 12); RN.root.rotation.z = RN.lean;
         }
@@ -1541,8 +1552,8 @@
             const e = easeIO(clamp(S.crashT / 1.3, 0, 1)), ang = .12 + e * .32 + (S.mode === 'crash' ? 0 : Math.sin(t * .3) * .05), r = 5.4 + e * 1.8;
             camPos.set(S.x + Math.sin(ang) * r, 2.1 + S.camY + e * .7, Math.cos(ang) * r - .6); camTgt.set(S.x, .95 + S.camY, -1); k = 1 - Math.exp(-dt * 3.2);
         } else {
-            const h = port ? 3.45 : 2.95, d = port ? 7.9 : 6.9, rl = S.roofL;
-            camPos.set(S.x * .82, h + S.camY * .9 + rl * .7 - S.dip, d + rl * 1.6); camTgt.set(S.x * .66, 1.4 + S.camY * .8, -14);
+            const h = port ? 3.8 : 3.25, d = port ? 7.9 : 6.9, rl = S.roofL;
+            camPos.set(S.x * .6, h + S.camY * .9 + rl * .7 - S.dip, d + rl * 1.6); camTgt.set(S.x * .5, 1.3 + S.camY * .8, -14);
             k = 1 - Math.exp(-dt * (S.mode === 'intro' ? 2.6 : 7));
         }
         cam.position.lerp(camPos, k); camLook.lerp(camTgt, k); cam.lookAt(camLook);
@@ -1853,11 +1864,11 @@
         if (l < 0 || l > 2) { st.shake(.1); G3.sfx.tap(); return; }
         const o = S.objs.find(o => o.solid && !o.gone && !o.ghost && o.lane === l && S.dist > o.dn - .3 && S.dist < o.df + .2 && S.y < o.top - .4);
         if (o) { S.x += dir * .5; stumble(); return; }
-        S.lane = l; G3.sfx.whoosh(); if (S.tutHold === 'side' && l === 0) tutGo();
+        S.lane = l; G3.sfx.whoosh(); if (!S.air) emit(S.x - dir * .3, S.y + .08, .1, 0xd9c3a6, 7, 2.2, .3, .42, 3); if (RN) { RN.sq.x = .93; RN.sq.v = 0; } if (S.tutHold === 'side' && l === 0) tutGo();
     }
     function jump() {
         if (S.mode !== 'play' || S.paused) return; if (S.air || S.y > S.ground + .05) return;
-        S.roll = 0; const sj = S.pow.jump > 0; S.vy = sj ? JV2 : JV; S.flip = sj ? 1 : 0; S.airT = 0; G3.sfx.tap(); if (RN) { RN.sq.x = 1.22; RN.sq.v = 0; }
+        S.roll = 0; const sj = S.pow.jump > 0; S.vy = sj ? JV2 : JV; S.flip = sj ? 1 : 0; S.airT = 0; G3.sfx.tap(); if (RN) { RN.sq.x = .84; RN.sq.v = 9; } emit(S.x, S.y + .08, .2, 0xd9c3a6, 8, 2.4, .35, .45, 3);
         if (sj) S.fovKick = Math.max(S.fovKick, 3); if (S.tutHold === 'hurdle') tutGo();
     }
     function roll() {

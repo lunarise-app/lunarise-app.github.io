@@ -371,9 +371,9 @@
         /* --- glossy LED stage floor + mirror world below it (cheap real reflection) --- */
         G.mirror = new T.Group(); G.mirror.scale.y = -1; if (high) sc.add(G.mirror);
         const ring = canvasTex(T, low ? 512 : 1024, low ? 512 : 1024); G.ringTex = ring; drawRings(ring);
-        G.floorMat = new T.MeshPhysicalMaterial({ color: 0x07080d, roughness: .14, metalness: .15, clearcoat: 1, clearcoatRoughness: .04, transparent: !low, opacity: low ? 1 : .8, emissive: new T.Color(th.a), emissiveMap: ring.t, emissiveIntensity: .75, envMapIntensity: .1 });
+        G.floorMat = new T.MeshPhysicalMaterial({ color: 0x07080d, roughness: .14, metalness: .15, clearcoat: .5, clearcoatRoughness: .08, transparent: true, opacity: .8, emissive: new T.Color(th.a), emissiveMap: ring.t, emissiveIntensity: .75, envMapIntensity: .03 });
         const floor = new T.Mesh(new T.CircleGeometry(17, 96), G.floorMat); floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0, 1); floor.receiveShadow = true; floor.renderOrder = 2; sc.add(floor); G.floor = floor;
-        if (!low) { const under = new T.Mesh(new T.CircleGeometry(30, 32), new T.MeshBasicMaterial({ color: 0x020205 })); under.rotation.x = -Math.PI / 2; under.position.y = -9; sc.add(under); }
+        { const under = new T.Mesh(new T.CircleGeometry(30, 32), new T.MeshBasicMaterial({ color: 0x020205 })); under.rotation.x = -Math.PI / 2; under.position.y = -9; sc.add(under); }
 
         /* --- curved LED video wall --- */
         const ww = low ? 768 : 1280, wh = Math.round(ww * 7.4 / 19);
@@ -632,7 +632,7 @@
         G.suOk = lamps > 0;
         /* menu: pan the camera so the stage sits to the right of the glass panel */
         const panel = w >= 900 && asp >= 4 / 3 ? 420 + Math.max(48, w * .06) : short ? Math.min(430, w * .52) + 16 : 0;
-        G.menuPan = -panel / 2.5 * (2 * 14.2 * Math.tan(46 * Math.PI / 360) / h);
+        G.menuPan = -panel / 2.9 * (2 * 14.2 * Math.tan(46 * Math.PI / 360) / h);
     }
 
     function placeAudience(t, cheer, slump) {
@@ -1303,18 +1303,18 @@
 .sw-rbody{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 28px),transparent)}
 @media (max-aspect-ratio:4/5){.sw-mp{gap:8px;padding-top:12px}.sw-lcard{font-size:30px;margin:4px 0 0}.sw-logo small{display:none}.sw-play{min-height:58px}.sw-modes .g3-opt{min-height:54px;padding:8px}}
 @media (max-height:500px) and (min-aspect-ratio:6/5){
- .sw-menu{justify-content:flex-start;align-items:stretch;padding:8px 0 8px max(10px,env(safe-area-inset-left,0px))}
+ .sw-menu{justify-content:flex-start;align-items:stretch;padding:8px 0 8px max(64px,env(safe-area-inset-left,0px))}
  .sw-mp{width:min(430px,52%);max-height:100%;overflow-y:auto;border-radius:22px;border-bottom:1px solid rgba(255,255,255,.12);padding:10px 12px;gap:7px}
  .sw-logo small{display:none}.sw-lcard{font-size:24px;margin:2px 0 0;padding:6px 14px 8px}
  .sw-play{min-height:50px}.sw-play b{font-size:18px}.sw-modes .g3-opt{min-height:46px;padding:6px}
- .sw-decks{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.sw-chip{min-height:44px;padding:0 8px;justify-content:center}
+ .sw-decks{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}.sw-chip{min-height:44px;padding:0 8px;justify-content:center}
  .sw-bottom{padding-bottom:8px;gap:0}.sw-ans{width:min(460px,calc(100% - 180px))}.sw-ab,.sw-tapnote{height:50px}
  .sw-life{position:absolute;left:max(10px,env(safe-area-inset-left,0px));bottom:8px;flex-direction:column;gap:10px}
  .sw-mid{top:calc(env(safe-area-inset-top,0px) + 8px)}.sw-tbar{top:calc(env(safe-area-inset-top,0px) + 14px);width:min(360px,calc(100% - 300px))}
- #g3-swipe .g3-toast{top:56px}
- .sw-fb{bottom:8px;left:auto;right:10px;transform:translate(0,24px);width:min(300px,34%)}.sw-fb.on{transform:none}
+ #g3-swipe .g3-toast{top:auto;bottom:70px}
+ .sw-fb{bottom:66px;left:auto;right:10px;transform:translate(0,24px);width:min(300px,34%)}.sw-fb.on{transform:none}
 }
-@media (min-aspect-ratio:4/3) and (min-width:900px){.sw-decks{display:grid;grid-template-columns:repeat(3,1fr)}.sw-chip{justify-content:center;padding:0 8px}}
+@media (min-aspect-ratio:4/3) and (min-width:900px){.sw-decks{display:grid;grid-template-columns:repeat(2,1fr)}.sw-chip{justify-content:center;padding:0 8px}}
 `;
     function css() { if (D.getElementById('g3-swipe-css')) return; const s = D.createElement('style'); s.id = 'g3-swipe-css'; s.textContent = CSS; D.head.appendChild(s); }
     const el = (t, c, h) => G3.ui.el(t, c, h), esc = (s) => G3.ui.esc(s);
@@ -1398,9 +1398,9 @@
         requestAnimationFrame(() => requestAnimationFrame(() => {
             if (!S || !G || S.card !== k || !S.ui.fb.classList.contains('on')) return;
             const fr = S.ui.fb.getBoundingClientRect(), rr0 = S.root.getBoundingClientRect(), cardH = G.cardPx * G.dims.CH / G.dims.CW, cy = G.topH + G.availH / 2;
-            const over = cy + cardH / 2 - (fr.top - rr0.top) + 10; if (over <= 0) return;
+            const over = cy + cardH / 2 - (fr.top - rr0.top) + 22; if (over <= 0) return;
             const top = (S.ui.mid.getBoundingClientRect().bottom - rr0.top) + 6, room = Math.max(0, cy - cardH / 2 - top);
-            let sc = 1, sh = Math.min(over, room); if (over > room) { sc = Math.max(.6, (fr.top - rr0.top - 10 - top) / cardH); sh = (cy - top) - cardH * sc / 2; }
+            let sc = 1, sh = Math.min(over, room); if (over > room) { sc = Math.max(.55, (fr.top - rr0.top - 22 - top) / cardH); sh = (cy - top) - cardH * sc / 2; }
             k.y.to(sh * G.wpp); k.sc.to(sc);
         }));
     }
@@ -1520,7 +1520,7 @@
         const at = G.anchor.position, ex = (S.lastDir || 0) * (G.dims ? G.dims.CW * .6 : 1.5);
         confetti(at, S.round === 2 ? 50 : 120, 'cannon'); confetti({ x: at.x + ex, y: at.y + .2, z: at.z - .3 }, S.round === 2 ? 18 : 40, 'burst');
         const sp = G.st.toScreen(G.tmpV.copy(at)), pt = '+' + pts, ms = m > 1 ? '×' + m : '';
-        if (S.round === 1) { const yy = Math.max(70, G.topH - 20); setTimeout(() => { if (S) ptsFloat(sp.x, yy, pt, ms); }, 650); } else ptsFloat(sp.x, Math.max(G.topH + 30, sp.y), pt, ms);
+        if (S.round === 1) { const yy = Math.max(96, G.topH - 20); setTimeout(() => { if (S) ptsFloat(sp.x, yy, pt, ms); }, 650); } else ptsFloat(sp.x, Math.max(G.topH + 30, sp.y), pt, ms);
         if (m > before) { G3.ui.toast(S.root, 'Streak ×' + m + '!', 1300); G3.sfx.coin(); }
         if (S.streak % 5 === 0) { confetti(at, 150, 'rain'); G3.sfx.win(); }
     }
